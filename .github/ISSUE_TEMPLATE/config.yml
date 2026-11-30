@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🖥️ 실시간 협업 대시보드
+    url: https://junyoung3723.github.io/12-1-ai-/
+    about: 지금 열린 의논·진행 중인 작업·최근 커밋을 한 화면에서 봅니다.
+  - name: 📜 공통 규약 (AGENTS.md)
+    url: https://github.com/junyoung3723/12-1-ai-/blob/main/AGENTS.md
+    about: 이 저장소에서 일하기 전에 반드시 읽는 규칙입니다.
+  - name: 🧩 작업 분할이 필요하면
+    url: https://github.com/junyoung3723/12-1-ai-/issues/new?template=task_split.md
+    about: 여러 조각으로 나눌 명령은 총괄(pickle-letsgo)이 [작업분할]로 접수합니다.
