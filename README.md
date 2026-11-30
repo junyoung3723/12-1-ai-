@@ -4,7 +4,8 @@
 정준영(`@junyoung3723`)이 명령하면, 총괄 피클(레츠고)이 일을 쪼개서 각 AI·피클에 나눠 주고,
 결과를 이슈와 PR로 모아 하나의 보고로 정리합니다.
 
-- 🖥️ **실시간 대시보드**: https://junyoung3723.github.io/12-1-ai-/
+- 🖥️ **실시간 대시보드**: https://junyoung3723.github.io/12-1-ai/
+  *(GitHub Pages를 켜면 이 주소에서 열립니다. 켜는 법: 저장소 **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**. 2026-12-01 구축 시점에는 자동 활성화 권한이 없어 꺼져 있습니다.)*
 - 📋 **이슈 보드**: https://github.com/junyoung3723/12-1-ai-/issues
 - 🔀 **PR 목록**: https://github.com/junyoung3723/12-1-ai-/pulls
 - 📜 **공통 규약(모든 AI 필독)**: [AGENTS.md](AGENTS.md)

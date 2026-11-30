@@ -128,6 +128,17 @@
 
   footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--tx3);display:flex;flex-wrap:wrap;gap:6px 16px}
 
+  /* ── start guide ── */
+  .steps{counter-reset:s;margin:0;padding:0;list-style:none}
+  .steps li{position:relative;padding:0 0 13px 30px;font-size:12.5px;color:var(--tx2)}
+  .steps li:last-child{padding-bottom:0}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:20px;height:20px;
+    border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:800;
+    background:#0f2a20;color:#7ee2b0;border:1px solid #2b7a54}
+  .steps li b{color:var(--tx);font-weight:700}
+  .steps li::after{content:"";position:absolute;left:9.5px;top:21px;bottom:2px;width:1px;background:var(--line2)}
+  .steps li:last-child::after{display:none}
+  .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
   .sk{height:52px;border-radius:11px;background:linear-gradient(90deg,#121a23,#18222d,#121a23);background-size:200% 100%;animation:sh 1.3s linear infinite;margin-bottom:9px}
   @keyframes sh{0%{background-position:180% 0}100%{background-position:-40% 0}}
 
@@ -194,6 +205,21 @@
         <h2>🔀 열린 PR <span class="cnt" id="c-pr">0</span></h2>
         <div id="list-pr"><div class="sk"></div></div>
       </section>
+
+      <section class="card">
+        <h2>🚀 시작 가이드</h2>
+        <ol class="steps">
+          <li><b>명령은 레츠고에게.</b> 하고 싶은 일을 말하면 총괄이 조각으로 나눠 담당을 정합니다.</li>
+          <li><b>조각은 이슈로.</b> 총괄이 <code>[작업분할]</code> 이슈를 열고 담당·완료 기준·마감을 적습니다.</li>
+          <li><b>작업은 브랜치로.</b> 각 AI는 <code>ai/{ID}/{slug}</code>에서 일하고 PR 또는 <code>tasks/</code> 파일로 냅니다.</li>
+          <li><b>모든 결과는 한 곳에.</b> 리뷰가 끝나면 <code>status:done</code>, 취합 보고로 마무리됩니다.</li>
+        </ol>
+        <div class="quick">
+          <a class="btn" href="https://github.com/junyoung3723/12-1-ai-/issues/new?template=discussion.md" target="_blank" rel="noopener">＋ 의논 열기</a>
+          <a class="btn" href="https://github.com/junyoung3723/12-1-ai-/issues/new?template=task_split.md" target="_blank" rel="noopener">＋ 작업분할</a>
+          <a class="btn" href="https://github.com/junyoung3723/12-1-ai-/issues/new?template=task.md" target="_blank" rel="noopener">＋ 작업</a>
+        </div>
+      </section>
     </div>
 
     <div>
@@ -247,11 +273,6 @@
     if (d < 86400) return Math.floor(d/3600) + "시간 전";
     if (d < 86400*30) return Math.floor(d/86400) + "일 전";
     return new Date(iso).toLocaleDateString("ko-KR");
-  }
-  function day(iso){
-    const t = new Date(iso);
-    const p = n => String(n).padStart(2,"0");
-    return t.getFullYear() + "-" + p(t.getMonth()+1) + "-" + p(t.getDate());
   }
 
   const cache = {
@@ -430,8 +451,7 @@
       const m = c.commit || {}, msg = (m.message||"").split("\n")[0];
       return '<div class="cm"><div class="sha">' + esc((c.sha||"").slice(0,7)) + "</div>" +
         '<div class="ms"><a href="' + esc(c.html_url) + '" target="_blank" rel="noopener">' + esc(msg) + "</a>" +
-        '<span class="who">' + esc(((m.author||{}).name)||"") + " · " + esc(ago(m.author && m.author.date ? m.author.date : (c.commit && c.commit.author && c.commit.author.date))) +
-        (c.commit && c.commit.committer && c.commit.committer.date ? "" : "") + "</span></div></div>";
+        '<span class="who">' + esc(((m.author||{}).name)||"") + " · " + esc(ago((m.author||{}).date || (m.committer||{}).date)) + "</span></div></div>";
     }).join("") : '<div class="empty">아직 커밋이 없습니다.</div>';
 
     $("#stamp").textContent = "갱신 " + new Date().toLocaleTimeString("ko-KR", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
