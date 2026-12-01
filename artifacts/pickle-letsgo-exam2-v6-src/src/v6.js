@@ -409,6 +409,34 @@
     </main>${footer()}`;
   }
 
+
+  /* [pickle-hanbyeol] 날짜 글 → 아티클형 전사 원문 읽기 (블로그 리더) */
+  function readArticle(t) {
+    const full = String(t.body || '');
+    const head = full.slice(0, 5200);
+    const rest = full.slice(5200);
+    return `<div class="readfull" id="rf-${t.id}">${parasHTML(head)}</div>
+      ${rest ? `<div class="readfull" id="rfr-${t.id}" hidden></div>
+      <button class="btn btn-sm" data-expand="${t.id}" style="margin:10px 0 18px">전문 더 보기 +${nf(rest.length)}자</button>` : ''}
+      <div class="readmeta"><span class="chip">${esc(t.subject)}</span><span class="chip">${t.period ? t.period + '교시' : '교시 미확정'}</span><span class="muted small">${esc(t.date)} · ${nf(t.chars)}자</span></div>`;
+  }
+  /* 전사 원문을 문장 단위 문단으로 나눠 읽기 좋게 (원문 글자는 유지) */
+  function parasHTML(txt) {
+    const blocks = String(txt || '').replace(/\r/g, '').split(/\n+/).filter(x => x.trim());
+    const out = [];
+    for (const b of blocks) {
+      const sents = b.trim().split(/(?<=[.!?。])\s+/);
+      let buf = '';
+      for (const s of sents) {
+        if (!s) continue;
+        if (buf && (buf.length + s.length) > 430) { out.push(buf); buf = s; }
+        else buf = buf ? buf + ' ' + s : s;
+      }
+      if (buf) out.push(buf);
+    }
+    return out.map(x => `<p>${esc(x)}</p>`).join('');
+  }
+
   function articleSheet(a) {
     const L = dLabel(a.d);
     const rel = relatedTranscripts(a);
@@ -424,8 +452,9 @@
       <div class="sheet-bd"><article class="read">
         ${a.k && a.k.length ? `<p class="lede">${esc(a.k[0])}</p>
           <div class="klist">${a.k.slice(1).map(k => `<div class="kitem">${esc(k)}</div>`).join('')}</div>` :
-        `<p class="lede">${a.kind === 'transcript' ? '이 회차는 전사본 원문으로만 남아 있습니다. 아래에서 전문을 읽고 원본 링크로 이동할 수 있습니다.' : '이 날의 기록입니다.'}</p>`}
-        ${rel.length ? `<h3>이 날의 수업 원문</h3>
+        `<p class="lede">${a.kind === 'transcript' ? (T[a.tid] ? `${esc(T[a.tid].source || '')} · ${nf(T[a.tid].chars)}자 · 아래는 전사 원문입니다.` : '이 회차는 전사본 원문으로만 남아 있습니다.') : '이 날의 기록입니다.'}</p>`}
+        ${a.kind === 'transcript' && T[a.tid] ? readArticle(T[a.tid]) : ''}
+        ${rel.length && a.kind !== 'transcript' ? `<h3>이 날의 수업 원문</h3>
           <div class="posts" style="margin-top:10px">${rel.map(l => `<button class="post" data-lect="${l.id}">
             <span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span>
             <span class="pd">${sessCount(l.id) ? '원본 연동' : '원문만'}</span></button>`).join('')}</div>` : ''}
@@ -589,6 +618,8 @@
     search: ['⌕', '통합 검색', '기록·카드·강의'],
     guard: ['⚠', '오개념 방어', '자주 틀리는 함정'],
     progress: ['◔', '내 진도', '읽음·북마크'],
+    mask: ['◐', '암기 가림막', '답을 가리고 떠올리기'],
+    wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
     focus: ['◎', '출제 포인트', '과목별 핵심만'],
   };
   function toolsView() {
@@ -615,6 +646,8 @@
     else if (k === 'search') body = toolSearch();
     else if (k === 'guard') body = toolGuard();
     else if (k === 'progress') body = toolProgress();
+    else if (k === 'mask') body = toolMask(opt && opt.subj);
+    else if (k === 'wrong') body = toolWrong();
     else if (k === 'focus') body = toolFocus(opt && opt.subj);
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">도구</div><h2>${esc(title)}</h2></div>
@@ -717,6 +750,57 @@
       <h4 style="font-size:14px;margin:18px 0 8px">북마크한 강의</h4>
       ${state.mark.size ? ALL_LEC.filter(l => state.mark.has(l.id)).map(l => `<button class="post" data-lect="${l.id}"><span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span></button>`).join('') : '<div class="empty">아직 없습니다. 플레이어에서 북마크할 수 있습니다.</div>'}`;
   }
+
+  /* [pickle-hanbyeol] 암기 가림막 · 오답 노트 */
+  const maskState = { subj: ORDER[0], i: 0 };
+  function toolMask(subj) {
+    const s = subj && PRO_SUB[subj] ? subj : ORDER[0];
+    maskState.subj = s; maskState.i = 0;
+    const cards = (PRO_SUB[s] || {}).cards || [];
+    const c = cards[0];
+    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip" data-mask-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="mask-card" id="maskCard" role="button" tabindex="0" aria-label="눌러서 답 확인">
+        <span class="chip">${esc(s)} · <b id="maskPos">1</b>/${cards.length}</span>
+        <div class="mq" id="maskQ">${c ? esc(c.q) : '카드가 없습니다'}</div>
+        <div class="ans" id="maskA">${c ? esc(c.a) : ''}</div>
+        <div class="small muted" id="maskTip">답이 흐려져 있습니다. 먼저 떠올린 뒤 눌러 확인하세요.</div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
+        <button class="btn btn-sm" data-mask="prev">←</button>
+        <button class="btn btn-sm btn-pri" data-mask="flip">답 보기</button>
+        <button class="btn btn-sm" data-mask="next">→</button></div>`;
+  }
+  function maskPaint() {
+    const cards = (PRO_SUB[maskState.subj] || {}).cards || [];
+    const c = cards[maskState.i]; if (!c) return;
+    const q = $('#maskQ'), a = $('#maskA'), pos = $('#maskPos'), card = $('#maskCard');
+    if (q) q.textContent = c.q;
+    if (a) a.textContent = c.a + (c.f ? ' · ' + c.f : '');
+    if (pos) pos.textContent = String(maskState.i + 1);
+    if (card) card.classList.remove('on');
+  }
+  function toolWrong() {
+    const arr = store.get('wrong', []);
+    if (!arr.length) return '<div class="empty">아직 틀린 문항이 없습니다. 랜덤 퀴즈를 먼저 풀어 보세요.</div><div style="margin-top:12px"><button class="btn btn-sm" data-tool="quiz">퀴즈 풀기</button></div>';
+    return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="small muted">${arr.length}문항 저장됨</span>
+      <button class="btn btn-sm" data-wrong-clear="1">모두 지우기</button></div>` +
+      arr.map((w, i) => `<div class="qcard"><div class="qtag"><span class="chip">${esc(w.subj || '')}</span><span class="badge">${esc(w.at || '')}</span></div>
+        <div class="qq">${esc(w.q)}</div>
+        <div class="small" style="margin-top:8px"><b>내 답</b> ${esc(Array.isArray(w.opts) && w.opts.length ? (w.opts[w.pick] || '') : w.pick)}</div>
+        <div class="small" style="margin-top:3px"><b>정답</b> ${esc(Array.isArray(w.opts) && w.opts.length ? (w.opts[w.a] || '') : w.a)}</div>
+        <div class="why" style="margin-top:8px">${esc(w.why || '')}</div>
+        <button class="btn btn-sm" data-wrong-del="${i}" style="margin-top:10px">이 문항 지우기</button></div>`).join('');
+  }
+  function pushWrong(id, pick) {
+    let q = null, subj = '';
+    for (const s of ORDER) { const x = ((PRO_SUB[s] || {}).quiz || []).find(y => y.id === id); if (x) { q = x; subj = s; break; } }
+    if (!q) return;
+    const arr = store.get('wrong', []);
+    if (arr.some(w => w.id === id)) return;
+    arr.unshift({ id, subj, q: q.q, opts: q.opts || [], a: q.a, pick, why: q.why || '', at: new Date().toISOString().slice(0, 10) });
+    store.set('wrong', arr.slice(0, 60));
+  }
+
   function toolFocus(subj) {
     const s = subj && S[subj] ? subj : ORDER[0];
     return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-focus-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
@@ -865,6 +949,7 @@
         if (Number(b.getAttribute('data-opt')) === a) b.classList.add('right');
         else if (b === opt) b.classList.add('wrong');
       });
+      if (pick !== a) pushWrong(qi, pick);
       const why = $('.why', card); if (why) why.hidden = false;
       return;
     }
@@ -873,6 +958,7 @@
       const card = ox.closest('.qcard'); if (card.dataset.done) return; card.dataset.done = '1';
       const a = String(ox.getAttribute('data-a')); const pick = ox.getAttribute('data-ox');
       $$('[data-ox]', card).forEach(b => { if (b.getAttribute('data-ox') === a) b.classList.add('right'); else if (b === ox) b.classList.add('wrong'); });
+      if (pick !== a) pushWrong(ox.getAttribute('data-qi'), pick === '1' ? 'O' : 'X');
       const why = $('.why', card); if (why) why.hidden = false; return;
     }
     const sc = closest('[data-short-check]');
@@ -885,6 +971,7 @@
       const v = inp.value.replace(/\s/g, '').toLowerCase();
       const ok = ans.some(x => { const y = String(x).replace(/\s/g, '').toLowerCase(); return y && (v === y || v.includes(y)); });
       inp.style.borderColor = ok ? 'var(--ok)' : 'var(--line)';
+      if (!ok) pushWrong(id, inp.value.trim());
       if (why) why.hidden = false;
       return;
     }
@@ -902,6 +989,13 @@
       if (el) { navigator.clipboard.writeText(el.textContent).then(() => { copy.textContent = '복사됨 ✓'; setTimeout(() => copy.textContent = '전문 복사', 1500); }).catch(() => { }); }
       return;
     }
+    const ex = closest('[data-expand]');
+    if (ex) {
+      const id = ex.getAttribute('data-expand'); const t = T[id]; if (!t) return;
+      const host = $('#rfr-' + id);
+      if (host) { host.innerHTML = parasHTML(String(t.body || '').slice(5200)); host.hidden = false; }
+      ex.remove(); return;
+    }
     const es = closest('[data-essay]');
     if (es) { const n = $('#es-' + es.getAttribute('data-essay')); if (n) n.hidden = !n.hidden; return; }
 
@@ -916,6 +1010,20 @@
     }
     const fs = closest('[data-flash-subj]');
     if (fs) { flashState.subj = fs.getAttribute('data-flash-subj'); flashState.i = 0; openSheet(toolSheet('flash', { subj: flashState.subj })); return; }
+    const mc = closest('[data-mask]');
+    if (mc) {
+      const a = mc.getAttribute('data-mask');
+      const cards = (PRO_SUB[maskState.subj] || {}).cards || [];
+      if (a === 'flip') $('#maskCard').classList.toggle('on');
+      else { maskState.i = (maskState.i + (a === 'next' ? 1 : -1) + cards.length) % cards.length; maskPaint(); }
+      return;
+    }
+    if (closest('#maskCard')) { $('#maskCard').classList.toggle('on'); return; }
+    const ms = closest('[data-mask-subj]');
+    if (ms) { maskState.subj = ms.getAttribute('data-mask-subj'); maskState.i = 0; openSheet(toolSheet('mask', { subj: maskState.subj })); return; }
+    const wd = closest('[data-wrong-del]');
+    if (wd) { const arr = store.get('wrong', []); arr.splice(Number(wd.getAttribute('data-wrong-del')), 1); store.set('wrong', arr); $('#toolBody').innerHTML = toolWrong(); return; }
+    if (closest('[data-wrong-clear]')) { store.set('wrong', []); $('#toolBody').innerHTML = toolWrong(); return; }
     const fcs = closest('[data-focus-subj]');
     if (fcs) { const s = fcs.getAttribute('data-focus-subj'); $('#toolBody').innerHTML = toolFocus(s); return; }
     // timer buttons
