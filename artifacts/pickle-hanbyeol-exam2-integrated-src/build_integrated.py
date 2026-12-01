@@ -12,7 +12,9 @@ SRC = os.path.join(ROOT, 'src')
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 OUTS = [
     os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-pro.html'),
+    os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html'),
     os.path.join(REPO, 'exports', 'exam2-6subjects-integrated-pro.html'),
+    os.path.join(REPO, 'exports', 'exam2-6subjects-final.html'),
 ]
 ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ']
 

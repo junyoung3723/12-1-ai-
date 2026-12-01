@@ -8,9 +8,12 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
-HTML = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-pro.html')
+DEFAULT_HTML = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-pro.html')
+# 검증 대상: 인자로 받은 파일(최종 배포본 재검증용) 또는 기본 빌드본
+HTML = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else DEFAULT_HTML
 SHOTS = os.path.join(REPO, 'exports', 'integrated-shots')
 SHOTS_EXTRA = os.path.join(SHOTS, 'extra')
+SHOTS_FINAL = os.path.join(REPO, 'exports', 'final-shots')
 
 CONTRAST_JS = r"""
 () => {
@@ -100,8 +103,9 @@ async def test_feature(page, feats, name, fn):
 async def run():
     os.makedirs(SHOTS, exist_ok=True)
     os.makedirs(SHOTS_EXTRA, exist_ok=True)
-    report = {'at': '', 'consoleErrors': 0, 'overflow': 0, 'contrastDark': 0, 'contrastLight': 0,
-              'features': [], 'views': {}, 'shots': []}
+    os.makedirs(SHOTS_FINAL, exist_ok=True)
+    report = {'at': '', 'html': os.path.relpath(HTML, REPO), 'consoleErrors': 0, 'overflow': 0, 'contrastDark': 0, 'contrastLight': 0,
+              'features': [], 'views': {}, 'shots': [], 'finalShots': []}
     console, pageerrors = [], []
 
     async with async_playwright() as p:
@@ -124,6 +128,8 @@ async def run():
             if w == 390:
                 await page.screenshot(path=os.path.join(SHOTS, '01-home-390.png'))
                 report['shots'].append('01-home-390.png')
+                await page.screenshot(path=os.path.join(SHOTS_FINAL, 'home-390.png'))
+                report['finalShots'].append('home-390.png')
 
             # ① 타이머
             async def f1():
@@ -371,11 +377,34 @@ async def run():
                 return (h > 500, f"iframe 본문 {h}자 · 제목 '{title[:30]}'")
             await test_feature(page, feats, '⑪ 기존 학습앱 열람(iframe)', f11)
 
+            # ⑫ 이슈 #13 확정 데이터 보강(공식·함정) 블록
+            async def f12():
+                await page.click('.tab[data-v="subject"]'); await page.wait_for_timeout(350)
+                info = await page.evaluate("""() => {
+                    const d = [...document.querySelectorAll('#subjects details.foc.deep')];
+                    return { n: d.length, items: d.reduce((a, x) => a + x.querySelectorAll('li').length, 0),
+                             traps: d.reduce((a, x) => a + x.querySelectorAll('.fnote li').length, 0),
+                             first: (d[0] || {textContent: ''}).textContent.replace(/\\s+/g, ' ').slice(0, 70) };
+                }""")
+                v['deep'] = info
+                return (info['n'] == 5 and info['items'] >= 18 and info['traps'] >= 2,
+                        f"보강 블록 {info['n']}과목 · 항목 {info['items']}개(함정 {info['traps']}) · {info['first'][:40]}")
+            await test_feature(page, feats, '⑫ 이슈 #13 확정 데이터 보강', f12)
+
             # 탭별 넘침·대비
             for tab, key in [('matrix', 'matrix'), ('subject', 'subject'), ('exam', 'exam'), ('info', 'info')]:
                 await page.click(f'.tab[data-v="{tab}"]'); await page.wait_for_timeout(300)
                 v['overflow_' + key] = await page.evaluate(OVERFLOW_JS)
                 v['contrast_' + key] = await page.evaluate(CONTRAST_JS)
+                if tab == 'subject' and w == 390:
+                    await page.evaluate("""() => {
+                        document.getElementById('toast').classList.remove('on');
+                        const d = document.querySelector('#subjects details.foc.deep');
+                        if (d) { d.open = true; d.scrollIntoView({block: 'center'}); }
+                    }""")
+                    await page.wait_for_timeout(450)
+                    await page.screenshot(path=os.path.join(SHOTS_FINAL, 'study-390.png'))
+                    report['finalShots'].append('study-390.png')
             # 라이트 테마
             await page.click('.tab[data-v="home"]'); await page.wait_for_timeout(200)
             await page.click('#themeBtn'); await page.wait_for_timeout(400)
@@ -414,12 +443,13 @@ async def run():
     ovf = {k: vv[k] for k, vv in report['views'].items() for k in vv if k.startswith('overflow')}
     report['overflow'] = max([max(0, o['doc'] - o['vw']) for o in ovf.values()] or [0])
     report['overflowDetail'] = {f'{k}:{kk}': o for k, vv in report['views'].items() for kk, o in vv.items() if kk.startswith('overflow')}
-    report['at'] = '2026-12-01 ' + __import__('datetime').datetime.now().strftime('%H:%M')
-    json.dump(report, open(os.path.join(ROOT, 'verify-report.json'), 'w'), ensure_ascii=False, indent=1)
+    report['at'] = __import__('datetime').datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z')
+    if HTML == DEFAULT_HTML:
+        json.dump(report, open(os.path.join(ROOT, 'verify-report.json'), 'w'), ensure_ascii=False, indent=1)
 
     passed = (report['consoleErrors'] == 0 and not pageerrors and report['overflow'] <= 1
               and not fails and all(f['ok'] for f in allf))
-    print(json.dumps({'consoleErrors': report['consoleErrors'], 'pageerrors': pageerrors[:3],
+    print(json.dumps({'html': os.path.relpath(HTML, REPO), 'consoleErrors': report['consoleErrors'], 'pageerrors': pageerrors[:3],
                       'overflow': report['overflow'], 'contrastDark': report['contrastDark'],
                       'contrastLight': report['contrastLight'], 'contrastFails': list(fails)[:4],
                       'features': [(f['name'], f['ok'], f['note']) for f in allf][:14]}, ensure_ascii=False, indent=1))

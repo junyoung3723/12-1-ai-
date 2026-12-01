@@ -223,6 +223,7 @@ function renderSubjects() {
           <b data-pct="${name}">${st ? st.pct : 0}%</b></div>
         <div class="scope">${s.scope}${last ? `<span class="last">마지막 수업 기록 · ${shortD(last.d)}${last.p ? ' ' + last.p + '교시' : ' (교시 밖)'} · ${esc(last.t)}</span>` : ''}</div>
         ${s.focus ? `<details class="foc"><summary>시험범위 출제 포인트 <i>${s.fcount}</i></summary><ul>${s.focus.map(f => '<li>' + f + '</li>').join('')}</ul>${s.fnote ? `<div class="fnote">${fnoteClean(s.fnote)}</div>` : ''}</details>` : ''}
+        ${s.deep ? `<details class="foc deep"><summary>이슈 #13 확정 데이터 보강 <i>${s.deep.points.length + (s.deep.traps || []).length}</i></summary><ul>${s.deep.points.map(p => '<li>' + p + '</li>').join('')}</ul>${(s.deep.traps || []).length ? `<div class="fnote"><b>함정 포인트</b><ul>${s.deep.traps.map(t => '<li>' + t + '</li>').join('')}</ul></div>` : ''}${s.deep.src ? `<div class="fnote">${fnoteClean(s.deep.src)}</div>` : ''}</details>` : ''}
         ${s.plan ? `<div class="uch"><span>${s.plan}</span></div>` : ''}
         <div class="concept">
           <div class="ct">핵심 개념 ${deck.length}장 · 눌러서 상세 카드</div>
