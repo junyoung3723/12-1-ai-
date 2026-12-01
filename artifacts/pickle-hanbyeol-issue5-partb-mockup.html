@@ -202,7 +202,7 @@ const lastRec=(name)=>{const rs=DATA.records.filter(r=>r.s===name); return rs.le
   let h=bar+'<div class="e3body"><h2>시험 직전 3일 — 이 순서로 보세요</h2><div class="sub">기록이 끝난 12/01부터 12/07 첫 시험까지 6일 · 과목을 누르면 범위와 마지막 수업 기록으로 이동</div>';
   days.forEach(([label,iso,subs])=>{
     const d=Math.round((parse(iso)-parse('2026-12-01'))/86400000);
-    h+='<div class="e3day"><div class="row"><span class="dd">'+label+'</span><span class="cd">D-'+(6+d)+'</span></div><div class="e3sub">';
+    h+='<div class="e3day"><div class="row"><span class="dd">'+label+'</span><span class="cd">D-'+d+'</span></div><div class="e3sub">';
     subs.forEach(([name,slot])=>{
       const c=(SUBJ[name]||{}).color||'#475569';
       h+='<button style="background:'+c+'" data-subj="'+name+'">'+name+'<small>'+slot+'</small></button>';
