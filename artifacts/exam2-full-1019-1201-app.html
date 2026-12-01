@@ -8,6 +8,7 @@
 :root{
   --bg:#f5f6f8; --card:#ffffff; --line:#e4e7ec; --txt:#14181f; --sub:#6b7280; --faint:#9aa3af;
   --empty:#dfe3e8; --timetable:#eef1f5; --accent:#111827;
+  --tt-line:#75849a; --tt-txt:#475569; --empty-line:#8494a4; --empty-hatch:#dde3ea;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
@@ -23,7 +24,7 @@ h1{font-size:15px;margin:0;font-weight:800;letter-spacing:-.2px;line-height:1.35
 .tabs{display:flex;gap:4px;margin-top:9px;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;border:0;background:transparent;color:var(--sub);font-size:13px;font-weight:700;
-  padding:9px 12px 11px;border-bottom:2.5px solid transparent;font-family:inherit}
+  padding:10px 12px;min-height:44px;border-bottom:2.5px solid transparent;font-family:inherit}
 .tab.on{color:var(--txt);border-bottom-color:var(--txt)}
 main{padding:12px 12px 0}
 .view{display:none}
@@ -31,10 +32,13 @@ main{padding:12px 12px 0}
 
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--sub);margin:2px 2px 12px;align-items:center}
 .lg{display:flex;align-items:center;gap:5px}
+.legend.inline{font-size:10px;gap:7px;margin:0 2px 8px;color:var(--faint)}
+.legend.inline .sw{width:10px;height:10px;border-radius:3px}
 .sw{width:13px;height:13px;border-radius:4px;display:inline-block}
-.sw.data{background:#2563eb}
-.sw.tt{background:var(--timetable);border:1px solid #d7dce3}
-.sw.none{background:#fff;border:1.5px dashed var(--empty)}
+.sw.data{background:#1d4ed8}
+.sw.tt{background:#fff;border:1px solid var(--tt-line)}
+.sw.none{background:#fff;border:1.5px dashed var(--empty-line);
+  background-image:repeating-linear-gradient(45deg,var(--empty-hatch) 0 1.5px,transparent 1.5px 6px)}
 
 .week{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 10px 8px;margin-bottom:12px;
   box-shadow:0 1px 2px rgba(16,24,40,.04)}
@@ -45,17 +49,23 @@ main{padding:12px 12px 0}
 .gh{font-size:10.5px;color:var(--sub);text-align:center;font-weight:700;padding-bottom:2px;line-height:1.25}
 .gh b{display:block;font-size:11.5px;color:var(--txt);font-weight:800}
 .ph{font-size:10px;color:var(--faint);text-align:center;display:flex;align-items:center;justify-content:center}
-.cell{position:relative;min-height:40px;border-radius:9px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;font-size:11px;font-weight:800;cursor:pointer;
+.cell{position:relative;min-height:44px;border-radius:9px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-size:11.5px;font-weight:800;cursor:pointer;
   padding:3px 1px;line-height:1.15;transition:transform .08s}
 .cell:active{transform:scale(.95)}
 .cell.d{color:#fff;box-shadow:0 1px 3px rgba(16,24,40,.18)}
-.cell.tt{background:var(--timetable);color:#8f98a5;font-weight:700}
-.cell.none{background:#fff;border:1.5px dashed var(--empty);cursor:default}
-.cell.ev{background:#fff7ed;color:#b45309;border:1.5px solid #fed7aa;font-size:10px}
+.cell.tt{background:#fff;border:1px solid var(--tt-line);color:var(--tt-txt);font-weight:700}
+.cell.none{background:#fff;border:1.5px dashed var(--empty-line);cursor:default;
+  background-image:repeating-linear-gradient(45deg,var(--empty-hatch) 0 1.5px,transparent 1.5px 7px)}
+.cell.ev{background:#fff7ed;color:#92400e;border:1.5px solid #f0b678;font-size:10px}
 .cell .cnt{position:absolute;top:2px;right:3px;background:rgba(255,255,255,.9);color:#111827;
-  border-radius:999px;font-size:9px;font-weight:800;padding:0 3.5px;min-width:13px;text-align:center}
-.cell .tag{font-size:8px;font-weight:700;opacity:.85;letter-spacing:-.3px}
+  border-radius:999px;font-size:10px;font-weight:800;padding:0 4px;min-width:15px;line-height:13px;text-align:center}
+/* 옆반 · 교시 확인 필요 · 방과후 표시: 8px 글자 대신 모양 + 짧은 글자 */
+.cell .mk{position:absolute;left:3px;bottom:3px;width:0;height:0;border-style:solid;
+  border-width:0 0 9px 9px;border-color:transparent transparent rgba(255,255,255,.95) transparent}
+.cell .mk.check{width:8px;height:8px;border:2px solid rgba(255,255,255,.95);border-radius:50%;
+  border-style:solid;background:transparent}
+.cell .mk.tx{width:auto;height:auto;border:0;font-size:9px;line-height:1;font-weight:900;opacity:.95}
 .wev{display:flex;gap:6px;margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;color:var(--sub);flex-wrap:wrap}
 .wev i{font-style:normal;background:#f3f4f6;border-radius:6px;padding:2px 6px;color:#4b5563}
 .wev i.hot{background:#fef2f2;color:#b91c1c}
@@ -63,8 +73,11 @@ main{padding:12px 12px 0}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;
-  font-size:12px;font-weight:700;color:#4b5563;font-family:inherit}
+  font-size:12px;font-weight:700;color:#4b5563;font-family:inherit;
+  display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:8px 11px}
+.chip .dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
 .chip.on{background:#111827;color:#fff;border-color:#111827}
+.chip.on .dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
 
 .logic{font-size:11.5px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:12px;
   padding:10px 12px;line-height:1.65;margin-bottom:12px}
@@ -73,13 +86,16 @@ main{padding:12px 12px 0}
 .scard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px;position:relative;overflow:hidden}
 .scard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#999)}
 .scard h3{margin:0 0 3px;font-size:14.5px;display:flex;align-items:center;gap:7px}
+.scard h3 .dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex:0 0 auto}
+.scard.flash{box-shadow:0 0 0 3px rgba(17,24,39,.16);transition:box-shadow .2s}
 .scard .exam{font-size:11px;color:var(--sub);margin-bottom:8px}
 .scard .scope{font-size:12px;line-height:1.6;background:#f8f9fb;border-radius:9px;padding:8px 10px;margin-bottom:9px;color:#374151}
+.scard .scope .last{display:block;margin-top:6px;padding-top:6px;border-top:1px dashed #dfe3e8;font-size:11px;color:#5b6673}
 .uch{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
 .uch span{font-size:10.5px;background:#f3f4f6;border-radius:6px;padding:3px 7px;color:#4b5563}
 .recs{display:flex;flex-wrap:wrap;gap:5px}
 .recs button{border:1px solid var(--line);background:#fff;border-radius:7px;font-size:10.5px;padding:4px 7px;
-  color:#374151;font-family:inherit;font-weight:700}
+  color:#374151;font-family:inherit;font-weight:700;min-height:40px;display:inline-flex;align-items:center;gap:2px}
 .recs button i{font-style:normal;color:var(--faint);font-weight:600}
 
 .examcard{background:#111827;color:#fff;border-radius:16px;padding:16px 16px 14px;margin-bottom:12px}
@@ -101,6 +117,28 @@ main{padding:12px 12px 0}
 .mini{font-size:11px;color:var(--faint);text-align:center;margin:18px 0 8px;line-height:1.6}
 
 /* bottom sheet */
+/* ===== 시험 직전 3일 (Part B ④) ===== */
+.e3{background:#111827;color:#fff;border-radius:14px;margin-bottom:12px;overflow:hidden}
+.e3bar{display:flex;align-items:center;gap:8px;padding:0 12px;min-height:48px;cursor:pointer;width:100%;
+  background:transparent;border:0;color:#fff;font-family:inherit;text-align:left}
+.e3bar .lb{font-size:11px;font-weight:900;background:#b91c1c;border-radius:6px;padding:2px 6px;flex:0 0 auto}
+.e3bar .t{font-size:12px;font-weight:800;flex:1 1 auto;line-height:1.3}
+.e3bar .chev{font-size:11px;opacity:.7;transition:transform .2s}
+.e3.open .e3bar .chev{transform:rotate(180deg)}
+.e3body{display:none;padding:0 13px 11px}
+.e3.open .e3body{display:block}
+.e3 h2{margin:0 0 2px;font-size:13px;font-weight:900;letter-spacing:-.2px}
+.e3 .sub{font-size:11px;opacity:.75;margin-bottom:10px}
+.e3day{border-top:1px solid rgba(255,255,255,.16);padding:9px 0 3px}
+.e3day .row{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.e3day .dd{font-size:10.5px;font-weight:900;background:rgba(255,255,255,.14);border-radius:6px;padding:2px 6px}
+.e3day .cd{font-size:10.5px;opacity:.7}
+.e3sub{display:flex;gap:6px;flex-wrap:wrap}
+.e3sub button{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:9px;padding:0 10px;
+  min-height:44px;font-family:inherit;font-size:12px;font-weight:800;color:#fff;cursor:pointer}
+.e3sub button small{font-weight:700;opacity:.85;font-size:10.5px}
+.e3 .tip{font-size:10.5px;opacity:.68;margin-top:8px;line-height:1.5}
+
 #bd{position:fixed;inset:0;background:rgba(15,23,42,.45);opacity:0;pointer-events:none;transition:.18s;z-index:50}
 #bd.on{opacity:1;pointer-events:auto}
 #sh{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-radius:18px 18px 0 0;
@@ -110,7 +148,7 @@ main{padding:12px 12px 0}
 .shh{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .shh .dt{font-size:11.5px;color:var(--sub);font-weight:700}
 .shh .st{font-size:18px;font-weight:900;letter-spacing:-.4px;margin-top:1px}
-.shh button{border:0;background:#f3f4f6;border-radius:999px;width:30px;height:30px;font-size:15px;color:#4b5563;font-family:inherit}
+.shh button{border:0;background:#f3f4f6;border-radius:999px;width:44px;height:44px;font-size:16px;color:#4b5563;font-family:inherit}
 .shb{padding:12px 16px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .rc{border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px}
 .rc .rh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
@@ -127,7 +165,7 @@ footer{padding:6px 0 26px;text-align:center;font-size:10.5px;color:var(--faint);
 @media(min-width:640px){
   main{max-width:760px;margin:0 auto}
   header{max-width:760px;margin:0 auto;border-radius:0}
-  .cell{min-height:46px;font-size:12px}
+  .cell{min-height:48px;font-size:12px}
   #sh{left:50%;right:auto;transform:translate(-50%,102%);width:min(640px,100%);border-radius:18px 18px 0 0}
   #sh.on{transform:translate(-50%,0)}
 }
@@ -150,6 +188,7 @@ footer{padding:6px 0 26px;text-align:center;font-size:10.5px;color:var(--faint);
 </header>
 <main>
   <section class="view on" id="v-matrix">
+    <div class="e3" id="e3"></div>
     <div class="legend">
       <span class="lg"><i class="sw data"></i>자료 있음</span>
       <span class="lg"><i class="sw tt"></i>수업만·자료 없음</span>
@@ -158,8 +197,9 @@ footer{padding:6px 0 26px;text-align:center;font-size:10.5px;color:var(--faint);
     <div class="chips" id="chips"></div>
     <div id="weeks"></div>
     <div class="logic">
-      <b>읽는 법</b> — 색이 칠해진 칸은 그 교시에 실제 <b>수업 기록(녹음 전사·공책 필기·정리본)</b>이 있는 칸입니다. 눌러서 단원·핵심 내용을 보세요.
-      연한 회색 칸은 <b>시간표상 수업은 있지만 기록이 없는</b> 교시, 점선 빈칸은 <b>수업 자체가 없는</b> 교시입니다.
+      <b>읽는 법</b> — 진한 색 칸은 그 교시에 실제 <b>수업 기록(녹음 전사·공책 필기·정리본)</b>이 있는 칸입니다. 눌러서 단원·핵심 내용을 보세요.
+      <b>흰 바탕 + 회색 실선 + 과목 글자</b>는 <b>시간표상 수업은 있지만 기록이 없는</b> 교시, <b>점선 + 사선 무늬</b>는 <b>수업 자체가 없는</b> 교시입니다.
+      왼쪽 아래 흰 <b>삼각형</b>은 옆반·보충 자료, 흰 <b>빈 원</b>은 라벨이 시간표와 어긋난 기록(교시 확인 필요), <b>방·보</b> 글자는 방과후·보충 기록입니다.
     </div>
   </section>
   <section class="view" id="v-subject"><div id="subjects"></div></section>
@@ -181,7 +221,7 @@ footer{padding:6px 0 26px;text-align:center;font-size:10.5px;color:var(--faint);
 </div>
 
 <script>
-const DATA = {"start":"2026-10-19","end":"2026-12-01","subjects":{"물리학Ⅰ":{"short":"물","color":"#2563eb","exam":"12/07(월) 2교시","scope":"2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)"},"정치":{"short":"정","color":"#7c3aed","exam":"12/08(화) 2교시","scope":"Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 단원은 시험 제외 — 수업 중 교사 확인)"},"영어Ⅱ":{"short":"영","color":"#0891b2","exam":"12/08(화) 3교시","scope":"Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)"},"스포츠과학":{"short":"스","color":"#16a34a","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·실기 중심)"},"독서와작문":{"short":"독","color":"#d97706","exam":"12/07(월) 1교시","scope":"4·5·6단원 (134~221쪽) + 학습지"},"음악감상과비평":{"short":"음","color":"#db2777","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·실기 중심)"},"인간과심리":{"short":"인","color":"#c026d3","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·발표 중심)"},"생명과학":{"short":"생","color":"#059669","exam":"12/09(수) 1교시","scope":"교과서 120~199쪽"},"미적분Ⅰ":{"short":"미","color":"#dc2626","exam":"12/09(수) 2교시","scope":"Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)"},"지구과학":{"short":"지","color":"#0d9488","exam":"12/07(월) 2교시(선택)","scope":"교과서 103~219쪽 (태인고 공지 PDF)"},"법과사회":{"short":"법","color":"#4f46e5","exam":"12/08(화) 2교시(선택)","scope":"2-3 형법과 형사절차(69쪽) ~ 3-1 청소년의 근로 보호(109쪽)"},"진로활동":{"short":"진","color":"#64748b","exam":"-","scope":"창의적 체험활동"}},"template":{"0":["물리학Ⅰ","물리학Ⅰ","정치","물리학Ⅰ","영어Ⅱ","스포츠과학","독서와작문"],"1":["미적분Ⅰ","정치","독서와작문","영어Ⅱ","인간과심리","생명과학","미적분Ⅰ"],"2":["미적분Ⅰ","생명과학","영어Ⅱ","인간과심리",null,null,null],"3":["정치","음악감상과비평","음악감상과비평","독서와작문","인간과심리","생명과학","미적분Ⅰ"],"4":["스포츠과학","음악감상과비평","독서와작문","영어Ⅱ","독서와작문",null,null]},"events":{"2026-10-20":{"kind":"exam","label":"1~3교시 전국연합학력평가 (수업은 정상 진행)"},"2026-10-29":{"kind":"event","label":"1~3교시 진로체험 — 이 날 교과 차시 0으로 기록됨","blank":[4,5,6,7],"override":{"1":"진로활동","2":"진로활동","3":"진로활동"}},"2026-10-30":{"kind":"event","label":"체육행사 — 교과 수업 없음(차시 0)","all_blank":true},"2026-11-07":{"kind":"weekend","label":"토요 독서캠프·작가 강연(『여름의 귤』) — 11:10·15:06 녹음"},"2026-11-18":{"kind":"note","label":"4교시 인간과 심리 전사본은 접수되지 않음(칸 비움)"},"2026-11-19":{"kind":"note","label":"대학수학능력시험일 — 2학년 수업은 정상 편성"},"2026-11-20":{"kind":"note","label":"국어 수행평가 3교시→5교시 이동 (1영어 2음악 4스포츠 5독서)","override":{"1":"영어Ⅱ","2":"음악감상과비평","3":null,"4":"스포츠과학","5":"독서와작문"}},"2026-11-24":{"kind":"note","label":"5교시 인간과 심리 — 학급 발표(다른 학생 5명)"},"2026-11-26":{"kind":"note","label":"5교시 인간과 심리 — 본인 발표"},"2026-11-30":{"kind":"exam","label":"2차고사 공식 시험범위표 확인 · 물리학Ⅰ 수행평가 점수 제출 마감"},"2026-12-01":{"kind":"today","label":"오늘"}},"records":[{"d":"2026-10-19","p":2,"s":"지구과학","tag":"옆반","t":"별의 광도계급·H-R도 수업 녹음","k":["옆반(1반 계열) 지구과학 수업을 녹음해 전사본으로 보관","정리본은 아직 별도 산출물로 만들지 않음"],"src":"수업 녹음 전사"},{"d":"2026-10-19","p":3,"s":"법과사회","tag":"옆반","t":"10월 19일 법과 사회 수업 정리","k":["형법·형사절차 단원 초입 수업","7개 영역(핵심·용어·비교·시험포인트) 형식 정리본으로 이관"],"src":"수업 정리본"},{"d":"2026-10-21","p":1,"s":"물리학Ⅰ","tag":"교시 확인 필요","t":"반도체와 특수 상대성 이론","k":["전사 약 15,500자","반도체(에너지띠·pn접합)와 특수 상대성 개념 복습","수요일 1교시 정규 과목은 미적분Ⅰ → 옆반·보충 수업 여부 확인 필요"],"src":"수업 녹음 전사"},{"d":"2026-10-22","p":5,"s":"인간과심리","tag":"","t":"형태주의(게슈탈트) 심리학","k":["게슈탈트 심리학의 배경과 전체성 원리","전사 약 1,760자 (짧은 수업)"],"src":"수업 녹음 전사"},{"d":"2026-10-22","p":0,"s":"법과사회","tag":"교시 미확인","t":"죄형법정주의의 파생 원칙·관습형법 금지","k":["전사 약 7,700자","법과 사회 Ⅰ-1 죄형법정주의 단원"],"src":"수업 녹음 전사"},{"d":"2026-10-28","p":2,"s":"생명과학","tag":"","t":"면역·효소 수업 + 생기부(세특) 작성 안내","k":["코로나19, 항생제, 과산화수소 카탈레이스 효소 실험","선천성 면역 개념","수업 뒤 생기부 세특 작성 안내"],"src":"수업 녹음 전사"},{"d":"2026-10-28","p":3,"s":"영어Ⅱ","tag":"","t":"투표 제도 지문 — FPTP·대안투표·콘도르세 + 병렬구조","k":["교과서 67쪽 지문","다수대표제·대안투표·콘도르세 방식의 장단점","병렬구조(parallelism) 문법"],"src":"수업 녹음 전사"},{"d":"2026-11-06","p":2,"s":"음악감상과비평","tag":"","t":"음악 창작 — 도수(음정) 진행과 리듬 만들기","k":["음정 도수 진행 규칙","리듬 창작·모션 실습 (09:04 녹음)"],"src":"수업 녹음 전사"},{"d":"2026-11-06","p":3,"s":"독서와작문","tag":"","t":"「악의 평범성」 — 아이히만과 아렌트","k":["한나 아렌트의 ‘악의 평범성’ 개념","아이히만 재판과 책임론","논술형 글쓰기 소재로 연결"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":1,"s":"물리학Ⅰ","tag":"","t":"빛의 스펙트럼과 에너지 준위","k":["연속 스펙트럼과 선 스펙트럼","에너지 준위·전자 전이"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":2,"s":"물리학Ⅰ","tag":"","t":"반도체 — pn접합·다이오드·정류","k":["순수 반도체·불순물 반도체(n형·p형)","pn접합과 순방향/역방향 바이어스","정류 작용과 다이오드"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":3,"s":"정치","tag":"","t":"의원내각제 vs 대통령제","k":["두 정부 형태의 권력 구조 비교","여대야소·여소야대, 레임덕","개헌 논의"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":5,"s":"영어Ⅱ","tag":"","t":"투표 제도 지문 — instead of / whichever / 병렬구조","k":["다수대표제·승인투표·STV 비교","instead of + 동명사, whichever 구문","병렬구조 문법"],"src":"수업 녹음 전사"},{"d":"2026-11-10","p":5,"s":"인간과심리","tag":"","t":"고전적 조건화","k":["파블로프 실험: 중성자극 → 조건자극","조건반응·일반화·소거","광고 사례 분석"],"src":"수업 녹음 전사(13:38)"},{"d":"2026-11-10","p":6,"s":"생명과학","tag":"","t":"혈액형 유전 — ABO식·Rh식","k":["ABO식 혈액형 판정(응집원·응집소)","Rh식 혈액형","가계도 유전 문제"],"src":"수업 녹음 전사(15:28)"},{"d":"2026-11-11","p":1,"s":"미적분Ⅰ","tag":"","t":"미적분 수업 정리 (도함수·정적분 계산)","k":["정리본 보관 — 세부 단원 표기는 없음","같은 날 4교시 이후 기록과 이어짐"],"src":"수업 정리본"},{"d":"2026-11-11","p":2,"s":"생명과학","tag":"","t":"생명의 유전 정보 — 대립유전자","k":["같은 유전자 자리에 대립유전자","동형접합·이형접합","공책 필기(11/11 수 2교시)로도 확인"],"src":"공책 필기 + 수업 기록"},{"d":"2026-11-11","p":3,"s":"영어Ⅱ","tag":"교시·과목 확인 필요","t":"「타자에 대한 상상력」 국어 수업 녹음","k":["녹음 라벨은 ‘3교시 국어’ — 수요일 3교시 정규 과목은 영어Ⅱ","옆반 국어 수업으로 추정"],"src":"수업 녹음 전사"},{"d":"2026-11-11","p":0,"s":"독서와작문","tag":"방과후","t":"「아홉 켤레 구두」 작품 해석","k":["방과후 독서와 작문 (16:53 녹음)","작품 해석과 주제"],"src":"수업 녹음 전사"},{"d":"2026-11-12","p":7,"s":"미적분Ⅰ","tag":"","t":"한계비용 함수로 총비용 함수 구하기","k":["한계비용 → 총비용 (적분)","‘적분 후 미분’ vs ‘미분 후 적분’","정적분 도입"],"src":"수업 녹음 전사"},{"d":"2026-11-12","p":0,"s":"생명과학","tag":"방과후","t":"유전자 풀과 창시자 효과","k":["유전자 풀 개념","창시자 효과·병목 효과"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":2,"s":"영어Ⅱ","tag":"","t":"단어 발음·철자 (52어휘)","k":["철자와 발음이 어긋나는 어휘 정리","숙어·함정 문제"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":3,"s":"독서와작문","tag":"","t":"3교시 독서와 작문 수업 녹음","k":["전사본 보관 — 세부 정리는 남아 있음"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":0,"s":"인간과심리","tag":"교시 미확인","t":"교복 선택권 토론","k":["교복 착용 의무와 선택권 논쟁","‘3교시’로 표기됐으나 금요일 정규 과목이 아님"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":0,"s":"정치","tag":"보충 · 교시 미확인","t":"정치 보충 — 대통령제와 2원집정부제","k":["대통령제 장단점, 여소야대","프랑스식 2원집정부제(동거정부)","우리나라 개헌사"],"src":"수업 녹음 전사"},{"d":"2026-11-16","p":1,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ① — 상대성 원리·광속 불변","k":["상대 속도 = v_B − v_A","마이컬슨·몰리 실험","두 가정: 상대성 원리 · 광속 불변 원리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":1,"s":"지구과학","tag":"옆반","t":"별의 분류 — 광도계급과 H-R도","k":["광도계급 1a~7, 태양은 G2V","H-R도: 가로 표면온도/분광형, 세로 광도/절대등급","절대등급이 작을수록 밝다 · 광도 100배 = 등급 5 차이"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":2,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ② — 빛시계와 시간 팽창","k":["빛시계 실험: 지면에서 빛 경로가 더 길어짐","Δt = γΔt₀, γ = 1/√(1−v²/c²)","복습 문제 3종"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":2,"s":"지구과학","tag":"옆반","t":"주계열성과 별의 진화","k":["정역학 평형(중력 ↔ 기체 압력)","수소 핵융합 PP 연쇄 / CNO 순환","태양급·대질량 별의 진화 경로"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":3,"s":"정치","tag":"","t":"국회 — 구성·권력분립·입법절차","k":["권력분립(몽테스키외)과 상호 견제","의원 임기 4년, 정원 300명(지역구 254+비례 46)","교섭단체 20인, 본회의 의결 정족수(재적 과반 출석+출석 과반 찬성)","교사 발언: NGO 단원은 이번 시험에 내지 않음"],"src":"수업 전사 + AI 정리 + 공책 필기"},{"d":"2026-11-16","p":3,"s":"법과사회","tag":"옆반","t":"범죄 성립 3단계·형사절차","k":["구성요건 해당 → 위법성(정당방위·긴급피난·정당행위) → 책임(심신상실 등)","선고유예·집행유예 구분","국회와 탄핵"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":4,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ③ — 고유 시간·길이 수축","k":["고유 시간: 두 사건이 같은 장소에서 일어난 관찰자","우주선 안 = 고유 시간, 지면 = 팽창된 시간","L = L₀/γ"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":4,"s":"지구과학","tag":"옆반","t":"은하 — 허블 분류·활동 은하·적색편이","k":["허블 분류(타원·나선·불규칙)","활동 은하(세이퍼트·퀘이사)","도플러 효과와 적색편이"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":5,"s":"영어Ⅱ","tag":"","t":"굿즈 제작 활동 안내·시상 규정","k":["늦은 제출 가산점 폐지 → 최대 −10점","12팀 중 6팀 시상","금요일 시간표 변경 안내"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":1,"s":"미적분Ⅰ","tag":"","t":"미적분의 기본정리와 정적분 계산","k":["미적분의 기본정리","정적분 계산 연습"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":2,"s":"정치","tag":"","t":"국회 구성·법률안 제정·헌법 개정","k":["국회의원 임기·국회 구성","법률안 제정 절차","재의결 정족수, 헌법 개정 절차"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":2,"s":"법과사회","tag":"옆반","t":"형사보상·상소·사법권 독립·헌재","k":["형사보상과 상소 제도","사법권 독립, 헌법재판소","청소년 근로 보호 도입"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":3,"s":"독서와작문","tag":"","t":"AI 그림 판별 실험 + 수필·일기 쓰기","k":["AI가 그린 그림 판별 실험","수필과 일기의 차이","자기 생각을 덧붙이는 쓰기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":3,"s":"미적분Ⅰ","tag":"옆반(1반)","t":"삼차함수 그래프와 정적분 넓이","k":["삼차함수 개형 그리기","정적분으로 넓이 구하기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":4,"s":"영어Ⅱ","tag":"","t":"가정법 should 생략·with 분사구문","k":["가정법에서 should 생략","with 분사구문","관계사 정리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":4,"s":"독서와작문","tag":"옆반","t":"「로봇의 도덕적 지위」·수필·일기","k":["로봇의 도덕적 지위 논제","수필과 일기 쓰기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":5,"s":"생명과학","tag":"옆반(1반)","t":"「가타카」·세포분열·자연선택","k":["영화 「가타카」와 유전공학","체세포분열·감수분열 비교","자연선택"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":6,"s":"생명과학","tag":"","t":"세포분열 비교·진화·유전자 빈도","k":["체세포분열 vs 감수분열","진화 요인","유전자 빈도 계산"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":7,"s":"미적분Ⅰ","tag":"","t":"정적분의 성질·구간 분할","k":["정적분 성질","구간 분할 계산"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":1,"s":"미적분Ⅰ","tag":"","t":"정적분의 활용 — 넓이","k":["절댓값 함수는 꺾이는 점에서 구간을 나눈다","2차함수 넓이는 그래프 개형으로","우함수는 2배, 기함수는 0(대칭 구간)"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":2,"s":"생명과학","tag":"","t":"진화 요인 · 생물의 분류 · 생명윤리","k":["유전자 풀과 진화 4요인(자연선택·돌연변이·유전적 부동·유전자 흐름)","병목 효과·창시자 효과","분류 8단계(종속과목강문계역)와 3역 6계, 학명","「가타카」·「프랑켄슈타인」과 생명공학 윤리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":3,"s":"영어Ⅱ","tag":"","t":"Lesson 4 — Create a Greener Tomorrow (e-waste)","k":["e-waste(전자 폐기물) 지문 독해","on one’s way to / the rest of","사역동사 have + 목적어 + p.p., 병렬구조","will be contributing to 미래진행"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":4,"s":"독서와작문","tag":"옆반(1반)","t":"「카메라와 워커」·「눈길」","k":["문학 작품 읽기(독서와 작문 5단원)","작품 해석"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-20","p":5,"s":"독서와작문","tag":"","t":"국어 수행평가 (3교시→5교시 이동)","k":["수행평가 피드백: 핵심 발화는 좋으나 자기 생각·설명 부족","미션 파서블 조별 점수 117점 계산"],"src":"수업 기록 + 점수판"},{"d":"2026-11-23","p":1,"s":"물리학Ⅰ","tag":"","t":"입자와 파동 — 파동의 기본량·전자기파","k":["교과서 138쪽~","매질, 마루·골·진폭·파장·주기·진동수","v = fλ, T·f = 1, E = hf","전자기파 7종과 가시광선"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-24","p":5,"s":"인간과심리","tag":"","t":"학급 발표 (다른 학생 5명)","k":["발표 주제·내용은 개인 정보라 옮기지 않음","본인 발표는 11/26(목) 5교시"],"src":"수업 기록"},{"d":"2026-11-26","p":5,"s":"인간과심리","tag":"","t":"본인 발표","k":["5교시 발표 진행","발표 자료(PPT 5종)는 별도 제작"],"src":"수업 기록"}],"unmapped":[{"d":"2026-11-02","s":"(과목 미확인)","t":"날짜 프로젝트만 존재","note":"그날 세션 묶음은 있으나 수업별 정리가 남아 있지 않음"},{"d":"2026-11-05","s":"(과목 미확인)","t":"날짜 프로젝트만 존재","note":"그날 세션 묶음은 있으나 수업별 정리가 남아 있지 않음"},{"d":"2026-11-12","s":"정치","t":"1교시 정치 전사본 미확인","note":"퍼플렉시티 기록에도 해당 전사본이 없음"},{"d":"2026-10-17","s":"생명과학","t":"토요일 6교시 생명과학(범위 밖)","note":"이 앱의 기간(10/19~) 이전 기록"}],"exam":[{"day":"12/07(월)","rows":[["1교시","09:10~10:00","독서와 작문"],["2교시","10:30~11:20","물리학Ⅰ 또는 지구과학"]]},{"day":"12/08(화)","rows":[["1교시","—","시험 없음"],["2교시","10:30~11:20","정치 또는 법과 사회"],["3교시","11:50~12:40","영어Ⅱ"]]},{"day":"12/09(수)","rows":[["1교시","09:10~10:00","생명과학"],["2교시","10:30~11:20","미적분Ⅰ"]]}],"units":{"물리학Ⅰ":["정전기 유도","전류·전압·저항","전류의 3가지 작용","축전기의 활용 ★범위 시작","자기장과 전류의 자기 작용","물질의 자성","전자기 유도·렌츠 법칙","전동기·발전기","에너지띠·반도체","파동(입자와 파동·전자기파)","특수 상대성(시간 팽창·길이 수축) ★범위 끝"],"정치":["정치의 의미","민주주의와 이념","국가의 기능","시민의 정치 참여","헌법의 의미·기본 원리","기본권과 제한·헌법재판소","권력분립","정부 형태 비교","국회(구성·3대 권한)","행정부·사법부"],"영어Ⅱ":["Lesson 3 Life is Sum of Choices","Lesson 4 Create a Greener Tomorrow (e-waste)","10월 모의고사(고2)","가정법 should 생략","분사구문","병렬구조·사역동사"],"독서와작문":["4단원 인문·예술 글 — 「로봇의 도덕적 지위」","「악의 평범성」 아이히만·아렌트","5단원 문학 — 「카메라와 워커」·「눈길」","6단원 쓰기 — 논설문·학습지","수필·일기 쓰기"],"생명과학":["세포분열(체세포 vs 감수)","유전의 기본(DNA→형질)","혈액형(ABO·Rh)","사람의 유전·멘델 법칙","진화 — 유전자 풀과 4요인","유전자 빈도 계산","생물의 분류 3역 6계","학명","생명공학과 생명윤리"],"미적분Ⅰ":["도함수와 접선","증가·감소 ★범위 시작","극대·극소","최대·최소","속도와 가속도","부정적분","정적분과 기본정리","정적분의 성질","절댓값과 넓이","우함수·기함수","정적분의 활용 ★범위 끝"],"지구과학":["연주시차와 거리","등급(밝기)","광도와 표면 온도","광도 계급","H-R도","정역학 평형·핵융합","태양의 표면과 활동","별의 진화","은하(허블 분류·활동 은하)","우주론·적색편이"],"법과사회":["형법의 의의·죄형법정주의 ★범위 시작","범죄의 성립 요건 3단계","형벌의 종류와 유예","형사절차","청소년의 근로 보호 ★범위 끝"]},"weekdays":["월","화","수","목","금","토","일"]};
+const DATA = {"start":"2026-10-19","end":"2026-12-01","subjects":{"물리학Ⅰ":{"short":"물","color":"#1d4ed8","exam":"12/07(월) 2교시","scope":"2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)"},"정치":{"short":"정","color":"#6d28d9","exam":"12/08(화) 2교시","scope":"Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 단원은 시험 제외 — 수업 중 교사 확인)"},"영어Ⅱ":{"short":"영","color":"#0e7490","exam":"12/08(화) 3교시","scope":"Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)"},"스포츠과학":{"short":"스","color":"#4d7c0f","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·실기 중심)"},"독서와작문":{"short":"독","color":"#b45309","exam":"12/07(월) 1교시","scope":"4·5·6단원 (134~221쪽) + 학습지"},"음악감상과비평":{"short":"음","color":"#9d174d","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·실기 중심)"},"인간과심리":{"short":"인","color":"#a21caf","exam":"지필 없음","scope":"지필 범위표에 없음 (수행·발표 중심)"},"생명과학":{"short":"생","color":"#15803d","exam":"12/09(수) 1교시","scope":"교과서 120~199쪽"},"미적분Ⅰ":{"short":"미","color":"#b91c1c","exam":"12/09(수) 2교시","scope":"Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)"},"지구과학":{"short":"지","color":"#0f766e","exam":"12/07(월) 2교시(선택)","scope":"교과서 103~219쪽 (태인고 공지 PDF)"},"법과사회":{"short":"법","color":"#3730a3","exam":"12/08(화) 2교시(선택)","scope":"2-3 형법과 형사절차(69쪽) ~ 3-1 청소년의 근로 보호(109쪽)"},"진로활동":{"short":"진","color":"#475569","exam":"-","scope":"창의적 체험활동"}},"template":{"0":["물리학Ⅰ","물리학Ⅰ","정치","물리학Ⅰ","영어Ⅱ","스포츠과학","독서와작문"],"1":["미적분Ⅰ","정치","독서와작문","영어Ⅱ","인간과심리","생명과학","미적분Ⅰ"],"2":["미적분Ⅰ","생명과학","영어Ⅱ","인간과심리",null,null,null],"3":["정치","음악감상과비평","음악감상과비평","독서와작문","인간과심리","생명과학","미적분Ⅰ"],"4":["스포츠과학","음악감상과비평","독서와작문","영어Ⅱ","독서와작문",null,null]},"events":{"2026-10-20":{"kind":"exam","label":"1~3교시 전국연합학력평가 (수업은 정상 진행)"},"2026-10-29":{"kind":"event","label":"1~3교시 진로체험 — 이 날 교과 차시 0으로 기록됨","blank":[4,5,6,7],"override":{"1":"진로활동","2":"진로활동","3":"진로활동"}},"2026-10-30":{"kind":"event","label":"체육행사 — 교과 수업 없음(차시 0)","all_blank":true},"2026-11-07":{"kind":"weekend","label":"토요 독서캠프·작가 강연(『여름의 귤』) — 11:10·15:06 녹음"},"2026-11-18":{"kind":"note","label":"4교시 인간과 심리 전사본은 접수되지 않음(칸 비움)"},"2026-11-19":{"kind":"note","label":"대학수학능력시험일 — 2학년 수업은 정상 편성"},"2026-11-20":{"kind":"note","label":"국어 수행평가 3교시→5교시 이동 (1영어 2음악 4스포츠 5독서)","override":{"1":"영어Ⅱ","2":"음악감상과비평","3":null,"4":"스포츠과학","5":"독서와작문"}},"2026-11-24":{"kind":"note","label":"5교시 인간과 심리 — 학급 발표(다른 학생 5명)"},"2026-11-26":{"kind":"note","label":"5교시 인간과 심리 — 본인 발표"},"2026-11-30":{"kind":"exam","label":"2차고사 공식 시험범위표 확인 · 물리학Ⅰ 수행평가 점수 제출 마감"},"2026-12-01":{"kind":"today","label":"오늘"}},"records":[{"d":"2026-10-19","p":2,"s":"지구과학","tag":"옆반","t":"별의 광도계급·H-R도 수업 녹음","k":["옆반(1반 계열) 지구과학 수업을 녹음해 전사본으로 보관","정리본은 아직 별도 산출물로 만들지 않음"],"src":"수업 녹음 전사"},{"d":"2026-10-19","p":3,"s":"법과사회","tag":"옆반","t":"10월 19일 법과 사회 수업 정리","k":["형법·형사절차 단원 초입 수업","7개 영역(핵심·용어·비교·시험포인트) 형식 정리본으로 이관"],"src":"수업 정리본"},{"d":"2026-10-21","p":1,"s":"물리학Ⅰ","tag":"교시 확인 필요","t":"반도체와 특수 상대성 이론","k":["전사 약 15,500자","반도체(에너지띠·pn접합)와 특수 상대성 개념 복습","수요일 1교시 정규 과목은 미적분Ⅰ → 옆반·보충 수업 여부 확인 필요"],"src":"수업 녹음 전사"},{"d":"2026-10-22","p":5,"s":"인간과심리","tag":"","t":"형태주의(게슈탈트) 심리학","k":["게슈탈트 심리학의 배경과 전체성 원리","전사 약 1,760자 (짧은 수업)"],"src":"수업 녹음 전사"},{"d":"2026-10-22","p":0,"s":"법과사회","tag":"교시 미확인","t":"죄형법정주의의 파생 원칙·관습형법 금지","k":["전사 약 7,700자","법과 사회 Ⅰ-1 죄형법정주의 단원"],"src":"수업 녹음 전사"},{"d":"2026-10-28","p":2,"s":"생명과학","tag":"","t":"면역·효소 수업 + 생기부(세특) 작성 안내","k":["코로나19, 항생제, 과산화수소 카탈레이스 효소 실험","선천성 면역 개념","수업 뒤 생기부 세특 작성 안내"],"src":"수업 녹음 전사"},{"d":"2026-10-28","p":3,"s":"영어Ⅱ","tag":"","t":"투표 제도 지문 — FPTP·대안투표·콘도르세 + 병렬구조","k":["교과서 67쪽 지문","다수대표제·대안투표·콘도르세 방식의 장단점","병렬구조(parallelism) 문법"],"src":"수업 녹음 전사"},{"d":"2026-11-06","p":2,"s":"음악감상과비평","tag":"","t":"음악 창작 — 도수(음정) 진행과 리듬 만들기","k":["음정 도수 진행 규칙","리듬 창작·모션 실습 (09:04 녹음)"],"src":"수업 녹음 전사"},{"d":"2026-11-06","p":3,"s":"독서와작문","tag":"","t":"「악의 평범성」 — 아이히만과 아렌트","k":["한나 아렌트의 ‘악의 평범성’ 개념","아이히만 재판과 책임론","논술형 글쓰기 소재로 연결"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":1,"s":"물리학Ⅰ","tag":"","t":"빛의 스펙트럼과 에너지 준위","k":["연속 스펙트럼과 선 스펙트럼","에너지 준위·전자 전이"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":2,"s":"물리학Ⅰ","tag":"","t":"반도체 — pn접합·다이오드·정류","k":["순수 반도체·불순물 반도체(n형·p형)","pn접합과 순방향/역방향 바이어스","정류 작용과 다이오드"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":3,"s":"정치","tag":"","t":"의원내각제 vs 대통령제","k":["두 정부 형태의 권력 구조 비교","여대야소·여소야대, 레임덕","개헌 논의"],"src":"수업 녹음 전사"},{"d":"2026-11-09","p":5,"s":"영어Ⅱ","tag":"","t":"투표 제도 지문 — instead of / whichever / 병렬구조","k":["다수대표제·승인투표·STV 비교","instead of + 동명사, whichever 구문","병렬구조 문법"],"src":"수업 녹음 전사"},{"d":"2026-11-10","p":5,"s":"인간과심리","tag":"","t":"고전적 조건화","k":["파블로프 실험: 중성자극 → 조건자극","조건반응·일반화·소거","광고 사례 분석"],"src":"수업 녹음 전사(13:38)"},{"d":"2026-11-10","p":6,"s":"생명과학","tag":"","t":"혈액형 유전 — ABO식·Rh식","k":["ABO식 혈액형 판정(응집원·응집소)","Rh식 혈액형","가계도 유전 문제"],"src":"수업 녹음 전사(15:28)"},{"d":"2026-11-11","p":1,"s":"미적분Ⅰ","tag":"","t":"미적분 수업 정리 (도함수·정적분 계산)","k":["정리본 보관 — 세부 단원 표기는 없음","같은 날 4교시 이후 기록과 이어짐"],"src":"수업 정리본"},{"d":"2026-11-11","p":2,"s":"생명과학","tag":"","t":"생명의 유전 정보 — 대립유전자","k":["같은 유전자 자리에 대립유전자","동형접합·이형접합","공책 필기(11/11 수 2교시)로도 확인"],"src":"공책 필기 + 수업 기록"},{"d":"2026-11-11","p":3,"s":"영어Ⅱ","tag":"교시·과목 확인 필요","t":"「타자에 대한 상상력」 국어 수업 녹음","k":["녹음 라벨은 ‘3교시 국어’ — 수요일 3교시 정규 과목은 영어Ⅱ","옆반 국어 수업으로 추정"],"src":"수업 녹음 전사"},{"d":"2026-11-11","p":0,"s":"독서와작문","tag":"방과후","t":"「아홉 켤레 구두」 작품 해석","k":["방과후 독서와 작문 (16:53 녹음)","작품 해석과 주제"],"src":"수업 녹음 전사"},{"d":"2026-11-12","p":7,"s":"미적분Ⅰ","tag":"","t":"한계비용 함수로 총비용 함수 구하기","k":["한계비용 → 총비용 (적분)","‘적분 후 미분’ vs ‘미분 후 적분’","정적분 도입"],"src":"수업 녹음 전사"},{"d":"2026-11-12","p":0,"s":"생명과학","tag":"방과후","t":"유전자 풀과 창시자 효과","k":["유전자 풀 개념","창시자 효과·병목 효과"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":2,"s":"영어Ⅱ","tag":"","t":"단어 발음·철자 (52어휘)","k":["철자와 발음이 어긋나는 어휘 정리","숙어·함정 문제"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":3,"s":"독서와작문","tag":"","t":"3교시 독서와 작문 수업 녹음","k":["전사본 보관 — 세부 정리는 남아 있음"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":0,"s":"인간과심리","tag":"교시 미확인","t":"교복 선택권 토론","k":["교복 착용 의무와 선택권 논쟁","‘3교시’로 표기됐으나 금요일 정규 과목이 아님"],"src":"수업 녹음 전사"},{"d":"2026-11-13","p":0,"s":"정치","tag":"보충 · 교시 미확인","t":"정치 보충 — 대통령제와 2원집정부제","k":["대통령제 장단점, 여소야대","프랑스식 2원집정부제(동거정부)","우리나라 개헌사"],"src":"수업 녹음 전사"},{"d":"2026-11-16","p":1,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ① — 상대성 원리·광속 불변","k":["상대 속도 = v_B − v_A","마이컬슨·몰리 실험","두 가정: 상대성 원리 · 광속 불변 원리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":1,"s":"지구과학","tag":"옆반","t":"별의 분류 — 광도계급과 H-R도","k":["광도계급 1a~7, 태양은 G2V","H-R도: 가로 표면온도/분광형, 세로 광도/절대등급","절대등급이 작을수록 밝다 · 광도 100배 = 등급 5 차이"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":2,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ② — 빛시계와 시간 팽창","k":["빛시계 실험: 지면에서 빛 경로가 더 길어짐","Δt = γΔt₀, γ = 1/√(1−v²/c²)","복습 문제 3종"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":2,"s":"지구과학","tag":"옆반","t":"주계열성과 별의 진화","k":["정역학 평형(중력 ↔ 기체 압력)","수소 핵융합 PP 연쇄 / CNO 순환","태양급·대질량 별의 진화 경로"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":3,"s":"정치","tag":"","t":"국회 — 구성·권력분립·입법절차","k":["권력분립(몽테스키외)과 상호 견제","의원 임기 4년, 정원 300명(지역구 254+비례 46)","교섭단체 20인, 본회의 의결 정족수(재적 과반 출석+출석 과반 찬성)","교사 발언: NGO 단원은 이번 시험에 내지 않음"],"src":"수업 전사 + AI 정리 + 공책 필기"},{"d":"2026-11-16","p":3,"s":"법과사회","tag":"옆반","t":"범죄 성립 3단계·형사절차","k":["구성요건 해당 → 위법성(정당방위·긴급피난·정당행위) → 책임(심신상실 등)","선고유예·집행유예 구분","국회와 탄핵"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":4,"s":"물리학Ⅰ","tag":"","t":"특수 상대성 ③ — 고유 시간·길이 수축","k":["고유 시간: 두 사건이 같은 장소에서 일어난 관찰자","우주선 안 = 고유 시간, 지면 = 팽창된 시간","L = L₀/γ"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":4,"s":"지구과학","tag":"옆반","t":"은하 — 허블 분류·활동 은하·적색편이","k":["허블 분류(타원·나선·불규칙)","활동 은하(세이퍼트·퀘이사)","도플러 효과와 적색편이"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-16","p":5,"s":"영어Ⅱ","tag":"","t":"굿즈 제작 활동 안내·시상 규정","k":["늦은 제출 가산점 폐지 → 최대 −10점","12팀 중 6팀 시상","금요일 시간표 변경 안내"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":1,"s":"미적분Ⅰ","tag":"","t":"미적분의 기본정리와 정적분 계산","k":["미적분의 기본정리","정적분 계산 연습"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":2,"s":"정치","tag":"","t":"국회 구성·법률안 제정·헌법 개정","k":["국회의원 임기·국회 구성","법률안 제정 절차","재의결 정족수, 헌법 개정 절차"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":2,"s":"법과사회","tag":"옆반","t":"형사보상·상소·사법권 독립·헌재","k":["형사보상과 상소 제도","사법권 독립, 헌법재판소","청소년 근로 보호 도입"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":3,"s":"독서와작문","tag":"","t":"AI 그림 판별 실험 + 수필·일기 쓰기","k":["AI가 그린 그림 판별 실험","수필과 일기의 차이","자기 생각을 덧붙이는 쓰기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":3,"s":"미적분Ⅰ","tag":"옆반(1반)","t":"삼차함수 그래프와 정적분 넓이","k":["삼차함수 개형 그리기","정적분으로 넓이 구하기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":4,"s":"영어Ⅱ","tag":"","t":"가정법 should 생략·with 분사구문","k":["가정법에서 should 생략","with 분사구문","관계사 정리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":4,"s":"독서와작문","tag":"옆반","t":"「로봇의 도덕적 지위」·수필·일기","k":["로봇의 도덕적 지위 논제","수필과 일기 쓰기"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":5,"s":"생명과학","tag":"옆반(1반)","t":"「가타카」·세포분열·자연선택","k":["영화 「가타카」와 유전공학","체세포분열·감수분열 비교","자연선택"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":6,"s":"생명과학","tag":"","t":"세포분열 비교·진화·유전자 빈도","k":["체세포분열 vs 감수분열","진화 요인","유전자 빈도 계산"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-17","p":7,"s":"미적분Ⅰ","tag":"","t":"정적분의 성질·구간 분할","k":["정적분 성질","구간 분할 계산"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":1,"s":"미적분Ⅰ","tag":"","t":"정적분의 활용 — 넓이","k":["절댓값 함수는 꺾이는 점에서 구간을 나눈다","2차함수 넓이는 그래프 개형으로","우함수는 2배, 기함수는 0(대칭 구간)"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":2,"s":"생명과학","tag":"","t":"진화 요인 · 생물의 분류 · 생명윤리","k":["유전자 풀과 진화 4요인(자연선택·돌연변이·유전적 부동·유전자 흐름)","병목 효과·창시자 효과","분류 8단계(종속과목강문계역)와 3역 6계, 학명","「가타카」·「프랑켄슈타인」과 생명공학 윤리"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":3,"s":"영어Ⅱ","tag":"","t":"Lesson 4 — Create a Greener Tomorrow (e-waste)","k":["e-waste(전자 폐기물) 지문 독해","on one’s way to / the rest of","사역동사 have + 목적어 + p.p., 병렬구조","will be contributing to 미래진행"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-18","p":4,"s":"독서와작문","tag":"옆반(1반)","t":"「카메라와 워커」·「눈길」","k":["문학 작품 읽기(독서와 작문 5단원)","작품 해석"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-20","p":5,"s":"독서와작문","tag":"","t":"국어 수행평가 (3교시→5교시 이동)","k":["수행평가 피드백: 핵심 발화는 좋으나 자기 생각·설명 부족","미션 파서블 조별 점수 117점 계산"],"src":"수업 기록 + 점수판"},{"d":"2026-11-23","p":1,"s":"물리학Ⅰ","tag":"","t":"입자와 파동 — 파동의 기본량·전자기파","k":["교과서 138쪽~","매질, 마루·골·진폭·파장·주기·진동수","v = fλ, T·f = 1, E = hf","전자기파 7종과 가시광선"],"src":"수업 전사 + AI 정리"},{"d":"2026-11-24","p":5,"s":"인간과심리","tag":"","t":"학급 발표 (다른 학생 5명)","k":["발표 주제·내용은 개인 정보라 옮기지 않음","본인 발표는 11/26(목) 5교시"],"src":"수업 기록"},{"d":"2026-11-26","p":5,"s":"인간과심리","tag":"","t":"본인 발표","k":["5교시 발표 진행","발표 자료(PPT 5종)는 별도 제작"],"src":"수업 기록"}],"unmapped":[{"d":"2026-11-02","s":"(과목 미확인)","t":"날짜 프로젝트만 존재","note":"그날 세션 묶음은 있으나 수업별 정리가 남아 있지 않음"},{"d":"2026-11-05","s":"(과목 미확인)","t":"날짜 프로젝트만 존재","note":"그날 세션 묶음은 있으나 수업별 정리가 남아 있지 않음"},{"d":"2026-11-12","s":"정치","t":"1교시 정치 전사본 미확인","note":"퍼플렉시티 기록에도 해당 전사본이 없음"},{"d":"2026-10-17","s":"생명과학","t":"토요일 6교시 생명과학(범위 밖)","note":"이 앱의 기간(10/19~) 이전 기록"}],"exam":[{"day":"12/07(월)","rows":[["1교시","09:10~10:00","독서와 작문"],["2교시","10:30~11:20","물리학Ⅰ 또는 지구과학"]]},{"day":"12/08(화)","rows":[["1교시","—","시험 없음"],["2교시","10:30~11:20","정치 또는 법과 사회"],["3교시","11:50~12:40","영어Ⅱ"]]},{"day":"12/09(수)","rows":[["1교시","09:10~10:00","생명과학"],["2교시","10:30~11:20","미적분Ⅰ"]]}],"units":{"물리학Ⅰ":["정전기 유도","전류·전압·저항","전류의 3가지 작용","축전기의 활용 ★범위 시작","자기장과 전류의 자기 작용","물질의 자성","전자기 유도·렌츠 법칙","전동기·발전기","에너지띠·반도체","파동(입자와 파동·전자기파)","특수 상대성(시간 팽창·길이 수축) ★범위 끝"],"정치":["정치의 의미","민주주의와 이념","국가의 기능","시민의 정치 참여","헌법의 의미·기본 원리","기본권과 제한·헌법재판소","권력분립","정부 형태 비교","국회(구성·3대 권한)","행정부·사법부"],"영어Ⅱ":["Lesson 3 Life is Sum of Choices","Lesson 4 Create a Greener Tomorrow (e-waste)","10월 모의고사(고2)","가정법 should 생략","분사구문","병렬구조·사역동사"],"독서와작문":["4단원 인문·예술 글 — 「로봇의 도덕적 지위」","「악의 평범성」 아이히만·아렌트","5단원 문학 — 「카메라와 워커」·「눈길」","6단원 쓰기 — 논설문·학습지","수필·일기 쓰기"],"생명과학":["세포분열(체세포 vs 감수)","유전의 기본(DNA→형질)","혈액형(ABO·Rh)","사람의 유전·멘델 법칙","진화 — 유전자 풀과 4요인","유전자 빈도 계산","생물의 분류 3역 6계","학명","생명공학과 생명윤리"],"미적분Ⅰ":["도함수와 접선","증가·감소 ★범위 시작","극대·극소","최대·최소","속도와 가속도","부정적분","정적분과 기본정리","정적분의 성질","절댓값과 넓이","우함수·기함수","정적분의 활용 ★범위 끝"],"지구과학":["연주시차와 거리","등급(밝기)","광도와 표면 온도","광도 계급","H-R도","정역학 평형·핵융합","태양의 표면과 활동","별의 진화","은하(허블 분류·활동 은하)","우주론·적색편이"],"법과사회":["형법의 의의·죄형법정주의 ★범위 시작","범죄의 성립 요건 3단계","형벌의 종류와 유예","형사절차","청소년의 근로 보호 ★범위 끝"]},"weekdays":["월","화","수","목","금","토","일"]};
 const SUBJ = DATA.subjects, TPL = DATA.template, EV = DATA.events;
 
 function ymd(d){const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
@@ -209,6 +249,8 @@ function dday(){
   else {el.textContent='시험 기간';el.classList.add('hot');}
   const dates=new Set(DATA.records.map(r=>r.d));
   document.getElementById('cnt').textContent=`기록 ${DATA.records.length}건 · ${dates.size}일`;
+  el.style.cursor='pointer'; el.title='시험 직전 3일 보기';
+  el.onclick=()=>{ switchView('matrix'); openE3(true); };
 }
 dday();
 
@@ -220,10 +262,61 @@ const chipDefs=[{k:'all',n:'전체'},{k:'data',n:'자료 있는 날만'}].concat
 );
 chipDefs.forEach(c=>{
   const b=document.createElement('button');
-  b.className='chip'+(c.k==='all'?' on':''); b.textContent=c.n; b.dataset.k=c.k;
+  b.className='chip'+(c.k==='all'?' on':''); b.dataset.k=c.k;
+  const dotColor=(SUBJ[c.k]||{}).color;
+  b.innerHTML=(dotColor?`<i class="dot" style="background:${dotColor}"></i>`:'')+c.n;
   b.onclick=()=>{filter=c.k;[...chipBox.children].forEach(x=>x.classList.toggle('on',x.dataset.k===filter));renderWeeks();};
   chipBox.appendChild(b);
 });
+
+/* ---- 시험 직전 3일 바 (Part B ④) : DATA.exam 표에서 계산 ---- */
+const E3_DAYS=(()=>{
+  return DATA.exam.map(d=>{
+    const m=/^(\d{1,2})\/(\d{1,2})/.exec(d.day)||[0,'12','07'];
+    const iso=`2026-${String(m[1]).padStart(2,'0')}-${String(m[2]).padStart(2,'0')}`;
+    const rows=d.rows.map(r=>{
+      const opts=r[2].split(/\s*또는\s*|\s*\/\s*/).map(x=>x.replace(/\s/g,'')).filter(x=>SUBJ[x]);
+      return {p:r[0],opts};
+    }).filter(r=>r.opts.length);
+    return {iso,label:d.day,rows};
+  });
+})();
+function dayDiff(iso){
+  const now=new Date(); const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((parse(iso)-t0)/86400000);
+}
+function pad2(n){return String(n).padStart(2,"0")}
+function openE3(open){
+  const el=document.getElementById('e3'); if(!el) return;
+  if(open) el.classList.add('open'); else el.classList.toggle('open');
+  const bt=document.getElementById('e3toggle');
+  if(bt) bt.setAttribute('aria-expanded',el.classList.contains('open'));
+}
+function buildE3(){
+  const el=document.getElementById('e3'); if(!el||!E3_DAYS.length) return;
+  const left=dayDiff(E3_DAYS[0].iso);
+  const head=left>0?`D-${left}`:(left===0?'오늘 시작':'시험 중');
+  const summary=E3_DAYS.map(d=>(pad2(parse(d.iso).getMonth()+1)+"/"+pad2(parse(d.iso).getDate()))+' '+d.rows.map(r=>r.opts.map(s=>(SUBJ[s]||{}).short).join('/')).join('·')).join(' → ');
+  let h=`<button class="e3bar" id="e3toggle" aria-expanded="false"><span class="lb">${head}</span>
+    <span class="t">${summary}</span><span class="chev">▼</span></button>
+    <div class="e3body"><h2>시험 직전 3일 — 이 순서로</h2>
+    <div class="sub">${left>0?`첫 시험까지 ${left}일 · `:''}과목을 누르면 범위·마지막 기록 카드로 이동합니다</div>`;
+  E3_DAYS.forEach(d=>{
+    const dn=dayDiff(d.iso);
+    h+=`<div class="e3day"><div class="row"><span class="dd">${d.label}</span><span class="cd">${dn>=0?'D-'+dn:'D+'+(-dn)}</span></div><div class="e3sub">`;
+    d.rows.forEach(r=>{
+      r.opts.forEach(s=>{
+        const c=(SUBJ[s]||{}).color||'#475569';
+        h+=`<button style="background:${c}" data-subj="${s}" aria-label="${s} 범위 카드로 이동">${s}<small>${r.p}${r.opts.length>1?' 택1':''}</small></button>`;
+      });
+    });
+    h+=`</div></div>`;
+  });
+  h+=`<div class="tip">인간과 심리·음악 감상과 비평·스포츠과학은 지필 대상이 아니라 뺐습니다. 물리학Ⅰ/지구과학, 정치/법과 사회는 같은 교시 중 선택 응시입니다.</div></div>`;
+  el.innerHTML=h;
+  document.getElementById('e3toggle').onclick=()=>openE3(false);
+}
+buildE3();
 
 /* ---- 주차 렌더 ---- */
 function subjectAt(dateStr,p){
@@ -239,22 +332,30 @@ function subjectAt(dateStr,p){
   return t[p-1]||null;
 }
 
+/* 태그를 글자가 아니라 모양으로 — 옆반=삼각형, 교시 확인 필요=빈 원, 방과후·보충=짧은 글자 */
+function tagMark(t){
+  if(!t) return '';
+  if(t.indexOf('확인')>=0) return '<span class="mk check" aria-hidden="true"></span>';
+  if(t.indexOf('옆반')>=0) return '<span class="mk" aria-hidden="true"></span>';
+  return '<span class="mk tx" aria-hidden="true">'+(t.indexOf('방과후')>=0?'방':'보')+'</span>';
+}
 function cellHTML(dateStr,p){
   const ev=EV[dateStr]||{};
   const s=subjectAt(dateStr,p);
   const recs=REC[dateStr+'-'+p]||[];
   if(recs.length){
     const subj=recs[0].s; const col=(SUBJ[subj]||{}).color||'#475569';
-    const tag=recs[0].tag?`<span class="tag">${recs[0].tag.replace(' 확인 필요','*')}</span>`:'';
-    return `<div class="cell d" style="background:${col}" data-d="${dateStr}" data-p="${p}">
-      <span>${(SUBJ[subj]||{}).short||'·'}</span>${tag}
+    const tg=recs[0].tag||'';
+    const lbl=fmt(dateStr)+' '+p+'교시 '+subj+' 기록 '+recs.length+'건'+(tg?' ('+tg+')':'');
+    return `<div class="cell d" style="background:${col}" data-d="${dateStr}" data-p="${p}" role="button" tabindex="0" aria-label="${lbl}">
+      <span>${(SUBJ[subj]||{}).short||'·'}</span>${tagMark(tg)}
       <span class="cnt">${recs.length}</span></div>`;
   }
   if(s){
-    if(filter==='data') return `<div class="cell none" style="border-color:transparent"></div>`;
-    return `<div class="cell tt" data-d="${dateStr}" data-p="${p}"><span>${(SUBJ[s]||{}).short||'·'}</span></div>`;
+    if(filter==='data') return `<div class="cell none" style="border-color:transparent;background-image:none"></div>`;
+    return `<div class="cell tt" data-d="${dateStr}" data-p="${p}" role="button" tabindex="0" aria-label="${fmt(dateStr)} ${p}교시 ${s} 수업 · 기록 없음"><span>${(SUBJ[s]||{}).short||'·'}</span></div>`;
   }
-  if(filter==='data') return `<div class="cell none" style="border-color:transparent"></div>`;
+  if(filter==='data') return `<div class="cell none" style="border-color:transparent;background-image:none"></div>`;
   if(ev.all_blank) return `<div class="cell ev" data-d="${dateStr}" data-p="${p}">행사</div>`;
   return `<div class="cell none"></div>`;
 }
@@ -283,6 +384,8 @@ function renderWeeks(){
     nweek++;
     const card=document.createElement('div'); card.className='week';
     let h=`<div class="wkh"><b>${nweek}주차</b><span>${shortDate(wk[0])} ~ ${shortDate(wk[wk.length-1])}</span></div>`;
+    h+=`<div class="legend inline"><span class="lg"><i class="sw data"></i>자료</span>`
+      +`<span class="lg"><i class="sw tt"></i>수업만·자료 없음</span><span class="lg"><i class="sw none"></i>수업 없음</span></div>`;
     h+=`<div class="grid"><div class="gh"></div>`;
     mon.forEach(ds=>{
       const d=parse(ds);
@@ -360,7 +463,24 @@ function openCell(dateStr,p){
   shb.innerHTML=h; sh.classList.add('on'); bd.classList.add('on');
 }
 
+function jumpSubject(name){
+  switchView('subject');
+  requestAnimationFrame(()=>{
+    const card=document.querySelector('.scard[data-card="'+name+'"]');
+    if(!card) return;
+    const top=card.getBoundingClientRect().top+window.scrollY-116;
+    window.scrollTo({top:Math.max(0,top),behavior:'smooth'});
+    card.classList.add('flash'); setTimeout(()=>card.classList.remove('flash'),1500);
+  });
+}
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const t=e.target.closest('.cell[data-d],.e3sub button[data-subj]');
+  if(t){ e.preventDefault(); t.click(); }
+});
 document.addEventListener('click',e=>{
+  const es=e.target.closest('.e3sub button[data-subj]');
+  if(es){ jumpSubject(es.dataset.subj); return; }
   const c=e.target.closest('.cell[data-d]');
   if(c) openCell(c.dataset.d,Number(c.dataset.p));
   const r=e.target.closest('.recs button');
@@ -381,10 +501,11 @@ const sb=document.getElementById('subjects');
 order.forEach(name=>{
   const s=SUBJ[name]; if(!s) return;
   const mine=DATA.records.filter(r=>r.s===name);
-  const card=document.createElement('div'); card.className='scard'; card.style.setProperty('--c',s.color);
-  card.innerHTML=`<h3>${name}</h3>
+  const last=mine.length?mine[mine.length-1]:null;
+  const card=document.createElement('div'); card.className='scard'; card.style.setProperty('--c',s.color); card.dataset.card=name;
+  card.innerHTML=`<h3><span class="dot" style="background:${s.color}"></span>${name}</h3>
     <div class="exam">${s.exam==='지필 없음'?'지필 대상 아님 · 수행/실기':`시험 ${s.exam}`}</div>
-    <div class="scope">${s.scope}</div>
+    <div class="scope">${s.scope}${last?`<span class="last">마지막 수업 기록 · ${shortDate(last.d)}${last.p?` ${last.p}교시`:' (교시 밖)'} · ${last.t}</span>`:''}</div>
     <div class="uch">${(DATA.units[name]||[]).map(u=>`<span>${u}</span>`).join('')}</div>
     <div class="recs">${mine.length?mine.map(r=>`<button data-go="${r.d}#${r.p||1}">${shortDate(r.d)} ${r.p?r.p+'교시':'교시밖'}<i> ${r.t.slice(0,14)}…</i></button>`).join(''):'<button disabled style="opacity:.5">남은 기록 없음</button>'}</div>`;
   sb.appendChild(card);
@@ -426,8 +547,8 @@ let ih=`<div class="info"><h3>이 앱은 무엇으로 만들었나</h3><ul>
 </ul></div>`;
 ih+=`<div class="info"><h3>빈칸의 뜻 (지어내지 않았습니다)</h3><ul>
 <li><b>색칠된 칸</b> = 그 교시에 실제 기록이 있음</li>
-<li><b>연한 회색 칸</b> = 시간표상 수업은 있으나 녹음·필기·정리본이 없음</li>
-<li><b>점선 빈칸</b> = 수업이 편성되지 않은 교시(수요일 5~7교시, 금요일 6~7교시, 주말)</li>
+<li><b>흰 바탕 + 회색 실선 + 과목 글자</b> = 시간표상 수업은 있으나 녹음·필기·정리본이 없음</li>
+<li><b>점선 + 사선 무늬</b> = 수업이 편성되지 않은 교시(수요일 5~7교시, 금요일 6~7교시, 주말)</li>
 <li><b>‘행사’ 칸</b> = 체육행사처럼 교과 수업이 없던 날</li>
 </ul>
 <div class="warn" style="margin-top:9px">10월 초·중순과 11월 일부 날짜는 수업 녹음이 남아 있지 않아 대부분 빈칸입니다. 기록이 생기면 그 칸만 채우면 됩니다.</div></div>`;
@@ -435,6 +556,7 @@ ih+=`<div class="info"><h3>교시·과목이 시간표와 다른 기록</h3><ul>
 <li><b>옆반 자료</b> — 지구과학·법과 사회·미적분(1반)은 2-2 시간표에 없는 과목이라 옆반 수업을 녹음해 함께 정리한 것입니다. 칸에 ‘옆반’ 표시가 붙습니다.</li>
 <li><b>교시 확인 필요</b> — 10/21 1교시 ‘물리’, 11/11 3교시 ‘국어’, 11/13 ‘심리·정치 보충’은 라벨과 실제 시간표가 어긋나 표시를 남겼습니다.</li>
 <li><b>방과후</b> — 11/11 독서와 작문, 11/12 생명과학은 방과후 기록이라 날짜 카드에 따로 적었습니다.</li>
+<li><b>칸 안 표시</b> — 왼쪽 아래 흰 <b>삼각형</b>=옆반·보충 자료, 흰 <b>빈 원</b>=라벨이 시간표와 어긋난 기록(교시 확인 필요), <b>방·보</b> 글자=방과후·보충 기록. 색을 구분하기 어려워도 모양으로 읽을 수 있습니다.</li>
 </ul></div>`;
 ih+=`<div class="info"><h3>날짜만 확인되고 교시를 모르는 기록</h3><ul>
 ${DATA.unmapped.map(u=>`<li><b>${shortDate(u.d)}</b> ${u.s} — ${u.t} <span style="color:#6b7280">(${u.note})</span></li>`).join('')}
