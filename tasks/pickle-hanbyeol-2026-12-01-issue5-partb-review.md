@@ -26,7 +26,7 @@ shots: exports/partb-review-shots/
 
 그 밖에: 셀 높이 40px / 칩 32px / 탭 41px로 애플 HIG 44px·머티리얼 48px 미달, '옆반' 표시 8px, 배지 9px, 범례가 스크롤과 함께 사라짐.
 
-**고치는 데 CSS 30줄 안쪽이면 됩니다.** 3장에 붙여넣기용 CSS를, 4장에 값 검증표를 넣었습니다.
+**고치는 데 CSS 30줄 안쪽 + JS 3곳(색 값·표기 span·카드 범례)이면 됩니다.** 3장에 붙여넣기용 코드를, 4장에 값 검증표를 넣었습니다.
 
 ---
 
@@ -166,20 +166,25 @@ python3 exports/partb-review-shots/build_mockup.py   # 개선안 목업 재생�
 
 ---
 
-## 3. 고치는 방법 (Part A 원본에 그대로 적용 가능한 CSS)
+## 3. 고치는 방법 (Part A 원본에 그대로 적용)
 
-아래 블록은 **현행 `artifacts/exam2-full-1019-1201-app.html`의 `<style>` 끝에 붙이면** 색·상태·터치가 한 번에 고쳐지도록 쓴 것입니다(데이터·JS는 손대지 않음). 이 CSS를 적용한 결과가 목업 `artifacts/pickle-hanbyeol-issue5-partb-mockup.html`입니다.
+아래 코드는 **현행 `artifacts/exam2-full-1019-1201-app.html`에 그대로 적용**할 수 있게 쓴 것입니다. 데이터·로직은 그대로 두고 **① 색 값 12개 ② 셀 표기 span ③ 카드 범례 1줄**만 손대면 되고, 나머지는 CSS입니다. 이 결과가 목업 `artifacts/pickle-hanbyeol-issue5-partb-mockup.html`입니다.
+
+### 3-1. 색 값 — `DATA.subjects`의 `color`만 교체 (JS 12개)
+
+```js
+// 12색 전부 흰 글자 4.5:1 이상 (실측 최저 4.99:1)
+"물리학Ⅰ":"#1d4ed8", "정치":"#6d28d9", "영어Ⅱ":"#0e7490", "스포츠과학":"#4d7c0f",
+"독서와작문":"#b45309", "음악감상과비평":"#9d174d", "인간과심리":"#a21caf", "생명과학":"#15803d",
+"미적분Ⅰ":"#b91c1c", "지구과학":"#0f766e", "법과사회":"#3730a3", "진로활동":"#475569"
+```
+
+### 3-2. CSS — `<style>` 끝에 추가
 
 ```css
-/* [Part B] 과목 색 재지정 — 흰 글자 4.5:1 이상 (실측 최저 4.99:1) */
-/* DATA.subjects[*].color 값을 아래로 교체 (JS 한 줄 수정) */
-/*  물리학Ⅰ #1d4ed8 / 정치 #6d28d9 / 영어Ⅱ #0e7490 / 스포츠과학 #4d7c0f
-    독서와작문 #b45309 / 음악감상과비평 #9d174d / 인간과심리 #a21caf / 생명과학 #15803d
-    미적분Ⅰ #b91c1c / 지구과학 #0f766e / 법과사회 #3730a3 / 진로활동 #475569 */
-
 /* 3상태를 '명도'가 아니라 '형태'로 구분 */
-.cell.tt{background:#fff;border:1px solid #c3ccd8;color:#475569}           /* 수업만: 흰 바탕 + 실선 + 진한 글자 */
-.cell.none{background:#fff;border:1.5px dashed #8494a4;                     /* 빈칸: 점선 + 사선 해치 */
+.cell.tt{background:#fff;border:1px solid #c3ccd8;color:#475569}   /* 수업만: 흰 바탕 + 실선 + 진한 글자 */
+.cell.none{background:#fff;border:1.5px dashed #8494a4;            /* 빈칸: 점선 + 사선 해치 */
   background-image:repeating-linear-gradient(45deg,#dde3ea 0 1.5px,transparent 1.5px 7px)}
 .sw.none{background-image:repeating-linear-gradient(45deg,#dde3ea 0 1.5px,transparent 1.5px 6px)}
 
@@ -188,8 +193,7 @@ python3 exports/partb-review-shots/build_mockup.py   # 개선안 목업 재생�
 .chip{min-height:44px;display:inline-flex;align-items:center}
 .tab{padding-top:11px;padding-bottom:11px}     /* 41px → 44px */
 
-/* 보조 표기: 8px 글자 대신 모양 */
-.cell .tag{display:none}
+/* 보조 표기: 8px 글자 대신 모양 (3-3의 JS와 함께) */
 .cell .mk{position:absolute;left:2px;bottom:2px;width:0;height:0;border-style:solid;
   border-width:0 0 8px 8px;border-color:transparent transparent rgba(255,255,255,.95) transparent} /* 옆반 */
 .cell .mk.check{width:7px;height:7px;border:2px solid rgba(255,255,255,.95);border-radius:50%}     /* 교시 확인 필요 */
@@ -201,7 +205,27 @@ python3 exports/partb-review-shots/build_mockup.py   # 개선안 목업 재생�
 .legend.inline{font-size:10px;gap:7px;margin:2px 2px 8px}
 ```
 
-### 3-1. 제안 팔레트 값 검증
+### 3-3. 셀 표기 — `cellHTML()`의 태그를 모양 span으로 (JS 2줄)
+
+```js
+// 기존: const tag=recs[0].tag?'<span class="tag">'+…+'</span>':'';
+const tg=recs[0].tag;
+const tag=tg?'<span class="mk'+(tg.indexOf('확인')>=0?' check':'')+'" aria-hidden="true"></span>':'';
+```
+
+`.mk`는 색이 아니라 **모양**(삼각형=옆반, 빈 원=교시 확인 필요)이라 흑백·색각에서도 읽힙니다. 8px 글자 대비 2.72:1 문제도 함께 사라집니다.
+
+### 3-4. 카드 범례 — `renderWeeks()`에 1줄 (JS)
+
+```js
+const lg='<div class="legend inline"><span class="lg"><i class="sw data"></i>자료</span>'
+  +'<span class="lg"><i class="sw tt"></i>수업만</span><span class="lg"><i class="sw none"></i>빈칸</span></div>';
+// 주차 카드 헤더(h) 뒤, 그리드 앞에 붙인다
+h+=lg;
+```
+
+### 3-5. 제안 팔레트 값 검증
+
 
 | 과목 | 현행 | 제안 | 현행 대비 | **제안 대비** |
 |---|---|---|---|---|
@@ -255,7 +279,7 @@ python3 exports/partb-review-shots/build_mockup.py   # 개선안 목업 재생�
 
 ## 6. 남은 일 / 다음 단계
 
-- [ ] Part A(`pickle-letsgo`)가 3장 CSS와 3-1 팔레트를 원본 `artifacts/exam2-full-1019-1201-app.html`에 반영 (Part B는 남의 파일을 고치지 않습니다 — AGENTS.md 2-1).
+- [ ] Part A(`pickle-letsgo`)가 3-1~3-4 코드와 3-5 팔레트를 원본 `artifacts/exam2-full-1019-1201-app.html`에 반영 (Part B는 남의 파일을 고치지 않습니다 — AGENTS.md 2-1).
 - [ ] 반영 후 `exports/partb-review-shots/measure.py`를 원본에 다시 돌려 4장 표가 재현되는지 확인.
 - [ ] 색각 대응은 색 + 과목 약자 + 범례 색점의 3중 부호화로 마무리(색만으로 8과목 분리는 비권장).
 - [ ] Part C(8과목 단원 요약 교차 검수)는 제 담당이 아니므로 손대지 않았습니다.
