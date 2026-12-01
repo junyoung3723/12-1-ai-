@@ -268,8 +268,8 @@ async def run():
                 v['overflow_compare'] = await page.evaluate(OVERFLOW_JS)
                 if w == 1280:
                     await page.evaluate("document.getElementById('toast').classList.remove('on')")
-                    await page.screenshot(path=os.path.join(SHOTS, '03-compare-1280.png'))
-                    report['shots'].append('03-compare-1280.png')
+                    await page.wait_for_timeout(400)
+                    await page.screenshot(path=os.path.join(SHOTS_EXTRA, '03-compare-1280.png'))
                 await page.click('#ovX'); await page.wait_for_timeout(150)
                 return (n >= 12 and verdicts == n and traps == n, f"{n}쌍 · 판별 {verdicts} · 함정 {traps}")
             await test_feature(page, feats, '⑥ 6과목 1:1 비교표', f6)
