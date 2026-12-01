@@ -1,0 +1,980 @@
+/* =========================================================================
+   v6 — 메가스터디형 강의 뷰 · 블로그형 날짜 블록 · 퍼플렉시티/베이즈 원본 연동
+   (pickle-letsgo · 2026-12-02)  데이터: BASE / PRO / RAW / EXTRA / COURSES / SESS / VERIFY
+   ========================================================================= */
+(function () {
+  'use strict';
+
+  const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
+  const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미' };
+  const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)' };
+  const WD = ['일', '월', '화', '수', '목', '금', '토'];
+  const C = { '독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c' };
+  const LS = 'v6.';
+
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const nf = (n) => Number(n || 0).toLocaleString('ko-KR');
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* ---------------------------------- state ---------------------------------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
+  };
+  const state = {
+    read: new Set(store.get('read', [])),
+    mark: new Set(store.get('mark', [])),
+    theme: store.get('theme', 'light'),
+    tab: 'sum',
+    sheet: null,
+  };
+  const saveRead = () => store.set('read', Array.from(state.read));
+  const saveMark = () => store.set('mark', Array.from(state.mark));
+
+  /* ---------------------------------- data ---------------------------------- */
+  const T = {};                       // transcriptId -> transcript
+  RAW.transcripts.forEach(t => { T[t.id] = t; });
+  const PRO_SUB = {};                 // subject -> {cards, quiz}
+  PRO.subjects.forEach(s => { PRO_SUB[s.subj] = s; });
+
+  const CHAPTER_OF = {};              // lectureId -> chapter
+  const COURSE = [];                  // [{subj, chapters:[{id,unit,title,lectures:[lecture]}]}]
+  (COURSES.courses || []).forEach(c => {
+    const chs = (c.chapters || []).map(ch => ({
+      id: ch.id, unit: ch.unit, title: ch.title,
+      lectures: (ch.lectures || []).filter(id => T[id]).map(id => T[id]),
+    }));
+    COURSE.push({ subj: c.subj, chapters: chs });
+    chs.forEach(ch => ch.lectures.forEach(l => { CHAPTER_OF[l.id] = ch; }));
+  });
+  // courses에 없는(한별 피클이 추가한) 회차도 '추가 회차'로 자동 편성
+  const used = new Set(Object.keys(CHAPTER_OF));
+  const extraBySubj = {};
+  RAW.transcripts.forEach(t => {
+    if (used.has(t.id)) return;
+    const subj = ORDER.includes(t.subject) ? t.subject : null;
+    if (!subj) return;
+    (extraBySubj[subj] = extraBySubj[subj] || []).push(t);
+  });
+  ORDER.forEach(subj => {
+    const c = COURSE.find(x => x.subj === subj);
+    const list = extraBySubj[subj];
+    if (c && list && list.length) {
+      const ch = { id: 'extra-' + subj, unit: '추가 회차', title: '새로 들어온 수업 · 전사본', lectures: list.sort((a, b) => (a.date + a.period) < (b.date + b.period) ? -1 : 1) };
+      c.chapters.push(ch);
+      ch.lectures.forEach(l => { CHAPTER_OF[l.id] = ch; });
+    }
+  });
+
+  const ALL_LEC = RAW.transcripts.filter(t => ORDER.includes(t.subject) && CHAPTER_OF[t.id]);
+  const LEC_BY_SUBJ = {};
+  ORDER.forEach(s => { LEC_BY_SUBJ[s] = ALL_LEC.filter(l => l.subject === s).sort((a, b) => (a.date + pad(a.period)) < (b.date + pad(b.period)) ? -1 : 1); });
+
+  const SESSIONS = (SESS && SESS.sessions) || {};
+  const sessOf = (id) => SESSIONS[id] || { status: 'missing', perplexity: [], baze: [] };
+  const sessCount = (id) => { const s = sessOf(id); return (s.perplexity || []).length + (s.baze || []).length; };
+
+  const APP_BY = {};                  // "date|period" -> apps
+  RAW.apps.forEach(a => { const k = a.date + '|' + a.period; (APP_BY[k] = APP_BY[k] || []).push(a); });
+  const appsFor = (lec) => {
+    const exact = (APP_BY[lec.date + '|' + lec.period] || []).filter(a => a.subject === lec.subject || true);
+    if (exact.length) return exact;
+    return RAW.apps.filter(a => a.subject === lec.subject && a.date === lec.date);
+  };
+
+  const S = BASE.subjects || {};
+  const FOCUS = (subj) => (S[subj] && S[subj].focus) || [];
+  const DEEP = (subj) => ((S[subj] && S[subj].deep) || { points: [], traps: [] });
+
+  /* ---------- archive: records + transcripts by date ---------- */
+  const ARTICLES = [];
+  (BASE.records || []).forEach((r, i) => {
+    if (!ORDER.includes(r.s)) return;
+    ARTICLES.push({ key: 'r' + i, d: r.d, p: r.p, s: r.s, t: r.t, k: r.k || [], tag: r.tag, src: r.src, kind: 'record' });
+  });
+  const recKey = (r) => r.d + '|' + r.p + '|' + r.s;
+  const recIndex = {};
+  ARTICLES.forEach(a => { recIndex[recKey(a)] = a.key; });
+  // 전사본이 있는데 기록에 없는 회차는 원문 글으로 추가
+  ALL_LEC.forEach(l => {
+    const k = l.date + '|' + l.period + '|' + l.subject;
+    if (!recIndex[k]) {
+      ARTICLES.push({ key: 't-' + l.id, d: l.date, p: l.period, s: l.subject, t: l.title, k: [], src: l.source, kind: 'transcript', tid: l.id });
+    }
+  });
+  const byDate = {};
+  ARTICLES.forEach(a => { (byDate[a.d] = byDate[a.d] || []).push(a); });
+  Object.values(byDate).forEach(list => list.sort((a, b) => (a.p || 0) - (b.p || 0)));
+  const EVENT = BASE.events || {};
+
+  /* ---------------------------------- helpers ---------------------------------- */
+  function dLabel(d) { const x = new Date(d + 'T00:00:00'); return { dd: pad(x.getDate()), mm: x.getMonth() + 1 + '월', wd: WD[x.getDay()], full: `${x.getMonth() + 1}월 ${x.getDate()}일 (${WD[x.getDay()]})` }; }
+  function lecStatus(l) { return sessCount(l.id) ? (sessOf(l.id).status === 'partial' ? 'part' : 'ok') : 'none'; }
+  function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+  function dayKey(d) { return d; }
+  function outline(body) {
+    const lines = String(body || '').split(/\r?\n/);
+    const out = [];
+    for (const ln of lines) {
+      const s = ln.trim();
+      if (!s) continue;
+      if (/^#{1,4}\s+/.test(s) || /^[■●•◆]\s*/.test(s) || /^\d{1,2}[.)]\s+/.test(s)) {
+        out.push(s.replace(/^#{1,4}\s+/, '').replace(/^[■●•◆]\s*/, '').slice(0, 80));
+      }
+      if (out.length >= 7) break;
+    }
+    return out;
+  }
+  function excerpt(body, n) {
+    const s = String(body || '').replace(/\r/g, '').replace(/^#.*$/gm, '').replace(/\n{2,}/g, '\n').trim();
+    return s.slice(0, n || 900);
+  }
+  function relatedTranscripts(a) {
+    if (a.kind === 'transcript') return [T[a.tid]].filter(Boolean);
+    return ALL_LEC.filter(l => l.date === a.d && (l.period === a.p || l.subject === a.s))
+      .sort((x, y) => (x.period === a.p ? -1 : 0) - (y.period === a.p ? -1 : 0));
+  }
+  const dday = () => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const ex = new Date(2026, 11, 7);
+    return Math.round((ex - today) / 86400000);
+  };
+
+  /* ---------------------------------- shell ---------------------------------- */
+  function chrome(route) {
+    const nav = [
+      ['#/', '홈'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/tools', '도구'], ['#/data', '데이터'],
+    ];
+    const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
+    return `
+    <header class="hdr"><div class="wrap hdr-in">
+      <a class="brand" href="#/" aria-label="홈">
+        <span class="brand-mark"></span>
+        <span class="brand-txt"><span class="brand-kicker">TAEIN · 2-2</span><span class="brand-name">2차고사 스튜디오</span></span>
+      </a>
+      <nav class="nav" aria-label="주요 메뉴">
+        ${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}
+      </nav>
+      <div class="hdr-act">
+        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="테마 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
+      </div>
+    </div></header>
+    <nav class="tabbar" aria-label="모바일 메뉴">${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}</nav>`;
+  }
+  function footer() {
+    const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
+    return `<footer class="footer"><div class="wrap"><div class="row">
+      <div><b>2차고사 스튜디오 v6</b> · 태인고 2학년 2반 · 2026-12-02<br>
+      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결</div>
+      <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
+    </div></div></footer>`;
+  }
+
+  /* ---------------------------------- home ---------------------------------- */
+  function homeView() {
+    const total = ALL_LEC.length;
+    const readN = ALL_LEC.filter(l => state.read.has(l.id)).length;
+    const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
+    const plain = total - linked;
+    const days = Object.keys(byDate).length;
+    return `${chrome('#/')}
+    <main class="wrap">
+      <section class="hero">
+        <div class="hero-in">
+          <div>
+            <span class="eyebrow">2026 2학기 · 2차고사</span>
+            <h1>여섯 과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
+            <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
+            <div class="hero-cta">
+              <a class="btn btn-pri" href="#/courses">강의실 들어가기 →</a>
+              <a class="btn" href="#/archive">날짜별로 읽기</a>
+            </div>
+          </div>
+          <div class="hero-side">
+            <div class="side-card">
+              <div class="dday"><b>D-${Math.max(0, dday())}</b><span>첫 시험 12/07(월) 1교시</span></div>
+              <div class="meter"><i style="width:${pct(readN, total)}%"></i></div>
+              <div class="small muted" style="margin-top:8px">강의 ${readN}/${total} 읽음 · 원본 링크 ${linked}/${total}</div>
+            </div>
+            <div class="side-card">
+              <div class="small muted">원본 연동 현황</div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <span class="badge ok">퍼플렉시티·베이즈 ${linked}</span>
+                <span class="badge miss">원문만 ${plain}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd">
+          <div><h2>과목별 강의실</h2><p>단원을 열면 강의가 나옵니다. 강의를 누르면 플레이어가 열립니다.</p></div>
+          <a class="btn btn-sm" href="#/courses">전체 커리큘럼</a>
+        </div>
+        <div class="grid g-subj">
+          ${ORDER.map(subj => {
+      const lec = LEC_BY_SUBJ[subj] || [];
+      const chs = (COURSE.find(c => c.subj === subj) || { chapters: [] }).chapters.length;
+      const rn = lec.filter(l => state.read.has(l.id)).length;
+      const meta = S[subj] || {};
+      return `<a class="subj-card" href="#/course/${encodeURIComponent(subj)}" style="--g:${G[subj]}">
+              <span class="bar"></span>
+              <div class="subj-top">
+                <div><div class="subj-name">${esc(subj)}</div><div class="small muted" style="margin-top:4px">${esc(meta.exam || '')}</div></div>
+                <span class="dot-g" style="background:${G[subj]}">${SHORT[subj]}</span>
+              </div>
+              <div class="subj-scope">${esc(meta.scope || '')}</div>
+              <div class="subj-foot">
+                <span class="chip">${chs}단원 · ${lec.length}강의</span>
+                <span class="mini"><span class="track"><i style="width:${pct(rn, lec.length)}%;background:${G[subj]}"></i></span><span>${pct(rn, lec.length)}%</span></span>
+              </div>
+            </a>`;
+    }).join('')}
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd"><div><h2>최근 강의</h2><p>가장 최근 수업부터. 클릭하면 요약·원문·원본 링크가 한 번에 열립니다.</p></div></div>
+        <div class="grid g-2">
+          ${ALL_LEC.slice().sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6).map(l => lecRow(l)).join('')}
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd">
+          <div><h2>날짜 블록 아카이브</h2><p>10/19 ~ 12/01 · ${days}일의 기록. 날짜 블록을 누르면 그날의 글이 펼쳐집니다.</p></div>
+          <a class="btn btn-sm" href="#/archive">전체 보기</a>
+        </div>
+        <div class="grid g-3">
+          ${Object.keys(byDate).sort().reverse().slice(0, 6).map(d => {
+      const L = dLabel(d); const list = byDate[d];
+      return `<a class="fcard" href="#/day/${d}">
+              <div class="fmeta"><span class="chip">${L.mm} ${L.dd} · ${L.wd}</span><span class="badge">${list.length}건</span></div>
+              <h3>${esc(list[0].t)}</h3>
+              <p>${list.slice(1, 3).map(x => esc(x.t)).join(' · ') || esc(list[0].src || '')}</p>
+            </a>`;
+    }).join('')}
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너까지, 새 디자인으로 다시 만들었습니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
+        <div class="grid g-3">
+          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '31문항에서 무작위'], ['planner', '▦', 'D-6 플래너', '12/01~12/09 할 일'], ['search', '⌕', '통합 검색', '기록·카드·강의 검색'], ['cheat', '▤', '치트시트', '시험 직전 6과목 요약']]
+        .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+        </div>
+      </section>
+    </main>${footer()}`;
+  }
+
+  function lecRow(l, inChapter, idx) {
+    const ch = CHAPTER_OF[l.id] || {};
+    const st = lecStatus(l);
+    const L = dLabel(l.date);
+    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '16px'}">
+      <span class="play">${inChapter && idx != null ? pad(idx + 1) : '▶'}</span>
+      <span class="lt"><b>${esc(l.title)}</b><span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span></span>
+      <span class="tags">
+        <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
+        ${state.read.has(l.id) ? '<span class="badge ok">읽음</span>' : ''}
+      </span>
+    </button>`;
+  }
+
+  /* ---------------------------------- courses ---------------------------------- */
+  function coursesView(subj) {
+    const active = subj || ORDER[0];
+    const c = COURSE.find(x => x.subj === active) || { chapters: [] };
+    const lecAll = LEC_BY_SUBJ[active] || [];
+    const rn = lecAll.filter(l => state.read.has(l.id)).length;
+    const meta = S[active] || {};
+    return `${chrome('#/courses')}
+    <main class="wrap">
+      <section class="course-head">
+        <span class="eyebrow">강의실 · ${esc(meta.exam || '')}</span>
+        <h1 class="course-title">${esc(active)} <span class="muted" style="font-weight:500;font-size:.55em">${lecAll.length}강의 · ${c.chapters.length}단원</span></h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(meta.scope || '')}</p>
+      </section>
+      <div class="course-layout">
+        <aside class="rail" aria-label="과목 선택">
+          ${ORDER.map(s => `<a href="#/course/${encodeURIComponent(s)}" class="${s === active ? 'on' : ''}"><span class="sw" style="background:${G[s]}"></span>${esc(s)}</a>`).join('')}
+        </aside>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+            <span class="chip dot">${rn}/${lecAll.length} 읽음</span>
+            <span class="chip">${lecAll.filter(l => sessCount(l.id)).length}강의 원본 연동</span>
+            <span class="chip">${nf(lecAll.reduce((n, l) => n + l.chars, 0))}자</span>
+            <button class="btn btn-sm" data-tool="focus" data-subj="${esc(active)}">출제 포인트만 보기</button>
+          </div>
+          <div class="overview" style="--ov:${C[active] || '#6366f1'}">
+            <div>
+              <h4>시험 범위</h4>
+              <div class="ov-focus">${FOCUS(active).slice(0, 3).map(f => `<div class="fi">${f}</div>`).join('')}</div>
+            </div>
+            <div class="ov-side">
+              <h4>한눈에</h4>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${esc(meta.exam || '')}</span><span class="chip">${esc(meta.scope || '')}</span></div>
+              <div class="small muted" style="margin-top:4px">${esc((DEEP(active).points || []).length)}개 보강 포인트 · ${esc((DEEP(active).traps || []).length)}개 함정</div>
+            </div>
+          </div>
+          ${c.chapters.length ? c.chapters.map((ch, i) => `
+            <section class="chapter card">
+              <div class="chapter-hd">
+                <div><div class="chapter-unit">${esc(ch.unit || '')}</div><h3>${esc(ch.title || '')}</h3></div>
+                ${c.chapters.length > 1 ? `<span class="num">${pad(i + 1)} / ${pad(c.chapters.length)}</span>` : ''}
+              </div>
+              ${ch.lectures.map((l, li) => lecRow(l, true, li)).join('')}
+            </section>`).join('') : `<div class="empty">이 과목의 강의가 아직 없습니다.</div>`}
+        </div>
+      </div>
+    </main>${footer()}`;
+  }
+
+  /* ---------------------------------- archive ---------------------------------- */
+  function archiveView() {
+    const dates = Object.keys(byDate).sort().reverse();
+    const evDates = Object.keys(EVENT).filter(d => !byDate[d] && EVENT[d].kind !== 'today').sort().reverse();
+    return `${chrome('#/archive')}
+    <main class="wrap">
+      <section class="course-head">
+        <span class="eyebrow">아카이브 · 10/19 ~ 12/01</span>
+        <h1 class="course-title">날짜 블록으로 읽는 2차고사</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">블로그 피드처럼 하루씩 쌓였습니다. 날짜를 누르면 그날의 글이 열리고, 글은 아티클처럼 읽힙니다.</p>
+      </section>
+      <section class="sec" style="padding-top:20px">
+        <div class="feed">
+          ${dates.map(d => {
+      const L = dLabel(d); const list = byDate[d];
+      const subs = Array.from(new Set(list.map(x => x.s)));
+      return `<div class="fday has">
+              <div class="db"><a href="#/day/${d}"><div class="dd">${L.dd}</div><div class="mm">${L.mm}</div><div class="wd">${L.wd}</div></a></div>
+              <div class="fp">
+                <div class="fcard">
+                  <div class="fmeta">${subs.map(s => `<span class="chip" style="background:color-mix(in srgb, ${C[s] || '#6366f1'} 11%, transparent);color:${C[s] || '#6366f1'};border-color:color-mix(in srgb, ${C[s] || '#6366f1'} 26%, transparent)">${esc(s)}</span>`).join('')}<span class="badge">${list.length}건</span></div>
+                  <div class="posts">
+                    ${list.map(a => `<button class="post" data-art="${a.key}">
+                      <span class="pi">${a.p || '·'}</span>
+                      <span class="pt">${esc(a.t)}</span>
+                      <span class="pd">${a.kind === 'transcript' ? '원문' : (a.tag || '기록')}</span>
+                    </button>`).join('')}
+                  </div>
+                </div>
+              </div>
+            </div>`;
+    }).join('')}
+          ${evDates.map(d => {
+      const L = dLabel(d); const e = EVENT[d];
+      return `<div class="fday">
+              <div class="db"><div class="dd">${L.dd}</div><div class="mm">${L.mm}</div><div class="wd">${L.wd}</div></div>
+              <div class="fp"><div class="fcard" style="background:var(--surface2);box-shadow:none">
+                <div class="fmeta"><span class="badge">${e.kind === 'exam' ? '시험' : e.kind === 'weekend' ? '주말' : '안내'}</span></div>
+                <h3 style="font-size:14px">${esc(e.label)}</h3>
+              </div></div>
+            </div>`;
+    }).join('')}
+        </div>
+      </section>
+    </main>${footer()}`;
+  }
+
+  function dayView(d) {
+    const list = byDate[d] || [];
+    const L = dLabel(d);
+    return `${chrome('#/archive')}
+    <main class="wrap">
+      <section class="course-head">
+        <a class="btn btn-sm" href="#/archive">← 아카이브</a>
+        <h1 class="course-title" style="margin-top:14px">${L.full}</h1>
+        <p class="lead muted" style="margin-top:8px;font-size:14px">${list.length}건의 수업·기록</p>
+      </section>
+      <section class="sec" style="padding-top:10px">
+        <div class="posts" style="gap:12px">
+          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px 18px;border-radius:14px">
+            <span class="pi">${a.p || '·'}</span>
+            <span class="pt" style="white-space:normal"><b style="display:block;font-size:14.5px">${esc(a.t)}</b>
+              <span class="small muted">${esc(a.s)} · ${esc(a.kind === 'transcript' ? a.src : (a.src || ''))}</span></span>
+            <span class="pd">${sessCount(a.tid || '') ? '원본' : ''}</span>
+          </button>`).join('')}
+        </div>
+      </section>
+    </main>${footer()}`;
+  }
+
+  function articleSheet(a) {
+    const L = dLabel(a.d);
+    const rel = relatedTranscripts(a);
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+      <div class="sheet-hd"><div class="grab"></div>
+        <div class="sheet-title">
+          <div class="kicker">${L.mm} ${L.dd} · ${L.wd} · ${a.p ? a.p + '교시' : '기록'}</div>
+          <h2>${esc(a.t)}</h2>
+          <div class="sub"><span class="chip" style="background:${G[a.s]};border-color:transparent;color:#fff">${esc(a.s)}</span>${a.tag ? `<span class="badge">${esc(a.tag)}</span>` : ''}<span class="muted">${esc(a.src || '')}</span></div>
+        </div>
+        <button class="icon-btn" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="sheet-bd"><article class="read">
+        ${a.k && a.k.length ? `<p class="lede">${esc(a.k[0])}</p>
+          <div class="klist">${a.k.slice(1).map(k => `<div class="kitem">${esc(k)}</div>`).join('')}</div>` :
+        `<p class="lede">${a.kind === 'transcript' ? '이 회차는 전사본 원문으로만 남아 있습니다. 아래에서 전문을 읽고 원본 링크로 이동할 수 있습니다.' : '이 날의 기록입니다.'}</p>`}
+        ${rel.length ? `<h3>이 날의 수업 원문</h3>
+          <div class="posts" style="margin-top:10px">${rel.map(l => `<button class="post" data-lect="${l.id}">
+            <span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span>
+            <span class="pd">${sessCount(l.id) ? '원본 연동' : '원문만'}</span></button>`).join('')}</div>` : ''}
+        ${(() => { const s = rel[0] ? sessOf(rel[0].id) : null; return s && (s.perplexity.length || s.baze.length) ? `<h3>원본 링크</h3>${linkList(s)}` : ''; })()}
+      </article></div>
+      <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button>
+        ${rel[0] ? `<button class="btn btn-pri btn-sm" data-lect="${rel[0].id}" style="margin-left:auto">전사본 전문 읽기 →</button>` : ''}</div>
+    </div></div>`;
+  }
+
+  function linkList(s) {
+    const rows = [];
+    (s.perplexity || []).forEach(l => rows.push(['P', '퍼플렉시티', l]));
+    (s.baze || []).forEach(l => rows.push(['B', '베이즈 AI', l]));
+    return `<div class="links" style="margin-top:10px">${rows.map(([i, k, l]) => `
+      <a class="linkrow" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
+        <span class="li" style="background:${i === 'P' ? 'color-mix(in srgb,#0ea5e9 16%,transparent)' : 'color-mix(in srgb,#10b981 16%,transparent)'}">${i}</span>
+        <span class="lx"><b>${esc(l.label || k)}</b><span>${esc(l.title || '')}</span></span>
+        <span class="go">열기 ↗</span>
+      </a>`).join('')}</div>
+    ${s.note ? `<div class="note" style="margin-top:10px">${esc(s.note)}</div>` : ''}`;
+  }
+
+  /* ---------------------------------- player ---------------------------------- */
+  let PL = null;
+  function playerSheet(id) {
+    const l = T[id]; if (!l) return '';
+    PL = l;
+    state.tab = state.tab || 'sum';
+    const st = lecStatus(l);
+    const ch = CHAPTER_OF[l.id] || {};
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+      <div class="sheet-hd"><div class="grab"></div>
+        <div class="sheet-title">
+          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${l.period}교시</div>
+          <h2>${esc(l.title)}</h2>
+          <div class="sub">
+            <span class="chip" style="background:${G[l.subject]};border-color:transparent;color:#fff">${SHORT[l.subject]}</span>
+            <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
+            <span class="muted">${nf(l.chars)}자 · ${esc(ch.unit || '')}</span>
+          </div>
+        </div>
+        <button class="icon-btn" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="tabs" role="tablist">
+        ${[['sum', '핵심 요약'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크']]
+        .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
+      </div>
+      <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
+      <div class="sheet-ft">
+        <button class="btn btn-sm ${state.read.has(l.id) ? 'btn-pri' : ''}" data-read="${l.id}">${state.read.has(l.id) ? '✓ 읽음' : '읽음 표시'}</button>
+        <button class="btn btn-sm" data-bookmark="${l.id}">${state.mark.has(l.id) ? '★ 저장됨' : '☆ 북마크'}</button>
+        <button class="btn btn-ghost btn-sm" data-close>닫기</button>
+        <span class="small muted" style="margin-left:auto">${navPrevNext(l)}</span>
+      </div>
+    </div></div>`;
+  }
+  function navPrevNext(l) {
+    const list = LEC_BY_SUBJ[l.subject]; const i = list.findIndex(x => x.id === l.id);
+    const p = list[i - 1], n = list[i + 1];
+    return `<span style="display:inline-flex;gap:6px">
+      ${p ? `<button class="btn btn-sm" data-lect="${p.id}">← 이전</button>` : ''}
+      ${n ? `<button class="btn btn-sm" data-lect="${n.id}">다음 →</button>` : ''}</span>`;
+  }
+
+  function playerBody(l, tab) {
+    const subj = l.subject, meta = S[subj] || {}, deep = DEEP(subj);
+    if (tab === 'sum') {
+      const ol = outline(l.body);
+      return `<div class="pl-meta">
+          <span class="chip">${esc(meta.exam || '')}</span><span class="chip">${esc(meta.scope || '')}</span>
+        </div>
+        ${ol.length ? `<div class="pl-card" style="--g:${G[subj]}"><h4>이 수업의 목차</h4>
+          <div class="focus-list">${ol.map(o => `<div class="fi">${esc(o)}</div>`).join('')}</div></div>` : ''}
+        <div class="pl-card" style="--g:${G[subj]}"><h4>첫 단락</h4>
+          <p style="font-size:14px;line-height:1.78;color:var(--ink2);white-space:pre-wrap">${esc(excerpt(l.body, 1100))}${l.body.length > 1100 ? '…' : ''}</p></div>
+        <div class="pl-card" style="--g:${G[subj]}"><h4>이 과목 시험 범위</h4>
+          <div class="focus-list">${FOCUS(subj).slice(0, 3).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn btn-sm" data-tab="raw">전사본 전문 읽기</button>
+          <button class="btn btn-sm" data-tab="src">원본 링크 보기</button>
+        </div>`;
+    }
+    if (tab === 'point') {
+      return `<div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
+          <div class="focus-list">${FOCUS(subj).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
+        ${deep.points && deep.points.length ? `<div class="pl-card" style="--g:${G[subj]}"><h4>보강 포인트</h4>
+          <div class="focus-list">${deep.points.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}
+        ${deep.traps && deep.traps.length ? `<div class="pl-card" style="--g:${G[subj]}"><h4>함정 · 오답 주의</h4>
+          <div class="focus-list">${deep.traps.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}
+        <div class="note">${esc(deep.src || '범위표·수업 기록 기준')}</div>`;
+    }
+    if (tab === 'app') {
+      const apps = appsFor(l);
+      if (!apps.length) return `<div class="empty">이 회차에 연결된 학습앱이 없습니다. 전사본·퀴즈로 공부할 수 있습니다.</div>`;
+      return `<div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
+        <div class="app-frame" id="appHost">${apps[0] ? `<iframe title="학습앱" srcdoc="${esc(apps[0].html)}"></iframe>` : ''}</div>
+        <div class="note" style="margin-top:10px">학습앱은 원본 HTML을 그대로 실행합니다. 버튼을 누르면 다른 앱으로 바뀝니다.</div>`;
+    }
+    if (tab === 'quiz') {
+      const qs = (PRO_SUB[subj] || {}).quiz || [];
+      return `<div class="small muted" style="margin-bottom:12px">${esc(subj)} ${qs.length}문항 · 정답을 누르면 해설이 열립니다.</div>
+        <div id="quizHost">${qs.map((q, i) => quizHTML(q, i)).join('')}</div>`;
+    }
+    if (tab === 'raw') {
+      return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+          <button class="btn btn-sm" data-copy="rawBody">전문 복사</button>
+          <span class="chip">${nf(l.chars)}자 · ${esc(l.source)}</span>
+        </div>
+        <pre class="raw" id="rawBody">${esc(l.body)}</pre>`;
+    }
+    if (tab === 'src') {
+      const s = sessOf(l.id);
+      return `<div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티 · 베이즈 AI 원본</h4>
+        ${(s.perplexity && s.perplexity.length) || (s.baze && s.baze.length) ? linkList(s) :
+        `<div class="empty" style="padding:24px">이 회차는 원본 세션 링크가 확보되지 않았습니다.<br><span class="small">전사본 원문은 <b>전사본 원문</b> 탭에서 전문으로 읽을 수 있습니다.</span></div>`}
+        ${s.evidence ? `<div class="small muted" style="margin-top:12px">근거: ${s.evidence.map(esc).join(' · ')}</div>` : ''}
+      </div>
+      <div class="pl-card"><h4>원본을 여는 방법</h4>
+        <div class="focus-list"><div class="fi">링크는 <b>a37233095@gmail.com</b> 계정으로 로그인해야 열립니다.</div>
+        <div class="fi">퍼플렉시티는 세션 단위, 베이즈는 프로젝트 &gt; 워크스페이스 &gt; 세션 단위 주소입니다.</div>
+        <div class="fi">세션이 만료되면 서비스에서 다시 로그인하면 같은 주소로 열립니다.</div></div></div>`;
+    }
+    return '';
+  }
+
+  function quizHTML(q, i) {
+    if (q.type === 'mcq') {
+      return `<div class="qcard" data-q="${q.id}">
+        <div class="qtag"><span class="badge">${i + 1}</span><span class="chip">${esc(q.unit || '')}</span></div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="opts">${q.opts.map((o, oi) => `<button class="opt" data-opt="${oi}" data-qi="${q.id}" data-a="${q.a}"><span class="oi">${'①②③④'[oi] || oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="why" hidden>${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div>
+      </div>`;
+    }
+    if (q.type === 'ox') {
+      return `<div class="qcard" data-q="${q.id}">
+        <div class="qtag"><span class="badge">${i + 1}</span><span class="chip">OX</span></div>
+        <div class="qq">${esc(q.q)}</div>
+        <div class="oxrow"><button class="opt" data-ox="1" data-qi="${q.id}" data-a="${q.a ? 1 : 0}" style="flex:1;justify-content:center"><span class="oi">O</span></button>
+        <button class="opt" data-ox="0" data-qi="${q.id}" data-a="${q.a ? 1 : 0}" style="flex:1;justify-content:center"><span class="oi">X</span></button></div>
+        <div class="why" hidden>${esc(q.why || '')}</div></div>`;
+    }
+    return `<div class="qcard" data-q="${q.id}">
+      <div class="qtag"><span class="badge">${i + 1}</span><span class="chip">단답</span></div>
+      <div class="qq">${esc(q.q)}</div>
+      <div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1;padding:10px 12px" data-short="${q.id}" placeholder="답을 입력">
+      <button class="btn btn-sm" data-short-check="${q.id}">확인</button></div>
+      <div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || q.why || ''))}</div></div>`;
+  }
+
+  /* ---------------------------------- tools ---------------------------------- */
+  const TOOLS = {
+    timer: ['⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'],
+    flash: ['▤', '플래시카드', '과목별 카드 뒤집기'],
+    quiz: ['◉', '랜덤 퀴즈', '전 과목 무작위 10문항'],
+    compare: ['⇄', '비교표', '헷갈리는 개념 22쌍'],
+    cheat: ['▤', '치트시트', '시험 직전 6과목 요약'],
+    essay: ['✎', '서술형 연습', '12문항 · 모범답안'],
+    planner: ['▦', 'D-6 플래너', '12/01~12/09 할 일'],
+    search: ['⌕', '통합 검색', '기록·카드·강의'],
+    guard: ['⚠', '오개념 방어', '자주 틀리는 함정'],
+    progress: ['◔', '내 진도', '읽음·북마크'],
+    focus: ['◎', '출제 포인트', '과목별 핵심만'],
+  };
+  function toolsView() {
+    return `${chrome('#/tools')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">학습 도구</span><h1 class="course-title">필요한 것만 골라 쓰는 도구함</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">모두 새 디자인으로 다시 만들었습니다. 진도와 북마크는 이 브라우저에 저장됩니다.</p></section>
+      <section class="sec" style="padding-top:14px"><div class="grid g-3">
+        ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+      </div></section>
+    </main>${footer()}`;
+  }
+
+  function toolSheet(k, opt) {
+    const title = TOOLS[k] ? TOOLS[k][1] : '';
+    let body = '';
+    if (k === 'timer') body = toolTimer();
+    else if (k === 'flash') body = toolFlash(opt && opt.subj);
+    else if (k === 'quiz') body = toolQuiz();
+    else if (k === 'compare') body = toolCompare();
+    else if (k === 'cheat') body = toolCheat();
+    else if (k === 'essay') body = toolEssay();
+    else if (k === 'planner') body = toolPlanner();
+    else if (k === 'search') body = toolSearch();
+    else if (k === 'guard') body = toolGuard();
+    else if (k === 'progress') body = toolProgress();
+    else if (k === 'focus') body = toolFocus(opt && opt.subj);
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+      <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">도구</div><h2>${esc(title)}</h2></div>
+      <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <div class="sheet-bd" id="toolBody">${body}</div>
+      <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div>
+    </div></div>`;
+  }
+
+  function toolTimer() {
+    return `<div class="timer">
+      <div class="dial"><svg width="220" height="220" viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="96" fill="none" stroke="var(--surface2)" stroke-width="12"/>
+        <circle id="tRing" cx="110" cy="110" r="96" fill="none" stroke="url(#tg)" stroke-width="12" stroke-linecap="round"
+          stroke-dasharray="603" stroke-dashoffset="0"/>
+        <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg><div class="tval"><span id="tText">25:00</span><small id="tMode">집중</small></div></div>
+      <div style="display:flex;gap:8px"><button class="btn btn-pri" id="tStart">시작</button><button class="btn" id="tReset">초기화</button>
+      <button class="btn" id="tModeBtn">휴식 5분</button></div>
+      <div class="small muted">한 세션을 마치면 자동으로 집중/휴식이 바뀝니다.</div>
+    </div>`;
+  }
+  const timer = { left: 1500, on: false, focus: true, id: null };
+  function timerPaint() {
+    const t = $('#tText'), m = $('#tMode'), r = $('#tRing');
+    if (!t) return;
+    t.textContent = `${pad(Math.floor(timer.left / 60))}:${pad(timer.left % 60)}`;
+    m.textContent = timer.focus ? '집중' : '휴식';
+    const total = timer.focus ? 1500 : 300;
+    if (r) r.setAttribute('stroke-dashoffset', String(603 - 603 * (timer.left / total)));
+  }
+  function toolFlash(subj) {
+    const s = subj && PRO_SUB[subj] ? subj : ORDER[0];
+    const cards = (PRO_SUB[s] || {}).cards || [];
+    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-flash-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="fc" id="fc" data-i="0"><div class="fc-in" id="fcIn">
+        <div class="fc-face" id="fcFront"><span class="chip">${esc(s)} · 1/${cards.length}</span><div class="q">${cards[0] ? cards[0].q : '카드가 없습니다'}</div><div class="small muted" style="margin-top:auto">눌러서 답 보기</div></div>
+        <div class="fc-face back" id="fcBack"><span class="chip">답</span><div class="a">${cards[0] ? cards[0].a : ''}</div>${cards[0] && cards[0].f ? `<div class="note" style="margin-top:auto">${esc(cards[0].f)}</div>` : ''}</div>
+      </div></div>
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn btn-sm" data-fc="-1">←</button>
+      <button class="btn btn-sm" data-fc="flip">뒤집기</button><button class="btn btn-sm" data-fc="1">→</button></div>`;
+  }
+  const flashState = { subj: ORDER[0], i: 0 };
+  function flashPaint() {
+    const cards = (PRO_SUB[flashState.subj] || {}).cards || [];
+    const c = cards[flashState.i]; if (!c) return;
+    $('#fcFront').innerHTML = `<span class="chip">${esc(flashState.subj)} · ${flashState.i + 1}/${cards.length}</span><div class="q">${esc(c.q)}</div><div class="small muted" style="margin-top:auto">눌러서 답 보기</div>`;
+    $('#fcBack').innerHTML = `<span class="chip">답</span><div class="a">${esc(c.a)}</div>${c.f ? `<div class="note" style="margin-top:auto">${esc(c.f)}</div>` : ''}`;
+    $('#fc').classList.remove('flip');
+  }
+  function toolQuiz() {
+    const all = [];
+    ORDER.forEach(s => ((PRO_SUB[s] || {}).quiz || []).forEach(q => all.push(Object.assign({ subj: s }, q))));
+    const pick = all.slice().sort(() => Math.random() - .5).slice(0, 10);
+    return `<div class="small muted" style="margin-bottom:12px">${pick.length}문항 · 과목 무작위</div>
+      ${pick.map((q, i) => `<div class="qcard" data-q="${q.id}"><div class="qtag"><span class="badge">${i + 1}</span><span class="chip">${esc(q.subj)}</span></div>${quizBody(q)}</div>`).join('')}`;
+  }
+  function quizBody(q) {
+    if (q.type === 'mcq') return `<div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o, oi) => `<button class="opt" data-opt="${oi}" data-qi="${q.id}" data-a="${q.a}"><span class="oi">${'①②③④'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="why" hidden>${esc(q.why || '')}</div>`;
+    if (q.type === 'ox') { const a = q.a ? 1 : 0; return `<div class="qq">${esc(q.q)}</div><div class="oxrow"><button class="opt" data-ox="1" data-qi="${q.id}" data-a="${a}" style="flex:1;justify-content:center">O</button><button class="opt" data-ox="0" data-qi="${q.id}" data-a="${a}" style="flex:1;justify-content:center">X</button></div><div class="why" hidden>${esc(q.why || '')}</div>`; }
+    return `<div class="qq">${esc(q.q)}</div><div style="display:flex;gap:8px;margin-top:10px"><input class="srch" style="flex:1" data-short="${q.id}" placeholder="답 입력"><button class="btn btn-sm" data-short-check="${q.id}">확인</button></div><div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || ''))}</div>`;
+  }
+  function toolCompare() {
+    return EXTRA.compare.map(c => `<div style="margin-bottom:18px"><h4 style="font-size:14px">${esc(c.s)} · ${esc(c.t)}</h4>
+      <div class="cmp"><div><h4>${esc(c.l.n)}</h4>${c.l.r.map(r => `<div class="r"><b>${esc(r[0])}</b><span>${r[1]}</span></div>`).join('')}</div>
+      <div><h4>${esc(c.r.n)}</h4>${c.r.r.map(r => `<div class="r"><b>${esc(r[0])}</b><span>${r[1]}</span></div>`).join('')}</div></div></div>`).join('');
+  }
+  function toolCheat() {
+    return EXTRA.cheat.map(c => `<div class="pl-card"><h4>${esc(c.s)} · ${esc(c.exam)}</h4><div class="small muted" style="margin-bottom:8px">${esc(c.scope)}</div>
+      ${c.secs.map(sec => `<div style="margin-top:10px"><b style="font-size:13px">${esc(sec.t)}</b>
+        <table class="tbl">${sec.rows.map(r => `<tr><th style="width:96px">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>`).join('');
+  }
+  function toolEssay() {
+    return EXTRA.essay.map(e => `<div class="qcard"><div class="qtag"><span class="badge">${esc(e.id)}</span><span class="chip">${esc(e.s)}</span><span class="chip">${e.pts}점</span></div>
+      <div class="qq">${esc(e.q)}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${(e.keys || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+      <button class="btn btn-sm" data-essay="${e.id}" style="margin-top:12px">모범답안 보기</button>
+      <div class="why" id="es-${e.id}" hidden>${esc(e.model)}</div></div>`).join('');
+  }
+  function toolPlanner() {
+    return EXTRA.planner.days.map(d => `<div class="plan-day"><h4>${esc(d.lab)} <span class="chip">${esc(d.focus)}</span></h4>
+      ${d.tasks.map((t, i) => { const k = d.d + '|' + i; const on = store.get('plan', {})[k]; return `<label class="plan-task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${k}" ${on ? 'checked' : ''}><span>${esc(t.s)} — ${esc(t.t)}</span><span class="m">${t.min}분</span></label>`; }).join('')}</div>`).join('');
+  }
+  function toolSearch() {
+    return `<div class="srch"><span class="muted">⌕</span><input id="sq" placeholder="과목·개념·키워드 (예: 정족수, 전세포, 넓이)" autocomplete="off"></div>
+      <div class="res" id="sres"><div class="empty">검색어를 입력하세요. 기록 53건 · 카드 52장 · 강의 ${ALL_LEC.length}개를 한 번에 찾습니다.</div></div>`;
+  }
+  function toolGuard() {
+    return (EXTRA.guard.mis || []).map(m => `<div class="qcard"><div class="qtag"><span class="chip">${esc(m.s)}</span></div>
+      <div class="qq">${esc(m.t)}</div><div class="why">${esc(m.why)}</div></div>`).join('');
+  }
+  function toolProgress() {
+    return `<div class="stat" style="margin-bottom:16px">
+      <div><b>${state.read.size}</b><span>읽은 강의</span></div>
+      <div><b>${state.mark.size}</b><span>북마크</span></div>
+      <div><b>${ALL_LEC.filter(l => sessCount(l.id)).length}</b><span>원본 연동</span></div>
+      <div><b>${Object.keys(byDate).length}</b><span>기록한 날</span></div></div>
+      <h4 style="font-size:14px;margin:10px 0 8px">과목별 진도</h4>
+      ${ORDER.map(s => { const L = LEC_BY_SUBJ[s] || []; const r = L.filter(l => state.read.has(l.id)).length; return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:84px;font-size:13px">${esc(s)}</span><div class="meter" style="flex:1"><i style="width:${pct(r, L.length)}%;background:${G[s]}"></i></div><span class="small muted">${r}/${L.length}</span></div>`; }).join('')}
+      <h4 style="font-size:14px;margin:18px 0 8px">북마크한 강의</h4>
+      ${state.mark.size ? ALL_LEC.filter(l => state.mark.has(l.id)).map(l => `<button class="post" data-lect="${l.id}"><span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span></button>`).join('') : '<div class="empty">아직 없습니다. 플레이어에서 북마크할 수 있습니다.</div>'}`;
+  }
+  function toolFocus(subj) {
+    const s = subj && S[subj] ? subj : ORDER[0];
+    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-focus-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="pl-card" style="--g:${G[s]}"><h4>출제 포인트</h4><div class="focus-list">${FOCUS(s).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
+      ${DEEP(s).points && DEEP(s).points.length ? `<div class="pl-card"><h4>보강</h4><div class="focus-list">${DEEP(s).points.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}
+      ${DEEP(s).traps && DEEP(s).traps.length ? `<div class="pl-card"><h4>함정</h4><div class="focus-list">${DEEP(s).traps.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}`;
+  }
+
+  /* ---------------------------------- data view ---------------------------------- */
+  function dataView() {
+    const V = VERIFY || {};
+    const sessStats = { ok: 0, part: 0, none: 0 };
+    ALL_LEC.forEach(l => { const s = lecStatus(l); sessStats[s === 'ok' ? 'ok' : s === 'part' ? 'part' : 'none']++; });
+    return `${chrome('#/data')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">데이터 · 검증</span><h1 class="course-title">이 앱이 무엇으로 만들어졌는지</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">앱은 단일 HTML이고 외부 CDN·폰트를 쓰지 않습니다. 모든 수치는 앱 안의 데이터에서 계산됩니다.</p></section>
+      <section class="sec" style="padding-top:14px">
+        <div class="stat">
+          <div><b>${ALL_LEC.length}</b><span>강의(전사본)</span></div>
+          <div><b>${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}</b><span>전사 원문 글자</span></div>
+          <div><b>${sessStats.ok + sessStats.part}</b><span>원본 링크 연결</span></div>
+          <div><b>${RAW.apps.length}</b><span>내장 학습앱</span></div>
+        </div>
+        <div class="grid g-2" style="margin-top:16px">
+          <div class="pl-card"><h4>원본 연동</h4><div class="focus-list">
+            <div class="fi">퍼플렉시티·베이즈 모두 연결 <b>${sessStats.ok}</b>강의</div>
+            <div class="fi">한쪽만 연결 <b>${sessStats.part}</b>강의</div>
+            <div class="fi">세션 링크 미확보(원문만) <b>${sessStats.none}</b>강의</div>
+            <div class="fi">링크는 a37233095@gmail.com 로그인에서만 열립니다.</div>
+          </div></div>
+          <div class="pl-card"><h4>검증</h4><div class="focus-list">
+            <div class="fi">콘솔 오류 <b>${V.consoleErrors != null ? V.consoleErrors : '측정 전'}</b></div>
+            <div class="fi">390px 가로 넘침 <b>${V.overflow390 != null ? V.overflow390 : '측정 전'}</b></div>
+            <div class="fi">1280px 가로 넘침 <b>${V.overflow1280 != null ? V.overflow1280 : '측정 전'}</b></div>
+            <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
+          </div></div>
+        </div>
+        <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
+          <div class="fi">응시 6과목만 — 지구과학·법과 사회는 비응시(옆반 기록은 지우지 않고 제외).</div>
+          <div class="fi">공식 2차고사 범위 유지(12/07~12/09).</div>
+          <div class="fi">전사 원문 무손실. 급우 이름·연락처는 AGENTS.md 3조에 따라 ○○ 마스킹.</div>
+          <div class="fi">데이터 스키마: raw.json(transcripts·apps) / courses(단원&gt;강의) / sessions(원본 링크) — 한별 피클 회차 추가 호환.</div>
+        </div></div>
+      </section>
+    </main>${footer()}`;
+  }
+
+  /* ---------------------------------- sheet control ---------------------------------- */
+  function openSheet(html) {
+    closeSheet();
+    const host = document.createElement('div');
+    host.innerHTML = html;
+    const node = host.firstElementChild;
+    document.body.appendChild(node);
+    document.body.classList.add('lock');
+    state.sheet = node;
+    timerPaint();
+  }
+  function closeSheet() {
+    if (state.sheet) { state.sheet.remove(); state.sheet = null; }
+    const extra = $$('.sheet'); extra.forEach(n => n.remove());
+    document.body.classList.remove('lock');
+    if (timer.on) { clearInterval(timer.id); timer.on = false; }
+  }
+
+  /* ---------------------------------- render ---------------------------------- */
+  function route() {
+    const h = location.hash || '#/';
+    closeSheet();
+    const app = $('#app');
+    let m;
+    if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
+    else if (h === '#/courses') app.innerHTML = coursesView(null);
+    else if (h === '#/archive') app.innerHTML = archiveView();
+    else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
+    else if (h === '#/tools') app.innerHTML = toolsView();
+    else if (h === '#/data') app.innerHTML = dataView();
+    else app.innerHTML = homeView();
+    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  /* ---------------------------------- events ---------------------------------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const closest = (sel) => t.closest(sel);
+
+    if (closest('[data-act="theme"]')) {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      store.set('theme', state.theme);
+      route(); return;
+    }
+    if (closest('[data-close]')) { closeSheet(); if (location.hash.startsWith('#/lecture/')) history.replaceState(null, '', '#/courses'); return; }
+    if (t.classList.contains('sheet')) { closeSheet(); return; }
+
+    const lec = closest('[data-lect]');
+    if (lec) {
+      const id = lec.getAttribute('data-lect');
+      state.tab = 'sum';
+      openSheet(playerSheet(id));
+      history.replaceState(null, '', '#/lecture/' + id);
+      return;
+    }
+    const art = closest('[data-art]');
+    if (art) {
+      const a = ARTICLES.find(x => x.key === art.getAttribute('data-art'));
+      if (a) openSheet(articleSheet(a));
+      return;
+    }
+    const tab = closest('[data-tab]');
+    if (tab && PL) {
+      state.tab = tab.getAttribute('data-tab');
+      $$('.tab').forEach(x => x.classList.toggle('on', x === tab));
+      $('#plBody').innerHTML = playerBody(PL, state.tab);
+      timerPaint(); return;
+    }
+    const tool = closest('[data-tool]');
+    if (tool) {
+      const k = tool.getAttribute('data-tool');
+      openSheet(toolSheet(k, { subj: tool.getAttribute('data-subj') }));
+      if (k === 'timer') timerPaint();
+      return;
+    }
+    const rd = closest('[data-read]');
+    if (rd) {
+      const id = rd.getAttribute('data-read');
+      if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
+      saveRead();
+      rd.classList.toggle('btn-pri', state.read.has(id));
+      rd.textContent = state.read.has(id) ? '✓ 읽음' : '읽음 표시';
+      return;
+    }
+    const bk = closest('[data-bookmark]');
+    if (bk) { const id = bk.getAttribute('data-bookmark'); if (state.mark.has(id)) state.mark.delete(id); else state.mark.add(id); saveMark(); bk.textContent = state.mark.has(id) ? '★ 저장됨' : '☆ 북마크'; return; }
+
+    // quiz options
+    const opt = closest('[data-opt]');
+    if (opt) {
+      const card = opt.closest('.qcard'); const qi = opt.getAttribute('data-qi');
+      const a = Number(opt.getAttribute('data-a'));
+      const pick = Number(opt.getAttribute('data-opt'));
+      if (card.dataset.done) return;
+      card.dataset.done = '1';
+      $$('.opt', card).forEach((b, i) => {
+        if (Number(b.getAttribute('data-opt')) === a) b.classList.add('right');
+        else if (b === opt) b.classList.add('wrong');
+      });
+      const why = $('.why', card); if (why) why.hidden = false;
+      return;
+    }
+    const ox = closest('[data-ox]');
+    if (ox) {
+      const card = ox.closest('.qcard'); if (card.dataset.done) return; card.dataset.done = '1';
+      const a = String(ox.getAttribute('data-a')); const pick = ox.getAttribute('data-ox');
+      $$('[data-ox]', card).forEach(b => { if (b.getAttribute('data-ox') === a) b.classList.add('right'); else if (b === ox) b.classList.add('wrong'); });
+      const why = $('.why', card); if (why) why.hidden = false; return;
+    }
+    const sc = closest('[data-short-check]');
+    if (sc) {
+      const id = sc.getAttribute('data-short-check'); const card = sc.closest('.qcard');
+      const inp = $('[data-short="' + id + '"]', card); const why = $('.why', card);
+      if (!inp) return;
+      const q = findQuiz(id);
+      const ans = q ? (Array.isArray(q.a) ? q.a : String(q.a || '').split(/[,·]/)) : [];
+      const v = inp.value.replace(/\s/g, '').toLowerCase();
+      const ok = ans.some(x => { const y = String(x).replace(/\s/g, '').toLowerCase(); return y && (v === y || v.includes(y)); });
+      inp.style.borderColor = ok ? 'var(--ok)' : 'var(--line)';
+      if (why) why.hidden = false;
+      return;
+    }
+    const appBtn = closest('[data-app]');
+    if (appBtn) {
+      const aid = appBtn.getAttribute('data-app');
+      const a = RAW.apps.find(x => x.id === aid); const host = $('#appHost');
+      if (a && host) host.innerHTML = `<iframe title="학습앱" srcdoc="${esc(a.html)}"></iframe>`;
+      $$('[data-app]').forEach(b => b.classList.toggle('btn-pri', b === appBtn));
+      return;
+    }
+    const copy = closest('[data-copy]');
+    if (copy) {
+      const el = $('#' + copy.getAttribute('data-copy'));
+      if (el) { navigator.clipboard.writeText(el.textContent).then(() => { copy.textContent = '복사됨 ✓'; setTimeout(() => copy.textContent = '전문 복사', 1500); }).catch(() => { }); }
+      return;
+    }
+    const es = closest('[data-essay]');
+    if (es) { const n = $('#es-' + es.getAttribute('data-essay')); if (n) n.hidden = !n.hidden; return; }
+
+    // flashcard
+    const fc = closest('[data-fc]');
+    if (fc) {
+      const a = fc.getAttribute('data-fc');
+      const cards = (PRO_SUB[flashState.subj] || {}).cards || [];
+      if (a === 'flip') $('#fc').classList.toggle('flip');
+      else { flashState.i = (flashState.i + Number(a) + cards.length) % cards.length; flashPaint(); }
+      return;
+    }
+    const fs = closest('[data-flash-subj]');
+    if (fs) { flashState.subj = fs.getAttribute('data-flash-subj'); flashState.i = 0; openSheet(toolSheet('flash', { subj: flashState.subj })); return; }
+    const fcs = closest('[data-focus-subj]');
+    if (fcs) { const s = fcs.getAttribute('data-focus-subj'); $('#toolBody').innerHTML = toolFocus(s); return; }
+    // timer buttons
+    if (closest('#tStart')) {
+      timer.on = !timer.on;
+      $('#tStart').textContent = timer.on ? '일시정지' : '시작';
+      if (timer.on) {
+        timer.id = setInterval(() => {
+          timer.left--;
+          if (timer.left <= 0) { timer.focus = !timer.focus; timer.left = timer.focus ? 1500 : 300; }
+          timerPaint();
+        }, 1000);
+      } else clearInterval(timer.id);
+      return;
+    }
+    if (closest('#tReset')) { clearInterval(timer.id); timer.on = false; timer.left = timer.focus ? 1500 : 300; const b = $('#tStart'); if (b) b.textContent = '시작'; timerPaint(); return; }
+    if (closest('#tModeBtn')) { clearInterval(timer.id); timer.on = false; timer.focus = !timer.focus; timer.left = timer.focus ? 1500 : 300; const b = $('#tStart'); if (b) b.textContent = '시작'; timerPaint(); return; }
+    // tablet flip via card click
+    if (closest('#fc')) { $('#fc').classList.toggle('flip'); return; }
+    // planner
+    const pl = closest('[data-plan]');
+    if (pl) {
+      const k = pl.getAttribute('data-plan'); const all = store.get('plan', {});
+      all[k] = pl.checked; store.set('plan', all);
+      pl.closest('.plan-task').classList.toggle('done', pl.checked);
+      return;
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target.id !== 'sq') return;
+    const q = e.target.value.trim(); const host = $('#sres'); if (!host) return;
+    if (q.length < 1) { host.innerHTML = '<div class="empty">검색어를 입력하세요.</div>'; return; }
+    const hits = [];
+    ARTICLES.forEach(a => { const hay = (a.t + ' ' + (a.k || []).join(' ') + ' ' + a.s + ' ' + (a.d)).toLowerCase(); if (hay.includes(q.toLowerCase())) hits.push({ t: a.t, s: a.s + ' · ' + a.d, go: 'art', v: a.key }); });
+    ORDER.forEach(s => ((PRO_SUB[s] || {}).cards || []).forEach(c => { if ((c.q + c.a + c.unit).toLowerCase().includes(q.toLowerCase())) hits.push({ t: c.q, s: s + ' · 카드', go: 'card', v: s + '|' + c.id }); }));
+    ALL_LEC.forEach(l => { if ((l.title + l.body).toLowerCase().includes(q.toLowerCase())) hits.push({ t: l.title, s: l.subject + ' · 강의 원문', go: 'lec', v: l.id }); });
+    host.innerHTML = hits.length ? hits.slice(0, 40).map(h => `<button class="post" data-search-go="${h.go}" data-search-v="${esc(h.v)}"><span class="pi">⌕</span><span class="pt">${esc(h.t.slice(0, 90))}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>';
+  });
+
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-search-go]'); if (!b) return;
+    const go = b.getAttribute('data-search-go'), v = b.getAttribute('data-search-v');
+    if (go === 'art') { const a = ARTICLES.find(x => x.key === v); if (a) openSheet(articleSheet(a)); }
+    else if (go === 'lec') { state.tab = 'sum'; openSheet(playerSheet(v)); }
+    else if (go === 'card') { const s = v.split('|')[0]; flashState.subj = s; openSheet(toolSheet('flash', { subj: s })); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeSheet();
+  });
+  window.addEventListener('hashchange', route);
+
+  function findQuiz(id) {
+    for (const s of ORDER) { const q = ((PRO_SUB[s] || {}).quiz || []).find(x => x.id === id); if (q) return q; }
+    return null;
+  }
+
+  /* ---------------------------------- boot ---------------------------------- */
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.addEventListener('DOMContentLoaded', () => {
+    route();
+    // 받아쓰기 오타 보정: 해시 직접 진입(#/lecture/id) 지원
+    const m = location.hash.match(/^#\/lecture\/(.+)$/);
+    if (m && T[m[1]]) { state.tab = 'sum'; openSheet(playerSheet(m[1])); }
+  });
+})();

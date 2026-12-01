@@ -1,0 +1,69 @@
+{
+ "at": "2026-12-02 04:41 KST",
+ "target": "artifacts/exam2-full-1019-1201-app.html",
+ "consoleErrors": 0,
+ "pageErrors": 0,
+ "overflow390": 0,
+ "overflow1280": 0,
+ "views": {
+  "mobile": {
+   "home_overflow": 0,
+   "home_title": "2차고사 스튜디오 v6 · 태인고 2-2 · 10/19~12/01",
+   "course_overflow": 0,
+   "course_has_chapters": 1,
+   "player_open": 1,
+   "player_title": "11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·H-R도",
+   "player_overflow": 0,
+   "tabs": [
+    "핵심 요약",
+    "출제 포인트",
+    "학습앱",
+    "퀴즈",
+    "전사본 원문",
+    "원본 링크"
+   ],
+   "raw_len": 28359,
+   "src_links": 2,
+   "archive_overflow": 0,
+   "feed_days": 22,
+   "article_open": 1,
+   "quiz_cards": 10,
+   "quiz_why_visible": 1,
+   "dark_overflow": 0,
+   "console_errors": [],
+   "page_errors": []
+  },
+  "desktop": {
+   "home_overflow": 0,
+   "home_title": "2차고사 스튜디오 v6 · 태인고 2-2 · 10/19~12/01",
+   "course_overflow": 0,
+   "course_has_chapters": 1,
+   "player_open": 1,
+   "player_title": "11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·H-R도",
+   "player_overflow": 0,
+   "tabs": [
+    "핵심 요약",
+    "출제 포인트",
+    "학습앱",
+    "퀴즈",
+    "전사본 원문",
+    "원본 링크"
+   ],
+   "raw_len": 28359,
+   "src_links": 2,
+   "archive_overflow": 0,
+   "feed_days": 22,
+   "article_open": 1,
+   "quiz_cards": 10,
+   "quiz_why_visible": 1,
+   "dark_overflow": 0,
+   "console_errors": [],
+   "page_errors": []
+  }
+ },
+ "shots": {
+  "mobile": "downloads/exam2_1019_1201_v6_mobile.png",
+  "desktop": "downloads/exam2_1019_1201_v6_desktop.png"
+ },
+ "pass": true
+}
