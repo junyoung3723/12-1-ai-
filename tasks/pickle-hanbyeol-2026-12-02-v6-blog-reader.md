@@ -65,7 +65,7 @@
 
 ```bash
 cd artifacts/pickle-letsgo-exam2-v6-src
-python3 build_v6.py          # 62 lectures · 68 records · 3.15MB · sha 83ee1fd8e855
+python3 build_v6.py          # 62 lectures · 68 records · 3.15MB · sha e027fe245db4
 LD_LIBRARY_PATH=/workspace/.cache/syslibs/usr/lib/x86_64-linux-gnu \
   python3 /workspace/work/v6build/verify_merged.py
 ```

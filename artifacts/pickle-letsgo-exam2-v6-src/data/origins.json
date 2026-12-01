@@ -145,22 +145,24 @@
       "evidence": ["data/raw.json 본문 세션 URL"]
     },
     "tbaze1123pol": {
-      "status": "missing",
+      "status": "linked",
       "perplexity": [],
-      "baze": [],
-      "note": "베이즈 '회의록 내보내기'(Markdown)로 받은 원문 — 세션 URL 미확보"
+      "baze": [{ "url": "https://app.baze.co/dashboard/meeting-notes/0bbbb899-8201-4b97-a215-2d481381d82b", "label": "베이즈 회의록", "title": "11월 23일 월 3교시 정치: 국회의 권한과 예산 통제" }],
+      "note": "베이즈 회의록(자동 요약·스크립트)으로 남은 원본 — 퍼플렉시티 세션 링크는 미확보",
+      "evidence": ["app.baze.co 회의록 목록 (2026-12-02 확인)"]
     },
     "t1124p2": {
-      "status": "missing",
+      "status": "linked",
       "perplexity": [],
-      "baze": [],
-      "note": "퍼플렉시티 세션 정리(00:14)만 보존 — 세션 원문은 계정에만 있음"
+      "baze": [{ "url": "https://app.baze.co/dashboard/project/29615/40882/daf1e477-f92a-4172-a932-b368c699caf9", "label": "베이즈 대화", "title": "대법원장 탄핵 추진 배경과 절차" }],
+      "note": "베이즈 프로젝트 29615 대화 — 퍼플렉시티 세션 링크는 미확보",
+      "evidence": ["app.baze.co 프로젝트 11월 24일 화 (2026-12-02 확인)"]
     },
     "t1124p7": {
-      "status": "partial",
+      "status": "linked",
       "perplexity": [{ "url": "https://www.perplexity.ai/session/27675e1c-960a-47b7-8cd8-8c33a65901ef", "label": "퍼플렉시티 수업노트", "title": "11/24 7교시 미적분 — 정적분과 넓이" }],
-      "baze": [],
-      "evidence": ["data/raw.json 본문 세션 URL"]
+      "baze": [{ "url": "https://app.baze.co/dashboard/project/29615/40882/df2af1a6-b8ff-4283-828e-a3e367cedae2", "label": "베이즈 대화", "title": "미적분 예제 2번과 도형의 넓이" }],
+      "evidence": ["data/raw.json 본문 세션 URL", "app.baze.co 프로젝트 29615 (2026-12-02 확인)"]
     },
     "t1125p3": {
       "status": "partial",
@@ -170,10 +172,11 @@
       "evidence": ["data/raw.json 본문 세션 URL"]
     },
     "t1126p1": {
-      "status": "missing",
+      "status": "linked",
       "perplexity": [],
-      "baze": [],
-      "note": "퍼플렉시티 세션 정리(09:28)만 보존 — 세션 원문은 계정에만 있음"
+      "baze": [{ "url": "https://app.baze.co/dashboard/meeting-notes/f1495547-437b-4e06-901b-75085dc75bc1", "label": "베이즈 회의록", "title": "사법부의 구성·권한과 공정한 재판" }],
+      "note": "베이즈 회의록으로 남은 원본 — 퍼플렉시티 세션 링크는 미확보",
+      "evidence": ["app.baze.co 회의록 (2026-12-02 확인)"]
     },
     "t1126p4": {
       "status": "missing",
@@ -188,10 +191,11 @@
       "note": "퍼플렉시티 세션 정리(15:20)만 보존 — 세션 원문은 계정에만 있음"
     },
     "tbaze1126mat": {
-      "status": "missing",
+      "status": "linked",
       "perplexity": [],
-      "baze": [],
-      "note": "베이즈 '회의록 내보내기'(Markdown)로 받은 원문 — 세션 URL 미확보"
+      "baze": [{ "url": "https://app.baze.co/dashboard/project/29826/40882/00188412-10c8-4ecb-91a1-39636e41f6dd", "label": "베이즈 대화", "title": "속도 그래프와 정적분으로 위치와 이동 거리 구하기" }],
+      "note": "베이즈 프로젝트 29826 대화 — 퍼플렉시티 세션 링크는 미확보",
+      "evidence": ["app.baze.co 프로젝트 11월 26일 목 (2026-12-02 확인)"]
     },
     "h20261019p1phys": {
       "status": "linked",

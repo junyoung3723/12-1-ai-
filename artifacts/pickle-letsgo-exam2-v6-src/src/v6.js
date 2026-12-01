@@ -111,7 +111,12 @@
 
   /* ---------------------------------- helpers ---------------------------------- */
   function dLabel(d) { const x = new Date(d + 'T00:00:00'); return { dd: pad(x.getDate()), mm: x.getMonth() + 1 + '월', wd: WD[x.getDay()], full: `${x.getMonth() + 1}월 ${x.getDate()}일 (${WD[x.getDay()]})` }; }
-  function lecStatus(l) { return sessCount(l.id) ? (sessOf(l.id).status === 'partial' ? 'part' : 'ok') : 'none'; }
+  function lecStatus(l) {
+    const s = sessOf(l.id);
+    const p = (s.perplexity || []).length, b = (s.baze || []).length;
+    if (!p && !b) return 'none';
+    return (p && b) ? 'ok' : 'part';
+  }
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
   function dayKey(d) { return d; }
   function outline(body) {
