@@ -1,5 +1,6 @@
 {
- "at": "2026-12-01 22:14",
+ "at": "2026-12-02 00:50 KST",
+ "html": "artifacts/pickle-hanbyeol-exam2-integrated-pro.html",
  "consoleErrors": 0,
  "overflow": 0,
  "contrastDark": 4.97,
@@ -53,12 +54,17 @@
   {
    "name": "⑩ 메모 + JSON 백업/복원 + 원문",
    "ok": true,
-   "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+   "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
   },
   {
    "name": "⑪ 기존 학습앱 열람(iframe)",
    "ok": true,
    "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+  },
+  {
+   "name": "⑫ 이슈 #13 확정 데이터 보강",
+   "ok": true,
+   "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
   },
   {
    "name": "① 30분 타이머 + 플래시카드",
@@ -108,12 +114,17 @@
   {
    "name": "⑩ 메모 + JSON 백업/복원 + 원문",
    "ok": true,
-   "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+   "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
   },
   {
    "name": "⑪ 기존 학습앱 열람(iframe)",
    "ok": true,
    "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+  },
+  {
+   "name": "⑫ 이슈 #13 확정 데이터 보강",
+   "ok": true,
+   "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
   }
  ],
  "views": {
@@ -155,15 +166,15 @@
     "revealed": 1,
     "recallSaved": 1,
     "quizTotal": 6,
-    "type": "short",
+    "type": "ox",
     "trap": true,
     "wrongQueue": 1
    },
    "contrast_quiz": {
-    "checked": 142,
+    "checked": 144,
     "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
+    "min": 5.0155974781114745,
+    "minText": "O"
    },
    "search": {
     "정족수": 9,
@@ -241,7 +252,7 @@
    },
    "memo": {
     "saved": "정족수는 재적/출석 분모부터",
-    "file": "exam2-progress-2026-12-01.json",
+    "file": "exam2-progress-2026-12-02.json",
     "bytes": 917,
     "imported": "가져온 메모"
    },
@@ -265,6 +276,12 @@
     "title": "정치의 구조 · 3교시",
     "html": 12947
    },
+   "deep": {
+    "n": 5,
+    "items": 20,
+    "traps": 2,
+    "first": "이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 행위자(옳고 그름을 판단해 행동하고 책임지는 존재) v"
+   },
    "overflow_matrix": {
     "vw": 390,
     "doc": 390,
@@ -282,7 +299,7 @@
     "wide": []
    },
    "contrast_subject": {
-    "checked": 577,
+    "checked": 637,
     "fail": [],
     "min": 5.0155974781114745,
     "minText": "생명과학"
@@ -304,13 +321,13 @@
     "wide": []
    },
    "contrast_info": {
-    "checked": 183,
+    "checked": 184,
     "fail": [],
     "min": 5.168555560022562,
     "minText": "PRO"
    },
    "contrast_light_home": {
-    "checked": 135,
+    "checked": 134,
     "fail": [],
     "min": 4.818670769898672,
     "minText": "🙈 가림막 인출"
@@ -321,7 +338,7 @@
     "wide": []
    },
    "contrast_light_compare": {
-    "checked": 584,
+    "checked": 583,
     "fail": [],
     "min": 4.818670769898672,
     "minText": "🙈 가림막 인출"
@@ -375,15 +392,20 @@
     {
      "name": "⑩ 메모 + JSON 백업/복원 + 원문",
      "ok": true,
-     "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+     "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
     },
     {
      "name": "⑪ 기존 학습앱 열람(iframe)",
      "ok": true,
      "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+    },
+    {
+     "name": "⑫ 이슈 #13 확정 데이터 보강",
+     "ok": true,
+     "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
     }
    ],
-   "featOk": 11
+   "featOk": 12
   },
   "1280": {
    "featCount": 10,
@@ -423,15 +445,15 @@
     "revealed": 1,
     "recallSaved": 1,
     "quizTotal": 6,
-    "type": "ox",
+    "type": "mcq",
     "trap": true,
     "wrongQueue": 1
    },
    "contrast_quiz": {
-    "checked": 146,
+    "checked": 153,
     "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "O"
+    "min": 5.168555560022562,
+    "minText": "PRO"
    },
    "search": {
     "정족수": 9,
@@ -509,7 +531,7 @@
    },
    "memo": {
     "saved": "정족수는 재적/출석 분모부터",
-    "file": "exam2-progress-2026-12-01.json",
+    "file": "exam2-progress-2026-12-02.json",
     "bytes": 917,
     "imported": "가져온 메모"
    },
@@ -533,6 +555,12 @@
     "title": "정치의 구조 · 3교시",
     "html": 12947
    },
+   "deep": {
+    "n": 5,
+    "items": 20,
+    "traps": 2,
+    "first": "이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 행위자(옳고 그름을 판단해 행동하고 책임지는 존재) v"
+   },
    "overflow_matrix": {
     "vw": 1280,
     "doc": 1280,
@@ -550,7 +578,7 @@
     "wide": []
    },
    "contrast_subject": {
-    "checked": 579,
+    "checked": 639,
     "fail": [],
     "min": 5.0155974781114745,
     "minText": "생명과학"
@@ -572,13 +600,13 @@
     "wide": []
    },
    "contrast_info": {
-    "checked": 185,
+    "checked": 186,
     "fail": [],
     "min": 5.168555560022562,
     "minText": "PRO"
    },
    "contrast_light_home": {
-    "checked": 137,
+    "checked": 136,
     "fail": [],
     "min": 4.818670769898672,
     "minText": "🙈 가림막 인출"
@@ -589,7 +617,7 @@
     "wide": []
    },
    "contrast_light_compare": {
-    "checked": 586,
+    "checked": 585,
     "fail": [],
     "min": 4.818670769898672,
     "minText": "🙈 가림막 인출"
@@ -643,15 +671,20 @@
     {
      "name": "⑩ 메모 + JSON 백업/복원 + 원문",
      "ok": true,
-     "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+     "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
     },
     {
      "name": "⑪ 기존 학습앱 열람(iframe)",
      "ok": true,
      "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+    },
+    {
+     "name": "⑫ 이슈 #13 확정 데이터 보강",
+     "ok": true,
+     "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
     }
    ],
-   "featOk": 11
+   "featOk": 12
   }
  },
  "shots": [
@@ -659,12 +692,16 @@
   "02-search-390.png",
   "03-raw-390.png"
  ],
+ "finalShots": [
+  "home-390.png",
+  "study-390.png"
+ ],
  "pageerrors": [],
  "console": [],
  "minContrast": {
   "contrast_home_dark": 5.17,
   "contrast_timer": 5.02,
-  "contrast_quiz": 5.02,
+  "contrast_quiz": 5.17,
   "contrast_search": 5.0,
   "contrast_compare": 5.02,
   "contrast_raw": 4.97,
