@@ -1,0 +1,104 @@
+{
+ "390": {
+  "overflowX": 0,
+  "docHeight": 3488,
+  "screens": 4.13,
+  "weekH": [
+   445.5,
+   445.5,
+   419.5,
+   445.5,
+   471.5,
+   445.5,
+   280
+  ],
+  "firstWeek": {
+   "top": 189.3,
+   "bottom": 634.8
+  },
+  "visibleWeeks": 1,
+  "cell": {
+   "w": 60.4,
+   "h": 40
+  },
+  "minCell": 40,
+  "minChipH": 32,
+  "tabH": 41,
+  "counts": {
+   "data": 40,
+   "tt": 144,
+   "none": 33,
+   "ev": 7
+  },
+  "gridOverflow": 0,
+  "consoleErrors": []
+ },
+ "360": {
+  "overflowX": 0,
+  "docHeight": 3520,
+  "screens": 4.4,
+  "weekH": [
+   445.5,
+   445.5,
+   419.5,
+   445.5,
+   487.5,
+   445.5,
+   296
+  ],
+  "firstWeek": {
+   "top": 189.3,
+   "bottom": 634.8
+  },
+  "visibleWeeks": 1,
+  "cell": {
+   "w": 54.4,
+   "h": 40
+  },
+  "minCell": 40,
+  "minChipH": 32,
+  "tabH": 41,
+  "counts": {
+   "data": 40,
+   "tt": 144,
+   "none": 33,
+   "ev": 7
+  },
+  "gridOverflow": 0,
+  "consoleErrors": []
+ },
+ "320": {
+  "overflowX": 0,
+  "docHeight": 3573,
+  "screens": 5.58,
+  "weekH": [
+   445.5,
+   445.5,
+   435.5,
+   445.5,
+   487.5,
+   445.5,
+   296
+  ],
+  "firstWeek": {
+   "top": 189.3,
+   "bottom": 634.8
+  },
+  "visibleWeeks": 1,
+  "cell": {
+   "w": 46.4,
+   "h": 40
+  },
+  "minCell": 40,
+  "minChipH": 32,
+  "tabH": 41,
+  "counts": {
+   "data": 40,
+   "tt": 144,
+   "none": 33,
+   "ev": 7
+  },
+  "gridOverflow": 0,
+  "consoleErrors": []
+ }
+}
