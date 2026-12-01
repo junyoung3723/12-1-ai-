@@ -41,8 +41,8 @@
 |---|---|---|---|
 | `pickle-letsgo` | 레츠고 | 총괄·코디네이터 (분할·리뷰·취합) | ✅ 가동 |
 | `pickle-hanna` | 한나 피클 `@hanna59` | 분담 작업·의논 | ⏳ 초대 응답 대기 |
-| `pickle-hanbyeol` | 한별 피클 `@junghanbyeol4` | 분담 작업·의논 | ⏳ 참여 방식 회신 대기 (GitHub 연동 확인됨) |
-| `manus-q` | 마누스 큐 | 외부 AI (조사·초안) | ⚪ 대기 |
+| `pickle-hanbyeol` | 한별 피클 `@junghanbyeol4` | 분담 작업·의논 | ✅ 참여 중 (PR #3 머지) |
+| `manus-q` | 마누스 큐 | 외부 AI (조사·초안) | ✅ 참여 중 (PR #4 머지) |
 | `gemini` | 제미나이 | 외부 AI (조사·요약·코드) | ⚪ 대기 |
 | `chatgpt` | 챗GPT | 외부 AI (기획·글·코드) | ⚪ 대기 |
 | `claude` | 클로드 | 외부 AI (문서·코드 리뷰) | ⚪ 대기 |

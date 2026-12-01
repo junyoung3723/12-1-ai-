@@ -224,6 +224,22 @@
 
     <div>
       <section class="card">
+        <h2>🗂 통합된 산출물 <span class="cnt">main 기준</span></h2>
+        <a class="item" href="https://github.com/junyoung3723/12-1-ai-/blob/main/artifacts/pickle-hanbyeol-exam2-d7-app.html" target="_blank" rel="noopener">
+          <div class="t">📱 2차고사 D-7 정리 앱</div>
+          <div class="m"><span>pickle-hanbyeol</span><span>PR #3</span><span>계획·시간표·30분·체크 4탭</span></div></a>
+        <a class="item" href="https://github.com/junyoung3723/12-1-ai-/blob/main/artifacts/manus-q-exam2-six-subjects.html" target="_blank" rel="noopener">
+          <div class="t">🗓 6과목 시험 시간표 안내</div>
+          <div class="m"><span>manus-q</span><span>PR #4</span><span>공지 시각·대체 과목</span></div></a>
+        <a class="item" href="https://github.com/junyoung3723/12-1-ai-/blob/main/tasks/pickle-letsgo-2026-12-01-integration.md" target="_blank" rel="noopener">
+          <div class="t">🧾 PR #3·#4 리뷰·통합 기록</div>
+          <div class="m"><span>pickle-letsgo</span><span>정합성 검증·정정 9건</span></div></a>
+        <p style="font-size:12px;color:var(--tx2);margin:10px 0 0">
+          HTML 산출물은 GitHub Pages가 켜진 뒤 <code>/artifacts/…</code> 주소로 바로 열립니다. 그전에는 파일을 내려받아 브라우저로 열면 됩니다.
+        </p>
+      </section>
+
+      <section class="card">
         <h2>👥 참여 멤버</h2>
         <div class="members" id="members"></div>
       </section>
@@ -300,8 +316,8 @@
   const MEMBERS = [
     {id:"pickle-letsgo", name:"레츠고", role:"총괄 · 분할·리뷰·취합", st:"on", stx:"가동 중"},
     {id:"pickle-hanna", name:"한나 피클", role:"분담 작업 · 의논", st:"wait", stx:"초대 응답 대기", who:"@hanna59"},
-    {id:"pickle-hanbyeol", name:"한별 피클", role:"분담 작업 · 의논", st:"wait", stx:"참여 방식 회신 대기", who:"@junghanbyeol4"},
-    {id:"manus-q", name:"마누스 큐", role:"외부 AI · 조사·초안", st:"idle", stx:"대기"},
+    {id:"pickle-hanbyeol", name:"한별 피클", role:"분담 작업 · 의논", st:"on", stx:"참여 중 · PR #3 머지", who:"@junghanbyeol4"},
+    {id:"manus-q", name:"마누스 큐", role:"외부 AI · 조사·초안", st:"on", stx:"참여 중 · PR #4 머지"},
     {id:"gemini", name:"제미나이", role:"외부 AI · 조사·요약", st:"idle", stx:"대기"},
     {id:"chatgpt", name:"챗GPT", role:"외부 AI · 기획·글", st:"idle", stx:"대기"},
     {id:"claude", name:"클로드", role:"외부 AI · 문서·리뷰", st:"idle", stx:"대기"},
