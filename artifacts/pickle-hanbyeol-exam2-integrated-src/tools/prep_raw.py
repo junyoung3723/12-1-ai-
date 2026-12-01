@@ -42,6 +42,17 @@ def mask(body):
     return body
 
 
+CLASSMATE = [n for n in NAME_ALWAYS if n not in ('준영',)]
+
+
+def mask_app(html):
+    """학습앱 HTML 안에 남은 급우 이름·연락처도 가린다(코드가 아닌 본문 문자열만 해당)."""
+    for nm in CLASSMATE:
+        html = html.replace(nm, '○○')
+    html = re.sub(r'[\w.+-]+@[\w-]+\.[\w.]+', '[이메일 삭제]', html)
+    return html
+
+
 def clean_text(t):
     t = t.replace('\r\n', '\n')
     t = re.sub(r'<img[^>]*>', '', t)
@@ -98,7 +109,7 @@ def main():
             scope = extra[name][1]
         if not subj:
             continue
-        html = open(path, encoding='utf-8').read()
+        html = mask_app(open(path, encoding='utf-8').read())
         label = name
         apps.append(dict(
             id=name, name=label, subject=subj, scope=scope,
