@@ -120,6 +120,7 @@ async def run():
             v['overflow_home'] = await page.evaluate(OVERFLOW_JS)
             v['contrast_home_dark'] = await page.evaluate(CONTRAST_JS)
             await page.evaluate("document.getElementById('toast').classList.remove('on')")
+            await page.wait_for_timeout(350)
             if w == 390:
                 await page.screenshot(path=os.path.join(SHOTS, '01-home-390.png'))
                 report['shots'].append('01-home-390.png')
@@ -209,6 +210,7 @@ async def run():
                 if w == 390:
                     await page.fill('#searchInput', '정족수'); await page.wait_for_timeout(500)
                     await page.evaluate("document.getElementById('toast').classList.remove('on')")
+                    await page.wait_for_timeout(450)
                     await page.screenshot(path=os.path.join(SHOTS, '02-search-390.png'))
                     report['shots'].append('02-search-390.png')
                 return (n1 >= 5 and ov and hasRaw and deep and deepLen > 50000,
@@ -348,6 +350,7 @@ async def run():
                 names = await page.evaluate("['민재','서윤','광진'].some(n=>document.querySelector('.rawview').textContent.includes(n))")
                 v['raw'] = {'len': rawlen, 'note': maskedNote, 'namesLeft': names}
                 await page.evaluate("document.getElementById('toast').classList.remove('on')")
+                await page.wait_for_timeout(450)
                 if w == 390:
                     await page.screenshot(path=os.path.join(SHOTS, '03-raw-390.png'))
                     report['shots'].append('03-raw-390.png')

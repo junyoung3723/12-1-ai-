@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01 22:10",
+ "at": "2026-12-01 22:12",
  "consoleErrors": 0,
  "overflow": 0,
  "contrastDark": 4.97,
@@ -155,15 +155,15 @@
     "revealed": 1,
     "recallSaved": 1,
     "quizTotal": 6,
-    "type": "short",
+    "type": "ox",
     "trap": true,
     "wrongQueue": 1
    },
    "contrast_quiz": {
-    "checked": 142,
+    "checked": 144,
     "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
+    "min": 5.0155974781114745,
+    "minText": "O"
    },
    "search": {
     "정족수": 9,
