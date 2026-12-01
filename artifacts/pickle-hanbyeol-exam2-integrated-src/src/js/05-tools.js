@@ -429,6 +429,18 @@ function openMemo() {
 }
 
 /* ---------- 원문 뷰어 ---------- */
+function openPerplexitySource(date, period, kind) {
+  const item = (RAW.perplexitySources || []).find(x => x.date === date && x.period === period);
+  if (!item || !['question', 'answer'].includes(kind)) { toast('원문을 찾을 수 없습니다'); return; }
+  const isQuestion = kind === 'question';
+  const label = isQuestion ? 'Perplexity 질문 원문' : 'Perplexity 답변 원문';
+  const text = isQuestion ? item.question : item.answer;
+  const provenance = isQuestion ? item.questionProvenance : item.answerProvenance;
+  openOverlay({ title: label, sub: `${esc(item.lessonLabel)} · ${esc(item.subject)}`,
+    body: `<div class="card card-pad"><div class="mini-note">${esc(provenance)}</div><div class="mini-note" style="margin-top:5px">출처: <a href="${esc(item.sessionUrl)}" target="_blank" rel="noopener noreferrer">Perplexity 세션 원문</a></div></div><div class="card card-pad"><pre class="rawview" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(text)}</pre></div>`,
+    foot: '<button class="btn" type="button" data-ov-close>닫기</button>' });
+}
+
 function openRaw(tid, q) {
   const t = TR[tid]; if (!t) { toast('원문을 찾을 수 없습니다'); return; }
   const apps = appsAt(t.date, t.period);

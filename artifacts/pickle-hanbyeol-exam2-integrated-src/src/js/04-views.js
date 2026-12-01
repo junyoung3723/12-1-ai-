@@ -153,6 +153,8 @@ function openCell(dateStr, p) {
   </div>`;
 
   const rowBtns = [];
+  const px = (RAW.perplexitySources || []).find(x => x.date === dateStr && x.period === p);
+  if (px) rowBtns.push(`<button class="btn btn-sm" type="button" data-px-source="question">Perplexity 질문 원문</button><button class="btn btn-sm" type="button" data-px-source="answer">Perplexity 답변 원문</button>`);
   if (tr) rowBtns.push(`<button class="btn btn-sm btn-grad" type="button" data-raw="${tr.id}">📄 수업 원문 보기 (${(tr.chars / 1000).toFixed(1)}천 자)</button>`);
   if (mainS && DECKS[mainS]) rowBtns.push(`<button class="btn btn-sm" type="button" data-flash="${mainS}">${mainS} 카드 →</button>`);
   if (rowBtns.length) h += `<div class="row" style="margin-top:8px">${rowBtns.join('')}</div>`;
@@ -168,6 +170,7 @@ function openCell(dateStr, p) {
     renderWeeks();
   });
   $$('#shb [data-raw]').forEach(b => b.addEventListener('click', () => { closeSheet(); openRaw(b.dataset.raw); }));
+  $$('#shb [data-px-source]').forEach(b => b.addEventListener('click', () => { closeSheet(); openPerplexitySource(dateStr, p, b.dataset.pxSource); }));
   $$('#shb [data-flash]').forEach(b => b.addEventListener('click', () => { closeSheet(); openFlash(b.dataset.flash); }));
   $$('#shb [data-app]').forEach(b => b.addEventListener('click', () => { closeSheet(); openApp(b.dataset.app); }));
   const sh = $('#sheet'), bd = $('#bd');
