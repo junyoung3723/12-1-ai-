@@ -943,6 +943,7 @@ if (!T.log || T.log.date !== todayKey()) T.log = { date: todayKey(), minutes: 0,
 if (T.running && T.endAt) {
   T.remain = Math.max(0, Math.round((T.endAt - Date.now()) / 1000));
   if (T.remain <= 0) { T.running = false; T.endAt = 0; T.remain = 0; }
+  saveT();
 }
 function saveT() { store.set(TKEY, T); }
 function beep() {

@@ -62,9 +62,9 @@
    "quiz": {
     "total": 31,
     "first_type": "mcq",
-    "feedback": "✓ 정답\n— 정답: 재적 과반수 출석 + 출석 2/3 이상 찬성\n\n해설\n헌법 제53조 제4항 — 재적의원 과반수의 출석과 출석의원 3분의 2 이",
+    "feedback": "✓ 정답\n— 정답: 양치식물\n\n해설\n양치식물(고사리)은 관다발이 있지만 종자로 번식하지 않는다. 선태식물은 관다발도 없다.\n\n왜 틀리는가\n\n관다",
     "has_trap": true,
-    "score_text": "1 / 31 · 정치 · 4지선다\n정답 1"
+    "score_text": "1 / 31 · 생명과학 · 4지선다\n정답 1"
    },
    "contrast_quiz": {
     "checked": 152,
@@ -183,13 +183,13 @@
    },
    "quiz": {
     "total": 31,
-    "first_type": "short",
-    "feedback": "✓ 정답\n— 정답: 80\n\n해설\n전체 대립유전자는 200개. a는 Aa에서 40개 + aa에서 120개 = 160개이므로 160/200 = 80",
+    "first_type": "ox",
+    "feedback": "✓ 정답\n— 정답: X (틀리다)\n\n해설\nrecommend 뒤 당위의 that절에는 (should) + 동사원형을 쓰므로 read가 맞다. ev",
     "has_trap": true,
-    "score_text": "1 / 31 · 생명과학 · 단답\n정답 1"
+    "score_text": "1 / 31 · 영어Ⅱ · O/X\n정답 1"
    },
    "contrast_quiz": {
-    "checked": 144,
+    "checked": 146,
     "fail": [],
     "min": 4.894243783898454,
     "minText": "01"
