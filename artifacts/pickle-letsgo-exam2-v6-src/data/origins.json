@@ -125,9 +125,21 @@
       "status": "linked",
       "perplexity": [],
       "baze": [
-        { "url": "https://app.baze.co/dashboard/project/28636/56949/8f99c0e9-71d5-49df-afe3-7ec6d568ecf6", "label": "베이즈 세션 · 13:51 피드백", "title": "수행평가 피드백" },
-        { "url": "https://app.baze.co/dashboard/project/28644/56948/69282f8a-a31c-4322-9b45-579a0633f123", "label": "베이즈 세션 · 13:56 공문 작성", "title": "공문 작성" },
-        { "url": "https://app.baze.co/dashboard/project/28644/56948/977c3662-1c8d-42c4-8c5e-1cfdc87a18b9", "label": "베이즈 세션 · 13:59 기자 시점", "title": "기자 시점 글쓰기" }
+        {
+          "url": "https://app.baze.co/dashboard/project/28636/56949/8f99c0e9-71d5-49df-afe3-7ec6d568ecf6",
+          "label": "베이즈 세션 · 13:51 피드백",
+          "title": "수행평가 피드백"
+        },
+        {
+          "url": "https://app.baze.co/dashboard/project/28644/56948/69282f8a-a31c-4322-9b45-579a0633f123",
+          "label": "베이즈 세션 · 13:56 공문 작성",
+          "title": "공문 작성"
+        },
+        {
+          "url": "https://app.baze.co/dashboard/project/28644/56948/977c3662-1c8d-42c4-8c5e-1cfdc87a18b9",
+          "label": "베이즈 세션 · 13:59 기자 시점",
+          "title": "기자 시점 글쓰기"
+        }
       ],
       "note": "11/20 국어 수행평가 녹음 3건을 각각 베이즈로 정리 — 퍼플렉시티 세션 링크는 미확보",
       "evidence": ["data/raw.json 본문 세션 URL"]
@@ -180,6 +192,284 @@
       "perplexity": [],
       "baze": [],
       "note": "베이즈 '회의록 내보내기'(Markdown)로 받은 원문 — 세션 URL 미확보"
+    },
+    "h20261019p1phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/6c34e2f4-b34d-46f7-be11-cde17ed65db6", "label": "퍼플렉시티 원본", "title": "전기용량·저항 도입 수업" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261019p2phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/04445fbb-a382-4659-b3b4-4f5dec02302d", "label": "퍼플렉시티 원본", "title": "전기용량과 전하량 변화" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261019p3pol": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/29dfd18b-d961-43aa-b6f6-6d116f5d0af6", "label": "퍼플렉시티 원본", "title": "서답형 시험 답안 정리" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261019kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/8088db0b-769a-452f-90ee-be3c1a247646", "label": "퍼플렉시티 원본", "title": "제목·주제 선택형 지문(백신 개발)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261019eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/eeff55bb-9d4c-4757-b8bc-cfafa8287fa6", "label": "퍼플렉시티 원본", "title": "영어 말하기 점검(면접 형식)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261021p1phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/3d732441-d6ef-4816-9e4e-d9f308696a34", "label": "퍼플렉시티 원본", "title": "10/19 1교시 물리 기록 정리" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261021p1eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/34365c1a-b153-41e1-8da7-3918f8d0c32c", "label": "퍼플렉시티 원본", "title": "영어Ⅱ 수업(1교시)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261021p2kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/d4f25c93-7008-48c7-97fd-3d8d759666af", "label": "퍼플렉시티 원본", "title": "환경·생태 토론 수업" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261021phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/d97269e5-ba44-4ede-9b31-2ee291e3e1da", "label": "퍼플렉시티 원본", "title": "반도체·상대성이론 출제 포인트" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261022p1pol": {
+      "status": "linked",
+      "perplexity": [
+        {
+          "url": "https://www.perplexity.ai/search/3565d644-1e6b-46da-876f-eca032747339",
+          "label": "퍼플렉시티 원본",
+          "title": "법치주의·법의 위계"
+        },
+        {
+          "url": "https://www.perplexity.ai/search/cb73ddc6-8046-4457-bb5a-2cdaf0e9f32f",
+          "label": "퍼플렉시티 원본",
+          "title": "법치주의·법의 위계"
+        }
+      ],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261028p2bio": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/b2c9bc40-515a-44d4-a3d6-7d31466e6cf5", "label": "퍼플렉시티 원본", "title": "생명과학 수업(2교시)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261028p3eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/acff300b-906b-41f8-8d28-f2e5d57257de", "label": "퍼플렉시티 원본", "title": "영어Ⅱ 교과서 67쪽" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261103p3kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/bd4c2bee-b90a-43ca-8467-ebafe619188a", "label": "퍼플렉시티 원본", "title": "국어 3교시 수업" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261103bio": {
+      "status": "linked",
+      "perplexity": [],
+      "baze": [{ "url": "https://app.baze.co/dashboard/meeting-notes/dee3b150-1ddb-4630-a406-369c44a5e4ee", "label": "BAZE 회의록", "title": "감염성 질환과 면역 체계 수업" }],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261104p1calc": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/e5a0aaeb-f0ae-4d3c-87a0-e0e51bc08e88", "label": "퍼플렉시티 원본", "title": "자취(PA:PB=2:1)·실근 개수" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261104p2bio": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/29ceb60c-77fd-4b5c-89fd-20e94391bcb3", "label": "퍼플렉시티 원본", "title": "유전 정보와 세포" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261104p3eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/ba9c770a-0143-4f24-9b9c-bdef12e8ce80", "label": "퍼플렉시티 원본", "title": "영어Ⅱ 독해(대안적 방법)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261109p2phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/91237ba9-35c4-4705-b64a-ed1dce120216", "label": "퍼플렉시티 원본", "title": "물리 2교시 문제 풀이" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261109p3pol": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/eda4b22f-a8b9-49c5-8c78-6dcfbd765f8f", "label": "퍼플렉시티 원본", "title": "정치 3교시(수능 응원·수업)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261109p4phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/7f7242c5-bc30-48bb-a881-69e96950fac0", "label": "퍼플렉시티 원본", "title": "PN 접합 다이오드 원리" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261109eng": {
+      "status": "linked",
+      "perplexity": [
+        {
+          "url": "https://www.perplexity.ai/search/51a96ed7-6fe3-400d-ac37-fe350844c9c1",
+          "label": "퍼플렉시티 원본",
+          "title": "영어 문법(no+명사 부정)"
+        },
+        {
+          "url": "https://www.perplexity.ai/search/e64071bb-0261-42e0-9078-fbff53e17de5",
+          "label": "퍼플렉시티 원본",
+          "title": "영어 문법(no+명사 부정)"
+        }
+      ],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261110p1pol": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/f3b69fa2-8713-41f1-a1bd-221281f65987", "label": "퍼플렉시티 원본", "title": "대통령제 전시회·정부형태" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261110p4kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/52823718-0bda-4207-9185-bad789b51a1b", "label": "퍼플렉시티 원본", "title": "2,000자 미래 상황 글쓰기" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261111p1calc": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/786ba3cf-f8e5-4b53-8a61-703f76f92961", "label": "퍼플렉시티 원본", "title": "적분의 기본 공식과 조건으로 함수 구하기" }],
+      "baze": [
+        {
+          "url": "https://app.baze.co/dashboard/meeting-notes/f0439474-10af-496f-a74b-457b7be2fd07",
+          "label": "BAZE 회의록",
+          "title": "적분의 기본 공식과 조건으로 함수 구하기"
+        },
+        {
+          "url": "https://app.baze.co/dashboard/meeting-notes/cc8bdfe4-f243-40f9-b1d2-e9373ea24b01",
+          "label": "BAZE 회의록",
+          "title": "적분의 기본 공식과 조건으로 함수 구하기"
+        }
+      ],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261111p3eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/2a4f2484-2ad6-4ef4-8ca5-164377f816ce", "label": "퍼플렉시티 원본", "title": "영어Ⅱ 시험 대비" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261112p7calc": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/9453160d-be1e-432e-986a-a5803fcf3c28", "label": "퍼플렉시티 원본", "title": "비용함수와 총비용(적분)" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261113p2eng": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d", "label": "퍼플렉시티 원본", "title": "영어Ⅱ 발음·문장 반복" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261117p4kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/5a8c6199-d101-43ae-8d2d-962c6cc0b4f1", "label": "퍼플렉시티 원본", "title": "11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ②" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261117p방과후calc": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/dea7ba4c-72e8-498b-beb0-df73e231f0f4", "label": "퍼플렉시티 원본", "title": "양변 미분으로 f(x) 구하기" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261118kor": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/20df6e47-381d-45df-a9eb-3c52c4ee3183", "label": "퍼플렉시티 원본", "title": "「카메라와 워커」 수업" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261123p1phys": {
+      "status": "missing",
+      "perplexity": [],
+      "baze": [],
+      "note": "녹취록 전사 — 세션 링크 없음",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261123p2phys": {
+      "status": "linked",
+      "perplexity": [{ "url": "https://www.perplexity.ai/search/1921d565-9280-4701-a5b2-d817b2b5dbe5", "label": "퍼플렉시티 원본", "title": "파동의 중첩과 합성파" }],
+      "baze": [],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261126p5bio": {
+      "status": "missing",
+      "perplexity": [],
+      "baze": [],
+      "note": "녹취록 전사 — 세션 링크 없음",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261130p3pol": {
+      "status": "linked",
+      "perplexity": [],
+      "baze": [{ "url": "https://app.baze.co/dashboard/meeting-notes/f1495547-437b-4e06-901b-75085dc75bc1", "label": "BAZE 회의록", "title": "사법부의 구성·권한과 공정한 재판" }],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
+    },
+    "h20261201p6bio": {
+      "status": "linked",
+      "perplexity": [],
+      "baze": [{ "url": "https://app.baze.co/dashboard/meeting-notes/1f74a35b-494c-4535-8a5d-20ad99c55f31", "label": "BAZE 회의록", "title": "동물 분류와 발생 특징 수업" }],
+      "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+      "evidence": ["reports/study-records-1019-1201-inventory.md"]
     }
   }
 }

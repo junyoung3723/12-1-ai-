@@ -464,3 +464,23 @@ html[data-theme="dark"] .dday b{color:#a5b4fc}
   .sheet{position:static;background:none}
   .sheet-in{box-shadow:none;border:0;max-height:none}
 }
+
+/* =========================================================================
+   [pickle-hanbyeol] 날짜 글 아티클 리더 + 암기 가림막 + 오답 노트 (2026-12-02)
+   ========================================================================= */
+.readfull p{margin:0 0 1.02em;font-size:15.5px;line-height:1.95;color:var(--ink2);letter-spacing:-.003em}
+.readfull p:first-child{color:var(--ink)}
+.readfull p:first-child:first-letter{font-weight:700}
+.readmeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:16px 0 4px;padding-top:12px;border-top:1px solid var(--line)}
+.mask-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:var(--r);border:1px solid var(--line2);
+  background:linear-gradient(180deg,var(--surface),var(--surface2));box-shadow:var(--shadow-s);cursor:pointer}
+.mask-card:hover{border-color:var(--ink4)}
+.mask-card .mq{font-size:16px;line-height:1.6;font-weight:600;color:var(--ink)}
+.mask-card .ans{padding-top:12px;border-top:1px dashed var(--line2);font-size:14.5px;line-height:1.8;color:var(--ink2);
+  filter:blur(6px);user-select:none;transition:filter .18s ease}
+.mask-card.on .ans{filter:none;user-select:text}
+.mask-card .small{color:var(--ink3)}
+@media (max-width:720px){
+  .readfull p{font-size:15px;line-height:1.9}
+  .mask-card{padding:16px}
+}

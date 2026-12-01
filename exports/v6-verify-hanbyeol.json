@@ -1,0 +1,68 @@
+{
+  "by": "pickle-hanbyeol",
+  "at": "2026-12-02 05:18 KST",
+  "target": "exports/exam2-6subjects-v6.html (= artifacts/exam2-full-1019-1201-app.html)",
+  "build": "artifacts/pickle-letsgo-exam2-v6-src/build_v6.py",
+  "sha256_12": "83ee1fd8e855",
+  "data": {
+    "transcripts": 62,
+    "chars": 919796,
+    "dates": 21,
+    "sessions_linked": 50,
+    "archive_articles": 89,
+    "feed_blocks": 29,
+    "tools": 12
+  },
+  "viewports": {
+    "390x844": {
+      "console_errors": 0,
+      "page_errors": 0,
+      "overflow": {
+        "home": 0,
+        "archive": 0,
+        "tools": 0,
+        "dark": 0
+      },
+      "article_paras": 13,
+      "article_expand": true,
+      "mask_reveal": true,
+      "wrong_note_items": 1
+    },
+    "1280x800": {
+      "console_errors": 0,
+      "page_errors": 0,
+      "overflow": {
+        "home": 0,
+        "archive": 0,
+        "tools": 0,
+        "dark": 0
+      },
+      "article_paras": 13,
+      "article_expand": true,
+      "mask_reveal": true,
+      "wrong_note_items": 1
+    }
+  },
+  "tools_12": [
+    "포모도로 타이머",
+    "플래시카드",
+    "랜덤 퀴즈",
+    "비교표",
+    "치트시트",
+    "서술형 연습",
+    "D-6 플래너",
+    "통합 검색",
+    "오개념 방어",
+    "내 진도",
+    "암기 가림막",
+    "오답 노트"
+  ],
+  "shots": "exports/v6-shots/ (archive·article·tools·mask·wrong·player·dark, mobile+desktop)",
+  "privacy": {
+    "phones": 0,
+    "emails_other_than_owner": 0,
+    "known_classmate_names": 0,
+    "masked_tokens": 558
+  },
+  "pass": true
+}
