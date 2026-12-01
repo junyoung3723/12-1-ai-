@@ -1,0 +1,772 @@
+{
+ "at": "2026-12-01 22:07",
+ "consoleErrors": 0,
+ "overflow": 0,
+ "contrastDark": 4.97,
+ "contrastLight": 4.82,
+ "features": [
+  {
+   "name": "① 30분 타이머 + 플래시카드",
+   "ok": true,
+   "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+  },
+  {
+   "name": "② 암기 가림막 + 랜덤 퀴즈",
+   "ok": true,
+   "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+  },
+  {
+   "name": "③ 전역 통합 검색 + 딥링크",
+   "ok": true,
+   "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+  },
+  {
+   "name": "④ 교시 완료 체크 + 진도 게이지",
+   "ok": true,
+   "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+  },
+  {
+   "name": "⑤ 헷갈림·오답 북마크 모아보기",
+   "ok": true,
+   "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+  },
+  {
+   "name": "⑥ 6과목 1:1 비교표",
+   "ok": true,
+   "note": "22쌍 · 판별 22 · 함정 22"
+  },
+  {
+   "name": "⑦ 과목별 1장 치트시트",
+   "ok": true,
+   "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+  },
+  {
+   "name": "⑧ D-6 역산 스케줄러",
+   "ok": true,
+   "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+  },
+  {
+   "name": "⑨ 서술형 키워드 자가채점",
+   "ok": true,
+   "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+  },
+  {
+   "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+   "ok": true,
+   "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+  },
+  {
+   "name": "⑪ 기존 학습앱 열람(iframe)",
+   "ok": true,
+   "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+  },
+  {
+   "name": "① 30분 타이머 + 플래시카드",
+   "ok": true,
+   "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+  },
+  {
+   "name": "② 암기 가림막 + 랜덤 퀴즈",
+   "ok": true,
+   "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+  },
+  {
+   "name": "③ 전역 통합 검색 + 딥링크",
+   "ok": true,
+   "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+  },
+  {
+   "name": "④ 교시 완료 체크 + 진도 게이지",
+   "ok": true,
+   "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+  },
+  {
+   "name": "⑤ 헷갈림·오답 북마크 모아보기",
+   "ok": true,
+   "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+  },
+  {
+   "name": "⑥ 6과목 1:1 비교표",
+   "ok": true,
+   "note": "22쌍 · 판별 22 · 함정 22"
+  },
+  {
+   "name": "⑦ 과목별 1장 치트시트",
+   "ok": true,
+   "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+  },
+  {
+   "name": "⑧ D-6 역산 스케줄러",
+   "ok": true,
+   "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+  },
+  {
+   "name": "⑨ 서술형 키워드 자가채점",
+   "ok": true,
+   "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+  },
+  {
+   "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+   "ok": true,
+   "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+  },
+  {
+   "name": "⑪ 기존 학습앱 열람(iframe)",
+   "ok": true,
+   "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+  }
+ ],
+ "views": {
+  "390": {
+   "featCount": 10,
+   "overflow_home": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_home_dark": {
+    "checked": 115,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "timer": {
+    "t0": "30:00",
+    "t1": "29:59",
+    "pause": "29:59",
+    "pause_hold": "29:59",
+    "flip": true,
+    "saved": 1
+   },
+   "contrast_timer": {
+    "checked": 147,
+    "fail": [],
+    "min": 5.02163257594014,
+    "minText": "독서와작문"
+   },
+   "overflow_timer": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "recall_quiz": {
+    "masked": 4,
+    "blur": "blur(6px)",
+    "revealed": 1,
+    "recallSaved": 1,
+    "quizTotal": 6,
+    "type": "short",
+    "trap": true,
+    "wrongQueue": 1
+   },
+   "contrast_quiz": {
+    "checked": 142,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "search": {
+    "정족수": 9,
+    "meta": "“정족수” 결과 9건 카드 2 · 포인트 1 · 서술형 1 · 기록 2 · 퀴즈 1 · 원문 2",
+    "overlay": true,
+    "악의평범성": 10,
+    "rawHit": true,
+    "11/16": 11,
+    "deep": true,
+    "deepLen": 72069
+   },
+   "contrast_search": {
+    "checked": 93,
+    "fail": [],
+    "min": 4.998690404207147,
+    "minText": "11/16"
+   },
+   "progress": {
+    "before": "진도 1%",
+    "after": "진도 2%",
+    "stored": 1,
+    "gauge": 1,
+    "bars": 6,
+    "sheet": true
+   },
+   "bookmark": {
+    "cards": 1,
+    "list": 1,
+    "quizList": 1,
+    "weak": 1
+   },
+   "compare": {
+    "pairs": 22,
+    "verdict": 22,
+    "trap": 22
+   },
+   "contrast_compare": {
+    "checked": 888,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "overflow_compare": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "cheat": {
+    "tabs": 6,
+    "secs": 4,
+    "rows": 13,
+    "perSubject": [
+     4,
+     3,
+     3,
+     3,
+     4,
+     3
+    ],
+    "print": 1
+   },
+   "planner": {
+    "days": 9,
+    "tasks": 25,
+    "checked": 1,
+    "saved": 1
+   },
+   "essay": {
+    "keys": 4,
+    "hit": 3,
+    "miss": 1,
+    "model": "block",
+    "saved": 1,
+    "res": "키워드 3 / 4 포함\n✓ 재적 과반수\n✓ 출석\n✓ 3분의 2\n✕ 견제\n누락 키워드를 넣어 다시 써 보세요."
+   },
+   "memo": {
+    "saved": "정족수는 재적/출석 분모부터",
+    "file": "exam2-progress-2026-12-01.json",
+    "bytes": 917,
+    "imported": "가져온 메모"
+   },
+   "raw": {
+    "len": 72069,
+    "note": true,
+    "namesLeft": false
+   },
+   "contrast_raw": {
+    "checked": 449,
+    "fail": [],
+    "min": 4.973528481811855,
+    "minText": "11/17 3교시 · 72.1천 자 · 출처 퍼플렉시티"
+   },
+   "overflow_raw": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "app": {
+    "title": "정치의 구조 · 3교시",
+    "html": 12947
+   },
+   "overflow_matrix": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_matrix": {
+    "checked": 438,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "overflow_subject": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_subject": {
+    "checked": 577,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생명과학"
+   },
+   "overflow_exam": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_exam": {
+    "checked": 89,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "overflow_info": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_info": {
+    "checked": 183,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "contrast_light_home": {
+    "checked": 135,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🙈 가림막 인출"
+   },
+   "overflow_light": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_light_compare": {
+    "checked": 584,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🙈 가림막 인출"
+   },
+   "features": [
+    {
+     "name": "① 30분 타이머 + 플래시카드",
+     "ok": true,
+     "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+    },
+    {
+     "name": "② 암기 가림막 + 랜덤 퀴즈",
+     "ok": true,
+     "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+    },
+    {
+     "name": "③ 전역 통합 검색 + 딥링크",
+     "ok": true,
+     "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+    },
+    {
+     "name": "④ 교시 완료 체크 + 진도 게이지",
+     "ok": true,
+     "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+    },
+    {
+     "name": "⑤ 헷갈림·오답 북마크 모아보기",
+     "ok": true,
+     "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+    },
+    {
+     "name": "⑥ 6과목 1:1 비교표",
+     "ok": true,
+     "note": "22쌍 · 판별 22 · 함정 22"
+    },
+    {
+     "name": "⑦ 과목별 1장 치트시트",
+     "ok": true,
+     "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+    },
+    {
+     "name": "⑧ D-6 역산 스케줄러",
+     "ok": true,
+     "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+    },
+    {
+     "name": "⑨ 서술형 키워드 자가채점",
+     "ok": true,
+     "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+    },
+    {
+     "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+     "ok": true,
+     "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+    },
+    {
+     "name": "⑪ 기존 학습앱 열람(iframe)",
+     "ok": true,
+     "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+    }
+   ],
+   "featOk": 11
+  },
+  "1280": {
+   "featCount": 10,
+   "overflow_home": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_home_dark": {
+    "checked": 117,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "timer": {
+    "t0": "30:00",
+    "t1": "29:59",
+    "pause": "29:59",
+    "pause_hold": "29:59",
+    "flip": true,
+    "saved": 1
+   },
+   "contrast_timer": {
+    "checked": 149,
+    "fail": [],
+    "min": 5.02163257594014,
+    "minText": "독서와작문"
+   },
+   "overflow_timer": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "recall_quiz": {
+    "masked": 4,
+    "blur": "blur(6px)",
+    "revealed": 1,
+    "recallSaved": 1,
+    "quizTotal": 6,
+    "type": "mcq",
+    "trap": true,
+    "wrongQueue": 1
+   },
+   "contrast_quiz": {
+    "checked": 153,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "search": {
+    "정족수": 9,
+    "meta": "“정족수” 결과 9건 카드 2 · 포인트 1 · 서술형 1 · 기록 2 · 퀴즈 1 · 원문 2",
+    "overlay": true,
+    "악의평범성": 10,
+    "rawHit": true,
+    "11/16": 11,
+    "deep": true,
+    "deepLen": 72069
+   },
+   "contrast_search": {
+    "checked": 95,
+    "fail": [],
+    "min": 4.998690404207147,
+    "minText": "11/16"
+   },
+   "progress": {
+    "before": "진도 1%",
+    "after": "진도 2%",
+    "stored": 1,
+    "gauge": 1,
+    "bars": 6,
+    "sheet": true
+   },
+   "bookmark": {
+    "cards": 1,
+    "list": 1,
+    "quizList": 1,
+    "weak": 1
+   },
+   "compare": {
+    "pairs": 22,
+    "verdict": 22,
+    "trap": 22
+   },
+   "contrast_compare": {
+    "checked": 890,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "overflow_compare": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "cheat": {
+    "tabs": 6,
+    "secs": 4,
+    "rows": 13,
+    "perSubject": [
+     4,
+     3,
+     3,
+     3,
+     4,
+     3
+    ],
+    "print": 1
+   },
+   "planner": {
+    "days": 9,
+    "tasks": 25,
+    "checked": 1,
+    "saved": 1
+   },
+   "essay": {
+    "keys": 4,
+    "hit": 3,
+    "miss": 1,
+    "model": "block",
+    "saved": 1,
+    "res": "키워드 3 / 4 포함\n✓ 재적 과반수\n✓ 출석\n✓ 3분의 2\n✕ 견제\n누락 키워드를 넣어 다시 써 보세요."
+   },
+   "memo": {
+    "saved": "정족수는 재적/출석 분모부터",
+    "file": "exam2-progress-2026-12-01.json",
+    "bytes": 917,
+    "imported": "가져온 메모"
+   },
+   "raw": {
+    "len": 72069,
+    "note": true,
+    "namesLeft": false
+   },
+   "contrast_raw": {
+    "checked": 451,
+    "fail": [],
+    "min": 4.973528481811855,
+    "minText": "11/17 3교시 · 72.1천 자 · 출처 퍼플렉시티"
+   },
+   "overflow_raw": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "app": {
+    "title": "정치의 구조 · 3교시",
+    "html": 12947
+   },
+   "overflow_matrix": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_matrix": {
+    "checked": 440,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "overflow_subject": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_subject": {
+    "checked": 579,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생명과학"
+   },
+   "overflow_exam": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_exam": {
+    "checked": 91,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "overflow_info": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_info": {
+    "checked": 185,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "contrast_light_home": {
+    "checked": 137,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🙈 가림막 인출"
+   },
+   "overflow_light": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_light_compare": {
+    "checked": 586,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🙈 가림막 인출"
+   },
+   "features": [
+    {
+     "name": "① 30분 타이머 + 플래시카드",
+     "ok": true,
+     "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+    },
+    {
+     "name": "② 암기 가림막 + 랜덤 퀴즈",
+     "ok": true,
+     "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+    },
+    {
+     "name": "③ 전역 통합 검색 + 딥링크",
+     "ok": true,
+     "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+    },
+    {
+     "name": "④ 교시 완료 체크 + 진도 게이지",
+     "ok": true,
+     "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+    },
+    {
+     "name": "⑤ 헷갈림·오답 북마크 모아보기",
+     "ok": true,
+     "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+    },
+    {
+     "name": "⑥ 6과목 1:1 비교표",
+     "ok": true,
+     "note": "22쌍 · 판별 22 · 함정 22"
+    },
+    {
+     "name": "⑦ 과목별 1장 치트시트",
+     "ok": true,
+     "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+    },
+    {
+     "name": "⑧ D-6 역산 스케줄러",
+     "ok": true,
+     "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+    },
+    {
+     "name": "⑨ 서술형 키워드 자가채점",
+     "ok": true,
+     "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+    },
+    {
+     "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+     "ok": true,
+     "note": "메모 저장·내보내기 exam2-progress-2026-12-01.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+    },
+    {
+     "name": "⑪ 기존 학습앱 열람(iframe)",
+     "ok": true,
+     "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+    }
+   ],
+   "featOk": 11
+  }
+ },
+ "shots": [
+  "01-home-390.png",
+  "02-search-390.png",
+  "03-raw-390.png",
+  "03-compare-1280.png"
+ ],
+ "pageerrors": [],
+ "console": [],
+ "minContrast": {
+  "contrast_home_dark": 5.17,
+  "contrast_timer": 5.02,
+  "contrast_quiz": 5.17,
+  "contrast_search": 5.0,
+  "contrast_compare": 5.02,
+  "contrast_raw": 4.97,
+  "contrast_matrix": 5.02,
+  "contrast_subject": 5.02,
+  "contrast_exam": 5.17,
+  "contrast_info": 5.17,
+  "contrast_light_home": 4.82,
+  "contrast_light_compare": 4.82
+ },
+ "contrastFailures": {},
+ "overflowDetail": {
+  "390:overflow_home": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_timer": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_compare": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_raw": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_matrix": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_subject": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_exam": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_info": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "390:overflow_light": {
+   "vw": 390,
+   "doc": 390,
+   "wide": []
+  },
+  "1280:overflow_home": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_timer": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_compare": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_raw": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_matrix": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_subject": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_exam": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_info": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  },
+  "1280:overflow_light": {
+   "vw": 1280,
+   "doc": 1280,
+   "wide": []
+  }
+ }
+}
