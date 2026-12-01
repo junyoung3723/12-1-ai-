@@ -1,0 +1,57 @@
+{
+  "schema": "exam2.retrieval.v1",
+  "title": "독서와 작문·물리학Ⅰ 인출 연습 보강",
+  "language": "ko",
+  "provenance": {
+    "scope_basis": "Issue #13 assignment: 독서와 작문 134–221쪽(4–6단원), 물리학Ⅰ 98–194쪽(축전기부터 특수 상대성 이론). Page ranges are supplied scope metadata, not page-level evidence for individual items.",
+    "local_source": "PR #15 source checkout data/kor.json, data/phys.json, and data/extras.json were inspected. Existing cards, quizzes, comparison tables, cheat sheets, and essays already cover introductory summaries and common traps.",
+    "source_vs_explanation": "No textbook passages or classroom transcript text are reproduced. The 'source_basis' fields identify the local study-data topics used as scope anchors. All question wording, worked examples, answer explanations, and teaching analogies in this file are newly written AI explanatory material, not quotations or verified textbook examples.",
+    "limitations": ["No original textbook pages, teacher handouts, or full authorized textbook text were supplied for page-by-page verification.", "Scope and subject labels follow issue comments and local PR data; verify against the official exam notice before relying on them.", "This supplement intentionally avoids duplicating existing app cards and quiz items; it is a compact add-on, not the requested textbook-wide 150-question corpus."]
+  },
+  "cards": [
+    {
+      "id":"hb-kor-recall-01","subject":"독서와작문","unit":"4단원 독해·논증","source_basis":"local data/kor.json: 정보 조직 방법·논설문; local data/extras.json: 6단원 쓰기 cheat sheet","q":"어떤 글이 ‘문제-원인-해결책’ 순서로 정보를 배열한다. 조직 방법은 무엇이며, 글의 주장과 자료를 읽을 때 추가로 점검할 두 가지는 무엇인가?","a":"문제 해결 구조다. 해결책이 제시된 문제의 원인에 대응하는지, 자료가 그 해결책의 효과를 실제로 뒷받침하는지 점검한다.","f":"논증 점검: 주장 → 근거의 관련성·충분성 → 예상 반론/반박 → 결론","ex":"예: 학교 주변 보행 안전 문제를 제기한 뒤 사고 원인을 밝히고, 원인에 맞춘 횡단보도·속도 저감 대책을 제시한다. 단순히 해결책을 나열하는 것과 원인에 대응시키는 것은 다르다.","cmp":"문제 해결은 문제-원인-대안의 연결을 조직한다. 비교·대조는 둘 이상의 대상의 공통점·차이를 조직한다.","trap":"대안이 있다는 이유만으로 문제 해결 구조라 판단하지 않는다. 문제와 원인, 대안 사이의 대응 관계를 확인한다.","source_vs_explanation":"질문·해설·예시는 새로 작성한 AI 설명 자료이며 교과서 원문이 아니다."
+    },
+    {
+      "id":"hb-kor-recall-02","subject":"독서와작문","unit":"4단원 사회·문화 글 읽기","source_basis":"local data/kor.json: 악의 평범성 카드·퀴즈; local data/extras.json: 독서 comparison/essay","q":"‘악의 평범성’을 서술할 때 행위자의 책임과 사유의 무능력은 어떻게 함께 설명해야 하는가?","a":"사유하지 않고 체제의 언어를 반복하는 평범한 행위가 악에 가담하게 될 수 있다는 설명과, 그런 설명이 행위의 책임을 면제하지 않는다는 점을 함께 쓴다. 원인 설명과 면책 판단은 별개다.","f":"서술 뼈대: 사유·판단의 결핍 → 체제 순응/악의 실행 가능성; 설명 ≠ 면책","ex":"답안에서 ‘사유하지 못했으므로 책임이 없다’라고 결론 내리지 말고, 행위의 메커니즘을 설명한 뒤 책임 판단을 분리해 적는다.","cmp":"‘악의 평범성’은 악행의 발생을 설명하는 테제이지, 악행을 정당화하거나 자동 면책하는 규칙이 아니다.","trap":"‘평범하다’를 ‘가벼운 잘못’ 또는 ‘책임 없음’으로 바꾸어 쓰지 않는다.","source_vs_explanation":"개념명은 local data/kor.json의 학습 항목에 근거하며, 답안 틀과 해설은 AI 작성 설명이다."
+    },
+    {
+      "id":"hb-kor-recall-03","subject":"독서와작문","unit":"4단원 인문·예술 글 읽기","source_basis":"local data/kor.json: 로봇의 도덕적 지위 카드; local data/extras.json: 해당 비교표","q":"로봇이 실제로 고통을 느끼는지 확인하기 어렵다는 문제에 대해 실재론과 관계론은 각각 어떤 판단 기준을 제시하는가?","a":"실재론은 마음·감정·고통 등 대상의 실제 속성 유무를 기준으로 삼는다. 관계론은 인간이 그 존재와 맺는 관계와 대하는 태도를 기준으로 삼아 윤리적 고려의 범위를 다시 묻는다.","f":"실재론: 속성의 실재 여부 / 관계론: 관계·태도","ex":"사례를 분석할 때 ‘로봇이 마음이 있다/없다’라는 주장만 찾지 말고, 글쓴이가 지위 판정의 기준을 속성에 두는지 관계에 두는지 표시한다.","cmp":"관계론은 실재론의 과학적 증명이 이미 끝났다고 전제하지 않는다. 두 관점은 증거의 강약보다 판단 기준이 다르다.","trap":"로봇을 친절히 대해야 한다는 결론만으로 관계론이라고 판정하지 말고, 그 이유가 관계적 태도인지 실제 감각 능력인지 확인한다.","source_vs_explanation":"개념 구분은 local data/kor.json에 있는 기존 학습 항목을 범위 기준으로 삼았다. 문항과 판별 절차는 AI 작성이다."
+    },
+    {
+      "id":"hb-kor-recall-04","subject":"독서와작문","unit":"5단원 문학 읽기","source_basis":"local data/kor.json: 카메라와 워커·눈길 카드; local data/extras.json: 작품 비교표","q":"작품 해석 답안에서 소재의 상징과 인물의 동기를 구별하는 안전한 서술 순서는?","a":"먼저 작품 속 장면에서 소재가 놓인 상황을 확인하고, 반복·대조되는 의미를 근거로 소재의 기능을 말한 뒤, 그 근거와 인물의 선택을 연결한다. 근거가 부족하면 동기를 단정하지 않는다.","f":"장면 근거 → 소재의 기능/상징 → 인물 선택과의 연결","ex":"카메라와 워커를 언급할 때 사전적 상징만 붙이지 말고, 작품에서 누가 어떤 맥락으로 바라보거나 사용하는지를 덧붙여 해석을 뒷받침한다.","cmp":"상징은 소재가 환기하는 의미이고, 동기는 인물이 행동을 선택한 이유다. 하나가 다른 하나를 자동으로 증명하지 않는다.","trap":"작품 간 공통 소재만 보고 두 작품의 중심 갈등을 합치지 않는다. 해당 장면과 서술자의 시점을 각각 확인한다.","source_vs_explanation":"작품명·기본 학습 주제는 local data/kor.json을 범위 기준으로 삼았다. 이 일반 독해 절차와 예시는 AI 작성이며 작품 원문 인용이 아니다."
+    },
+    {
+      "id":"hb-kor-recall-05","subject":"독서와작문","unit":"6단원 정보 조직·글쓰기","source_basis":"local data/kor.json: 정보 조직 카드; local data/extras.json: 독서 cheat sheet","q":"다음 정보를 가장 분명하게 조직할 방법을 고르고 이유를 설명하라: ‘도서관 이용 증가의 원인을 먼저 제시하고, 그 결과를 설명한다.’","a":"인과 구조다. 원인(이용 증가 요인)과 결과(그로 인한 변화)의 관계를 중심으로 내용을 배열하기 때문이다.","f":"인과 조직: 원인 → 결과 (또는 결과를 먼저 제시한 뒤 원인 설명)","ex":"‘새 좌석 정책 때문에 이용자가 늘었고, 그 결과 대기 시간이 길어졌다’처럼 원인과 결과의 연결어 및 실제 관계를 확인한다.","cmp":"시간 순서는 사건 발생 순서, 인과는 원인과 결과의 관계가 중심이다. 시간적으로 먼저 일어났다는 것만으로 원인이라고 단정할 수 없다.","trap":"‘이후에 일어났다’를 ‘그것 때문에 일어났다’와 동일시하지 않는다.","source_vs_explanation":"조직 방법 용어는 local data/kor.json의 기존 카드에 있으며, 사례와 인과 추론 주의점은 AI 작성이다."
+    },
+    {
+      "id":"hb-kor-recall-06","subject":"독서와작문","unit":"6단원 수필·일기·논설문","source_basis":"local data/kor.json: 수필·일기 및 논설문 카드; local data/extras.json: 비교표","q":"개인 경험으로 시작한 글이 수필답게 발전하려면 경험 뒤에 무엇을 더해야 하며, 논설문에서 근거는 어떤 기능을 해야 하는가?","a":"경험을 통해 얻은 생각·성찰을 구체적 이유와 연결해 독자에게 의미를 확장한다. 논설문 근거는 주장과 관련되어야 하고, 자료·사례가 실제로 주장을 뒷받침해야 한다.","f":"경험 → 구체적 성찰 / 주장 → 관련 근거 → 추론","ex":"‘그 일이 인상 깊었다’에서 멈추지 말고 무엇을 새롭게 이해했는지 설명한다. 주장을 반복하는 문장은 근거가 아니다.","cmp":"일기는 자기 기록이 중심일 수 있지만 수필은 독자에게 전달될 주제·성찰을 구성한다. 갈래 판정은 날짜나 1인칭 사용 하나만으로 하지 않는다.","trap":"개인적 경험이 등장한다는 이유만으로 일기라고 단정하거나, ‘좋았다’ 같은 평가만으로 성찰을 대신하지 않는다.","source_vs_explanation":"갈래·논설문 항목은 local data/kor.json의 기존 학습 자료에 기반하고, 문항·평가 관점은 AI 작성이다."
+    },
+    {
+      "id":"hb-phy-recall-01","subject":"물리학Ⅰ","unit":"2-1-3 축전기","source_basis":"local data/phys.json: 축전기 카드·퀴즈; local data/extras.json: 물리 치트시트","q":"같은 축전기에 12 μC의 전하가 쌓였을 때 전압이 6 V라면 정전 용량은 얼마인가? 답의 단위도 쓰라.","a":"C=Q/V=(12 μC)/(6 V)=2 μF. 1 F=1 C/V 이므로 단위는 패럿이며, 여기서는 마이크로패럿이다.","f":"C = Q/V; [C] = F = C/V","ex":"정량 예시: Q=12×10⁻⁶ C, V=6 V이면 C=2×10⁻⁶ F.","cmp":"정전 용량은 저장된 전하량 자체가 아니라 전압 1 V당 저장 전하량이다.","trap":"μC를 C로 환산하지 않거나, Q/V 대신 V/Q를 계산하지 않도록 정의와 단위를 함께 확인한다.","source_vs_explanation":"공식은 local data/phys.json의 학습 항목을 범위 기준으로 삼았다. 수치는 독립적으로 만든 연습 예시이며 교과서 예제가 아니다."
+    },
+    {
+      "id":"hb-phy-recall-02","subject":"물리학Ⅰ","unit":"2-1-3 축전기 에너지","source_basis":"local data/phys.json: 축전기 카드; local data/extras.json: 물리 치트시트","q":"C=4 μF인 축전기에 3 V를 걸었다. 저장 에너지를 구하고, 전압을 6 V로 두 배 하면 에너지는 어떻게 되는가?","a":"U=½CV²=½×4×10⁻⁶×3²=18×10⁻⁶ J=18 μJ. 정전 용량이 일정하면 U는 V²에 비례하므로 전압을 두 배로 하면 에너지는 네 배인 72 μJ다.","f":"U = ½CV² = ½QV = Q²/(2C) (각각 고정 조건을 구별)","ex":"같은 C에서 V: 3→6 V라면 U:18→72 μJ. 전압 배율을 에너지에 그대로 적용하면 안 된다.","cmp":"C 고정: U∝V². Q 고정: U=Q²/(2C)로 비교. 무엇이 일정한지 먼저 본다.","trap":"전압을 두 배 했는데 에너지도 두 배라고 하지 않는다. 에너지 식의 제곱과 고정 조건을 확인한다.","source_vs_explanation":"기본 식은 local data/phys.json의 축전기 학습 항목에 근거한다. 계산 수치는 새로 만든 AI 연습문제다."
+    },
+    {
+      "id":"hb-phy-recall-03","subject":"물리학Ⅰ","unit":"3-2 전자기 유도","source_basis":"local data/phys.json: 패러데이·렌츠 카드·퀴즈","q":"200회 감은 코일의 자속이 0.04 Wb에서 0.01 Wb로 0.10 s 동안 변했다. 평균 유도 기전력의 크기를 구하라.","a":"|ε|=N|ΔΦ/Δt|=200×|−0.03|/0.10=60 V. 부호는 렌츠 법칙에 따른 방향을 나타내며, 크기는 60 V다.","f":"ε = −N ΔΦ/Δt; |ε| = N |ΔΦ|/Δt","ex":"자속 변화량은 최종−초기값 = −0.03 Wb. 절댓값으로 기전력 크기를 구하고, 방향 문제에서는 부호/렌츠 법칙을 별도로 해석한다.","cmp":"패러데이 법칙은 유도 기전력의 크기·변화율 관계, 렌츠 법칙은 유도 전류 방향을 정한다.","trap":"회전수 N을 빼먹거나 변화량의 부호를 기전력의 크기로 답하지 않는다. ‘크기’인지 ‘방향’인지 문제 표현을 확인한다.","source_vs_explanation":"법칙은 local data/phys.json의 기존 전자기 유도 항목을 기준으로 한다. 수치·계산은 새로 만든 AI 연습이다."
+    },
+    {
+      "id":"hb-phy-recall-04","subject":"물리학Ⅰ","unit":"에너지띠·반도체","source_basis":"local data/phys.json: 반도체 카드·퀴즈; local data/extras.json: 물리 비교표","q":"규소에 5족 도핑 원자를 넣어 전자 하나가 결합에 참여하지 못하는 상황을 설명한다. 다수 운반자와 시료의 전체 전하는 무엇인가?","a":"n형 반도체가 되며 다수 운반자는 전자다. 도핑으로 운반자 종류가 달라져도 시료 전체는 전기적으로 중성이다.","f":"5족 도핑 → n형 → 다수 운반자 전자; p형은 3족 도핑 → 양공","ex":"‘전자 수가 상대적으로 많다’는 말은 다수 운반자를 뜻한다. 시료가 순전하를 띤다는 뜻은 아니다.","cmp":"n형/p형은 다수 운반자의 이름을 붙인 것이지, 시료 전체의 음전하/양전하를 뜻하지 않는다.","trap":"n형=음전하로 대전, p형=양전하로 대전이라고 추론하지 않는다.","source_vs_explanation":"개념은 local data/phys.json 반도체 항목과 일치하도록 작성했으며, 문항 표현은 AI 작성이다."
+    },
+    {
+      "id":"hb-phy-recall-05","subject":"물리학Ⅰ","unit":"빛의 이중성·광전효과","source_basis":"local data/phys.json: 광전효과 카드·퀴즈; local data/extras.json: 물리 치트시트","q":"한 금속의 문턱 진동수보다 낮은 진동수의 빛을 비추고 세기만 크게 했다. 광전자가 방출되지 않는 이유를 에너지 관점에서 설명하라.","a":"광자 하나의 에너지는 hf다. 진동수가 문턱값보다 낮으면 광자 에너지가 일함수에 미치지 못하므로, 세기를 높여 광자 수를 늘려도 개별 광자의 에너지가 문턱을 넘지 않아 전자가 방출되지 않는다.","f":"hf₀ = W; 광전 방출 조건 f ≥ f₀ (이상화된 금속 표면 모델)","ex":"진동수는 광자 1개의 에너지와, 세기는 입사 광자 수와 관련된다. 두 변수를 분리해 상황을 설명한다.","cmp":"문턱 초과 후 세기 증가는 방출 전자 수에 영향을 줄 수 있고, 진동수 증가는 최대 운동에너지에 영향을 준다.","trap":"세기가 크면 광자 하나의 에너지도 커진다고 착각하지 않는다.","source_vs_explanation":"광전효과 개념은 local data/phys.json 학습 자료를 기준으로 삼았다. 문항·해설은 AI 작성이다."
+    },
+    {
+      "id":"hb-phy-recall-06","subject":"물리학Ⅰ","unit":"특수 상대성 이론","source_basis":"local data/phys.json: 시간 팽창·길이 수축 카드·퀴즈; local data/extras.json: 상대성 비교표","q":"관성계 A에서 두 사건이 같은 장소에서 일어나며 시계가 8 μs를 잰다. A에 대해 γ=1.5인 관성계 B에서는 두 사건 사이 시간 간격을 얼마로 측정하는가?","a":"A에서 두 사건이 같은 장소이므로 A가 고유 시간을 잰다: Δt₀=8 μs. B의 측정 시간은 Δt=γΔt₀=1.5×8=12 μs다.","f":"Δt = γΔt₀, γ≥1; 고유 시간은 두 사건이 한 장소에서 일어나는 계에서 측정","ex":"고유 시간을 찾을 때 먼저 사건이 같은 위치에서 발생하는 계를 찾는다. 그 뒤 이동 계 관측 시간에 γ를 곱한다.","cmp":"시간 간격의 고유값은 최소이고, 길이의 고유값은 물체와 함께 정지한 계에서 측정한 길이로 운동 방향 길이보다 길다.","trap":"‘움직이는 시계가 느리다’는 표현만 외워 시간식에서 γ를 나누지 않는다. 고유 시간의 관측자를 먼저 특정한다.","source_vs_explanation":"공식·정의 범위는 local data/phys.json에 근거하고, 수치 문제는 독립 작성 AI 연습이다."
+    }
+  ],
+  "recall_items": [
+    {"id":"hb-kor-r01","subject":"독서와작문","prompt":"주장-근거 논증을 점검할 때 근거에 던질 두 질문을 회상하라.","expected":"주장과 관련이 있는가? 충분하고 실제로 주장을 뒷받침하는가?","hint":"관련성 / 충분성","source_basis":"local data/kor.json 논설문 카드","label":"AI 작성 인출 문항"},
+    {"id":"hb-kor-r02","subject":"독서와작문","prompt":"‘설명’과 ‘면책’을 구별해 악의 평범성을 한 문장으로 말하라.","expected":"사유하지 않고 체제 언어를 반복하는 행위가 악에 가담하는 경로를 설명하되, 그것이 행위의 책임을 없애지는 않는다.","hint":"사유·언어 / 책임","source_basis":"local data/kor.json 악의 평범성 카드","label":"AI 작성 인출 문항"},
+    {"id":"hb-kor-r03","subject":"독서와작문","prompt":"비교·대조와 인과 조직을 각각 어떤 관계를 중심으로 배열하는지 말하라.","expected":"비교·대조는 대상 간 공통점·차이, 인과는 원인·결과 관계를 중심으로 배열한다.","hint":"대상 사이 / 사건 사이","source_basis":"local data/kor.json 정보 조직 카드","label":"AI 작성 인출 문항"},
+    {"id":"hb-phy-r01","subject":"물리학Ⅰ","prompt":"정전 용량 정의식과 평행판 축전기에서 면적·간격에 대한 비례 관계를 말하라.","expected":"C=Q/V, C=εS/d. 면적에 비례하고 극판 간격에 반비례한다.","hint":"Q/V와 S/d","source_basis":"local data/phys.json 축전기 카드","label":"AI 작성 인출 문항"},
+    {"id":"hb-phy-r02","subject":"물리학Ⅰ","prompt":"유도 전류의 방향을 결정하는 법칙과 그 방향의 핵심 문구는 무엇인가?","expected":"렌츠 법칙이며 유도 전류는 자기 선속의 변화를 방해하는 방향으로 흐른다.","hint":"변화를 방해","source_basis":"local data/phys.json 전자기 유도 카드","label":"AI 작성 인출 문항"},
+    {"id":"hb-phy-r03","subject":"물리학Ⅰ","prompt":"시간 팽창·길이 수축 식에서 γ가 들어가는 위치와 고유량의 관측 기준을 회상하라.","expected":"Δt=γΔt₀, L=L₀/γ. 고유 시간은 두 사건이 같은 장소에서 일어나는 계, 고유 길이는 물체에 대해 정지한 계에서 측정한다.","hint":"시간은 곱하고 길이는 나눈다","source_basis":"local data/phys.json 특수 상대성 카드","label":"AI 작성 인출 문항"}
+  ]
+}
