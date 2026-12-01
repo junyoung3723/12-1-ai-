@@ -1,0 +1,167 @@
+{
+  "subj": "영어Ⅱ",
+  "cards": [
+    {
+      "id": "eng-01",
+      "unit": "Lesson 4 — have + 목적어 + 과거분사 (5형식)",
+      "src": "11/18 3교시 전사 + e-waste 복습실 · 교과서 3~4과",
+      "q": "have it repaired와 have a technician repair it의 차이를 설명하시오.",
+      "a": "have + 목적어 + 과거분사는 목적어가 동작의 대상일 때 ‘O가 ~되게 하다/시키다’의 뜻이다. have it repaired는 노트북이 수리되는 대상이므로 과거분사다. 목적어가 동작을 직접 하는 주체이면 동사원형을 쓴다 — have a technician repair it(기술자가 수리하다).",
+      "f": "have + O + p.p. (수동) / have + O + 동사원형 (능동)",
+      "ex": "She can have it repaired. — 노트북을 수리 맡길 수 있다. / I had my hair cut. / I had him fix the bike.",
+      "cmp": "get + O + p.p.도 같은 뜻으로 쓰인다. make + O + 동사원형은 ‘강제로 시키다’의 뉘앙스.",
+      "trap": "우리말 ‘수리하다’에 끌려 repair를 쓰는 실수. 목적어(it)가 수리되는 대상이라는 점을 먼저 확인한다.",
+      "keys": ["사역동사", "목적격 보어", "과거분사", "have it repaired"]
+    },
+    {
+      "id": "eng-02",
+      "unit": "Lesson 4 — 수일치 (The amount of)",
+      "src": "11/18 수업 전사 · 본문 통계 문장",
+      "q": "The amount of e-waste produced each year is increasing. 에서 주어와 동사를 설명하시오.",
+      "a": "주어는 The amount(단수)이고, of e-waste produced each year는 amount를 꾸미는 수식어다. produced each year는 e-waste를 뒤에서 꾸미는 과거분사구다. 따라서 동사는 단수 is increasing이다.",
+      "f": "The amount of + 불가산명사 + 단수동사 / The number of + 복수명사 + 단수동사",
+      "ex": "본문: 2021년 5,740만 미터톤, 2014년보다 37% 증가. (보강: 2022년 약 6,200만 톤, 재활용률 22.3%)",
+      "cmp": "A number of + 복수명사 + 복수동사(= many) ↔ The number of + 단수동사",
+      "trap": "바로 앞 명사 e-waste에 끌려 are를 쓰는 오류. 수식어는 주어의 수를 바꾸지 않는다.",
+      "keys": ["the amount of", "단수 동사", "분사구", "the number of"]
+    },
+    {
+      "id": "eng-03",
+      "unit": "Lesson 4 — one vs it",
+      "src": "11/18 수업 전사",
+      "q": "buying a new one의 one과 have it repaired의 it은 각각 무엇을 가리키는가?",
+      "a": "one은 같은 종류의 다른 대상(a new one = a new computer)을, it은 앞서 나온 바로 그 대상(그 노트북)을 가리킨다.",
+      "f": "",
+      "ex": "My laptop is old, so I'm buying a new one. / My laptop broke, so I had it repaired.",
+      "cmp": "one = 같은 종류·다른 개체 / it = 동일한 개체 / ones = 복수",
+      "trap": "one과 it을 모두 ‘그것’으로 외우면 지시 대상이 달라지는 문제에서 틀린다.",
+      "keys": ["one", "it", "대명사 지시"]
+    },
+    {
+      "id": "eng-04",
+      "unit": "Lesson 4 — 계속적 which · the year when",
+      "src": "11/18 수업 전사",
+      "q": "쉼표 뒤 which와 the year when의 쓰임을 설명하시오.",
+      "a": "쉼표 뒤 which는 앞 절이나 앞 내용 전체를 덧붙여 설명하는 계속적 용법으로, 이 자리에 that은 쓸 수 없다. the year when은 선행사가 시간을 나타내고 뒤에 완전한 절이 오는 경우에 쓰는 관계부사다.",
+      "f": "",
+      "ex": "…, which means the amount was 37% higher than in 2014. / 2014, the year when data about e-waste was first collected.",
+      "cmp": "관계대명사 which = 뒤에 불완전한 절 / 관계부사 when·where = 뒤에 완전한 절",
+      "trap": "계속적 용법에 that을 쓰는 오류, when 뒤에 주어나 동사가 빠진 절을 두는 오류.",
+      "keys": ["계속적 관계대명사", "which", "the year when", "관계부사"]
+    },
+    {
+      "id": "eng-05",
+      "unit": "Lesson 4 — 미래진행 will be -ing · contribute to",
+      "src": "11/18 수업 전사",
+      "q": "she will be contributing to a serious problem을 해석하고 문법을 설명하시오.",
+      "a": "‘그녀는 심각한 문제에 한몫하게 될 것이다’라는 뜻이다. will be + -ing는 미래의 특정 시점에 진행 중인 동작을 나타내는 미래진행형이고, contribute to는 to 뒤에 명사나 동명사가 온다.",
+      "f": "will be + -ing  ·  contribute to + 명사/동명사",
+      "ex": "If she throws the laptop in the trash, she will be contributing to a serious problem: e-waste.",
+      "cmp": "will + 동사원형(단순 미래·의지) ↔ will be + -ing(진행 중인 미래)",
+      "trap": "will be contributing for로 쓰거나, to 뒤에 동사원형(contribute)을 두는 오류.",
+      "keys": ["미래진행", "will be -ing", "contribute to"]
+    },
+    {
+      "id": "eng-06",
+      "unit": "Lesson 3 — 가정법 (If it were not for / But for / Without)",
+      "src": "범위표 + 11/17 4교시 문법 정리",
+      "q": "If it were not for와 If it had not been for의 차이를 예와 함께 설명하시오.",
+      "a": "If it were not for + 명사는 현재 사실의 반대(‘~이 없다면’)를, If it had not been for + 명사는 과거 사실의 반대(‘~이 없었더라면’)를 나타낸다. 각각 But for, Without으로 바꿀 수 있다. 주절은 현재 반대면 would/could + 동사원형, 과거 반대면 would/could have + p.p.다.",
+      "f": "If it were not for = But for = Without + N → 주절 would + V",
+      "ex": "If it were not for her help, I would fail. / If it had not been for her help, I would have failed.",
+      "cmp": "현재 반대 = were not for / 과거 반대 = had not been for",
+      "trap": "두 표현의 시간대를 섞어 주절 시제를 틀리는 실수. Without 뒤에는 절이 아니라 명사(구)만 온다.",
+      "keys": ["가정법 과거", "가정법 과거완료", "But for", "Without"]
+    },
+    {
+      "id": "eng-07",
+      "unit": "Lesson 4 — 당위성을 나타내는 that절",
+      "src": "11/17 4교시 문법 + 11/18 지문",
+      "q": "suggest·demand·require·insist·recommend 뒤 that절의 동사 형태를 쓰고, 예외를 설명하시오.",
+      "a": "당위를 나타낼 때는 that절에 (should) + 동사원형을 쓴다. 주어가 3인칭 단수여도 -s를 붙이지 않는다. 다만 insist가 ‘무죄였다고 주장하다’처럼 사실을 주장하는 뜻이면 직설법(was)을 쓴다.",
+      "f": "suggest/demand/require/insist/recommend + that + S + (should) + V",
+      "ex": "The manager requested that the report be submitted by Friday. / He insisted that he was innocent at the time.",
+      "cmp": "당위의 insist = (should) + 원형 / 사실 주장의 insist = 직설법 · suggest가 ‘암시하다’일 때도 직설법",
+      "trap": "every student가 단수라서 reads를 쓰는 오류, insist를 무조건 당위로 보는 오류.",
+      "keys": ["당위성", "should 생략", "동사원형", "insist 예외"]
+    },
+    {
+      "id": "eng-08",
+      "unit": "Lesson 4 — 복합관계대명사",
+      "src": "범위표 + 수업 정리",
+      "q": "whoever·whichever·whatever의 뜻과 쓰임을 설명하시오.",
+      "a": "whoever는 ‘~하는 누구든지(anyone who)’, whichever는 ‘어느 것이든’, whatever는 ‘무엇이든’의 뜻이다. 명사절로 쓰여 주어·목적어가 되거나, 양보의 부사절(Whatever you say, …)로 쓰인다.",
+      "f": "",
+      "ex": "Whoever wants to join can sign up. / Whatever you choose, tell me first.",
+      "cmp": "whoever = 주격 / whomever = 목적격 / whichever = 선택 범위 있음 / whatever = 제한 없음",
+      "trap": "‘누구든지’로만 외워 주격·목적격을 구분하지 못하는 실수. 양보절과 명사절의 문장 성분을 확인해야 한다.",
+      "keys": ["whoever", "whichever", "whatever", "명사절", "양보절"]
+    },
+    {
+      "id": "eng-09",
+      "unit": "Lesson 3 — 상관접속사와 수일치·병렬구조",
+      "src": "범위표 + 10/28·11/09 수업 전사",
+      "q": "not A but B, not only A but also B의 수일치 규칙과 병렬구조의 원칙을 쓰시오.",
+      "a": "상관접속사로 연결된 주어의 동사는 B(동사에 가까운 쪽)에 수를 맞춘다. Not only the students but also the teacher is…처럼 쓴다. 병렬구조는 접속사로 연결된 요소를 같은 품사·형태로 맞추는 것이다.",
+      "f": "either A or B / neither A nor B / both A and B / not A but B → 동사는 B에 일치(B가 복수면 복수)",
+      "ex": "The policy affects not only students but also teachers.",
+      "cmp": "both A and B는 항상 복수 동사 / not only A but also B는 B에 일치",
+      "trap": "A에 수를 맞추는 실수. 병렬구조에서 to부정사와 동명사를 섞는 실수.",
+      "keys": ["상관접속사", "수일치", "병렬구조", "not A but B"]
+    }
+  ],
+  "quiz": [
+    {
+      "id": "eng-q1",
+      "type": "mcq",
+      "unit": "have + O + p.p.",
+      "q": "She can have it ___ at the repair shop.",
+      "opts": ["repair", "repairing", "repaired", "to repair"],
+      "a": 2,
+      "why": "it(노트북)은 수리되는 대상이므로 목적격 보어로 과거분사 repaired를 쓴다.",
+      "trap": "우리말 ‘수리하다’에 끌려 repair를 고르는 오류. 목적어와 분사의 의미 관계(수동)를 보라.",
+      "keys": ["have it repaired", "과거분사"]
+    },
+    {
+      "id": "eng-q2",
+      "type": "ox",
+      "unit": "당위성 that절",
+      "q": "The professor recommended that every student reads the chapter before class. 는 올바른 문장이다.",
+      "a": false,
+      "why": "recommend 뒤 당위의 that절에는 (should) + 동사원형을 쓰므로 read가 맞다. every student가 단수여도 -s를 붙이지 않는다.",
+      "trap": "주어의 인칭·수에 끌려 reads를 쓰는 오류.",
+      "keys": ["recommend", "동사원형", "should 생략"]
+    },
+    {
+      "id": "eng-q3",
+      "type": "short",
+      "unit": "가정법",
+      "q": "If it ___ not been for your help, I would have failed. 빈칸에 들어갈 말은?",
+      "a": ["had", "had been"],
+      "why": "과거 사실의 반대이므로 If it had not been for가 된다. 주절도 would have + p.p.다.",
+      "trap": "were를 쓰면 현재 반대가 되어 주절 시제와 어긋난다.",
+      "keys": ["had not been for", "가정법 과거완료"]
+    },
+    {
+      "id": "eng-q4",
+      "type": "mcq",
+      "unit": "계속적 which",
+      "q": "2021년 발생량을 말한 뒤 ‘이는 2014년보다 37% 많다는 뜻이다’를 덧붙일 때 알맞은 것은?",
+      "opts": [", which means it was 37% higher than in 2014", ", that means it was 37% higher than in 2014", ", what means it was 37% higher than in 2014", ", who means it was 37% higher than in 2014"],
+      "a": 0,
+      "why": "쉼표 뒤에서 앞 내용 전체를 받아 설명하는 계속적 용법에는 which를 쓴다. that은 계속적 용법에 쓸 수 없다.",
+      "trap": "that을 계속적 용법에 쓰는 오류, what을 관계대명사처럼 쓰는 오류.",
+      "keys": ["계속적 which", "that 불가"]
+    },
+    {
+      "id": "eng-q5",
+      "type": "ox",
+      "unit": "수일치",
+      "q": "The amount of e-waste produced each year are increasing. 는 올바른 문장이다.",
+      "a": false,
+      "why": "주어 The amount는 단수이므로 is increasing이 맞다. produced each year는 e-waste를 꾸미는 분사구다.",
+      "trap": "바로 앞의 e-waste에 동사를 일치시키는 오류.",
+      "keys": ["the amount of", "단수 동사", "분사구"]
+    }
+  ]
+}

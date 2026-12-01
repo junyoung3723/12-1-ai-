@@ -1,0 +1,259 @@
+{
+ "console": [],
+ "pageerror": [],
+ "views": {
+  "390": {
+   "overflow_home": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "contrast_home": {
+    "checked": 118,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "home_cards": 4,
+   "slots": 12,
+   "slot_done": 2,
+   "cards_stat": 52,
+   "quiz_stat": 31,
+   "timer": {
+    "t0": "30:00",
+    "after1.3s": "29:59",
+    "paused": "29:59",
+    "still_paused": "29:59"
+   },
+   "timer_store": {
+    "running": false,
+    "remain": 1799,
+    "subject": "독서와작문"
+   },
+   "timer_card_flip": true,
+   "timer_known_saved": true,
+   "contrast_timer": {
+    "checked": 150,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "flash": {
+    "q": "닫힌구간에서 최댓값·최솟값을 구하는 절차를 쓰고, f(",
+    "flip": true,
+    "fields": 6
+   },
+   "flash_next": "5 / 10",
+   "recall": {
+    "masked": 4,
+    "filter_masked": "blur(6px)",
+    "revealed": 1,
+    "filter_revealed": "none"
+   },
+   "recall_store": {
+    "pol-01": "know"
+   },
+   "contrast_recall": {
+    "checked": 147,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "quiz": {
+    "total": 31,
+    "first_type": "mcq",
+    "feedback": "✓ 정답\n— 정답: 재적 과반수 출석 + 출석 2/3 이상 찬성\n\n해설\n헌법 제53조 제4항 — 재적의원 과반수의 출석과 출석의원 3분의 2 이",
+    "has_trap": true,
+    "score_text": "1 / 31 · 정치 · 4지선다\n정답 1"
+   },
+   "contrast_quiz": {
+    "checked": 152,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "theme": "light",
+   "contrast_light_home": {
+    "checked": 119,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🎲 실전 랜덤 퀴즈"
+   },
+   "overflow_light": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   },
+   "weeks": 7,
+   "contrast_matrix": {
+    "checked": 414,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "record_cells": 47,
+   "sheet_open": true,
+   "subject_cards": 6,
+   "concept_rows": 52,
+   "contrast_subject": {
+    "checked": 467,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생명과학"
+   },
+   "exam_has_fixed_text": true,
+   "contrast_exam": {
+    "checked": 77,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "contrast_info": {
+    "checked": 213,
+    "fail": [],
+    "min": 5.052966427943802,
+    "minText": "정정"
+   },
+   "data_counts": {
+    "records": 53,
+    "days": 16
+   },
+   "overflow_info": {
+    "vw": 390,
+    "doc": 390,
+    "wide": []
+   }
+  },
+  "1280": {
+   "overflow_home": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "contrast_home": {
+    "checked": 118,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "home_cards": 4,
+   "slots": 12,
+   "slot_done": 2,
+   "cards_stat": 52,
+   "quiz_stat": 31,
+   "timer": {
+    "t0": "30:00",
+    "after1.3s": "29:59",
+    "paused": "29:59",
+    "still_paused": "29:59"
+   },
+   "timer_store": {
+    "running": false,
+    "remain": 1799,
+    "subject": "독서와작문"
+   },
+   "timer_card_flip": true,
+   "timer_known_saved": true,
+   "contrast_timer": {
+    "checked": 150,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "flash": {
+    "q": "닫힌구간에서 최댓값·최솟값을 구하는 절차를 쓰고, f(",
+    "flip": true,
+    "fields": 6
+   },
+   "flash_next": "5 / 10",
+   "recall": {
+    "masked": 4,
+    "filter_masked": "blur(6px)",
+    "revealed": 1,
+    "filter_revealed": "none"
+   },
+   "recall_store": {
+    "pol-01": "know"
+   },
+   "contrast_recall": {
+    "checked": 147,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "quiz": {
+    "total": 31,
+    "first_type": "short",
+    "feedback": "✓ 정답\n— 정답: 80\n\n해설\n전체 대립유전자는 200개. a는 Aa에서 40개 + aa에서 120개 = 160개이므로 160/200 = 80",
+    "has_trap": true,
+    "score_text": "1 / 31 · 생명과학 · 단답\n정답 1"
+   },
+   "contrast_quiz": {
+    "checked": 144,
+    "fail": [],
+    "min": 4.894243783898454,
+    "minText": "01"
+   },
+   "theme": "light",
+   "contrast_light_home": {
+    "checked": 119,
+    "fail": [],
+    "min": 4.818670769898672,
+    "minText": "🎲 실전 랜덤 퀴즈"
+   },
+   "overflow_light": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   },
+   "weeks": 7,
+   "contrast_matrix": {
+    "checked": 414,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생"
+   },
+   "record_cells": 47,
+   "sheet_open": true,
+   "subject_cards": 6,
+   "concept_rows": 52,
+   "contrast_subject": {
+    "checked": 467,
+    "fail": [],
+    "min": 5.0155974781114745,
+    "minText": "생명과학"
+   },
+   "exam_has_fixed_text": true,
+   "contrast_exam": {
+    "checked": 77,
+    "fail": [],
+    "min": 5.168555560022562,
+    "minText": "PRO"
+   },
+   "contrast_info": {
+    "checked": 213,
+    "fail": [],
+    "min": 5.052966427943802,
+    "minText": "정정"
+   },
+   "data_counts": {
+    "records": 53,
+    "days": 16
+   },
+   "overflow_info": {
+    "vw": 1280,
+    "doc": 1280,
+    "wide": []
+   }
+  }
+ },
+ "features": {},
+ "shots": [
+  "01-home-390.png",
+  "02-timer-390.png",
+  "04-recall-390.png",
+  "03-quiz-390.png",
+  "05-home-light-1280.png",
+  "06-subject-1280.png"
+ ]
+}
