@@ -9,7 +9,8 @@
 |---|---|
 | `base.json` | v4 캐논 데이터 — 기록 53건/16일, 핵심 항목 171, 출제 포인트 42, 시험 일정·범위 |
 | `data/{kor,phys,pol,eng,bio,calc}.json` | 과목별 상세 카드 52장 + 퀴즈 31문항 |
-| `data/raw.json` | 수업 전사본 27교시(마스킹 완료) + 기존 학습앱 38개 원본 HTML |
+| `data/raw.json` | 수업 전사본 27교시(마스킹 완료) + 기존 학습앱 38개 원본 HTML + 승인된 Perplexity 원문 1교시 |
+| `data/perplexity/` | 11월 23일 월 2교시 물리 질문(DOM 수작업 보존)·답변(Markdown export) 원문 파일 |
 | `data/extras.json` | 비교표 22쌍 · 치트시트 6과목 · D-6 플래너 9일 · 서술형 12문항 · 오개념 방어 |
 | `src/head.html` | 마크업(헤더·탭·뷰·시트·오버레이) |
 | `src/style.css` | v4 디자인 시스템(Linear/Vercel 그라데이션·WCAG AA) |
@@ -31,6 +32,7 @@
 ```bash
 python3 tools/prep_raw.py
 python3 tools/make_extras.py
+python3 tools/check_perplexity_source.py
 python3 build_integrated.py
 LD_LIBRARY_PATH=/workspace/.cache/syslibs/usr/lib/x86_64-linux-gnu python3 verify_integrated.py
 ```
