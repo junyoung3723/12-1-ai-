@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""v6 빌더 — base + 과목 카드/퀴즈 + raw + extras + courses + sessions → 단일 HTML.
+
+사용:
+  python3 build_v6.py            # artifacts/ + exports/ 에 쓰기
+  python3 build_v6.py --check    # 검사만
+"""
+import json, glob, os, sys, hashlib
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
+INCLUDE = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-src')
+ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ']
+OUTS = [
+    os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html'),
+    os.path.join(REPO, 'exports', 'exam2-6subjects-v6.html'),
+]
+
+
+def js_json(obj):
+    s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
+    return s.replace('</', '<\\/').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
+
+
+def load():
+    base = json.load(open(os.path.join(INCLUDE, 'base.json'), encoding='utf-8'))
+    subs = []
+    for f in sorted(glob.glob(os.path.join(INCLUDE, 'data', '*.json'))):
+        n = os.path.basename(f)
+        if n in ('raw.json', 'extras.json'):
+            continue
+        subs.append(json.load(open(f, encoding='utf-8')))
+    subs.sort(key=lambda d: ORDER.index(d['subj']))
+    assert [d['subj'] for d in subs] == ORDER, [d['subj'] for d in subs]
+    pro = {'subjects': subs,
+           'stats': {'cards': sum(len(d['cards']) for d in subs), 'quiz': sum(len(d['quiz']) for d in subs)}}
+    raw = json.load(open(os.path.join(INCLUDE, 'data', 'raw.json'), encoding='utf-8'))
+    extra = json.load(open(os.path.join(INCLUDE, 'data', 'extras.json'), encoding='utf-8'))
+    courses = json.load(open(os.path.join(ROOT, 'data', 'courses.json'), encoding='utf-8'))
+    sessions = json.load(open(os.path.join(ROOT, 'data', 'origins.json'), encoding='utf-8'))
+
+    # 전사본은 6과목만 (지구과학·법과사회 제외)
+    raw['transcripts'] = [t for t in raw['transcripts'] if t['subject'] in ORDER]
+    known = {t['id'] for t in raw['transcripts']}
+    for c in courses['courses']:
+        for ch in c['chapters']:
+            ch['lectures'] = [i for i in ch['lectures'] if i in known]
+    # 커리큘럼 누락 회차 점검
+    placed = {i for c in courses['courses'] for ch in c['chapters'] for i in ch['lectures']}
+    missing = sorted(known - placed)
+    if missing:
+        print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
+    return base, pro, raw, extra, courses, sessions
+
+
+def build(base, pro, raw, extra, courses, sessions, verify):
+    css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
+    head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
+    js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
+    payload = (
+        'const BASE=' + js_json(base) + ';\n'
+        'const PRO=' + js_json(pro) + ';\n'
+        'const RAW=' + js_json(raw) + ';\n'
+        'const EXTRA=' + js_json(extra) + ';\n'
+        'const COURSES=' + js_json(courses) + ';\n'
+        'const SESS=' + js_json(sessions) + ';\n'
+        'const VERIFY=' + js_json(verify) + ';\n'
+    )
+    return head.replace('/*DATA*/', payload + js)
+
+
+def main():
+    base, pro, raw, extra, courses, sessions = load()
+    vpath = os.path.join(ROOT, 'verify-report.json')
+    verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
+    html = build(base, pro, raw, extra, courses, sessions, verify)
+    print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']),
+          '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'])
+    print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
+    scripts = html.count('</script')
+    if scripts != 1:
+        print('WARN: </script count', scripts)
+    if '--check' in sys.argv:
+        return
+    for out in OUTS:
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        with open(out, 'w', encoding='utf-8') as f:
+            f.write(html)
+        print('wrote', os.path.relpath(out, REPO), hashlib.sha256(html.encode()).hexdigest()[:12])
+
+
+if __name__ == '__main__':
+    main()
