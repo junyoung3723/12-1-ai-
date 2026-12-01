@@ -219,7 +219,7 @@ function renderSubjects() {
       </div>
       <div class="sbody">
         <div class="bar-row" style="margin-bottom:8px"><span>진도</span>
-          <span class="bar" style="--g:${GVAR[name]}"><i style="width:${st ? st.pct : 0}%"></i></span>
+          <span class="bar" style="--g:${GVAR[name]}"><i data-bar="${name}" style="width:${st ? st.pct : 0}%"></i></span>
           <b data-pct="${name}">${st ? st.pct : 0}%</b></div>
         <div class="scope">${s.scope}${last ? `<span class="last">마지막 수업 기록 · ${shortD(last.d)}${last.p ? ' ' + last.p + '교시' : ' (교시 밖)'} · ${esc(last.t)}</span>` : ''}</div>
         ${s.focus ? `<details class="foc"><summary>시험범위 출제 포인트 <i>${s.fcount}</i></summary><ul>${s.focus.map(f => '<li>' + f + '</li>').join('')}</ul>${s.fnote ? `<div class="fnote">${fnoteClean(s.fnote)}</div>` : ''}</details>` : ''}

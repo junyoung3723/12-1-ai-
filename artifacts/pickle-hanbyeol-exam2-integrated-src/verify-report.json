@@ -1,5 +1,5 @@
 {
- "at": "2026-12-01 22:07",
+ "at": "2026-12-01 22:10",
  "consoleErrors": 0,
  "overflow": 0,
  "contrastDark": 4.97,
@@ -423,15 +423,15 @@
     "revealed": 1,
     "recallSaved": 1,
     "quizTotal": 6,
-    "type": "mcq",
+    "type": "ox",
     "trap": true,
     "wrongQueue": 1
    },
    "contrast_quiz": {
-    "checked": 153,
+    "checked": 146,
     "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
+    "min": 5.0155974781114745,
+    "minText": "O"
    },
    "search": {
     "정족수": 9,
@@ -665,7 +665,7 @@
  "minContrast": {
   "contrast_home_dark": 5.17,
   "contrast_timer": 5.02,
-  "contrast_quiz": 5.17,
+  "contrast_quiz": 5.02,
   "contrast_search": 5.0,
   "contrast_compare": 5.02,
   "contrast_raw": 4.97,

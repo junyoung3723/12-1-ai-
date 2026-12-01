@@ -10,7 +10,7 @@ const FEATURES = [
   { id: 'compare', no: 6, ic: '⚖️', g: 'g-accent', n: '6과목 헷갈리는 개념 1:1 비교', s: `${CMP.length}쌍 · 판별 문장·함정 포함`, run: () => openCompare() },
   { id: 'cheat', no: 7, ic: '📄', g: 'g-accent', n: '과목별 1장 치트시트', s: '공식·숫자·키워드 · 인쇄 최적화', run: () => openCheat() },
   { id: 'planner', no: 8, ic: '📅', g: 'g-accent', n: 'D-6 일별 역산 스케줄러', s: '12/01~12/09 · 일일 체크·이월', run: () => openPlanner() },
-  { id: 'essay', no: 9, ic: '✍️', g: 'g-accent', n: '서술형 핵심 키워드 자가채점', s: `${ESSAY.length}문항 · 누락 키워드·모범 답안`, run: () => openEssay() },
+  { id: 'essay', no: 9, ic: '✍️', g: 'g-accent', n: '서술형 핵심 키워드 자가채점', s: `${ESSAY.length}문항 · 누락 키워드·모범 답안`, run: () => { ES.id = null; openEssay(); } },
   { id: 'memo', no: 10, ic: '📝', g: 'g-accent', n: '한 줄 메모 + JSON 백업/복원 + 원문', s: '과목 메모 · 상태 내보내기 · 전사본·학습앱', run: () => openMemo() }
 ];
 

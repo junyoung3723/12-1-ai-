@@ -122,6 +122,7 @@ function refreshProgress() {
   const mini = $('#progMini'); if (mini) mini.textContent = '진도 ' + st.total.pct + '%';
   const host = $('#progDash'); if (host) host.innerHTML = progDashHTML(st);
   $$('#subjects [data-pct]').forEach(el => { const s = el.dataset.pct; if (st.bySub[s]) el.textContent = st.bySub[s].pct + '%'; });
+  $$('[data-bar]').forEach(el => { const s = el.dataset.bar; if (st.bySub[s]) el.style.width = st.bySub[s].pct + '%'; });
 }
 function progDashHTML(st) {
   const R = 44, C = 2 * Math.PI * R, frac = st.total.pct / 100;
