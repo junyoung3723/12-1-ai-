@@ -422,7 +422,13 @@
   }
   /* 전사 원문을 문장 단위 문단으로 나눠 읽기 좋게 (원문 글자는 유지) */
   function parasHTML(txt) {
-    const blocks = String(txt || '').replace(/\r/g, '').split(/\n+/).filter(x => x.trim());
+    // BAZE/마크다운 내보내기의 표기(굵게·머리표·인용)는 글 읽기용으로만 벗긴다
+    const clean = String(txt || '').replace(/\r/g, '')
+      .replace(/^\s*#{1,6}\s*/gm, '')
+      .replace(/^\s*[-*]\s+/gm, '')
+      .replace(/^\s*>\s?/gm, '')
+      .replace(/\*\*([^*\n]+)\*\*/g, '$1');
+    const blocks = clean.split(/\n+/).filter(x => x.trim());
     const out = [];
     for (const b of blocks) {
       const sents = b.trim().split(/(?<=[.!?。])\s+/);
