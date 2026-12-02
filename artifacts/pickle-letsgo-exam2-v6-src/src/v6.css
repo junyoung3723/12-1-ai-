@@ -111,11 +111,11 @@ img{max-width:100%}
   .brand-kicker{display:none}
   .nav{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:2px;justify-content:space-around;
-    padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+    padding:6px 8px calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
     background:var(--paper); border-top:1px solid var(--line)}
   .tabbar a{flex:1;text-align:center;font-size:11.5px;font-weight:650;color:var(--ink3);padding:6px 4px;border-radius:9px}
   .tabbar a.on{color:var(--ink);background:var(--surface2)}
-  body{padding-bottom:66px}
+  body{padding-bottom:94px}
   .hdr-in{height:56px}
 }
 
@@ -322,7 +322,7 @@ html[data-theme="dark"] .dday b{color:#a5b4fc}
   .sheet-in{border-radius:0;max-height:100vh;height:100%}
   .sheet-hd{padding:18px 16px 12px}
   .sheet-bd{padding:16px 16px 24px}
-  .sheet-ft{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .sheet-ft{padding:10px 16px calc(38px + env(safe-area-inset-bottom))}
   .sheet-hd .grab{display:block}
 }
 .tabs{display:flex;gap:2px;padding:0 14px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--paper);z-index:3;flex:none}
