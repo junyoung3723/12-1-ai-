@@ -3,9 +3,74 @@
   "updated": "2026-12-02",
   "schema": {
    "sessions": "transcriptId -> { perplexity:[{url,label,title?}], baze:[{url,label,title?}], status:'linked'|'partial'|'missing', evidence:[파일 경로], note }",
-   "status": "linked = 원본 링크 1개 이상 · partial = 일부만 · missing = 세션 링크 미확보(본문만 제공)"
+   "status": "linked = 퍼플렉시티+베이즈 원본이 모두 있음(앱 배지 '원본 연동') · partial = 한쪽만(앱 배지 '일부 연동') · missing = 원본 세션 링크 없음(본문만 제공)"
   },
-  "note": "퍼플렉시티는 www.perplexity.ai/session/<uuid>, 베이즈는 app.baze.co/dashboard/project/<project>/<workspace>/<uuid> 형식입니다. 링크는 로그인 계정에서만 열립니다(a37233095@gmail.com)."
+  "note": "퍼플렉시티는 www.perplexity.ai/session/<uuid>, 베이즈는 app.baze.co/dashboard/project/<project>/<workspace>/<uuid> 형식입니다. 링크는 로그인 계정에서만 열립니다(a37233095@gmail.com).",
+  "baze_pass_2026_12_02": {
+   "source": "reports/study-records-1019-1201.json (BAZE 회의록 26건)",
+   "applied": [
+    "t1117p7 ← bf5cec22",
+    "t1116p3 ← d8f966ac",
+    "tbaze1126mat ← adcfb709"
+   ],
+   "corrected": [
+    "t1126p1 에서 f1495547 제거(11/30 3교시 회의록)"
+   ],
+   "unmatched_same_subject": [
+    {
+     "meeting": "eecb1737-d478-464e-9de8-1527621fe957",
+     "listed": "11/12 4교시 영어Ⅱ",
+     "why": "11/12 4교시 영어Ⅱ 전사본이 없음(회의록만 존재)"
+    },
+    {
+     "meeting": "918d2cb6-39c0-48dc-9406-3393df37e56b",
+     "listed": "11/12 1교시 정치",
+     "why": "11/12 1교시 정치 전사본이 없음"
+    },
+    {
+     "meeting": "ef40be1f-3a09-4331-ba00-36c3987f0203",
+     "listed": "11/09 7교시 독서와 작문",
+     "why": "11/09 7교시 독서 전사본이 없음"
+    },
+    {
+     "meeting": "72b62d0f-347a-48c8-b400-66d01dab7471",
+     "listed": "11/04 3교시 추정 독서와 작문",
+     "why": "BAZE 목록 날짜는 표시 날짜(실제 녹음일과 다를 수 있음) — 11/13 3교시 독서와 같은 주제라 확인 후 연결"
+    },
+    {
+     "meeting": "5e3667ae-00c1-4c56-95ee-4091b46f90f2",
+     "listed": "11/27 영어Ⅱ",
+     "why": "회의록이 처리 전(요약·스크립트 없음)"
+    },
+    {
+     "meeting": "aa4a8f1a-201f-43e1-8fb0-a29b8068cd93",
+     "listed": "11/03 미적분Ⅰ",
+     "why": "11/03 미적분 전사본 없음"
+    },
+    {
+     "meeting": "9beb6e70-433b-467f-97c0-cfad18338444",
+     "listed": "11/04 미적분Ⅰ",
+     "why": "11/04 미적분 전사본 없음(1교시는 11/04 1교시 미적분으로 이미 수록 — 동일 회차 여부 확인 필요)"
+    },
+    {
+     "meeting": "b4ce6057-28bd-4461-b940-12087ee43228",
+     "listed": "11/05 미적분Ⅰ",
+     "why": "11/05 수업 기록 없음"
+    },
+    {
+     "meeting": "e3c29ac0-2965-4e48-8069-b4567aaa18a5",
+     "listed": "11/30 1교시(옆반) 지구과학Ⅰ",
+     "why": "응시 6과목 아님(옆반)"
+    },
+    {
+     "meeting": "a64ab059-9f79-4ac5-9d00-0a0ff8a76354",
+     "listed": "11/17 5교시 인간과 심리",
+     "why": "응시 6과목 아님"
+    }
+   ],
+   "note": "전사본이 이미 있는 회차는 본문을 다시 만들지 않고 링크·근거만 보강했습니다."
+  },
+  "status_note": "2026-12-02 BAZE 반영 때 status를 실제 링크 수 기준으로 다시 계산했습니다(앱 배지와 동일 규칙)."
  },
  "sessions": {
   "tapp1110b": {
@@ -88,12 +153,19 @@
      "url": "https://app.baze.co/dashboard/project/27728/56949/9d00ac92-5892-4167-9048-dc0f13da2562",
      "label": "베이즈 세션 (K계정)",
      "title": "3교시 정치 정리"
+    },
+    {
+     "url": "https://app.baze.co/dashboard/meeting-notes/d8f966ac-2f9d-4d48-96ea-774184b175c0",
+     "label": "베이즈 회의록",
+     "title": "국회의 구성·권한과 권력 분립 수업"
     }
    ],
    "evidence": [
     "work/perplexity_20261116/summary.md",
-    "work/baze_20261116_이관기록.md"
-   ]
+    "work/baze_20261116_이관기록.md",
+    "reports/study-records-1019-1201.json · BAZE 회의록 d8f966ac (2026-12-02 확인)"
+   ],
+   "note": "퍼플렉시티 수업노트 + 베이즈 회의록(11/16 3교시 보강) 두 원본"
   },
   "t1116p4": {
    "status": "linked",
@@ -219,7 +291,7 @@
    ]
   },
   "t1117p7": {
-   "status": "partial",
+   "status": "linked",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/session/aae8c97d-85c2-41ef-9640-aca2d90fa5c3",
@@ -227,10 +299,17 @@
      "title": "11/17 7교시 미적분 — 정적분의 성질"
     }
    ],
-   "baze": [],
-   "note": "베이즈 세션 링크는 확보되지 않아 퍼플렉시티 원본만 연결",
+   "baze": [
+    {
+     "url": "https://app.baze.co/dashboard/meeting-notes/bf5cec22-e980-4316-9e80-75dbe4778627",
+     "label": "베이즈 회의록",
+     "title": "정적분 계산과 구간·부호 처리 수업"
+    }
+   ],
+   "note": "퍼플렉시티 수업노트 + 베이즈 회의록(11/17 7교시 보강) 두 원본",
    "evidence": [
-    "work/perplexity_20261117/summary.md"
+    "work/perplexity_20261117/summary.md",
+    "reports/study-records-1019-1201.json · BAZE 회의록 bf5cec22 (2026-12-02 확인)"
    ]
   },
   "t1118p1": {
@@ -297,7 +376,7 @@
    ]
   },
   "t1120p5": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
@@ -322,7 +401,7 @@
    ]
   },
   "tbaze1123pol": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
@@ -394,18 +473,13 @@
    ]
   },
   "t1126p1": {
-   "status": "linked",
+   "status": "missing",
    "perplexity": [],
-   "baze": [
-    {
-     "url": "https://app.baze.co/dashboard/meeting-notes/f1495547-437b-4e06-901b-75085dc75bc1",
-     "label": "베이즈 회의록",
-     "title": "사법부의 구성·권한과 공정한 재판"
-    }
-   ],
-   "note": "베이즈 회의록으로 남은 원본 — 퍼플렉시티 세션 링크는 미확보",
+   "baze": [],
+   "note": "[정정 2026-12-02] 붙어 있던 베이즈 회의록 f1495547 은 회의록 머리말 날짜가 2026-11-30 10:53 인 11/30 3교시 정치(사법부) 회의록이어서 11/26 1교시에서 떼어 냈습니다. 이 회차는 퍼플렉시티 세션 정리본만 남아 있어 원본 세션 링크가 없습니다.",
    "evidence": [
-    "app.baze.co 회의록 (2026-12-02 확인)"
+    "app.baze.co 회의록 (2026-12-02 확인)",
+    "downloads/사법부의 구성·권한과 공정한 재판.md — 날짜: 2026년 11월 30일 오전 10:53"
    ]
   },
   "t1126p4": {
@@ -421,22 +495,29 @@
    "note": "퍼플렉시티 세션 정리(15:20)만 보존 — 세션 원문은 계정에만 있음"
   },
   "tbaze1126mat": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
      "url": "https://app.baze.co/dashboard/project/29826/40882/00188412-10c8-4ecb-91a1-39636e41f6dd",
      "label": "베이즈 대화",
      "title": "속도 그래프와 정적분으로 위치와 이동 거리 구하기"
+    },
+    {
+     "url": "https://app.baze.co/dashboard/meeting-notes/adcfb709-087b-4e34-9e14-c44eaef5c7c6",
+     "label": "베이즈 회의록",
+     "title": "속도 그래프와 정적분으로 위치·이동 거리 구하기"
     }
    ],
-   "note": "베이즈 프로젝트 29826 대화 — 퍼플렉시티 세션 링크는 미확보",
+   "note": "베이즈 대화(프로젝트 29826) + 베이즈 회의록(10,317자) 두 원본 — 퍼플렉시티 링크는 미확보",
    "evidence": [
-    "app.baze.co 프로젝트 11월 26일 목 (2026-12-02 확인)"
+    "app.baze.co 프로젝트 11월 26일 목 (2026-12-02 확인)",
+    "reports/study-records-1019-1201.json · BAZE 회의록 adcfb709 (2026-12-02 확인)",
+    "downloads/속도 그래프와 정적분으로 위치·이동 거리 구하기.md (회의록 날짜 2026-11-26 15:45)"
    ]
   },
   "h20261019p1phys": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/6c34e2f4-b34d-46f7-be11-cde17ed65db6",
@@ -451,7 +532,7 @@
    ]
   },
   "h20261019p2phys": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/04445fbb-a382-4659-b3b4-4f5dec02302d",
@@ -466,7 +547,7 @@
    ]
   },
   "h20261019p3pol": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/29dfd18b-d961-43aa-b6f6-6d116f5d0af6",
@@ -481,7 +562,7 @@
    ]
   },
   "h20261019kor": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/8088db0b-769a-452f-90ee-be3c1a247646",
@@ -496,7 +577,7 @@
    ]
   },
   "h20261019eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/eeff55bb-9d4c-4757-b8bc-cfafa8287fa6",
@@ -531,7 +612,7 @@
    ]
   },
   "h20261021p1eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/34365c1a-b153-41e1-8da7-3918f8d0c32c",
@@ -546,7 +627,7 @@
    ]
   },
   "h20261021p2kor": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/d4f25c93-7008-48c7-97fd-3d8d759666af",
@@ -561,7 +642,7 @@
    ]
   },
   "h20261021phys": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/d97269e5-ba44-4ede-9b31-2ee291e3e1da",
@@ -576,7 +657,7 @@
    ]
   },
   "h20261022p1pol": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/3565d644-1e6b-46da-876f-eca032747339",
@@ -636,7 +717,7 @@
    ]
   },
   "h20261103p3kor": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/bd4c2bee-b90a-43ca-8467-ebafe619188a",
@@ -651,7 +732,7 @@
    ]
   },
   "h20261103bio": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
@@ -666,7 +747,7 @@
    ]
   },
   "h20261104p1calc": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/e5a0aaeb-f0ae-4d3c-87a0-e0e51bc08e88",
@@ -681,7 +762,7 @@
    ]
   },
   "h20261104p2bio": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/29ceb60c-77fd-4b5c-89fd-20e94391bcb3",
@@ -696,7 +777,7 @@
    ]
   },
   "h20261104p3eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/ba9c770a-0143-4f24-9b9c-bdef12e8ce80",
@@ -751,7 +832,7 @@
    ]
   },
   "h20261109p4phys": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/7f7242c5-bc30-48bb-a881-69e96950fac0",
@@ -766,7 +847,7 @@
    ]
   },
   "h20261109eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/51a96ed7-6fe3-400d-ac37-fe350844c9c1",
@@ -786,7 +867,7 @@
    ]
   },
   "h20261110p1pol": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/f3b69fa2-8713-41f1-a1bd-221281f65987",
@@ -801,7 +882,7 @@
    ]
   },
   "h20261110p4kor": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/52823718-0bda-4207-9185-bad789b51a1b",
@@ -842,7 +923,7 @@
    ]
   },
   "h20261111p3eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/2a4f2484-2ad6-4ef4-8ca5-164377f816ce",
@@ -877,7 +958,7 @@
    ]
   },
   "h20261113p2eng": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d",
@@ -907,7 +988,7 @@
    ]
   },
   "h20261117p방과후calc": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/dea7ba4c-72e8-498b-beb0-df73e231f0f4",
@@ -922,7 +1003,7 @@
    ]
   },
   "h20261118kor": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/search/20df6e47-381d-45df-a9eb-3c52c4ee3183",
@@ -975,7 +1056,7 @@
    ]
   },
   "h20261130p3pol": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
@@ -990,7 +1071,7 @@
    ]
   },
   "h20261201p6bio": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [],
    "baze": [
     {
@@ -1059,7 +1140,7 @@
    ]
   },
   "tr1117p3c": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/session/e936fa4d-0cd2-4bd0-8b7d-e8cc93bc0f57",
@@ -1074,7 +1155,7 @@
    ]
   },
   "tr1117p5": {
-   "status": "linked",
+   "status": "partial",
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/session/04264268-b37a-431d-889d-7af01f94ba64",

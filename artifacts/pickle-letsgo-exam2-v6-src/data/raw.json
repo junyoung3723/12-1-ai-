@@ -1185,5 +1185,52 @@
    "학생 이름",
    "출석번호"
   ]
+ },
+ "baze": {
+  "updated": "2026-12-02",
+  "source": "BAZE A계정 회의록 (reports/study-records-1019-1201.json)",
+  "note": "본문은 이미 transcripts[].body 에 들어 있어 새로 만들지 않았습니다. 회의록 UUID는 origins.json 의 baze 링크와 같습니다.",
+  "sessions": [
+   {
+    "transcript": "h20261103bio",
+    "meeting": "dee3b150-1ddb-4630-a406-369c44a5e4ee",
+    "title": "감염성 질환과 면역 체계 수업",
+    "listed": "2026-11-03 11:48 생명과학",
+    "file": "downloads/감염성 질환과 면역 체계 수업.md",
+    "chars": 17303
+   },
+   {
+    "transcript": "tbaze1123pol",
+    "meeting": "0bbbb899-…",
+    "title": "11월 23일 월 3교시 정치: 국회의 권한과 예산 통제",
+    "listed": "2026-11-23 3교시 정치",
+    "file": "downloads/11월 23일 월 3교시 정치 국회의 권한과 예산 통제.md",
+    "chars": 64128
+   },
+   {
+    "transcript": "tbaze1126mat",
+    "meeting": "adcfb709-087b-4e34-9e14-c44eaef5c7c6",
+    "title": "속도 그래프와 정적분으로 위치·이동 거리 구하기",
+    "listed": "2026-11-26 15:45 7교시 미적분Ⅰ",
+    "file": "downloads/속도 그래프와 정적분으로 위치·이동 거리 구하기.md",
+    "chars": 13190
+   },
+   {
+    "transcript": "h20261130p3pol",
+    "meeting": "f1495547-437b-4e06-901b-75085dc75bc1",
+    "title": "사법부의 구성·권한과 공정한 재판",
+    "listed": "2026-11-30 10:53 3교시 정치",
+    "file": "downloads/사법부의 구성·권한과 공정한 재판.md",
+    "chars": 22188
+   },
+   {
+    "transcript": "h20261201p6bio",
+    "meeting": "1f74a35b-…",
+    "title": "동물 분류와 발생 특징 수업",
+    "listed": "2026-12-01 14:34 6교시 생명과학",
+    "file": "downloads/동물 분류와 발생 특징 수업.md",
+    "chars": 17052
+   }
+  ]
  }
 }

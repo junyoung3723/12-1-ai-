@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>세션별 교시 기록 · 태인고 2-2 2차고사 (10/19~12/02)</title>
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:nowrap}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:16px 0;box-shadow:var(--sh)}
+.grp h2{font-size:15px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+.grp h2 em{font-style:normal;font-size:11.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.sw{width:9px;height:9px;border-radius:3px;display:inline-block}
+.scope{font-size:12px;color:var(--muted);margin:0 0 12px;line-height:1.6}
+a.row{display:grid;grid-template-columns:52px 52px 1fr auto;gap:8px;align-items:center;text-decoration:none;padding:10px 8px;border-top:1px solid var(--line2);font-size:13.5px}
+a.row:hover{background:var(--surface2)}
+a.row .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
+a.row .p{font-size:11.5px;color:var(--acc);font-weight:700}
+a.row .t{color:var(--ink);line-height:1.45}
+a.row .c{color:var(--muted);font-size:11.5px;white-space:nowrap}
+#q{width:100%;font:inherit;font-size:14px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}
+.hide{display:none}
+@media (max-width:420px){a.row{grid-template-columns:46px 44px 1fr;}a.row .c{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="../exam2-full-1019-1201-app.html">← 통합 앱</a><span class="who">세션별 교시 기록 · 10/19~12/02</span><button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button></div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">태인고 2학년 2반 · 2026 2학기 2차고사</div>
+    <h1>교시마다 파일 하나<br><span style="font-size:.62em;color:var(--muted);font-weight:600">세션별 단일 HTML · 74개 회차</span></h1>
+    <p class="lead">수업 하나가 HTML 파일 하나입니다. 파일 안에서 이동이 끝나기 때문에 버튼을 눌러도 첫 화면으로 돌아가지 않습니다. 휴대폰에서는 파일을 열어 그대로 읽으면 됩니다.</p>
+    <div class="row" style="margin-top:12px"><input id="q" placeholder="과목·날짜·교시·제목으로 찾기 (예: 물리 11/17)" autocomplete="off"></div>
+  </header>
+  <div id="list">
+    <section class="grp" data-subj="독서와작문">
+      <h2><span class="sw" style="background:#c2410c"></span>독서와작문 <em>15회차 · 시험 12/07(월) 1교시</em></h2>
+      <p class="scope">4·5·6단원 (134~221쪽) + 학습지</p>
+      <a class="row" href="h20261019kor.html" data-s="독서와작문" data-q="제목·주제 선택형 지문(백신 개발) 2026-10-19 0"><span class="d">10.19</span><span class="p">0교시</span><span class="t">제목·주제 선택형 지문(백신 개발)</span><span class="c">2,248자</span></a><a class="row" href="h20261021p2kor.html" data-s="독서와작문" data-q="환경·생태 토론 수업 2026-10-21 2"><span class="d">10.21</span><span class="p">2교시</span><span class="t">환경·생태 토론 수업</span><span class="c">2,705자</span></a><a class="row" href="h20261103p3kor.html" data-s="독서와작문" data-q="국어 3교시 수업 2026-11-03 3"><span class="d">11.03</span><span class="p">3교시</span><span class="t">국어 3교시 수업</span><span class="c">15,938자</span></a><a class="row" href="tr1106p3.html" data-s="독서와작문" data-q="11/06 3교시 독서와 작문 — 「악의 평범성」 아이히만과 아렌트 2026-11-06 3"><span class="d">11.06</span><span class="p">3교시</span><span class="t">11/06 3교시 독서와 작문 — 「악의 평범성」 아이히만과 아렌트</span><span class="c">178자</span></a><a class="row" href="h20261110p4kor.html" data-s="독서와작문" data-q="2,000자 미래 상황 글쓰기 2026-11-10 4"><span class="d">11.10</span><span class="p">4교시</span><span class="t">2,000자 미래 상황 글쓰기</span><span class="c">2,817자</span></a><a class="row" href="tr1111p3.html" data-s="독서와작문" data-q="11/11 3교시 독서와 작문 — 「타자에 대한 상상력」 · 옆반 · 교시 확인 필요 2026-11-11 3"><span class="d">11.11</span><span class="p">3교시</span><span class="t">11/11 3교시 독서와 작문 — 「타자에 대한 상상력」 · 옆반 · 교시 확인 필요</span><span class="c">227자</span></a><a class="row" href="tapp1113a.html" data-s="독서와작문" data-q="11/13 3교시 독서와 작문 — 악의 평범성 논술 (앱 본문 전재) 2026-11-13 3"><span class="d">11.13</span><span class="p">3교시</span><span class="t">11/13 3교시 독서와 작문 — 악의 평범성 논술 (앱 본문 전재)</span><span class="c">15,744자</span></a><a class="row" href="t1117p3.html" data-s="독서와작문" data-q="11/17 3교시 국어 + 옆반 수학 — 로봇의 도덕적 지위 ① 2026-11-17 3"><span class="d">11.17</span><span class="p">3교시</span><span class="t">11/17 3교시 국어 + 옆반 수학 — 로봇의 도덕적 지위 ①</span><span class="c">72,067자</span></a><a class="row" href="h20261117p4kor.html" data-s="독서와작문" data-q="11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ② 2026-11-17 4"><span class="d">11.17</span><span class="p">4교시</span><span class="t">11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ②</span><span class="c">23,479자</span></a><a class="row" href="h20261118kor.html" data-s="독서와작문" data-q="「카메라와 워커」 수업 2026-11-18 0"><span class="d">11.18</span><span class="p">0교시</span><span class="t">「카메라와 워커」 수업</span><span class="c">9,770자</span></a><a class="row" href="tr1118p4.html" data-s="독서와작문" data-q="11/18 4교시(옆반 1반) 독서와 작문 — 「카메라와 워커」·「눈길」 · 옆반(1반) 2026-11-18 4"><span class="d">11.18</span><span class="p">4교시</span><span class="t">11/18 4교시(옆반 1반) 독서와 작문 — 「카메라와 워커」·「눈길」 · 옆반(1반)</span><span class="c">159자</span></a><a class="row" href="t1120p5.html" data-s="독서와작문" data-q="11/20 5교시 독서와 작문 — 수행평가 피드백·공문 작성·기자 시점 글쓰기 2026-11-20 5"><span class="d">11.20</span><span class="p">5교시</span><span class="t">11/20 5교시 독서와 작문 — 수행평가 피드백·공문 작성·기자 시점 글쓰기</span><span class="c">41,988자</span></a><a class="row" href="tr1124p3.html" data-s="독서와작문" data-q="11/24 3교시 독서와 작문 — 주제 통합적 읽기 6단계 · 교시 추정 2026-11-24 3"><span class="d">11.24</span><span class="p">3교시</span><span class="t">11/24 3교시 독서와 작문 — 주제 통합적 읽기 6단계 · 교시 추정</span><span class="c">232자</span></a><a class="row" href="t1126p4.html" data-s="독서와작문" data-q="11/26 독서와 작문(4교시 추정) — dmz 르포·인류세 2026-11-26 4"><span class="d">11.26</span><span class="p">4교시</span><span class="t">11/26 독서와 작문(4교시 추정) — DMZ 르포·인류세</span><span class="c">1,216자</span></a><a class="row" href="tr1127p3.html" data-s="독서와작문" data-q="11/27 3교시 독서와 작문 — 기후 위기 대응, 빌 게이츠 「기후 재앙을 피하는 법」 · 세션 관측 2026-11-27 3"><span class="d">11.27</span><span class="p">3교시</span><span class="t">11/27 3교시 독서와 작문 — 기후 위기 대응, 빌 게이츠 「기후 재앙을 피하는 법」 · 세션 관측</span><span class="c">310자</span></a>
+    </section>
+    <section class="grp" data-subj="물리학Ⅰ">
+      <h2><span class="sw" style="background:#1d4ed8"></span>물리학Ⅰ <em>13회차 · 시험 12/07(월) 2교시</em></h2>
+      <p class="scope">2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)</p>
+      <a class="row" href="h20261019p1phys.html" data-s="물리학Ⅰ" data-q="전기용량·저항 도입 수업 2026-10-19 1"><span class="d">10.19</span><span class="p">1교시</span><span class="t">전기용량·저항 도입 수업</span><span class="c">7,897자</span></a><a class="row" href="h20261019p2phys.html" data-s="물리학Ⅰ" data-q="전기용량과 전하량 변화 2026-10-19 2"><span class="d">10.19</span><span class="p">2교시</span><span class="t">전기용량과 전하량 변화</span><span class="c">13,186자</span></a><a class="row" href="h20261021phys.html" data-s="물리학Ⅰ" data-q="반도체·상대성이론 출제 포인트 2026-10-21 0"><span class="d">10.21</span><span class="p">0교시</span><span class="t">반도체·상대성이론 출제 포인트</span><span class="c">15,253자</span></a><a class="row" href="h20261021p1phys.html" data-s="물리학Ⅰ" data-q="10/19 1교시 물리 기록 정리 2026-10-21 1"><span class="d">10.21</span><span class="p">1교시</span><span class="t">10/19 1교시 물리 기록 정리</span><span class="c">2,324자</span></a><a class="row" href="tr1109p1.html" data-s="물리학Ⅰ" data-q="11/09 1교시 물리학ⅰ — 빛의 스펙트럼과 에너지 준위 2026-11-09 1"><span class="d">11.09</span><span class="p">1교시</span><span class="t">11/09 1교시 물리학Ⅰ — 빛의 스펙트럼과 에너지 준위</span><span class="c">186자</span></a><a class="row" href="h20261109p2phys.html" data-s="물리학Ⅰ" data-q="물리 2교시 문제 풀이 2026-11-09 2"><span class="d">11.09</span><span class="p">2교시</span><span class="t">물리 2교시 문제 풀이</span><span class="c">11,755자</span></a><a class="row" href="h20261109p4phys.html" data-s="물리학Ⅰ" data-q="pn 접합 다이오드 원리 2026-11-09 4"><span class="d">11.09</span><span class="p">4교시</span><span class="t">PN 접합 다이오드 원리</span><span class="c">3,943자</span></a><a class="row" href="t1116p1.html" data-s="물리학Ⅰ" data-q="11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·h-r도 2026-11-16 1"><span class="d">11.16</span><span class="p">1교시</span><span class="t">11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·H-R도</span><span class="c">28,359자</span></a><a class="row" href="t1116p2.html" data-s="물리학Ⅰ" data-q="11/16 2교시 물리 + 옆반 지구과학 — 빛시계·별의 진화 2026-11-16 2"><span class="d">11.16</span><span class="p">2교시</span><span class="t">11/16 2교시 물리 + 옆반 지구과학 — 빛시계·별의 진화</span><span class="c">38,656자</span></a><a class="row" href="t1116p4.html" data-s="물리학Ⅰ" data-q="11/16 4교시 물리 + 옆반 지구과학 — 상대성 정리·은하 2026-11-16 4"><span class="d">11.16</span><span class="p">4교시</span><span class="t">11/16 4교시 물리 + 옆반 지구과학 — 상대성 정리·은하</span><span class="c">30,767자</span></a><a class="row" href="h20261123p1phys.html" data-s="물리학Ⅰ" data-q="11-23 1교시 물리학ⅰ — 입자와 파동·전자기파(39분20초 전사 전문) 2026-11-23 1"><span class="d">11.23</span><span class="p">1교시</span><span class="t">11-23 1교시 물리학Ⅰ — 입자와 파동·전자기파(39분20초 전사 전문)</span><span class="c">11,925자</span></a><a class="row" href="h20261123p2phys.html" data-s="물리학Ⅰ" data-q="파동의 중첩과 합성파 2026-11-23 2"><span class="d">11.23</span><span class="p">2교시</span><span class="t">파동의 중첩과 합성파</span><span class="c">1,195자</span></a><a class="row" href="tr1130p2.html" data-s="물리학Ⅰ" data-q="11/30 2교시 물리학ⅰ — 광전효과와 빛의 이중성 · 세션 관측 2026-11-30 2"><span class="d">11.30</span><span class="p">2교시</span><span class="t">11/30 2교시 물리학Ⅰ — 광전효과와 빛의 이중성 · 세션 관측</span><span class="c">278자</span></a>
+    </section>
+    <section class="grp" data-subj="정치">
+      <h2><span class="sw" style="background:#6d28d9"></span>정치 <em>11회차 · 시험 12/08(화) 2교시</em></h2>
+      <p class="scope">Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 단원은 시험 제외 — 수업 중 교사 확인)</p>
+      <a class="row" href="h20261019p3pol.html" data-s="정치" data-q="서답형 시험 답안 정리 2026-10-19 3"><span class="d">10.19</span><span class="p">3교시</span><span class="t">서답형 시험 답안 정리</span><span class="c">2,307자</span></a><a class="row" href="h20261022p1pol.html" data-s="정치" data-q="법치주의·법의 위계 2026-10-22 1"><span class="d">10.22</span><span class="p">1교시</span><span class="t">법치주의·법의 위계</span><span class="c">11,893자</span></a><a class="row" href="h20261109p3pol.html" data-s="정치" data-q="정치 3교시(수능 응원·수업) 2026-11-09 3"><span class="d">11.09</span><span class="p">3교시</span><span class="t">정치 3교시(수능 응원·수업)</span><span class="c">9,796자</span></a><a class="row" href="h20261110p1pol.html" data-s="정치" data-q="대통령제 전시회·정부형태 2026-11-10 1"><span class="d">11.10</span><span class="p">1교시</span><span class="t">대통령제 전시회·정부형태</span><span class="c">13,362자</span></a><a class="row" href="tr1113p0.html" data-s="정치" data-q="11/13 정치 보충 — 대통령제와 2원집정부제 · 보충 · 교시 미확인 2026-11-13 0"><span class="d">11.13</span><span class="p">0교시</span><span class="t">11/13 정치 보충 — 대통령제와 2원집정부제 · 보충 · 교시 미확인</span><span class="c">159자</span></a><a class="row" href="t1116p3.html" data-s="정치" data-q="11/16 3교시 정치 + 옆반 법과사회 — 국회·권력분립 2026-11-16 3"><span class="d">11.16</span><span class="p">3교시</span><span class="t">11/16 3교시 정치 + 옆반 법과사회 — 국회·권력분립</span><span class="c">21,763자</span></a><a class="row" href="t1117p2.html" data-s="정치" data-q="11/17 2교시 정치 + 옆반 법과사회 — 국회와 법률 제정 2026-11-17 2"><span class="d">11.17</span><span class="p">2교시</span><span class="t">11/17 2교시 정치 + 옆반 법과사회 — 국회와 법률 제정</span><span class="c">29,717자</span></a><a class="row" href="tbaze1123pol.html" data-s="정치" data-q="11월 23일 월 3교시 정치: 국회의 권한과 예산 통제 2026-11-23 3"><span class="d">11.23</span><span class="p">3교시</span><span class="t">11월 23일 월 3교시 정치: 국회의 권한과 예산 통제</span><span class="c">64,128자</span></a><a class="row" href="t1124p2.html" data-s="정치" data-q="11/24 2교시 정치 — 사법·연소근로·주제 통합적 읽기(세션 정리) 2026-11-24 2"><span class="d">11.24</span><span class="p">2교시</span><span class="t">11/24 2교시 정치 — 사법·연소근로·주제 통합적 읽기(세션 정리)</span><span class="c">8,219자</span></a><a class="row" href="t1126p1.html" data-s="정치" data-q="11/26 1교시 정치 — 사법부: 법원과 헌법재판소 2026-11-26 1"><span class="d">11.26</span><span class="p">1교시</span><span class="t">11/26 1교시 정치 — 사법부: 법원과 헌법재판소</span><span class="c">1,088자</span></a><a class="row" href="h20261130p3pol.html" data-s="정치" data-q="사법부의 구성·권한과 공정한 재판 2026-11-30 3"><span class="d">11.30</span><span class="p">3교시</span><span class="t">사법부의 구성·권한과 공정한 재판</span><span class="c">22,188자</span></a>
+    </section>
+    <section class="grp" data-subj="영어Ⅱ">
+      <h2><span class="sw" style="background:#0e7490"></span>영어Ⅱ <em>13회차 · 시험 12/08(화) 3교시</em></h2>
+      <p class="scope">Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)</p>
+      <a class="row" href="h20261019eng.html" data-s="영어Ⅱ" data-q="영어 말하기 점검(면접 형식) 2026-10-19 0"><span class="d">10.19</span><span class="p">0교시</span><span class="t">영어 말하기 점검(면접 형식)</span><span class="c">933자</span></a><a class="row" href="h20261021p1eng.html" data-s="영어Ⅱ" data-q="영어ⅱ 수업(1교시) 2026-10-21 1"><span class="d">10.21</span><span class="p">1교시</span><span class="t">영어Ⅱ 수업(1교시)</span><span class="c">6,995자</span></a><a class="row" href="h20261028p3eng.html" data-s="영어Ⅱ" data-q="영어ⅱ 교과서 67쪽 2026-10-28 3"><span class="d">10.28</span><span class="p">3교시</span><span class="t">영어Ⅱ 교과서 67쪽</span><span class="c">13,740자</span></a><a class="row" href="h20261104p3eng.html" data-s="영어Ⅱ" data-q="영어ⅱ 독해(대안적 방법) 2026-11-04 3"><span class="d">11.04</span><span class="p">3교시</span><span class="t">영어Ⅱ 독해(대안적 방법)</span><span class="c">9,670자</span></a><a class="row" href="h20261109eng.html" data-s="영어Ⅱ" data-q="영어 문법(no+명사 부정) 2026-11-09 0"><span class="d">11.09</span><span class="p">0교시</span><span class="t">영어 문법(no+명사 부정)</span><span class="c">11,111자</span></a><a class="row" href="tr1109p5.html" data-s="영어Ⅱ" data-q="11/09 5교시 영어ⅱ — 투표 제도 지문(instead of·whichever·병렬구조) 2026-11-09 5"><span class="d">11.09</span><span class="p">5교시</span><span class="t">11/09 5교시 영어Ⅱ — 투표 제도 지문(instead of·whichever·병렬구조)</span><span class="c">199자</span></a><a class="row" href="h20261111p3eng.html" data-s="영어Ⅱ" data-q="영어ⅱ 시험 대비 2026-11-11 3"><span class="d">11.11</span><span class="p">3교시</span><span class="t">영어Ⅱ 시험 대비</span><span class="c">9,523자</span></a><a class="row" href="h20261113p2eng.html" data-s="영어Ⅱ" data-q="영어ⅱ 발음·문장 반복 2026-11-13 2"><span class="d">11.13</span><span class="p">2교시</span><span class="t">영어Ⅱ 발음·문장 반복</span><span class="c">3,441자</span></a><a class="row" href="tapp1113b.html" data-s="영어Ⅱ" data-q="11/13 4교시 영어ⅱ — 소리에서 철자로 (앱 본문 전재) 2026-11-13 4"><span class="d">11.13</span><span class="p">4교시</span><span class="t">11/13 4교시 영어Ⅱ — 소리에서 철자로 (앱 본문 전재)</span><span class="c">4,000자</span></a><a class="row" href="t1116p5.html" data-s="영어Ⅱ" data-q="11/16 5교시 영어ⅱ — 굿즈 활동·시간표 2026-11-16 5"><span class="d">11.16</span><span class="p">5교시</span><span class="t">11/16 5교시 영어Ⅱ — 굿즈 활동·시간표</span><span class="c">2,807자</span></a><a class="row" href="t1117p4.html" data-s="영어Ⅱ" data-q="11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ② 2026-11-17 4"><span class="d">11.17</span><span class="p">4교시</span><span class="t">11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ②</span><span class="c">23,479자</span></a><a class="row" href="t1118p3.html" data-s="영어Ⅱ" data-q="11/18 3교시 영어ⅱ — e-waste 지문(세션 정리) 2026-11-18 3"><span class="d">11.18</span><span class="p">3교시</span><span class="t">11/18 3교시 영어Ⅱ — e-waste 지문(세션 정리)</span><span class="c">11,438자</span></a><a class="row" href="t1125p3.html" data-s="영어Ⅱ" data-q="11/25 영어ⅱ — 수리 가능성 지수 지문(세션 정리) 2026-11-25 3"><span class="d">11.25</span><span class="p">3교시</span><span class="t">11/25 영어Ⅱ — 수리 가능성 지수 지문(세션 정리)</span><span class="c">17,073자</span></a>
+    </section>
+    <section class="grp" data-subj="생명과학">
+      <h2><span class="sw" style="background:#15803d"></span>생명과학 <em>12회차 · 시험 12/09(수) 1교시</em></h2>
+      <p class="scope">교과서 120~199쪽</p>
+      <a class="row" href="h20261028p2bio.html" data-s="생명과학" data-q="생명과학 수업(2교시) 2026-10-28 2"><span class="d">10.28</span><span class="p">2교시</span><span class="t">생명과학 수업(2교시)</span><span class="c">17,781자</span></a><a class="row" href="h20261103bio.html" data-s="생명과학" data-q="감염성 질환과 면역 체계 수업 2026-11-03 0"><span class="d">11.03</span><span class="p">0교시</span><span class="t">감염성 질환과 면역 체계 수업</span><span class="c">17,303자</span></a><a class="row" href="h20261104p2bio.html" data-s="생명과학" data-q="유전 정보와 세포 2026-11-04 2"><span class="d">11.04</span><span class="p">2교시</span><span class="t">유전 정보와 세포</span><span class="c">8,158자</span></a><a class="row" href="tapp1110b.html" data-s="생명과학" data-q="11/10 6교시 생명과학 — 혈액형과 유전 (앱 본문 전재) 2026-11-10 6"><span class="d">11.10</span><span class="p">6교시</span><span class="t">11/10 6교시 생명과학 — 혈액형과 유전 (앱 본문 전재)</span><span class="c">7,302자</span></a><a class="row" href="tr1111p2.html" data-s="생명과학" data-q="11/11 2교시 생명과학 — 생명의 유전 정보와 대립유전자 2026-11-11 2"><span class="d">11.11</span><span class="p">2교시</span><span class="t">11/11 2교시 생명과학 — 생명의 유전 정보와 대립유전자</span><span class="c">191자</span></a><a class="row" href="tapp1112.html" data-s="생명과학" data-q="11/12 6교시 생명과학 — 유전적 부동·유전·진화 (앱 본문 전재) 2026-11-12 6"><span class="d">11.12</span><span class="p">6교시</span><span class="t">11/12 6교시 생명과학 — 유전적 부동·유전·진화 (앱 본문 전재)</span><span class="c">15,613자</span></a><a class="row" href="tr1117p5.html" data-s="생명과학" data-q="11/17 5교시(옆반 1반) 생명과학 — 「가타카」·dna 염기·세포분열과 유전 2026-11-17 5"><span class="d">11.17</span><span class="p">5교시</span><span class="t">11/17 5교시(옆반 1반) 생명과학 — 「가타카」·DNA 염기·세포분열과 유전</span><span class="c">9,885자</span></a><a class="row" href="t1117p56.html" data-s="생명과학" data-q="11/17 5·6교시 생명과학 — 가타카·세포분열·유전자 빈도 2026-11-17 6"><span class="d">11.17</span><span class="p">6교시</span><span class="t">11/17 5·6교시 생명과학 — 가타카·세포분열·유전자 빈도</span><span class="c">33,275자</span></a><a class="row" href="t1118p2.html" data-s="생명과학" data-q="11/18 2교시 생명과학 — 생물의 분류 8단계·3역 6계·학명 2026-11-18 2"><span class="d">11.18</span><span class="p">2교시</span><span class="t">11/18 2교시 생명과학 — 생물의 분류 8단계·3역 6계·학명</span><span class="c">51,881자</span></a><a class="row" href="h20261126p5bio.html" data-s="생명과학" data-q="11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생 2026-11-26 5"><span class="d">11.26</span><span class="p">5교시</span><span class="t">11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생</span><span class="c">808자</span></a><a class="row" href="t1126p5.html" data-s="생명과학" data-q="11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생 2026-11-26 6"><span class="d">11.26</span><span class="p">6교시</span><span class="t">11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생</span><span class="c">808자</span></a><a class="row" href="h20261201p6bio.html" data-s="생명과학" data-q="동물 분류와 발생 특징 수업 2026-12-01 6"><span class="d">12.01</span><span class="p">6교시</span><span class="t">동물 분류와 발생 특징 수업</span><span class="c">17,052자</span></a>
+    </section>
+    <section class="grp" data-subj="미적분Ⅰ">
+      <h2><span class="sw" style="background:#b91c1c"></span>미적분Ⅰ <em>10회차 · 시험 12/09(수) 2교시</em></h2>
+      <p class="scope">Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</p>
+      <a class="row" href="h20261104p1calc.html" data-s="미적분Ⅰ" data-q="자취(pa:pb=2:1)·실근 개수 2026-11-04 1"><span class="d">11.04</span><span class="p">1교시</span><span class="t">자취(PA:PB=2:1)·실근 개수</span><span class="c">14,092자</span></a><a class="row" href="h20261111p1calc.html" data-s="미적분Ⅰ" data-q="적분의 기본 공식과 조건으로 함수 구하기 2026-11-11 1"><span class="d">11.11</span><span class="p">1교시</span><span class="t">적분의 기본 공식과 조건으로 함수 구하기</span><span class="c">15,412자</span></a><a class="row" href="h20261112p7calc.html" data-s="미적분Ⅰ" data-q="비용함수와 총비용(적분) 2026-11-12 7"><span class="d">11.12</span><span class="p">7교시</span><span class="t">비용함수와 총비용(적분)</span><span class="c">3,619자</span></a><a class="row" href="h20261117p방과후calc.html" data-s="미적분Ⅰ" data-q="양변 미분으로 f(x) 구하기 2026-11-17 방과후"><span class="d">11.17</span><span class="p">방과후교시</span><span class="t">양변 미분으로 f(x) 구하기</span><span class="c">7,562자</span></a><a class="row" href="t1117p1.html" data-s="미적분Ⅰ" data-q="11/17 1교시 미적분 — 미적분의 기본정리 2026-11-17 1"><span class="d">11.17</span><span class="p">1교시</span><span class="t">11/17 1교시 미적분 — 미적분의 기본정리</span><span class="c">7,957자</span></a><a class="row" href="tr1117p3c.html" data-s="미적분Ⅰ" data-q="11/17 3교시(옆반 1반) 미적분 — 삼차함수 그래프와 정적분 넓이 · 옆반(1반) 2026-11-17 3"><span class="d">11.17</span><span class="p">3교시</span><span class="t">11/17 3교시(옆반 1반) 미적분 — 삼차함수 그래프와 정적분 넓이 · 옆반(1반)</span><span class="c">155자</span></a><a class="row" href="t1117p7.html" data-s="미적분Ⅰ" data-q="11/17 7교시 미적분 — 정적분의 성질과 계산 2026-11-17 7"><span class="d">11.17</span><span class="p">7교시</span><span class="t">11/17 7교시 미적분 — 정적분의 성질과 계산</span><span class="c">10,754자</span></a><a class="row" href="t1118p1.html" data-s="미적분Ⅰ" data-q="11/18 1교시 미적분ⅰ — 정적분과 넓이(세션 정리) 2026-11-18 1"><span class="d">11.18</span><span class="p">1교시</span><span class="t">11/18 1교시 미적분Ⅰ — 정적분과 넓이(세션 정리)</span><span class="c">12,379자</span></a><a class="row" href="t1124p7.html" data-s="미적분Ⅰ" data-q="11/24 7교시 미적분ⅰ — 정적분과 넓이(세션 정리) 2026-11-24 7"><span class="d">11.24</span><span class="p">7교시</span><span class="t">11/24 7교시 미적분Ⅰ — 정적분과 넓이(세션 정리)</span><span class="c">12,945자</span></a><a class="row" href="tbaze1126mat.html" data-s="미적분Ⅰ" data-q="속도 그래프와 정적분으로 위치·이동 거리 구하기 (11/26 7교시 미적분ⅰ) 2026-11-26 7"><span class="d">11.26</span><span class="p">7교시</span><span class="t">속도 그래프와 정적분으로 위치·이동 거리 구하기 (11/26 7교시 미적분Ⅰ)</span><span class="c">13,190자</span></a>
+    </section></div>
+  <div class="foot">응시 6과목 · 74회차 · 생성 2026-12-02 (pickle-hanbyeol) · 급우 이름은 ○○ 처리<br>
+  <a href="../exam2-full-1019-1201-app.html">통합 앱(2차고사 스튜디오)</a></div>
+</div>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+
+(function(){
+  var q=document.getElementById('q');
+  q.addEventListener('input',function(){
+    var v=q.value.trim().toLowerCase();
+    document.querySelectorAll('a.row').forEach(function(a){ a.classList.toggle('hide', v && !(a.getAttribute('data-q')||'').includes(v)) });
+    document.querySelectorAll('section.grp').forEach(function(g){
+      var any=g.querySelectorAll('a.row:not(.hide)').length;
+      g.style.display=any?'':'none';
+    });
+  });
+})();</script>
+</body>
+</html>

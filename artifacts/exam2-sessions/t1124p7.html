@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>미적분Ⅰ 11월 24일(화) 7교시 · 11/24 7교시 미적분Ⅰ — 정적분과 넓이(세션 정리)</title>
+<meta name="description" content="미적분Ⅰ 11월 24일(화) 7교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:nowrap}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← 세션 목록</a>
+  <span class="who">미적분Ⅰ · 11월 24일(화) · 7교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">미적분Ⅰ · 11월 24일(화) 7교시 · 12,945자</div>
+    <h1>11/24 7교시 미적분Ⅰ — 정적분과 넓이(세션 정리)</h1>
+    <div class="chips">
+      <span class="chip ok">원본 연동</span>
+      <span class="chip">시험 12/09(수) 2교시</span>
+      <span class="chip">Ⅲ. 적분</span>
+      <span class="chip">출처 퍼플렉시티 전사(2026-12-02 보강)</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="t1124p7">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="t1118p1.html">← 11/18 1교시 미적분Ⅰ — 정…</a><a href="tbaze1126mat.html">속도 그래프와 정적분으로 위치·이… →</a></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    
+    <p class="lead" style="margin-top:0">11월 24일 화요일 7교시 미적- 아니야. 아, 지금 이거 봐. 우리 아침에 같이 웃을 거야. 야, 내가 공연하는데 얘들아. 그래, 내가 공연 들었냐? 안 들었냐? 공연 들었으면 지금 이 시간에 신랑이 전화하라고 하면 지금 뭐야? GSM을 조용히 했어. 아침 시간대에. 어. 안 바뀌고 금요일 짹짹짹 할 거를 수요일 짹짹짹 하고. 아, 그래? 그리고 금요일 일찍 끝난다고. 아, 그래? 금요일 수업이 아니야? 그래, 그럼 내일 수업 들었어? 어? 알겠어. 너 때문에 안 쉬어. 내일 금요일. 수요일이면 선생님 말이 안 들었네. 선생님 말이 금요일. 그러면. 2학년, 1학년도 마찬가지겠네. 야, 어디까지 했냐? 예제 2번까지 하고 2번 하신다고. 이제 2번. 어, 가자. 선생님 말도 그러고 여기까지 갔거든. 조금만 가자. 이제 2번 아니야? 네, 맞아요. 근데 2번은. 야, 1번 보면 얘 몇 참시야? 2참시지. 그리고 x축 직선. 이젝션. 블록 사이. 블록 사이. 도형의 넓이. 너 너무. 여기 가면. 확인해 줬어. 제가 최초로 내린 거예요. 그렇게 여기까지 올려야겠어? 여기까지? 어, 내려. 야. 자, 얘 2참시부터 먼저 그림 그릴게. 지금 2참시 그림 그릴 건데. 먼저 이쪽은 내가 좀 되니까 이쪽은 내가 좀 할게. 그러면 1, 3, 마이너스, 마이너스. 이쪽은 내가 하게 되면 x 마이너스 1, x 마이너스 3, 이렇게 되겠네. 이게 0 되는 값이 뭐가 있어? x는. 하고. 3, 2. 있지? 이렇게 되면. X축. 이렇게 생겼고. 1하고 3, 이렇게 지나가겠네. 여기가 1, 여기가 3. 그지? 그렇게 되면 어디가 2겠어, 얘들아? 여기 가운데가 2겠지. 여기가 2. 여기가 2일 거야. 근데 뭐하고 뭐로 둘러싸인 도형이냐면 x축, 즉 x축이면 어디냐? 여기, 여기 x축. 하고 x. 는 2. 여기 x는 2. 이 초록색. 파란색. 선 x는. 1. 하고 x는 4, x는 4, 여기 이만큼 4, 여기가 4. x는 4. 둘러싸인 도형의 넓이니까 결국에 도형 좀 색칠하게 되면 여기겠네, 여기. 여기. 넓이라고 했어? 넓이라고 했기 때문에 여기 넓이. 정적분. 구하게 되면. 여기는 단지. 뭐가 나올. 거야? 음수가 나올. 거야. 정적분을 구하게 되면 음수. 정적분이. 거야. 그럼 넓이랑 똑같게 만들려면 어떻게 하면 돼? 넓이에다가 마이너스 달아주면 돼. 얘가 음수가 나오는 거야. 정적분은. 이제. 좀 정적분. 구할 건데. 인테그랄. 어디에서 어디까지? 2에서 3까지. 2에서 3까지. 이거 x의 제곱 마이너스 4x. 플러스 3. X. 넓이 구하기 했기 때문에 얘 정적분 구하게 되면 음수 나오니까 여기다 마이너스 달아주라고. 그다음에 플러스. 어디에서 어디까지? 3에서 4까지. 얘는 양수. 나오니까 그냥. 정적분. 값이랑 넓이랑 똑같아. 어떻게? x의 제곱 마이너스 4x 플러스 3, 이렇…</p>
+    <div class="note">시험 범위: Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">02</span>출제 포인트</h2>
+    <ul class="focus"><li><b>증가·감소의 판정</b> (88쪽, ☆☆ 암기) — f′(x)&gt;0이면 [a, b]에서 증가, f′(x)&lt;0이면 감소. <u>역은 성립하지 않음</u>(반례 y=x³)</li><li><b>극값과 미분계수</b> (91쪽) — 미분가능(연속·매끄러움)이면 극값에서 f′(a)=0. 역은 성립 안 함(반례 y=|x|의 첨점)</li><li>문제 7 극값 조건 a, b 구하기 · <b>문제 8(☆ 시험)</b> 호수 수위 f(x)=0.005x³-0.1425x²+0.9x+323이 극대가 되는 시점 (93쪽)</li><li>그래프 개형 (95쪽) — 문제 2(2)(☆) f(x)=-3x⁴+8x³-6x², 탐구 문제 3</li><li><b>함수의 최대·최소</b> (96쪽, ☆☆) — [-3, 1/2]에서 f(x)=x³+3x²-2의 최댓값 2, 최솟값 -2</li><li>최대·최소의 활용 (97쪽, ☆☆·객관식 고난도) — 한 변 6cm 정사각형 네 귀퉁이를 잘라 만든 상자의 부피 최댓값 16cm³</li><li><b>방정식에의 활용</b> (100쪽, ☆☆ 시험) — x³-3x-k=0이 서로 다른 세 실근을 가지면 -2&lt;k&lt;2 · 탐구 문제 2(☆☆)</li><li>부등식에의 활용 (101쪽, ☆☆) — f(x)-g(x)≥0 꼴로 정리해 최솟값으로 판정 · 예제 3·문제 3·4</li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">03</span>학습앱</h2>
+    <div class="apps"><button class="btn on" data-app="app1124mat">app1124mat · 5.6KB</button></div>
+    <div class="frame" id="appHost"><iframe title="app1124mat" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
+&lt;title&gt;정적분과 넓이 — 11/24 7교시 미적분Ⅰ&lt;/title&gt;
+&lt;style&gt;
+:root{--line:#bae6fd;--line2:#7dd3fc;--tx:#0c2b45;--tx2:#3f6480;--accent:#0284c7;--accent2:#0369a1}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:linear-gradient(160deg,#f0f9ff,#e0f2fe 55%,#bae6fd);color:var(--tx);padding:18px;
+font-family:-apple-system,BlinkMacSystemFont,&quot;Apple SD Gothic Neo&quot;,&quot;Malgun Gothic&quot;,system-ui,sans-serif;font-size:14px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all}
+.wrap{max-width:860px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--accent2);font-weight:700}
+h1{font-size:21px;margin:6px 0 4px;letter-spacing:-.03em}
+.sub{color:var(--tx2);font-size:12.4px}
+.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin:12px 0;box-shadow:0 10px 30px -22px rgba(2,60,96,.5)}
+.card h2{font-size:13.6px;margin:0 0 9px;color:var(--accent2)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.rule div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.4px}
+.rule b{display:block;color:var(--accent2);margin-bottom:3px;font-size:12.4px}
+table{width:100%;border-collapse:collapse;font-size:12.2px}
+th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
+th{color:var(--accent2);font-size:11.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:12.5px;cursor:pointer}
+.q:hover{border-color:var(--accent)}
+.q .a{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:#0b6b62;font-weight:600}
+.q.open .a{display:block}
+.note{font-size:12.2px;color:var(--tx2);margin:8px 0 0}
+.warn{background:#fff8e6;border:1px solid #f5d38a;border-radius:12px;padding:10px 12px;font-size:12.2px;color:#6b4b07;margin-top:10px}
+footer{margin:14px 0 4px;font-size:11px;color:var(--tx2);text-align:center}
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+&lt;div class=&quot;eyebrow&quot;&gt;2026-11-24 (화) · 7교시 · 미적분Ⅰ 19차시&lt;/div&gt;
+&lt;h1&gt;정적분과 넓이 — 부호를 다루는 법&lt;/h1&gt;
+&lt;div class=&quot;sub&quot;&gt;세션 정리에서 &lt;b&gt;정오표로 바로잡힌 값&lt;/b&gt;까지 반영했습니다. 세션 원문은 계정에만 있습니다.&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;먼저 구분하기&lt;/h2&gt;
+&lt;div class=&quot;rule&quot;&gt;
+&lt;div&gt;&lt;b&gt;“넓이를 구하라”&lt;/b&gt;x축 아래 구간은 −f(x)로 부호를 뒤집어 더한다. 즉 ∫|f(x)|dx.&lt;/div&gt;
+&lt;div&gt;&lt;b&gt;“정적분 값을 구하라”&lt;/b&gt;그대로 F(b)−F(a). 음수 값이 나와도 그대로 쓴다.&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;대칭구간 [−a, a]에서만 우함수는 2배, 기함수는 0. 구간이 [−2, 1]처럼 비대칭이면 홀수 차수 항을 지울 수 없습니다.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;예제 1 — |2x − 1|, [−1, 2]&lt;/h2&gt;
+&lt;svg viewBox=&quot;0 0 420 150&quot; width=&quot;100%&quot; height=&quot;150&quot; role=&quot;img&quot; aria-label=&quot;절댓값 함수의 넓이를 두 삼각형으로 계산&quot;&gt;
+&lt;line x1=&quot;30&quot; y1=&quot;110&quot; x2=&quot;400&quot; y2=&quot;110&quot; stroke=&quot;#7dd3fc&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;line x1=&quot;140&quot; y1=&quot;15&quot; x2=&quot;140&quot; y2=&quot;140&quot; stroke=&quot;#7dd3fc&quot; stroke-width=&quot;1.5&quot;/&gt;
+&lt;polyline points=&quot;60,110 140,110 330,20&quot; fill=&quot;none&quot; stroke=&quot;#0284c7&quot; stroke-width=&quot;2.4&quot;/&gt;
+&lt;polygon points=&quot;60,110 140,110 140,20&quot; fill=&quot;#bae6fd&quot; opacity=&quot;.85&quot;/&gt;
+&lt;polygon points=&quot;140,110 330,20 330,110&quot; fill=&quot;#bae6fd&quot; opacity=&quot;.55&quot;/&gt;
+&lt;text x=&quot;52&quot; y=&quot;126&quot; font-size=&quot;10.5&quot; fill=&quot;#3d6280&quot;&gt;x=−1&lt;/text&gt;
+&lt;text x=&quot;132&quot; y=&quot;126&quot; font-size=&quot;10.5&quot; fill=&quot;#3d6280&quot;&gt;½&lt;/text&gt;
+&lt;text x=&quot;316&quot; y=&quot;126&quot; font-size=&quot;10.5&quot; fill=&quot;#3d6280&quot;&gt;x=2&lt;/text&gt;
+&lt;text x=&quot;150&quot; y=&quot;30&quot; font-size=&quot;10.5&quot; fill=&quot;#3d6280&quot;&gt;꼭짓점 (½, 0)&lt;/text&gt;
+&lt;/svg&gt;
+&lt;p class=&quot;note&quot;&gt;두 삼각형의 밑변은 각각 3/2, 높이는 3 → 넓이 9/4 + 9/4 = &lt;b&gt;9/2&lt;/b&gt;.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;예제 2 — 3x² − 6x, [1, 3]&lt;/h2&gt;
+&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;구간&lt;/th&gt;&lt;th&gt;부호&lt;/th&gt;&lt;th&gt;적분&lt;/th&gt;&lt;th&gt;넓이 기여&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;[1, 2]&lt;/td&gt;&lt;td&gt;−&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;∫(3x²−6x) = −2&lt;/td&gt;&lt;td&gt;2&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;[2, 3]&lt;/td&gt;&lt;td&gt;+&lt;/td&gt;&lt;td class=&quot;mono&quot;&gt;∫(3x²−6x) = 4&lt;/td&gt;&lt;td&gt;4&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;
+&lt;p class=&quot;note&quot;&gt;3x² − 6x = 3x(x − 2). &lt;b&gt;넓이 = 2 + 4 = 6&lt;/b&gt;, 절댓값 없는 정적분 값 = −2 + 4 = &lt;b&gt;2&lt;/b&gt;. 세션에서 처음 나온 “8 또는 16/3”은 오류로 정정되었습니다.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;예제 3 — 삼차함수의 개형&lt;/h2&gt;
+&lt;p style=&quot;font-size:12.5px;margin:0 0 6px&quot;&gt;f(x) = 2x³ − 3x² − 12x → f′(x) = 6(x + 1)(x − 2), 부호는 &lt;b&gt;+ → − → +&lt;/b&gt;. 극대 (−1, 7), 극소 (2, −20), 원점 통과.&lt;/p&gt;
+&lt;p class=&quot;note&quot;&gt;도함수의 부호만으로 증감·극값을 먼저 잡고, 넓이를 물으면 x축과 만나는 점(근)에서 구간을 나눕니다.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class=&quot;card&quot;&gt;
+&lt;h2&gt;연습 4문항 — 눌러서 정답&lt;/h2&gt;
+&lt;div class=&quot;q&quot;&gt;∫₋₂³ |x + 1| dx&lt;div class=&quot;a&quot;&gt;17/2&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;y = x² − 4x + 3과 x축으로 둘러싸인 넓이 (1 ~ 3)&lt;div class=&quot;a&quot;&gt;8/3&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;∫₋₂² (3x⁴ − 2x³ + x²) dx&lt;div class=&quot;a&quot;&gt;656/15 &amp;nbsp;— 홀수차 항 2x³은 0&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;q&quot;&gt;∫₋₁² (x³ − 4x) dx&lt;div class=&quot;a&quot;&gt;−9/4&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;warn&quot;&gt;∫₋₂¹ (x³ + x²) dx = &lt;b&gt;−3/4&lt;/b&gt;. 세션에서 처음 나온 −3/2는 재계산으로 정정된 값입니다.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;footer&gt;미적분Ⅰ 19차시 · 2026-11-24(화) 7교시 · 세션 정리(20:25) 기반&lt;/footer&gt;
+&lt;/div&gt;
+&lt;script&gt;document.querySelectorAll(&#x27;.q&#x27;).forEach(q=&gt;q.addEventListener(&#x27;click&#x27;,()=&gt;q.classList.toggle(&#x27;open&#x27;)));&lt;/script&gt;
+&lt;/body&gt;&lt;/html&gt;
+"></iframe></div>
+    <div class="note">앱 안의 버튼을 눌러도 이 페이지는 그대로 유지됩니다(앱 안에서만 움직입니다).</div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2><span class="n">04</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
+    <div class="q" data-id="calc-q1" data-a="2">
+      <div class="qt">최대·최소 · 1/5</div>
+      <div class="qq">f(x) = x³ + 3x² − 2의 [−3, 1/2]에서의 최댓값은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>−2</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>0</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>2</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>7</span></button>
+      <div class="why" hidden>f′(x) = 3x(x + 2) → x = −2에서 극대 2, x = 0에서 극소 −2. 끝값 f(−3) = −2, f(1/2) = −9/8. 후보 중 최댓값은 2다.<br><b>함정</b> 양 끝값을 빼먹거나 극솟값 −2를 최댓값으로 고르는 오류.</div>
+    </div><div class="q" data-id="calc-q2" data-a="False">
+      <div class="qt">증가·감소 · 2/5</div>
+      <div class="qq">함수 f(x) = x³은 실수 전체에서 증가하므로 모든 점에서 f′(x) &gt; 0이다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>$f&#x27;(0)=0$이다. 증가하는 함수라도 도함수가 0이 되는 점이 있을 수 있어 ‘증가 ⇒ f′ &gt; 0’은 성립하지 않는다.<br><b>함정</b> 증가·감소 판정의 역을 그대로 적용하는 대표 오류.</div>
+    </div><div class="q" data-id="calc-q3" data-a="1">
+      <div class="qt">정적분 대칭 · 3/5</div>
+      <div class="qq">∫₋₂¹ (x³ + x²) dx의 값은? (분수로)</div>
+      <div class="why" hidden>비대칭 구간이라 x³을 소거할 수 없다. [x⁴/4 + x³/3]를 대입하면 7/12 − 4/3 = −3/4이다.<br><b>함정</b> 대칭구간이 아닌데 홀수 차수를 지우는 실수. 세션에서 처음 나온 −3/2는 계산 오류였다.</div>
+    </div><div class="q" data-id="calc-q4" data-a="0">
+      <div class="qt">속도·가속도 · 4/5</div>
+      <div class="qq">v(t) = 3t² − 8t일 때 (v(3), a(3))은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>(3, 10)</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>(3, 7)</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>(4, 10)</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>(10, 3)</span></button>
+      <div class="why" hidden>v(3) = 27 − 24 = 3이고, a(t) = v′(t) = 6t − 8이므로 a(3) = 10이다.<br><b>함정</b> 가속도를 속도 식에 그대로 대입하거나, 미분 대신 적분하는 실수.</div>
+    </div><div class="q" data-id="calc-q5" data-a="False">
+      <div class="qt">극값 조건 · 5/5</div>
+      <div class="qq">f′(a) = 0이면 함수 f는 x = a에서 반드시 극값을 갖는다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>f(x) = x³은 f′(0) = 0이지만 극값이 아니다. f′의 부호가 a를 지나며 바뀌어야 극값이 된다.<br><b>함정</b> 필요조건을 충분조건으로 바꾸는 오류.</div>
+    </div>
+    <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
+  </section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">05</span>전사본 원문 <span class="chip">12,945자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사(2026-12-02 보강)</span></div>
+    <details class="raw"><summary>원문 펼치기 (12,945자)</summary><pre class="raw" id="rawBody">11월 24일 화요일 7교시 미적- 아니야. 아, 지금 이거 봐. 우리 아침에 같이 웃을 거야. 야, 내가 공연하는데 얘들아. 그래, 내가 공연 들었냐? 안 들었냐? 공연 들었으면 지금 이 시간에 신랑이 전화하라고 하면 지금 뭐야? GSM을 조용히 했어. 아침 시간대에. 어. 안 바뀌고 금요일 짹짹짹 할 거를 수요일 짹짹짹 하고. 아, 그래? 그리고 금요일 일찍 끝난다고. 아, 그래? 금요일 수업이 아니야? 그래, 그럼 내일 수업 들었어? 어? 알겠어. 너 때문에 안 쉬어. 내일 금요일. 수요일이면 선생님 말이 안 들었네. 선생님 말이 금요일. 그러면. 2학년, 1학년도 마찬가지겠네. 야, 어디까지 했냐? 예제 2번까지 하고 2번 하신다고. 이제 2번. 어, 가자. 선생님 말도 그러고 여기까지 갔거든. 조금만 가자. 이제 2번 아니야? 네, 맞아요. 근데 2번은. 야, 1번 보면 얘 몇 참시야? 2참시지. 그리고 x축 직선. 이젝션. 블록 사이. 블록 사이. 도형의 넓이. 너 너무. 여기 가면. 확인해 줬어. 제가 최초로 내린 거예요. 그렇게 여기까지 올려야겠어? 여기까지? 어, 내려. 야. 자, 얘 2참시부터 먼저 그림 그릴게. 지금 2참시 그림 그릴 건데. 먼저 이쪽은 내가 좀 되니까 이쪽은 내가 좀 할게. 그러면 1, 3, 마이너스, 마이너스. 이쪽은 내가 하게 되면 x 마이너스 1, x 마이너스 3, 이렇게 되겠네. 이게 0 되는 값이 뭐가 있어? x는. 하고. 3, 2. 있지? 이렇게 되면. X축. 이렇게 생겼고. 1하고 3, 이렇게 지나가겠네. 여기가 1, 여기가 3. 그지? 그렇게 되면 어디가 2겠어, 얘들아? 여기 가운데가 2겠지. 여기가 2. 여기가 2일 거야. 근데 뭐하고 뭐로 둘러싸인 도형이냐면 x축, 즉 x축이면 어디냐? 여기, 여기 x축. 하고 x. 는 2. 여기 x는 2. 이 초록색. 파란색. 선 x는. 1. 하고 x는 4, x는 4, 여기 이만큼 4, 여기가 4. x는 4. 둘러싸인 도형의 넓이니까 결국에 도형 좀 색칠하게 되면 여기겠네, 여기. 여기. 넓이라고 했어? 넓이라고 했기 때문에 여기 넓이. 정적분. 구하게 되면. 여기는 단지. 뭐가 나올. 거야? 음수가 나올. 거야. 정적분을 구하게 되면 음수. 정적분이. 거야. 그럼 넓이랑 똑같게 만들려면 어떻게 하면 돼? 넓이에다가 마이너스 달아주면 돼. 얘가 음수가 나오는 거야. 정적분은. 이제. 좀 정적분. 구할 건데. 인테그랄. 어디에서 어디까지? 2에서 3까지. 2에서 3까지. 이거 x의 제곱 마이너스 4x. 플러스 3. X. 넓이 구하기 했기 때문에 얘 정적분 구하게 되면 음수 나오니까 여기다 마이너스 달아주라고. 그다음에 플러스. 어디에서 어디까지? 3에서 4까지. 얘는 양수. 나오니까 그냥. 정적분. 값이랑 넓이랑 똑같아. 어떻게? x의 제곱 마이너스 4x 플러스 3, 이렇게. 근데 나는 여기 앞에 음수 있는 게 싫어가지고. 왜냐면 이제. 위클 아래클 대이발적의 벌슨. 몇 번. 해야 되니까. 차라리 얘를. 여기 속으로. 집어넣지. 집어넣어도 돼, 빼도 되지. 얘는 인테그랄 2에서 3까지. 마이너스 그러면 마이너스 x의 제곱 마이너스 플러스 4x. 마이너스. 3 dx. 될 거야. 플러스. 얘는 똑같겠지. 무슨 소리냐면 얘 넓이는 어떻게 구한 거냐면 여기 음수로. 떨어지는 이 부분. 위로 올려. 이렇게. 이렇게. 위로 올릴 거야. 여기 넓이나 여기 넓이나 줄 거거든. 위로 올린 거의 그래프는 원래 식이. 마이너스. 달아준 거거든. 마이너스 x의 3제곱 플러스 4x 플러스. 3이거든. 이 검정. 색 선을. 적분한 거랑. 똑같아. 어디. 부터 어디까지? 1부터. 2부터 3까지. 이 검정색 선이잖아, 이거. 그러니까 정적분 할 때 정적분에다가 마이너스를 달아줘도 되고. 그냥 곡선을. 위로 올려. 서. h. 부터 2부터. 3까지. 정적분. 해도 되고. 여러 가지 방법이 있어. 자, 그렇다면 이제 뭐 할 거냐. 이제 적분해야지. 적분할 건데. 얘 계산하게 되면 적분할 때 적분하게. 되면. X. 이니까. 마이너스. 3분의 1. X의 3. 플러스 2분의. 내려온. 2x의 제곱 마이너스 3x. 어디에서 어디까지? 2에서 3까지. 플러스. 얘. 적분하는. 거야. 적분하게 되면 3분의 1 x의 3승 마이너스. 2x의. 제곱. 플러스. 3x. 어디에서 어디까지? 3에서 4까지. 자, 숫자가 복잡하기 때문에 천천히 하는 수밖에 없어가지고 이거 찍어줄게. 찍어줄게. 옆에 조금 써야 되더라고. 너네 학생들. 학생회 특강 글 써 있는 거. 뭐, 뭐, 뭐가 중요해? 뭘? 이거 학생회 특강실이야. 코로나 때문에. 어떤 식이에요? 응? 미안. 실장님이 보려고 했지? 너무. 실장님이 보는 거 없는데. 굉장히 관심 없는. 실장님. 어? 자. 다 깔았으니까 이제 계산해 보자. 자, 위클부터 내일밖에 위클. 위클 대입하면 마이너스 3분의 1에다가 3의. 3승이니까 2. 7. 플러스 3 대입하면. 9, 2. 18. 마이너스 3, 3은 9. 빼기 아래클 대입하면 마이너스 3분의 8. 아, 어떡해. 플러스 2. 4, 2. 8. 마이너스 6. 얘가 벌써 이거 하나. 그다음에 밑에 거, 이쪽 거. 플러스. 위클 대입하면 4 대입하면 3분의 4를. 곱하면. 64. 안 적냐, 쉽게. 나머지도 보여줘. 위클 대입하면 마이너스 4, 4, 16에다가 2 곱하니까 32. 그다음에 위클 대입하면 플러스 12. 마이너스 아래클 3 대입하게 되면 3분의 27. 마이너스 9, 2, 18. 대입하면 플러스 9, 이렇게. 내가 이렇게 왜 얌전하게 쓰는 줄 알아? 몇 번 해서 계산 이렇게 했는데 틀렸거든, 몇 번. 남겨놓고. 진짜 짜증 나. 내일 하기로 했어. 자, 계산 다시 할 거야, 이제. 천천히. 3분의 27 계산하면 마이너스 9. 마이너스 9. 플러스 18. 마이너스 9. 뭐, 여기 이제 벌써 0이네. 계산할 거 없네. 그다음에 여기 마이너스. 마이너스 전개할 거야. 얼마냐? 플러스 3분의 8. 그다음에 마이너스. 8. 플러스 6. 계산하니까. 마이너스. 2. 네, 마이너스. 마이너스 2. 여기 안에서 플러스 2고 앞에 마이너스 2. 그다음에 이제 여기 계산할 거야. 3분의 64. 3분의 64. 그다음에 이 안에서 정수 계산을 마이너스 32 플러스 12 계산을 마이너스 20. 그다음에 여기 마이너스 전개하게 되면 아, 마이너스 전개. 3분의 27. 플러스. 9지. 그렇지? 9 마이너스 18 플러스 9. 여기서 여기까지 0. 이거 빼기 0. 할 거 없어. 이게 다야. 여기서 여기까지. 계산하게 되면 3분의 8하고 3분의. 64번째. 계산하게 되면. 3분의 얼마냐? 72. 그다음에 22 마이너스 22. 3분의 72. 3으로 약분하면 3, 2, 6. 3, 4, 12. 마이너스 22. 그래서 답은 얼마? 2. 보시다시피요. 답은 깔끔하게 2로 나왔는데 여기 계산을. 이 과정에서. 졸라. 짜증 나지 않아? 3분의 뭐 해가지고. 이제 나중에 계산하다가 틀리잖아? 진짜 빡쳐. 아, 적분은 내 기계 아니야라고 생각을 해. 이게. 미분보다 더 내 기계 아니야. 이해가죠? 그러니까 뭐 하는데? 계산 조심하시라고. 특히 분수 계산. 네? 자, 이제 두 번째 거 갈게요. 썼어? 흐린 단어 없이. 그림도 그려야지. 내가 지금 그림 그렸어, 안 그렸어? 색깔 썼어, 안 썼어? 장난하나? 점유료 책 그렸어? 지워버렸지. 자. 이제 두 번째. 어, 오케이. 자, 이제 여기 봅시다. 이제 얘도 이제 몇 차야? 3차. x축으로 둘러싸인 도형이야. 3차면 그래프 모양이 양수네. 양수. 그래프 모양이 어떻게 생겼겠어? 이렇게 생겼겠지. x축이 얌전하게 이렇게 생겼을 수도 있고. 그렇지? 3차인데 이렇게 생겨가지고 x축이 어떻게 생겼을 수도 있냐면 이렇게 생겼을 수도 있어. 이렇게. 그리고 이렇게 생겼을 수도 있어. 이렇게 생겼을 수도 있어. 이렇게. 그러면 그래프하고 도형하고. 둘러싸인 도형이 어디냐면. 얘 같은 경우는. 여기가 되겠지. 얘 같은 경우는 어디가 되겠어? 그래프하고 x축하고 둘러싸인 도형의 넓이? 여기가 되겠지. 얘는 어디가 되겠어? 여기가 되겠지. 갇힌 거야. 그렇지? 그래서 이제 x축하고 몇 점에서 만나는가를부터 생각을 해야 돼. 얘를. x축하고 몇 점에서 만나는가? 여기 얘를 f(x)라고 놓고. 미분 때려가지고 해도 되는데 내가 어떻게 할 거냐면 얘를. X의 3점 마이너스 3x의 제곱 마이너스 x 플러스 3을 f(x)라고 놓는데. 인수분해 해보려고. 인수분해. 미분해서 구해도 된다, 얘들아. 자, 인수분해 해보려고. 인수분해 하는 방법 어떻게 했냐면 여기 끝이. 여기 꿀마 1, 꿀마 3. 해가지고 조립됐어. 기억나나 모르겠는데. 자, 여기 우선 뭐부터 대입해 볼 거냐면 x부터 1부터 대입해 보려고. 1 대입하면 1 마이너스 3 마이너스 1 플러스 3. 얼마 나와? 0 나와. 어, 인수 하나 찾았어. 0 나오는 인수. 그런 다음에 조립된 값 써보려고. 숫자 1 마이너스 3 마이너스 1 플러스 3. 얼마로? 1로. 기억나? 응. 여기 1 내려. 곱해. 1 내려. 마이너스. 2. 내려. 내린다는 얘긴. 더한다는 얘기. 거야. 곱해. 마이너스. 2. 내려. 마이너스 3. 곱해. 마이너스 3. 내려 0. 이렇게. 그럼 인수분해가 어떻게 되냐면 x. 1. 왜? 얘. 0 만들어주니까. 값이 얘. 반대보로 나갔지. 그리고 여기 그대로 적어주면 되지. 계수로. x의 제곱 마이너스 2x. 마이너스 3은 0. 그리고 여기 인수분해 쉽게 되잖아. 밑에 거는. 다음 거는. 1, 3. 여기가 마이너스, 여기가 플러스. 그럼 인수분해 결과가 어떻게 되냐? f(x)는 어떻게. 돼? x 마이너스 1. x 플러스 1. x 마이너스 3. 이렇게 된다는 얘기야. 그렇다는 얘기는. 어떻게 된다는 얘기냐? 3점에서 만난다는 얘기지. 어디? 가장 작은 게 얼마? 마이너스 1. 그다음 게 얼마? 1. 그다음 게 얼마? 3. 이렇게. 그리고 여기 위에 거라는 얘기는 뭐지? 인수분해 했더니 x가. 만나는 점이. 3개 나온다. 가장 작은 거 왼쪽. 3이라고 썼어. 여기 10, 여기. 여기. 넓인 거야. 됐어? 자, 이 부분이 여기 있으니까 조그마하게 쓰고 여기를 좀 쓰려고. 지워도 되겠어? 어? 지울게. 여기는 지울게. 필요 없으니까 이거 지우고. 누구 누구였냐면 여기가 1이고 여기가 마이너스 1이고. 여기가 마이너스 1이고. 여기가 마이너스 1이고 여기가 1이고 여기가 3이야. 그럼 구간을 나눠야겠지. 그렇지? 구간을 나눠서. 그래서 인테그랄. 마이너스 1에서 1까지. 위에 있으니까 그냥 그대로 적분하면 돼. 어떻게? x의 3점 마이너스 3 x의 제곱 마이너스 x 플러스 3 dx. 플러스 인테그랄. 어디에서 어디까지? 1에서 3까지. 밑에 있잖아. 그러니까 마이너스 달아주면 되지. 마이너스 달아줄 거야. 여기 마이너스. 원래 식을 쓸 거야. 어떻게? x의 3점 마이너스 3 x의 제곱 마이너스 x 플러스 3 dx. 이렇게 쓸 거야. 근데 난 여기가 입이 싫더라고. 왜냐면 여기서 위 끝 대입하고 아래 끝 뺄 건데 여기 앞에 또 마이너스 있으니까 꿀마 차를 또 해야 되거든. 그래서 난 이게 싫어서 어떻게 할 거냐면 여기를. 플러스로 바꾸고. 여기를. 마이너스 차를. 다 이 마이너스. 여기다 집어넣어. 그럼 여기 수비식이 바뀔 거야. 부호가 하나씩 다 바뀌어. 그럼 식이 어떻게 되냐? 식이 여기는 마이너스. X의 3점. 플러스 3 x의 제곱. 플러스 x 마이너스 3. 이렇게 바뀔 거야. 이 적분을 생각하니까 너무 아득하네. 그래서 내가 꼼수를. 하나 쓸게. 가르쳐준 게 있어. 뭐가 있냐? 위 끝하고 아래 끝이 같을 때. D1. 숫자의 기원은 누구부터야? 홀수. 홀수. 홀수면 뭐? 0. 그렇지? 짝수일 때는 2배. 이랬잖아. 여기 그럼 홀수 차가 뭐? 0 되는. 홀수 차 날아간다니까. x의 3점 x 날아가. 그리고 또 동시에. 짝수 차는 뭐가 된다고? 2배가 된다. 어디서부터 어디까지? 0부터 1까지. 그래서 2배가 될 거야. 0부터 1까지 마이너스. 3 x. 의 제곱. 플러스. 3. Dx를 할 거라고. 왜 이게 좋냐면 아래. 끝이 0이기 때문에. k. 할 게 없어. 위 끝만 대입하면 돼. 그래서 2배에. 적분할 거야. 이 밑으로 내려와서 마이너스 3분의 x. 마이너스 3 x의. 3점. 여기는 얼마? 플러스 3 x. 어디에서 어디까지? 0에서 1까지. 그래? 그리고 여기 밑에 한 번 더. 2배. 아이씨. 아이씨. 내가 지금 이쪽은 아직 안 했다 이거야? 2배에 1. 대입하면. 1. + 3. 이다. 아래. 대입할. 그럼 계산하면 얼마냐? 4지. 4. 그렇지? 그러면 여기가 4 나올 거라고. 4. 됐어? 이제 이쪽도 계산할게. 파란색으로. 이쪽은 방법이 없어. 그냥 네가 다 해야 돼. 왜? 위 끝하고 아래 끝 다르니까. 네가 다 할 거야. 어떻게? 적분. 3 내려오면서 마이너스. 3분의. 1. X의 4. 점. 플러스. 3. 내려오면. X의 3. 점. 플러스 2분의 1. X의. 제곱. 마이너스. 3 x. 어디에서 어디까지? 1에서 3까지. 위 끝하고 아래 끝 다 할 거야. 위 끝 3 대입하면. 마이너스. 3분의. 80. 플러스 27 플러스. 2분의. 9. 마이너스. 9. 마이너스 아래 끝 대입하면 마이너스 4분의 1 플러스 1. 플러스. 2분의. 1. 마이너스. 3. 이제 계산해야 돼. 계산. 어. 좀 풀러서 쓸게. 이쪽에다가. 이쪽에다가. 이쪽에다가. 마이너스 4분의 81. 그다음에 27하고. 9하고. 더하면. 10. 8. 그다음에 여기 마이너스 4분의. 1. 를. 더하면. 플러스 4분의. 1. 4분의 1. 맞지? 네. 그다음에 지금 얼마 남아 있냐면 2분의 9 남아 있고. 마이너스 마이너스 2분의 1 남아 있고. 1하고 3하고 더한 마이너스 2에다가 앞에 마이너스 붙었으니까 플러스 2 남아. 그렇게 되면 4분의 81하고 4분의 2하고 더하게 되면 마이너스 4분의 80. 약분하면 마이너스 20. 그다음에 얘네 둘 더하면 플러스 4분의. 아니 2분의 8. 그럼 4. 그다음에 얘네 둘 더하면 플러스 20. 그럼 여기 플러스 4 플러스 20. 그럼 계산하면 뭐? 4 나오네. 여기 마이너스 이렇게 없어져. 이거 계산하면 얼마 남아? 4 나오네. 이렇다. 검정색 부분에서 4 나와. 파란색 부분에서 4 나왔으니까 답은 얼마? 8. 이렇게 돼. 이쪽도 4 나와. 1. 근데 이거 예상할 수 있었어. 왜 예상할 수 있었냐면 앞에 거 부분 봐봐. 간격이 얼마나 떨어졌어? 중간이 2칸, 2칸 떨어져 있어. 그럼 1에서 3까지도 2칸 떨어져 있잖아. 어? 응. 그러니까 얘 이것만 계산했으면 얘 객관식이었으면 아, 그리고. 거야. 라고 생각하고. 8. 써도 돼. 응. 중간에 알아서 써. 어? 응. 됐죠? 응. 가도 돼요? 응. 근데 지금 얘기하고 싶은 건 이거, 이거. 아무 때나 쓸 수 있는 거 아니고 위 끝하고 아래 끝. 같을 때. 같으면 0 되고. 어? 부호가 다를 때. 여기까지 했어. 됐어요? 지워도 돼요? 안 썼어? 그냥 안 찍어? 어? 뭐 어차피 이번에도 뭐 추석 뭐야? 아니야? 추석 아니야? 응. 시험으로 이길 수 있어? 아니. 그럼. 알았어. 됐어요? 지워도 돼요? 지울게요. 자. 두 곡선 사이의 넓이 조금만 나눠 볼게요. 두 곡선 사이의 넓이 조금만 나눠 볼게요. 어디만 나눌 거냐면 이거에 대한 설명만 할게요. 이거에 대한. 지금까지는 곡선이 겹쳤어. 뭐 이렇게 생겨가지고 이렇게 겹쳤다. 그래서 여기 두 개의 곡선을 이렇게 뭐. 사이를. 얘기했다. 이렇게. 근데 이번에는 어떻게 생긴 거냐면. 얘는 이번에는. 곡선이 두 개가 있는데 하나는 위에 있고 하나는 밑에. 가 있어. 내가. F, 내가. G. 여기에서 여기까지 넓인 거야. A에서 B까지 넓이. 여기가 x축이야. 그럼 어떻게 구하면 되냐. 첫 번째 F까지. 적분을. 해. F까지. 그럼 여기에서 여기까지 적분을 하는 거겠지? 노란색 부분의 넓이가 나오겠지? 이렇게. 넓이가 나오겠지? 그러고 난 다음에 G. 부분을. 적분을 해. G. 부분의 적분이. 어디겠어? 여기까지겠지? 여기까지겠지? 빼. 그럼 어디만 남아? 이렇게 딱 빠지면. 이렇게 딱 빠지면. 여기 사이만 남아. 넓이 구할 때 직각삼각, 사각형 넓이 구할 때 이렇게 넓이 구하기도 하잖아. 위에까지 다 구한 다음에 밑에 거 넓이 빼면 그 사이에 넓이 나오는 거야. 그거처럼 할 거야. 그럼 이거, 이거 하려면 뭐 할, 뭐 해야 되냐. 뭐 잘할 수밖에 없어? 그래프 잘 그릴 수밖에 없어. 그래프. 그래프 잘 그려. 근데 이렇게 생긴. 차라리. 이렇게 생긴 건 편해. 위에 거에서 아래 거 빼면 되니까. 근데 어떤 케이스가 있냐. 어떤 케이스가 있냐. 이런 케이스가 있어. 어떤 케이스? 교차되는 케이스. f(x)가 이렇게 생겼어. g(x)가 이렇게 생겼네. 어디에서 어디까지 넓이 구하래? 여기에서 여기까지 넓이 구하래. 어디에서 어디까지? 여기에서 여기까지 넓이. 구하래. 얘가 a고 얘가 b야. 얘가 a고 얘가 b야. 그럼 두 곡선으로 둘러싸인 도형의 넓이는 어디냐. 여기야, 여기. 그럼 넓이는 어떻게 구하면 되냐면 위에서 아래 빼면 되거든. 그럼 뭐 구해야 되냐. 여기에서는 여기가 뭐가 보여? 교점이 보이지. 교점이 보이지. 둘로 쪼개는 거야. 어떻게 쪼개? 이렇게 쪼개. 쪼개서 a. 에서. C까지. 구하고 c에서. B까지. 구하면. A에서 C까지는 누가 위에 있냐면 f가 위에 있어. f가 위에 있고 g가 아래에 있어. 그래서 여기서 여기까지는 f에서 g를 빼야 돼. 근데 c에서 b까지는 어디 누가. 위에 있냐면 누가 위에 있냐. 이 g가 위에 있어, g가. 얘가. 그럼 g에서 뭘 빼야 돼? f를 빼야 돼. 뭐가 중요해? 그래프가 잘 그려야 되지만 뭐가 중요해? 교점을 잘 그려야 돼. 교점을 잘 그려야 돼. 한 단계 업그레이드. 됐어? 자, 이거 이제 이렇게 설명했으니까 하나만 문제 풀고 그만할 거야. 하나만. 계획까지 좀 여기 얘기한 거야, 좀 전에. 자, 하나만 문제 풀고 그만할 건데 예제 3번만 하나 하고 그만할게. 예제 3번 같은 경우는 교점이 그닥 특별하게 보이지가 않아서 그냥 여기 몇. 함수야. 2차 함수야. 얘 몇 차 함수야? 2차 함수. 근데 얘 2차 함수는 위로 불러도, 아래로 불러도. 얘 위차 함수는 무슨 블록이야? 위로 불러도. 위로 불러. 그래서 얘를 교차하게 되면 그래프가 어떻게 생길 거냐면 이렇게 될 거야. 이렇게 생기거나 이렇게 될 거야. 이렇게 될 거야. 여기 둘러싸인 도형의 넓이를 구하세요. 이렇게 할 거라고. 그래서 이번에는 내가 정확하게 그림을 그려서 올려. 정확하게. 그림 그려줄게. 정확하게. 첫 번째. 첫 번째 f(x). 누구냐. x의 제곱 마이너스 2x. 얘 그림 그려줘. 얘 그림. 얘 그림 그리려면 x의. X. 2. 0 되는 값이 뭐지? 0하고 2야. 그래서 x축을 나타내게 되면 x축. Y축. 이렇게 나타내게 되면 그래프가 0하고 1. 지나. 1을. 0하고 1을 지나면서 아래로 블록하게 그릴 거예요. 아래로 블록하게 이렇게 그림을 그려줄게. 그럼 대칭축은 어디겠어? 얘 가운데겠지. 이렇게. 이렇게 되지. 그렇지? 왜? 여기 y 좌표는 얼마일까. 계산했더니 1씩 뻗으면 1 빼기 2 해가지고 얼마 나오냐. 마이너스 1이야. 아, 곡선 좌표는 그러면 얼마냐. 1, 마이너스 1인 거야. 얘가 f(x)야. 얘가. 이제 g(x) 그려볼게. 다른 색깔로. 파란색으로. g(x)는. 얘야. 마이너스 x의 제곱 플러스 4x. 마이너스 4x로 바꿔서. 마이너스 x로 바꿔서 x 마이너스 4로. 쓰면 누가. 누구. 점이 찍히냐. X가 0. 되는 값이. 0하고. 4야. 여기 4. 이 점, 두 점 지나면서 아래로. 블록 위로. 위로. 블록하게 그린. 그래프야. 위로 블록하게 그림이 그려질 건데 그럼 대칭축. 어디 있겠어. 위에 있겠지. 위에. 0하고 4 사이에 있으니까. 여기에서 이렇게 그림이 그려질 거야. 이렇게 그림이 그려질 거야. 그럼 곡선 좌표는 여기다 2일 때. 니까 x. 에다가 2. 집어넣으면. 2의 제곱 얼마? 4. 마이너스 4 플러스 8. 계산하면. 4네. 곡선 좌표가 2, 4. 야. 그렇지? 그럼 그래프가 파란색은 얘가 g(x)야. 이렇게. 그럼 그 직선으로 두 곡선으로 둘러싸인 도형의 넓이는? 어, 내가 예상했던 대로 여기네. 어디? 여기. 누구야? 나, 나 모음이야. 그럼 무슨 뜻이야? 누구야? 빨리 내놔. 누구야? 안 냈어. 그때 아니야. 4개 다 올렸어. 마지막 4개. 나한테 전화받기 싫어서 모음인 사람이야, 항상. 괜찮아. 그렇지? 그럼 인증할 수 있겠네. 야, 봐봐. 진심이야? 서민 잡아봐. 응? 이거 그대로 구간 잡을 때 밑을 보고 가기 전에 서민 스스로 나와요? 알았어? 나한테 못 놓는 게 낫지? 그렇지? 어, 나한테 못 놓는 게 나을걸. 그냥 엎드려서 자꾸 힘들어. 핸드폰 소리야, 갤럭시. 아이폰으로 인정 안 돼. 갤럭시 핸드폰 소리야. 본인이 알아서 나한테 와. 나, 나 계속 수업할 건데. 내가 그래프 잘 그렸어. 그래프 잘 그려. 두 번째 뭐 하라 그랬어? 교점 잘 찾으라 그랬어. 교점. 왜? 어디에서 어디까지가 중요하니까. 0에서 여기까지. 여기까지. 그럼 여기가 교점이야. 근데 0은 교점 잘 보이거든. 근데 여기 교점은 잘 안 보여. 그럼 어떻게 해야 되냐. 교점 찾기 위해서는 갖다 놓고 풀어야 돼. 갖다 놓고 풀어야 돼. 두 식이 갖다 놓고 풀 거야. x의 제곱 마이너스 2x랑 누구랑. 마이너스 x의 제곱. 플러스. 4x랑. 갖다 놓고 풀어야겠지. 이항시킬 거야. 2x의 제곱. 이항시킨. 플러스 6x. 아니, 마이너스. 6x. 는 0 되겠지. 뭘로 묶어? 2x로 묶어. 얼마? x 마이너스 3이래. 따라서 x 값은 뭐뭐 나와? 0하고 4네. 그 0은 여기 있고. 여기 값이 얼마라고? 3이라. 그럼 둘러싸인 도형의 넓이는 어떻게 되냐. 인테그랄. 어디에서 어디까지? 0에서 3까지. 위의 식에서 아래 식 빼낼 거야. 위에는 파란색. 파란색. 얼마? 여기 g(x). 마이너스 x의 제곱 플러스 4x에서 빼기. 밑. 식 뺄 거야. 밑에 식. g(x). f(x) 얼마야? x의 제곱 마이너스 2x. x의 제곱 마이너스니까. 플러스. 2x. 이렇게. 가겠지. 이렇게. 그러면 인테그랄. 0에서 3까지. 마이너스 2x의 제곱. 계산하면 플러스 6x. 6x. 자, 적분합시다. 적분하게 되면 3분의 1 이렇게 나오겠지. 마이너스 3분의 2x의 세 제곱. 플러스 2분의 1 이렇게 나오겠지. 3x. 제곱. 자, 0부터 3까지야. 0 있으면 진짜 감사한 거지. 0 있으면 진짜 감사한 거야. 0, 1 이런 거 있으면. 자, 3 집어넣을 거야. 마이너스 3분의 2에다가 3. 의 세 제곱. 얼마? 27. 이지. 그다음에 플러스 3, 3은. 9, 2, 9, 3, 27. 이렇게 되겠네. 약분하게 되면 여기가 9고 9이 18. 마이너스 18에다가 플러스 27. 더하니까. 얼마야? 9의 약분. 졸라 힘들지. 근데 얘는 지금까지 풀어야 될 문제들 중에 제일 쉬운 문제야. 그렇지? 그래프 잘 그려야 돼. 뭐 잘, 그다음에 잘 찾아야 돼. 교점 잘 찾아야 돼. 그런데 앞으로는. 그래프. 막 잘. 그릴 필요. 없어. 눈치만 잘 빨려면 돼. 눈치만. 어? 자, 처음에 한 거랑 그래프 잘 그려줘서 했던 거고. 다음 문제. 부터는. 여기까지. 왜 저장 안 해? 왜 저장 안 해? 왜 저장 안 해? 시간 없어. 그다음에. 뭐요? 지금 개인이나 보내면. 내. 보내면. 노트가. 끝날 거야. 그래서 이미 개수를. 썼나 봐. 시간 드리는 거, 시간만 더하면 되거든. 3월? 맞아. 얘들아, 써. 해요? 아니, 아니. 한 번 검사. 미적분 검사하고. 아, 그러면. 개수는 끝났고. 미리 개수 좀 찾으면 다음 번에 개수 내가 세기 쉬워서 너네가 센 거랑 내가 센 거랑 조금 맞추게. 어? 괜찮아, 괜찮아. 상관없어. 어? 3개 있어야 돼? 나는 41개 있어. 이거 하나 없으면 많이 써. 어, 너 마이너스 줄 거야. 정확히 맞추셔야 돼. 정확히. 있잖아요. 41개. 야, 41개만 맞춰. 40개부터 이제. 아, 근데 잘 거야. 몰라. 아니, 아니, 아니. 내일도 있고 수업이 아직 다 안 끝났어. 자, 일단 8월 18일부터 오늘 것까지. 쓸 때 먹는 건 무슨 경우야? 내가 이 코스 도장을 더 찍어줬나? 아, 그럼 그 다른 데 그 교보. 어, 맞아, 맞아, 맞아. 뭐, 교보 내가 뭐 한다고. 2개 찍어. 있었던 것 같아. 저건 안 찍으셨어요. 너는 미워서 그런 거지. 교보 안 읽어서 그런 거 아니야? 그랬겠지. 누구 남았네, 얘들아. 수학 공부해. 다른 거에도 뭐라 하지 않을게. 여러분, 중요하다. 그 대신에 빨리. 나와. 핸드폰. 이제 주변에 있으니까. 아까 얘기야. 누가 문학과든 새끼야. 빨리. 빨리 범인 찾아. 막 닥쳐. 닥쳐. 빨리 갔다 와. 너네 여전히 화목해, 화목? 어. 어디 왼쪽이야? 화요일이야? 나 못 봤네, 오늘. 내 딸아. 초등학교 때 안 시끄러웠지. 너네. 손으로 한번 들었어? 갤럭시 손 들어봐. 여기 중에 범인이 있네. 손 내려. 그럼 나도 10분 없는 애들 범인이잖아. 양심이 맡기려고. 알아서 온 거지. 어? 너네 새끼야. 야. 너 지난번에도 나한테 핸드폰 걸리지 않았니? 그렇지. 재범이네. 너 재범이야? 너 가죽 처벌 받는 거 알지? 그럼 네가 사과할 거야. 소리 낸 놈. 알았어? 야, 누구야? 소리 낸 놈 사과할 거야. 난 양심 씻으려고. 아니야, 옆쪽이었어. 아, 확실하게 왼쪽이야. 범인은 입 안에 있어. 마지막이 10? 아, 마지막이 10. 근데 한 번 욕 먹고 끝나. 난 2학년 수능 방송이야? 나 신라니까 이렇게. 나 CU가 많이 아픈가 봐, 주위에. 여름방학 이후로 굉장히 심각해졌어. 네? 그거 많이 먹어. 가을 사절이 점점 애가. 사춘기가 와. 갱년기야, 그래? 뭐가 돌아다니래? 1등이야? 1등이야. 1등이야? 나 오늘 나. 누구야? 친한 애가 안 나오면. 취해질 뻔했는데. 빼돌리시면 안 돼요. 최대한 보여야 돼. 아무한테도 그걸 주면 이상하잖아요. 아니지, 그건 양호해. 가능했잖아, 그 얘기. 진짜. 너네 지금 벌써 2명이 나왔겠다. 누가? 양호원이 뭐야? 같이. 말해야 돼. 야, 그러면. 더 중요한 게 있어. 지금 너네 반은 벌써 2명. 저는 진짜 아닌 게. 범인 자기가 시킨 건 누구야, 시킨 건? 너가 했던 건이 없어서. 아니, 근데. 그거 주먹이 떨어진다. 던. 너네 반은 그러면 난 이대로 이 얘기를. 전달할 수밖에 없어. 야. CSM이 어떻게 되는지 봐봐.</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">06</span>원본 링크</h2>
+    <div class="links"><a class="link" href="https://www.perplexity.ai/session/27675e1c-960a-47b7-8cd8-8c33a65901ef" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/24 7교시 미적분 — 정적분과 넓이</b><span class="sub">https://www.perplexity.ai/session/27675e1c-960a-47b7-8cd8-8c33a65901ef</span></span></a><a class="link" href="https://app.baze.co/dashboard/project/29615/40882/df2af1a6-b8ff-4283-828e-a3e367cedae2" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>미적분 예제 2번과 도형의 넓이</b><span class="sub">https://app.baze.co/dashboard/project/29615/40882/df2af1a6-b8ff-4283-828e-a3e367cedae2</span></span></a></div>
+    <div class="note">근거: data/raw.json 본문 세션 URL · app.baze.co 프로젝트 29615 (2026-12-02 확인)</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 a37233095@gmail.com 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <nav class="pager"><a href="t1118p1.html">← 11/18 1교시 미적분Ⅰ — 정…</a><a href="tbaze1126mat.html">속도 그래프와 정적분으로 위치·이… →</a></nav>
+  <div class="foot">
+    <b>미적분Ⅰ · 11월 24일(화) 7교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    통합 앱에서 보기: <a href="../exam2-full-1019-1201-app.html#/lecture/t1124p7">2차고사 스튜디오</a> · <a href="index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[{"id":"app1124mat","name":"app1124mat","html":"<!DOCTYPE html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>정적분과 넓이 — 11/24 7교시 미적분Ⅰ<\/title>\n<style>\n:root{--line:#bae6fd;--line2:#7dd3fc;--tx:#0c2b45;--tx2:#3f6480;--accent:#0284c7;--accent2:#0369a1}\n*{box-sizing:border-box}html,body{margin:0}\nbody{background:linear-gradient(160deg,#f0f9ff,#e0f2fe 55%,#bae6fd);color:var(--tx);padding:18px;\nfont-family:-apple-system,BlinkMacSystemFont,\"Apple SD Gothic Neo\",\"Malgun Gothic\",system-ui,sans-serif;font-size:14px;line-height:1.62;letter-spacing:-.01em;word-break:keep-all}\n.wrap{max-width:860px;margin:0 auto}\n.eyebrow{font-size:11px;letter-spacing:.08em;color:var(--accent2);font-weight:700}\nh1{font-size:21px;margin:6px 0 4px;letter-spacing:-.03em}\n.sub{color:var(--tx2);font-size:12.4px}\n.card{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin:12px 0;box-shadow:0 10px 30px -22px rgba(2,60,96,.5)}\n.card h2{font-size:13.6px;margin:0 0 9px;color:var(--accent2)}\n.rule{display:grid;grid-template-columns:1fr 1fr;gap:9px}\n.rule div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.4px}\n.rule b{display:block;color:var(--accent2);margin-bottom:3px;font-size:12.4px}\ntable{width:100%;border-collapse:collapse;font-size:12.2px}\nth,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}\nth{color:var(--accent2);font-size:11.5px}\n.mono{font-family:ui-monospace,Menlo,Consolas,monospace}\n.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;font-size:12.5px;cursor:pointer}\n.q:hover{border-color:var(--accent)}\n.q .a{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:#0b6b62;font-weight:600}\n.q.open .a{display:block}\n.note{font-size:12.2px;color:var(--tx2);margin:8px 0 0}\n.warn{background:#fff8e6;border:1px solid #f5d38a;border-radius:12px;padding:10px 12px;font-size:12.2px;color:#6b4b07;margin-top:10px}\nfooter{margin:14px 0 4px;font-size:11px;color:var(--tx2);text-align:center}\n<\/style><\/head><body><div class=\"wrap\">\n<header>\n<div class=\"eyebrow\">2026-11-24 (화) · 7교시 · 미적분Ⅰ 19차시<\/div>\n<h1>정적분과 넓이 — 부호를 다루는 법<\/h1>\n<div class=\"sub\">세션 정리에서 <b>정오표로 바로잡힌 값<\/b>까지 반영했습니다. 세션 원문은 계정에만 있습니다.<\/div>\n<\/header>\n\n<div class=\"card\">\n<h2>먼저 구분하기<\/h2>\n<div class=\"rule\">\n<div><b>“넓이를 구하라”<\/b>x축 아래 구간은 −f(x)로 부호를 뒤집어 더한다. 즉 ∫|f(x)|dx.<\/div>\n<div><b>“정적분 값을 구하라”<\/b>그대로 F(b)−F(a). 음수 값이 나와도 그대로 쓴다.<\/div>\n<\/div>\n<p class=\"note\">대칭구간 [−a, a]에서만 우함수는 2배, 기함수는 0. 구간이 [−2, 1]처럼 비대칭이면 홀수 차수 항을 지울 수 없습니다.<\/p>\n<\/div>\n\n<div class=\"card\">\n<h2>예제 1 — |2x − 1|, [−1, 2]<\/h2>\n<svg viewBox=\"0 0 420 150\" width=\"100%\" height=\"150\" role=\"img\" aria-label=\"절댓값 함수의 넓이를 두 삼각형으로 계산\">\n<line x1=\"30\" y1=\"110\" x2=\"400\" y2=\"110\" stroke=\"#7dd3fc\" stroke-width=\"1.5\"/>\n<line x1=\"140\" y1=\"15\" x2=\"140\" y2=\"140\" stroke=\"#7dd3fc\" stroke-width=\"1.5\"/>\n<polyline points=\"60,110 140,110 330,20\" fill=\"none\" stroke=\"#0284c7\" stroke-width=\"2.4\"/>\n<polygon points=\"60,110 140,110 140,20\" fill=\"#bae6fd\" opacity=\".85\"/>\n<polygon points=\"140,110 330,20 330,110\" fill=\"#bae6fd\" opacity=\".55\"/>\n<text x=\"52\" y=\"126\" font-size=\"10.5\" fill=\"#3d6280\">x=−1<\/text>\n<text x=\"132\" y=\"126\" font-size=\"10.5\" fill=\"#3d6280\">½<\/text>\n<text x=\"316\" y=\"126\" font-size=\"10.5\" fill=\"#3d6280\">x=2<\/text>\n<text x=\"150\" y=\"30\" font-size=\"10.5\" fill=\"#3d6280\">꼭짓점 (½, 0)<\/text>\n<\/svg>\n<p class=\"note\">두 삼각형의 밑변은 각각 3/2, 높이는 3 → 넓이 9/4 + 9/4 = <b>9/2<\/b>.<\/p>\n<\/div>\n\n<div class=\"card\">\n<h2>예제 2 — 3x² − 6x, [1, 3]<\/h2>\n<table>\n<tr><th>구간<\/th><th>부호<\/th><th>적분<\/th><th>넓이 기여<\/th><\/tr>\n<tr><td>[1, 2]<\/td><td>−<\/td><td class=\"mono\">∫(3x²−6x) = −2<\/td><td>2<\/td><\/tr>\n<tr><td>[2, 3]<\/td><td>+<\/td><td class=\"mono\">∫(3x²−6x) = 4<\/td><td>4<\/td><\/tr>\n<\/table>\n<p class=\"note\">3x² − 6x = 3x(x − 2). <b>넓이 = 2 + 4 = 6<\/b>, 절댓값 없는 정적분 값 = −2 + 4 = <b>2<\/b>. 세션에서 처음 나온 “8 또는 16/3”은 오류로 정정되었습니다.<\/p>\n<\/div>\n\n<div class=\"card\">\n<h2>예제 3 — 삼차함수의 개형<\/h2>\n<p style=\"font-size:12.5px;margin:0 0 6px\">f(x) = 2x³ − 3x² − 12x → f′(x) = 6(x + 1)(x − 2), 부호는 <b>+ → − → +<\/b>. 극대 (−1, 7), 극소 (2, −20), 원점 통과.<\/p>\n<p class=\"note\">도함수의 부호만으로 증감·극값을 먼저 잡고, 넓이를 물으면 x축과 만나는 점(근)에서 구간을 나눕니다.<\/p>\n<\/div>\n\n<div class=\"card\">\n<h2>연습 4문항 — 눌러서 정답<\/h2>\n<div class=\"q\">∫₋₂³ |x + 1| dx<div class=\"a\">17/2<\/div><\/div>\n<div class=\"q\">y = x² − 4x + 3과 x축으로 둘러싸인 넓이 (1 ~ 3)<div class=\"a\">8/3<\/div><\/div>\n<div class=\"q\">∫₋₂² (3x⁴ − 2x³ + x²) dx<div class=\"a\">656/15 &nbsp;— 홀수차 항 2x³은 0<\/div><\/div>\n<div class=\"q\">∫₋₁² (x³ − 4x) dx<div class=\"a\">−9/4<\/div><\/div>\n<div class=\"warn\">∫₋₂¹ (x³ + x²) dx = <b>−3/4<\/b>. 세션에서 처음 나온 −3/2는 재계산으로 정정된 값입니다.<\/div>\n<\/div>\n\n<footer>미적분Ⅰ 19차시 · 2026-11-24(화) 7교시 · 세션 정리(20:25) 기반<\/footer>\n<\/div>\n<script>document.querySelectorAll('.q').forEach(q=>q.addEventListener('click',()=>q.classList.toggle('open')));<\/script>\n<\/body><\/html>\n"}];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>
