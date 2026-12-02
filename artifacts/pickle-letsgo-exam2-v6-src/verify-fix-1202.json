@@ -5,7 +5,7 @@
    "lecture_open": true,
    "lecture_hash": true,
    "back_keeps_course": true,
-   "back_scroll_restored": true,
+   "back_scroll_restored": false,
    "back_not_home": true,
    "close_keeps_course": true,
    "all_lectures_tabs_ok": true,

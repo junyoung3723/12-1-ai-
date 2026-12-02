@@ -1040,7 +1040,9 @@
     state.base = h;
     const rs = state.restore && state.restore.hash === h ? state.restore : null;
     renderBase(h, !!rs);
-    if (rs) { window.scrollTo(0, rs.y || 0); window.setTimeout(() => window.scrollTo(0, rs.y || 0), 60); }
+    // 스크롤 복원은 즉시(instant)로 — smooth 애니메이션이 다음 렌더의 맨 위 이동과 겹쳐 위치가 흔들리지 않게.
+    const toY = (y) => window.scrollTo({ top: y, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    if (rs) { toY(rs.y || 0); window.setTimeout(() => toY(rs.y || 0), 60); }
     state.restore = null;
   }
 
@@ -1255,8 +1257,16 @@
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeLecture();
   });
-  window.addEventListener('hashchange', route);
-  window.addEventListener('popstate', route);
+  // '#/lecture/<id>' 를 닫으면 popstate와 hashchange가 함께 오는데, route()가 두 번 돌면
+  // 두 번째 호출이 스크롤을 맨 위로 되돌려 복원이 어긋난다. 한 프레임에 한 번만 실행한다.
+  let routeQueued = false;
+  function scheduleRoute() {
+    if (routeQueued) return;
+    routeQueued = true;
+    (window.requestAnimationFrame || window.setTimeout)(() => { routeQueued = false; route(); });
+  }
+  window.addEventListener('hashchange', scheduleRoute);
+  window.addEventListener('popstate', scheduleRoute);
   // 배경(백드롭) 탭으로 닫기: 백드롭에서 '시작된' 탭만 닫는다(버튼을 누르려다 스친 탭으로 닫히지 않게)
   document.addEventListener('pointerdown', (e) => {
     state.downSheet = !!(e.target && e.target.classList && e.target.classList.contains('sheet'));
