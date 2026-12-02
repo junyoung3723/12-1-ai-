@@ -111,6 +111,27 @@ def run(pw, w, h, tag):
     return r
 
 
+def sweep(pw, ids, tag):
+    """세션 HTML 74개 전수 — 콘솔 오류·가로 넘침·AI 섹션 유무."""
+    browser = pw.chromium.launch(args=['--no-sandbox'])
+    ctx = browser.new_context(viewport={'width': 390, 'height': 844}, locale='ko-KR')
+    page = ctx.new_page()
+    errs = []
+    page.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    fails = []
+    for i in ids:
+        before = len(errs)
+        page.goto('file://' + os.path.join(SESS, i + '.html'), wait_until='load')
+        page.wait_for_timeout(60)
+        ov = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
+        ai = page.eval_on_selector_all('#ai', 'n => n.length')
+        web = page.eval_on_selector_all('#web', 'n => n.length')
+        if ov > 0 or ai != 1 or web != 1 or len(errs) > before:
+            fails.append({'id': i, 'overflow': ov, 'ai': ai, 'web': web, 'err': errs[before:before + 1]})
+    browser.close()
+    return len(ids), fails
+
+
 def http_check(ids):
     ok, bad = 0, []
     for i in ids:
@@ -134,6 +155,7 @@ def main():
     with sync_playwright() as pw:
         m = run(pw, 390, 844, 'mobile')
         d = run(pw, 1280, 800, 'desktop')
+        swept, sweep_fails = sweep(pw, ids, 'mobile')
     ok, bad = http_check(ids)
     rep = {
         'at': datetime.datetime.now().isoformat(timespec='seconds'),
@@ -146,12 +168,15 @@ def main():
         'aiTabs': m['ai_text_len'] > 500 and d['ai_text_len'] > 500,
         'links74': m['links_rows'] == len(ids) and d['links_rows'] == len(ids),
         'httpAll': ok == len(ids),
+        'sweep': {'pages': swept, 'fails': sweep_fails[:5], 'failCount': len(sweep_fails)},
     }
     rep['pass'] = (rep['consoleErrors'] == 0 and rep['pageErrors'] == 0 and rep['overflow390'] <= 0
-                   and rep['overflow1280'] <= 0 and rep['aiTabs'] and rep['links74'] and rep['httpAll'])
+                   and rep['overflow1280'] <= 0 and rep['aiTabs'] and rep['links74'] and rep['httpAll']
+                   and not sweep_fails)
     json.dump(rep, open(REPORT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ('at', 'sessions', 'httpOk', 'consoleErrors', 'pageErrors',
-                                          'overflow390', 'overflow1280', 'aiTabs', 'links74', 'httpAll', 'pass')},
+                                          'overflow390', 'overflow1280', 'aiTabs', 'links74', 'httpAll',
+                                          'sweep', 'pass')},
                      ensure_ascii=False))
     print('mobile:', json.dumps({k: m[k] for k in ('tabs', 'ai_text_len', 'web_url', 'links_rows', 'sess_sections')}, ensure_ascii=False))
     print('desktop:', json.dumps({k: d[k] for k in ('tabs', 'ai_text_len', 'web_url', 'links_rows')}, ensure_ascii=False))

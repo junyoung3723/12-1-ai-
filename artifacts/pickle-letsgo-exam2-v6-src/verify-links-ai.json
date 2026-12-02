@@ -1,5 +1,5 @@
 {
- "at": "2026-12-02T21:51:18",
+ "at": "2026-12-02T21:52:23",
  "sessions": 74,
  "httpOk": 74,
  "httpBad": [],
@@ -110,5 +110,10 @@
  "aiTabs": true,
  "links74": true,
  "httpAll": true,
+ "sweep": {
+  "pages": 74,
+  "fails": [],
+  "failCount": 0
+ },
  "pass": true
 }
