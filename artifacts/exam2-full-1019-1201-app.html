@@ -1374,7 +1374,7 @@ const VERIFY={"at":"2026-12-02 22:37 KST","target":"artifacts/exam2-full-1019-12
     if (tab === 'web') {
       const now = sessUrl(l.id);
       return `<div class="pl-card" style="--g:${G[subj]}"><h4>이 수업의 웹 주소</h4>
-          <p class="ai-body" style="font-size:13.5px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 지금 보는 앱과 같습니다(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크). 탭을 지정하지 않으면 AI 해설(해설이 없으면 핵심 요약)로 열리고, <b>요약부터 열기</b>로도 열 수 있습니다. 앱 안에서는 이 플레이어로 끝까지 읽을 수 있어 밖으로 나갈 필요가 없습니다.</p>
+          <p class="ai-body" style="display:block;font-size:13.5px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 지금 보는 앱과 같습니다(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크). 탭을 지정하지 않으면 AI 해설(해설이 없으면 핵심 요약)로 열리고, <b>요약부터 열기</b>로도 열 수 있습니다. 앱 안에서는 이 플레이어로 끝까지 읽을 수 있어 밖으로 나갈 필요가 없습니다.</p>
           <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">경고창 없이 바로 열림</span></div>
             <code>${esc(now)}</code>
             <div class="row" style="margin-top:10px"><a class="btn btn-pri btn-sm" href="${esc(now)}" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
