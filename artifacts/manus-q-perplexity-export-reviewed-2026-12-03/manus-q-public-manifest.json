@@ -1,0 +1,50 @@
+[
+  {
+    "session_id": "d97269e5-ba44-4ede-9b31-2ee291e3e1da",
+    "session_date_kst": "2026-10-21T00:33:58.675488+09:00",
+    "subject": "물리",
+    "summary": "상대성이론·유도 전류와 저장장치 등 물리 개념 설명",
+    "period": null,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "saved_session_sha256": "57756fdfb8e2196f7ca3a8768bd2f7433fe3d148433f3a79ca2f6b383616febe",
+    "entry_count": 2,
+    "public_candidate": true,
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    }
+  },
+  {
+    "session_id": "acff300b-906b-41f8-8d28-f2e5d57257de",
+    "session_date_kst": "2026-10-28T11:28:24.833981+09:00",
+    "subject": "영어",
+    "summary": "교재 지문을 읽고 핵심 표현과 문맥(선택·투표 관련 문장)을 설명",
+    "period": null,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "saved_session_sha256": "30f329956f21c763c020fe28a3a24c1f367824f862830fa353796aaf4c450227",
+    "entry_count": 1,
+    "public_candidate": true,
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    }
+  },
+  {
+    "session_id": "9453160d-be1e-432e-986a-a5803fcf3c28",
+    "session_date_kst": "2026-11-12T18:51:45.224490+09:00",
+    "subject": "미적분",
+    "summary": "한계비용 함수의 적분으로 총비용 함수와 초기조건 계산",
+    "period": null,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "saved_session_sha256": "27c46c9fd326a54fa89ad0ce4f009a4f9f7cd3f91b8895c46d23fc5d3fc8eebb",
+    "entry_count": 1,
+    "public_candidate": true,
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    }
+  }
+]
