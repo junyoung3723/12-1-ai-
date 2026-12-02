@@ -18,7 +18,7 @@
 
 앱은 아래 세 가지를 읽습니다. **courses/sessions에 없어도 `raw.json`에 전사본만 있으면 자동으로 "추가 회차" 단원에 편성**되므로, 한별 피클이 87교시를 추가할 때는 `raw.json`만 갱신해도 화면에 나타납니다.
 
-1. `data/raw.json` (기존 경로 `pickle-hanbyeol-exam2-integrated-src/data/raw.json` 재사용)
+1. `data/raw.json` (**v6 자체 보강본**. 없으면 `pickle-hanbyeol-exam2-integrated-src/data/raw.json` 사용)
    - `transcripts[]`: `{id, date, period, subject, title, source, chars, body}`
    - `apps[]`: `{id, name, subject, date, period, kb, html}`
 2. `data/courses.json`

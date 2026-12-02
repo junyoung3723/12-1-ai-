@@ -151,7 +151,7 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/tools', '도구'], ['#/data', '데이터'],
+      ['#/', '홈'], ['#/calendar', '캘린더'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/tools', '도구'], ['#/data', '데이터'],
     ];
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -195,6 +195,7 @@
             <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
             <div class="hero-cta">
               <a class="btn btn-pri" href="#/courses">강의실 들어가기 →</a>
+              <a class="btn" href="#/calendar">주별 캘린더</a>
               <a class="btn" href="#/archive">날짜별로 읽기</a>
             </div>
           </div>
@@ -340,6 +341,116 @@
   }
 
   /* ---------------------------------- archive ---------------------------------- */
+  /* ------------------------------- calendar ------------------------------- */
+  const CAL_START = '2026-10-19', CAL_END = '2026-12-02';
+  const CELL = {};                                  // "date|period" -> [{type,data}]
+  ALL_LEC.forEach(l => {
+    const k = l.date + '|' + l.period;
+    (CELL[k] = CELL[k] || []).unshift({ type: 'lec', d: l });
+  });
+  ARTICLES.forEach(a => {
+    if (a.kind !== 'record') return;
+    const k = a.d + '|' + (a.p || 0);
+    (CELL[k] = CELL[k] || []).push({ type: 'art', d: a });
+  });
+  function calWeeks() {
+    const out = [];
+    let cur = null;
+    const end = new Date(CAL_END + 'T00:00:00');
+    for (let d = new Date(CAL_START + 'T00:00:00'); d <= end; d.setDate(d.getDate() + 1)) {
+      const dow = d.getDay();
+      if (dow === 0 || dow === 6) continue;             // 주말 제외
+      const iso = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      if (!cur || dow === 1) { cur = { no: out.length + 1, days: [] }; out.push(cur); }
+      cur.days.push({ iso, dow, dd: pad(d.getDate()), mm: d.getMonth() + 1, wd: WD[dow] });
+    }
+    out.forEach(w => {
+      w.from = w.days[0]; w.to = w.days[w.days.length - 1];
+      w.label = `${w.from.mm}/${w.from.dd} – ${w.to.mm}/${w.to.dd}`;
+    });
+    return out;
+  }
+  function shortT(t) {
+    const parts = String(t || '').split('—');
+    let x = parts.length > 1 ? parts.slice(1).join('—').trim() : String(t || '');
+    x = x.replace(/^\d{1,2}\/\d{1,2}\s*/, '').replace(/^\(?[^)]{0,12}\)?\s*/, m => /옆반|방과후/.test(m) ? '' : m).trim();
+    return x.replace(/\s*\(앱 본문 전재\)|\s*\(세션 정리\)|\s*\(기록\)/g, '');
+  }
+  function calBadge(l) {
+    const s = sessOf(l.id), p = (s.perplexity || []).length, b = (s.baze || []).length;
+    if (p && b) return ['원본', 'ok'];
+    if (p || b) return ['일부', 'part'];
+    return ['요약', 'none'];
+  }
+  function calCell(dateIso, period) {
+    const list = (CELL[dateIso + '|' + period] || []);
+    if (!list.length) return `<div class="cal-cell empty" aria-hidden="true"></div>`;
+    const lec = list.find(x => x.type === 'lec');
+    if (lec) {
+      const l = lec.d, [bt, bk] = calBadge(l);
+      const extra = list.length > 1 ? `<span class="cc-x">+${list.length - 1}</span>` : '';
+      return `<button class="cal-cell has" data-lect="${l.id}" style="--c:${C[l.subject] || '#6366f1'}" title="${esc(l.subject + ' · ' + l.title)}">
+        <span class="cc-sub">${esc(SHORT[l.subject] || '')}<i>·</i>${esc(l.subject)}</span>
+        <span class="cc-t">${esc(shortT(l.title))}</span>
+        <span class="cc-b ${bk}">${bt}</span>${extra}</button>`;
+    }
+    const a = list[0].d;
+    return `<button class="cal-cell rec" data-art="${a.key}" style="--c:${C[a.s] || '#6366f1'}" title="${esc(a.s + ' · ' + a.t)}">
+      <span class="cc-sub">${esc(SHORT[a.s] || '')}<i>·</i>${esc(a.s)}</span>
+      <span class="cc-t">${esc(shortT(a.t))}</span>
+      <span class="cc-b none">기록</span></button>`;
+  }
+  function calendarView() {
+    const ws = calWeeks();
+    let nCell = 0, nLec = 0, nLink = 0;
+    ws.forEach(w => w.days.forEach(d => {
+      for (let p = 1; p <= 7; p++) {
+        const list = CELL[d.iso + '|' + p] || [];
+        if (!list.length) continue;
+        nCell++;
+        const lec = list.find(x => x.type === 'lec');
+        if (lec) { nLec++; if (sessCount(lec.d.id)) nLink++; }
+      }
+    }));
+    const evs = Object.keys(EVENT).filter(d => d >= CAL_START && d <= CAL_END && EVENT[d].kind !== 'today');
+    const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
+    return `${chrome('#/calendar')}
+    <main class="wrap">
+      <section class="course-head">
+        <span class="eyebrow">캘린더 · 10/19 ~ 12/02 · 7주</span>
+        <h1 class="course-title">주별 × 날짜 × 교시 격자</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">주 단위 카드 안에 가로는 요일, 세로는 1~7교시입니다. 색이 있는 칸을 누르면 그 수업이 열립니다.</p>
+        <div class="cal-stats">
+          <span><b>${nCell}</b> 기록된 칸</span><span><b>${nLec}</b> 강의</span><span><b>${nLink}</b> 원본 링크</span><span><b>${ws.length}</b> 주</span>
+        </div>
+      </section>
+      <section class="sec" style="padding-top:8px">
+        <div class="cal-hint">옆으로 넘기면 금요일까지 보입니다 →</div>
+        <div class="cal-legend">
+          ${ORDER.map(s => `<span class="lg"><i style="background:${C[s]}"></i>${esc(s)}</span>`).join('')}
+          <span class="lg sep"></span>
+          <span class="lg"><em class="cc-b ok">원본</em>퍼플렉시티+베이즈</span>
+          <span class="lg"><em class="cc-b part">일부</em>한쪽만</span>
+          <span class="lg"><em class="cc-b none">요약</em>기록 요약</span>
+        </div>
+        ${ws.map(w => {
+      const wev = w.days.map(d => EVENT[d.iso]).filter(Boolean);
+      const wl = w.days.reduce((n, d) => n + [1, 2, 3, 4, 5, 6, 7].filter(p => (CELL[d.iso + '|' + p] || []).some(x => x.type === 'lec')).length, 0);
+      return `<div class="cal-week">
+          <div class="cal-cap"><b>${w.no}주차</b><span>${w.label}</span><em>강의 ${wl}칸</em></div>
+          <div class="cal-scroll"><div class="cal-grid" style="--cols:${w.days.length}">
+            <div class="cal-corner">교시</div>
+            ${w.days.map(d => `<div class="cal-day${d.iso === '2026-12-02' ? ' today' : ''}"><span>${d.wd}</span><b>${d.mm}/${d.dd}</b></div>`).join('')}
+            ${[1, 2, 3, 4, 5, 6, 7].map(p => `<div class="cal-p">${p}</div>${w.days.map(d => calCell(d.iso, p)).join('')}`).join('')}
+          </div></div>
+          ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
+        </div>`;
+    }).join('')}
+        <p class="small muted" style="margin-top:18px;line-height:1.7">※ 6과목(독서와작문·물리학Ⅰ·정치·영어Ⅱ·생명과학·미적분Ⅰ) 기준입니다. 지구과학·법과사회·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+      </section>
+    </main>${footer()}`;
+  }
+
   function archiveView() {
     const dates = Object.keys(byDate).sort().reverse();
     const evDates = Object.keys(EVENT).filter(d => !byDate[d] && EVENT[d].kind !== 'today').sort().reverse();
@@ -791,6 +902,7 @@
     let m;
     if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
     else if (h === '#/courses') app.innerHTML = coursesView(null);
+    else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
     else if (h === '#/tools') app.innerHTML = toolsView();

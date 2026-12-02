@@ -74,6 +74,26 @@ def run_view(pw, w, h, name, shot):
     jclick(page,'.sheet [data-close]')
     page.wait_for_timeout(250)
 
+    # 캘린더 그리드 (주별 × 날짜 × 교시)
+    page.goto(url + '#/calendar', wait_until='load')
+    page.wait_for_timeout(400)
+    checks['cal_overflow'] = overflow(page)
+    checks['cal_weeks'] = page.eval_on_selector_all('.cal-week', 'n=>n.length')
+    checks['cal_cells'] = page.eval_on_selector_all('.cal-cell.has', 'n=>n.length')
+    checks['cal_empty'] = page.eval_on_selector_all('.cal-cell.empty', 'n=>n.length')
+    checks['cal_stats'] = page.text_content('.cal-stats') if page.query_selector('.cal-stats') else ''
+    try:
+        jclick(page, '.cal-cell.has')
+        page.wait_for_timeout(350)
+        checks['cal_player_open'] = page.eval_on_selector_all('.sheet', 'n=>n.length')
+        jclick(page, '.sheet [data-close]')
+        page.wait_for_timeout(200)
+    except Exception:
+        checks['cal_player_open'] = 0
+    page.goto(url + '#/calendar', wait_until='load')
+    page.wait_for_timeout(300)
+    page.screenshot(path=shot.replace('.png', '_cal.png'), full_page=False)
+
     # 아카이브
     page.goto(url + '#/archive', wait_until='load')
     page.wait_for_timeout(400)
@@ -133,7 +153,9 @@ def main():
     rep['pass'] = (rep['consoleErrors'] == 0 and rep['pageErrors'] == 0
                    and m['home_overflow'] <= 0 and d['home_overflow'] <= 0
                    and m['course_overflow'] <= 0 and d['course_overflow'] <= 0
-                   and m['archive_overflow'] <= 0 and d['archive_overflow'] <= 0)
+                   and m['archive_overflow'] <= 0 and d['archive_overflow'] <= 0
+                   and m['cal_overflow'] <= 0 and d['cal_overflow'] <= 0
+                   and m['cal_weeks'] >= 7 and m['cal_cells'] > 40)
     with open(os.path.join(ROOT, 'verify-report.json'), 'w', encoding='utf-8') as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ('at', 'consoleErrors', 'pageErrors', 'overflow390', 'overflow1280', 'pass')}, ensure_ascii=False))

@@ -464,3 +464,57 @@ html[data-theme="dark"] .dday b{color:#a5b4fc}
   .sheet{position:static;background:none}
   .sheet-in{box-shadow:none;border:0;max-height:none}
 }
+
+/* =========================================================================
+   캘린더 그리드 — 주별 카드 × 날짜(요일) × 1~7교시 (2026-12-02 추가)
+   ========================================================================= */
+.cal-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.cal-stats span{font-size:12px;color:var(--ink3);background:var(--surface2);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.cal-stats b{color:var(--ink);font-variant-numeric:tabular-nums;margin-right:3px}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 18px;font-size:11.5px;color:var(--ink3)}
+.cal-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.cal-legend .lg i{width:9px;height:9px;border-radius:3px;display:block}
+.cal-legend .lg .cc-b{position:static}
+.cal-legend .sep{width:1px;height:12px;background:var(--line2);padding:0}
+.cal-week{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-s);padding:14px 14px 10px;margin-bottom:16px}
+.cal-cap{display:flex;align-items:baseline;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.cal-cap b{font-size:13px;letter-spacing:-.01em}
+.cal-cap span{font-size:11.5px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.cal-cap em{margin-left:auto;font-size:11px;color:var(--ink4);font-style:normal}
+.cal-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.cal-grid{display:grid;grid-template-columns:36px repeat(var(--cols,5),minmax(116px,1fr));gap:6px;min-width:640px}
+.cal-corner,.cal-p{font-size:10px;color:var(--ink4);display:flex;align-items:center;justify-content:center}
+.cal-p{font-weight:700;font-variant-numeric:tabular-nums}
+.cal-day{display:flex;flex-direction:column;align-items:center;gap:1px;padding:2px 0 6px;border-bottom:1px solid var(--line)}
+.cal-day span{font-size:10px;color:var(--ink3);font-weight:600}
+.cal-day b{font-size:12.5px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cal-day.today b{color:#4f46e5}
+.cal-cell{position:relative;display:flex;flex-direction:column;gap:3px;min-height:58px;padding:8px 8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);text-align:left;font:inherit;color:var(--ink);cursor:pointer;overflow:hidden;transition:border-color .18s,background .18s}
+.cal-cell.empty{background:transparent;border:0;box-shadow:inset 0 0 0 1px var(--line);opacity:.32;min-height:30px;cursor:default;pointer-events:none}
+.cal-cell.has{border-color:color-mix(in srgb,var(--c) 26%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.cal-cell.has::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c);opacity:.9}
+.cal-cell.rec{opacity:.74}
+.cal-cell:hover{border-color:color-mix(in srgb,var(--c) 46%,transparent)}
+.cc-sub{font-size:9.5px;font-weight:750;letter-spacing:-.01em;color:color-mix(in srgb,var(--c) 76%,var(--ink));display:flex;gap:3px;align-items:center}
+.cc-sub i{opacity:.45;font-style:normal}
+.cc-t{font-size:11px;line-height:1.3;font-weight:600;letter-spacing:-.012em;display:block;max-height:2.6em;overflow:hidden;word-break:keep-all}
+.cc-b{position:absolute;right:5px;bottom:5px;font-size:8.5px;font-weight:750;padding:1.5px 4px;border-radius:5px;background:var(--line);color:var(--ink3);font-style:normal}
+.cc-b.ok{background:rgba(15,118,110,.14);color:#0b7a70}
+.cc-b.part{background:rgba(180,83,9,.14);color:#a9550c}
+html[data-theme="dark"] .cc-b.ok{color:#5eead4}
+html[data-theme="dark"] .cc-b.part{color:#fbbf24}
+.cc-x{position:absolute;right:6px;bottom:6px;font-size:9px;color:var(--ink4)}
+.cal-ev{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.cal-ev span{font-size:10.5px;color:var(--ink3);background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
+@media(max-width:860px){ .tabbar a{font-size:10.5px;padding:6px 2px} }
+@media(max-width:640px){
+  .cal-week{padding:12px 10px 8px;border-radius:14px}
+  .cal-grid{min-width:600px;grid-template-columns:30px repeat(var(--cols,5),minmax(112px,1fr))}
+  .cal-cell{min-height:56px;padding:7px 7px 15px}
+  .cal-cell.empty{min-height:30px}
+  .cc-t{font-size:10.5px}
+  .cal-stats span{font-size:11px;padding:5px 9px}
+}
+
+.cal-hint{display:none;font-size:11px;color:var(--ink4);margin:-6px 0 10px;text-align:right}
+@media(max-width:860px){ .cal-hint{display:block} }

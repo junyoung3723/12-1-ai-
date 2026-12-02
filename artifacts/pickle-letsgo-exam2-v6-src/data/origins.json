@@ -338,7 +338,13 @@
   },
   "t1124p2": {
    "status": "linked",
-   "perplexity": [],
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/424ade05-5ae7-4f95-99e0-0873003d521f",
+     "label": "퍼플렉시티 세션",
+     "title": "11/24 2교시 정치 — 사법·연소근로·주제 통합적 읽기"
+    }
+   ],
    "baze": [
     {
      "url": "https://app.baze.co/dashboard/project/29615/40882/daf1e477-f92a-4172-a932-b368c699caf9",
@@ -427,6 +433,246 @@
    "note": "베이즈 프로젝트 29826 대화 — 퍼플렉시티 세션 링크는 미확보",
    "evidence": [
     "app.baze.co 프로젝트 11월 26일 목 (2026-12-02 확인)"
+   ]
+  },
+  "tr1021p1": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/34365c1a-b153-41e1-8da7-3918f8d0c32c",
+     "label": "퍼플렉시티 세션",
+     "title": "10/21 1교시 물리학Ⅰ — 반도체와 특수 상대성 이론"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1028p2": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/b2c9bc40-515a-44d4-a3d6-7d31466e6cf5",
+     "label": "퍼플렉시티 세션",
+     "title": "10/28 2교시 생명과학 — 면역·효소와 생기부(세특) 안내"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1028p3": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/acff300b-906b-41f8-8d28-f2e5d57257de",
+     "label": "퍼플렉시티 세션",
+     "title": "10/28 3교시 영어Ⅱ — 투표 제도 지문(FPTP·대안투표·콘도르세)"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1106p3": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1109p1": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1109p2": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/91237ba9-35c4-4705-b64a-ed1dce120216",
+     "label": "퍼플렉시티 세션",
+     "title": "11/09 2교시 물리학Ⅰ — 반도체 pn접합·다이오드·정류"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1109p3": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/eda4b22f-a8b9-49c5-8c78-6dcfbd765f8f",
+     "label": "퍼플렉시티 세션",
+     "title": "11/09 3교시 정치 — 의원내각제 vs 대통령제"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1109p5": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1111p1": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1111p2": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1111p3": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1112p7": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/9453160d-be1e-432e-986a-a5803fcf3c28",
+     "label": "퍼플렉시티 세션",
+     "title": "11/12 7교시 미적분Ⅰ — 한계비용 함수로 총비용 함수 구하기"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1113p0": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1117p3c": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1117p4k": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1117p5": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1118p4": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1123p1": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1123p2": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/a2d2c8e6-c63c-4188-b8d0-a0a35865792e",
+     "label": "퍼플렉시티 세션",
+     "title": "11/23 2교시 물리학Ⅰ — 파동의 중첩과 합성파"
+    }
+   ],
+   "baze": [],
+   "note": "전사 원문은 퍼플렉시티 세션에 있고, 공개 앱에는 수업 기록 요약만 싣었습니다.",
+   "evidence": [
+    "Gmail DB 1a217c33d71c643d · perplexity-A-all-sessions-2025-09-to-2026-11.csv (2026-12-02 확인)"
+   ]
+  },
+  "tr1124p3": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1127p3": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
+   ]
+  },
+  "tr1130p2": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "evidence": [
+    "base.json 수업 기록"
    ]
   }
  }

@@ -34,7 +34,10 @@ def load():
     assert [d['subj'] for d in subs] == ORDER, [d['subj'] for d in subs]
     pro = {'subjects': subs,
            'stats': {'cards': sum(len(d['cards']) for d in subs), 'quiz': sum(len(d['quiz']) for d in subs)}}
-    raw = json.load(open(os.path.join(INCLUDE, 'data', 'raw.json'), encoding='utf-8'))
+    raw_path = os.path.join(ROOT, 'data', 'raw.json')          # v6 자체 보강본 우선
+    if not os.path.exists(raw_path):
+        raw_path = os.path.join(INCLUDE, 'data', 'raw.json')   # 한별 피클 원본
+    raw = json.load(open(raw_path, encoding='utf-8'))
     extra = json.load(open(os.path.join(INCLUDE, 'data', 'extras.json'), encoding='utf-8'))
     courses = json.load(open(os.path.join(ROOT, 'data', 'courses.json'), encoding='utf-8'))
     sessions = json.load(open(os.path.join(ROOT, 'data', 'origins.json'), encoding='utf-8'))
