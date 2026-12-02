@@ -111,11 +111,11 @@ img{max-width:100%}
   .brand-kicker{display:none}
   .nav{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:2px;justify-content:space-around;
-    padding:6px 8px calc(34px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
+    padding:6px 8px calc(57px + env(safe-area-inset-bottom));border-top:1px solid var(--line);
     background:var(--paper); border-top:1px solid var(--line)}
   .tabbar a{flex:1;text-align:center;font-size:11.5px;font-weight:650;color:var(--ink3);padding:6px 4px;border-radius:9px}
   .tabbar a.on{color:var(--ink);background:var(--surface2)}
-  body{padding-bottom:94px}
+  body{padding-bottom:117px}
   .hdr-in{height:56px}
 }
 
