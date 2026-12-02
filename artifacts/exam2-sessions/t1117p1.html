@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>미적분Ⅰ 11월 17일(화) 1교시 · 11/17 1교시 미적분 — 미적분의 기본정리</title>
+<meta name="description" content="미적분Ⅰ 11월 17일(화) 1교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← 세션 목록</a>
+  <span class="who">미적분Ⅰ · 11월 17일(화) · 1교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">미적분Ⅰ · 11월 17일(화) 1교시 · 7,957자</div>
+    <h1>11/17 1교시 미적분 — 미적분의 기본정리</h1>
+    <div class="chips">
+      <span class="chip ok">원본 연동</span>
+      <span class="chip">시험 12/09(수) 2교시</span>
+      <span class="chip">Ⅲ. 적분</span>
+      <span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX)</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="t1117p1">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="h20261117p방과후calc.html">← 양변 미분으로 f(x) 구하기</a><a href="tr1117p3c.html">11/17 3교시(옆반 1반) 미… →</a></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    <ol class="toc"><li>피적분함수 $f(x)$를 부정적분한다. 이때 $+C$는 쓰지 않는다.</li><li>적분 기호 옆에 윗끝 $b$, 아랫끝 $a$를 표시한다.</li><li>윗끝 $b$를 먼저 대입한다.</li><li>아랫끝 $a$를 대입한 식을 뺀다.</li><li>이때 빼는 식 전체에 괄호를 반드시 친다.</li><li>\frac13+1</li></ol>
+    <p class="lead" style="margin-top:12px">2026-11-17(화) 1교시 수업 전사
+미적분 · 미적분의 기본 정리와 정적분 계산
+태인고 2학년 2반 · 퍼플렉시티 수업노트
+────────────────────────────
+1교시 미적분 — 정적분의 정의와 기본 정리
+11월 17일 화 1교시 미적-ara. Hi, Delia. I&#x27;m Linda. Let me take a moment to restore the airplane. Can you hear me? Good. I&#x27;m going to check that we have enough air on the. Airplane and then. We are. Moving quickly. Okay, but. Good. It&#x27;s not that. It&#x27;s. Not. That bad. Either. What was your product name? Do you have anyone? Lia. What was. You? 우리 어디까지 했냐, 여기까지 했냐? 네, 저희 예제 1번 하시면 됩니다. 그 뒤에 그냥. 그 뒤요. 거기가. 그 다음에. 조정 접근과 중접근의 관계, 여기 하면 돼? 멘트는 내가 지금 말하고 있는 거, 이 부분. 여기 부정접근과 정접근의 관계가 훨씬 더 두 개, 접근과 미분과의 관계보다. 그래서 예를. 그리고. 여기 있는데, 예로 인해서. 위에 거 설명도 가능하거든. 그런데 얘는 정말 기계. 적이라는 얘기는 누구보다도 더 잘할 수 있다는 얘기야. 얘가 어떻게 되는 거냐, 보자. 여기 인테그랄. 인테그랄 a에서 b까지 fx. Dx. 이렇게 구하는 게 뭐지? 부정접근이야,. 정접근이야, 정접근. 어떤 구간이 있어서 정해진 구간에서 접근하는 거니까, 얘를 어떻게 접근할 거냐면. 뭘 쳐 놓고 지금 저기 확 하고 있을까? 이게 안 잡냐? 나는 공차 같은. 거야. 그래서 이제 가서 그러잖아. 자, 이번 시간에는 가장. 중요한 거니까, 이번. 시간은. 좀. 눌러서. 나는 굉장히 중요한 거라, 이것만큼은. 자, 얘를 어떻게 계산할 거냐면, 어떻게 기호를 쓸 거냐면, 이 후야, 얘들아, 기호. 어떻게 쓸 거냐면,. 얘. 원. 시 함수,. 즉 부정. 얘가 20f. 부정접근은 F라고 쓸 거거든. Fx라고. 왜냐면. 어떤 원래 함수가 fx가 있는데, 얘 원래 함수, 그래서 원시 함수. 얘를 미분하게 되면,. Fx. 라고 쓸 때, 읽을 때. 이런 부정접근. 어떻게 계산하냐, 인테그랄 a에서 b까지 fx dx 어떻게 계산하냐, 얘의 원래 함수, 즉 부정접근을 여기다 쓰고, 부정접근이니까 뭐가 같이 튀어나와야지, 어. 부정접근 접근함수 c가 튀어나와야 돼. 자, 우선 c가 튀어나온 상태에서 기호. 로 이렇게 쓸 거야. 윗끝, 아랫끝. 아랫끝, 윗끝. 위에 있다고 해서 윗끝, 아래에 있다고 해서 아랫끝, 이렇게 쓸 거야. 어? 무슨 말인지 알아듣겠어? 이제 기호야, 얘들아, …</p>
+    <div class="note">시험 범위: Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">02</span>출제 포인트</h2>
+    <ul class="focus"><li><b>증가·감소의 판정</b> (88쪽, ☆☆ 암기) — f′(x)&gt;0이면 [a, b]에서 증가, f′(x)&lt;0이면 감소. <u>역은 성립하지 않음</u>(반례 y=x³)</li><li><b>극값과 미분계수</b> (91쪽) — 미분가능(연속·매끄러움)이면 극값에서 f′(a)=0. 역은 성립 안 함(반례 y=|x|의 첨점)</li><li>문제 7 극값 조건 a, b 구하기 · <b>문제 8(☆ 시험)</b> 호수 수위 f(x)=0.005x³-0.1425x²+0.9x+323이 극대가 되는 시점 (93쪽)</li><li>그래프 개형 (95쪽) — 문제 2(2)(☆) f(x)=-3x⁴+8x³-6x², 탐구 문제 3</li><li><b>함수의 최대·최소</b> (96쪽, ☆☆) — [-3, 1/2]에서 f(x)=x³+3x²-2의 최댓값 2, 최솟값 -2</li><li>최대·최소의 활용 (97쪽, ☆☆·객관식 고난도) — 한 변 6cm 정사각형 네 귀퉁이를 잘라 만든 상자의 부피 최댓값 16cm³</li><li><b>방정식에의 활용</b> (100쪽, ☆☆ 시험) — x³-3x-k=0이 서로 다른 세 실근을 가지면 -2&lt;k&lt;2 · 탐구 문제 2(☆☆)</li><li>부등식에의 활용 (101쪽, ☆☆) — f(x)-g(x)≥0 꼴로 정리해 최솟값으로 판정 · 예제 3·문제 3·4</li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">03</span>학습앱</h2>
+    <div class="apps"><button class="btn on" data-app="a1117_p1_미적분_정적분기본정리">a1117_p1_미적분_정적분기본정리 · 25.7KB</button></div>
+    <div class="frame" id="appHost"><iframe title="a1117_p1_미적분_정적분기본정리" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;1교시 미적분 · 정적분 기본정리&lt;/title&gt;&lt;style&gt;
+:root{color-scheme:light;--bg:#f3f5fc;--card:#fff;--text:#202b40;--muted:#536079;--line:#dce2ef;--accent:#5147bb;--soft:#eeecff;--good:#116442;--bad:#a42c3b}body.dark{color-scheme:dark;--bg:#121725;--card:#1d2536;--text:#f0f2fc;--muted:#b7c1d8;--line:#3e4960;--accent:#c1b9ff;--soft:#302c50;--good:#85dfb5;--bad:#ffa8b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.75 system-ui,&#x27;Apple SD Gothic Neo&#x27;,&#x27;Malgun Gothic&#x27;,sans-serif}main,header{max-width:950px;margin:auto;padding:24px 18px}header{padding-bottom:12px}h1{font-size:clamp(27px,6vw,40px);line-height:1.3;margin:12px 0}h2{font-size:25px;margin-top:0}h3{font-size:21px}p{margin:12px 0}.eyebrow{font-weight:750;color:var(--accent);font-size:15px}.muted,small{color:var(--muted)}button,input{font:inherit}button{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:10px 15px;background:var(--card);color:var(--text);cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary,[role=tab][aria-selected=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:950px;margin:auto}.nav{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}[role=tab]{white-space:nowrap;flex-shrink:0}.card{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:21px;margin-bottom:18px}.formula{padding:18px;background:var(--soft);border-radius:13px;font-size:21px;font-weight:700;overflow-wrap:anywhere;white-space:pre-line;line-height:1.9}.badge{font-size:14px;display:inline-block;border-radius:8px;background:var(--soft);color:var(--accent);padding:3px 9px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.good{color:var(--good)}.bad{color:var(--bad)}input[type=text]{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);margin:7px 0 15px;min-height:52px}label{display:block}label.check{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:24px;height:24px;flex-shrink:0;margin-top:4px;accent-color:var(--accent)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.feedback{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;padding:10px 0;font-weight:700}li{margin:9px 0}footer{font-size:14px;color:var(--muted);padding:20px;text-align:center}[hidden]{display:none!important}@media(max-width:500px){.card{padding:18px}.formula{font-size:19px}main{padding-top:18px}}
+.visual{margin:0 0 18px;padding:14px}.visual svg{display:block;width:100%;max-width:560px;margin:auto}.visual figcaption{margin:12px 5px;color:var(--muted)}.plate{fill:var(--soft)}.tile{fill:var(--card);stroke:var(--line)}.vl,.vtitle,.vnum{fill:var(--text);font-weight:750}.vtitle{font-size:22px}.vl{font-size:15px}.vs,.vtag{font-size:13px;fill:var(--muted)}.vtag{font-weight:800;letter-spacing:2px}.vline{stroke:var(--accent);stroke-width:2.5;fill:none}.dot,.checkdot.done{fill:var(--accent)}.checkdot{fill:var(--card);stroke:var(--accent);transition:fill .25s}.vnum{text-anchor:middle;font-size:13px}.done+.vnum{fill:var(--bg)}.step.active .tile{stroke:var(--accent);stroke-width:2;animation:stepin .5s ease-out}.step.active .vl{fill:var(--accent)}@keyframes stepin{from{opacity:.4;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.step.active .tile{animation:none}.checkdot{transition:none}}&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;div class=&quot;top&quot;&gt;&lt;span class=&quot;eyebrow&quot;&gt;2026.11.17 화요일 · 미적분Ⅰ&lt;/span&gt;&lt;button id=&quot;theme&quot; aria-pressed=&quot;false&quot;&gt;다크모드&lt;/button&gt;&lt;/div&gt;&lt;h1&gt;1교시 미적분&lt;br&gt;정적분 기본정리&lt;/h1&gt;&lt;p class=&quot;muted&quot;&gt;적분하고 → 위끝 대입 → 아래끝 전체 빼기.&lt;br&gt;계산 과정까지 차근차근 복습해요.&lt;/p&gt;&lt;small id=&quot;storage&quot; role=&quot;status&quot;&gt;오답과 체크리스트는 이 브라우저에 저장됩니다.&lt;/small&gt;&lt;/header&gt;
+&lt;div class=&quot;nav&quot;&gt;&lt;nav class=&quot;tabs&quot; role=&quot;tablist&quot; aria-label=&quot;학습 주제&quot;&gt;&lt;button role=&quot;tab&quot; id=&quot;tab0&quot; aria-controls=&quot;panel0&quot; aria-selected=&quot;true&quot;&gt;개념·공식&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;tab1&quot; aria-controls=&quot;panel1&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;예제 풀이&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;tab2&quot; aria-controls=&quot;panel2&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;계산 주의점&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;tab3&quot; aria-controls=&quot;panel3&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;적분-미분 관계 비교&lt;/button&gt;&lt;button role=&quot;tab&quot; id=&quot;tab4&quot; aria-controls=&quot;panel4&quot; aria-selected=&quot;false&quot; tabindex=&quot;-1&quot;&gt;오답노트&lt;/button&gt;&lt;/nav&gt;&lt;/div&gt;
+&lt;main&gt;&lt;section id=&quot;panel0&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab0&quot;&gt;&lt;figure class=&quot;visual card&quot; id=&quot;vis1&quot;&gt;&lt;svg viewBox=&quot;0 0 360 224&quot; role=&quot;img&quot; aria-labelledby=&quot;vt1&quot;&gt;&lt;title id=&quot;vt1&quot;&gt;정적분, 어디서 시작할까?&lt;/title&gt;&lt;rect width=&quot;360&quot; height=&quot;224&quot; rx=&quot;20&quot; class=&quot;plate&quot;/&gt;&lt;text x=&quot;20&quot; y=&quot;29&quot; class=&quot;vtag&quot;&gt;VISUAL 01&lt;/text&gt;&lt;text x=&quot;20&quot; y=&quot;58&quot; class=&quot;vtitle&quot;&gt;정적분, 어디서 시작할까?&lt;/text&gt;&lt;rect x=&quot;18&quot; y=&quot;74&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;28&quot; y=&quot;99&quot; class=&quot;vl&quot;&gt;01 구간을 읽기&lt;/text&gt;&lt;text x=&quot;28&quot; y=&quot;120&quot; class=&quot;vs&quot;&gt;아래끝 a · 위끝 b&lt;/text&gt;&lt;rect x=&quot;187&quot; y=&quot;74&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;197&quot; y=&quot;99&quot; class=&quot;vl&quot;&gt;02 원시함수 구하기&lt;/text&gt;&lt;text x=&quot;197&quot; y=&quot;120&quot; class=&quot;vs&quot;&gt;F′(x) = f(x)&lt;/text&gt;&lt;rect x=&quot;18&quot; y=&quot;148&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;28&quot; y=&quot;173&quot; class=&quot;vl&quot;&gt;03 양끝 대입&lt;/text&gt;&lt;text x=&quot;28&quot; y=&quot;194&quot; class=&quot;vs&quot;&gt;F(b)와 F(a)&lt;/text&gt;&lt;rect x=&quot;187&quot; y=&quot;148&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;197&quot; y=&quot;173&quot; class=&quot;vl&quot;&gt;04 아래끝 빼기&lt;/text&gt;&lt;text x=&quot;197&quot; y=&quot;194&quot; class=&quot;vs&quot;&gt;F(b) − (F(a))&lt;/text&gt;&lt;/svg&gt;&lt;figcaption&gt;구간을 읽고 원시함수를 구한 다음, 위끝 대입값에서 아래끝 대입값 전체를 뺍니다.&lt;/figcaption&gt;&lt;/figure&gt;&lt;figure class=&quot;visual card&quot; id=&quot;vis2&quot;&gt;&lt;svg viewBox=&quot;0 0 360 224&quot; role=&quot;img&quot; aria-labelledby=&quot;vt2&quot;&gt;&lt;title id=&quot;vt2&quot;&gt;끝점은 어디에 대입할까?&lt;/title&gt;&lt;rect width=&quot;360&quot; height=&quot;224&quot; rx=&quot;20&quot; class=&quot;plate&quot;/&gt;&lt;text x=&quot;20&quot; y=&quot;29&quot; class=&quot;vtag&quot;&gt;VISUAL 02&lt;/text&gt;&lt;text x=&quot;20&quot; y=&quot;58&quot; class=&quot;vtitle&quot;&gt;끝점은 어디에 대입할까?&lt;/text&gt;&lt;path d=&quot;M38 133H321 M78 121V145 M280 121V145&quot; class=&quot;vline&quot;/&gt;&lt;circle cx=&quot;78&quot; cy=&quot;133&quot; r=&quot;8&quot; class=&quot;dot&quot;/&gt;&lt;circle cx=&quot;280&quot; cy=&quot;133&quot; r=&quot;8&quot; class=&quot;dot&quot;/&gt;&lt;text x=&quot;52&quot; y=&quot;101&quot; class=&quot;vl&quot;&gt;아래끝 a&lt;/text&gt;&lt;text x=&quot;251&quot; y=&quot;101&quot; class=&quot;vl&quot;&gt;위끝 b&lt;/text&gt;&lt;text x=&quot;46&quot; y=&quot;176&quot; class=&quot;vl&quot;&gt;F(a) + C&lt;/text&gt;&lt;text x=&quot;247&quot; y=&quot;176&quot; class=&quot;vl&quot;&gt;F(b) + C&lt;/text&gt;&lt;text x=&quot;78&quot; y=&quot;205&quot; class=&quot;vs&quot;&gt;같은 C끼리 빼면 0&lt;/text&gt;&lt;/svg&gt;&lt;figcaption&gt;수직선에서 a와 b는 구간의 끝점입니다. 두 값을 각각 원시함수 F에 대입하고, 같은 적분상수 C는 뺄 때 상쇄됩니다.&lt;/figcaption&gt;&lt;/figure&gt;&lt;article class=&quot;card&quot;&gt;&lt;span class=&quot;badge&quot;&gt;수업 핵심&lt;/span&gt;&lt;h2&gt;정해진 구간에서 적분하기&lt;/h2&gt;&lt;p&gt;∫ₐᵇ f(x) dx에서 a는 &lt;b&gt;아래끝&lt;/b&gt;, b는 &lt;b&gt;위끝&lt;/b&gt;입니다. 수업에서는 정적분을 ‘정해진 구간에서 적분하는 것’으로 설명했습니다.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;이 기록은 수업에서 다룬 계산 의미를 정리한 것이며, 리만 합을 이용한 엄밀한 정의는 전사본에서 확인되지 않습니다.&lt;/p&gt;&lt;div class=&quot;formula&quot;&gt;F′(x) = f(x)
+∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)&lt;/div&gt;&lt;p&gt;&lt;b&gt;조건:&lt;/b&gt; f가 [a, b]에서 연속이고 F가 f의 한 원시함수일 때입니다. a, b가 고정된 수인 정적분의 결과는 하나의 수입니다.&lt;/p&gt;&lt;p&gt;선생님은 ‘부정적분과 정적분의 관계’보다 &lt;b&gt;미적분의 기본정리&lt;/b&gt;라는 제목으로 공식을 적고 암기하라고 강조했습니다.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;왜 +C를 쓰지 않을까?&lt;/h2&gt;&lt;div class=&quot;formula&quot;&gt;[F(b) + C] − [F(a) + C]
+= F(b) + C − F(a) − C
+= F(b) − F(a)&lt;/div&gt;&lt;p&gt;같은 원시함수의 C가 서로 상쇄되기 때문입니다. 부정적분의 일반형은 F(x) + C이지만, 정적분 계산용 [F(x)]ₐᵇ에는 C를 생략합니다.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;적분 변수부터 확인&lt;/h2&gt;&lt;p&gt;dt이면 t에 대해 적분합니다. 다른 문자 x는 이 적분에서 상수로 취급합니다. 위끝·아래끝도 &lt;b&gt;t 자리에만&lt;/b&gt; 대입합니다.&lt;/p&gt;&lt;div class=&quot;formula&quot;&gt;∫ₐᵇ (x + t) dt
+= [xt + t²/2]ₐᵇ
+= (xb + b²/2) − (xa + a²/2)&lt;/div&gt;&lt;p&gt;상수 −3을 t로 적분하면 −3t입니다. 수업 판서에서 −3이 원식의 일부인지 별도 예시였는지는 &lt;b&gt;[확인 필요]&lt;/b&gt;입니다.&lt;/p&gt;&lt;/article&gt;&lt;button class=&quot;primary&quot; data-go=&quot;1&quot;&gt;예제와 연습문제 풀기 →&lt;/button&gt;&lt;/section&gt;
+&lt;section id=&quot;panel1&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab1&quot; hidden&gt;&lt;figure class=&quot;visual card&quot; id=&quot;vis3&quot;&gt;&lt;svg viewBox=&quot;0 0 360 224&quot; role=&quot;img&quot; aria-labelledby=&quot;vt3&quot;&gt;&lt;title id=&quot;vt3&quot;&gt;수업 예제 · 계산 순서&lt;/title&gt;&lt;rect width=&quot;360&quot; height=&quot;224&quot; rx=&quot;20&quot; class=&quot;plate&quot;/&gt;&lt;text x=&quot;20&quot; y=&quot;29&quot; class=&quot;vtag&quot;&gt;VISUAL 03&lt;/text&gt;&lt;text x=&quot;20&quot; y=&quot;58&quot; class=&quot;vtitle&quot;&gt;수업 예제 · 계산 순서&lt;/text&gt;&lt;g class=&quot;step&quot; data-step=&quot;0&quot;&gt;&lt;rect class=&quot;tile&quot; x=&quot;18&quot; y=&quot;72&quot; width=&quot;324&quot; height=&quot;39&quot; rx=&quot;10&quot;/&gt;&lt;text class=&quot;vl&quot; x=&quot;30&quot; y=&quot;98&quot;&gt;① F(x) = x³/3 − x&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;step&quot; data-step=&quot;1&quot;&gt;&lt;rect class=&quot;tile&quot; x=&quot;18&quot; y=&quot;118&quot; width=&quot;324&quot; height=&quot;39&quot; rx=&quot;10&quot;/&gt;&lt;text class=&quot;vl&quot; x=&quot;30&quot; y=&quot;144&quot;&gt;② F(3) = 6 · F(−1) = 2/3&lt;/text&gt;&lt;/g&gt;&lt;g class=&quot;step&quot; data-step=&quot;2&quot;&gt;&lt;rect class=&quot;tile&quot; x=&quot;18&quot; y=&quot;164&quot; width=&quot;324&quot; height=&quot;39&quot; rx=&quot;10&quot;/&gt;&lt;text class=&quot;vl&quot; x=&quot;30&quot; y=&quot;190&quot;&gt;③ 6 − (2/3) = 16/3&lt;/text&gt;&lt;/g&gt;&lt;/svg&gt;&lt;figcaption&gt;&lt;span id=&quot;stepread&quot; aria-live=&quot;polite&quot;&gt;1단계: 원시함수를 구합니다.&lt;/span&gt;&lt;/figcaption&gt;&lt;div class=&quot;actions&quot;&gt;&lt;button id=&quot;nextstep&quot;&gt;다음 단계&lt;/button&gt;&lt;button id=&quot;playstep&quot;&gt;순서 재생&lt;/button&gt;&lt;/div&gt;&lt;/figure&gt;&lt;article class=&quot;card&quot;&gt;&lt;span class=&quot;badge&quot;&gt;전사본 수업 예제&lt;/span&gt;&lt;h2&gt;∫₋₁³ (x² − 1) dx&lt;/h2&gt;&lt;p&gt;① 차수를 1 올리고 그 수로 나눕니다. 상수항 −1은 −x가 됩니다.&lt;/p&gt;&lt;div class=&quot;formula&quot;&gt;F(x) = x³/3 − x
+∫₋₁³ (x² − 1) dx = [x³/3 − x]₋₁³&lt;/div&gt;&lt;p&gt;② 위끝 3을 먼저 대입합니다.&lt;/p&gt;&lt;div class=&quot;formula&quot;&gt;F(3) = 3³/3 − 3 = 9 − 3 = 6&lt;/div&gt;&lt;p&gt;③ 아래끝 −1을 대입하고, 그 &lt;b&gt;전체를 괄호로 묶어 뺍니다.&lt;/b&gt;&lt;/p&gt;&lt;div class=&quot;formula&quot;&gt;F(−1) = (−1)³/3 − (−1)
+= −1/3 + 1 = 2/3
+F(3) − F(−1)
+= (27/3 − 3) − ((−1)³/3 − (−1))
+= 6 − (−1/3 + 1)
+= 6 − 2/3 = 18/3 − 2/3 = 16/3&lt;/div&gt;&lt;p class=&quot;muted&quot;&gt;부정적분 자체를 쓸 때는 ∫(x² − 1) dx = x³/3 − x + C입니다.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;계산 연습 · 5문제&lt;/h2&gt;&lt;p&gt;아래 5문제는 &lt;b&gt;앱에서 새로 만든 복습 문제&lt;/b&gt;입니다. 전사본에 누락된 교재 문제 1~4번을 복원한 것이 아닙니다.&lt;/p&gt;&lt;p&gt;각 칸에 수 또는 분수를 입력하세요. 아래끝 빼기 칸은 &lt;b&gt;-(2/3)&lt;/b&gt;, 음수라면 &lt;b&gt;-(-2)&lt;/b&gt;처럼 반드시 입력하세요. 소수도 가능하지만 분수를 권장합니다.&lt;/p&gt;&lt;p&gt;&lt;small&gt;판정은 대입값과 최종값, 아래끝을 빼는 괄호 형식을 확인합니다. 원시함수 유도 과정을 자동 채점하지는 않습니다.&lt;/small&gt;&lt;/p&gt;&lt;div id=&quot;progress&quot; class=&quot;badge&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;div id=&quot;questions&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+&lt;section id=&quot;panel2&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab2&quot; hidden&gt;&lt;figure class=&quot;visual card&quot; id=&quot;vis5&quot;&gt;&lt;svg viewBox=&quot;0 0 360 224&quot; role=&quot;img&quot; aria-labelledby=&quot;vt5&quot;&gt;&lt;title id=&quot;vt5&quot;&gt;복습 체크맵&lt;/title&gt;&lt;rect width=&quot;360&quot; height=&quot;224&quot; rx=&quot;20&quot; class=&quot;plate&quot;/&gt;&lt;text x=&quot;20&quot; y=&quot;29&quot; class=&quot;vtag&quot;&gt;VISUAL 05&lt;/text&gt;&lt;text x=&quot;20&quot; y=&quot;58&quot; class=&quot;vtitle&quot;&gt;복습 체크맵&lt;/text&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;0&quot; cx=&quot;38&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;38&quot; y=&quot;126&quot;&gt;1&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;1&quot; cx=&quot;85&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;85&quot; y=&quot;126&quot;&gt;2&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;2&quot; cx=&quot;132&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;132&quot; y=&quot;126&quot;&gt;3&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;3&quot; cx=&quot;179&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;179&quot; y=&quot;126&quot;&gt;4&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;4&quot; cx=&quot;226&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;226&quot; y=&quot;126&quot;&gt;5&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;5&quot; cx=&quot;273&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;273&quot; y=&quot;126&quot;&gt;6&lt;/text&gt;&lt;/g&gt;&lt;g&gt;&lt;circle class=&quot;checkdot&quot; data-check=&quot;6&quot; cx=&quot;320&quot; cy=&quot;121&quot; r=&quot;15&quot;/&gt;&lt;text class=&quot;vnum&quot; x=&quot;320&quot; y=&quot;126&quot;&gt;7&lt;/text&gt;&lt;/g&gt;&lt;text x=&quot;20&quot; y=&quot;180&quot; class=&quot;vl&quot; id=&quot;mapcount&quot;&gt;0 / 7 확인&lt;/text&gt;&lt;/svg&gt;&lt;figcaption&gt;아래 체크리스트를 누르면 해당 번호가 채워집니다. 완료 상태는 브라우저에 저장됩니다.&lt;/figcaption&gt;&lt;/figure&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;‘−괄호 안 쓰면 감점’ 체크리스트&lt;/h2&gt;&lt;p&gt;&lt;b&gt;앱의 연습 채점 규칙:&lt;/b&gt; 아래끝 빼기 칸에 −(…)를 쓰지 않으면 정답 처리하지 않습니다.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;선생님은 괄호를 반드시 쓰라고 강조했습니다. 다만 실제 시험에서 ‘괄호 미사용 시 감점’한다는 명시적 채점 기준은 원문에서 확인되지 않습니다.&lt;/p&gt;&lt;div id=&quot;checks&quot;&gt;&lt;/div&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;자주 틀리는 세 지점&lt;/h2&gt;&lt;p&gt;&lt;b&gt;① 빼기는 아래끝 식 전체에&lt;/b&gt;&lt;br&gt;6 − (−1/3 + 1) = 6 + 1/3 − 1입니다. 6 + 1/3 + 1로 바꾸면 틀립니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;② 음수의 거듭제곱과 상수항&lt;/b&gt;&lt;br&gt;(−1)³ = −1, −(−1) = +1입니다.&lt;/p&gt;&lt;p&gt;&lt;b&gt;③ 분수는 통분해서&lt;/b&gt;&lt;br&gt;6 − 2/3 = 18/3 − 2/3 = 16/3입니다.&lt;/p&gt;&lt;p&gt;선생님 강조: &lt;b&gt;“쓰세요. 쓰면서 하나하나 지워가면서 계산해.”&lt;/b&gt; 숫자로 답이 나오므로 객관식·서답형으로 출제하기 좋다고 설명했습니다.&lt;/p&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;시험 범위 관련 수업 안내&lt;/h2&gt;&lt;p&gt;담당 선생님이 내는 시험에서는 해당 구간에서 연속인 조건으로 문제를 주겠다고 안내했습니다. 모의고사에서는 끊어지는 상황도 있을 수 있으며, 그런 유형은 추후 설명하겠다고 했습니다. 이를 모든 시험의 일반 규칙으로 확대하지 않습니다.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;
+&lt;section id=&quot;panel3&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab3&quot; hidden&gt;&lt;figure class=&quot;visual card&quot; id=&quot;vis4&quot;&gt;&lt;svg viewBox=&quot;0 0 360 224&quot; role=&quot;img&quot; aria-labelledby=&quot;vt4&quot;&gt;&lt;title id=&quot;vt4&quot;&gt;같은 적분, 다른 결과&lt;/title&gt;&lt;rect width=&quot;360&quot; height=&quot;224&quot; rx=&quot;20&quot; class=&quot;plate&quot;/&gt;&lt;text x=&quot;20&quot; y=&quot;29&quot; class=&quot;vtag&quot;&gt;VISUAL 04&lt;/text&gt;&lt;text x=&quot;20&quot; y=&quot;58&quot; class=&quot;vtitle&quot;&gt;같은 적분, 다른 결과&lt;/text&gt;&lt;rect x=&quot;18&quot; y=&quot;79&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;28&quot; y=&quot;104&quot; class=&quot;vl&quot;&gt;양끝이 고정&lt;/text&gt;&lt;text x=&quot;28&quot; y=&quot;125&quot; class=&quot;vs&quot;&gt;∫ₐᵇ f(t) dt&lt;/text&gt;&lt;rect x=&quot;187&quot; y=&quot;79&quot; width=&quot;155&quot; height=&quot;62&quot; rx=&quot;12&quot; class=&quot;tile&quot;/&gt;&lt;text x=&quot;197&quot; y=&quot;104&quot; class=&quot;vl&quot;&gt;위끝이 움직임&lt;/text&gt;&lt;text x=&quot;197&quot; y=&quot;125&quot; class=&quot;vs&quot;&gt;∫ₐˣ f(t) dt&lt;/text&gt;&lt;path d=&quot;M95 143v21 m170-21v21&quot; class=&quot;vline&quot;/&gt;&lt;text x=&quot;32&quot; y=&quot;194&quot; class=&quot;vl&quot;&gt;계산 → 수&lt;/text&gt;&lt;text x=&quot;201&quot; y=&quot;194&quot; class=&quot;vl&quot;&gt;x로 미분 → f(x)&lt;/text&gt;&lt;/svg&gt;&lt;figcaption&gt;왼쪽은 정적분의 값, 오른쪽은 적분으로 만든 함수를 미분한 결과입니다.&lt;/figcaption&gt;&lt;/figure&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;두 관계, 무엇을 구할까?&lt;/h2&gt;&lt;div class=&quot;grid&quot;&gt;&lt;div&gt;&lt;h3&gt;정적분 계산&lt;/h3&gt;&lt;div class=&quot;formula&quot;&gt;∫ₐᵇ f(x) dx
+= F(b) − F(a)&lt;/div&gt;&lt;p&gt;원시함수를 구해 고정된 위끝·아래끝을 대입합니다. 결과는 수입니다. 같은 C가 상쇄됩니다.&lt;/p&gt;&lt;/div&gt;&lt;div&gt;&lt;h3&gt;적분한 함수를 미분&lt;/h3&gt;&lt;div class=&quot;formula&quot;&gt;d/dx [∫ₐˣ f(t) dt]
+= f(x)&lt;/div&gt;&lt;p&gt;a는 상수이고 f가 해당 구간에서 연속일 때, 움직이는 위끝 x까지 적분한 함수를 x로 미분하면 f(x)가 됩니다. 결과는 함수입니다.&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;&lt;/article&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;왜 f(t)가 f(x)가 될까?&lt;/h2&gt;&lt;div class=&quot;formula&quot;&gt;∫ₐˣ f(t) dt = F(x) − F(a)
+d/dx [F(x) − F(a)]
+= F′(x) − 0 = f(x)&lt;/div&gt;&lt;p&gt;t는 적분 안에서 사용하는 변수입니다. a는 고정되어 있으므로 F(a)는 상수이고, 미분하면 0이 됩니다.&lt;/p&gt;&lt;p&gt;수업 표현: 적분한 뒤 미분하면 ‘속 알맹이’가 나오고 위끝의 x가 변수 자리에 들어갑니다. 마지막이 미분이므로 +C를 붙이지 않습니다.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;주의: 이 식은 위끝이 x인 형태입니다. 위끝이 x² 같은 함수인 경우에는 이 공식만 그대로 적용할 수 없습니다.&lt;/p&gt;&lt;/article&gt;&lt;/section&gt;
+&lt;section id=&quot;panel4&quot; role=&quot;tabpanel&quot; aria-labelledby=&quot;tab4&quot; hidden&gt;&lt;article class=&quot;card&quot;&gt;&lt;h2&gt;나의 오답노트&lt;/h2&gt;&lt;p&gt;틀린 입력과 이유, 올바른 풀이를 자동으로 저장합니다. 다시 맞힌 문제도 복습 기록으로 남습니다.&lt;/p&gt;&lt;p class=&quot;muted&quot;&gt;이 파일을 여는 브라우저·기기별로 저장됩니다. 파일 실행 환경이나 개인정보 보호 설정에 따라 저장이 제한될 수 있습니다. 실제 저장 실패 시 상단에 알립니다.&lt;/p&gt;&lt;/article&gt;&lt;div id=&quot;notes&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;/main&gt;&lt;footer&gt;1교시 미적분 · 수업 전사본 기반 / 불명확한 판서와 교재 문제는 임의 복원하지 않았습니다.&lt;br&gt;외부 라이브러리·네트워크 연결 없이 실행됩니다.&lt;/footer&gt;
+&lt;script&gt;
+&#x27;use strict&#x27;;
+const KEY=&#x27;calc-class1-20261117-v1&#x27;;let state={wrong:[],solved:[],checks:[],dark:false};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&amp;&amp;typeof s===&#x27;object&#x27;){state.wrong=Array.isArray(s.wrong)?s.wrong:[];state.solved=Array.isArray(s.solved)?s.solved:[];state.checks=Array.isArray(s.checks)?s.checks:[];state.dark=s.dark===true;}}catch(e){document.getElementById(&#x27;storage&#x27;).textContent=&#x27;저장 데이터를 읽지 못했습니다. 이번 실행에서는 학습할 수 있지만 복원은 제한될 수 있습니다.&#x27;}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){document.getElementById(&#x27;storage&#x27;).textContent=&#x27;브라우저 저장 실패: 오답은 현재 실행 중에만 유지될 수 있습니다.&#x27;}}
+const tabs=[...document.querySelectorAll(&#x27;[role=tab]&#x27;)];function go(i){tabs.forEach((t,n)=&gt;{t.setAttribute(&#x27;aria-selected&#x27;,String(n===i));t.tabIndex=n===i?0:-1;document.getElementById(&#x27;panel&#x27;+n).hidden=n!==i});if(i===4)renderNotes()}
+tabs.forEach((t,i)=&gt;{t.onclick=()=&gt;go(i);t.onkeydown=e=&gt;{let n=i;if(e.key===&#x27;ArrowRight&#x27;)n=(i+1)%5;else if(e.key===&#x27;ArrowLeft&#x27;)n=(i+4)%5;else if(e.key===&#x27;Home&#x27;)n=0;else if(e.key===&#x27;End&#x27;)n=4;else return;e.preventDefault();go(n);tabs[n].focus()}});document.querySelectorAll(&#x27;[data-go]&#x27;).forEach(b=&gt;b.onclick=()=&gt;go(Number(b.dataset.go)));
+function theme(){document.body.classList.toggle(&#x27;dark&#x27;,state.dark);const b=document.getElementById(&#x27;theme&#x27;);b.textContent=state.dark?&#x27;라이트모드&#x27;:&#x27;다크모드&#x27;;b.setAttribute(&#x27;aria-pressed&#x27;,String(state.dark))}theme();document.getElementById(&#x27;theme&#x27;).onclick=()=&gt;{state.dark=!state.dark;theme();save()};
+const questions=[
+{q:&#x27;∫₀² (2x + 1) dx&#x27;,F:&#x27;x² + x&#x27;,u:6,l:0,a:6,us:&#x27;2² + 2 = 6&#x27;,ls:&#x27;0² + 0 = 0&#x27;,end:&#x27;6 − (0) = 6&#x27;},
+{q:&#x27;∫₋₁² x² dx&#x27;,F:&#x27;x³/3&#x27;,u:8/3,l:-1/3,a:3,us:&#x27;2³/3 = 8/3&#x27;,ls:&#x27;(−1)³/3 = −1/3&#x27;,end:&#x27;8/3 − (−1/3) = 9/3 = 3&#x27;},
+{q:&#x27;∫₁³ (x − 2) dx&#x27;,F:&#x27;x²/2 − 2x&#x27;,u:-1.5,l:-1.5,a:0,us:&#x27;3²/2 − 2×3 = −3/2&#x27;,ls:&#x27;1²/2 − 2×1 = −3/2&#x27;,end:&#x27;−3/2 − (−3/2) = 0&#x27;},
+{q:&#x27;∫₋₂¹ (3x² − 1) dx&#x27;,F:&#x27;x³ − x&#x27;,u:0,l:-6,a:6,us:&#x27;1³ − 1 = 0&#x27;,ls:&#x27;(−2)³ − (−2) = −8 + 2 = −6&#x27;,end:&#x27;0 − (−6) = 6&#x27;},
+{q:&#x27;∫₀³ (2 + t) dt&#x27;,F:&#x27;2t + t²/2&#x27;,u:10.5,l:0,a:10.5,us:&#x27;2×3 + 3²/2 = 21/2&#x27;,ls:&#x27;2×0 + 0²/2 = 0&#x27;,end:&#x27;21/2 − (0) = 21/2&#x27;}];
+function norm(s){return s.replace(/[−–]/g,&#x27;-&#x27;).replace(/\s/g,&#x27;&#x27;)}
+function number(s){s=norm(s);if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/[+-]?(?:\d+(?:\.\d*)?|\.\d+))?$/.test(s))return NaN;let p=s.split(&#x27;/&#x27;);return p.length===2?(Number(p[1])===0?NaN:Number(p[0])/Number(p[1])):Number(p[0])}
+function near(a,b){return Number.isFinite(a)&amp;&amp;Math.abs(a-b)&lt;1e-8}
+function judge(q,u,l,a){let m=norm(l).match(/^-\((.+)\)$/);let errors=[];if(!near(number(u),q.u))errors.push(&#x27;위끝 대입값을 확인하세요.&#x27;);if(!m)errors.push(&#x27;아래끝은 반드시 -(값) 형태로 입력하세요.&#x27;);else if(!near(number(m[1]),q.l))errors.push(&#x27;괄호 안에는 빼기 전의 아래끝 대입값을 쓰세요.&#x27;);if(!near(number(a),q.a))errors.push(&#x27;최종값의 부호와 분수 계산을 확인하세요.&#x27;);return errors}
+function explain(q){return &#x27;원시함수: &#x27;+q.F+&#x27;\n위끝: &#x27;+q.us+&#x27;\n아래끝: &#x27;+q.ls+&#x27;\n전체 계산: &#x27;+q.end}
+function progress(){document.getElementById(&#x27;progress&#x27;).textContent=&#x27;정답 완료 &#x27;+state.solved.length+&#x27; / 5&#x27;}
+const area=document.getElementById(&#x27;questions&#x27;);questions.forEach((q,i)=&gt;{const el=document.createElement(&#x27;article&#x27;);el.className=&#x27;card&#x27;;el.innerHTML=&#x27;&lt;span class=&quot;badge&quot;&gt;복습 &#x27;+(i+1)+&#x27; / 5&lt;/span&gt;&lt;h3&gt;&#x27;+q.q+&#x27;&lt;/h3&gt;&lt;details&gt;&lt;summary&gt;원시함수 힌트 보기&lt;/summary&gt;&lt;p class=&quot;formula&quot;&gt;F = &#x27;+q.F+&#x27;&lt;/p&gt;&lt;/details&gt;&lt;form&gt;&lt;label for=&quot;u&#x27;+i+&#x27;&quot;&gt;① 위끝 대입값 F(b)&lt;/label&gt;&lt;input id=&quot;u&#x27;+i+&#x27;&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;예: 8/3&quot; required&gt;&lt;label for=&quot;l&#x27;+i+&#x27;&quot;&gt;② 아래끝을 빼는 식 −(F(a))&lt;/label&gt;&lt;input id=&quot;l&#x27;+i+&#x27;&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;예: -(-1/3)&quot; required&gt;&lt;label for=&quot;a&#x27;+i+&#x27;&quot;&gt;③ 최종 정적분 값&lt;/label&gt;&lt;input id=&quot;a&#x27;+i+&#x27;&quot; type=&quot;text&quot; autocomplete=&quot;off&quot; spellcheck=&quot;false&quot; placeholder=&quot;정수 또는 분수&quot; required&gt;&lt;button class=&quot;primary&quot; type=&quot;submit&quot;&gt;정답 확인 · 해설 보기&lt;/button&gt;&lt;/form&gt;&lt;div class=&quot;feedback&quot; role=&quot;status&quot; hidden&gt;&lt;/div&gt;&#x27;;area.appendChild(el);el.querySelector(&#x27;form&#x27;).onsubmit=e=&gt;{e.preventDefault();let u=document.getElementById(&#x27;u&#x27;+i).value,l=document.getElementById(&#x27;l&#x27;+i).value,a=document.getElementById(&#x27;a&#x27;+i).value;const errors=judge(q,u,l,a),out=el.querySelector(&#x27;.feedback&#x27;);out.hidden=false;out.replaceChildren();const head=document.createElement(&#x27;strong&#x27;);head.className=errors.length?&#x27;bad&#x27;:&#x27;good&#x27;;head.textContent=errors.length?&#x27;다시 확인해요&#x27;:&#x27;정답입니다!&#x27;;out.appendChild(head);errors.forEach(x=&gt;{let p=document.createElement(&#x27;p&#x27;);p.textContent=x;out.appendChild(p)});let exp=document.createElement(&#x27;p&#x27;);exp.className=&#x27;formula&#x27;;exp.textContent=explain(q);out.appendChild(exp);if(errors.length){state.wrong.push({id:i,u,l,a,errors,time:new Date().toLocaleString(&#x27;ko-KR&#x27;)});if(state.wrong.length&gt;100)state.wrong.shift()}else if(!state.solved.includes(i))state.solved.push(i);save();progress()}});progress();
+const checklist=[&#x27;원시함수를 구할 때 차수를 1 올리고 그 수로 나누었나요?&#x27;,&#x27;위끝을 먼저 대입했나요?&#x27;,&#x27;아래끝 전체를 반드시 −( … )로 묶었나요?&#x27;,&#x27;음수 대입과 거듭제곱의 부호를 확인했나요?&#x27;,&#x27;분수를 통분하고 중간 계산을 직접 썼나요?&#x27;,&#x27;정적분 계산에서 +C를 생략했나요?&#x27;,&#x27;dt라면 t 자리에만 위끝·아래끝을 대입했나요?&#x27;];checklist.forEach((txt,i)=&gt;{let l=document.createElement(&#x27;label&#x27;);l.className=&#x27;check&#x27;;let c=document.createElement(&#x27;input&#x27;);c.type=&#x27;checkbox&#x27;;c.checked=state.checks.includes(i);c.onchange=()=&gt;{state.checks=state.checks.filter(n=&gt;n!==i);if(c.checked)state.checks.push(i);save()};l.append(c,document.createTextNode(txt));document.getElementById(&#x27;checks&#x27;).appendChild(l)});
+function renderNotes(){let box=document.getElementById(&#x27;notes&#x27;);box.replaceChildren();if(!state.wrong.length){let p=document.createElement(&#x27;p&#x27;);p.className=&#x27;card&#x27;;p.textContent=&#x27;저장된 오답이 없습니다. 예제 풀이 탭에서 연습해 보세요.&#x27;;box.appendChild(p);return}state.wrong.slice().reverse().forEach(n=&gt;{let q=questions[n.id];if(!q)return;let c=document.createElement(&#x27;article&#x27;);c.className=&#x27;card&#x27;;let h=document.createElement(&#x27;h3&#x27;);h.textContent=q.q+(state.solved.includes(n.id)?&#x27; · 정답 재도전 완료&#x27;:&#x27; · 복습 필요&#x27;);let t=document.createElement(&#x27;small&#x27;);t.textContent=n.time;let p=document.createElement(&#x27;p&#x27;);p.textContent=&#x27;내 입력: 위끝 &#x27;+n.u+&#x27; / 아래끝 빼기 &#x27;+n.l+&#x27; / 최종 &#x27;+n.a;let r=document.createElement(&#x27;p&#x27;);r.className=&#x27;bad&#x27;;r.textContent=(n.errors||[]).join(&#x27; &#x27;);let d=document.createElement(&#x27;details&#x27;);let s=document.createElement(&#x27;summary&#x27;);s.textContent=&#x27;올바른 풀이 보기&#x27;;let x=document.createElement(&#x27;p&#x27;);x.className=&#x27;formula&#x27;;x.textContent=explain(q);d.append(s,x);let b=document.createElement(&#x27;button&#x27;);b.textContent=&#x27;이 문제 다시 풀기&#x27;;b.onclick=()=&gt;{go(1);const input=document.getElementById(&#x27;u&#x27;+n.id);input.value=&#x27;&#x27;;document.getElementById(&#x27;l&#x27;+n.id).value=&#x27;&#x27;;document.getElementById(&#x27;a&#x27;+n.id).value=&#x27;&#x27;;input.closest(&#x27;article&#x27;).querySelector(&#x27;.feedback&#x27;).hidden=true;input.scrollIntoView({behavior:&#x27;smooth&#x27;,block:&#x27;center&#x27;});input.focus({preventScroll:true})};c.append(h,t,p,r,d,b);box.appendChild(c)})}
+
+let stage=0,timer=null;
+const stepText=[&#x27;1단계: 원시함수를 구합니다.&#x27;,&#x27;2단계: 위끝과 아래끝을 각각 대입합니다.&#x27;,&#x27;3단계: 아래끝 대입값 전체를 괄호로 묶어 뺍니다.&#x27;];
+function paintStep(){document.querySelectorAll(&#x27;[data-step]&#x27;).forEach((g,i)=&gt;g.classList.toggle(&#x27;active&#x27;,stage===i));document.getElementById(&#x27;stepread&#x27;).textContent=stepText[stage]}
+const play=document.getElementById(&#x27;playstep&#x27;);
+function stopPlay(){if(timer!==null)clearInterval(timer);timer=null;play.textContent=&#x27;순서 재생&#x27;}
+play.onclick=()=&gt;{if(timer!==null){stopPlay();return}stage=0;paintStep();play.textContent=&#x27;재생 중지&#x27;;timer=setInterval(()=&gt;{stage++;paintStep();if(stage===2)stopPlay()},1500)};
+document.getElementById(&#x27;nextstep&#x27;).onclick=()=&gt;{stopPlay();stage=(stage+1)%3;paintStep()};paintStep();
+function paintMap(){document.querySelectorAll(&#x27;[data-check]&#x27;).forEach((c,i)=&gt;c.classList.toggle(&#x27;done&#x27;,state.checks.includes(i)));document.getElementById(&#x27;mapcount&#x27;).textContent=state.checks.length+&#x27; / 7 확인&#x27;}
+document.getElementById(&#x27;checks&#x27;).addEventListener(&#x27;change&#x27;,paintMap);paintMap();
+&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div>
+    <div class="note">앱 안의 버튼을 눌러도 이 페이지는 그대로 유지됩니다(앱 안에서만 움직입니다).</div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2><span class="n">04</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
+    <div class="q" data-id="calc-q1" data-a="2">
+      <div class="qt">최대·최소 · 1/5</div>
+      <div class="qq">f(x) = x³ + 3x² − 2의 [−3, 1/2]에서의 최댓값은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>−2</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>0</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>2</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>7</span></button>
+      <div class="why" hidden>f′(x) = 3x(x + 2) → x = −2에서 극대 2, x = 0에서 극소 −2. 끝값 f(−3) = −2, f(1/2) = −9/8. 후보 중 최댓값은 2다.<br><b>함정</b> 양 끝값을 빼먹거나 극솟값 −2를 최댓값으로 고르는 오류.</div>
+    </div><div class="q" data-id="calc-q2" data-a="False">
+      <div class="qt">증가·감소 · 2/5</div>
+      <div class="qq">함수 f(x) = x³은 실수 전체에서 증가하므로 모든 점에서 f′(x) &gt; 0이다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>$f&#x27;(0)=0$이다. 증가하는 함수라도 도함수가 0이 되는 점이 있을 수 있어 ‘증가 ⇒ f′ &gt; 0’은 성립하지 않는다.<br><b>함정</b> 증가·감소 판정의 역을 그대로 적용하는 대표 오류.</div>
+    </div><div class="q" data-id="calc-q3" data-a="1">
+      <div class="qt">정적분 대칭 · 3/5</div>
+      <div class="qq">∫₋₂¹ (x³ + x²) dx의 값은? (분수로)</div>
+      <div class="why" hidden>비대칭 구간이라 x³을 소거할 수 없다. [x⁴/4 + x³/3]를 대입하면 7/12 − 4/3 = −3/4이다.<br><b>함정</b> 대칭구간이 아닌데 홀수 차수를 지우는 실수. 세션에서 처음 나온 −3/2는 계산 오류였다.</div>
+    </div><div class="q" data-id="calc-q4" data-a="0">
+      <div class="qt">속도·가속도 · 4/5</div>
+      <div class="qq">v(t) = 3t² − 8t일 때 (v(3), a(3))은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>(3, 10)</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>(3, 7)</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>(4, 10)</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>(10, 3)</span></button>
+      <div class="why" hidden>v(3) = 27 − 24 = 3이고, a(t) = v′(t) = 6t − 8이므로 a(3) = 10이다.<br><b>함정</b> 가속도를 속도 식에 그대로 대입하거나, 미분 대신 적분하는 실수.</div>
+    </div><div class="q" data-id="calc-q5" data-a="False">
+      <div class="qt">극값 조건 · 5/5</div>
+      <div class="qq">f′(a) = 0이면 함수 f는 x = a에서 반드시 극값을 갖는다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>f(x) = x³은 f′(0) = 0이지만 극값이 아니다. f′의 부호가 a를 지나며 바뀌어야 극값이 된다.<br><b>함정</b> 필요조건을 충분조건으로 바꾸는 오류.</div>
+    </div>
+    <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
+  </section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">05</span>전사본 원문 <span class="chip">7,957자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX)</span></div>
+    <details class="raw"><summary>원문 펼치기 (7,957자)</summary><pre class="raw" id="rawBody">2026-11-17(화) 1교시 수업 전사
+미적분 · 미적분의 기본 정리와 정적분 계산
+태인고 2학년 2반 · 퍼플렉시티 수업노트
+────────────────────────────
+1교시 미적분 — 정적분의 정의와 기본 정리
+11월 17일 화 1교시 미적-ara. Hi, Delia. I&#x27;m Linda. Let me take a moment to restore the airplane. Can you hear me? Good. I&#x27;m going to check that we have enough air on the. Airplane and then. We are. Moving quickly. Okay, but. Good. It&#x27;s not that. It&#x27;s. Not. That bad. Either. What was your product name? Do you have anyone? Lia. What was. You? 우리 어디까지 했냐, 여기까지 했냐? 네, 저희 예제 1번 하시면 됩니다. 그 뒤에 그냥. 그 뒤요. 거기가. 그 다음에. 조정 접근과 중접근의 관계, 여기 하면 돼? 멘트는 내가 지금 말하고 있는 거, 이 부분. 여기 부정접근과 정접근의 관계가 훨씬 더 두 개, 접근과 미분과의 관계보다. 그래서 예를. 그리고. 여기 있는데, 예로 인해서. 위에 거 설명도 가능하거든. 그런데 얘는 정말 기계. 적이라는 얘기는 누구보다도 더 잘할 수 있다는 얘기야. 얘가 어떻게 되는 거냐, 보자. 여기 인테그랄. 인테그랄 a에서 b까지 fx. Dx. 이렇게 구하는 게 뭐지? 부정접근이야,. 정접근이야, 정접근. 어떤 구간이 있어서 정해진 구간에서 접근하는 거니까, 얘를 어떻게 접근할 거냐면. 뭘 쳐 놓고 지금 저기 확 하고 있을까? 이게 안 잡냐? 나는 공차 같은. 거야. 그래서 이제 가서 그러잖아. 자, 이번 시간에는 가장. 중요한 거니까, 이번. 시간은. 좀. 눌러서. 나는 굉장히 중요한 거라, 이것만큼은. 자, 얘를 어떻게 계산할 거냐면, 어떻게 기호를 쓸 거냐면, 이 후야, 얘들아, 기호. 어떻게 쓸 거냐면,. 얘. 원. 시 함수,. 즉 부정. 얘가 20f. 부정접근은 F라고 쓸 거거든. Fx라고. 왜냐면. 어떤 원래 함수가 fx가 있는데, 얘 원래 함수, 그래서 원시 함수. 얘를 미분하게 되면,. Fx. 라고 쓸 때, 읽을 때. 이런 부정접근. 어떻게 계산하냐, 인테그랄 a에서 b까지 fx dx 어떻게 계산하냐, 얘의 원래 함수, 즉 부정접근을 여기다 쓰고, 부정접근이니까 뭐가 같이 튀어나와야지, 어. 부정접근 접근함수 c가 튀어나와야 돼. 자, 우선 c가 튀어나온 상태에서 기호. 로 이렇게 쓸 거야. 윗끝, 아랫끝. 아랫끝, 윗끝. 위에 있다고 해서 윗끝, 아래에 있다고 해서 아랫끝, 이렇게 쓸 거야. 어? 무슨 말인지 알아듣겠어? 이제 기호야, 얘들아, 기호. 기호. 라고. 자, 그러고 난 다음에 얘를 어떻게 계산할 거냐면,. 얘를 어떻게 계산할 거냐면, 윗끝 대입해서, 윗끝. 얘. 먼저 대입해. 위에 있으니까 먼저 대입하는 거야. fb. +. C. 윗끝. 얘를. 윗끝 대입한 거. 참고해서 아래. 끝 대입한 걸 뺄 거야. 아래 끝 대입한 걸 뺄 거야. 아래 끝 대입하게 되면 fa. +c지. 얘를 빼니까. 그리고 이제 정리하게 되면, f. B. +. C. Fa - c가 돼. 그러면 뭐 떨어져? 그래서 과연 없어지지. 그래서 얘를 결국에 fb -. Fa로 계산할 거야. 지금 대입했기 때문에 대입한. 숫자가 나와. 숫자. 그래서 결국에 뭐가 나올 거냐, 계산 다 하고 나면 상수, 이렇게 딱 떨어질 거야. 무슨 말인지 알겠어? 그런데 여기 이 부분, +c가 계산하다 보니까 어떻게 돼? 하나는 윗끝에서 더해지고, 하나는 아래 끝에서 더해져. 빼져. 그러니까 이거 더하기 c를 할 필요가 있다, 없다? 없다. 애초부터 없다. 그래서 안 쓰는 거. 안. 쓰는 거야. 그래서 안 쓰고 어떻게 쓸 거냐, 이제 기호로 완벽하게. 완벽하게 기호로. 얘를 부정접근의 일부. +c가 없는, 접근. 으로 만들고, 윗. 끝, 아래 끝, 아래 끝, 윗끝. 그래서 어떻게? 윗끝 대입한 거, fb. 아래 끝 대입한 거, fa. 계산. 하면 끝이야. 계산하면. 계산하면 끝이야. 여기 부정접근 함수 c 나와, 안 나와? 안 나와. 자,. 이렇게 쭉 있는데, 이 상을 정리하면 다음과 같다 해가지고, 이게. 미분 공식처럼 접근 공식이야. 지금. 공식처럼 접근 공식이야. 근데 그 옆에 뭐라고 써 있어? 미적분의 기본 정리라고 한다, 라고 써 있어. 기본 정리. 얼마나 기본이면 기본 정리라고 이름을 지어놨겠어. 그리고. 그래서 내가 외워야 돼. 근데 어렵지 않아. 어렵지 않아. 자, 얘 똑같은 거 선생님 얘기할게. 근데 단 조건이 있어. 무슨 조건이냐, 같은 구간에서 연속이어야 돼. 원래 조건. 근데 원래. 조건이 같은 구간에서 연속이어야 되는데, 내가 내는. 내가 내는. 시험, 내. 시, 내 시에서는 이렇게 된 거 다 줘. 그리고. 접근만 할 줄 알면 돼. 근데 모의고사에서는 뭐, 일부가 이렇게 조금 연결이 안 되거나, 끊어져. 있거나, 이런 상황이 있을 수 있어. 그건 그때 가서 얘기한 거고, 내가 내는 시험 문제에서는 다. 같은. 구간에서 연속인 상황에서 줄 수밖에 없어. 무슨 말인지. 자, 이거 직접 풀어볼게. 내가 직접 풀 거야. 어떻게 풀 거냐,. 이거 아까 구하라고 했으니까, 이거 아까 구하라고 했으니까, 는. 지금부터 노트에 써야 될 걸,. 이거. 미적분. 기본 정리, 이런 말보다,. 미적분의 기본 정리 땡땡 해가지고 이거 한 줄 써야 될 걸 왜 암기해야 되냐,. 해야 되니까, 음. 암기하고. 부정접근과 정적분의 관계, 이거보다 미적분의 기본 정리라고 쓰는 게 더 좋아. 기본 정리. 자, 어떻게 할 거냐, 얘 정적분 하래. 어떻게 하랬다고? 얘를 접근할 거야. 접근. 뭘 접근하는 거 알아. 하수 올려. 분모로 내려. 여기 2차잖아. 하수 올리면 1/3. 1/3 x의 3승. 그다음에 -1인데, 걔 하수 올리면 뭐가 돼? -x가 돼. 원래 상수항은 그냥 x만 붙여주면 된다 그랬다, 정적분. 그렇지? +c 없이 그냥 꺾쇠로 괄호 닫아. 그리고 아래 끝, 윗끝, 이렇게 쓰면 돼. 이게 공식이니까. 이게. 그러고 난 다음에 어떻게 할 거냐, 윗끝. 먼저 대입해. 대입. x 자리에 대입하는 거야. 대입하게 되면 윗끝. 대입한 거 빼기, 아래 끝 대입한 거, 이렇게. 반드시 뭘 써줘야 되냐, 괄호. 마이너스 괄호. 반드시. 왜? 마이너스 전개해야 되는 상황이거든. 자. 3. 대입하게 되면 1/3. 3의 3승이니까 얼마? 27. 빼기 3. 마이너스, 아래. 끝 대입할 거야. 1/3. -1의 3승이니까. 1. 그렇지? 마이너스. 1, 이렇게 돼. 이해가지? 대입만, 대입밖에 안 했어. 약분. 여기 1/3하고 27하고 약분하니까, 5 빼기 3. 1/3하고 3하고 -1하고 약분하니까 곱하니까 -1/3에다가 마이너스 마이너스니까 +1, 이렇게. 이제 나한테. 여기 얼마? 6. 빼기. 여기 계산하면 얼마 나와? 1/3. 1/3. 계산하면 1/3, 6, 3, 18에서 2를 빼네? 16. 이렇게 숫자가 탁 튀어나와. 그러니까 계관식 내기 얼마나 좋겠어. 내지는 서답형 내기 얼마나 좋겠어. 그렇지? 그러잖아. 여기. 에서의 주의점은 뭐냐, 첫 번째,. 첫 번째 여기, 윗끝 대입하고 아래 끝 대입할 때 마이너스 괄호 반드시 써줘야 된다는 거. 마이너스. 괄호 반드시 써줘야지만 계산하기 쉽다는 거. 두 번째 주의해야 될 점, 보시다시피. 뭐가 많이 나와요? 볼륨식. 정수. 풀막에서. 여기에서 계산 실수가 엄청 많아. 근데 보다시피 정말 어려운 건 아닌데, 어려운 개념은 아닌데, 계산 실수하면 그냥 나가도 돼. 무슨. 말인지 알아듣겠어? 그러니까 제발 쓰세요. 쓰세요. 틀리는 것보다 그건 낫지 않아요? 쓰세요. 쓰면서 하나하나 지워가면서 계산해. 아시겠죠? 자,. 여기 그 밑에. 다가 뭐라고 한마디 써놓냐면,. 얘하고 비교되는 게 하나 있어. 얘는 부정적분과 정적분의 관계 해가지고 얘는 미적분의. 기본 정리라는 말이 더. 많이 쓰여. 근데 얘 말고 바로 전 단계에서 혼자 빡빡 빨리빨리 쓰더라. 그거 쓸 때는. 그다음에 부정적분과 정적분의 관계가 아니고, 부정적분 전에 뭐 배웠어? 정적분과 적분과. 미분과. 의 관계. 이거 있었거든. 얘 있었어. 그거 어떻게 할 거냐, 적분 먼저 때려. 여기에서 a에서. X. 까지 f(x). f(t) 됐지. 누르 미분의. 누르 미분의 2. X로 d로 미분해. x로 미분해. 이렇게. 이렇게 미분해. 그러면 얘는 어떻게 됐냐면,. 얘는 어떻게 됐냐면, 여기. X가 어디로 쏙 들어가? 여기 x로 들어가. 그래서. 얼마나. 나왔어? f(x) 이렇게 나왔어. +c 나왔나? 안 나와. 왜? 끝의 리가 뭐니까. 미분으로 끝났잖아. 적분. C가 안 나오지. 적분하고 미분하면 속 읽기 나오게 되어 있어. 이렇게. 속 읽기 나오는데, 그냥 나오는 게 아니고, 여기 위에 있는 문자가 여기로 쏙 들어가서 f(x)로 나오는 거야. 근데 적분하고 미분하면 속 읽기 나오면서, 얘가 끝의 리가 적분이냐 미분이냐에 따라서 적분하고 c가 같기도 하고 안 같기도 하는데, 얘가 뭘로 끝났습니까? 미분으로 끝났기 때문에 상수 c가 안 나와. 그리고 얘네 둘의 차이가 있지. 얘네 둘의 차이가. 무슨 말인지 알아들었어? 얘도 어렵지 않고 얘도 어렵지 않아. 이. 만 하려고 노력한 거야. 자, 썼으면 밑에 거 먼저 출력하자. 이렇게 됐어? 너는 안 썼냐? 안 썼냐? 어? 안 차려? 왜요? 됐어? 지금 됐? 이제 문서 닫아줘. 아까는 막 너무. 막. 지금은 조금 나은 것 같아. 아니면 지금 이대로 출력해서 봐도 되지? 자, 문제 4번. 정적분 값 구하세요라고 되어 있는데,. 여기 옆에 여기 한 번만 봅시다. 여기 이것만 봅시다. 이거. x 대신에 문자, 다른 문자 써도 된대. 뭔 소리냐, 여기. X로 끝나면 여기 dx야. 여기가 dt면 여기가 무슨, 누구에 무관한 문자야? t에 관한 문자야. t만 문자야. 여기가 s로 끝나는데 적분하고. 적분 변수가 s잖아. 그럼 누가, 누구만 문자냐? s만 문자야. 내가 지금 이 얘기 무슨 얘기냐면, 인테그랄 a에서 b까지 bt로 끊어. Bt로. 그럼 누구만 문자라고? t만 문자야. t만. x + t. 얘 적분한다는 거야. 누구만 문자라고? t만 문자야. 그럼 x는 뭐가 되는 거야? 얘는 상수야. 상수. 누구랑 똑같은 상수야? -3하고 똑같은 상수야. 상수. 때 뭐만 붙이면 돼? 문자만 붙이면 돼. 여기 -3 적분하면 뭐 나와? 3. T 나오잖아. 그래? 그래서 어떻게 되냐, 적분하게 되면 얘는 상수니까 x(t) 이렇게 나와. 숫자처럼. x가 +t. 적분하면 어떻게 돼? 상수 올려 분모로 내려. 1/2 d2. 얘 상수잖아. 거기다 원소만 붙이면 돼. 어떻게? -3t 이렇게 써도 돼. 어디에서 어디까지? a에서 b까지. 이렇게. 그럼 이 a에서 b까지 a를 어디다 대입해야 돼? x에다 대입해야 돼. k(t)에다 대입해야 돼. t에다 대입해야 돼. 누구한테? t에 대입해야 돼. 이 미급만 대입하는 표시를 할게. 어디에 대입했다고? 변수에 대입하는 거야. 변수에. 누구에? t에다가만 대입하는 거야. T에다가만 대입하는 거야. x에다 대입하는 거야. 변수에다만 대입하는 거야. 이미 x는 뭐야? 상수야. 숫자랑 똑같은 거야. 얘가 어. 그래서 얼마든지 변수를 변할 수 있어. 자, 그렇다면 문제 1번. 정적분 값 구하세요라고 했으니까, 정적분 적분하고 적분구한 쓰고, 미급. 대입하고 아래쪽 대입해서 빼서 구하라. 이렇게 할 거야. 자, 보면 알겠지만 지금부터 1번부터 3번까지는. 이제 숫자가 있어야 돼. 덧셈, 뺄셈, 분수와의 싸움. 자, 얘 적분할 거야. 상수 올려 분모로 내려. 상수 올려 2. 그렇지? 2분의 3. banana somebody can you put your mind hold up holder number Google if that&#x27;s about the academiana you don&#x27;t get going to sleep virus together Imaginext Amazon Beauty birthday why doesn&#x27;t give up yeah
+이 수업은 정적분과 부정적분의 관계, 즉 미적분의 기본정리를 다루고 있습니다. 핵심은 정적분을 구할 때 부정적분을 먼저 구한 뒤, 적분 상수 $C$는 서로 상쇄되므로 쓰지 않고 윗끝 값에서 아랫끝 값을 빼면 된다는 것입니다.
+오늘의 핵심 공식
+함수 $f(x)$가 구간 $[a,b]$에서 연속이고, $F(x)$가 $f(x)$의 부정적분(원시함수)이면 다음이 성립합니다.
+$$
+\int_a^b f(x)\,dx = F(b)-F(a)
+$$
+이를 미적분의 기본정리라고 합니다. 여기서 $F(x)$는 $f(x)$를 적분한 함수이므로, 원래는 $F(x)+C$의 형태가 됩니다. [제공된 수업 내용]
+왜 $C$가 사라지나?
+부정적분을 구하면 적분 상수 $C$가 붙습니다.
+$$
+F(x)+C
+$$
+이를 정적분에 대입하면
+$$
+\int_a^b f(x)\,dx
+= [F(b)+C]-[F(a)+C]
+$$
+$$
+= F(b)-F(a)
+$$
+따라서 $+C$는 윗끝과 아랫끝에서 각각 더해졌다가 빼지므로 사라집니다. 그래서 정적분 계산에서는 $C$를 쓰지 않습니다. [제공된 수업 내용]
+계산 절차
+정적분 $\displaystyle\int_a^b f(x)\,dx$를 구할 때는 다음 순서를 따릅니다.
+1. 피적분함수 $f(x)$를 부정적분한다. 이때 $+C$는 쓰지 않는다.
+2. 적분 기호 옆에 윗끝 $b$, 아랫끝 $a$를 표시한다.
+3. 윗끝 $b$를 먼저 대입한다.
+4. 아랫끝 $a$를 대입한 식을 뺀다.
+5. 이때 빼는 식 전체에 괄호를 반드시 친다.
+$$
+\int_a^b f(x)\,dx
+=
+\left[F(x)\right]_a^b
+=
+F(b)-F(a)
+$$
+특히 아랫끝 대입 뒤 빼는 과정에서는 마이너스 괄호를 반드시 써서 전개 실수를 줄여야 합니다. [제공된 수업 내용]
+예제: $\int_{-1}^{3}(x^2-1)\,dx$
+먼저 부정적분을 구합니다.
+$$
+\int(x^2-1)\,dx
+=
+\frac{x^3}{3}-x
+$$
+따라서
+$$
+\int_{-1}^{3}(x^2-1)\,dx
+=
+\left[\frac{x^3}{3}-x\right]_{-1}^{3}
+$$
+윗끝 $x=3$을 대입하면
+$$
+\frac{3^3}{3}-3
+=
+9-3
+=
+6
+$$
+아랫끝 $x=-1$을 대입하면
+$$
+\frac{(-1)^3}{3}-(-1)
+=
+-\frac13+1
+=
+\frac23
+$$
+따라서
+$$
+6-\frac23
+=
+\frac{18}{3}-\frac23
+=
+\frac{16}{3}
+$$
+정답은
+$$
+\boxed{\frac{16}{3}}
+$$
+입니다. [제공된 수업 내용]
+적분 변수와 상수 구분
+적분 기호 안의 문자, 즉 적분 변수만 변수이고 나머지 문자는 상수로 취급합니다.
+예를 들어
+$$
+\int_a^b(x+t)\,dt
+$$
+에서는 $t$만 적분 변수이고, $x$는 상수입니다. 따라서
+$$
+\int(x+t)\,dt
+=
+xt+\frac{t^2}{2}
+$$
+이고,
+$$
+\int_a^b(x+t)\,dt
+=
+\left[xt+\frac{t^2}{2}\right]_a^b
+$$
+입니다. 대입할 때도 $t$ 자리에만 $a$와 $b$를 넣고, $x$에는 대입하지 않습니다. [제공된 수업 내용]
+미적분의 기본정리와 미분
+수업에서 언급한 다른 관계는 다음과 같습니다.
+$$
+\frac{d}{dx}\int_a^x f(t)\,dt=f(x)
+$$
+즉, 적분을 먼저 하고 그 결과를 $x$에 대해 미분하면 피적분함수 $f(x)$가 나옵니다. 이 경우 마지막 연산이 미분이므로 적분 상수 $C$는 나오지 않습니다. [제공된 수업 내용]
+시험에서 주의할 점
+부정적분을 구할 때는 $+C$를 쓰지만, 정적분 계산에서는 $+C$를 생략해도 됩니다.
+윗끝 값에서 아랫끝 값을 뺄 때는 아랫끝 대입식 전체에 괄호를 쳐야 합니다.
+분수, 거듭제곱, 음수 대입에서 계산 실수가 특히 많으므로 중간 과정을 반드시 적어 가며 계산하는 것이 좋습니다.
+문제에서 적분 변수가 $x$, $t$, $s$ 등 무엇이든, 적분 기호 끝의 문자에만 대입합니다. [제공된 수업 내용]</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">06</span>원본 링크</h2>
+    <div class="links"><a class="link" href="https://www.perplexity.ai/session/a80b30e2-1a8a-406c-9690-5604c408f05c" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/17 1교시 미적분 — 미적분의 기본 정리</b><span class="sub">https://www.perplexity.ai/session/a80b30e2-1a8a-406c-9690-5604c408f05c</span></span></a><a class="link" href="https://app.baze.co/dashboard/project/27936/40882/dcfe38d6-6498-4321-a679-89ae3a1ff83a" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>1교시 미적분 정리</b><span class="sub">https://app.baze.co/dashboard/project/27936/40882/dcfe38d6-6498-4321-a679-89ae3a1ff83a</span></span></a></div>
+    <div class="note">근거: work/perplexity_20261117/summary.md · work/baze_20261117_앱생성.md</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <nav class="pager"><a href="h20261117p방과후calc.html">← 양변 미분으로 f(x) 구하기</a><a href="tr1117p3c.html">11/17 3교시(옆반 1반) 미… →</a></nav>
+  <div class="foot">
+    <b>미적분Ⅰ · 11월 17일(화) 1교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    통합 앱에서 보기: <a href="../exam2-full-1019-1201-app.html#/lecture/t1117p1">2차고사 스튜디오</a> · <a href="index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[{"id":"a1117_p1_미적분_정적분기본정리","name":"a1117_p1_미적분_정적분기본정리","html":"<!doctype html>\n<html lang=\"ko\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>1교시 미적분 · 정적분 기본정리<\/title><style>\n:root{color-scheme:light;--bg:#f3f5fc;--card:#fff;--text:#202b40;--muted:#536079;--line:#dce2ef;--accent:#5147bb;--soft:#eeecff;--good:#116442;--bad:#a42c3b}body.dark{color-scheme:dark;--bg:#121725;--card:#1d2536;--text:#f0f2fc;--muted:#b7c1d8;--line:#3e4960;--accent:#c1b9ff;--soft:#302c50;--good:#85dfb5;--bad:#ffa8b5}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.75 system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}main,header{max-width:950px;margin:auto;padding:24px 18px}header{padding-bottom:12px}h1{font-size:clamp(27px,6vw,40px);line-height:1.3;margin:12px 0}h2{font-size:25px;margin-top:0}h3{font-size:21px}p{margin:12px 0}.eyebrow{font-weight:750;color:var(--accent);font-size:15px}.muted,small{color:var(--muted)}button,input{font:inherit}button{min-height:48px;border:1px solid var(--line);border-radius:13px;padding:10px 15px;background:var(--card);color:var(--text);cursor:pointer;font-weight:650}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary,[role=tab][aria-selected=true]{background:var(--accent);color:var(--bg);border-color:var(--accent)}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 18px;max-width:950px;margin:auto}.nav{position:sticky;top:0;background:var(--bg);z-index:2;border-bottom:1px solid var(--line)}[role=tab]{white-space:nowrap;flex-shrink:0}.card{background:var(--card);border:1px solid var(--line);padding:22px;border-radius:21px;margin-bottom:18px}.formula{padding:18px;background:var(--soft);border-radius:13px;font-size:21px;font-weight:700;overflow-wrap:anywhere;white-space:pre-line;line-height:1.9}.badge{font-size:14px;display:inline-block;border-radius:8px;background:var(--soft);color:var(--accent);padding:3px 9px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.good{color:var(--good)}.bad{color:var(--bad)}input[type=text]{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--text);margin:7px 0 15px;min-height:52px}label{display:block}label.check{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:24px;height:24px;flex-shrink:0;margin-top:4px;accent-color:var(--accent)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.feedback{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;padding:10px 0;font-weight:700}li{margin:9px 0}footer{font-size:14px;color:var(--muted);padding:20px;text-align:center}[hidden]{display:none!important}@media(max-width:500px){.card{padding:18px}.formula{font-size:19px}main{padding-top:18px}}\n.visual{margin:0 0 18px;padding:14px}.visual svg{display:block;width:100%;max-width:560px;margin:auto}.visual figcaption{margin:12px 5px;color:var(--muted)}.plate{fill:var(--soft)}.tile{fill:var(--card);stroke:var(--line)}.vl,.vtitle,.vnum{fill:var(--text);font-weight:750}.vtitle{font-size:22px}.vl{font-size:15px}.vs,.vtag{font-size:13px;fill:var(--muted)}.vtag{font-weight:800;letter-spacing:2px}.vline{stroke:var(--accent);stroke-width:2.5;fill:none}.dot,.checkdot.done{fill:var(--accent)}.checkdot{fill:var(--card);stroke:var(--accent);transition:fill .25s}.vnum{text-anchor:middle;font-size:13px}.done+.vnum{fill:var(--bg)}.step.active .tile{stroke:var(--accent);stroke-width:2;animation:stepin .5s ease-out}.step.active .vl{fill:var(--accent)}@keyframes stepin{from{opacity:.4;transform:translateX(-6px)}to{opacity:1;transform:translateX(0)}}@media(prefers-reduced-motion:reduce){.step.active .tile{animation:none}.checkdot{transition:none}}<\/style><\/head><body><header><div class=\"top\"><span class=\"eyebrow\">2026.11.17 화요일 · 미적분Ⅰ<\/span><button id=\"theme\" aria-pressed=\"false\">다크모드<\/button><\/div><h1>1교시 미적분<br>정적분 기본정리<\/h1><p class=\"muted\">적분하고 → 위끝 대입 → 아래끝 전체 빼기.<br>계산 과정까지 차근차근 복습해요.<\/p><small id=\"storage\" role=\"status\">오답과 체크리스트는 이 브라우저에 저장됩니다.<\/small><\/header>\n<div class=\"nav\"><nav class=\"tabs\" role=\"tablist\" aria-label=\"학습 주제\"><button role=\"tab\" id=\"tab0\" aria-controls=\"panel0\" aria-selected=\"true\">개념·공식<\/button><button role=\"tab\" id=\"tab1\" aria-controls=\"panel1\" aria-selected=\"false\" tabindex=\"-1\">예제 풀이<\/button><button role=\"tab\" id=\"tab2\" aria-controls=\"panel2\" aria-selected=\"false\" tabindex=\"-1\">계산 주의점<\/button><button role=\"tab\" id=\"tab3\" aria-controls=\"panel3\" aria-selected=\"false\" tabindex=\"-1\">적분-미분 관계 비교<\/button><button role=\"tab\" id=\"tab4\" aria-controls=\"panel4\" aria-selected=\"false\" tabindex=\"-1\">오답노트<\/button><\/nav><\/div>\n<main><section id=\"panel0\" role=\"tabpanel\" aria-labelledby=\"tab0\"><figure class=\"visual card\" id=\"vis1\"><svg viewBox=\"0 0 360 224\" role=\"img\" aria-labelledby=\"vt1\"><title id=\"vt1\">정적분, 어디서 시작할까?<\/title><rect width=\"360\" height=\"224\" rx=\"20\" class=\"plate\"/><text x=\"20\" y=\"29\" class=\"vtag\">VISUAL 01<\/text><text x=\"20\" y=\"58\" class=\"vtitle\">정적분, 어디서 시작할까?<\/text><rect x=\"18\" y=\"74\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"28\" y=\"99\" class=\"vl\">01 구간을 읽기<\/text><text x=\"28\" y=\"120\" class=\"vs\">아래끝 a · 위끝 b<\/text><rect x=\"187\" y=\"74\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"197\" y=\"99\" class=\"vl\">02 원시함수 구하기<\/text><text x=\"197\" y=\"120\" class=\"vs\">F′(x) = f(x)<\/text><rect x=\"18\" y=\"148\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"28\" y=\"173\" class=\"vl\">03 양끝 대입<\/text><text x=\"28\" y=\"194\" class=\"vs\">F(b)와 F(a)<\/text><rect x=\"187\" y=\"148\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"197\" y=\"173\" class=\"vl\">04 아래끝 빼기<\/text><text x=\"197\" y=\"194\" class=\"vs\">F(b) − (F(a))<\/text><\/svg><figcaption>구간을 읽고 원시함수를 구한 다음, 위끝 대입값에서 아래끝 대입값 전체를 뺍니다.<\/figcaption><\/figure><figure class=\"visual card\" id=\"vis2\"><svg viewBox=\"0 0 360 224\" role=\"img\" aria-labelledby=\"vt2\"><title id=\"vt2\">끝점은 어디에 대입할까?<\/title><rect width=\"360\" height=\"224\" rx=\"20\" class=\"plate\"/><text x=\"20\" y=\"29\" class=\"vtag\">VISUAL 02<\/text><text x=\"20\" y=\"58\" class=\"vtitle\">끝점은 어디에 대입할까?<\/text><path d=\"M38 133H321 M78 121V145 M280 121V145\" class=\"vline\"/><circle cx=\"78\" cy=\"133\" r=\"8\" class=\"dot\"/><circle cx=\"280\" cy=\"133\" r=\"8\" class=\"dot\"/><text x=\"52\" y=\"101\" class=\"vl\">아래끝 a<\/text><text x=\"251\" y=\"101\" class=\"vl\">위끝 b<\/text><text x=\"46\" y=\"176\" class=\"vl\">F(a) + C<\/text><text x=\"247\" y=\"176\" class=\"vl\">F(b) + C<\/text><text x=\"78\" y=\"205\" class=\"vs\">같은 C끼리 빼면 0<\/text><\/svg><figcaption>수직선에서 a와 b는 구간의 끝점입니다. 두 값을 각각 원시함수 F에 대입하고, 같은 적분상수 C는 뺄 때 상쇄됩니다.<\/figcaption><\/figure><article class=\"card\"><span class=\"badge\">수업 핵심<\/span><h2>정해진 구간에서 적분하기<\/h2><p>∫ₐᵇ f(x) dx에서 a는 <b>아래끝<\/b>, b는 <b>위끝<\/b>입니다. 수업에서는 정적분을 ‘정해진 구간에서 적분하는 것’으로 설명했습니다.<\/p><p class=\"muted\">이 기록은 수업에서 다룬 계산 의미를 정리한 것이며, 리만 합을 이용한 엄밀한 정의는 전사본에서 확인되지 않습니다.<\/p><div class=\"formula\">F′(x) = f(x)\n∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)<\/div><p><b>조건:<\/b> f가 [a, b]에서 연속이고 F가 f의 한 원시함수일 때입니다. a, b가 고정된 수인 정적분의 결과는 하나의 수입니다.<\/p><p>선생님은 ‘부정적분과 정적분의 관계’보다 <b>미적분의 기본정리<\/b>라는 제목으로 공식을 적고 암기하라고 강조했습니다.<\/p><\/article><article class=\"card\"><h2>왜 +C를 쓰지 않을까?<\/h2><div class=\"formula\">[F(b) + C] − [F(a) + C]\n= F(b) + C − F(a) − C\n= F(b) − F(a)<\/div><p>같은 원시함수의 C가 서로 상쇄되기 때문입니다. 부정적분의 일반형은 F(x) + C이지만, 정적분 계산용 [F(x)]ₐᵇ에는 C를 생략합니다.<\/p><\/article><article class=\"card\"><h2>적분 변수부터 확인<\/h2><p>dt이면 t에 대해 적분합니다. 다른 문자 x는 이 적분에서 상수로 취급합니다. 위끝·아래끝도 <b>t 자리에만<\/b> 대입합니다.<\/p><div class=\"formula\">∫ₐᵇ (x + t) dt\n= [xt + t²/2]ₐᵇ\n= (xb + b²/2) − (xa + a²/2)<\/div><p>상수 −3을 t로 적분하면 −3t입니다. 수업 판서에서 −3이 원식의 일부인지 별도 예시였는지는 <b>[확인 필요]<\/b>입니다.<\/p><\/article><button class=\"primary\" data-go=\"1\">예제와 연습문제 풀기 →<\/button><\/section>\n<section id=\"panel1\" role=\"tabpanel\" aria-labelledby=\"tab1\" hidden><figure class=\"visual card\" id=\"vis3\"><svg viewBox=\"0 0 360 224\" role=\"img\" aria-labelledby=\"vt3\"><title id=\"vt3\">수업 예제 · 계산 순서<\/title><rect width=\"360\" height=\"224\" rx=\"20\" class=\"plate\"/><text x=\"20\" y=\"29\" class=\"vtag\">VISUAL 03<\/text><text x=\"20\" y=\"58\" class=\"vtitle\">수업 예제 · 계산 순서<\/text><g class=\"step\" data-step=\"0\"><rect class=\"tile\" x=\"18\" y=\"72\" width=\"324\" height=\"39\" rx=\"10\"/><text class=\"vl\" x=\"30\" y=\"98\">① F(x) = x³/3 − x<\/text><\/g><g class=\"step\" data-step=\"1\"><rect class=\"tile\" x=\"18\" y=\"118\" width=\"324\" height=\"39\" rx=\"10\"/><text class=\"vl\" x=\"30\" y=\"144\">② F(3) = 6 · F(−1) = 2/3<\/text><\/g><g class=\"step\" data-step=\"2\"><rect class=\"tile\" x=\"18\" y=\"164\" width=\"324\" height=\"39\" rx=\"10\"/><text class=\"vl\" x=\"30\" y=\"190\">③ 6 − (2/3) = 16/3<\/text><\/g><\/svg><figcaption><span id=\"stepread\" aria-live=\"polite\">1단계: 원시함수를 구합니다.<\/span><\/figcaption><div class=\"actions\"><button id=\"nextstep\">다음 단계<\/button><button id=\"playstep\">순서 재생<\/button><\/div><\/figure><article class=\"card\"><span class=\"badge\">전사본 수업 예제<\/span><h2>∫₋₁³ (x² − 1) dx<\/h2><p>① 차수를 1 올리고 그 수로 나눕니다. 상수항 −1은 −x가 됩니다.<\/p><div class=\"formula\">F(x) = x³/3 − x\n∫₋₁³ (x² − 1) dx = [x³/3 − x]₋₁³<\/div><p>② 위끝 3을 먼저 대입합니다.<\/p><div class=\"formula\">F(3) = 3³/3 − 3 = 9 − 3 = 6<\/div><p>③ 아래끝 −1을 대입하고, 그 <b>전체를 괄호로 묶어 뺍니다.<\/b><\/p><div class=\"formula\">F(−1) = (−1)³/3 − (−1)\n= −1/3 + 1 = 2/3\nF(3) − F(−1)\n= (27/3 − 3) − ((−1)³/3 − (−1))\n= 6 − (−1/3 + 1)\n= 6 − 2/3 = 18/3 − 2/3 = 16/3<\/div><p class=\"muted\">부정적분 자체를 쓸 때는 ∫(x² − 1) dx = x³/3 − x + C입니다.<\/p><\/article><article class=\"card\"><h2>계산 연습 · 5문제<\/h2><p>아래 5문제는 <b>앱에서 새로 만든 복습 문제<\/b>입니다. 전사본에 누락된 교재 문제 1~4번을 복원한 것이 아닙니다.<\/p><p>각 칸에 수 또는 분수를 입력하세요. 아래끝 빼기 칸은 <b>-(2/3)<\/b>, 음수라면 <b>-(-2)<\/b>처럼 반드시 입력하세요. 소수도 가능하지만 분수를 권장합니다.<\/p><p><small>판정은 대입값과 최종값, 아래끝을 빼는 괄호 형식을 확인합니다. 원시함수 유도 과정을 자동 채점하지는 않습니다.<\/small><\/p><div id=\"progress\" class=\"badge\"><\/div><\/article><div id=\"questions\"><\/div><\/section>\n<section id=\"panel2\" role=\"tabpanel\" aria-labelledby=\"tab2\" hidden><figure class=\"visual card\" id=\"vis5\"><svg viewBox=\"0 0 360 224\" role=\"img\" aria-labelledby=\"vt5\"><title id=\"vt5\">복습 체크맵<\/title><rect width=\"360\" height=\"224\" rx=\"20\" class=\"plate\"/><text x=\"20\" y=\"29\" class=\"vtag\">VISUAL 05<\/text><text x=\"20\" y=\"58\" class=\"vtitle\">복습 체크맵<\/text><g><circle class=\"checkdot\" data-check=\"0\" cx=\"38\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"38\" y=\"126\">1<\/text><\/g><g><circle class=\"checkdot\" data-check=\"1\" cx=\"85\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"85\" y=\"126\">2<\/text><\/g><g><circle class=\"checkdot\" data-check=\"2\" cx=\"132\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"132\" y=\"126\">3<\/text><\/g><g><circle class=\"checkdot\" data-check=\"3\" cx=\"179\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"179\" y=\"126\">4<\/text><\/g><g><circle class=\"checkdot\" data-check=\"4\" cx=\"226\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"226\" y=\"126\">5<\/text><\/g><g><circle class=\"checkdot\" data-check=\"5\" cx=\"273\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"273\" y=\"126\">6<\/text><\/g><g><circle class=\"checkdot\" data-check=\"6\" cx=\"320\" cy=\"121\" r=\"15\"/><text class=\"vnum\" x=\"320\" y=\"126\">7<\/text><\/g><text x=\"20\" y=\"180\" class=\"vl\" id=\"mapcount\">0 / 7 확인<\/text><\/svg><figcaption>아래 체크리스트를 누르면 해당 번호가 채워집니다. 완료 상태는 브라우저에 저장됩니다.<\/figcaption><\/figure><article class=\"card\"><h2>‘−괄호 안 쓰면 감점’ 체크리스트<\/h2><p><b>앱의 연습 채점 규칙:<\/b> 아래끝 빼기 칸에 −(…)를 쓰지 않으면 정답 처리하지 않습니다.<\/p><p class=\"muted\">선생님은 괄호를 반드시 쓰라고 강조했습니다. 다만 실제 시험에서 ‘괄호 미사용 시 감점’한다는 명시적 채점 기준은 원문에서 확인되지 않습니다.<\/p><div id=\"checks\"><\/div><\/article><article class=\"card\"><h2>자주 틀리는 세 지점<\/h2><p><b>① 빼기는 아래끝 식 전체에<\/b><br>6 − (−1/3 + 1) = 6 + 1/3 − 1입니다. 6 + 1/3 + 1로 바꾸면 틀립니다.<\/p><p><b>② 음수의 거듭제곱과 상수항<\/b><br>(−1)³ = −1, −(−1) = +1입니다.<\/p><p><b>③ 분수는 통분해서<\/b><br>6 − 2/3 = 18/3 − 2/3 = 16/3입니다.<\/p><p>선생님 강조: <b>“쓰세요. 쓰면서 하나하나 지워가면서 계산해.”<\/b> 숫자로 답이 나오므로 객관식·서답형으로 출제하기 좋다고 설명했습니다.<\/p><\/article><article class=\"card\"><h2>시험 범위 관련 수업 안내<\/h2><p>담당 선생님이 내는 시험에서는 해당 구간에서 연속인 조건으로 문제를 주겠다고 안내했습니다. 모의고사에서는 끊어지는 상황도 있을 수 있으며, 그런 유형은 추후 설명하겠다고 했습니다. 이를 모든 시험의 일반 규칙으로 확대하지 않습니다.<\/p><\/article><\/section>\n<section id=\"panel3\" role=\"tabpanel\" aria-labelledby=\"tab3\" hidden><figure class=\"visual card\" id=\"vis4\"><svg viewBox=\"0 0 360 224\" role=\"img\" aria-labelledby=\"vt4\"><title id=\"vt4\">같은 적분, 다른 결과<\/title><rect width=\"360\" height=\"224\" rx=\"20\" class=\"plate\"/><text x=\"20\" y=\"29\" class=\"vtag\">VISUAL 04<\/text><text x=\"20\" y=\"58\" class=\"vtitle\">같은 적분, 다른 결과<\/text><rect x=\"18\" y=\"79\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"28\" y=\"104\" class=\"vl\">양끝이 고정<\/text><text x=\"28\" y=\"125\" class=\"vs\">∫ₐᵇ f(t) dt<\/text><rect x=\"187\" y=\"79\" width=\"155\" height=\"62\" rx=\"12\" class=\"tile\"/><text x=\"197\" y=\"104\" class=\"vl\">위끝이 움직임<\/text><text x=\"197\" y=\"125\" class=\"vs\">∫ₐˣ f(t) dt<\/text><path d=\"M95 143v21 m170-21v21\" class=\"vline\"/><text x=\"32\" y=\"194\" class=\"vl\">계산 → 수<\/text><text x=\"201\" y=\"194\" class=\"vl\">x로 미분 → f(x)<\/text><\/svg><figcaption>왼쪽은 정적분의 값, 오른쪽은 적분으로 만든 함수를 미분한 결과입니다.<\/figcaption><\/figure><article class=\"card\"><h2>두 관계, 무엇을 구할까?<\/h2><div class=\"grid\"><div><h3>정적분 계산<\/h3><div class=\"formula\">∫ₐᵇ f(x) dx\n= F(b) − F(a)<\/div><p>원시함수를 구해 고정된 위끝·아래끝을 대입합니다. 결과는 수입니다. 같은 C가 상쇄됩니다.<\/p><\/div><div><h3>적분한 함수를 미분<\/h3><div class=\"formula\">d/dx [∫ₐˣ f(t) dt]\n= f(x)<\/div><p>a는 상수이고 f가 해당 구간에서 연속일 때, 움직이는 위끝 x까지 적분한 함수를 x로 미분하면 f(x)가 됩니다. 결과는 함수입니다.<\/p><\/div><\/div><\/article><article class=\"card\"><h2>왜 f(t)가 f(x)가 될까?<\/h2><div class=\"formula\">∫ₐˣ f(t) dt = F(x) − F(a)\nd/dx [F(x) − F(a)]\n= F′(x) − 0 = f(x)<\/div><p>t는 적분 안에서 사용하는 변수입니다. a는 고정되어 있으므로 F(a)는 상수이고, 미분하면 0이 됩니다.<\/p><p>수업 표현: 적분한 뒤 미분하면 ‘속 알맹이’가 나오고 위끝의 x가 변수 자리에 들어갑니다. 마지막이 미분이므로 +C를 붙이지 않습니다.<\/p><p class=\"muted\">주의: 이 식은 위끝이 x인 형태입니다. 위끝이 x² 같은 함수인 경우에는 이 공식만 그대로 적용할 수 없습니다.<\/p><\/article><\/section>\n<section id=\"panel4\" role=\"tabpanel\" aria-labelledby=\"tab4\" hidden><article class=\"card\"><h2>나의 오답노트<\/h2><p>틀린 입력과 이유, 올바른 풀이를 자동으로 저장합니다. 다시 맞힌 문제도 복습 기록으로 남습니다.<\/p><p class=\"muted\">이 파일을 여는 브라우저·기기별로 저장됩니다. 파일 실행 환경이나 개인정보 보호 설정에 따라 저장이 제한될 수 있습니다. 실제 저장 실패 시 상단에 알립니다.<\/p><\/article><div id=\"notes\"><\/div><\/section><\/main><footer>1교시 미적분 · 수업 전사본 기반 / 불명확한 판서와 교재 문제는 임의 복원하지 않았습니다.<br>외부 라이브러리·네트워크 연결 없이 실행됩니다.<\/footer>\n<script>\n'use strict';\nconst KEY='calc-class1-20261117-v1';let state={wrong:[],solved:[],checks:[],dark:false};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object'){state.wrong=Array.isArray(s.wrong)?s.wrong:[];state.solved=Array.isArray(s.solved)?s.solved:[];state.checks=Array.isArray(s.checks)?s.checks:[];state.dark=s.dark===true;}}catch(e){document.getElementById('storage').textContent='저장 데이터를 읽지 못했습니다. 이번 실행에서는 학습할 수 있지만 복원은 제한될 수 있습니다.'}\nfunction save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){document.getElementById('storage').textContent='브라우저 저장 실패: 오답은 현재 실행 중에만 유지될 수 있습니다.'}}\nconst tabs=[...document.querySelectorAll('[role=tab]')];function go(i){tabs.forEach((t,n)=>{t.setAttribute('aria-selected',String(n===i));t.tabIndex=n===i?0:-1;document.getElementById('panel'+n).hidden=n!==i});if(i===4)renderNotes()}\ntabs.forEach((t,i)=>{t.onclick=()=>go(i);t.onkeydown=e=>{let n=i;if(e.key==='ArrowRight')n=(i+1)%5;else if(e.key==='ArrowLeft')n=(i+4)%5;else if(e.key==='Home')n=0;else if(e.key==='End')n=4;else return;e.preventDefault();go(n);tabs[n].focus()}});document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(Number(b.dataset.go)));\nfunction theme(){document.body.classList.toggle('dark',state.dark);const b=document.getElementById('theme');b.textContent=state.dark?'라이트모드':'다크모드';b.setAttribute('aria-pressed',String(state.dark))}theme();document.getElementById('theme').onclick=()=>{state.dark=!state.dark;theme();save()};\nconst questions=[\n{q:'∫₀² (2x + 1) dx',F:'x² + x',u:6,l:0,a:6,us:'2² + 2 = 6',ls:'0² + 0 = 0',end:'6 − (0) = 6'},\n{q:'∫₋₁² x² dx',F:'x³/3',u:8/3,l:-1/3,a:3,us:'2³/3 = 8/3',ls:'(−1)³/3 = −1/3',end:'8/3 − (−1/3) = 9/3 = 3'},\n{q:'∫₁³ (x − 2) dx',F:'x²/2 − 2x',u:-1.5,l:-1.5,a:0,us:'3²/2 − 2×3 = −3/2',ls:'1²/2 − 2×1 = −3/2',end:'−3/2 − (−3/2) = 0'},\n{q:'∫₋₂¹ (3x² − 1) dx',F:'x³ − x',u:0,l:-6,a:6,us:'1³ − 1 = 0',ls:'(−2)³ − (−2) = −8 + 2 = −6',end:'0 − (−6) = 6'},\n{q:'∫₀³ (2 + t) dt',F:'2t + t²/2',u:10.5,l:0,a:10.5,us:'2×3 + 3²/2 = 21/2',ls:'2×0 + 0²/2 = 0',end:'21/2 − (0) = 21/2'}];\nfunction norm(s){return s.replace(/[−–]/g,'-').replace(/\\s/g,'')}\nfunction number(s){s=norm(s);if(!/^[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:\\/[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+))?$/.test(s))return NaN;let p=s.split('/');return p.length===2?(Number(p[1])===0?NaN:Number(p[0])/Number(p[1])):Number(p[0])}\nfunction near(a,b){return Number.isFinite(a)&&Math.abs(a-b)<1e-8}\nfunction judge(q,u,l,a){let m=norm(l).match(/^-\\((.+)\\)$/);let errors=[];if(!near(number(u),q.u))errors.push('위끝 대입값을 확인하세요.');if(!m)errors.push('아래끝은 반드시 -(값) 형태로 입력하세요.');else if(!near(number(m[1]),q.l))errors.push('괄호 안에는 빼기 전의 아래끝 대입값을 쓰세요.');if(!near(number(a),q.a))errors.push('최종값의 부호와 분수 계산을 확인하세요.');return errors}\nfunction explain(q){return '원시함수: '+q.F+'\\n위끝: '+q.us+'\\n아래끝: '+q.ls+'\\n전체 계산: '+q.end}\nfunction progress(){document.getElementById('progress').textContent='정답 완료 '+state.solved.length+' / 5'}\nconst area=document.getElementById('questions');questions.forEach((q,i)=>{const el=document.createElement('article');el.className='card';el.innerHTML='<span class=\"badge\">복습 '+(i+1)+' / 5<\/span><h3>'+q.q+'<\/h3><details><summary>원시함수 힌트 보기<\/summary><p class=\"formula\">F = '+q.F+'<\/p><\/details><form><label for=\"u'+i+'\">① 위끝 대입값 F(b)<\/label><input id=\"u'+i+'\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"예: 8/3\" required><label for=\"l'+i+'\">② 아래끝을 빼는 식 −(F(a))<\/label><input id=\"l'+i+'\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"예: -(-1/3)\" required><label for=\"a'+i+'\">③ 최종 정적분 값<\/label><input id=\"a'+i+'\" type=\"text\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"정수 또는 분수\" required><button class=\"primary\" type=\"submit\">정답 확인 · 해설 보기<\/button><\/form><div class=\"feedback\" role=\"status\" hidden><\/div>';area.appendChild(el);el.querySelector('form').onsubmit=e=>{e.preventDefault();let u=document.getElementById('u'+i).value,l=document.getElementById('l'+i).value,a=document.getElementById('a'+i).value;const errors=judge(q,u,l,a),out=el.querySelector('.feedback');out.hidden=false;out.replaceChildren();const head=document.createElement('strong');head.className=errors.length?'bad':'good';head.textContent=errors.length?'다시 확인해요':'정답입니다!';out.appendChild(head);errors.forEach(x=>{let p=document.createElement('p');p.textContent=x;out.appendChild(p)});let exp=document.createElement('p');exp.className='formula';exp.textContent=explain(q);out.appendChild(exp);if(errors.length){state.wrong.push({id:i,u,l,a,errors,time:new Date().toLocaleString('ko-KR')});if(state.wrong.length>100)state.wrong.shift()}else if(!state.solved.includes(i))state.solved.push(i);save();progress()}});progress();\nconst checklist=['원시함수를 구할 때 차수를 1 올리고 그 수로 나누었나요?','위끝을 먼저 대입했나요?','아래끝 전체를 반드시 −( … )로 묶었나요?','음수 대입과 거듭제곱의 부호를 확인했나요?','분수를 통분하고 중간 계산을 직접 썼나요?','정적분 계산에서 +C를 생략했나요?','dt라면 t 자리에만 위끝·아래끝을 대입했나요?'];checklist.forEach((txt,i)=>{let l=document.createElement('label');l.className='check';let c=document.createElement('input');c.type='checkbox';c.checked=state.checks.includes(i);c.onchange=()=>{state.checks=state.checks.filter(n=>n!==i);if(c.checked)state.checks.push(i);save()};l.append(c,document.createTextNode(txt));document.getElementById('checks').appendChild(l)});\nfunction renderNotes(){let box=document.getElementById('notes');box.replaceChildren();if(!state.wrong.length){let p=document.createElement('p');p.className='card';p.textContent='저장된 오답이 없습니다. 예제 풀이 탭에서 연습해 보세요.';box.appendChild(p);return}state.wrong.slice().reverse().forEach(n=>{let q=questions[n.id];if(!q)return;let c=document.createElement('article');c.className='card';let h=document.createElement('h3');h.textContent=q.q+(state.solved.includes(n.id)?' · 정답 재도전 완료':' · 복습 필요');let t=document.createElement('small');t.textContent=n.time;let p=document.createElement('p');p.textContent='내 입력: 위끝 '+n.u+' / 아래끝 빼기 '+n.l+' / 최종 '+n.a;let r=document.createElement('p');r.className='bad';r.textContent=(n.errors||[]).join(' ');let d=document.createElement('details');let s=document.createElement('summary');s.textContent='올바른 풀이 보기';let x=document.createElement('p');x.className='formula';x.textContent=explain(q);d.append(s,x);let b=document.createElement('button');b.textContent='이 문제 다시 풀기';b.onclick=()=>{go(1);const input=document.getElementById('u'+n.id);input.value='';document.getElementById('l'+n.id).value='';document.getElementById('a'+n.id).value='';input.closest('article').querySelector('.feedback').hidden=true;input.scrollIntoView({behavior:'smooth',block:'center'});input.focus({preventScroll:true})};c.append(h,t,p,r,d,b);box.appendChild(c)})}\n\nlet stage=0,timer=null;\nconst stepText=['1단계: 원시함수를 구합니다.','2단계: 위끝과 아래끝을 각각 대입합니다.','3단계: 아래끝 대입값 전체를 괄호로 묶어 뺍니다.'];\nfunction paintStep(){document.querySelectorAll('[data-step]').forEach((g,i)=>g.classList.toggle('active',stage===i));document.getElementById('stepread').textContent=stepText[stage]}\nconst play=document.getElementById('playstep');\nfunction stopPlay(){if(timer!==null)clearInterval(timer);timer=null;play.textContent='순서 재생'}\nplay.onclick=()=>{if(timer!==null){stopPlay();return}stage=0;paintStep();play.textContent='재생 중지';timer=setInterval(()=>{stage++;paintStep();if(stage===2)stopPlay()},1500)};\ndocument.getElementById('nextstep').onclick=()=>{stopPlay();stage=(stage+1)%3;paintStep()};paintStep();\nfunction paintMap(){document.querySelectorAll('[data-check]').forEach((c,i)=>c.classList.toggle('done',state.checks.includes(i)));document.getElementById('mapcount').textContent=state.checks.length+' / 7 확인'}\ndocument.getElementById('checks').addEventListener('change',paintMap);paintMap();\n<\/script><\/body><\/html>"}];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>미적분Ⅰ 11월 26일(목) 7교시 · 속도 그래프와 정적분으로 위치·이동 거리 구하기 (11/26 7교시 미적분Ⅰ)</title>
+<meta name="description" content="미적분Ⅰ 11월 26일(목) 7교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← 세션 목록</a>
+  <span class="who">미적분Ⅰ · 11월 26일(목) · 7교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">미적분Ⅰ · 11월 26일(목) 7교시 · 13,190자</div>
+    <h1>속도 그래프와 정적분으로 위치·이동 거리 구하기 (11/26 7교시 미적분Ⅰ)</h1>
+    <div class="chips">
+      <span class="chip part">일부 연동</span>
+      <span class="chip">시험 12/09(수) 2교시</span>
+      <span class="chip">Ⅲ. 적분</span>
+      <span class="chip">출처 BAZE 회의록 내보내기(Markdown) — 요약 + 주요 논의 + 전체 스크립트</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="tbaze1126mat">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="t1124p7.html">← 11/24 7교시 미적분Ⅰ — 정…</a><span>다음 →</span></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    <ol class="toc"><li>속도 그래프와 정적분으로 위치·이동 거리 구하기</li><li>날짜: 2026년 11월 26일 오후 03:45</li><li>화자: Speaker 1, Speaker 2</li><li>요약</li><li>속도 부호와 이동 거리 적분</li><li>속도 그래프의 넓이로 위치와 거리 계산</li><li>수직 발사 문제와 다음 학습</li><li>Details</li></ol>
+    <p class="lead" style="margin-top:12px"># 속도 그래프와 정적분으로 위치·이동 거리 구하기
+
+- 날짜: 2026년 11월 26일 오후 03:45
+- 화자: Speaker 1, Speaker 2
+
+## 요약
+
+속도와 속력의 부호 차이를 설명하고, 속도 그래프가 시간축 아래로 내려가는 구간을 나누어 절댓값 넓이로 이동 거리를 계산하는 방법을 연습했다. 다항식 속도의 두 예제에서 이동 거리를 각각 23/3과 37로 구했다. 속도 그래프의 부호 있는 넓이로 위치를 구하는 그래프 예제에서는 위치 5와 이동 거리 10을 확인했다. 지면에서 쏘아 올린 물체의 속도식을 이용해 최고점 도달 시각이 2임을 파악했으나 높이 계산은 다음으로 미뤘고, 다음 화요일에는 수학 외 과목도 포함해 공부할 것을 가져오기로 했다.
+
+#### 속도 부호와 이동 거리 적분
+
+속도는 방향에 따라 양수와 음수가 될 수 있지만 속력은 속도의 절댓값이므로 음수가 될 수 없다는 점을 설명했다. 이동 거리는 속도 그래프와 시간축의 상대적 위치를 확인하고, 부호가 바뀌는 지점에서 구간을 나누어 각 구간의 넓이를 양수로 합산한다.
+
+#### 속도 그래프의 넓이로 위치와 거리 계산
+
+속도 그래프 아래의 정적분은 변위를 반영하므로 위치를 구할 때는 시간축 아래쪽 넓이를 음수로 계산한다. 이동 거리는 그래프 위·아래의 넓이를 모두 양수로 취해 합산하며, 직사각형과 삼각형 넓이를 활용한 예제를 풀었다.
+
+#### 수직 발사 문제와 다음 학습
+
+지면에서 출발하는 물체의 속도가 직선식으로 주어졌을 때 속도가 0이 되는 시각을 최고점 도달 시각으로 판단했다. 이 예제의 최고 높이 계산은 수업 중단으로 다음으로 미뤄졌다. 다음 화요일에는 수학에 한정하지 않고 공부할 자료를 가져오기로 했다.
+
+#### Details
+
+- **속도와 속력의 차이** (00:00:00): 속도는 양의 방향이면 양수, 음의 방향이면 음수가 될 수 있고, 속력은 속도의 절댓값이므로 항상 양수라고 설명했다. 방향이 바뀌는 운동에서는 속도 그래프가 시간축 위와 아래를 오갈 수 있으므로 그래프를 확인해야 한다.
+
+  &gt; 속력은 음수값이 있어, 없어? 없어. 절댓값이 필요 없기 때문에 항상 양수야.
+
+- **위치 변화와 이동 거리의 구별** (00:00:00): 양의 방향으로 500 m 간 뒤 300 m 되돌아오면 현재 위치는 출발점 기준 200 m 지점이지만, 이는 이동 거리와 다르다고 예를 들었다. 방향을 고려하는 위치 변화와 실제 이동한 거리의 계산을 구별해야 한다.
+
+  &gt; 그럼 난 지금 어디에 있는 거야? 200 m 지점에 있는 거지.
+
+- **속도가 p²−6p+5일 때 0부터 3까지의 이동 거리** (00:00:00, 00:02:19, 00:02:33, 00:04:20, 00:06:19): 속도식의 근이 1과 5이므로 0부터 3까지는 p=1에서 부호가 바뀐다. 따라서 0~1의 적분은 그…</p>
+    <div class="note">시험 범위: Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">02</span>출제 포인트</h2>
+    <ul class="focus"><li><b>증가·감소의 판정</b> (88쪽, ☆☆ 암기) — f′(x)&gt;0이면 [a, b]에서 증가, f′(x)&lt;0이면 감소. <u>역은 성립하지 않음</u>(반례 y=x³)</li><li><b>극값과 미분계수</b> (91쪽) — 미분가능(연속·매끄러움)이면 극값에서 f′(a)=0. 역은 성립 안 함(반례 y=|x|의 첨점)</li><li>문제 7 극값 조건 a, b 구하기 · <b>문제 8(☆ 시험)</b> 호수 수위 f(x)=0.005x³-0.1425x²+0.9x+323이 극대가 되는 시점 (93쪽)</li><li>그래프 개형 (95쪽) — 문제 2(2)(☆) f(x)=-3x⁴+8x³-6x², 탐구 문제 3</li><li><b>함수의 최대·최소</b> (96쪽, ☆☆) — [-3, 1/2]에서 f(x)=x³+3x²-2의 최댓값 2, 최솟값 -2</li><li>최대·최소의 활용 (97쪽, ☆☆·객관식 고난도) — 한 변 6cm 정사각형 네 귀퉁이를 잘라 만든 상자의 부피 최댓값 16cm³</li><li><b>방정식에의 활용</b> (100쪽, ☆☆ 시험) — x³-3x-k=0이 서로 다른 세 실근을 가지면 -2&lt;k&lt;2 · 탐구 문제 2(☆☆)</li><li>부등식에의 활용 (101쪽, ☆☆) — f(x)-g(x)≥0 꼴로 정리해 최솟값으로 판정 · 예제 3·문제 3·4</li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">03</span>학습앱</h2>
+    <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2><span class="n">04</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
+    <div class="q" data-id="calc-q1" data-a="2">
+      <div class="qt">최대·최소 · 1/5</div>
+      <div class="qq">f(x) = x³ + 3x² − 2의 [−3, 1/2]에서의 최댓값은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>−2</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>0</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>2</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>7</span></button>
+      <div class="why" hidden>f′(x) = 3x(x + 2) → x = −2에서 극대 2, x = 0에서 극소 −2. 끝값 f(−3) = −2, f(1/2) = −9/8. 후보 중 최댓값은 2다.<br><b>함정</b> 양 끝값을 빼먹거나 극솟값 −2를 최댓값으로 고르는 오류.</div>
+    </div><div class="q" data-id="calc-q2" data-a="False">
+      <div class="qt">증가·감소 · 2/5</div>
+      <div class="qq">함수 f(x) = x³은 실수 전체에서 증가하므로 모든 점에서 f′(x) &gt; 0이다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>$f&#x27;(0)=0$이다. 증가하는 함수라도 도함수가 0이 되는 점이 있을 수 있어 ‘증가 ⇒ f′ &gt; 0’은 성립하지 않는다.<br><b>함정</b> 증가·감소 판정의 역을 그대로 적용하는 대표 오류.</div>
+    </div><div class="q" data-id="calc-q3" data-a="1">
+      <div class="qt">정적분 대칭 · 3/5</div>
+      <div class="qq">∫₋₂¹ (x³ + x²) dx의 값은? (분수로)</div>
+      <div class="why" hidden>비대칭 구간이라 x³을 소거할 수 없다. [x⁴/4 + x³/3]를 대입하면 7/12 − 4/3 = −3/4이다.<br><b>함정</b> 대칭구간이 아닌데 홀수 차수를 지우는 실수. 세션에서 처음 나온 −3/2는 계산 오류였다.</div>
+    </div><div class="q" data-id="calc-q4" data-a="0">
+      <div class="qt">속도·가속도 · 4/5</div>
+      <div class="qq">v(t) = 3t² − 8t일 때 (v(3), a(3))은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>(3, 10)</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>(3, 7)</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>(4, 10)</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>(10, 3)</span></button>
+      <div class="why" hidden>v(3) = 27 − 24 = 3이고, a(t) = v′(t) = 6t − 8이므로 a(3) = 10이다.<br><b>함정</b> 가속도를 속도 식에 그대로 대입하거나, 미분 대신 적분하는 실수.</div>
+    </div><div class="q" data-id="calc-q5" data-a="False">
+      <div class="qt">극값 조건 · 5/5</div>
+      <div class="qq">f′(a) = 0이면 함수 f는 x = a에서 반드시 극값을 갖는다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>f(x) = x³은 f′(0) = 0이지만 극값이 아니다. f′의 부호가 a를 지나며 바뀌어야 극값이 된다.<br><b>함정</b> 필요조건을 충분조건으로 바꾸는 오류.</div>
+    </div>
+    <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
+  </section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">05</span>전사본 원문 <span class="chip">13,190자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 BAZE 회의록 내보내기(Markdown) — 요약 + 주요 논의 + 전체 스크립트</span></div>
+    <details class="raw"><summary>원문 펼치기 (13,190자)</summary><pre class="raw" id="rawBody"># 속도 그래프와 정적분으로 위치·이동 거리 구하기
+
+- 날짜: 2026년 11월 26일 오후 03:45
+- 화자: Speaker 1, Speaker 2
+
+## 요약
+
+속도와 속력의 부호 차이를 설명하고, 속도 그래프가 시간축 아래로 내려가는 구간을 나누어 절댓값 넓이로 이동 거리를 계산하는 방법을 연습했다. 다항식 속도의 두 예제에서 이동 거리를 각각 23/3과 37로 구했다. 속도 그래프의 부호 있는 넓이로 위치를 구하는 그래프 예제에서는 위치 5와 이동 거리 10을 확인했다. 지면에서 쏘아 올린 물체의 속도식을 이용해 최고점 도달 시각이 2임을 파악했으나 높이 계산은 다음으로 미뤘고, 다음 화요일에는 수학 외 과목도 포함해 공부할 것을 가져오기로 했다.
+
+#### 속도 부호와 이동 거리 적분
+
+속도는 방향에 따라 양수와 음수가 될 수 있지만 속력은 속도의 절댓값이므로 음수가 될 수 없다는 점을 설명했다. 이동 거리는 속도 그래프와 시간축의 상대적 위치를 확인하고, 부호가 바뀌는 지점에서 구간을 나누어 각 구간의 넓이를 양수로 합산한다.
+
+#### 속도 그래프의 넓이로 위치와 거리 계산
+
+속도 그래프 아래의 정적분은 변위를 반영하므로 위치를 구할 때는 시간축 아래쪽 넓이를 음수로 계산한다. 이동 거리는 그래프 위·아래의 넓이를 모두 양수로 취해 합산하며, 직사각형과 삼각형 넓이를 활용한 예제를 풀었다.
+
+#### 수직 발사 문제와 다음 학습
+
+지면에서 출발하는 물체의 속도가 직선식으로 주어졌을 때 속도가 0이 되는 시각을 최고점 도달 시각으로 판단했다. 이 예제의 최고 높이 계산은 수업 중단으로 다음으로 미뤄졌다. 다음 화요일에는 수학에 한정하지 않고 공부할 자료를 가져오기로 했다.
+
+#### Details
+
+- **속도와 속력의 차이** (00:00:00): 속도는 양의 방향이면 양수, 음의 방향이면 음수가 될 수 있고, 속력은 속도의 절댓값이므로 항상 양수라고 설명했다. 방향이 바뀌는 운동에서는 속도 그래프가 시간축 위와 아래를 오갈 수 있으므로 그래프를 확인해야 한다.
+
+  &gt; 속력은 음수값이 있어, 없어? 없어. 절댓값이 필요 없기 때문에 항상 양수야.
+
+- **위치 변화와 이동 거리의 구별** (00:00:00): 양의 방향으로 500 m 간 뒤 300 m 되돌아오면 현재 위치는 출발점 기준 200 m 지점이지만, 이는 이동 거리와 다르다고 예를 들었다. 방향을 고려하는 위치 변화와 실제 이동한 거리의 계산을 구별해야 한다.
+
+  &gt; 그럼 난 지금 어디에 있는 거야? 200 m 지점에 있는 거지.
+
+- **속도가 p²−6p+5일 때 0부터 3까지의 이동 거리** (00:00:00, 00:02:19, 00:02:33, 00:04:20, 00:06:19): 속도식의 근이 1과 5이므로 0부터 3까지는 p=1에서 부호가 바뀐다. 따라서 0~1의 적분은 그대로, 1~3의 적분은 부호를 바꾸어 더해야 하며, 이동 거리는 23/3이라고 결론냈다.
+
+  &gt; 그래프를 그려서 구간을 갈라야 돼.
+
+- **속도가 3t²−12인 경우 1부터 4까지의 이동 거리** (00:08:05, 00:08:23, 00:09:22, 00:09:45, 00:11:19, 00:11:23): 속도식 3t²−12는 t=2에서 0이 되므로 1~2 구간에서는 속도가 음수이고 2~4 구간에서는 양수라고 확인했다. 부호에 맞춰 적분을 나누어 계산했고, 두 구간의 이동 거리를 합한 답은 37이다.
+
+  &gt; 답은?
+
+  &gt; 37.
+
+- **속도 그래프에서 t=5의 위치** (00:11:58, 00:13:00, 00:13:28, 00:13:55, 00:14:03, 00:14:09): 원점에서 출발한 물체의 속도-시간 그래프에서 t=5까지의 위치는 그래프 아래 부호 있는 넓이의 합으로 구한다고 설명했다. 직사각형 넓이들을 더하고 시간축 아래 삼각형은 −1로 반영해 위치를 5로 계산했다.
+
+  &gt; 넓이가 뭐지? 정적분 위치.
+
+- **0부터 8까지의 이동 거리 그래프 예제** (00:14:27, 00:14:39, 00:14:46, 00:14:59, 00:15:08, 00:15:12): 같은 속도 그래프에서 0부터 8까지의 이동 거리를 구하며, 그래프의 각 넓이를 부호와 무관하게 더했다. 삼각형 넓이들을 포함해 최종 이동 거리는 10이라고 확인했다.
+
+  &gt; 다 더하면 얼마? 0에서 8까지. 다 더하면 얼마?
+
+- **지면에서 쏘아 올린 물체의 최고점 도달 시각** (00:15:24, 00:16:00, 00:16:17, 00:16:52, 00:17:05, 00:17:24, 00:17:40): 속도식이 20−10t인 상황을 그래프로 나타내면 직선이며, 최고점에서는 속도가 0이 된다고 확인했다. 20−10t=0이 되는 시각은 t=2이며, 위치 그래프는 속도 그래프와 달리 포물선 형태가 될 것이라고 설명했지만 높이 계산까지 진행하지는 않았다.
+
+  &gt; 속도가 0이어야 돼.
+
+- **최고 높이 계산의 중단** (00:17:29, 00:17:40, 00:17:44): 최고점 도달 시각을 t=2로 확인하고 높이를 구하는 과정으로 넘어가려 했지만, 진행을 멈추고 다음에 하기로 했다. 따라서 이 대화에서는 최고 높이의 수치가 산출되지 않았다.
+
+  &gt; 다음에 하자.
+
+- **다음 화요일 학습 자료 준비** (00:18:04, 00:18:11, 00:18:16, 00:18:18): 다음 화요일에는 공부할 것을 많이 가져오라고 했고, 반드시 수학일 필요는 없다고 명시했다. 학습 자료를 과목별로 섞어 가져오는 것에 동의했다.
+
+  &gt; 또 화요일 날 공부할 거 많이 갖고 와. 꼭 수학 아니어도 된다?
+
+#### Next Steps
+
+- 학습자는 다음 화요일에 수학에 한정하지 않고 공부할 자료를 가져온다.
+
+- 최고점 도달 시각이 t=2인 발사체 예제의 지면으로부터 높이 계산을 다음에 이어서 진행한다.
+
+## 스크립트
+
+- **Speaker 1** [00:00]: 양의 수, 양의 방향으로 가는 거야. 속도가 음수야, 음의 방향으로 가는 거야. 근데 속도에는 뭐가 있어? 양수도 있고 음수도 있어. 근데 여기에다 절댓값을 딱 씌우면, 속도에다가 절댓값을 딱 씌우면 뭐가 된다고? 음속력이 된다. 속력은 음수값이 있어, 없어? 없어. 절댓값이 필요 없기 때문에 항상 양수야. 항상 양수. 근데 속도는 좀 말이 어설프고 어색하지만 양수도 있고 음수도 있다는 거야. 양수, 음수 있다는 거. 알겠지? 방향 때문에 그래. 양의 방향, 음의 방향 때문에. 자, 그래서 여기. 그래기 때문에 여기 움직인 거리 구하려고 하면, 움직인 거리 구하려고 하면 만약에 내가 여기에서 출발해가지고 이렇게 이쪽 방향으로, 양의 방향으로 500 m 갔어. 근데 물건 놓고 온 게 있어가지고 다시 되돌아가. 얼마를? 300 m를. 그럼 난 지금 어디에 있는 거야? 200 m 지점에 있는 거지. 그렇지? 속도 때문에 양의 방향과 음의 방향이 있어가지고 위치가 왔다 갔다 해. 즉, x축하고 올라갔다가 내려갔다 하게 되면 여기는 양수 나오고 여기는 음수 나와서 상수가 되잖아? 그렇지 않고 똑같이 그려. 그래서 뭘 해봐야 되냐? 그래프를 그려봐야 돼. 그래프를 그려봐서 그래프 밑에 있으면 음수를 달아줘야 돼. 음수를. 그래프 위에 있으면, x축 위에 있으면 그냥 그대로 접근하는 거야. 자, 무슨 소리냐면 여기 수직선 위에 있는 점 P가 속도가 이렇게 된대. 이렇게. 그럼 어디에서 어디까지의 움직인 거리를 구하라고 했냐면 0에서 3까지의 움직인 거리를 구하라고 했어. 근데 지금까지 생각만 하게 되면 어떻게 되냐면 0부터 3까지 이렇게 접근할 거야. P 제곱 마이너스 6P 플러스 5라고 접근할 거야. 라고 생각할 거야. 라고. 그렇지? 근데 생각을 해보면, 생각을 해보면 얘 2차 함수니까 1, 5 둘 다 마이너스, 마이너스. 그렇지?
+- **Speaker 2** [02:19]: 네.
+- **Speaker 1** [02:19]: 인수분해하게 되면 x 마이너스, P 마이너스 1, P 마이너스 5 인수분해돼서 2차 함수니까 아래로 볼록하게 그래프가 그려질 거야. 그래서 이렇게 그려질 거야. 여기가 1, 여기가 5. 맞지?
+- **Speaker 2** [02:33]: 네.
+- **Speaker 1** [02:33]: 어, 여기가 P축이야. 그런데 어디에서 어디까지를 구하라고 했냐면 보세요. 어디에서 어디까지 구하라고 했어? 0에서 3까지 구하라고 했어. 그럼 0은 어디에 있냐면 여기 있거든. 0은 어디 있어? 여기 있어. 0은 여기 있어. 0. 0은 여기 있어. 0. 3은 어디에 있어? 1하고 5 가운데에 3 있겠지? 3, 여기 있겠네. 3. 여기가 0이고 여기가 3이야. 그럼 여기는 정적분하게 되면 양수값 나올 거고요. 이쪽은 정적분하게 되면 뭐 나올 거예요? 음수 나올 거예요. 그래서 어떻게 해야 돼? 구간을 갈라야 돼. 무슨 말인지 알아듣겠어? 이렇게 쓰면 안 되고, 이렇게 쓰면 안 되고 그래프를 그려서 구간을 갈라야 돼. 어디에서 어디까지? 0에서 1까지는 양수니까 그대로 접근할 거야. 어떻게? P 제곱 마이너스 6P 플러스 5DT. 자, 그다음 0의 1에서 3까지는, 1에서 3까지는 음수니까, 음수니까 마이너스를 달아야지만 넓이야. 그렇지? 근데 여기다 마이너스 달지 말고 얘를, 이 마이너스를 여기다 속에다가 딱 분배하게 되면 플러스 되면서 분배하는 게 계산하기 훨씬 더 유리해. 여기다가 마이너스 분배하게 되면 마이너스 P 제곱 플러스 6P 마이너스 5 이렇게 될 거야. DT. 마이너스를 분배해가지고 이렇게. 이해가?
+- **Speaker 2** [04:20]: 네.
+- **Speaker 1** [04:20]: 어. 여기 접근하자. 접근하게 되면 3분의 1, 13승. 3분의 1, 13승. 마이너스 2분의 1 쓰니까 3P 제곱 플러스 5T. 어디에서 어디까지? 0에서 1까지. 뭔지 계산할게. 1만 대입하면 돼. 0은 아래 끝이라서 계산 안 해도 되잖아. 3분의 1 마이너스 3 플러스 5 이렇게 되겠지. 이쪽, 양수 쪽. 이제 음수 쪽 계산할게. 음수 쪽 플러스. 이미 다 조정 다 했거든. 여기에 있던 마이너스를 여기 속으로 넣었거든. 여기 식을 조정했거든. 그 편이 훨씬 더 편해서. 어? 그래서 얘 접근하게 되면 마이너스 3분의 1, 13승 플러스 3P 제곱 마이너스 5T. 어디에서 어디까지? 1에서 3까지. 플러스. 이제 위끝 대입하자. 위끝 대입하면 마이너스 3분의 1에다가 27 곱하니까 마이너스 9. 여기다 3, 3을 곱하는 거니까 플러스 27. 3 대입하면 마이너스 15. 빼기. 1 대입하면 돼. 1 대입하면 마이너스 3분의 1 플러스 3 마이너스 5. 이렇게 돼. 이제 계산합시다. 계산하게 되면 3분의 1, 얘네 둘 더하면 플러스 2. 플러스 마이너스 9, 27, 15. 3개 한꺼번에 정수니까 계산하게 되면 얘네 둘 하게 되면 마이너스 24. 플러스 27 하니까 플러스 3. 그다음 여기 마이너스 전개하게 되면 플러스 3분의 1. 여기 마이너스 2였던 것이 마이너스 받으니까 얼마냐? 플러스 2. 이렇게 되는 거야. 맞죠?
+- **Speaker 2** [06:19]: 네.
+- **Speaker 1** [06:19]: 그럼 3분의 1이 2개 있어서 3분의 2 플러스 정수만 싹 더하니까 7 이렇게 돼. 그러면 3분의 37에 21에다가 2 더하니까 23. 이렇게 되겠지. 움직인 거리가. 위치가 아니고 움직인 거리가. 됐어요?
+- **Speaker 2** [06:45]: 네.
+- **Speaker 1** [06:47]: 넌 도형 어떻게 봐달라고 그랬지? 이렇게.
+- **Speaker 2** [06:51]: 지금 잠깐.
+- **Speaker 1** [06:56]: 너 지금 내가 준 신경원 수학 노트에다가 이따위 기술 해놨단 말이야? 너 한 장당 1점씩 깔 거야, 내가. 됐어요? 지워도 돼요?
+- **Speaker 2** [07:09]: 네.
+- **Speaker 1** [07:11]: 지워도 돼요? 네 거 도장 파가지고 광주에 있을 날. 광주에 있는 울면서 지금 호소를 하고 있단 말이야.
+- **Speaker 2** [07:23]: 너 뭐 쳐다보라는 거야?
+- **Speaker 1** [07:26]: 그렇게 징그러워, 너네한테? 야, 말이 되는 소리를 해. 너네한테 그렇게 그게 중요해?
+- **Speaker 2** [07:38]: 뭐가 중요해?
+- **Speaker 1** [07:38]: 난 누가 책을 가져갔는데.
+- **Speaker 2** [07:42]: 뭐, 노트를 빼고 놓고 왔네.
+- **Speaker 1** [07:44]: 아니야. 지가 잃어버려놓고 누가 가져가. 빨리 자기가 어디다 뒀는지도 모르고 지금.
+- **Speaker 2** [07:50]: 뭘 몰라.
+- **Speaker 1** [07:51]: 어. 놀고 있네. 자, 여기 보세요. 너희들 조심해. ○○ 조심해. ○○, 너는 오늘 노트 들고 자.
+- **Speaker 2** [08:02]: 네.
+- **Speaker 1** [08:05]: 자, 여기 점 P에서의 속도가 vt 이거야. 1에서 4까지 움직인 거리 구하래. 그럼 너희 보기에도 아, 1에서 4까지. 여기 얼마? 3T의 제곱 마이너스 12T. DT. 이렇게 하면 참 좋겠지?
+- **Speaker 2** [08:22]: 네.
+- **Speaker 1** [08:23]: 좋잖아. 이제 확인해 봐야 돼. 확인해 봐야 돼. 얘 어떻게 생겼는지 확인해 봐야 돼. 3T 제곱 마이너스 12T. 12. 어. 얘가 0되는 값 확인해 봐야 돼. 3으로 약분이 가능하네. 그래서 어떻게 하냐면 D 제곱 마이너스 4는 0이야. 그래서 T 플러스 2, T 마이너스 2는 0이라서 2차 함수가 이렇게 그려질 거야. 하나는 마이너스 2, 하나는 플러스 2. 이렇게. 근데 어디에서 어디까지 넓이를 구하라고 했어? 0에서 4. 1에서 4까지? 여기가 1이네. 여기가 1. 어디가 4야? 좀 더 멀리 있겠네. 여기가 4겠네. 여기가 1이고 여기가 4겠네. 그럼 넓이가 아무래도 여기 음수 쪽이 좀 적고, 여기 음수 쪽이 좀 적고, 그다음에 이 양수 쪽이 좀 더 많겠지. 이렇게. 무슨 말인지 알아듣겠어?
+- **Speaker 2** [09:22]: 네.
+- **Speaker 1** [09:22]: 자, 그럼 이제 좀 접근하자. 얘 이렇게 하면 안 되고 인테그랄. 어디에서 어디까지? 1에서 2까지. 얘 접근할 거야. 3T의 제곱 마이너스 12DT라고 쓰게 되면 앞에 마이너스 달아야 되니까 그 마이너스를 식에다가 넣어버릴 거야. 그래서 여기 마이너스, 여기 플러스 이렇게 바뀔 거야. 그렇지?
+- **Speaker 2** [09:45]: 네.
+- **Speaker 1** [09:45]: 나는 이게 더 편하더라고. 앞에 마이너스 있는 것보다. 그다음에 플러스. 인테그랄 어디에서 어디까지? 2에서 4까지. 3T의 제곱 마이너스 12DT. 이렇게 되겠지. 접근합시다. 접근하게 되면 3분의 내려오면서 마이너스 13승 플러스 12T. 어디에서 어디까지? 1에서 2까지. 마저 계산하자, 여기는. 위끝 2 대입하면 마이너스 8 플러스 24. 마이너스 1 대입하게 되면 마이너스 1 플러스 12. 뭐, 이거 숫자니까 그냥 계산해도 되겠네. 24 마이너스 8 계산하면 16?
+- **Speaker 2** [10:27]: 16.
+- **Speaker 1** [10:27]: 응, 16. 게다가 이거 계산하면 11이지. 11인데 빼기 11하라네. 그럼 얼마냐? 5 나오네. 5. 맞지?
+- **Speaker 2** [10:38]: 네.
+- **Speaker 1** [10:38]: 이제 이쪽 거 계산할게. 플러스. 3분의 내려오니까 어떻게 돼?
+- **Speaker 2** [10:43]: 12.
+- **Speaker 1** [10:43]: 13승 마이너스 12T. 어디에서 어디까지? 2에서 4까지. 더하기. 위끝 대입하면 4의 3승, 64. 마이너스 4 대입하면 48. 빼기. 아래 끝 대입하면 8. 마이너스 2 대입하면 24. 그래서 여기 먼저 계산하게 되면 64 마이너스 48.
+- **Speaker 2** [11:07]: 16.
+- **Speaker 1** [11:07]: 16. 플러스 16. 빼기. 여기 계산하면 마이너스.
+- **Speaker 2** [11:12]: 16.
+- **Speaker 1** [11:13]: 마이너스 16. 근데 앞에 마이너스 붙어서 플러스 16. 이렇게 되겠네. 16 더하기 16. 그렇지 않니?
+- **Speaker 2** [11:19]: 네.
+- **Speaker 1** [11:19]: 어, 16 더하기 16 얼마?
+- **Speaker 2** [11:21]: 32.
+- **Speaker 1** [11:23]: 32. 계산하면 37. 이렇게 되겠지. 답은?
+- **Speaker 2** [11:29]: 37.
+- **Speaker 1** [11:32]: 됐어요?
+- **Speaker 2** [11:33]: 네.
+- **Speaker 1** [11:33]: 나 갑자기 뭔지 몰라. 뭐가 생긴다는 줄 알아? 심리나.
+- **Speaker 2** [11:37]: 응.
+- **Speaker 1** [11:38]: 몰라? 요새 재혼왕후인가 이렇게 짤 뜨는데 진짜 여왕 같아. 너무 예뻐.
+- **Speaker 2** [11:45]: 진짜.
+- **Speaker 1** [11:47]: 심리나가 너무 예쁜 것 같아. 진짜 예쁘더라고.
+- **Speaker 2** [11:51]: 아.
+- **Speaker 1** [11:52]: 자, 다 꺼내도 돼요?
+- **Speaker 2** [11:54]: 네.
+- **Speaker 1** [11:54]: 해도 돼요?
+- **Speaker 2** [11:56]: 네.
+- **Speaker 1** [11:58]: 됐으니까 갑니다. 자. 잘 보이시죠? 보이실 거라고 생각합니다. 보이실 거라고 생각해요. 네. 자, 오른쪽 그림은 원점 출발해서 속도 vt 그래프래. 이미 그래프야. 누가? 얘가 그래프라고. P에서의 속도 vt 그래프야. 점 T에서의 점 P의 위치를 구하세요라고 되어 있어. 점 P의 위치. 이렇게 그래프를 주잖아? 그러면 넓이를 구하는 그게 P의 위치. 얘가. 점 T에서의 P의 위치. 얘가 속도, 얘가 이미 T고 얘가 vt야. 속도의 그래프야. 넓이가 뭐지? 정적분 위치. 얘를 적분하면 뭐 나와? 정적분하면 뭐 나와?
+- **Speaker 2** [13:00]: 위치.
+- **Speaker 1** [13:01]: 위치 나와. 얘를 적분하면. 적분한다는 얘기는 무슨 ○○야? 넓이 구한다는 얘기야. 근데 얘 이렇게 생긴 넓이는 직각삼각형이야 뭐야? 직각삼각형? 사각형. 그렇지? 자, 점 T에서의 5. 5가 어디야? 여기네. 여기. 여기에서의 위치 구하래. 위치. 그러면 여기 넓이, 여기 넓이가 합동이네?
+- **Speaker 2** [13:28]: 네.
+- **Speaker 1** [13:28]: 어. 2개 넓이 더하면 얼마야? 4 곱하기 3로 얼마?
+- **Speaker 2** [13:33]: 2.
+- **Speaker 1** [13:34]: 더하기. 색깔 바꿔줄게. 여기 넓이 얼마야? 여기, 여기, 여기.
+- **Speaker 2** [13:39]: 4요.
+- **Speaker 1** [13:39]: 가로가 2, 세로가 2. 얼마? 넓이?
+- **Speaker 2** [13:44]: 4.
+- **Speaker 1** [13:45]: 4. 그렇지? 또 색깔 바꿔줄게. 여기는 백한 거야. 백. 갔다가 뒤로 백한 거야. 그러니까 위치가 밑으로 가 있겠지.
+- **Speaker 2** [13:55]: 네.
+- **Speaker 1** [13:55]: 여기 넓이는 얼마야? 가로가 1, 세로가 2. 근데 삼각형이잖아. 2분의 1. 그러니까 얼마?
+- **Speaker 2** [14:03]: 1.
+- **Speaker 1** [14:03]: 마이너스. 플러스 1이냐? 마이너스 1.
+- **Speaker 2** [14:05]: 마이너스 1.
+- **Speaker 1** [14:06]: 마이너스 1. 다 더해 봐.
+- **Speaker 2** [14:09]: 5.
+- **Speaker 1** [14:10]: 5. 위치 얼마?
+- **Speaker 2** [14:11]: 5.
+- **Speaker 1** [14:13]: 5. 개꿀 아니냐?
+- **Speaker 2** [14:16]: 좋다.
+- **Speaker 1** [14:17]: 개꿀 아니냐?
+- **Speaker 2** [14:19]: 삼각형 별표가.
+- **Speaker 1** [14:27]: 별표가. 자, 그다음 2번. 0에서 8까지 움직인 거리 구하래. 0에서 8까지. 8이 어디요? 여기 있잖아, 여기.
+- **Speaker 2** [14:38]: 네.
+- **Speaker 1** [14:39]: 여기 있잖아. 그렇지? 그럼 위치. 여기 거리 구하라 했으니까 여기 넓이 얼마야? 이만큼. 얘랑 똑같지?
+- **Speaker 2** [14:46]: 네.
+- **Speaker 1** [14:46]: 그럼 여기 얼마야? 가로 곱하기 세로 나누기 2. 얼마야?
+- **Speaker 2** [14:52]: 2.
+- **Speaker 1** [14:53]: 얼마?
+- **Speaker 2** [14:54]: 2.
+- **Speaker 1** [14:57]: 가로 2.
+- **Speaker 2** [14:58]: 2요.
+- **Speaker 1** [14:58]: 세로 2.
+- **Speaker 2** [14:59]: 네.
+- **Speaker 1** [14:59]: 가로 2, 세로 2 곱하기 2분의 1 얼마? 2. 움직인 거리.
+- **Speaker 2** [15:08]: 네.
+- **Speaker 1** [15:08]: 다 더하면 얼마? 0에서 8까지. 다 더하면 얼마?
+- **Speaker 2** [15:12]: 10.
+- **Speaker 1** [15:12]: 10. 답 10. 개꿀.
+- **Speaker 2** [15:22]: 개꿀.
+- **Speaker 1** [15:24]: 하겠습니다. 어떻게 났어? 자, T점의 속도가 이거래요. 이미 줬어요. T점의 속도 vt 줬지?
+- **Speaker 2** [15:37]: 네.
+- **Speaker 1** [15:37]: 어. 근데 얘가 지면으로부터 떨어져 보이니까 이렇게 올라가겠네. 예상을 할 수 있잖아. 여기가 지면이야. 여기가 지면 x. 여기가 지면. 0인데.
+- **Speaker 2** [15:49]: 네.
+- **Speaker 1** [15:49]: 0. 0에서 출발해서 지면으로 쏘아올린 이 vt가, vt 그래프가 얘가 뭐라고? 20 마이너스 10이라고.
+- **Speaker 2** [16:00]: 네.
+- **Speaker 1** [16:00]: 얘가 vt다. 어? 그러면 얘 이렇게 안 생겼네.
+- **Speaker 2** [16:05]: 네.
+- **Speaker 1** [16:05]: 이렇게 안 생겼네.
+- **Speaker 2** [16:07]: 네.
+- **Speaker 1** [16:07]: 2차 함수 곡선 아니네. 여기 식이 2차 함수 아니니까.
+- **Speaker 2** [16:09]: 네.
+- **Speaker 1** [16:10]: 어. 뭐겠어? 직선이겠지. 직선이겠지. 얘 그림 그렸겠지?
+- **Speaker 2** [16:15]: 네.
+- **Speaker 1** [16:17]: 지워야지. 직선이겠지. 직선 그림 그릴 거야. 직선. x축, y축. 얘 직선 그려 봐. 어디야? y 좌표 얼마야?
+- **Speaker 2** [16:31]: 20.
+- **Speaker 1** [16:33]: x 좌표는 얼마일까? 2, 2겠지. 그래프가 어떻게 되겠어? 이렇게 떨어질 거야. 2그래프야, 2그래프. 그럴 때 공이 최고 높이에 도달할 때 지면으로부터 높이 그랬어. 높이. 어떻게 하면 돼?
+- **Speaker 2** [16:52]: 0일 때 속도, 시간 구하고.
+- **Speaker 1** [16:55]: 그렇지. 자, 0일 때 속도 얼마?
+- **Speaker 2** [17:02]: 속도가 0이어야 돼요.
+- **Speaker 1** [17:04]: 속도가 0이어야 돼.
+- **Speaker 2** [17:05]: 네.
+- **Speaker 1** [17:05]: 그래야 여기 나올 거 아니야. 공이 최고 높이에 도달할 때까지 시간이. 얘 2차 함수가 아니고 이렇게 나와가지고 이렇게, 이렇게 헷갈리지?
+- **Speaker 2** [17:17]: 그, 속도 그래프니까.
+- **Speaker 1** [17:19]: 속도 그래프니까 위로 올라갔다가 내려가니까 그냥 이렇게 되는구나. 여기서 끝나는구나.
+- **Speaker 2** [17:24]: 네.
+- **Speaker 1** [17:24]: 어, 위치는, 위치가 위치일 때 그래프가 이렇게 될 거구나.
+- **Speaker 2** [17:28]: 네.
+- **Speaker 1** [17:28]: 그렇지?
+- **Speaker 2** [17:29]: 네.
+- **Speaker 1** [17:29]: 여기가 얼마일 때? 2일 때. 아니, 2일 때래. 2가 아니고.
+- **Speaker 2** [17:35]: 2일 때 맞아요.
+- **Speaker 1** [17:36]: 2일 때 맞지?
+- **Speaker 2** [17:36]: 네.
+- **Speaker 1** [17:37]: 여기가 아까 y 좌표 구했으니까, x 좌표 구했으니까.
+- **Speaker 2** [17:40]: 네.
+- **Speaker 1** [17:40]: 아이씨. 다음에 하자.
+- **Speaker 2** [17:44]: 네.
+- **Speaker 1** [17:44]: 다음에 하자. 한번 하기 싫어지니까 굉장히 하기 싫어지네.
+- **Speaker 2** [17:49]: 진짜 뭔지 알아요.
+- **Speaker 1** [17:50]: 어. 밤이 급해지니까 말도 더 더듬게 되고 하기 싫어져 버리네. 그냥 멍해요.
+- **Speaker 2** [18:04]: 아이씨.
+- **Speaker 1** [18:04]: 월요일 날 들었냐?
+- **Speaker 2** [18:05]: 네.
+- **Speaker 1** [18:07]: 월요일 날 들었어.
+- **Speaker 2** [18:07]: 월요일 날 안 들었어요.
+- **Speaker 1** [18:08]: 월요일 날 두 번 들었어.
+- **Speaker 2** [18:11]: 화요일 날 두 번 들었어?
+- **Speaker 1** [18:11]: 네. 또 화요일 날 공부할 거 많이 갖고 와. 꼭 수학 아니어도 된다?
+- **Speaker 2** [18:16]: 저 섞고 가겠습니다.
+- **Speaker 1** [18:18]: 섞어.
+- **Speaker 2** [18:20]: 어, 죄송해요.</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">06</span>원본 링크</h2>
+    <div class="links"><a class="link" href="https://app.baze.co/dashboard/project/29826/40882/00188412-10c8-4ecb-91a1-39636e41f6dd" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>속도 그래프와 정적분으로 위치와 이동 거리 구하기</b><span class="sub">https://app.baze.co/dashboard/project/29826/40882/00188412-10c8-4ecb-91a1-39636e41f6dd</span></span></a><a class="link" href="https://app.baze.co/dashboard/meeting-notes/adcfb709-087b-4e34-9e14-c44eaef5c7c6" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>속도 그래프와 정적분으로 위치·이동 거리 구하기</b><span class="sub">https://app.baze.co/dashboard/meeting-notes/adcfb709-087b-4e34-9e14-c44eaef5c7c6</span></span></a></div>
+    <div class="note">근거: app.baze.co 프로젝트 11월 26일 목 (2026-12-02 확인) · reports/study-records-1019-1201.json · BAZE 회의록 adcfb709 (2026-12-02 확인) · downloads/속도 그래프와 정적분으로 위치·이동 거리 구하기.md (회의록 날짜 2026-11-26 15:45)</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <nav class="pager"><a href="t1124p7.html">← 11/24 7교시 미적분Ⅰ — 정…</a><span>다음 →</span></nav>
+  <div class="foot">
+    <b>미적분Ⅰ · 11월 26일(목) 7교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    통합 앱에서 보기: <a href="../exam2-full-1019-1201-app.html#/lecture/tbaze1126mat">2차고사 스튜디오</a> · <a href="index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>

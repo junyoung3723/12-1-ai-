@@ -1,0 +1,54 @@
+{
+ "app": {
+  "mobile": {
+   "home_overflow": 0,
+   "lecture_open": true,
+   "lecture_hash": true,
+   "back_keeps_course": true,
+   "back_scroll_restored": true,
+   "back_not_home": true,
+   "close_keeps_course": true,
+   "all_lectures_tabs_ok": true,
+   "all_lectures_tabs_bad": [],
+   "deeplink_opens": true,
+   "deeplink_close_home": true,
+   "app_form_keeps_state": true,
+   "app_form_sheet_open": true,
+   "errors": [],
+   "overflow_lecture": 0,
+   "console_ok": true
+  },
+  "desktop": {
+   "home_overflow": 0,
+   "lecture_open": true,
+   "lecture_hash": true,
+   "back_keeps_course": true,
+   "back_scroll_restored": true,
+   "back_not_home": true,
+   "close_keeps_course": true,
+   "all_lectures_tabs_ok": true,
+   "all_lectures_tabs_bad": [],
+   "deeplink_opens": true,
+   "deeplink_close_home": true,
+   "app_form_keeps_state": true,
+   "app_form_sheet_open": true,
+   "errors": [],
+   "overflow_lecture": 0,
+   "console_ok": true
+  }
+ },
+ "sessions": {
+  "count": 74,
+  "all_ok": true,
+  "bad": [],
+  "errors": [],
+  "sample_clicks": {
+   "t1117p1.html": true,
+   "tbaze1123pol.html": true,
+   "tr1130p2.html": true
+  },
+  "index_filter": true
+ },
+ "errors": [],
+ "verdict": "PASS"
+}

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>물리학Ⅰ 11월 23일(월) 2교시 · 파동의 중첩과 합성파</title>
+<meta name="description" content="물리학Ⅰ 11월 23일(월) 2교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html">← 세션 목록</a>
+  <span class="who">물리학Ⅰ · 11월 23일(월) · 2교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">물리학Ⅰ · 11월 23일(월) 2교시 · 1,195자</div>
+    <h1>파동의 중첩과 합성파</h1>
+    <div class="chips">
+      <span class="chip part">일부 연동</span>
+      <span class="chip">시험 12/07(월) 2교시</span>
+      
+      <span class="chip">출처 퍼플렉시티 전사</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="h20261123p2phys">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="h20261123p1phys.html">← 11-23 1교시 물리학Ⅰ — 입…</a><a href="tr1130p2.html">11/30 2교시 물리학Ⅰ — 광… →</a></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    
+    <p class="lead" style="margin-top:0">11월 23일 월 2교시 물리- 파동 ..아니요. 음악 전문가가. 군대를. 일단.  对。 문제가. 너무.  너 아빠 그게 이름 뭐야? 너희들 보면 이런 거 한번 해봤지만 다른 방 가면 애들이. 뭐라고 하는지. 웅성웅성거리는 소리가 들리지? 그게 뭐냐. 여러. 분들이 말하는. 파가. 이렇게 되는 거거든요. 그러면 어떻게 되냐? 자, 파가 이쪽에서 이렇게 오고 이렇게 만나. 지. 만나니까. 파의 모양. 어떻게 변하지? 잘 봐봐. 마치 하나가 된 것처럼 보이죠? 이게 합성파야. 이렇게 된 다음에. 어떻게. 돼? 그다음에. 여기 있는 파는 그대로 어떻게 돼? 이쪽으로 이렇게 지나가 버리고 그다음에. 이쪽에 있는. 파는 어떻게 돼? 그대로 이렇게. 지나가. 이렇게 된다는 걸 알 수가 있어요. 그러니까 이게 뭐냐면 자연의 현상. 현상이나 원래 인류가. 태어날 때. 태어났잖아. 그렇지? 출발했잖아. 그래가지고 똑같은 거. 무슨 말. 냐면. 그러니까 파동을 공부하면 공부할수록 인생파가 이렇게 나타나. 뭐냐면 얘가 남자. 고 얘가. 여자라고 해봐. 출입해. 사귀면 어떻게 되냐? 어? 난다 그러잖아. 어떤 티가 나냐면 남자가. 경우는. 하나 전 행동. 하고. 그렇지? 몰라? 영향받는 거야. 여자의 영향을 받는 거지. 여자도 어떻게 돼요? 어? 좀. 말투도. 이상하게 바뀌어. 그러잖아. 뭐. 사이는 뭐야? 서로 닮아가는. 거잖아. 그래가지고. 이렇게. 합성. 파가 만들어. 지는 거야. 어? 자, 이렇게 된다는 거. 자, 그러면. 자, 여기 보죠. 그래서 어떻게 되냐? 둘이 만나는데. 출입체가 일직선상에 서로 반대 방향으로 진행해. 얘는 이쪽으로 가고 그다음에 얘는 이쪽으로 가요. 여기서까지 높이가 예를 들어서 4가 되고. 높이가. 3이라고. 했다. 그러면. 여러 파동이 한 지점에서 만나면 서로 뭐야? 겹쳐져. 이 겹쳐지는 현상을 뭐라고 하냐? 파동이 뭐 한다? 중첩. 된다. 이렇게 얘기를 해. 그래서 중첩이 됐는데 이렇게. 두 파동이. 만나지. 걸 뭐라고? 중첩됐다 이렇게 돼. 그래가지고 하나의 파동이 이렇게 만들어졌지. 그리고 두 개로 보이냐? 아니요. 하나잖아. 이렇게 만들어진 파동을 뭐라고 한다? 합성파라고. 한다 이 말이야. 이렇게. 만들어지면. 여기까지. 지폭이. 4가 되고. 여기까지 3이. 되니까 여기서. 얼마 돼? 7이 된다. 이렇게. 알겠죠? 자, 혹시 책상 위에 탭이나 노트북 있으면 집어드세요. comma</p>
+    <div class="note">시험 범위: 2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">02</span>출제 포인트</h2>
+    <ul class="focus"><li><b>축전기의 활용</b> (범위 시작) — C=εS/d, Q=CV, 충전·방전. 실생활: 카메라 플래시·자동심장충격기(AED)·터치스크린</li><li><b>자성체</b> — 강자성체·상자성체·반자성체. 실생활: 변압기·MRI·하드디스크</li><li><b>전류의 자기장</b> — 직선 도선·원형 도선·솔레노이드(B∝nI)의 자기장 방향과 세기</li><li><b>전자기 유도</b> — 패러데이 법칙 V=-N·ΔΦ/Δt, 렌츠 법칙. 실생활: 무선충전·RFID·인덕션</li><li><b>에너지띠와 반도체</b> — 도체·부도체·반도체, n형(N·P·As·Sb 자유전자)·p형(Al·B·In·Ga 양공), p-n 접합 다이오드의 순방향·역방향</li><li><b>보어의 수소 원자 모형</b> — 라이먼·발머·파셴 계열, E=hf=hc/λ</li><li><b>스펙트럼</b> — 연속 스펙트럼·선 스펙트럼·흡수 스펙트럼</li><li>빛의 이중성 — 간섭(모르포나비·코팅)·영의 이중슬릿은 <b>파동</b>, 광전효과·콤프턴 효과는 <b>입자</b></li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">03</span>학습앱</h2>
+    <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2><span class="n">04</span>퀴즈 <span class="chip">물리학Ⅰ 5문항</span></h2>
+    <div class="q" data-id="phy-q1" data-a="2">
+      <div class="qt">축전기 · 1/5</div>
+      <div class="qq">평행판 축전기의 극판 간격을 2배로, 면적을 2배로 하면 전기 용량은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>4배</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>2배</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>변화 없음</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>1/2배</span></button>
+      <div class="why" hidden>C = εS/d 이므로 면적 2배는 2배, 간격 2배는 1/2배다. 두 변화가 상쇄되어 원래 값과 같다.<br><b>함정</b> 면적과 간격의 비례 방향을 하나만 적용하는 실수가 많다.</div>
+    </div><div class="q" data-id="phy-q2" data-a="True">
+      <div class="qt">전자기 유도 · 2/5</div>
+      <div class="qq">코일 가까이에서 자석을 일정한 속도로 움직이면 코일에 유도 전류가 계속 흐른다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>자석이 움직이는 동안 코일을 지나는 자기 선속이 계속 변하므로 유도 기전력이 생긴다. 자석이 멈추면 자속이 일정해져 전류가 0이 된다.<br><b>함정</b> ‘등속이면 유도 전류가 없다’고 일반화하면 틀린다. 기준은 속도가 아니라 자속의 변화다.</div>
+    </div><div class="q" data-id="phy-q3" data-a="1">
+      <div class="qt">반도체 · 3/5</div>
+      <div class="qq">규소에 3족 원소를 도핑해 만든 반도체에서 다수 전하 운반자는? (한 단어)</div>
+      <div class="why" hidden>3족 원소는 전자가 1개 부족해 양공이 생긴다. 양공이 다수 운반자인 p형 반도체다.<br><b>함정</b> p형을 ‘양전하로 대전된 반도체’로 쓰면 안 된다. 전기적으로는 중성이다.</div>
+    </div><div class="q" data-id="phy-q4" data-a="2">
+      <div class="qt">특수 상대성 · 4/5</div>
+      <div class="qq">v = 0.6c로 움직이는 우주선에서 10초(고유 시간)가 흐를 때, 지면에서 잰 시간은? (γ = 1.25)</div><button class="opt" data-opt="0"><span class="oi">①</span><span>8초</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>10초</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>12.5초</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>25초</span></button>
+      <div class="why" hidden>Δt = γΔt₀ = 1.25 × 10 = 12.5초다. 고유 시간은 같은 장소에서 일어난 두 사건을 잰 우주선의 시간으로 가장 짧다.<br><b>함정</b> γ를 나누면 8초가 되는데, 시간은 ‘늘어난다’는 방향을 기억해야 한다. 길이가 줄어드는 것과 반대다.</div>
+    </div><div class="q" data-id="phy-q5" data-a="False">
+      <div class="qt">빛의 이중성 · 5/5</div>
+      <div class="qq">진동수가 한계 진동수보다 작아도 빛의 세기를 크게 하면 광전자가 방출된다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>광전효과는 진동수가 한계 진동수 f₀보다 클 때만 일어난다. 세기를 높이면 전자의 개수만 늘어날 뿐, 문턱을 넘지 못하면 방출되지 않는다.<br><b>함정</b> ‘밝으면 더 강한 빛’이라는 일상 언어에 끌려 세기와 진동수를 바꾸는 오류.</div>
+    </div>
+    <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
+  </section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">05</span>전사본 원문 <span class="chip">1,195자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
+    <details class="raw"><summary>원문 펼치기 (1,195자)</summary><pre class="raw" id="rawBody">11월 23일 월 2교시 물리- 파동 ..아니요. 음악 전문가가. 군대를. 일단.  对。 문제가. 너무.  너 아빠 그게 이름 뭐야? 너희들 보면 이런 거 한번 해봤지만 다른 방 가면 애들이. 뭐라고 하는지. 웅성웅성거리는 소리가 들리지? 그게 뭐냐. 여러. 분들이 말하는. 파가. 이렇게 되는 거거든요. 그러면 어떻게 되냐? 자, 파가 이쪽에서 이렇게 오고 이렇게 만나. 지. 만나니까. 파의 모양. 어떻게 변하지? 잘 봐봐. 마치 하나가 된 것처럼 보이죠? 이게 합성파야. 이렇게 된 다음에. 어떻게. 돼? 그다음에. 여기 있는 파는 그대로 어떻게 돼? 이쪽으로 이렇게 지나가 버리고 그다음에. 이쪽에 있는. 파는 어떻게 돼? 그대로 이렇게. 지나가. 이렇게 된다는 걸 알 수가 있어요. 그러니까 이게 뭐냐면 자연의 현상. 현상이나 원래 인류가. 태어날 때. 태어났잖아. 그렇지? 출발했잖아. 그래가지고 똑같은 거. 무슨 말. 냐면. 그러니까 파동을 공부하면 공부할수록 인생파가 이렇게 나타나. 뭐냐면 얘가 남자. 고 얘가. 여자라고 해봐. 출입해. 사귀면 어떻게 되냐? 어? 난다 그러잖아. 어떤 티가 나냐면 남자가. 경우는. 하나 전 행동. 하고. 그렇지? 몰라? 영향받는 거야. 여자의 영향을 받는 거지. 여자도 어떻게 돼요? 어? 좀. 말투도. 이상하게 바뀌어. 그러잖아. 뭐. 사이는 뭐야? 서로 닮아가는. 거잖아. 그래가지고. 이렇게. 합성. 파가 만들어. 지는 거야. 어? 자, 이렇게 된다는 거. 자, 그러면. 자, 여기 보죠. 그래서 어떻게 되냐? 둘이 만나는데. 출입체가 일직선상에 서로 반대 방향으로 진행해. 얘는 이쪽으로 가고 그다음에 얘는 이쪽으로 가요. 여기서까지 높이가 예를 들어서 4가 되고. 높이가. 3이라고. 했다. 그러면. 여러 파동이 한 지점에서 만나면 서로 뭐야? 겹쳐져. 이 겹쳐지는 현상을 뭐라고 하냐? 파동이 뭐 한다? 중첩. 된다. 이렇게 얘기를 해. 그래서 중첩이 됐는데 이렇게. 두 파동이. 만나지. 걸 뭐라고? 중첩됐다 이렇게 돼. 그래가지고 하나의 파동이 이렇게 만들어졌지. 그리고 두 개로 보이냐? 아니요. 하나잖아. 이렇게 만들어진 파동을 뭐라고 한다? 합성파라고. 한다 이 말이야. 이렇게. 만들어지면. 여기까지. 지폭이. 4가 되고. 여기까지 3이. 되니까 여기서. 얼마 돼? 7이 된다. 이렇게. 알겠죠? 자, 혹시 책상 위에 탭이나 노트북 있으면 집어드세요. comma</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">06</span>원본 링크</h2>
+    <div class="links"><a class="link" href="https://www.perplexity.ai/search/1921d565-9280-4701-a5b2-d817b2b5dbe5" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>파동의 중첩과 합성파</b><span class="sub">https://www.perplexity.ai/search/1921d565-9280-4701-a5b2-d817b2b5dbe5</span></span></a><a class="link" href="https://www.perplexity.ai/session/a2d2c8e6-c63c-4188-b8d0-a0a35865792e" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/23 2교시 물리학Ⅰ — 파동의 중첩과 합성파</b><span class="sub">https://www.perplexity.ai/session/a2d2c8e6-c63c-4188-b8d0-a0a35865792e</span></span></a></div>
+    <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <nav class="pager"><a href="h20261123p1phys.html">← 11-23 1교시 물리학Ⅰ — 입…</a><a href="tr1130p2.html">11/30 2교시 물리학Ⅰ — 광… →</a></nav>
+  <div class="foot">
+    <b>물리학Ⅰ · 11월 23일(월) 2교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    통합 앱에서 보기: <a href="../exam2-full-1019-1201-app.html#/lecture/h20261123p2phys">2차고사 스튜디오</a> · <a href="index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>

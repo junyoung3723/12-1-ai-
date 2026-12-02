@@ -29,6 +29,11 @@
     theme: store.get('theme', 'light'),
     tab: 'sum',
     sheet: null,
+    base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
+    baseY: 0,          // 플레이어를 열 때의 스크롤 위치 (닫으면 그 자리로)
+    restore: null,     // 뒤로가기로 돌아올 때 복원할 {hash, y}
+    pushed: false,     // 플레이어 해시를 history에 직접 쌓았는지
+    downSheet: false,  // 배경(백드롭)에서 시작된 탭인지 — 실수 탭으로 닫히지 않게
   };
   const saveRead = () => store.set('read', Array.from(state.read));
   const saveMark = () => store.set('mark', Array.from(state.mark));
@@ -79,7 +84,9 @@
   const APP_BY = {};                  // "date|period" -> apps
   RAW.apps.forEach(a => { const k = a.date + '|' + a.period; (APP_BY[k] = APP_BY[k] || []).push(a); });
   const appsFor = (lec) => {
-    const exact = (APP_BY[lec.date + '|' + lec.period] || []).filter(a => a.subject === lec.subject || true);
+    const exact = (APP_BY[lec.date + '|' + lec.period] || []);
+    const same = exact.filter(a => a.subject === lec.subject);   // 같은 과목 우선(다른 반 앱이 섞이지 않게)
+    if (same.length) return same;
     if (exact.length) return exact;
     return RAW.apps.filter(a => a.subject === lec.subject && a.date === lec.date);
   };
@@ -173,7 +180,7 @@
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
       <div><b>2차고사 스튜디오 v6</b> · 태인고 2학년 2반 · 2026-12-02<br>
-      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결</div>
+      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · 세션별 HTML ${ALL_LEC.length}개</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
     </div></div></footer>`;
   }
@@ -597,6 +604,7 @@
 
   /* ---------------------------------- player ---------------------------------- */
   let PL = null;
+  const tabScroll = {};               // "강의ID|탭" -> 스크롤 위치 (탭을 오가도 처음으로 돌아가지 않게)
   function playerSheet(id) {
     const l = T[id]; if (!l) return '';
     PL = l;
@@ -668,7 +676,7 @@
       const apps = appsFor(l);
       if (!apps.length) return `<div class="empty">이 회차에 연결된 학습앱이 없습니다. 전사본·퀴즈로 공부할 수 있습니다.</div>`;
       return `<div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
-        <div class="app-frame" id="appHost">${apps[0] ? `<iframe title="학습앱" srcdoc="${esc(apps[0].html)}"></iframe>` : ''}</div>
+        <div class="app-frame" id="appHost">${apps[0] ? appFrame(apps[0].html, apps[0].name) : ''}</div>
         <div class="note" style="margin-top:10px">학습앱은 원본 HTML을 그대로 실행합니다. 버튼을 누르면 다른 앱으로 바뀝니다.</div>`;
     }
     if (tab === 'quiz') {
@@ -691,7 +699,7 @@
         ${s.evidence ? `<div class="small muted" style="margin-top:12px">근거: ${s.evidence.map(esc).join(' · ')}</div>` : ''}
       </div>
       <div class="pl-card"><h4>원본을 여는 방법</h4>
-        <div class="focus-list"><div class="fi">링크는 <b>a37233095@gmail.com</b> 계정으로 로그인해야 열립니다.</div>
+        <div class="focus-list"><div class="fi">링크는 <b>구글 계정</b>으로 로그인해야 열립니다.</div>
         <div class="fi">퍼플렉시티는 세션 단위, 베이즈는 프로젝트 &gt; 워크스페이스 &gt; 세션 단위 주소입니다.</div>
         <div class="fi">세션이 만료되면 서비스에서 다시 로그인하면 같은 주소로 열립니다.</div></div></div>`;
     }
@@ -947,7 +955,7 @@
             <div class="fi">퍼플렉시티·베이즈 모두 연결 <b>${sessStats.ok}</b>강의</div>
             <div class="fi">한쪽만 연결 <b>${sessStats.part}</b>강의</div>
             <div class="fi">세션 링크 미확보(원문만) <b>${sessStats.none}</b>강의</div>
-            <div class="fi">링크는 a37233095@gmail.com 로그인에서만 열립니다.</div>
+            <div class="fi">링크는 구글 계정 로그인에서만 열립니다.</div>
           </div></div>
           <div class="pl-card"><h4>검증</h4><div class="focus-list">
             <div class="fi">콘솔 오류 <b>${V.consoleErrors != null ? V.consoleErrors : '측정 전'}</b></div>
@@ -956,6 +964,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>세션별 단일 HTML</h4><div class="focus-list">
+          <div class="fi">회차 하나 = HTML 파일 하나 <b>${ALL_LEC.length}개</b> — 저장소 <code>artifacts/exam2-sessions/</code> (<code>index.html</code>이 목록).</div>
+          <div class="fi">세션 파일에는 해시 라우터가 없어 버튼을 눌러도 첫 화면으로 돌아가지 않습니다. 휴대폰에서 파일을 그대로 열어도 됩니다.</div>
+          <div class="fi">통합 앱에서 주소로 바로 열기: <code>#/lecture/&lt;회차ID&gt;</code></div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
           <div class="fi">응시 6과목만 — 지구과학·법과 사회는 비응시(옆반 기록은 지우지 않고 제외).</div>
           <div class="fi">공식 2차고사 범위 유지(12/07~12/09).</div>
@@ -967,6 +980,18 @@
   }
 
   /* ---------------------------------- sheet control ---------------------------------- */
+  // 내장 학습앱: 폼 submit·상위 프레임 이동으로 앱이 처음 화면으로 되돌아가는 것을 막는다.
+  const APP_GUARD = '<script>(function(){try{'
+    + 'document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);'
+    + 'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
+    + 'if(a&&/^#/.test(a.getAttribute("href")||"")){/* 같은 문서 안 이동은 그대로 */}},false);'
+    + '}catch(err){}})();<\/script>';
+  function appFrame(html, title) {
+    let h = String(html || '');
+    if (/<head[^>]*>/i.test(h)) h = h.replace(/<head[^>]*>/i, m => m + APP_GUARD);
+    else h = APP_GUARD + h;
+    return `<iframe title="${esc(title || '학습앱')}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="${esc(h)}"></iframe>`;
+  }
   function openSheet(html) {
     closeSheet();
     const host = document.createElement('div');
@@ -985,9 +1010,7 @@
   }
 
   /* ---------------------------------- render ---------------------------------- */
-  function route() {
-    const h = location.hash || '#/';
-    closeSheet();
+  function renderBase(h, keepY) {
     const app = $('#app');
     let m;
     if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
@@ -998,7 +1021,50 @@
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
     else app.innerHTML = homeView();
-    window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+  }
+
+  function route() {
+    const h = location.hash || '#/';
+    const lm = h.match(/^#\/lecture\/(.+)$/);
+    if (lm) {
+      // 강의 플레이어 해시 — 새로고침·뒤로·앞으로·딥링크에서도 홈으로 튕기지 않고 그 강의를 연다.
+      const id = decodeURIComponent(lm[1]);
+      state.pushed = !!(history.state && history.state.lec);
+      if (!state.base) state.base = '#/';
+      renderBase(state.base, true);
+      if (T[id]) { state.tab = 'sum'; openSheet(playerSheet(id)); }
+      return;
+    }
+    closeSheet();
+    state.base = h;
+    const rs = state.restore && state.restore.hash === h ? state.restore : null;
+    renderBase(h, !!rs);
+    if (rs) { window.scrollTo(0, rs.y || 0); window.setTimeout(() => window.scrollTo(0, rs.y || 0), 60); }
+    state.restore = null;
+  }
+
+  // 강의 열기/닫기 — history에 한 칸을 쌓아 '뒤로'가 목록으로 돌아가고, 닫으면 원래 스크롤로 복귀한다.
+  function openLecture(id) {
+    if (!T[id]) return;
+    const h = location.hash || '';
+    if (!h.startsWith('#/lecture/')) { state.base = h || '#/'; state.baseY = window.scrollY; }
+    state.restore = { hash: state.base || '#/', y: state.baseY || 0 };
+    state.tab = 'sum';
+    openSheet(playerSheet(id));
+    try { history.pushState({ lec: id }, '', '#/lecture/' + id); state.pushed = true; } catch (e) { }
+  }
+
+  function closeLecture() {
+    if ((location.hash || '').startsWith('#/lecture/')) {
+      state.restore = { hash: state.base || '#/', y: state.baseY || 0 };
+      closeSheet();
+      if (state.pushed) { try { history.back(); return; } catch (e) { } }
+      try { history.replaceState(null, '', state.base || '#/'); } catch (e) { }
+      route();
+      return;
+    }
+    closeSheet();
   }
 
   /* ---------------------------------- events ---------------------------------- */
@@ -1012,17 +1078,11 @@
       store.set('theme', state.theme);
       route(); return;
     }
-    if (closest('[data-close]')) { closeSheet(); if (location.hash.startsWith('#/lecture/')) history.replaceState(null, '', '#/courses'); return; }
-    if (t.classList.contains('sheet')) { closeSheet(); return; }
+    if (closest('[data-close]')) { closeLecture(); return; }
+    if (t.classList.contains('sheet')) { if (state.downSheet) closeLecture(); return; }
 
     const lec = closest('[data-lect]');
-    if (lec) {
-      const id = lec.getAttribute('data-lect');
-      state.tab = 'sum';
-      openSheet(playerSheet(id));
-      history.replaceState(null, '', '#/lecture/' + id);
-      return;
-    }
+    if (lec) { openLecture(lec.getAttribute('data-lect')); return; }
     const art = closest('[data-art]');
     if (art) {
       const a = ARTICLES.find(x => x.key === art.getAttribute('data-art'));
@@ -1031,9 +1091,11 @@
     }
     const tab = closest('[data-tab]');
     if (tab && PL) {
+      const bd = $('#plBody'); if (bd) tabScroll[PL.id + '|' + state.tab] = bd.scrollTop;
       state.tab = tab.getAttribute('data-tab');
       $$('.tab').forEach(x => x.classList.toggle('on', x === tab));
       $('#plBody').innerHTML = playerBody(PL, state.tab);
+      $('#plBody').scrollTop = tabScroll[PL.id + '|' + state.tab] || 0;
       timerPaint(); return;
     }
     const tool = closest('[data-tool]');
@@ -1097,7 +1159,7 @@
     if (appBtn) {
       const aid = appBtn.getAttribute('data-app');
       const a = RAW.apps.find(x => x.id === aid); const host = $('#appHost');
-      if (a && host) host.innerHTML = `<iframe title="학습앱" srcdoc="${esc(a.html)}"></iframe>`;
+      if (a && host) host.innerHTML = appFrame(a.html, a.name);
       $$('[data-app]').forEach(b => b.classList.toggle('btn-pri', b === appBtn));
       return;
     }
@@ -1186,14 +1248,19 @@
     const b = e.target.closest('[data-search-go]'); if (!b) return;
     const go = b.getAttribute('data-search-go'), v = b.getAttribute('data-search-v');
     if (go === 'art') { const a = ARTICLES.find(x => x.key === v); if (a) openSheet(articleSheet(a)); }
-    else if (go === 'lec') { state.tab = 'sum'; openSheet(playerSheet(v)); }
+    else if (go === 'lec') { openLecture(v); }
     else if (go === 'card') { const s = v.split('|')[0]; flashState.subj = s; openSheet(toolSheet('flash', { subj: s })); }
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeSheet();
+    if (e.key === 'Escape') closeLecture();
   });
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);
+  // 배경(백드롭) 탭으로 닫기: 백드롭에서 '시작된' 탭만 닫는다(버튼을 누르려다 스친 탭으로 닫히지 않게)
+  document.addEventListener('pointerdown', (e) => {
+    state.downSheet = !!(e.target && e.target.classList && e.target.classList.contains('sheet'));
+  }, true);
 
   function findQuiz(id) {
     for (const s of ORDER) { const q = ((PRO_SUB[s] || {}).quiz || []).find(x => x.id === id); if (q) return q; }
@@ -1203,9 +1270,7 @@
   /* ---------------------------------- boot ---------------------------------- */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.addEventListener('DOMContentLoaded', () => {
+    // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
     route();
-    // 받아쓰기 오타 보정: 해시 직접 진입(#/lecture/id) 지원
-    const m = location.hash.match(/^#\/lecture\/(.+)$/);
-    if (m && T[m[1]]) { state.tab = 'sum'; openSheet(playerSheet(m[1])); }
   });
 })();
