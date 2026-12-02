@@ -13,7 +13,7 @@ html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--
 html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
 a{color:inherit}
 .top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
@@ -24,7 +24,7 @@ a{color:inherit}
 .kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
 h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
-.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:nowrap}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
 .chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
 .chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
 .chip.miss{background:var(--surface2);color:var(--muted)}
@@ -156,7 +156,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <h2><span class="n">06</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/91237ba9-35c4-4705-b64a-ed1dce120216" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>물리 2교시 문제 풀이</b><span class="sub">https://www.perplexity.ai/search/91237ba9-35c4-4705-b64a-ed1dce120216</span></span></a><a class="link" href="https://www.perplexity.ai/session/91237ba9-35c4-4705-b64a-ed1dce120216" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/09 2교시 물리학Ⅰ — 반도체 pn접합·다이오드·정류</b><span class="sub">https://www.perplexity.ai/session/91237ba9-35c4-4705-b64a-ed1dce120216</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
-    <div class="note">퍼플렉시티·베이즈 링크는 a37233095@gmail.com 계정으로 로그인해야 열립니다.</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1109p1.html">← 11/09 1교시 물리학Ⅰ — 빛…</a><a href="h20261109p4phys.html">PN 접합 다이오드 원리 →</a></nav>

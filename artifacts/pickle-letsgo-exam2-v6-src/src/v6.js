@@ -699,7 +699,7 @@
         ${s.evidence ? `<div class="small muted" style="margin-top:12px">근거: ${s.evidence.map(esc).join(' · ')}</div>` : ''}
       </div>
       <div class="pl-card"><h4>원본을 여는 방법</h4>
-        <div class="focus-list"><div class="fi">링크는 <b>a37233095@gmail.com</b> 계정으로 로그인해야 열립니다.</div>
+        <div class="focus-list"><div class="fi">링크는 <b>구글 계정</b>으로 로그인해야 열립니다.</div>
         <div class="fi">퍼플렉시티는 세션 단위, 베이즈는 프로젝트 &gt; 워크스페이스 &gt; 세션 단위 주소입니다.</div>
         <div class="fi">세션이 만료되면 서비스에서 다시 로그인하면 같은 주소로 열립니다.</div></div></div>`;
     }
@@ -955,7 +955,7 @@
             <div class="fi">퍼플렉시티·베이즈 모두 연결 <b>${sessStats.ok}</b>강의</div>
             <div class="fi">한쪽만 연결 <b>${sessStats.part}</b>강의</div>
             <div class="fi">세션 링크 미확보(원문만) <b>${sessStats.none}</b>강의</div>
-            <div class="fi">링크는 a37233095@gmail.com 로그인에서만 열립니다.</div>
+            <div class="fi">링크는 구글 계정 로그인에서만 열립니다.</div>
           </div></div>
           <div class="pl-card"><h4>검증</h4><div class="focus-list">
             <div class="fi">콘솔 오류 <b>${V.consoleErrors != null ? V.consoleErrors : '측정 전'}</b></div>

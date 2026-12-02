@@ -5,7 +5,7 @@
    "sessions": "transcriptId -> { perplexity:[{url,label,title?}], baze:[{url,label,title?}], status:'linked'|'partial'|'missing', evidence:[파일 경로], note }",
    "status": "linked = 퍼플렉시티+베이즈 원본이 모두 있음(앱 배지 '원본 연동') · partial = 한쪽만(앱 배지 '일부 연동') · missing = 원본 세션 링크 없음(본문만 제공)"
   },
-  "note": "퍼플렉시티는 www.perplexity.ai/session/<uuid>, 베이즈는 app.baze.co/dashboard/project/<project>/<workspace>/<uuid> 형식입니다. 링크는 로그인 계정에서만 열립니다(a37233095@gmail.com).",
+  "note": "퍼플렉시티는 www.perplexity.ai/session/<uuid>, 베이즈는 app.baze.co/dashboard/project/<project>/<workspace>/<uuid> 형식입니다. 링크는 로그인 계정에서만 열립니다(구글 계정).",
   "baze_pass_2026_12_02": {
    "source": "reports/study-records-1019-1201.json (BAZE 회의록 26건)",
    "applied": [
