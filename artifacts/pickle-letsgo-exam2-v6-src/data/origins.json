@@ -1059,19 +1059,31 @@
    ]
   },
   "tr1117p3c": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "linked",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/e936fa4d-0cd2-4bd0-8b7d-e8cc93bc0f57",
+     "label": "퍼플리시티 세션",
+     "title": "11/17 3교시 수학(1반) 첫 질문"
+    }
+   ],
    "baze": [],
-   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "note": "첫 질문이 곧 수업 전사본 — 세션 Markdown 내보내기에서 확인(2026-12-02)",
    "evidence": [
     "base.json 수업 기록"
    ]
   },
   "tr1117p5": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "linked",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/04264268-b37a-431d-889d-7af01f94ba64",
+     "label": "퍼플리시티 세션",
+     "title": "11/17 5교시 생과(1반) 첫 질문"
+    }
+   ],
    "baze": [],
-   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "note": "첫 질문이 곧 수업 전사본 — 세션 Markdown 내보내기에서 확인(2026-12-02)",
    "evidence": [
     "base.json 수업 기록"
    ]
