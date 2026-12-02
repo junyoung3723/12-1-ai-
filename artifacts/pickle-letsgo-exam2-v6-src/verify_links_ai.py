@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""세션 링크 · AI 해설 검증 — Playwright Chromium (390×844 · 1280×800)
+"""[구버전 — 2026-12-03부로 쓰지 않음] 세션 링크 · AI 해설 검증 (미러 주소 시절)
+2026-12-03 이후 웹 링크는 deed.page 딥링크로 바뀌었습니다. tools_verify_deed_links_1203.py 를 쓰세요.
+
+세션 링크 · AI 해설 검증 — Playwright Chromium (390×844 · 1280×800)
 
 확인:
  - 통합 앱: 콘솔/페이지 오류 0, 가로 넘침 0, AI 해설 탭 74개 회차, 웹 링크 탭, #/links 74행

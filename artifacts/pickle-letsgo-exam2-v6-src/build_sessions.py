@@ -22,9 +22,10 @@ SHORT = {'독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영�
 C = {'독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c'}
 WD = ['월', '화', '수', '목', '금', '토', '일']
 AI_MARK = ' <em class="ai">AI</em>'
-MIRROR = 'https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/'
-CANON = 'https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/'
-PROXY = 'https://htmlpreview.github.io/?https://raw.githubusercontent.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/'
+# 회차 웹 주소 — 배포본(deed.page) 앱의 플레이어 딥링크. 경고·광고 화면 없이 바로 열린다.
+SITE = 'https://exam2-1019-1201.deed.page/'
+sess_url = lambda i: SITE + '#/lecture/' + quote(str(i), safe='')
+ai_url = lambda i: sess_url(i) + '/ai'
 
 esc = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 nf = lambda n: format(int(n or 0), ',')
@@ -271,26 +272,18 @@ def _ai_section(n):
 
 
 def _web_section(t):
-    mid = quote(str(t['id']), safe='')
-    m = MIRROR + mid + '.html'
-    c = CANON + mid + '.html'
-    x = PROXY + mid + '.html'
+    m = sess_url(t['id'])
+    a = ai_url(t['id'])
     return f"""
   <section class="card" id="web">
     <h2><span class="n">08</span>이 수업의 웹 주소</h2>
-    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곧 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
-    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · 첫 방문에 안내 한 번</span></div>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 앱의 플레이어와 같고, 링크는 <b>AI 해설</b> 탭부터 보여 줍니다.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">경고창 없음 · 바로 열림</span></div>
       <code>{esc(m)}</code>
-      <div class="row" style="margin-top:10px"><a class="btn pri" href="{esc(m)}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="{esc(m)}" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
+      <a class="btn" href="{esc(m)}/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ↗</a>
       <button class="btn" data-copyurl="{esc(m)}">주소 복사</button></div></div>
-    <div class="urlbox"><div class="ub-t"><b>대체 주소</b><span class="chip">미러가 옛 사본을 보여 줄 때</span></div>
-      <code>{esc(x)}</code>
-      <div class="row" style="margin-top:10px"><a class="btn" href="{esc(x)}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
-      <button class="btn" data-copyurl="{esc(x)}">주소 복사</button></div></div>
-    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
-      <code>{esc(c)}</code>
-      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="{esc(c)}">주소 복사</button></div></div>
-    <div class="note">첫 칸 미러는 처음 열 때 <b>‘Open the page’</b> 안내가 한 번 뜰 수 있고, 방금 고친 내용은 반영이 늦을 수 있습니다. 그럴 때는 <b>대체 주소</b>를 쓰세요. 전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
+    <div class="note">주소 형식: <code>{esc(SITE)}#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. 이 페이지 파일은 피클 앱의 ‘세션 76회차’ 미니앱에도 들어 있어 인터넷 없이도 읽을 수 있습니다. 76개 주소 전체는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>"""
 
 
@@ -370,8 +363,8 @@ def page(t, ctx, prev, nxt):
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
   </section>"""
 
-    prev_html = f'<a href="{prev["id"]}.html">← {esc(short(prev["title"]))}</a>' if prev else '<span>← 이전</span>'
-    nxt_html = f'<a href="{nxt["id"]}.html">{esc(short(nxt["title"]))} →</a>' if nxt else '<span>다음 →</span>'
+    prev_html = f'<a href="./{prev["id"]}.html">← {esc(short(prev["title"]))}</a>' if prev else '<span>← 이전</span>'
+    nxt_html = f'<a href="./{nxt["id"]}.html">{esc(short(nxt["title"]))} →</a>' if nxt else '<span>다음 →</span>'
 
     return f"""<!DOCTYPE html>
 <html lang="ko" data-theme="light">
@@ -385,7 +378,7 @@ def page(t, ctx, prev, nxt):
 </head>
 <body>
 <div class="top">
-  <a class="back" href="index.html">← 세션 목록</a>
+  <a class="back" href="./index.html">← 세션 목록</a>
   <span class="who">{esc(subj)} · {esc(dlabel(t['date']))} · {t['period']}교시</span>
   <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
 </div>
@@ -438,7 +431,7 @@ def page(t, ctx, prev, nxt):
   <nav class="pager">{prev_html}{nxt_html}</nav>
   <div class="foot">
     <b>{esc(subj)} · {esc(dlabel(t['date']))} {t['period']}교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
-    통합 앱에서 보기: <a href="../exam2-full-1019-1201-app.html#/lecture/{esc(t['id'])}">2차고사 스튜디오</a> · <a href="index.html">세션 목록</a>
+    웹에서 이 회차 열기: <a href="{esc(sess_url(t['id']))}" target="_blank" rel="noopener noreferrer">2차고사 스튜디오</a> · <a href="./index.html">세션 목록</a>
   </div>
 </div>
 <script>window.__APPS__={apps_json};</script>
@@ -472,7 +465,7 @@ def index_page(lecs, ctx):
             continue
         meta = ctx['base'].get('subjects', {}).get(s, {})
         items = ''.join(
-            f'<a class="row" href="{esc(t["id"])}.html" data-s="{esc(s)}" data-q="{esc((t.get("title", "") + " " + t["date"] + " " + str(t["period"])).lower())}">'
+            f'<a class="row" href="./{esc(t["id"])}.html" data-s="{esc(s)}" data-q="{esc((t.get("title", "") + " " + t["date"] + " " + str(t["period"])).lower())}">'
             f'<span class="d">{esc(t["date"][5:].replace("-", "."))}</span>'
             f'<span class="p">{t["period"]}교시</span>'
             f'<span class="t">{esc(t.get("title"))}{AI_MARK if ctx["ai"].get(t["id"]) else ""}</span>'
@@ -511,7 +504,7 @@ a.row em.ai{{font-style:normal;font-size:10px;font-weight:800;color:#4f46e5;bord
 </style>
 </head>
 <body>
-<div class="top"><a class="back" href="../exam2-full-1019-1201-app.html">← 통합 앱</a><span class="who">세션별 교시 기록 · 10/19~12/02</span><button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button></div>
+<div class="top"><a class="back" href="{esc(SITE)}" target="_blank" rel="noopener noreferrer">← 통합 앱(웹)</a><span class="who">세션별 교시 기록 · 10/19~12/02</span><button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button></div>
 <div class="wrap">
   <header class="hero">
     <div class="kicker">태인고 2학년 2반 · 2026 2학기 2차고사</div>
@@ -521,7 +514,7 @@ a.row em.ai{{font-style:normal;font-size:10px;font-weight:800;color:#4f46e5;bord
   </header>
   <div id="list">{''.join(blocks)}</div>
   <div class="foot">응시 6과목 · {len(lecs)}회차 · 생성 2026-12-02 (pickle-hanbyeol) · 급우 이름은 ○○ 처리<br>
-  <a href="../exam2-full-1019-1201-app.html">통합 앱(2차고사 스튜디오)</a></div>
+  <a href="{esc(SITE)}" target="_blank" rel="noopener noreferrer">통합 앱(2차고사 스튜디오)</a></div>
 </div>
 <script>{JS}
 (function(){{

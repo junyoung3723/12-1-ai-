@@ -19,12 +19,12 @@
 
 | 영역 | 내용 |
 |---|---|
-| AI 해설 데이터 | `data/ai/*.py`(과목별 저작) → `python3 build_ai_notes.py` → `data/ai_notes.json`. **74회차 전부**에 `line`(한 줄 정리)·`concept`(개념 풀이 문단)·`points`(출제 포인트)·`traps`(함정)·`memo`(암기·연결 팁) |
+| AI 해설 데이터 | `data/ai/*.py`(과목별 저작) → `python3 build_ai_notes.py` → `data/ai_notes.json`. **76회차 전부**에 `line`(한 줄 정리)·`concept`(개념 풀이 문단)·`points`(출제 포인트)·`traps`(함정)·`memo`(암기·연결 팁) |
 | 앱 | 플레이어 탭에 **AI 해설** 추가(핵심 요약 다음). 강의 행에는 `AI 해설` 배지 |
 | 세션 HTML | 02번 섹션 ‘AI 선생님 해설’ — 같은 데이터를 그대로 렌더 |
-| 웹 링크 | `#/links`(세션 링크) 페이지에서 74개 주소 목록·복사·‘앱에서 열기’. 플레이어 **웹 링크** 탭에서 회차 주소 확인·복사 |
-| 주소 | 미러 `raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/<id>.html` (지금 열림) · 정식 `junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/<id>.html` (Pages 배포 시) |
-| 검증 | `verify_links_ai.py` — 콘솔/페이지 오류 0, 390·1280 가로 넘침 0, AI 탭·74행 링크, 74개 주소 HTTP 200 |
+| 웹 링크 | `#/links`(세션 링크) 페이지에서 76개 주소 목록·복사·‘앱에서 열기’. 플레이어 **웹 링크** 탭에서 회차 주소 확인·복사 |
+| 주소 | `https://exam2-1019-1201.deed.page/#/lecture/<id>` — 배포본 앱의 플레이어 딥링크, 경고·광고 화면 없이 바로 열림(기본 AI 해설 탭). `#/lecture/<id>/ai`·`?tab=<탭>`도 지원 |
+| 검증 | `tools_verify_deed_links_1203.py` — 로컬·라이브 콘솔/페이지 오류 0, 390·1280 가로 넘침 0, `#/lecture/<id>` 직접 진입 시 플레이어 오픈, `#/links` 76행이 모두 deed.page 딥링크 |
 
 ## 빌드 순서(추가분 반영)
 ```bash
