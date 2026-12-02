@@ -1,0 +1,8 @@
+82b85448689ad20917454a69446b577bc419d2f096eef40fe4eea6c9f3248a98  manus-q-2026-10-28-life-science-session-original.md
+58623c95419d2bb838b5f30d429ec0c8c95dc9f3f9d4f77669e174dcc9c21a33  manus-q-2026-11-23-physics-user-input-original.txt
+80b358d213ae8e7da95b12ee027dc95893c054271d048475418b8b78765e3840  manus-q-2026-11-24-politics-mixed-session-original.md
+284d422fa3e0d60e875f34bf1670d71f2e5c1c1063922ea9e489ab1b446db912  manus-q-2026-11-25-english-session-export.md
+96e99e3f42c56bac327c9cb8a005acb34f9252704051582e348edc2a34a2f997  manus-q-2026-11-26-korean-user-input-1.txt
+b28bcd27bbbc3a55a70096f736fb593422b5055f3c6b6caa6d304cb68fc9ad14  manus-q-2026-11-26-korean-user-input-2.txt
+d6d9b548dc24ac51048a164cfe789308e73605b0a333a75066c14ae6b88be85e  manus-q-anthropocene-session-export-date-subject-unconfirmed.md
+69bdd393d02921d742b899328edc70f20b304ea2e80603d052f9ab38f0c70448  manus-q-2026-11-25-J-account-book-debate-subject-unconfirmed.json
