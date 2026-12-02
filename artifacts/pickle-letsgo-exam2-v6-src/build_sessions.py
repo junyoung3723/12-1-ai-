@@ -276,7 +276,7 @@ def _web_section(t):
     return f"""
   <section class="card" id="web">
     <h2><span class="n">08</span>이 수업의 웹 주소</h2>
-    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곧 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
     <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
       <code>{esc(m)}</code>
       <div class="row" style="margin-top:10px"><a class="btn pri" href="{esc(m)}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
