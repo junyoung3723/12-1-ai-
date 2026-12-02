@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX, 70,181자)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1117p3">읽음 표시</button>
@@ -113,14 +124,28 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>인문·예술 글은 정답이 없으므로 관점과 해석의 근거를 밝히는 읽기가 필요하다.</span></div>
+    <div class="ai-body"><p>11/17 3교시 국어는 AI가 그린 그림을 사람이 구별할 수 있는가라는 실험에서 출발해, 4단원 인문·예술 분야의 글 읽기로 이어졌습니다. AI 그림이 미술 공모전에서 1등을 하고 상금을 반납한 사건은 ‘예술에서 인간성은 어디까지 인정되는가’라는 질문을 만듭니다. 인문·예술 글은 정답이 정해져 있지 않아서, 필자의 관점을 파악하고 해석의 근거를 평가하는 읽기가 요구됩니다.</p><p>수업은 이어서 수필과 일기의 차이로 넘어갑니다. 일기는 날짜별 사실 기록이고, 수필은 겪은 일에서 얻은 생각을 자기 목소리로 풀어내는 글입니다. 같은 경험도 일기로 쓰면 기록이 되고 수필로 쓰면 해석이 됩니다. 6단원 쓰기 수행평가에서는 이 차이를 실제로 써 보는 것이 평가 포인트입니다.</p><p>「로봇의 도덕적 지위」 지문도 이 시간에 함께 다뤄집니다. 로봇을 도덕적 고려의 대상으로 볼 수 있는가라는 질문은 결국 ‘우리가 어떤 존재를 어떻게 대하는가’라는 인간 이해의 문제로 되돌아옵니다. 인문·예술 글은 이렇게 소재(로봇, AI 그림)에서 인간으로 시선을 되돌리는 구조를 갖습니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>인문·예술 글 = <b>관점 파악 + 해석의 근거 평가</b> (정답 없음, 근거가 점수)</li><li>수필과 일기의 차이 — <b>기록(사실) vs 해석(생각)</b></li><li>AI 그림·로봇 소재는 ‘인간이란 무엇인가’로 수렴한다</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>인문·예술 글을 ‘필자 의견에 동의/반대’로만 쓰면 <b>관점·근거 분석</b> 점수를 잃는다.</li><li>수필을 일기처럼 날짜·사건 나열로 쓰면 장르 조건 위반.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>해석 3종 세트: 필자의 관점 → 근거의 타당성 → 나의 평가.</li><li>수필 구조: 계기(경험) → 생각의 전환 → 의미 부여.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="a1117_p3_국어_로봇도덕적지위_일기">a1117_p3_국어_로봇도덕적지위_일기 · 35.8KB</button></div>
     <div class="frame" id="appHost"><iframe title="a1117_p3_국어_로봇도덕적지위_일기" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;3교시 국어 · 로봇과 나를 읽는 시간&lt;/title&gt;&lt;style&gt;
 :root{--bg:#f4f5fb;--card:#fff;--ink:#202b43;--sub:#536079;--line:#dce1ed;--accent:#5146b8;--soft:#efedfc;--good:#146347;--warn:#865319;font-size:18px;color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,&#x27;Apple SD Gothic Neo&#x27;,&#x27;Nanum Gothic&#x27;,sans-serif;line-height:1.8}body.dark{--bg:#141a29;--card:#202a3d;--ink:#f1f3ff;--sub:#c0c9df;--line:#414e66;--accent:#c3baff;--soft:#303451;--good:#95e0bf;--warn:#ffd09a;color-scheme:dark}body.large{font-size:1.2rem}button,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 16px;min-height:48px}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.primary,[aria-selected=true]{background:var(--accent);color:var(--card)}body.dark .primary,body.dark [aria-selected=true]{color:#16172e}main,header{max-width:1080px;margin:auto;padding:24px}header{padding-top:38px}h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.35;margin:12px 0}h2{font-size:1.45em;margin-top:0}h3{font-size:1.08em}p{margin:10px 0}.eyebrow{color:var(--accent);font-weight:800;letter-spacing:.05em}.muted{color:var(--sub)}.tools{display:flex;gap:10px;flex-wrap:wrap}.tabs{display:flex;gap:8px;overflow:auto;padding:12px 0 20px}.tabs button{white-space:nowrap;flex-shrink:0}.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}.grid .card{margin:0}.callout{background:var(--soft);border-left:4px solid var(--accent);padding:16px 20px;border-radius:10px;margin:16px 0}.badge{font-size:.8em;color:var(--accent);font-weight:800}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:570px}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:14px}th{background:var(--soft)}textarea{width:100%;min-height:100px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:12px 0}label.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}input[type=checkbox]{width:24px;height:24px;flex-shrink:0;accent-color:var(--accent)}.feedback{padding:15px;background:var(--soft);border-radius:12px;margin-top:14px}.feedback strong{color:var(--accent)}[hidden]{display:none!important}.progress{height:9px;background:var(--line);border-radius:8px;margin:12px 0}.progress div{height:100%;background:var(--accent);border-radius:8px}.note{font-size:.88em;color:var(--sub)}footer{max-width:1080px;margin:auto;padding:24px;color:var(--sub)}@media(max-width:600px){main,header{padding:17px}.card{padding:19px}h1{margin-top:15px}.tabs{margin-right:-17px}.tools button{flex:1}}
@@ -161,7 +186,7 @@ vizDescriptions.forEach((list,i)=&gt;{const fig=document.getElementById(&#x27;vi
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -187,7 +212,7 @@ vizDescriptions.forEach((list,i)=&gt;{const fig=document.getElementById(&#x27;vi
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">72,067자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">72,067자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX, 70,181자)</span></div>
     <details class="raw"><summary>원문 펼치기 (72,067자)</summary><pre class="raw" id="rawBody">2026-11-17(화) 3교시 수업 전사
 국어 · AI 그림 판별 실험과 수필/일기 / 수학(1반) · 삼차함수와 정적분 넓이
@@ -2312,10 +2337,23 @@ Google Classroom 또는 LMS 연동
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/session/65b632f8-8dcc-4ba9-ab3e-64c6d9eba5e9" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/17 3교시 국어 — AI 그림 판별·수필/일기</b><span class="sub">https://www.perplexity.ai/session/65b632f8-8dcc-4ba9-ab3e-64c6d9eba5e9</span></span></a></div>
     <div class="note">근거: work/perplexity_20261117/summary.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p3.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p3.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p3.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1117p3.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1117p3.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tapp1113a.html">← 11/13 3교시 독서와 작문 —…</a><a href="h20261117p4kor.html">11/17 4교시 국어 + 옆반 … →</a></nav>
@@ -2352,6 +2390,14 @@ Google Classroom 또는 LMS 연동
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 수업 기록 요약(아카이브 기록)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="tr1130p2">읽음 표시</button>
@@ -117,19 +128,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>광전효과는 문턱 진동수와 광자 1:1 대응으로 정리된다.</span></div>
+    <div class="ai-body"><p>11/30 2교시는 광전효과와 빛의 이중성입니다. 금속에 빛을 비추면 전자가 튀어나오는데, 이때 빛의 <b>세기</b>가 아니라 <b>진동수</b>가 결정적입니다. 문턱 진동수보다 낮은 빛은 아무리 세게 비춰도 광전자가 나오지 않고, 문턱 진동수보다 높으면 세기가 약해도 즉시 나옵니다.</p><p>이유는 빛이 광자라는 입자로 이루어져 있기 때문입니다. 광자 한 개의 에너지는 E = hf이고, 전자를 떼어내는 데 필요한 최소 에너지를 일함수 W라고 합니다. 그래서 광전자의 최대 운동에너지는 ½mv² = hf − W입니다. 진동수가 클수록 광자 에너지가 커져 남는 에너지도 커집니다.</p><p>빛의 세기는 광자의 <b>개수</b>를 늘립니다. 광자와 전자가 1:1로 반응하므로, 세기가 크면 광전자의 수가 늘어납니다. 하지만 광자 하나의 에너지는 변하지 않으므로 광전자의 최대 운동에너지는 그대로입니다. 이 구분이 시험의 핵심입니다.</p><p>아인슈타인의 광자설은 빛이 파동이면서 입자라는 이중성을 확립했습니다. 간섭·회절은 파동으로, 광전효과는 입자로 설명하며, 한 실험에서는 한 성질만 나타납니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>문턱 진동수보다 <b>낮으면 세기와 무관하게 광전자 없음</b></li><li>½mv² = hf − W — 진동수가 클수록 최대 운동에너지 증가</li><li>세기 ↑ → <b>광전자 수</b> 증가(1:1 대응), 최대 운동에너지는 불변</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>‘빛을 세게 하면 전자가 더 빨리 나온다’는 오답 — 세기는 개수만 늘린다.</li><li>일함수를 진동수로 나누는 등 단위 혼동 — W는 에너지다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘진동수는 에너지, 세기는 개수’로 두 축을 분리.</li><li>그래프: x축 진동수, y축 최대 운동에너지 → 기울기 h, x절편이 문턱 진동수.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>축전기의 활용</b> (범위 시작) — C=εS/d, Q=CV, 충전·방전. 실생활: 카메라 플래시·자동심장충격기(AED)·터치스크린</li><li><b>자성체</b> — 강자성체·상자성체·반자성체. 실생활: 변압기·MRI·하드디스크</li><li><b>전류의 자기장</b> — 직선 도선·원형 도선·솔레노이드(B∝nI)의 자기장 방향과 세기</li><li><b>전자기 유도</b> — 패러데이 법칙 V=-N·ΔΦ/Δt, 렌츠 법칙. 실생활: 무선충전·RFID·인덕션</li><li><b>에너지띠와 반도체</b> — 도체·부도체·반도체, n형(N·P·As·Sb 자유전자)·p형(Al·B·In·Ga 양공), p-n 접합 다이오드의 순방향·역방향</li><li><b>보어의 수소 원자 모형</b> — 라이먼·발머·파셴 계열, E=hf=hc/λ</li><li><b>스펙트럼</b> — 연속 스펙트럼·선 스펙트럼·흡수 스펙트럼</li><li>빛의 이중성 — 간섭(모르포나비·코팅)·영의 이중슬릿은 <b>파동</b>, 광전효과·콤프턴 효과는 <b>입자</b></li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">물리학Ⅰ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">물리학Ⅰ 5문항</span></h2>
     <div class="q" data-id="phy-q1" data-a="2">
       <div class="qt">축전기 · 1/5</div>
       <div class="qq">평행판 축전기의 극판 간격을 2배로, 면적을 2배로 하면 전기 용량은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>4배</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>2배</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>변화 없음</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>1/2배</span></button>
@@ -155,7 +180,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">278자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">278자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 수업 기록 요약(아카이브 기록)</span></div>
     <details class="raw"><summary>원문 펼치기 (278자)</summary><pre class="raw" id="rawBody">11/30 2교시 물리학Ⅰ — 광전효과와 빛의 이중성
 11/30 2교시 · 물리학Ⅰ
@@ -171,10 +196,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: base.json 수업 기록</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1130p2.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1130p2.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1130p2.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1130p2.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1130p2.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261123p2phys.html">← 파동의 중첩과 합성파</a><span>다음 →</span></nav>
@@ -211,6 +249,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 세션 정리(14:00) · 교시 미확정</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1126p4">읽음 표시</button>
@@ -140,14 +151,28 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>DMZ 르포는 인류세와 비관·낙관 논쟁을 하나의 장면으로 묶는다.</span></div>
+    <div class="ai-body"><p>6단원 주제 통합 수업으로, DMZ(비무장지대)를 다룬 르포와 인류세 개념을 함께 읽습니다. 르포의 결말은 두 장면을 나란히 놓습니다. 금강경의 “모든 것은 헛된 꿈이요 물거품”이라는 구절은 인간이 자연을 완전히 통제할 수 없다는 뜻이고, 왕복 8차선 터널 공사 장면은 인간의 개발 욕망이 멈추지 않는다는 전망입니다. 두 장면이 함께 놓일 때 르포의 논지는 ‘회복과 개발의 공존 불가능성’이 됩니다.</p><p>인류세는 인간 활동이 기후·생태계·지질 과정을 바꾼 시대를 가리킵니다. 중요한 것은 국제지층위원회가 아직 이를 공식 지질시대 단위로 확정하지 않았다는 점입니다. 근거로는 종의 생존에 대한 영향, 지질 체계의 불안정, 생물권·에너지 예산의 소비, 산업화 이후의 온실가스·플라스틱·핵실험 낙진·도시화 흔적이 제시됩니다.</p><p>비관론은 “이미 늦었다”, 낙관론은 “집단 학습과 기술로 해결할 수 있다”로 요약됩니다. 통합적 읽기의 과제는 둘 중 하나를 고르는 것이 아니라, 같은 근거(인류세의 지표)를 어느 전망으로 해석하는지 비교하는 것입니다. O/X 문항에서 자주 뒤집히는 세부 사실(1980년대 니카라과 미스키토 해안 전쟁 후 생태계 회복, 두루미가 논보다 갈대를 선호, DMZ 면적이 충분하지 않다)도 함께 확인하세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>르포 결말의 <b>대조 구조</b>: 금강경 구절(통제 불가) ↔ 8차선 터널(개발 지속)</li><li>인류세는 <b>공식 지질시대 단위로 확정되지 않았다</b></li><li>비관론과 낙관론은 같은 근거를 다르게 해석한 결과</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>‘인류세 = 공식 지질시대’로 단정하면 오답.</li><li>두루미가 논의 곡식을 선호한다는 진술은 X — 원래 갈대 선호, 습지 변화의 결과.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>키워드 3개: 인류세 · 르포의 결말 · 비관/낙관.</li><li>O/X는 ‘원래 선호’와 ‘변화된 결과’를 구분해 읽는다.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="app1126kor">app1126kor · 6.8KB</button></div>
     <div class="frame" id="appHost"><iframe title="app1126kor" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -257,7 +282,7 @@ document.querySelectorAll(&#x27;.q&#x27;).forEach(q=&gt;{
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -283,7 +308,7 @@ document.querySelectorAll(&#x27;.q&#x27;).forEach(q=&gt;{
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">1,216자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">1,216자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 세션 정리(14:00) · 교시 미확정</span></div>
     <details class="raw"><summary>원문 펼치기 (1,216자)</summary><pre class="raw" id="rawBody">## 독서와 작문(4교시 추정) — DMZ 르포·인류세·비관론과 낙관론 (14:00 세션)
 
@@ -322,10 +347,23 @@ document.querySelectorAll(&#x27;.q&#x27;).forEach(q=&gt;{
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p4.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p4.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p4.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1126p4.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1126p4.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1124p3.html">← 11/24 3교시 독서와 작문 —…</a><a href="tr1127p3.html">11/27 3교시 독서와 작문 —… →</a></nav>
@@ -362,6 +400,14 @@ document.querySelectorAll(&#x27;.q&#x27;).forEach(q=&gt;{
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

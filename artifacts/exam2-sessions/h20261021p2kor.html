@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261021p2kor">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>환경 글은 ‘지금의 나’와 ‘미래의 타자’를 연결하는 관점으로 읽는다.</span></div>
+    <div class="ai-body"><p>이 시간은 『환경과 생태 쫌 아는 10대』를 조별로 나눠 읽고, 읽은 챕터를 다른 조에 설명하는 방식(직소 읽기)으로 진행되었습니다. 각 조가 맡은 장이 다르고, 자기 장을 요약해 발표 자료(PPT)로 옮겨 공유하면 전체가 한 권을 읽는 구조입니다. 이 방식의 핵심은 ‘내가 읽은 부분을 남에게 설명할 수 있을 만큼’ 정리하는 것입니다.</p><p>환경·생태 글의 논지는 대개 두 축 위에 놓입니다. 하나는 시간의 축으로, 지금 사는 우리만이 아니라 미래 세대의 몫까지 계산하는 관점입니다. 다른 하나는 연결의 축으로, 내가 쓰는 컵라면 한 그릇이 열대우림과 오랑우탄, 플랜테이션 노동자의 삶과 이어진다는 식의 ‘보이지 않는 연결’입니다. 이 연결을 인정하면 소비는 개인의 취향이 아니라 사회에 영향을 주는 선택이 됩니다.</p><p>여기에 책임의 문제가 붙습니다. 소비자 개인에게만 책임을 지우면 정보 비대칭 때문에 해결이 어렵고, 기업과 제도에만 맡기면 개인의 선택이 사라집니다. 좋은 글은 이 둘을 분리하지 않고, 개인의 실천과 구조의 투명성을 함께 요구합니다. 토론에서는 ‘누구의 책임인가’를 물을 때 근거를 개인·기업·정부 중 어디에 두는지 밝히는 것이 평가의 핵심입니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>환경 담론의 두 축 — <b>시간(현재 세대와 미래 세대)</b>, <b>연결(소비와 생산 현장)</b></li><li>직소 읽기: 맡은 챕터를 <b>남에게 설명 가능한 수준</b>으로 요약·구조화하는 능력</li><li>책임 논의는 <b>개인·기업·정부</b> 중 근거의 위치를 밝혀야 설득력이 생긴다</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>“환경을 아끼자” 같은 결론만 남기면 <b>필자의 관점</b>이 드러나지 않는다 — 대상과 관점을 함께 진술.</li><li>개인 책임만 강조하는 글은 구조적 원인을 놓쳤다는 <b>비판적 읽기</b>의 표적이 된다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘내가 먹는 것이 세상이야’ — 소비 → 생산 → 노동 → 생태의 4단 연결고리로 외운다.</li><li>토론 답안은 ‘주장 1문장 + 근거 2개(개인/구조) + 반론 1개’ 틀로 고정.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">2,705자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">2,705자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (2,705자)</summary><pre class="raw" id="rawBody">그렇게 되면 영향을 미칩니다. 노력해야 합니다. 그리고 여러분들, 지금 가장. 첫째는 &#x27;숨겠다&#x27;고 하는 아이가 나오진 않는데, 숨으리라고 하는 것은 여러분만 한 나이 때 학생의. 갖고. 환경. 문화. 가요. 운동가. 이고, 이 특별이가. 움직여 갈 때. 이 환경이라고 하는 게 우리가 살고 있는 이 세상에서 지금만. 살고 있는 게 아니고, 우리가 먼 미래의 나의 자손까지 살아야 하니 환경을 어떻게 해야 할까, 라고 하는 것을 굉장히 강조하면서 움직여 가죠. 여러분만 한 시절에 움직였던 사람이에요. 지금 여러분들, 아이가 좀 먹어서 숨으리가 환경 운동을 계속. 하고는 있지만, 이 책은 10대. 들이 기본적으로 알아야 하는 책이고, 이건 초등학생부터 고등학생까지 읽을 수 있어요. 그런데 초등학교 4년제가 지금 읽었어요. 초등학교 때 읽었는데, 그 책을 다시 한번 되새기면서 읽는 의미도 있고, 그리고 또 한 번, 이 책은 그렇게 어렵지 않아요. 초등학교. 읽을 정도니까 그렇게 어렵지 않은 내용이고, 그리고 어렵지 않으면서도 제목들이 각기 달라요. 여러분들이 가지고 있는 제목 다 다르죠. 주변도 다 달라요. 주변도 다 다른데, 자, 선생님의 의도는. 이것을 국회, 이 책을 선택한 이유는, 그리고 여러분들한테 챕터. 씩 복사해서 줬어요. 챕터씩 복사해 주고, 나머지 이 챕터는 좀 포집되고, 나머지 8챕터로 되어 있는데요. 책을 가져갔으니. 나머지 4개. 글 내용이 들어가 있죠. 글 내용이 들어가 있는 이 4개의 과정에서, 이 4개는. 4개는. 4조가 읽고, 4. 조가 읽고, 다른 조의. 4가 읽은 것을 알려주는 거예요. 다시. 말해서, 4가 읽은 내용을 다른 조에게 공유시켜 주는 거예요. 그러면 다른 조는 그 공유받은 그 글을 어떻게. 똑같이 읽는 과정이죠. 어떻게 하냐, 다음 시간에 특히로. 설명할 거예요. 그 조가 1. 지금 여기 썼어요. 이 책을. 몇 마리가 필요합니까, 라고 하는 글을 읽고, 저 발표를 하면,. 첫 표를 1조가 읽은 이. 표를. 몇. 마리가 필요합니까, 라고 하는 이것을. 다 같이. 읽은 거라고. 하면 그래서. 우리는 최소 여기에서 몇 개를 읽는 거예요? 4개의 챕터를 읽는 거예요. 공유해서 다음 시간에 PPT를 만들어서 발표할 거예요. 이 시간에는 집중적으로 읽는 시간, 그리고 PPT를 어떻게 만들 것인가, 라고 하는 것을 공유하는 시간. 그런데. 표지가 있어요. 표지는 별도로 얘기할게요. 표지는 글 내용 조금밖에 안 돼요. 그리고. 안 되니. 너희들은 별도로 해야 할 것이 있어서 표지를 골랐습니다. 선생님은 표지를 안. 표지의 내용을 따로 얘기할 거고, 자, PPT. 를 만들 때 그 발표 내용은 5분 정도 할 거고요. 내일 시간이죠. 오늘 시간이 아니고, 내일. 시간. 오늘은 집중력 잃고 어디가 중요한지 줄그려서 공유하는 시간이에요. 같은 조원님끼리. 공유하고, PPT를 이렇게 만들자, 라고 약속을 하고, PPT를 누군가는 대표로 하나 만들어야 하겠죠. 그런데 대표자가 전체 다 만들지 않아요. 어떤 내용, 어떤 내용, 어떤 내용이 중요해, 라고 하는 의견 제시를 다 해서 PPT가 만들어지면, 그 자기가 중요하다고 생각했던 부위를 챕터, 이 PPT에 5분. 이내에 만들어진 PPT를 각자 나와서 설명하는 거예요. 조원. 님, 각. 조 조원님, 예를 들어서 1조가. 몇 마리가 필요합니까, 라고 해서 PPT 총장이 10장이었어요. 10장. 이면 그 10장 내용 중에 나는 2개는 발표해 줘야 해요. 누구나 다 2개 내지 3개는. 그래서 모두 다 공유하게. PPT를 일방적으로 만드는 거 없고요. 그다음에 일방적으로 발표하는 거 없고요. 그다음에. 세 번째 시간은 뭐를 하냐, 독후활동, 용제 다 쓸 거예요. 이 활동. 을 하고 난 뒤에 어떤 느낌으로, 어떻게 이 책을 접근할 수 있었는지, 어떻게 느꼈는지, 이거 쓸 거고요. 자료로 남아야 하니까 이거 있어야 하고요. 그다음에 선생님이. 4. 챕터. 에 맞추어서 퀴즈를 만들어서 볼 거예요. 그. 퀴즈를 각자 풀어서, 각자 점수를 또 가져가요. 이 점수는 몇 개, 얼마짜리라고요? 20점짜리. 각자 하겠습니다. 그런데 이제 어쩌지. 내일은 참, 그 일은 뭐 할 거냐면, 잠깐만, 뭐 할 거냐면, 음. 앞머리 풀이야. 너희가 먼저 발표할 거예요. 가장 먼저. 이 책은 미래에, 라고 하는 것을 설명할 이제 워크 설명이 되어야 해요. 어린. 머리말로 요약해서 일단 PPT 이거를 그냥 일단. 왜. 이 책을 내가 썼지만, 너희들이 읽기 때문에 이 책을 읽으면서 기대하는 거, 이 책을 왜 선택하게 되었는지, 그리고 이것에 대한 한쪽에. 이런. 60점 뽑는 말, 뽑는 말을 적어서 너희들이 이 책을. 대한. 마무리까지 한 거예요. 시작과 끝을 너희들이 알려줘서, 너희들은 역할이 알아들을. 충실하게 읽고, 너희는 자료 분석을 해야 해요. 합격을 하면 이런 거야. 여기서만 내용이 있는 것이 아니라, 나는 내가 자료를 찾아봤는데 합격 의향도 이런 거야. 그래서 나는 이렇게 관심을 가져서 이 책을. 읽게 되었어. 이게. 읽으라고. 하시잖아요. 너희는 4개 챕터 관심 없다고, 너희는 이것만 갖고 합격해. 그런데 이제 자료 조사가 필요해요. 환경 오염이다, 환경이라고 하는 것을 자료 조사가 필요해요. 환경이란 무엇인지, 환경 오염이 우리는 어떻게 환경에 살고 있는지, 이런 것들을. 우리가. 읽고 있는. 요약해 주는 거지. 이 책은 우리를. 만들어. 이 책은. 이 책에는 이제 기대되는 부분이 무엇이고, 라고. 머리말이 가장. PPT</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/d4f25c93-7008-48c7-97fd-3d8d759666af" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>환경·생태 토론 수업</b><span class="sub">https://www.perplexity.ai/search/d4f25c93-7008-48c7-97fd-3d8d759666af</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261021p2kor.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261021p2kor.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261021p2kor.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261021p2kor.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261021p2kor.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261019kor.html">← 제목·주제 선택형 지문(백신 개발…</a><a href="h20261103p3kor.html">국어 3교시 수업 →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

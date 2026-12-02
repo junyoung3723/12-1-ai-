@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 BAZE 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261201p6bio">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 교과서 120~199쪽</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>동물 발생 — 포배·낭배·원구의 위치가 선구/후구를 가른다.</span></div>
+    <div class="ai-body"><p>12/01 6교시는 동물의 분류와 발생 특징입니다. 수정란이 2·4·8세포기로 분열하고, 세포가 공 모양으로 배열되며 가운데에 주머니가 생긴 단계가 포배기입니다. 이어 세포가 안쪽으로 말려 들어가 3배엽이 형성되는 단계가 낭배기입니다.</p><p>낭배기에서 생기는 구멍이 원구입니다. 원구가 입이 되면 선구동물, 항문이 되면 후구동물입니다. 선구동물에는 절지동물·연체동물·환형동물이, 후구동물에는 척추동물·극피동물이 속합니다. 사람은 후구동물입니다.</p><p>3배엽은 발생의 운명이 정해진 층입니다. 외배엽은 신경계와 피부, 중배엽은 근육·뼈·순환계, 내배엽은 소화관과 호흡 상피로 발달합니다. 이 표는 서술형에서 그대로 쓰입니다.</p><p>수업에서는 진로 이야기(의치약수·간호·심리 등 생명과학이 필요한 분야)가 함께 나옵니다. 시험 범위는 발생과 분류지만, 계통수에서 동물 문을 나누는 기준(대칭성·체강·발생)을 함께 정리하면 분류 문제가 안정됩니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>포배기 → <b>낭배기(3배엽)</b> → 기관 형성</li><li>원구가 입 = <b>선구동물</b>, 항문 = <b>후구동물</b></li><li>3배엽의 운명(외: 신경·피부 / 중: 근육·뼈 / 내: 소화·호흡)</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>원구가 ‘항문이 되는 동물’을 선구동물로 뒤집는 오답.</li><li>극피동물(불가사리)을 선구동물로 분류하는 실수 — 후구동물이다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘입이 먼저(선구) / 항문이 먼저(후구)’로 문장을 만든다.</li><li>사람·개구리·불가사리 = 후구동물 묶음.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>생명의 진화와 다양성</b> (활동지, 교과서 165~171쪽) — 다윈의 자연선택설(변이→생존 경쟁→자연선택), 유전자풀과 대립유전자 빈도 계산</li><li>유전자풀이 변하는 <b>4요인</b> — 돌연변이·자연선택·유전적 부동(병목 효과·창시자 효과)·유전자 흐름</li><li><b>생물의 분류체계</b> — 이명법(속명+종소명), 종&lt;속&lt;과&lt;목&lt;강&lt;문&lt;계&lt;역, <b>3역 6계</b>(세균역·고균역·진핵생물역) 비교표</li><li><b>식물의 분류</b> — 선태·양치·겉씨·속씨식물, 관다발·종자·씨방의 유무</li><li><b>동물의 분류</b> — 발생 과정·배엽, 선구동물과 후구동물, 계통수</li><li>생명공학과 생명윤리 — 「가타카」·「프랑켄슈타인」이 던지는 문제</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
     <div class="q" data-id="bio-q1" data-a="0">
       <div class="qt">분류체계 · 1/5</div>
       <div class="qq">분류 단계를 좁은 것부터 바르게 나열한 것은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>종-속-과-목-강-문-계-역</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>종-속-과-목-항-문-계-역</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>종-속-과-목-문-강-계-역</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>역-계-문-강-목-과-속-종</span></button>
@@ -146,7 +171,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">17,052자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">17,052자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 BAZE 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (17,052자)</summary><pre class="raw" id="rawBody">- **Speaker 1** [00:00]: 그러면 갈색 분이. 한 마리 잘라 주세요. 두 개 잘라 먹을 때 새로 잘라 한 번. 그다음 4명이 있을 때는 4개를 잘라. 진짜로. 그다음 8명이 있을 때는 8개. 잘라 놓은 다음에 잘라. 그래야 팔 수가 있어. 근데 이거 좀 쉬운 칼날로 해 주려고 해 주려고. 그러면 꽃나무 열매, 오디 먹어 본 적 있어요? 먹으면 시큼해지는 거. 입술 시큼해지는 거. 오디처럼 생겨요. 이 오디처럼 생긴 걸 뭐라고 그러냐면 호베기라고 해요. 그리고 이것이 더 나아가면 가운데 구멍이 쫙 뚫리는 상태가 돼요. 이걸 랑베이라고 해요. 랑베를 이제 드디어 뭐가 생기냐. 입이 만들어지려고 해요. 입이 만들어지는 것을 여기 있죠. 입이 앞에 만들어지면, 입 들어가는 입구에서 만들어지면 선구동물. 앞 선 자를 써서 선구, 선구동물. 뒤에 생기면 후구동물. 그러면 이 원구에는 뭐가 생긴다는 거예요? 항문이 생긴다는 거죠. 선구동물과 후구동물이 이렇게 나누어져요. 근데 이렇게 막 너무 복잡하게 안 해도 돼요. 이 분야는, 어, 실제로 선생님이 이 분야를 공부를 해 보니 일주일에 3시간씩 3년을 배워요. 교과서 몇 페이지야, 동물에서? 5페이지밖에 안 돼요. 근데 이걸 3년을 배운다고 생각해 봐 봐. 얼마나 깊숙하게 나오겠는지. 근데 이쪽 분야를 대학을 진로로 선택하려고 하는 사람은 필요해요. 어떤 쪽. 의치약수, 한의대. 5개, 그, 탐으로 가는데. 그다음 또 간호학과. 그다음 응급구조학과, 물리치료학과, 뭐 이런 쪽. 필요해요. 그다음 치의생과, 뭐 이런 쪽 다. 다 필요하고. 나는 문과 쪽인 것 같은데 필요한 쪽이 있어요. 이거 어디냐면 사회복지학과. 그다음 심리학과. 이거 필요해요. 관련 과목들이에요. 특히 심리는 생명과학하고 직접적으로 관계 있어요. 심리는 그냥 단순히 마음만 읽고 대화만 나누는 게 아니에요. 이렇게 애들이랑 이렇게, 그, 상담을 하다 보면 저는 심리학과 가고 싶어요. 왜? 그때 저는 친구들하고 대화해야 돼요. 대화가 잘 되니까. 그래서 제가 상담을 잘해 준대. 그래서 저는 상, 심리학과, 상담학과를 가고 싶대. 왜 멀은 거리야, 왜? 그거 가고 싶대. 그럼 거리가 멀어. 심리 상담은 말만 하고 편안하게 해 주는 것이 다가 아니야. 심오한 어떤 것들이요. 그거 있잖아요, 최준 선생님이 지금 가르치는 분야. 얘기는 하지. 일종의 얘기는 하지. 근데 이게 이것만, 이것만 잘 된다고 해서 되는 게 아니라는 거지. 이게 전문적으로 공부를 하려면 이게 필요해요. 굉장히 공부를 많이 해야 됩니다. 그래서 심리학으로 자기가 어떤 길을 나서 보겠다. 그러면 기본적으로 대학원은 기본이야. 자, 넘어가 보겠습니다. 내일 모레 월요일, 목요일이지. 시험을 앞두고 있긴 하지만 상담을 희망하는 자, 손 들어. 상담을 한 번도 안 했던 내가 상담하겠다. 상담 선생님하고. 내일 조사하러 한바탕 또 돌아다녀야 돼. 리, 리버는 없어?
 - **Speaker 2** [03:19]: 한 번에 들어가면 좋아.
@@ -385,10 +410,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://app.baze.co/dashboard/meeting-notes/1f74a35b-494c-4535-8a5d-20ad99c55f31" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>동물 분류와 발생 특징 수업</b><span class="sub">https://app.baze.co/dashboard/meeting-notes/1f74a35b-494c-4535-8a5d-20ad99c55f31</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261201p6bio.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261201p6bio.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261201p6bio.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261201p6bio.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261201p6bio.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="t1126p5.html">← 11/26 6교시 생명과학 — 생…</a><span>다음 →</span></nav>
@@ -425,6 +463,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

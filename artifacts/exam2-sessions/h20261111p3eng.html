@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261111p3eng">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>시험 대비는 make a decision·be likely to·세 제도 비교 세 가지로 압축된다.</span></div>
+    <div class="ai-body"><p>11/11 3교시는 시험 대비 수업입니다. 교과서 73~74쪽의 문장을 중심으로 ① 복합어(make a decision → decision-making), ② be likely to + 동사원형(…할 가능성이 있다), ③ 세 가지 투표 방식(FPTP·AV·STV) 비교를 확인했습니다.</p><p>be likely to는 ‘~하기 쉽다, ~할 가능성이 있다’로, likely 뒤에 to부정사가 온다는 점이 포인트입니다. 비슷한 표현으로 be probable that, be possible that이 있지만 구조가 다릅니다. 어법 문제에서 likely 뒤에 that절을 붙이거나 to를 빼는 오답이 나옵니다.</p><p>세 제도 비교는 득표 처리 방식이 핵심입니다. FPTP(다수대표제)는 최다 득표자 당선으로 단순하지만 표의 낭비가 큽니다. AV(대안투표)는 순위를 매겨 과반이 나올 때까지 이양합니다. STV(단기이양식)는 여러 명을 선출하는 선거에서 순위와 이양을 활용해 비례성을 높입니다.</p><p>수업은 reading의 completion·summary 유형도 함께 다룹니다. 빈칸에는 지문의 핵심어가 들어가므로, 각 문단의 주제어를 먼저 표시하고 빈칸을 채우는 순서가 안전합니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li><b>be likely to + 동사원형</b> (~할 가능성이 있다)</li><li>복합어: make a decision → <b>decision-making</b></li><li>FPTP(최다 득표) · AV(순위·이양) · STV(다수 선출·비례)</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>be likely that ~ 형태로 쓰는 오답 — likely는 to부정사와 결합.</li><li>FPTP와 AV를 ‘둘 다 과반이 필요하다’로 뭉뚱그리는 설명.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>세 제도 한 줄 요약을 각각 외운다: 단순/이양/비례.</li><li>빈칸 요약은 문단 주제어 → 빈칸 순서로.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Lesson 3 Life is Sum of Choices</b> — 상관접속사(not A but B 등)와 수일치, 가정법(If it were not for / If it had not been for / Without / But for)</li><li><b>Lesson 4 Create a Greener Tomorrow</b> — 지문(e-waste 전자 폐기물): on one’s way to / the rest of, 사역동사 have+목적어+p.p., 병렬구조, will be contributing to(미래진행)</li><li>Lesson 4 문법 POINT — <b>당위성을 나타내는 that절</b>: suggest·demand·require·insist·recommend + that + (should)+동사원형 ↔ 단순 사실 전달은 직설법</li><li>Lesson 4 문법 — 복합관계대명사(whoever·whichever·whatever)의 쓰임, 어휘(15~99쪽)</li><li><b>10월 모의고사(고2)</b> — 빈칸·순서·문장삽입·어법·어휘 유형</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
     <div class="q" data-id="eng-q1" data-a="2">
       <div class="qt">have + O + p.p. · 1/5</div>
       <div class="qq">She can have it ___ at the repair shop.</div><button class="opt" data-opt="0"><span class="oi">①</span><span>repair</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>repairing</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>repaired</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>to repair</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">9,523자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">9,523자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (9,523자)</summary><pre class="raw" id="rawBody">3교시 영어 -얘들아, 모자 내려. 모자. 모자 바른 자세. 자, 그럼 빨리 꺼내세요. 자, 이것은 시험 문제니까 빨리빨리 영어도 꺼내. 됐어. 내 페이지에 7, 3페이지, 3페이지 여기서 이거 써. 쓰세요. 쓰세요. 너 이거는 시간에 부서드리고요. 메이크. 어 디시전, 메이크 어 디시전, 그게 decide. 야. 결심하다. 결정하다. 이제 하이픈으로 연결되어 있다라는 것은 한 단어야. 복합어. 자, 우리가 의사결정을 더 잘 이해. 할 때, 우리는 주절에. 위. 다음. 에 be likely to meet you. 가능성이 있다. 쉽다라고 쓰세요. be likely to. 하기 쉽냐면 become better decision makers. 우리 스스로 더 나은 의사결정자가 되는. You. 가능성이. 있다. 어려운 내용은 없습니다. 가능성이 있다. 뭐라고요? be likely to. 잘 끼워야 되는데 공부도 안 했어. 공부해야 돼. 13페이지야. 73. 73. 이제 그래서 우리가 이제 여러분, 뒤에 보면은 completion, question, 그리고. 아니라 after you read, 정리하고 뒤만 하고 여러분. 그 public. 메시지. 하고 이제 그 다음 거 할 거예요. 자, 여러분, 14페이지 봐봐. 74. 자, 우리 몇 가지 방식, 세 가지 방식. 먼저 암흑의 왕, 먼저 FPTT, 그다음에 alternative AV, 아스팔트 통조 세대죠. 그 다수의 원칙은 뭐야? 여러 가지 옵션 중에 가장 1위를. 고르는 거잖아. 근데 어떤 단점이 있어요? 뭐야, 이상한. 다 하면은 되는 거잖아. 이런 단점이 있어. 그래서 대안. 으로 alternative. Option method가 있잖아. 얘는. 순위가 좀 강조가 돼요. 2순위. 괜찮아. 그지? 그래서 어때요? 결과가 바뀌잖아. 근데 마지막으로 나온 게 뭐예요? 각각 항목식을 모든 항목을 다. 비교하는 거잖아. 근데 단점이 뭐야? 너무 이게 복잡한, 그리고 가장. 많은 그 옵션이 나왔을 경우에 하기가 어렵잖아. 다 두 개씩 이렇게 비교하고. 이게. 얘는 여러분 봐봐. 여기 표 지금 세 개가 있어. 안에 보기가 있어요. 그러면. 얘들아. FPT. 부터. 보세요. How it works. 어떻게 작용하는지. This simple method, 이. 간단한 방식은 considered. 간주한다, 고려한다, 생각한다. Only the 무슨. Preference of each voter. 각각의 투표자에 있어서. 제1순위, 제1순위, 제1지방 뭐라고 하죠? First. Preference. 1지방만 생각하는 거잖아. 그지? 우리가 A, B, C 옵션 세 개가 있었는데 이 조합을 다 개인. 으로 썼지. 근데 1순위만 집계를 해 가지고 1위 나온 것만 우리가 썼으니까 1순위만 지금 신경 써서 뭐. 나머지. 이상. 이 뭐 2지방 이런 것들을 신경 안 썼기 때문에. 그리고 50%가 안 돼도 1위가 될 수 있기 때문에 이런 허점이 있다. 자, 그러면. 금방 했던 것처럼 its weaknesses 뭐라고 했어요? 단점이지. 아까 뭐라고 했어요? 과반수가 되지 않더라도 할 수 있다. There is a possibility. 어떤 가능성이 있다? One option. 하나의 옵션이 might win. Win of both. 투표에서 이길 수가 있다. Without. Receiving the support of the blank. 지원 없이 다. 다수, 다수의 숫자. 그냥 majority라고 쓰세요. majority. 첫 번째 빈칸 왼쪽, 두 번째 빈칸 첫 번째는 first고, 두 번째 빈칸은 majority. 다수가 저기 뭐야, 하지 않더라도. 있다라는 뜻이죠. 자, 그러면은 AV에서는 어. 집계가 두 번 집계될 수 있어요. 얘들아, 왜요? 두 번, 그러니까 두 번의 집계를 통해서 만약에 어, 어떠한 선택지도 다수의 50% 이상이 넘지 않으면. 2차. 집계가 있다. 뭐라고 써야 돼요? 연두색, 연두색. 어, second round of counting. 3번째. 썼어요. 그다음에 이 옵션 with the 가장 짧게 나온 1지방에 가장 적게 나온 곳은 얘는 제끼잖아. 그러면서 이 표가 없어지는 게 아니라 2지방 속으로 들어가는 거죠. 아니, 그 표가. 1지방으로 들어가는 거잖아. 재집계되는 거잖아. 재분배되는 거잖아. 그래서. 가장. 조금 나온 1지방의 표를 뭐라고 하죠? 가장 적은 수. 더 fewest. few. 어, 적은인데 est 붙으면은 최상급이죠. 최상급 앞에 정관사 먹어 붙는다. 더가 붙는다. ○○ 자네를 넣으면 ○○. 너는 떠. 그다음에 노이로나. 보이지? 넌 내가 다 보고 있어. 너 그만 아래 이렇게 하고 있어도 내가 뺏을 건데 다음 시간에 말씀드릴 거야. 그지? 문서를 더 주세요. 무슨 시간인데 문서 주세요. 그리고 마스크를 끼고 난리예요. 지금 문서를 더 주세요. 빨리. 문서를 써야 돼. 자, 그다음에 and the course for that option. 음. 그 거기. 그러니까 그만 가장 표가 적은 그 옵션에 뽑은 표, 받은 표는 다시 재분배된다. 그럼 뭐라고 하죠? 아, with distributed 수동체가 되죠. based on 어디에 기초를 두고 그. 투표자의 제2지방. 자, 이거의 단점은 뭐냐면 제. 1. 뭐라 해요? it can give 뭐야? 제2지방, 2지방 표가 더 큰 뭐보다 제1지방의 표보다 더 큰 영향력이 있다. 그래서 뭐라고 하면 되죠? greater. 비교. 급이 들어가면 되죠. greater. influence. 6번이 greater야. 썼어요. 한 사람 썼냐? 그래서. 현서가. 눈썹, 눈썹, 눈썹. 눈썹. 그다음에 지순이 다른 데서 각 조교, 그냥 너네가 너무 졸아 가지고 조교로 그냥 이 줄별로 혼자 할게요. 여기서는 지금 여기. 여기는. 여기서 나도 좋아. 여기는 얘, 율, 율하, 율하, 율하, 율. 하야. 경찰이요. 내 경찰인데요. 자, 그다음에 얘들아, 홍준태의 메시지는 각. 각각. 의 그 옵션들을 서로 이렇게 짝으로 비교하는 거잖아. 뭐라고 해야 돼요? 비교하다. compare. Bring. Dia. 왔으니까 알겠어요? 7번에 뭐 들어간다? compare ring. 2 빼고 ing. 알겠어요? 그다음에. 단점이 뭐죠? 수많은 옵션이 있을 때 이게. 위너 찾는 게 더 어렵다. 그죠? 그러니까 수많은 옵션을 뭐라고 해요? 무슨 옵션? numerous. 자, 그다음에 기본 보도록 할게요. with acre. 어제 누구라고 했어? acre. 어제. 했잖아. 본문이라고 했죠. 자, 이 사람이 뭐를 제시했대요? council member지. 자. 학생 자취의 구성원들이 어. Family. Boarding. Method. 그들에게 있어 친밀하고 친숙하고 익숙한 voting method를 쓰라고 했어요. 아니지. 비교해서 가장 좋은 거 쓰라고 했지. f죠. first. 2번 on voting day. 투표 날에 council member&#x27;s were instructed to write down only their first preference. 자취의 구성원들은 were instructed 지시를 받아서 write down. 적다. only their first preference. 그들의 1지방만 적으라고 안 했죠. 3개를 1지방, 2지방, 3지방 다 쓰라고 했죠. 그래서 얘는 f. 자, 3번 each of three methods produced different winner. 세 개의. 방식은 각각 서로 다른 winner를 만들었다. 맞죠? 그다음에 4번 the. Council. 그. 뭐야, 학생 자취 학생들은 decide to 뭐를 결심했어요? choose FPTP를 결심했어요. 아니지. Simple. 얘네는. 뭐. 했어요? 그리고. 홍준태. 는 야, f. 그래서 FFT. 그래, 알겠죠? decision. Page 잠깐 하고 이제 마칠 거야. 얘들아, 단어 할 거야. decision page. 이제 사과. 자, 여러분, decision page. 자. We commit. come. effective은 얘는 형용사야. 그리고 명사형 어미 뭐가 붙었어요? yes, any essence가 붙으면은 자, 약점이라는 거 한번 읽어보세요. witness. 시작. witness. 그다음에 광기. 미친 거. 뭐라고 하죠? madness. madness. 그다음에 평온. 침착을 뭐라고 하죠? calmness. calmness. 그다음에 유효성. 효과. effectiveness. effectiveness. 그다음에 여러분, 이거는 명사형 어미고 이제 뭐 여러 가지 형용사에는 어미가 있어요. it, I, 뭐 he, I, we, you 있고요. 그리고. 형용사형 어미 여기서는 뭐가 나왔어요? al. 그리고 이상적인을 뭐라고 하죠? ideal. 시작. 나는 좋. 지금 여기서 이 조에서는 ○○ 자고 이쪽 ○○ 생각해 보죠. 저쪽은 ○○ 여기도. 자고 저쪽 이쪽 어, 누가 깨워줘. 여기 ○○ 신경 쓰면 되고 쟤는 ○○ 지금 ○○ 봐봤네. 나도 지금 이쪽도 조금 무대이네. 자, 보세요. 자. 이상적인. 이쪽만 말해. 야, 너네 1조 2조 3조 1조 말해 보세요. 자, 이상적인. ○○. ○○. 너네 둘 전체 나올 거야. 자, 용을 불러야 내가 아이디어를 안 시켰잖아. 다시. 이상적인. 2조. 그다음에 선택적인 읽어봐. 시작. optional. 시작. ○○. 말했어요. 시작. 아주. 해라. Optional. 따라서 해. Optional. Optional. 그다음에 3조. 얘들아, finance의 뜻이 뭐야? 재정. 금융이랑 붙어요. finance의 뜻이 뭐라고요? 재정. 금융. 재정적인. 우리 3조 한번 읽어볼까요? financial. 3조. 시작. 그렇지. financial. 얘들아, 시작. 그다음에 controversy가 논쟁. Controversy가 논쟁이라는 뜻이야. 그러면은 논란이 많은. 자, 너네 4조. 시작. controversial. 시작. 4조. 시작. controversial. 시작. 그렇지. 그러면은 1번 문제 풀어봐. 자, 이거는. 있잖아. be 동사 다음에 지금 주격 보어로 써. 아, 여기서는 저기. 여러분. 맥락상 알맞은 어미를 고르면 돼. 자, attendance at the event. 지금 행사에 참석은 뭐야? 선택적이다. 뭐라고 봐야 돼요? optional이야. 알겠지? if you are busy. 네가 만약에 바쁘면 you don&#x27;t have to attend. 넌 뭐 할 필요 없어. 자. 알겠죠? 그래서 don&#x27;t have to. 밑줄. need나 뭐만 필요 없다. need나 need나. 자, 그다음에 2번. improved health of the painting. 여기까지. 주어라고 표시하세요. Improved는. 증진된이라고 쓰세요. 자, patient는 환자들이죠. 환자들의 증진된 건강은 improved. 밑줄. 얘는 증명하다. 증명. 했다. 뭐를 증명했어요? 그. 새로운 처치. 치료법의 뭐야? calmness이야. effectiveness이야. effectiveness의 뜻이 뭐죠? 효과. 자, effectiveness. 시작. effectiveness. ○○ 뒤로 나가. back to back. 뒤로 나가. 여기. 아, 계속 이러고 자고 있어. ○○ 뒤로 나가서 빨리. 너네 지금 너만 자고 있어. 빨리 나가. 자, 그다음에 3번 같이 또 안 나오고 혼나네. 다시. 자, 3번. enterprise. was expected to go bankrupt. 여기까지 끝나요. enterprise. 밑줄. 기업. 회사라고 쓰지. enterprise. 시작. Enterprise. 마누라한테 그냥 말을 먹네. 형준이 있다가 나랑 만나는 거야. 그렇지. 왜 말을 먹어? ○○. 홍성. 준. 왜 먹어? 지금 첫 밤이라고 했잖아. 너희 말하는데 네가. 왜 눈 감고 있고 계속 왜 안 하냐고. 뒤로 나가라고 말하지. 너 흔히 막 웃고 있으면 말을 이렇게 하고. 그래 안 돼. 으긋으긋 말을 하는데 그렇게 하면 우리 수업을 방해하고 너는 너 때문에 고생할 거야. 너 안 하니까 지금 수업을 멈추고 너한테 말을 하고 있잖아. 선생님이. 수업 집중하라고 알리니? 대답을. 해. 대답을 해. 피해를. 너무. 안 들었잖아. 지금 조사 지시. 지금 뒤로 나가. 눈. 하라고 했잖아. 알겠어? ○○ 대답을 하세요. 대답을 해. enterprise의 뜻이 뭐라고요? 기업. 회사. was. Expected to 뭐 뭐라고 기대되라고 쓰세요. be expected to. 시작. be expected to. 뭐 뭐라고 기대되어진다. 자, 회사는 뭐가 기대되어지냐면 go bankrupt. 밑줄. bankrupt이 파산한이라고 쓰세요. 파산한. 파산. 할 거라고 예상되어졌다. 그리고. 왜냐면. 이. Face. 뭐를 증명하고 있어요? 재정. 적인 위기를 뭐라고 한다? financial crisis. crisis. 자, financial crisis. 시작. financial crisis. 오케이. 시작. financial crisis. 자. 그다음에 기본. provocation은 연어라고 쓰세요. 물고기 연어가 아니라 연어. 라는 거예요. 선생님, 짝꿍 단어. 짝꿍 단어. 그래서 make라는 동사는 요렇게 자주 쓰이는 짝꿍 명사가 있거든요. 저거가. wait라는 동사는 자주 쓰이는 명사가 이렇게 짝꿍 단어를 provocation. 뭐냐면 추계자야. 추계자. 같이 with. 같은 위치에 쓰이는 그 단어들. 알겠어요? 그래서 make a choice는 한 단어로 choose야. choose. 선택하다. 자, make a choice. 시작. make a choice. 그다음에. Make progress. 시작. make progress. 얘는. 뭐야? 진보하다. 아, 발전하다. 이런 뜻이고요. 자, make a statement. 시작. make a statement. 얘는 뭐야? 진술하다. 진. 술하다. 성명하다. 성명. 성명하다. 그다음에 raise가. 올리다. 뭐 이런 뜻이에요. 제기하다. 자, raise money. 시작. raise money. 뜻. 뭐죠? 돈을 모으다. 그렇지. so 잘했어. 박수. 뭐라고. 자, 그다음에 raise awareness. 시작. raise awareness. 어. 인식을 올리자. 그러니까 인식을 올린다. awareness. 인식을. 근데 이게 개념이나 인식이 없었는데 인식을 올리자는 뜻이고요. raise question. 시작. raise question. 문제 제기하다. 문제 제기하다. make progress. 뭔 뜻이에요? 얘 진보. 발전하다. 진보하다. 발전하다. 그다음에 얘들아, 한참 후에 노력하다. make an effort. make. An effort. 써봐. make. An effort. make an. Effort. 얘들 노력하다. 그리고 뭐가 있냐면 제작. 쓰면 돼요. make a copy. Make a. Copy. 이익을 얻다. 이익을. 얻다. make a copy. 그다음에 변명하다. make an exercise. 아니, 아니. ex. Cuse. make. An ex. Cuse. 변명. 하다. 이 세 단어 쓰세요. 자. 노력하다. make an effort. 시작. make an effort. 그다음에. Make a copy. Make a copy. 그다음에 make an excuse. Make an excuse. 얘는 변명하다라는 뜻이야. 누구. 아, 얘 좀 또 자꾸. 아니, 피곤한가 봐. 아니, 근데 왜 이렇게 안 돼? 어거지 안 된다. 알겠어요? 뒤로 나갈 거 있어. 그러니까. 갔어요. 그다음에 어. 기대감을 올리다. raise. expectations. 한번 써보세요. raise 옆에다가. 얘들아, raise. Expect. 기대감을 끌어올린다. 자, make expectations. 아, raise. expectations. 시작. 자, raise expectations. 시작. 따라서 해야죠. 시작. 얘들아, 따라서 해. 다시. 시작. raise expectations. 자. 그다음에. 음. 이제. 여기 빈칸 써보세요. 얘들아. 어, 작은. 작은이라는 게 뭐야? 작은 것. 작은. 작은은 뭐다? raise. 아니. 번. 자금을 모은다. 자금을 모은다. raise fund. 시작. raise fund. raise fund. 얘가 수업 시간에. 이렇게 따로 알려준 거예요. 내가 안 따라 하니. 살짝만. 그러면 선생님들이. 지금. 애들이 안 하면. 선생님이 여기서 선생님이 없어요. 자, 빈칸 1번. campaign. Was. Organized to raise blank of the hazard of a climate change. 이 캠페인. 은. Was organized 개최되다가 없어져요. 구성. 되었다가 개최되었다. 무엇을. 끌어올리기 위해서? climate change. 밑줄. 기후 변화의 hazard. 밑줄. 위험이라고 쓰세요. hazard. 시작. hazard. Hazard. 위험이라고 쓰세요. 위험. 위험해. 그 인식을 끌어올리기 위해서. 자, 그다음에 2번. through. Their company. Effort. 뭐야? 협력을. 통해서. Combined. 어떤 협력이죠? 모아진. 노력. 얘들아, 그러니까 combined. Effort. 가 원래 뭐 모아진 노력이니까 협력이야. 그러니까 한 사람들이 협력을 통해서 과학자. 들은 was slowly 느리지만 그러나 surely 아주 확실한 방법으로 어. Research. 그들의. 연구에서 진전을 보였다. 진보를 보였다. 발전을 보였다. 뭐라고 쓰면 되죠? through the research. 자, 그다음에 3번. 어, 그 기자는. 어. 뭐야? 대통령이. 뭐에 관해서? new policy. 새로운 정책에 관해서 혁명해 주기를 ask. 요청했으나 그녀는 이렇게 하는 것을 거절했다. 이제 빈칸 뭘 쓰면 돼요? make a statement. statement. 여러분, make a statement. 따라왔어요. 자, 그다음에. 이제 우리가 다 끝났죠. 얘들아. 왜냐면 우리가 17페이지 grammar는 다 했죠. 그래서 10턴이야. 10턴이. 왔어요. 그러면 다 끝났어요. 그래서 이제 4과 굉장히 많았죠. 4. 알겠죠? 어. 4과 많지만. 돼요. 학교. 맨 10번째에 있는 학생들 나오세요. 이거 나가서 들어갈게. 모아야 돼. 이름 모아야 돼. 알겠어요? 알겠어요? 자, 야, 내가 얘들 내가. 지금은 그게 제일 쉬워서. 잠깐. 아, 아까. 아까 선생님이 말씀하신 거. 잠깐만. 그냥 가져가. 야, 너들 아직도 나 알바.야 돼. 그리고 어차피 내가 알바야. 몰랐어. 시작한 나라? 시작한. 나라는. 아, 근데 우리는 안 해. 윤석이랑 그 와중에 생각. 살래? 아니면. 나와. 빨리. 다 봤어요. 제가 나눠줬어요. 맛있어. 이제는 물어보자. 맛있는 거. 우리가 재밌어. 우리가 재밌어. 구조화가. 내가 얘들아, 팀이 진행하고. 계속 말하고 있는 애들 나중에 어떻게 할지 모르지만. 내가 선생님이 이렇게. 이게 좋은 거. 그냥 이걸 내버려두면. 얘들아, 이거 모으세요. 지금 총 뭔가 내야 할 게 1, 2, 3. 4. 봐봐. 저. 그러면 8장일 거야. 어휘. 8, 8, 8장. 여러분, 얘는 선생님 원어민이 아니라 여러분이 들어보세요. 그리고. 할 거예요. in Maryland</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/2a4f2484-2ad6-4ef4-8ca5-164377f816ce" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>영어Ⅱ 시험 대비</b><span class="sub">https://www.perplexity.ai/search/2a4f2484-2ad6-4ef4-8ca5-164377f816ce</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261111p3eng.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261111p3eng.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261111p3eng.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261111p3eng.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261111p3eng.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1109p5.html">← 11/09 5교시 영어Ⅱ — 투표…</a><a href="h20261113p2eng.html">영어Ⅱ 발음·문장 반복 →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

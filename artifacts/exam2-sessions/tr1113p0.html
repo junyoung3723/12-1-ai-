@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 수업 기록 요약(아카이브 기록)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="tr1113p0">읽음 표시</button>
@@ -116,19 +127,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 단원은 시험 제외 — 수업 중 교사 확인)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>대통령제·2원집정부제·개헌사 — 정부 형태의 비교 축을 완성한다.</span></div>
+    <div class="ai-body"><p>11/13 정치 보충 수업(교시 미확인)은 대통령제와 프랑스식 2원집정부제, 그리고 우리나라 개헌사를 다룬 회차입니다. 대통령제의 장단점과 여소야대 문제를 다시 정리하고, 이를 해결하기 위한 대안으로 2원집정부제가 등장한 맥락을 짚습니다.</p><p>2원집정부제의 핵심은 ‘이원적 집행부’입니다. 대통령은 국민이 직접 선출되어 외교·국방 등 국가의 기본 방향을 맡고, 총리는 의회 다수파의 지지를 받아 내각을 운영합니다. 두 정당이 다를 때 동거정부가 성립하며, 이때 대통령의 권한과 총리의 권한이 충돌할 수 있습니다.</p><p>개헌사는 우리 헌법이 어떤 문제를 해결하려고 바뀌어 왔는지를 보여 줍니다. 대통령 직선제로의 전환(1987년), 임기와 권한 조정, 정부 형태 논의가 반복되었습니다. 시험에서는 ‘개헌 절차’(국회 의결 → 국민 투표)와 ‘정부 형태의 변화’를 구분해 묻습니다.</p><p>짧은 요약 회차라도 비교표를 채워 두면 서술형에서 바로 쓸 수 있습니다. 대통령제·의원내각제·2원집정부제를 ‘누가 행정부를 구성하는가 / 누가 책임지는가 / 어떤 갈등이 생기는가’ 세 축으로 정리하세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>2원집정부제 = <b>이원적 집행부</b>(대통령 + 총리), 동거정부 가능</li><li>개헌 절차: <b>국회 의결 → 국민 투표</b></li><li>우리나라 정부 형태의 변화와 1987년 직선제 개헌</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>개헌 절차에서 국민 투표를 빼고 국회 의결만 쓰는 답안.</li><li>동거정부를 ‘연립정부’와 같은 말로 쓰면 감점 — 의미가 다르다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>3형태 × 3축 비교표를 시험 전날 한 번 그려 본다.</li><li>개헌은 ‘국회 → 국민’ 두 단계로 외운다.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Ⅰ. 시민 생활과 정치</b> — 정치의 의미, 민주주의와 이념, 국가의 기능, 시민의 정치 참여, 헌법의 의미·기본 원리, 기본권의 제한과 헌법재판소</li><li><b>Ⅱ. 정치 과정과 참여</b> — 선거·여론·이익집단·정당 등 정치 과정 참여 (NGO 단원은 이번 시험에 내지 않는다고 수업 중 확인)</li><li><b>Ⅲ. 민주 국가의 정부 형태</b> — 권력분립(몽테스키외)과 상호 견제, 대통령제·의원내각제·프랑스식 2원집정부제(동거정부) 비교, 여소야대·레임덕</li><li>국회 — 임기 4년·정원 300명(지역구 254+비례 46), 교섭단체 20인, 본회의 의결 정족수(재적 과반 출석+출석 과반 찬성), 법률안 제정 절차, 재의결 정족수, 헌법 개정 절차</li><li>행정부·사법부 — 정부 형태에 따른 행정부 구성, 사법권 독립·법원의 종류(공책 필기 11/16·11/17)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">정치 6문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">정치 6문항</span></h2>
     <div class="q" data-id="pol-q1" data-a="1">
       <div class="qt">국회 정족수 · 1/6</div>
       <div class="qq">재적 300명인 국회에서 대통령의 재의 요구가 있은 뒤 법률안을 재의결하려면?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>재적 과반수 출석 + 출석 과반수 찬성</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>재적 과반수 출석 + 출석 2/3 이상 찬성</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>재적 2/3 이상 출석 + 출석 과반수 찬성</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>재적 2/3 이상 찬성</span></button>
@@ -158,7 +183,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">159자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">159자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 수업 기록 요약(아카이브 기록)</span></div>
     <details class="raw"><summary>원문 펼치기 (159자)</summary><pre class="raw" id="rawBody">11/13 정치 보충 — 대통령제와 2원집정부제
 11/13 0교시 · 정치
@@ -173,10 +198,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: base.json 수업 기록</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1113p0.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1113p0.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1113p0.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1113p0.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1113p0.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261110p1pol.html">← 대통령제 전시회·정부형태</a><a href="t1116p3.html">11/16 3교시 정치 + 옆반 … →</a></nav>
@@ -213,6 +251,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

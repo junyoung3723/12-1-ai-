@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261104p3eng">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>대안투표(AV)는 ‘1위가 없을 때 2순위로 넘어간다’는 제도다.</span></div>
+    <div class="ai-body"><p>11/04 3교시는 ‘대안적 방법(alternative method)’을 다룹니다. 여기서 alternative는 ‘대안의’라는 뜻으로, 다수대표제의 단점을 보완하려는 선거 방식을 가리킵니다. 다수대표제는 최다 득표자만 당선되므로, 유권자가 많아도 당선 가능성이 없는 후보에게 표를 주면 표가 낭비됩니다.</p><p>대안투표(AV, alternative vote)는 후보에게 순위를 매기게 합니다. 1순위에서 과반을 얻은 후보가 없으면 최하위 후보를 제거하고, 그 후보를 1순위로 찍은 표를 2순위 후보에게 옮깁니다. 이 과정을 과반이 나올 때까지 반복합니다. 그래서 ‘순위 투표·이양’이 핵심 개념입니다.</p><p>수업에서는 this means that(이것은 ~을 의미한다) 구문으로 제도의 의미를 설명하는 표현을 익혔습니다. 또 weakness(약점), weak point 같은 어휘를 정리하며 장단점을 말하는 표현을 연습했습니다. 앞서 dis-를 붙여 반대 의미를 만드는 실수(disadvantage와 혼동)도 함께 짚었습니다.</p><p>시험에서는 세 제도(다수대표제·대안투표·단기이양식)의 <b>득표 처리 방식</b>을 비교하는 문제가 나옵니다. ‘과반 여부 → 이양 여부 → 대표성’의 세 축으로 표를 만들어 두세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>alternative = <b>대안의</b>, alternative vote = 순위 투표·이양 방식</li><li>AV: 과반 없으면 <b>최하위 제거 → 2순위로 표 이양</b> 반복</li><li>this means that + 완전한 문장(의미 설명 구문)</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>AV를 ‘비례대표제’와 같은 것으로 설명하는 오답 — 표 이양 방식이다.</li><li>weakness를 dis-로 만들려는 어휘 오류(disadvantage와 구분).</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>AV 3단: 1순위 집계 → 과반 확인 → 최하위 제거·이양.</li><li>장단점 표현: advantage/disadvantage, strength/weakness로 짝을 맞춘다.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Lesson 3 Life is Sum of Choices</b> — 상관접속사(not A but B 등)와 수일치, 가정법(If it were not for / If it had not been for / Without / But for)</li><li><b>Lesson 4 Create a Greener Tomorrow</b> — 지문(e-waste 전자 폐기물): on one’s way to / the rest of, 사역동사 have+목적어+p.p., 병렬구조, will be contributing to(미래진행)</li><li>Lesson 4 문법 POINT — <b>당위성을 나타내는 that절</b>: suggest·demand·require·insist·recommend + that + (should)+동사원형 ↔ 단순 사실 전달은 직설법</li><li>Lesson 4 문법 — 복합관계대명사(whoever·whichever·whatever)의 쓰임, 어휘(15~99쪽)</li><li><b>10월 모의고사(고2)</b> — 빈칸·순서·문장삽입·어법·어휘 유형</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
     <div class="q" data-id="eng-q1" data-a="2">
       <div class="qt">have + O + p.p. · 1/5</div>
       <div class="qq">She can have it ___ at the repair shop.</div><button class="opt" data-opt="0"><span class="oi">①</span><span>repair</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>repairing</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>repaired</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>to repair</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">9,670자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">9,670자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (9,670자)</summary><pre class="raw" id="rawBody">Additional address: 14 Titan Florida. Trafor. CPR? No. ○○. Suprav A를 써라. 여기 있잖아. 그렇죠, alternative method에 대해서 보여드릴게요. 그렇죠, AV라고 하지? 몇 페이지죠? ○○. 이런 식으로 하면 ○○ 봐봐. 잘 되어 있잖아. 별로 없었지? 나는 그냥 단순하게 말씀드린 거거든. 진짜 건드리시면 안 돼. 말해줘서 부담된 건 아니고, 다 보고 있어. 이거 저번에 했잖아. 지금. 이렇게. 하면 내가 계속 말씀드릴게. 어제 12월 3월 2일, 3일. 어제. 3일. 3일 화요일. 3일. 열심히 듣고 있다고. 이야기 추천이라는 거. 선생님 놀라워. 나하고 사람처럼 이야기하네. 역시 이럴 줄 알았지. 열심히 할 줄 알았지. ○○ 이럴 애가 아닌데 배우시면 되냐고. 그래서 같이. 된 덕분이에요. 좋은 단일생 만나서 아이들이 너무 좋아하고 있어. 아이들이 상상도 못 하게 말씀드렸지. 굉장히. 어깨. 많이 올라갔어. 많이 올라갔어. 좋아하셨어. 자, 우리 애들이 뭘 할지 모르겠어요. 애들이 뭘 할지 모르겠어요. 전기준 씨. 아무것도 안 해. 그냥 배우시면. 돼요. 아무것도 안 해. 아, 진짜요? 알겠어요. 선생님 한번 고민하도록 할게요. 저기 뭐야, 탭 이런 거 같이 써주세요. 걸리는 순간 되게 많이 빼먹지 못한다, 이제. 그렇죠. 탭을 집어넣으세요. 야, 여기 항상 맞아? 옵션. A 여기 맞아요? 아니요. 다음이요? 여기예요? 네. 자, this means that. 자, 매트 동사면 어떻게 하죠? Meet that mat. Meet that mat. 뭐죠? 의미야. 의미야. 어제 선생님이 맞아. 하나 잘못했어, 얘들아. 약점을 뭐라고 했지? Weakness 또는 weak point. 또 뭐가 있다고 했죠? 하나 내가 잘못 써줬어. disfavorite이 아니라. disfavorite이 아니야, 얘들아. 무슨 메리트인데? 내가 DIS라고 잘못 써준 거야. 메리트. 메리트 알지? 장점이라는 뜻이지. 여기 dis가 아니야. 미안해, sorry. 내가 좀 헷갈렸는데 dis가 아니라 weak. 가 아니라. 가 아니라. D로 시작해요. D. 쓰세요. 쓰세요. 이렇게 ○○ 가장. 선생님이 보도록. ○○. 이쪽으로 나올까요? 탭 괜찮아요. 어제 그렇게 간절하게 나와서 잘했잖아. 선생님이 이걸 쭉 이어가기 위해서 내가 쭉. 무슨. 쭉 가기로 했잖아. 쭉 가기로 했잖아. 안 되고. 어제는 억지로 붙여주셨어요. 그러니까 내가 그렇게 했는데 쭉 가야지. 쭉 안 붙였어요, 지금. 저희가 열심히 채우면 되잖아요. 안 돼. 그럼 ○○ 지우고, 너희들은 너희대로. 자, 아무튼 this means 이건 뭘 의미하냐면 대처를 의미한다. 대처 단어 묶으세요. 얘는 목적 단위야. 옵션 B가 뭐였지, 얘들아? 옵션 B가 make, save이잖아. 빵 피하는 거. 11 total vote. 총. 10. 표를 받았어. 애들아, 앞뒤를 서로 비교하고 있기 때문에 Y는 동안애가 아니라 가면애라고 쓰세요. 가면애. While option C had only 9. 오직 C는 아까 뭐야? charity consult죠? 얘는 9표만 받았대. As a result, 밑줄. 결론적으로. As. A result. 자, as a result. 자, as. A result. 그리고. The fake sale. 기사나. 이 would be the winner. 이게 어디냐, 근데. 이게 가짜야, 지금? 우리가 지금 A를 한 번도 안 해, 얘들아. 근데 저번에 애들이 어. A를 여기다 붙이냐. 그러니까 이제 얘들아, 결과가 똑같이 틀려. 이게 다수결의 원칙에서는 뭐가 나왔어? C가 나왔잖아. 근데 AV를 한 거야. 뭐가 나왔어요? B가 나왔지. 바이크. 내가 메이크. 베이크. 베이크. 바이크는 어떻게 했어? B. 그렇지, BIK. 잘 찍었어. 알았어. 그것만 하라고 내가 한 번 해. 얘들아, 그래서 다수결에다가 어떤 거를 조금 부각하면 이 AV가 돼요. alternative method는 뭐를 좀 부각한 거예요? 옵션. 뭐야? 1순위야, 2순위야? 맨지막이야, 2지막이야? 2지막을. 준 거지. 2지막까지 고려한 거지. 이해됐죠? 가장 적은 숫자 A를 완전히 다 지워버리고. 지워버린 것 중에서 B, C가 있을 거야. 아니, 그 두 개의 숫자 남은 것을. 2지막. B에 해당되는 건 B에다가 더해주고, C에 해당되는 건 C에다가 더해줬잖아요. 그랬더니 결과가 바뀌었잖아. 이해돼요? 어떻게? 정말 알겠습니다. 저 여기까지 왜 숫자가 뭐가 나와. 하이. 소연이. 소연이. 알아볼라. 뭐라고 했냐고. 정확하게 손 들어. 이해 안 돼요? 아, 진짜 안 돼. 아, 그럼 다시 키울 거야. 다시 알려줄게요. 자, 다 들어보세요. 2초 기다리세요. 7페이지 보세요. 7페이지. 얘는 다수결이야. 다수결은 그냥 1지막만 보는 거야. 맨 앞에 있는 게 A. A, B, C 중에서 문자 맨 앞에 있는 게 1지막이야. 알겠어? 1지막 A를 선택한 거는 지금 위에 딱 나와 있잖아. A, B 해가지고. 아니, A 두 개. 파란색으로 떼지고 있죠? 그게 지금 4+1이니까 다섯 표잖아. 근데 B를 1지막으로 쓴 건 뭐야? 육아 거 하나. 우리가 7, 7표 받았죠? 그다음에 C를 1지막으로 쓴 건 뭐예요? 6+2. 그래서 8이잖아. 어떤 거 제일 많아? C가 많잖아. 그래서 다수결의 원칙은 1지막만 고려하기 때문에 C가 됐어요. 옵션 C가. 알겠어요? 근데 71페이지 표를 보면 똑같은 표를 가져왔는데 가장. 적은 숫자, 다수결에서 가장 적은 숫자를 득표한 A를 없애버렸어. 그리고 그. 첫 번째, 두 번째 칸을 이제 나누는 거야. 2순위에 따라서. 첫 번째. A, B, C에서 내. 표는 어디에다 주냐면 B를 2지막에다 한 B에다가 주는 거야. 그러니까 B는 육아고 1이잖아. 이게 4를 더하면 12야. 합계가 되지? 따라. 왔어요? 근데 7. 은 뭐야? 6+2인데 그 C를 2지막으로 한 두 번째 칸에 있는 걸 팔았다 했지? 그거를 C에다가 주는 거야. 그래서. 6+2+1. 이렇게 돼가지고. 9개가 된 거죠. 그래서 뒤집어진 거예요. 결과가. 따라왔어요? A는 몇 득표한 거예요? A는 가장 적은. 가장 적은 것은 일단 없음. 그리고 표를 여기 숫자를, 수를, 표수를 다시 재분배한 거예요. 2순위. 따라서. 따라왔어요? 한 번만. 똑같아요. 지금. 아, 몰랐다. 여기서. 알았어요. 이제 여긴 잘 모르겠어요. 아, 뒤에서 더 몰라? 너 알았 줄 알았지. 너, 너 알아? 이게 뭐야. 아, 다시 알려줄게. 얘들아, 봐봐. 그러면 70페이지가 이해됐니? 0나? 어, 이해됐지? 70페이지가 다수결은 그냥 1순위만, 1지막만 고려할 거야. 나머지는 순전. 1지막. 그렇지. A, B, C에서 A를. 가장 많이 쓴 것만 생각하는 거야. A는 내. 표. +. A, C, B로 쓴 것도 한 표. 거기까지 이해됐죠? 내가 설명을 좀 잘 못했다. 알겠어요? 그다음에 72페이지 표는 이제 여기서 잘 들어봐. 그리고 이제 일단은 여기 AV는 처음에 가장 득표. 수 적은 거 있지? 다수결에서. 걔는 일단 제껴. 그리고 그 표를 주기만 안 되고 얘를 차별했는데 어딘가에 재분배를 해야 해줘야 돼. 모든 걸 해주는 게 아니라 첫 번째. A, B, C에서 내 표 나오는 거 있지? 이거는 2순위가 2지막이 뭐야? B를 썼잖아. 그러니까 B에다 줘야지. 내 표를. 알겠어요? 그러니까 B는. 어디? 다수결의 원칙에서 6+1. 지금 나와 있잖아. B가 지금 연두색으로 71페이지에. 그렇죠? 그리고. 아, 영어. 나. B를 1지막으로 쓰면. 어, 여기, 여기. 이게 지금 B잖아. B를 1지막으로 쓴. 6+1에다가 4를 더해주는 거야. 뭔지 알겠지? 메인 걸 비워서 주는 거라고. 자. 이거. B, 여기 C, 이제 모아놨어. 모아놨어. 얘네는 이제 다수결의 원칙에 의해서. 얘네가 제일 조금 있잖아. 5잖아. 얘는 7이고 얘는 8이지. 그러니까 얘는 A를 없애버려. 너무 조금 받았다고 없애버려. 그러면 이 표가 사라진 게 아니라 이제 AV에서는. 어, 얘는 어디한테 주냐면 이 표는. B에다가 줘야 돼. C에다 줘야 돼. 2지막을 이 사람은 중요하게 B를 중요하게 생각했잖아. 2지막은 B를 선택한 데가 여기잖아. 그렇지? 그래서 6+1+. 4를 여기다 주고 얘도 그냥 없애면 안 돼. 이 한 표는 어디로 가냐면 2지막이 C잖아. 그러면 C한테 주는 거야. 얘한테. 얘한테. B를 얘한테 준 거예요. 2지막. 다수결의 원칙에서 가장 표를 적게 받은, 그리고 일단 없애. 그리고 그 표를 재분배를 해야 한대. 다수결이나 표를 주는 게 아니라 2지막. 한테 준다고요. 따라왔어요? 아, ○○ 잘 모르겠다. 아, 좀 더. 네? 이해했어요? 너. 했어, 안 했어? 모르는 것 같은데? 알아요, 몰라요? 어. B, 그렇지? 진짜 몰라? 아, 몰랐다네. 진짜. 정치식 아니야? 아, 뭐야. 이거 다수결은 이제 1순위. 그거만. 한다는. 그럼 이거. 역시 4표를 없애면 정답 A. 나중에 찾을 수 있는구나. 아이고, 너 또 혼자. C 줬다. 말도 안 돼. 자, 봐봐. 얘가. A는 5. B는. 7. 표, C는 8표잖아. 1지막만 봤을 때 A는 1지막이야. 1지막, 3지막. 아. 1지막은 본인이 가장 좋아하는 거, 가장 투표하고 싶은 거, 내 편에다 쓰고. 두 번째는 그다음 거, 세 번째는. 2순위. 2순위, 3순위, 1순위. 이렇게 하는 사람이 4명. 이 표가 똑같아. 근데 다수결에서는 지금 1지막만 생각하는 거야. 다수결은 1지막만. A는 A를 가장 1지막으로 가장 먼저라고 생각한 거. 근데 이제 이거하고 이거의 차이점은 뭐냐면 얘는 너무 1지막만 생각해서 표가 50%. 이상 되지 않아도 그냥. 어디 얘가 지금 8표였잖아. 8표가 바로 내가 이겼잖아. 내 7표도. 얘는 70%밖에 안 돼. 왜냐면 20명 중에 8명 곱하기 그러면 80%밖에 안 돼. 50%가 안 됐음에도 불구하고 승자가 되는 거야. 옵션. C가. 되는 거야. 그래서 내가 맹점이 있어. 단점이 있어. 그럼 AV. 뭐 한번 해줄게. E가 2지막을. 고려해 주는 거야. 이해됐어요? 어, 일단 A는 내가 제일 조금 있잖아. 내가 제일 조금. 이제 A를 일단 죽여. 그리고 죽이는데 이 표가 살아 있어야 돼. 아. 얘를 없애는 게 아니라 이제 주는 거야. 근데 이 표는 얘는 B를 두 번째로 좋아하잖아. 그러니까 B한테 줘야 돼. C한테 줘야 돼. 이제 내 표를. B요. 그러니까 B는 7표에다가 내가 이렇게 준 거야. 이해됐지? 네. 그럼 이 표는 얘가. 봐봐. 얘는 C한테 주고 B한테 주고. C요. C가 있지. 7표에다가. 알겠어요? 네. 그래가지고 결과가 어떻게 돼? 달라지지. A는 일단 없애. 얘는 11표가 돼. B는. C는 내 표가 돼. C가 8표. 아, 9표. 9표. 아까는 여기서는 C가 제일 강했는데 여기서는 B가 강해. B가 어떻게 돼? 그 결론이. 결과가 여기는 다수결에서는 C가. 알겠어요? 아, 좋아. 알고 있어요. 분명히 알아. 보면 눈, 얼굴도 딱 봐. ○○ 알겠어? 근데 요라고 하는 것 같아요. 네가 설명해. 일단 알아. 너랑 누구. 얘도 몰라가지고. 얘 눈이. 자, 얘 눈이 몰라서. 얘 눈이. ○○. ○○, 몰라도 괜찮아. 커질 필요까지는 없잖아. 일어나, 빨리. 빨리 일어나. ○○ 너무 착한 거야. 이따가 유리랑 같이 알려줄게. ○○. ○○. 알았지? 너무 속상해서. 보지 않고 있어. 써보세요. 써보자. 써보세요. 얘들아, 이거 써. 너 알겠어? 알았지? ○○ 알고. 알겠어? 진짜로? ○○ 알고 있다고. 아니, ○○ 먹는다는 게 그렇게 좋아? 너 왜 이렇게 그리 귀여워. 눈 알고 있는데 왜 이렇게 귀여운 것 같은데. 알겠어요? 뭐야, 너 지금 어디 있는 고리인지 나는 진짜. 지금 레슨 초반 아니고. 너 예전에 초등학교 때도. 싫어. 빨리 써, 얘들아. 이거 쓰고 내가 ○○ 그 친구들이 ○○. ○○. 썼어? 아니. 아니. 뭐. 자, unforced clean. Unforced clean. 불행하게도, 안타깝게도 네 AV 메서드나 perfect either. 이거는 언제 오는 거야? 진정이야, 부정이야? 부정. 이 아니라? 부정. 긍정은 뭐가 와? 긍정은 뭐가 와? 빨리 말해. 긍정이요? 어, 긍정문일 때는 뭐가 와? Positive. 응? 엄마 또 왔어. 2. 2. 2. 부정문은 either. 의문문이나 부정문은 either. 그럼. 평서문이나 부정문. 그냥 아무튼 긍정문은 2. AV 방식은 또한. 완벽하지. 않아. 그래서 이제 나온 게 뭐야? 콘도세를 그. 뒤에 보면 콘도세를 나오죠. Sometimes allows second preference. 자, 그거는 그대로 allow. 엄청 긍정사. 예정식. 우리 영어 책이랑 C식이요. 목적은 뭐예요? Second preference vote까지가 얘가 목적어야. 얘가. 목적어. 얘가 목적어고. 얘가 목적이었고. 항상 2가 없다라는 게 중요하죠. Allow 동사는. 자, AV. AC 가르치는 게 AV 메서드야. 이렇게. 어. 대안. 방식. 때때로 뭐를. 하도록. 하냐면, 이지만 second. Preference vote, 이지만. 이지만이 have. Greater influence. 더 큰 영향력. 너보다. Then first preference vote. 이지만이 have보다 더 큰 영향력을 가지게 한다라는 뜻이죠. 알겠죠? 이지만이 많이. 원래 표는 이지만으로 뽑았는데 이지만. 은. 영향력이 더 큰다라는 뜻이죠. 따라와요. 네. 네. 이제 뒤로 넘길게요. 나는 어제 무작정 얘기 많이 많이 얘기했는데 괜찮긴 하구나. 어떤 걸까? 또 이해 안 되는 거다. 같은 거. 어렵잖아. 어려워요? 자, in this case, 이런 경우에 있어서. 그러니까 make say 1. 그. 옵션 B가 이겼어. 그래서 1은 동사 변형 어떻게 하죠? 1. 1. 자, with 1. 1. 자. With 1. 1. With 1. 1. With 1. 1. Vote. Vote. 그러나. This was mainly due to the second preference vote. It received. 자, 어, 빵 탄비가 이겼음에도 불구하고 이것은 주로. Mainly with을 주로. Due to. with을 때문에. Going to. because of. 덕택에 하면 thanks to. Going to. 여러분, go and going to. Due to. because of. 자, 다음. 뭐가 와? 거리와 아니면 명사와. 명사 9가 오죠. 명사는 명사 9. 어, 이지만 표. 때문이다. 자, 이지만 표를 꾸며주는 게 it received. receive. 받다라는. 동사를. 없기 때문에 목적격 관계동사 대신에 which가 생략이 되어 있죠. 목적격 관계동사 생략 가능하죠. 따라왔어요. 음식 뭐 나왔어? 오늘은. 여기 뒤에 써 있습니다. 식빵에 덮밥에. 오리지널. 여기 좋아하는 건 치킨 마요 덮밥에. 뭐가 맛있다고? 콩나물국 맛있어요? 어, 다 맛있는 거 엄청 많이 넣었죠. 다 맛있다고. 아, 우리 토요일이구나. 토요일 진짜 여러분 좋아하는 날이네. 네, 수요일 급식. 이제 좀 체급이 낮아진 것 같아. 옛날에는 막 비빔밥. 수요일에 무게감이 좀. 어쩐지, 어쩐지. 옛날에 불가 나왔는데 지금 안 나와? 얘네는 그냥 고기면 장땡이지. 둘. 다 급식이 제일 맛있었어요. 월요일 날? 제일 맛있었어요. 제일 맛있었어요. 맛있었어요? 없네. 다 콘도세를 냈어. 야, 딱 이름 보니까 콘도세. 어느 나라 사람 같아? 캐리나인가? 브라질. 프랑스. 지금 난리 났지, 애들아. 야, 유럽에 지금 난리 난 사건이 뭐가 있어? 시위. 시위. 사람들이 프랑스가 유럽이 좋으면. 이스라엘. 이스라엘. 유럽. 그건 전통이고. 화재. 그러니까 보통 일어났잖아, 지금 많이 퍼지고 있잖아. 그게 표에. 중간에 2은 학생들 위주로 해가지고 이제 불만이 커지고 또 뭐가 지금 가장 위험하냐. 식량에 관련된 거. 미국. 뭔 소리야, 지금 유럽에서 막 더 퍼지고 있어, 지금. 그. 뭐가 퍼졌지? 외투기? 그 72시간 동안. 추위에. 그럼 일본 아니야? 아니야. 유럽에서. 72시간 비상복한 거? 네. 그거 지금 다 유럽도 그렇고 지금 일본도 그렇고. 아니야. 식량에 관련된. 어. 지금 아트가 막 공격받고 있잖아. 아트. 몰랐어요? 아무래도 다이소. 큰. 다 들어가가지고 다이소. 냉동. 냉장 식품도 있잖아. 냉동 냉장. 걔가 해외를 가가지고 지금 이게 뜨거워졌잖아. 그래가지고 얘네가 지금 난리 났어. 그냥 프랑스에서 살던데 얘가 이제 돈이. 얘기해. 이게 지금 퍼져나가. 네덜란드. 그냥 위험한 상황이야, 그치? AI가 우리를, 우리 삶을 어때요? 이렇게도 하지만 위험하게. AI 때문에. 위험해요? AI 때문에요. 이게 이제 해킹이 발달이 되니까 AI가 막 이렇게 발전이 되면서 이런 해킹 사례가 엄청나게 늘었죠. 그러니까. 그래서 우리 세계라는. 우리나라. 뭐야, 대통령 지금 여권도 독식한다고. 취한 거야? 심박수가 어떤 건지 알아? 위험한. 부정. 여러분, 책에 나와 있어서 여러분 책에 대해서 책 읽어보세요. 뭐, 뭐 하는 사람인데. 프랑스에. 코아까야? 어, 철자. 철학가. 니코다지 콩두세. 그거는 방식으로. 그 이름 따서 명령 변화. 여러분도 뭔가 편한 뭔가를 해. 남들. 할 수 있니? 홍성중법. 홍성중법. 우리 나중에 전쟁 나서 저희 막 언젠가는. 사투리야. 뭐 뭐 대 뭐 뭐 해가지고 이제 경우의 수를 다 적어야 될 것 같아. A 대 B, B 대 C, A 대 C. 화면에 애들 딱 화면을 봤을 때 이게. 11 대 9, 11 대 9. 엄마, 정말 신기하다. 11 대 9는 다 똑같게. 이건 누가 이겼어요? 딱 보니까. 어, B가 이겼어. 일단은. 근데 A에서 B 하니까 누가 이겼어? A가 이겼어. 그러면 A가 이기고 있지. 그러면 A하고 C는 말할 필요도 없지. 누가 이긴 거야? A. A는 뭐야? 옵션 A는 뭐죠? 알기 쉬우지. 그러니까 어때? 결과 다 틀리지. 자, 발음이. 자, 이제 마지막으로 수영 카운실. 자. 이 자초의 아이들이 카운트에 대해 내가 동사야. 세다. 고트. 세. 과거형이죠. 자, 그다음에 아이들은 부사구문이라고 쓰세요. 동시 동작이라는 것은 세면서 뭐 하면서 셋다 이 말이죠. 콘도세를 이 방식으로 표를 썼다. 이런 뜻이지. A 대 뭐 vs 지금. 나 진짜 어떡하지. 난 이제 봐도 어쩔 수가 없다. 추세는 시간밖에 없어. 얘네 정말 저 아이 때문에 어떡해야 돼. 선생님. 뭐해. 그런 거 좀 자는 것이고 패드는 패드니. 패드는. 어제는 30분 내가. 내일. 까지 내가. 열심히 했는데 내일 여기는 반짝반짝 하면서는 내가. 문을 치워. 치워. 속이 아프네. 속이. 막 뭔가 어지럽다. 숨을 낼 수도 없고. 네. 아, 그거. 아니. ○○ 아파서 말을 못 하고. ○○ 살아서. ○○ 아파서 예약 못 하고요. 그냥 다 안. 돼. 내일까지 이어지면 어떡해. 이어지면. 내일 영어 없어. 다행히 영어. 자, 이러한 방식은 이 빨간 밑줄, 이 빨간 줄 뭐야? 관리 시간 포함하면 0원. 이 방송. 은 뭐를 연관시키냐면 compare a with. B. compare a to B. 여기서는 그게 아니네. 자, water separation is 투표자의 선호도를. 비교하고 있어. between 뭐와 뭐 사이. 자, between은 두 개 사이야. 두 개. 그러면은 셋 이상은 뭐라고 해? 뭐 뭐 사이에. between은 둘 사이째에 뭐 뭐 사이에고 셋 이상인 데는. 그렇죠. 뭐. 주모가 알았지. 어모. 자, 아무튼 그 선생님이 얘네들을 이렇게 모시는 거예요. 그래서 그 선생님에게 잘 보이기 위해서 나는 어떻게 했어? 수업 시간에. 열심히 지령을 받았나? I&#x27;m</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/ba9c770a-0143-4f24-9b9c-bdef12e8ce80" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>영어Ⅱ 독해(대안적 방법)</b><span class="sub">https://www.perplexity.ai/search/ba9c770a-0143-4f24-9b9c-bdef12e8ce80</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261104p3eng.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261104p3eng.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261104p3eng.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261104p3eng.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261104p3eng.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261028p3eng.html">← 영어Ⅱ 교과서 67쪽</a><a href="h20261109eng.html">영어 문법(no+명사 부정) →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
