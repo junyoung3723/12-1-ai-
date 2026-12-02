@@ -252,7 +252,7 @@
 
       <section class="sec">
         <div class="sec-hd">
-          <div><h2>날짜 블록 아카이브</h2><p>10/19 ~ 12/01 · ${days}일의 기록. 날짜 블록을 누르면 그날의 글이 펼쳐집니다.</p></div>
+          <div><h2>날짜 블록 아카이브</h2><p>10/19 ~ 12/02 · ${days}일의 기록. 날짜 블록을 누르면 그날의 글이 펼쳐집니다.</p></div>
           <a class="btn btn-sm" href="#/archive">전체 보기</a>
         </div>
         <div class="grid g-3">
@@ -457,7 +457,7 @@
     return `${chrome('#/archive')}
     <main class="wrap">
       <section class="course-head">
-        <span class="eyebrow">아카이브 · 10/19 ~ 12/01</span>
+        <span class="eyebrow">아카이브 · 10/19 ~ 12/02</span>
         <h1 class="course-title">날짜 블록으로 읽는 2차고사</h1>
         <p class="lead muted" style="margin-top:10px;font-size:14px">블로그 피드처럼 하루씩 쌓였습니다. 날짜를 누르면 그날의 글이 열리고, 글은 아티클처럼 읽힙니다.</p>
       </section>
