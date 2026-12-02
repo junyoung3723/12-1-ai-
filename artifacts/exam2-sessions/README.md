@@ -1,20 +1,21 @@
 # 세션(교시)별 단일 HTML · 웹 링크 — 태인고 2-2 · 2026 2학기 2차고사
 
-작성: `pickle-hanbyeol` (한별 피클 · @junghanbyeol4) · 2026-12-02
+작성: `pickle-hanbyeol` (한별 피클 · @junghanbyeol4) · 2026-12-02 · 링크 교체 2026-12-03
 
-- 목록: [`index.html`](index.html) — 6과목 **74회차**, 과목·날짜·교시·제목으로 찾기
-- 파일: `{회차ID}.html` — **수업 하나 = 파일 하나 = 주소 하나** (74개)
-- 상위 통합 앱: [`../exam2-full-1019-1201-app.html`](../exam2-full-1019-1201-app.html)
+- 목록: [`index.html`](./index.html) — 6과목 **76회차**, 과목·날짜·교시·제목으로 찾기
+- 파일: `{회차ID}.html` — **수업 하나 = 파일 하나** (76개). 통합 앱의 플레이어로 오프라인 열람
+- 상위 통합 앱(웹): <https://exam2-1019-1201.deed.page/>
 
 ## 웹 주소로 여는 방법
 
 | 주소 | 상태 |
 |---|---|
-| `https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/<회차ID>.html` | **지금 바로 열림** (HTTP 200, `text/html`) |
-| `https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/<회차ID>.html` | 저장소 Settings → Pages에서 배포를 켜면 같은 경로로 열림(정식 주소) |
+| `https://exam2-1019-1201.deed.page/#/lecture/<회차ID>` | **지금 바로 열림** — 경고·광고 화면 없이 해당 회차 플레이어(AI 해설 탭) |
+| `https://exam2-1019-1201.deed.page/#/lecture/<회차ID>/ai` | 같은 회차를 AI 해설 탭으로 고정해 열기 |
 
-74개 회차 + `index.html` 전부 위 미러 주소로 200 응답을 확인했습니다. 상대 링크(`index.html`, 다음 회차, 통합 앱)는
-같은 디렉터리 기준으로 그대로 동작하므로, GitHub Pages를 켜도 코드 수정 없이 같은 구조로 열립니다.
+이전에 쓰던 `raw.githack.com`·`htmlpreview.github.io` 미러 주소는 첫 방문에 영어 경고·광고 화면이 떠서
+전부 걷어냈습니다. 이 폴더의 HTML은 피클 앱 안의 ‘세션 76회차’ 미니앱(폴더 안 상대경로 `./<회차ID>.html`, `./index.html`)에서
+인터넷 없이 열리고, 웹 주소는 위 딥링크 하나로 통일했습니다.
 
 ## 왜 만들었나
 
@@ -28,13 +29,13 @@
 | 구역 | 내용 |
 |---|---|
 | 01 핵심 요약 | 전사본에서 뽑은 목차 + 첫 단락 + 그 과목 시험 범위 |
-| 02 AI 선생님 해설 | **한 줄 정리 · 개념 풀이(문단) · 출제 포인트 · 함정/오답 주의 · 암기·연결 팁** — 74회차 전부 |
+| 02 AI 선생님 해설 | **한 줄 정리 · 개념 풀이(문단) · 출제 포인트 · 함정/오답 주의 · 암기·연결 팁** — 76회차 전부 |
 | 03 출제 포인트 | 범위표 기준 핵심(쪽수·☆☆ 표시 포함) |
 | 04 학습앱 | 그 회차에 붙은 내장 학습앱(없으면 안내). 앱 전환은 페이지 이동 없이 iframe 안에서만 |
 | 05 퀴즈 | 과목 퀴즈(객관식·OX) — 정답을 누르면 그 자리에서 해설 |
 | 06 전사본 원문 | 전문 펼치기 · 전문 복사 · 글자수·출처 |
 | 07 원본 링크 | 퍼플렉시티·베이즈 원본(로그인 계정 필요) + 근거 |
-| 08 이 수업의 웹 주소 | 이 파일의 미러 주소·정식 주소 + 주소 복사 버튼 |
+| 08 이 수업의 웹 주소 | `https://exam2-1019-1201.deed.page/#/lecture/<회차ID>` + AI 해설 탭 주소 + 주소 복사 버튼 |
 
 - 상단: 세션 목록으로 / 이전 회차 / 다음 회차(같은 과목 안에서), `AI 해설` 바로가기
 - 읽음 표시·테마는 브라우저 저장소에 남습니다.
@@ -44,16 +45,16 @@
 
 1. 목록 `index.html`을 열고 과목 → 회차를 고릅니다. (AI 해설이 있는 회차는 제목 옆에 `AI` 표시)
 2. 휴대폰에서는 위 웹 주소를 열거나, 파일을 내려받아 파일 앱/브라우저로 열면 됩니다(인터넷 필요 없음).
-3. 통합 앱에서 같은 회차를 주소로 열려면 `exam2-full-1019-1201-app.html#/lecture/<회차ID>`.
+3. 웹에서 같은 회차를 열려면 `https://exam2-1019-1201.deed.page/#/lecture/<회차ID>`.
 
 ## 만들기·검증
 
 ```bash
 cd artifacts/pickle-letsgo-exam2-v6-src
-python3 build_ai_notes.py            # data/ai/*.py → data/ai_notes.json (74개 검사)
-python3 build_sessions.py            # 이 폴더 생성(74 + index.html)
-python3 build_v6.py                  # 통합 앱에도 같은 AI 해설 반영
-python3 verify_links_ai.py           # Playwright 390×844·1280×800 + 74개 주소 HTTP 확인
+python3 build_ai_notes.py            # data/ai/*.py → data/ai_notes.json (76개 검사)
+python3 build_sessions.py            # 이 폴더 생성(76 + index.html)
+python3 build_v6.py                  # 통합 앱에도 같은 AI 해설·웹 링크 반영
+python3 tools_verify_deed_links_1203.py   # 로컬·라이브 딥링크·콘솔·넘침 검증
 ```
 
 데이터는 통합 앱과 같은 `data/raw.json`·`data/courses.json`·`data/origins.json`과
