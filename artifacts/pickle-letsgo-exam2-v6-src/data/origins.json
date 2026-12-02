@@ -473,26 +473,51 @@
    ]
   },
   "t1126p1": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/b91960bb-5d2f-4160-a662-1db4f5f17826",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/26 1교시 정치 — 사법부: 법원과 헌법재판소"
+    }
+   ],
    "baze": [],
-   "note": "[정정 2026-12-02] 붙어 있던 베이즈 회의록 f1495547 은 회의록 머리말 날짜가 2026-11-30 10:53 인 11/30 3교시 정치(사법부) 회의록이어서 11/26 1교시에서 떼어 냈습니다. 이 회차는 퍼플렉시티 세션 정리본만 남아 있어 원본 세션 링크가 없습니다.",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
    "evidence": [
     "app.baze.co 회의록 (2026-12-02 확인)",
-    "downloads/사법부의 구성·권한과 공정한 재판.md — 날짜: 2026년 11월 30일 오전 10:53"
+    "downloads/사법부의 구성·권한과 공정한 재판.md — 날짜: 2026년 11월 30일 오전 10:53",
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
    ]
   },
   "t1126p4": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/fa8de3b3-2445-47e8-a4da-9dc557c21dff",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/26 4교시 독서와 작문 — DMZ 르포·인류세"
+    }
+   ],
    "baze": [],
-   "note": "퍼플렉시티 세션 정리(14:00)만 보존 — 세션 원문은 계정에만 있음"
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
+   "evidence": [
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
+   ]
   },
   "t1126p5": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/eddb3d98-d244-4e4e-a093-50188c1e94d5",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생"
+    }
+   ],
    "baze": [],
-   "note": "퍼플렉시티 세션 정리(15:20)만 보존 — 세션 원문은 계정에만 있음"
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
+   "evidence": [
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
+   ]
   },
   "tbaze1126mat": {
    "status": "partial",
@@ -1047,12 +1072,19 @@
    ]
   },
   "h20261126p5bio": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/eddb3d98-d244-4e4e-a093-50188c1e94d5",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생"
+    }
+   ],
    "baze": [],
-   "note": "녹취록 전사 — 세션 링크 없음",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
    "evidence": [
-    "reports/study-records-1019-1201-inventory.md"
+    "reports/study-records-1019-1201-inventory.md",
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
    ]
   },
   "h20261130p3pol": {
@@ -1144,14 +1176,15 @@
    "perplexity": [
     {
      "url": "https://www.perplexity.ai/session/e936fa4d-0cd2-4bd0-8b7d-e8cc93bc0f57",
-     "label": "퍼플리시티 세션",
-     "title": "11/17 3교시 수학(1반) 첫 질문"
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/17 3교시(옆반 1반) 미적분 — 삼차함수 그래프와 정적분 넓이"
     }
    ],
    "baze": [],
-   "note": "첫 질문이 곧 수업 전사본 — 세션 Markdown 내보내기에서 확인(2026-12-02)",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
    "evidence": [
-    "base.json 수업 기록"
+    "base.json 수업 기록",
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
    ]
   },
   "tr1117p5": {
@@ -1188,21 +1221,67 @@
    ]
   },
   "tr1127p3": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/ec97730f-9470-4818-b2cb-3928bd728a54",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/27 3교시 독서와 작문 — 기후 위기 대응, 빌 게이츠 「기후 재앙을 피하는 법」"
+    }
+   ],
    "baze": [],
-   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
    "evidence": [
-    "base.json 수업 기록"
+    "base.json 수업 기록",
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
    ]
   },
   "tr1130p2": {
-   "status": "missing",
-   "perplexity": [],
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/3f3f3660-c611-4092-be78-e7e7c50def35",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/30 2교시 물리학Ⅰ — 광전효과와 빛의 이중성"
+    }
+   ],
    "baze": [],
-   "note": "공개 기록(수업 기록 요약)만 확보 — 원본 세션 링크 미확인",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
    "evidence": [
-    "base.json 수업 기록"
+    "base.json 수업 기록",
+    "퍼플렉시티 데이터 내보내기 2026-12-02"
+   ]
+  },
+  "t1127p4": {
+   "status": "partial",
+   "baze": [],
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/de3c1fbd-3143-4653-a99d-44857dcaa3b1",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "11/27 4교시 영어Ⅱ — with 분사구문·문장 성분 점검"
+    }
+   ],
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 새로 확인한 회차.",
+   "evidence": [
+    "퍼플렉시티 데이터 내보내기 2026-12-02",
+    "base.json 시간표(요일·교시 과목) 대조"
+   ]
+  },
+  "t1201p4": {
+   "status": "partial",
+   "baze": [],
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/eb498e80-b6cd-48af-ba3a-cb3095723228",
+     "label": "퍼플렉시티 세션(전사 원문)",
+     "title": "12/01 4교시 영어Ⅱ — 조동사·완전한 문장 확인"
+    }
+   ],
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 새로 확인한 회차.",
+   "evidence": [
+    "퍼플렉시티 데이터 내보내기 2026-12-02",
+    "base.json 시간표(요일·교시 과목) 대조"
    ]
   }
  }

@@ -21,6 +21,7 @@
   const sessUrl = (id, base) => (base || SITE.mirror) + encodeURIComponent(id) + '.html';
   const pl = (p) => (String(p) === '0' ? '교시 미상' : p + '교시');
   const aiNote = (id) => (typeof AINOTE !== 'undefined' && AINOTE[id]) || null;
+  const CONCEPT = (subj) => (typeof CONCEPTS !== 'undefined' && CONCEPTS.subjects && CONCEPTS.subjects[subj]) || null;
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -335,6 +336,7 @@
             <span class="chip">${nf(lecAll.reduce((n, l) => n + l.chars, 0))}자</span>
             <button class="btn btn-sm" data-tool="focus" data-subj="${esc(active)}">출제 포인트만 보기</button>
           </div>
+          ${conceptGuide(active)}
           <div class="overview" style="--ov:${C[active] || '#6366f1'}">
             <div>
               <h4>시험 범위</h4>
@@ -357,6 +359,30 @@
         </div>
       </div>
     </main>${footer()}`;
+  }
+
+  function conceptGuide(subj) {
+    const g = CONCEPT(subj);
+    if (!g || !g.concepts || !g.concepts.length) return '';
+    return `<section class="card cguide" style="--g:${G[subj]}">
+      <div class="chapter-hd">
+        <div><div class="chapter-unit">개념 가이드</div><h3>${esc(subj)} 시험 범위 개념 ${g.concepts.length}개</h3></div>
+        <span class="num">공개 자료 기준</span>
+      </div>
+      <div class="cg-wrap">
+        ${g.concepts.map((c, i) => `<details class="cg">
+          <summary><span class="cg-n">${pad(i + 1)}</span><span class="cg-t"><b>${esc(c.title)}</b><span>${esc(c.summary || '')}</span></span></summary>
+          <div class="cg-body">
+            ${(c.paragraphs || []).map(p => `<p>${esc(p)}</p>`).join('')}
+            ${c.diagram && c.diagram.nodes && c.diagram.nodes.length ? `<div class="cg-diag"><b>${esc(c.diagram.title || '한눈에 보기')}</b>
+              <div class="focus-list">${c.diagram.nodes.map(n => `<div class="fi"><b>${esc(n.label || '')}</b> — ${esc(n.detail || '')}</div>`).join('')}</div></div>` : ''}
+            ${c.check && c.check.length ? `<div class="cg-check"><b>스스로 점검</b><div class="focus-list">${c.check.map(q => `<div class="fi">${esc(q)}</div>`).join('')}</div></div>` : ''}
+            ${c.caution ? `<div class="note">${esc(c.caution)}</div>` : ''}
+            ${c.sources && c.sources.length ? `<div class="cg-src">${c.sources.map(s => s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title || s.url)}</a>` : `<span>${esc(s.title || '')}</span>`).join('')}</div>` : ''}
+          </div></details>`).join('')}
+      </div>
+      ${g.caution ? `<div class="note" style="margin:0 18px 16px">${esc(g.caution)}</div>` : ''}
+    </section>`;
   }
 
   /* ---------------------------------- archive ---------------------------------- */
@@ -732,7 +758,7 @@
           <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
             <code>${esc(canon)}</code>
             <div class="row" style="margin-top:10px"><button class="btn btn-sm" data-copyurl="${esc(canon)}">주소 복사</button></div></div>
-          <div class="note">첫 칸 미러는 처음 열 때 <b>‘Open the page’</b> 안내가 한 번 뜰 수 있고, 방금 고친 내용은 몇 분~몇 시간 늦게 반영될 수 있습니다. 그럴 때는 <b>대체 주소</b>를 쓰세요. 저장소 Pages 배포를 켜면 <b>정식 주소</b>가 바로 열립니다.<br>74개 회차 주소 전체는 <a href="#/links">세션 링크</a>에서 한 번에 복사할 수 있습니다.</div></div>`;
+          <div class="note">첫 칸 미러는 처음 열 때 <b>‘Open the page’</b> 안내가 한 번 뜰 수 있고, 방금 고친 내용은 몇 분~몇 시간 늦게 반영될 수 있습니다. 그럴 때는 <b>대체 주소</b>를 쓰세요. 저장소 Pages 배포를 켜면 <b>정식 주소</b>가 바로 열립니다.<br>${ALL_LEC.length}개 회차 주소 전체는 <a href="#/links">세션 링크</a>에서 한 번에 복사할 수 있습니다.</div></div>`;
     }
     if (tab === 'src') {
       const s = sessOf(l.id);
@@ -1040,15 +1066,20 @@
         </div>
         <div class="pl-card" style="margin-top:16px"><h4>세션별 단일 HTML · 웹 링크</h4><div class="focus-list">
           <div class="fi">회차 하나 = HTML 파일 하나 <b>${ALL_LEC.length}개</b> — 저장소 <code>artifacts/exam2-sessions/</code> (<code>index.html</code>이 목록).</div>
-          <div class="fi">웹 주소: <code>raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/&lt;회차ID&gt;.html</code> — 74개 모두 HTTP 200 확인.</div>
+          <div class="fi">웹 주소: <code>raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/&lt;회차ID&gt;.html</code> — ${ALL_LEC.length}개 회차 파일 제공.</div>
           <div class="fi">정식 주소: <code>junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/</code> (저장소 Pages 배포를 켜면 같은 경로).</div>
-          <div class="fi"><a href="#/links">세션 링크</a>에서 74개 주소를 한 번에 복사할 수 있습니다.</div>
+          <div class="fi"><a href="#/links">세션 링크</a>에서 ${ALL_LEC.length}개 주소를 한 번에 복사할 수 있습니다.</div>
           <div class="fi">세션 파일에는 해시 라우터가 없어 버튼을 눌러도 첫 화면으로 돌아가지 않습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>AI 선생님 해설</h4><div class="focus-list">
-          <div class="fi">74개 회차 전부에 개념 풀이 · 출제 포인트 · 함정 · 암기 팁을 넣었습니다(합계 <b>${nf(ALL_LEC.filter(l => aiNote(l.id)).length)}</b>개 회차).</div>
+          <div class="fi">${ALL_LEC.length}개 회차 전부에 개념 풀이 · 출제 포인트 · 함정 · 암기 팁을 넣었습니다(합계 <b>${nf(ALL_LEC.filter(l => aiNote(l.id)).length)}</b>개 회차).</div>
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
+          <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
+          <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
+          <div class="fi">지구과학·법과사회·인간과심리·보건은 넣지 않았습니다(응시 6과목 원칙).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
           <div class="fi">응시 6과목만 — 지구과학·법과 사회는 비응시(옆반 기록은 지우지 않고 제외).</div>
@@ -1260,7 +1291,7 @@
         return `${L.mm} ${L.dd}(${L.wd}) ${l.period}교시 ${s} — ${l.title}\n${sessUrl(l.id)}`;
       }));
       const txt = lines.join('\n');
-      const done = () => { b.textContent = '복사됨 ✓ (74개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
+      const done = () => { b.textContent = '복사됨 ✓ (' + ALL_LEC.length + '개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => { });
       return;
     }
