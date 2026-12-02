@@ -568,3 +568,27 @@ html[data-theme="dark"] .lecture .tags .badge.ai{color:#a5b4fc;border-color:rgba
   .lr-d{font-size:11px}
   .lr-a .btn{flex:1;justify-content:center}
 }
+
+/* 개념 가이드 (2026-12-02 통합 아카이브 study_guides 반영) */
+.cguide{margin:0 0 18px}
+.cg-wrap{padding:4px 18px 6px;display:grid;gap:0}
+.cg{border-top:1px solid var(--line)}
+.cg:first-child{border-top:0}
+.cg summary{display:flex;gap:12px;align-items:flex-start;padding:13px 0;cursor:pointer;list-style:none}
+.cg summary::-webkit-details-marker{display:none}
+.cg summary::after{content:'+';margin-left:auto;color:var(--ink3);font-size:16px;line-height:1}
+.cg[open] summary::after{content:'−'}
+.cg-n{font:600 11px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink4);padding-top:2px;flex:none;white-space:nowrap;min-width:18px}
+.cg-t{min-width:0}
+.cg-t b{display:block;font-size:14px;letter-spacing:-.01em;color:var(--ink)}
+.cg-t span{display:block;font-size:12.5px;line-height:1.6;color:var(--ink3);margin-top:3px}
+.cg-body{padding:2px 0 16px 30px}
+.cg-body p{margin:0 0 10px;font-size:13.5px;line-height:1.82;color:var(--ink2)}
+.cg-diag,.cg-check{margin:12px 0;padding:12px 13px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface2)}
+.cg-diag>b,.cg-check>b{display:block;font-size:12px;color:var(--ink3);margin-bottom:6px;letter-spacing:.02em}
+.cg-src{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.cg-src a,.cg-src span{font-size:11px;color:var(--ink3);border:1px solid var(--line);border-radius:999px;padding:4px 9px;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:640px){
+  .cg-wrap{padding:2px 14px 4px}
+  .cg-body{padding-left:0}
+}
