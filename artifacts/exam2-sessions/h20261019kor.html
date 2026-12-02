@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261019kor">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>제목·주제 선택형 문항은 ‘글 전체를 덮는가’ 하나로 갈린다.</span></div>
+    <div class="ai-body"><p>제목과 주제는 둘 다 글의 중심을 건드리지만 묻는 것이 다릅니다. 제목은 글 전체 내용을 압축해 독자를 끌어들이는 이름이고, 주제는 필자가 그 내용을 통해 말하려는 핵심 진술입니다. 그래서 주제는 대개 ‘대상 + 필자의 관점·태도’의 형태로 잡아야 하고(예: 백신 개발의 과정을 통해 본 과학과 사회의 책임), 제목은 그 관점이 드러나도록 함축적으로 표현합니다.</p><p>이 수업에서 다룬 ‘백신 개발’ 지문은 발병 원인 규명, 질병의 이름이 붙은 유래, 백신 개발의 긴 여정, 어린이가 많이 걸린다는 사실 같은 정보가 시간의 흐름을 따라 이어집니다. 선생님은 정답을 고르는 기준을 “이 글이 처음부터 끝까지 다루는 이야기인가”로 잡았습니다. 개발의 ‘여정’이라는 큰 줄기를 담지 못하고 한두 문장만 확대한 선택지는 세부 내용에 머문 오답입니다.</p><p>오답은 네 갈래로 정리됩니다. ① 너무 좁은 것(세부 사실만), ② 너무 넓고 추상적인 것(어느 글에나 붙일 수 있는 말), ③ 지문에 없는 정보를 얹은 것(원인 규명 방법, 왜 특정 연령이 취약한지 등 본문에 없는 내용), ④ 필자의 관점이 빠지고 소재만 나열한 것. 선택지를 지울 때마다 “이 말이 본문 몇 문단을 근거로 하는가”를 짚으면 ③이 가장 쉽게 걸러집니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>제목·주제 문항은 <b>글 전체 포괄 여부</b>로 판정 — 한 문단만 근거로 하는 선택지는 오답</li><li>지문에 <b>없는 정보</b>를 붙인 선택지(원인 규명 방법, 연령별 취약 이유 등)를 먼저 지운다</li><li>주제는 ‘대상 + 관점’ 형태로 진술, 제목은 함축·압축 표현 — 둘을 바꿔 놓는 함정 주의</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>“어린아이가 많이 걸린다”처럼 <b>사실 한 줄</b>만 담은 선택지는 그럴듯하지만 전체를 덮지 못한다.</li><li>본문에 없는 <b>방법·이유</b>를 자연스럽게 이어 붙인 선택지가 가장 위험하다 — 근거 문장을 손으로 찾아 확인.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>지문 읽을 때 각 문단 옆에 한 단어 키워드를 적고, 선택지가 그 키워드를 <b>몇 개나</b> 덮는지 세어 본다.</li><li>‘여정·과정·변화’가 보이면 시간 축이 중심축이다 — 제목·주제도 그 축을 담아야 한다.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">2,248자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">2,248자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (2,248자)</summary><pre class="raw" id="rawBody">추상적이면서. 상축적인. 뭔가 키워드가 들어가야 해. 그래서 우필코프 아니에요? 우필코프는 지금 여러분, 이. 이름. 을 어떻게 얻게 되었는지에 대한 이유는 위에서 지금 상당히 일반적인. 그 아래는 우리가 그 아래는 다. BMI가. 그 대상, 누가 실제로 온다고 했어? 어린아이가 걸리고, 또 어떤 게 있어? 지금까지 그 백신, 개발이 됐으나 effective test를 안 했어요. 안 했어요. 그래서 그냥. 되어 있기 때문에 백신이 어떤 식으로 이렇게 발달된 내용이냐. 이게 상상적으로 제한적으로 1/3, 그것만 가지고 막 하면 안 돼. 이게 8. 연속으로 제한될 수도 아니야, 밑에? 밑에 백신이. 아니야, 아니야. 그 발병 원인, 이 질병이 어떻게 나왔는지, 어떻게 그 이름을 갖게 됐는지. 그래서 이 &#x27;어떻게 전염도가 이걸 얼마나 심각한지&#x27; 이게 쭉 지금 발전이 되어 있기 때문에 여정이야. 백신의 개발 여정, 그리고. 3번입니다. 나중에가 거의, 거의 없어. 내가 보면은 우리 자라네 한, 그러니까 상위권 아이디어 한 4명 받았어. 4명 받았어. 거의 키워드 받았어. 이야, 자. 지금 4분 동안 4명 중에 하나, 나 하나. 오히려 지금. 여정은. 그리고 너네가 좀 헷갈리면 나. 근데. 1분이나. 맞아야 돼. 2번은 안 돼요. 요지도. 측면으로 빠지네.  아니죠? 아, 그러니까 이 전체에. 이 전체 교육 내용을 알고 있는 상태가 아니야. 어떻게 이렇게 달라서. 그죠. 이 전략만 놓고 보면 아니죠. 얘기가. 2번요. 안 된다고. 2번이 되겠냐고. 안 됐어. 4번. 왜냐하면 얻을 지가 아니야. 내가 지금. 그리고. 1번 같은 경우에. 그다음에 4번 같은 경우, 뭐가 더 했어요? 왜 쉽게 걸릴 수 있지? 왜 얘네가 몇 년째가 약하다, 뭐 이런 건 나오지가 않았어. 그냥 특히 어린아이들이 많이 걸린다, 이 내용만 사실적인 내용만 딱 나왔고요. 5번은 어떻게. 발견됐는지, 이 그. 질병의 원인에 대해서 어떻게 밝혔는지, 그 내용은 나오지 않았어요. 어떻게 원인이 무엇인지 밝혀져 있다, 그게 아래서 2개, 6번째 2개 있긴 해요. 근데. 그 뭐야. 방법에. 대한 내용은 나오지 않았어요. 여러분, 좀 헷갈리게 할 수 있는 게 이제 문제를 오답 형태로 드렸어요. 아니, 근데 진짜. 잘못한 그 문제 자체가 밑글의 제목이잖아요. 어, 이 그게. 밑에는 보면은, 밑에는 그냥 효과적인 백신을 못 만들었다라는 것밖에 안 돼 있는데, 어떻게 그게 효과적인 백신을 만들기 위한 긴 여정으로. 긴 여정이죠. 그거로 가기 위한 긴 여정이야, 지금. 가기 위한 긴 여정이다. 얘들아, 내가 지금 있잖아. 정확한 게 없으면 가장 가까운 걸 하면 돼. 근데 나머지가 다 틀렸어, 완전히. 1번은 맞긴 하잖아요. 아니야, 그 제목은 아니고. 얘네 제목은 아니야. 제목은 있잖아요, 여러분. 모의고사에서 항상 이렇게, 이게 지금 오답으로 많이 나와. 부분적인 것만 제목으로 딱 이렇게 추가하면 틀린 거라고. 여러분, 헷갈리게. 여러분, 정확하게 제목을 알고 있는데. 1/3만 사실적인. 이게. 그. 만약에 그게 제한적. 답이 되려면은 그. 전체가 왜 그 우필. 질병의 이름을 갖게 됐는지가 쭉 나와 있어요. 왜 단락마다. 제 의견은 그거죠. 이거 저희가 만일에 1번하고 3번 중에 상당히 정답이라는 걸 알았을 때는, 뒤에 내용이 상당하게 백신을 만드는 거랑 그 차원만 지문이 없었다고 하면은, 여기서 이제 효과적 백신을 만드는 것까지가 나와 있으니까, 아, 그럼 긴 여정이 맞긴 한데, 여기서도 이 밑에 잠깐 이 네 문장 나오는 거 가지고 저희가 어떻게 효과적인 백신을 만들기 위한 긴 여정으로 볼 수가 있어요. 아니지, 내용이 지금 전체적으로 전개를 하고 있잖아요. 좀 더 심화되면서, 질병이 굉장히 심각하다. 미국에서 보시면. 어느 순간에 우리 백신을 만들어야지, 백신이 효과가 없다. 쭉. 있잖아. 백신으로 가기 위한 지금 내용이야. 알겠어요? 할 수밖에 없어요. 이걸 선생님이 많이 했겠네. 고민을 하고 물어보기도 하고. 그다음에 내가 여러분에게 충분히. 부분적으로 최대한 정보를 많이 줬어요. 그래가지고. 이래서 뭐 긴 세뇌도 있고, 그냥. 이거. 마이너스 1점밖에 안 했어요. 네. 낮 안 쓴 것도 마이너스 2점만 했어. 알겠죠? 내가 너네 기다리는 동안에 그 지금 어휘를 쓸 수 있도록. 올까? 내가 바빠서. 너무 많죠. 잠깐만, 너네 그러면은 오답 정리를 하고 있어, 지금. 그러니까 K밖에 안 왔어. 그러니까 3개밖에 안 왔어. 4번과 5번이. 이게 맞는데. 1번에서 3개가. 절대. 어. 저희 이제 뭐예요.</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/8088db0b-769a-452f-90ee-be3c1a247646" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>제목·주제 선택형 지문(백신 개발)</b><span class="sub">https://www.perplexity.ai/search/8088db0b-769a-452f-90ee-be3c1a247646</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261019kor.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261019kor.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261019kor.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261019kor.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261019kor.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><span>← 이전</span><a href="h20261021p2kor.html">환경·생태 토론 수업 →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

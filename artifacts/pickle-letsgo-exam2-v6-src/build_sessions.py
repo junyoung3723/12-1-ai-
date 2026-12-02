@@ -10,6 +10,7 @@
   python3 build_sessions.py --check    # 데이터만 검사
 """
 import json, os, sys, re, html
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
@@ -20,6 +21,9 @@ ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학
 SHORT = {'독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미'}
 C = {'독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c'}
 WD = ['월', '화', '수', '목', '금', '토', '일']
+AI_MARK = ' <em class="ai">AI</em>'
+MIRROR = 'https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/'
+CANON = 'https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/'
 
 esc = lambda s: html.escape(str(s if s is not None else ''), quote=True)
 nf = lambda n: format(int(n or 0), ',')
@@ -45,6 +49,8 @@ def load():
     raw = json.load(open(os.path.join(ROOT, 'data', 'raw.json'), encoding='utf-8'))
     courses = json.load(open(os.path.join(ROOT, 'data', 'courses.json'), encoding='utf-8'))
     origins = json.load(open(os.path.join(ROOT, 'data', 'origins.json'), encoding='utf-8'))
+    ai_path = os.path.join(ROOT, 'data', 'ai_notes.json')
+    ai = json.load(open(ai_path, encoding='utf-8')) if os.path.exists(ai_path) else {}
     base = json.load(open(os.path.join(INCLUDE, 'base.json'), encoding='utf-8'))
     pro = {}
     for f in sorted(os.listdir(os.path.join(INCLUDE, 'data'))):
@@ -59,7 +65,7 @@ def load():
             for lid in ch['lectures']:
                 CH[lid] = ch
     lec = [t for t in T.values() if lid_ok(t, courses)]
-    return raw, courses, origins, base, pro, T, CH, lec
+    return raw, courses, origins, base, pro, T, CH, lec, ai
 
 
 def lid_ok(t, courses):
@@ -120,6 +126,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -183,6 +199,14 @@ JS = """
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
     });
   });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
+    });
+  });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
   document.querySelectorAll('.q').forEach(function(q){
     q.querySelectorAll('[data-opt]').forEach(function(b){
@@ -221,6 +245,49 @@ JS = """
 """
 
 
+def _ai_section(n):
+    if not n:
+        return ('\n  <section class="card" id="ai"><h2><span class="n">02</span>AI 선생님 해설</h2>'
+                '<div class="empty">이 회차의 AI 해설은 아직 준비 중입니다. 핵심 요약과 전사본 원문으로 복습하세요.</div></section>')
+    paras = [p for p in str(n.get('concept', '')).split('\n\n') if p.strip()]
+    body = ''.join(f'<p>{p}</p>' for p in paras)
+    pts = ''.join(f'<li>{x}</li>' for x in (n.get('points') or []))
+    trp = ''.join(f'<li>{x}</li>' for x in (n.get('traps') or []))
+    mem = ''.join(f'<li>{x}</li>' for x in (n.get('memo') or []))
+    return f"""
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>{esc(n.get('line', ''))}</span></div>
+    <div class="ai-body">{body}</div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus">{pts}</ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap">{trp}</ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus">{mem}</ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>"""
+
+
+def _web_section(t):
+    mid = quote(str(t['id']), safe='')
+    m = MIRROR + mid + '.html'
+    c = CANON + mid + '.html'
+    return f"""
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>{esc(m)}</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="{esc(m)}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="{esc(m)}">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>{esc(c)}</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="{esc(c)}">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
+  </section>"""
+
+
 def page(t, ctx, prev, nxt):
     subj = t['subject']
     ch = ctx['CH'].get(t['id'], {})
@@ -237,6 +304,8 @@ def page(t, ctx, prev, nxt):
     focus = meta.get('focus') or []
     ol = outline(t.get('body'))
     apps_json = js_json([{'id': a['id'], 'name': a.get('name', ''), 'html': a.get('html', '')} for a in apps])
+    ai_sec = _ai_section(ctx['ai'].get(t['id']))
+    web_sec = _web_section(t)
 
     app_sec = ''
     if apps:
@@ -244,7 +313,7 @@ def page(t, ctx, prev, nxt):
                'catch(err){}})();<\\/script>')
         app_sec = f"""
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps">{''.join(f'<button class="btn{" on" if i == 0 else ""}" data-app="{esc(a["id"])}">{esc(a.get("name", "학습앱"))}{(f" · {a['kb']}KB" if a.get("kb") else "")}</button>' for i, a in enumerate(apps))}</div>
     <div class="frame" id="appHost"><iframe title="{esc(apps[0].get("name", "학습앱"))}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="{esc(_inject_guard(apps[0].get('html', '')))}"></iframe></div>
     <div class="note">앱 안의 버튼을 눌러도 이 페이지는 그대로 유지됩니다(앱 안에서만 움직입니다).</div>
@@ -252,7 +321,7 @@ def page(t, ctx, prev, nxt):
     else:
         app_sec = """
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>"""
 
@@ -274,13 +343,13 @@ def page(t, ctx, prev, nxt):
     </div>""")
         quiz_sec = f"""
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">{esc(subj)} {len(quiz)}문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">{esc(subj)} {len(quiz)}문항</span></h2>
     {''.join(items)}
     <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
   </section>"""
     else:
         quiz_sec = """
-  <section class="card" id="quiz"><h2><span class="n">04</span>퀴즈</h2><div class="empty">이 과목의 퀴즈 묶음이 아직 없습니다.</div></section>"""
+  <section class="card" id="quiz"><h2><span class="n">05</span>퀴즈</h2><div class="empty">이 과목의 퀴즈 묶음이 아직 없습니다.</div></section>"""
 
     links = []
     for p in px:
@@ -289,7 +358,7 @@ def page(t, ctx, prev, nxt):
         links.append(f'<a class="link" href="{esc(b.get("url"))}" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>{esc(b.get("title") or b.get("label") or "베이즈 원본")}</b><span class="sub">{esc(b.get("url"))}</span></span></a>')
     src_sec = f"""
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     {('<div class="links">' + ''.join(links) + '</div>') if links else '<div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>'}
     {f'<div class="note">근거: {esc(" · ".join(sess.get("evidence") or []))}</div>' if sess.get('evidence') else ''}
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
@@ -325,6 +394,7 @@ def page(t, ctx, prev, nxt):
       <span class="chip">출처 {esc(t.get('source', ''))}</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="{esc(t['id'])}">읽음 표시</button>
@@ -340,8 +410,10 @@ def page(t, ctx, prev, nxt):
     <div class="note">시험 범위: {esc(meta.get('scope', '—'))}</div>
   </section>
 
+{ai_sec}
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus">{''.join(f'<li>{f}</li>' for f in focus[:8]) if focus else '<li>이 과목의 출제 포인트가 아직 정리되지 않았습니다.</li>'}</ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
@@ -349,12 +421,13 @@ def page(t, ctx, prev, nxt):
 {quiz_sec}
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">{nf(t.get('chars'))}자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">{nf(t.get('chars'))}자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 {esc(t.get('source', ''))}</span></div>
     <details class="raw"><summary>원문 펼치기 ({nf(t.get('chars'))}자)</summary><pre class="raw" id="rawBody">{esc(t.get('body'))}</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 {src_sec}
+{web_sec}
 
   <nav class="pager">{prev_html}{nxt_html}</nav>
   <div class="foot">
@@ -396,7 +469,7 @@ def index_page(lecs, ctx):
             f'<a class="row" href="{esc(t["id"])}.html" data-s="{esc(s)}" data-q="{esc((t.get("title", "") + " " + t["date"] + " " + str(t["period"])).lower())}">'
             f'<span class="d">{esc(t["date"][5:].replace("-", "."))}</span>'
             f'<span class="p">{t["period"]}교시</span>'
-            f'<span class="t">{esc(t.get("title"))}</span>'
+            f'<span class="t">{esc(t.get("title"))}{AI_MARK if ctx["ai"].get(t["id"]) else ""}</span>'
             f'<span class="c">{nf(t.get("chars"))}자</span></a>'
             for t in rows)
         blocks.append(f"""
@@ -425,6 +498,7 @@ a.row .d{{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12.5px}
 a.row .p{{font-size:11.5px;color:var(--acc);font-weight:700}}
 a.row .t{{color:var(--ink);line-height:1.45}}
 a.row .c{{color:var(--muted);font-size:11.5px;white-space:nowrap}}
+a.row em.ai{{font-style:normal;font-size:10px;font-weight:800;color:#4f46e5;border:1px solid rgba(79,70,229,.3);background:rgba(79,70,229,.08);border-radius:5px;padding:1px 4px;margin-left:5px;vertical-align:1px}}
 #q{{width:100%;font:inherit;font-size:14px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)}}
 .hide{{display:none}}
 @media (max-width:420px){{a.row{{grid-template-columns:46px 44px 1fr;}}a.row .c{{display:none}}}}
@@ -435,8 +509,8 @@ a.row .c{{color:var(--muted);font-size:11.5px;white-space:nowrap}}
 <div class="wrap">
   <header class="hero">
     <div class="kicker">태인고 2학년 2반 · 2026 2학기 2차고사</div>
-    <h1>교시마다 파일 하나<br><span style="font-size:.62em;color:var(--muted);font-weight:600">세션별 단일 HTML · {len(lecs)}개 회차</span></h1>
-    <p class="lead">수업 하나가 HTML 파일 하나입니다. 파일 안에서 이동이 끝나기 때문에 버튼을 눌러도 첫 화면으로 돌아가지 않습니다. 휴대폰에서는 파일을 열어 그대로 읽으면 됩니다.</p>
+    <h1>교시마다 파일 하나, 링크 하나<br><span style="font-size:.62em;color:var(--muted);font-weight:600">세션별 단일 HTML · {len(lecs)}개 회차 · AI 해설 {sum(1 for t in lecs if ctx['ai'].get(t['id']))}개</span></h1>
+    <p class="lead">수업 하나가 HTML 파일 하나이고 주소도 하나입니다. 파일 안에서 이동이 끝나기 때문에 버튼을 눌러도 첫 화면으로 돌아가지 않습니다. 각 회차에는 핵심 요약과 함께 <b>AI 선생님 해설</b>(개념 풀이 · 출제 포인트 · 함정 · 암기 팁)이 들어 있습니다.</p>
     <div class="row" style="margin-top:12px"><input id="q" placeholder="과목·날짜·교시·제목으로 찾기 (예: 물리 11/17)" autocomplete="off"></div>
   </header>
   <div id="list">{''.join(blocks)}</div>
@@ -461,11 +535,11 @@ a.row .c{{color:var(--muted);font-size:11.5px;white-space:nowrap}}
 
 
 def main():
-    raw, courses, origins, base, pro, T, CH, lecs = load()
+    raw, courses, origins, base, pro, T, CH, lecs, AI = load()
     apps_by = {}
     for a in raw.get('apps', []):
         apps_by.setdefault((a.get('date'), str(a.get('period'))), []).append(a)
-    ctx = {'raw': raw, 'origins': origins, 'base': base, 'pro': pro, 'CH': CH, 'apps_by': apps_by}
+    ctx = {'raw': raw, 'origins': origins, 'base': base, 'pro': pro, 'CH': CH, 'apps_by': apps_by, 'ai': AI}
 
     lecs = [t for t in lecs if t['subject'] in ORDER]
     if '--check' in sys.argv:

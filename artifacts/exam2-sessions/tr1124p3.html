@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 수업 기록 요약(아카이브 기록)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="tr1124p3">읽음 표시</button>
@@ -115,19 +126,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>주제 통합적 읽기 6단계 — 읽고, 비교하고, 평가하고, 재구성한다.</span></div>
+    <div class="ai-body"><p>같은 날 2교시 정치 녹음에 함께 담긴 국어 수업 기록입니다. 주제 통합적 읽기는 여러 글을 하나의 주제로 묶어 읽는 방법으로, 6단계로 정리됩니다. ① 여러 글 읽기, ② 각 글의 관점과 정보 전달 방식 파악, ③ 비교·대조, ④ 신뢰성·타당성 평가, ⑤ 자신의 관점 정립, ⑥ 재구성입니다. 교사가 특히 강조한 것은 마지막 <b>재구성</b> 단계입니다.</p><p>이 단계가 중요한 이유는 통합적 읽기의 결과물이 ‘요약 모음’이 아니라 <b>새로운 하나의 글</b>이어야 하기 때문입니다. 두 글의 공통점과 차이를 표로 만들고, 어느 쪽 근거가 더 타당한지 판단한 뒤, 자기 관점을 넣어 다시 쓰면 6단계가 완성됩니다.</p><p>시험에서는 ③과 ④가 서술형으로 나오기 쉽습니다. 비교 기준을 먼저 밝히고(예: 해결 주체, 전제, 근거의 종류), 그 기준에 따라 두 글을 나란히 놓은 뒤 신뢰성 판단을 붙이는 순서로 답합니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>6단계: 읽기 → 관점·전달 방식 → 비교·대조 → 평가 → 자기 관점 → <b>재구성</b></li><li>비교에는 반드시 <b>비교 기준</b>을 먼저 제시한다</li><li>결과물은 요약이 아니라 <b>새로운 글</b></li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>두 글을 각각 요약만 하면 통합이 아니다 — 공통점·차이점 문장이 필요.</li><li>재구성 단계를 빼고 ⑤에서 끝내면 6단계 미완성.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>6단계 앞글자: 읽–관–비–평–관–재.</li><li>비교표 3행: 전제 / 근거 / 해결 주체.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -153,7 +178,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">232자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">232자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 수업 기록 요약(아카이브 기록)</span></div>
     <details class="raw"><summary>원문 펼치기 (232자)</summary><pre class="raw" id="rawBody">11/24 3교시 독서와 작문 — 주제 통합적 읽기 6단계
 11/24 3교시 · 독서와작문
@@ -167,10 +192,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: base.json 수업 기록</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1124p3.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1124p3.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1124p3.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1124p3.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1124p3.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="t1120p5.html">← 11/20 5교시 독서와 작문 —…</a><a href="t1126p4.html">11/26 독서와 작문(4교시 추… →</a></nav>
@@ -207,6 +245,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

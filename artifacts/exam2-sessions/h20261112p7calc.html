@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261112p7calc">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>한계비용을 적분하면 총비용 — C(0)으로 상수를 정한다.</span></div>
+    <div class="ai-body"><p>11/12 7교시는 비용함수와 적분입니다. 한계비용 C′(x)는 생산량이 1단위 늘 때 추가로 드는 비용이고, 총비용 C(x)는 한계비용을 적분해 구합니다. ∫C′(x)dx = C(x) + 상수입니다.</p><p>문제의 예시는 C′(x) = 0.003x² + 100이고, C(0) = 1000입니다. 적분하면 C(x) = 0.001x³ + 100x + C이고, x = 0을 대입해 C = 1000을 얻습니다. 그래서 총비용은 C(x) = 0.001x³ + 100x + 1000입니다. 고정비용 C(0)가 곧 적분상수라는 점이 핵심입니다.</p><p>시험에서는 ‘한계비용이 주어지고 고정비용이 주어질 때 총비용을 구하라’ 또는 ‘총비용으로 총수입을 빼 이윤함수를 구하라’ 형태가 나옵니다. 이윤은 총수입 − 총비용이므로 두 함수의 적분을 각각 구해 조합합니다.</p><p>계산에서 자주 틀리는 것은 계수 나누기입니다. 0.003 ÷ 3 = 0.001처럼 소수 나눗셈을 정확히 하고, 상수항 100의 적분이 100x라는 점을 확인하세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>한계비용 <b>C′(x)를 적분</b> → 총비용 C(x)</li><li><b>C(0) = 고정비용 = 적분상수</b></li><li>이윤 = 총수입 − 총비용</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>C(0)를 무시해 적분상수를 0으로 두는 실수.</li><li>0.003을 적분해 0.003x³으로 쓰는 계수 오류.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘한계 → 적분 → 총’, ‘고정비용 = C(0)’ 두 문장.</li><li>소수 계수는 분수로 바꿔 계산하면 안전(3/1000 ÷ 3 = 1/1000).</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>증가·감소의 판정</b> (88쪽, ☆☆ 암기) — f′(x)&gt;0이면 [a, b]에서 증가, f′(x)&lt;0이면 감소. <u>역은 성립하지 않음</u>(반례 y=x³)</li><li><b>극값과 미분계수</b> (91쪽) — 미분가능(연속·매끄러움)이면 극값에서 f′(a)=0. 역은 성립 안 함(반례 y=|x|의 첨점)</li><li>문제 7 극값 조건 a, b 구하기 · <b>문제 8(☆ 시험)</b> 호수 수위 f(x)=0.005x³-0.1425x²+0.9x+323이 극대가 되는 시점 (93쪽)</li><li>그래프 개형 (95쪽) — 문제 2(2)(☆) f(x)=-3x⁴+8x³-6x², 탐구 문제 3</li><li><b>함수의 최대·최소</b> (96쪽, ☆☆) — [-3, 1/2]에서 f(x)=x³+3x²-2의 최댓값 2, 최솟값 -2</li><li>최대·최소의 활용 (97쪽, ☆☆·객관식 고난도) — 한 변 6cm 정사각형 네 귀퉁이를 잘라 만든 상자의 부피 최댓값 16cm³</li><li><b>방정식에의 활용</b> (100쪽, ☆☆ 시험) — x³-3x-k=0이 서로 다른 세 실근을 가지면 -2&lt;k&lt;2 · 탐구 문제 2(☆☆)</li><li>부등식에의 활용 (101쪽, ☆☆) — f(x)-g(x)≥0 꼴로 정리해 최솟값으로 판정 · 예제 3·문제 3·4</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
     <div class="q" data-id="calc-q1" data-a="2">
       <div class="qt">최대·최소 · 1/5</div>
       <div class="qq">f(x) = x³ + 3x² − 2의 [−3, 1/2]에서의 최댓값은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>−2</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>0</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>2</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>7</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">3,619자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">3,619자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (3,619자)</summary><pre class="raw" id="rawBody">11월 12일 목요일 7교시 미적분-전부 다 개발. 님이. 자, 6번 할 차례냐? 63. 6번 할 차례야? 어, 6번. 6번 하자. 아니, 식당. 여기 식당. 말하지 말고. 강의하니까. 자, 여기. 여기. 이거 말이 이렇게 생겼지만 사실은 비용이 이렇게 생겼고, 비용. 한. 개 비용 함수가 C 프라임이고, 밑에 총 비용 함수 이렇게 구하라고 했잖아. 그렇지? 근데 이거 어떻게 하면 돼? 처음에 접근하고, 본인. 여기에 구하는 거 어떻게 하면 돼? 인테그랄 C 프라임. X. Dx 하게 되면. 뭐가 튀어나와? 얘 미분하기 전의 값이 튀어나와. Cx가. 맞지? 인테그랄. 그래서 여기 Cx 자리에다가 이거 집어넣으면. C 프라임 x 자리에다가 얼마? 얘 0.003x의. X + 100. 여기 dx. 접근해 보자. 접근하면 어떻게 하지? 가스 올려서 분모로. 그러면 3분의. 0. 003. 이제. 얼마 나와? 0.001. X의 몇 승? 3승. 마이너스. 여기 1승이 차수 올려서 분모로 얼마? 2분의 1x의 제곱. 플러스. 상수네. 그럼 x만 붙이면 돼. x. 100x. +. 튀어나와야 해. 접근함수 C. 접근함수 튀어나와야 해. 이 값이 누구냐? Cx지. 맞지? Cx. 근데 여기. 단. Cx. 0이 얼마래? 1000이래. 그럼 여기다가 x 자리가 0 집어넣게 되면. C의. 0은 1000. 이라고 했는데, 여기다 0, 0, 0 대입하면 뭐가 나와? C 나오지. C. 이제 C 자리에다가 뭐만 딱 넣어주면 돼? 4가 1000만 써주면 돼. 여기다가 1000만 딱 써주면. 이 값이 Cx인 거야. 이 값. 이게. 그러니까 여기서 제일 중요한 건 이제 밑에 거 할 거야. 밑에. 이제 내 얘기 좀 들어야지. 내 얘기. 자, 그리고 밑에 접니다. 회근율이. 자, 회근율이 뭐? 100 딱 크게. 100 딱. 자, 그리고. 뭐냐면. 봐봐. 얘가 순서가 봐봐. 접근 먼저 하고, 미분하는 거랑. 미분 먼저 하고, 접근하는 거랑 똑같네. 라고 물어보면. 똑같냐라고 물어보면. 자, 미분하고 접근하고 미분하는 거랑 미분하고 접근하는 거랑 똑같냐라고 물어보는 건데, 첫 번째부터 할게. 이거부터. 이거부터. 예를 들어서 할 거야. 예를 들지 않아도 되는데. 자, 먼저 접근부터 할 거야. 접근 누구부터 할 거냐면 인테그랄. 얘네들이 좋아. 내가 좋아하는 2x. 2x. 접근 먼저 했어. 접근 먼저 했어. 접근하면 답이 얼마 나와? x. 나올 거야. 그럼 뭐 나와? 뭐 나왔어? C 나와. 얘 접근 먼저 했어. 그러고 난 다음에 누구 할 거냐? 미분할 거야. 그러고 난 다음에 미분하는 거니까 얘를 미분하는 거야. 이렇게. 양변을 똑같이. 지금. 미분하는 거야. 근데 나는 지금 가로로 썼잖아. 교과서에서는 어떻게 쓰겠냐면 d/dx라고 써 있어. 똑같은 단위. d/dx. 란 말이야. 똑같은 단위. 미분하는 거. 근데 대체로. 괄호 열고 프라임 쓰는 거를 그냥 연습장에다 많이 쓰고, d/dx는 교과서 표현이야. 교과서. 그래서 d/dx 한다. 보인다? 그러면 x로 미분하겠다는 얘기야. 자. 그냥 이렇게 쓸게. 프라임으로. 그렇게 되면 이쪽 미분하면 접근 먼저 하고 미분한 거야. 그렇지? 들잖아. 그러면 얘 미분하기. 뭘로? x로. 그럼 여기 x의 제곱 미분하면 뭐 나와? 2x 나와. 접근. 함수 C는 어떻게 돼? 없어져. 아, 그러면 누가 그대로 나왔어? 여기 2x가 그냥 그대로 나왔네. 맞지? 어, 맞아. 자, 이제는 뭐 할 거냐면 뭐부터 할 거냐? 미분부터 할 거야. 미분. 부터. 미분부터. 누구부터 할 거냐면 x의 제곱 플러스 4, 이런 거. 얘 먼저 미분할 거야. 얘 먼저 미분. 미분할 거야. 접근함수 C 써줄게. 사람이 4 말고 접근함수 C 써줄게. C 써줄게. C가 C 자리에 어떤 숫자가 들어올 수도 있으니까 C라고 쓸게. 얘 미분부터 했어. 미분 먼저 해 봐. 얼마 나와? 2x 나와. 2x. 그러면. 다음에. 얘를 나중에 두 번째 하는 게 뭐야? 접근 함수. 이렇게 접근하는 거야. 접근하니까. 접근하니까. 접근하게 되. 접근하게 되면 여기다가. 체크로 뭐 써줘야 돼? dx 써줘야 돼. 인테그랄 dx 써줘야 돼. 그럼 똑같이 여기도 인테그랄 dx 써줘야지. 그렇지? 이제 접근했어. 2x 접근해 보자. 2x 접근해 볼까? 2x 접근하면 뭐 나와? x2. 접근했네. 뭐 반드시 필요 나오지? 뭐 접근하고 C 필요. 그러면. 이 값이 어떻게 돼? 이 값이 이렇게. 같아지네. 같아지면 안 되는데. 숫자. 자, 위에서는 4가 돼서 1이 돼서. 어, 그럼 다르네. 아예 없어져 버려야 됐어. 아, 잠깐만. 내가 왜 이 숫자를 이렇게 해놨는지. x2만. 원시 함수는 x2만. 맞아. 그렇긴 한데 내가 접근함수 C만 이렇게 하니까 C가 붙어서 나와야 되거든. 그래, 네 말에 일리가 있으니까 그냥 그렇게 가자. 그냥 우선 일리가 있으니까 얘가 C1이고 얘가 C2야. 같다라는 보장이 없어. 그래서 달라. 달라. 근데 지금 하고 싶은 말은 뭐냐면 지금. 하고 싶은 말은 뭐냐면 미분 먼저 하고 아니, 접근. 먼저 하고 나중에 미분하잖아. 접근함수 C는 날아가고 없어. 아무것도 없어. 그냥 본인 그대로. 왜? 끝이니까 뭐니까 미분이니까. 나중에 한 뒤에 미분이니까 접근함수 C가 날아가. 없다. 근데 나중에. 접근하게 되면 반드시 뭐가 튀어나와? 접근함수 C가 튀어나와. 그러니까 달라. 왜? 우리 D 먼저. 더하고 3 나중에 더하면 얘네 둘 자리 바꿔도 같잖아. 교환법. 성립하잖아. 그것처럼 연산에서도 연산. 에서도 미분하고 접근한 거랑 접근하고 미분한 거랑 똑같을 것 같아 보여. 한 번은 줬다가 한 번은 뺐는 건데, 한 번은 뺐고 다시 주는 거랑 똑같을 것처럼 보인다고. 아, 그래? 그래, 보이지? 줬. 다가 뺐는 거하고. 뺐고 난 다음에 다시 주는 거하고 똑같은 것 같이 보이잖아. 미국. 하고 접근하는 거랑 접근하고 미분하는 거랑 그것처럼. 보이지만 사실. 은. 사실은 마지막에 접근하는 놈은 접근. 하게 되면 반드시 뭐가 튀어나와? 접근함수 C가 튀어나와. 얘도. 얘는 미분하게 되니까 접근함수 C가 없어져. 없어져. 그래서 상수항만큼의 차이가 나. 얘는 상수항이 없고 얘는 상수항이 있어. 여기서는 얘는 상수. 항이 없고. 얘는 접근함수 C가 튀어나와. 이게 튀어나와. 얘가. 둘의 차이야. 굉장히 큰 차이. 굉장히 큰 차이. 이해가? 얘가 어. 똑같을 것 같지만 정말. 다르다. 다르다. 달라. 그래서. 만. 하면 돼. 접근일 적에. 접근을 마지막에 할 적에 접근함수가 반드시 튀어나온다. 정말 잘 알지? 어, 문제를 풀게 되면 조금 더 이해가 좀 쉬워. 예. 근데 이제 여기서 이렇게 하고 끝났으니까. 나는 이제 뭐 해야 되냐면 정적분 가야 돼. 어, 네가 앞에서 멀쩡한데. 효과가 바뀌고 강해가 덜 하면. 병원에. 가셔야지. 왜 여기에서 지금 약 얻은 걸로 가는데. 어, 빨리. 3초. 자, 제가. 이해를 못 할 수도 3번을 찍을 수 있는데 3번을 찍을 거니까 나서. 해 봐. 해 봐. 이제 뭐 있다는 게 뭐냐면 정적분이야, 얘들아. 정적분. 아까 부정적분은. 전에 배웠던 부정적분은 이 부정이라는 뜻이 부정이라는 뜻이 아니다의 뜻이 아니고 정의되지 않았다라는 뜻이었잖아. 정적분은 그럼 뭘까? 정의자는 정해졌다는 얘기야. 어디가? 어디가 정해졌냐? 접근할 구간이. 접근할 구간이 정해져서 계산을 하면 숫자가 튀어나와. 그냥 상수. 나와.</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/9453160d-be1e-432e-986a-a5803fcf3c28" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>비용함수와 총비용(적분)</b><span class="sub">https://www.perplexity.ai/search/9453160d-be1e-432e-986a-a5803fcf3c28</span></span></a><a class="link" href="https://www.perplexity.ai/session/9453160d-be1e-432e-986a-a5803fcf3c28" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/12 7교시 미적분Ⅰ — 한계비용 함수로 총비용 함수 구하기</b><span class="sub">https://www.perplexity.ai/session/9453160d-be1e-432e-986a-a5803fcf3c28</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261112p7calc.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261112p7calc.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261112p7calc.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261112p7calc.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261112p7calc.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261111p1calc.html">← 적분의 기본 공식과 조건으로 함수…</a><a href="h20261117p방과후calc.html">양변 미분으로 f(x) 구하기 →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

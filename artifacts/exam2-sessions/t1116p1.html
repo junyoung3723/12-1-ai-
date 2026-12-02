@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1116p1">읽음 표시</button>
@@ -113,14 +124,28 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축 (98~194쪽) · 18문항(24→18 축소)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>특수 상대성은 ‘동시성의 상대성’에서 출발한다.</span></div>
+    <div class="ai-body"><p>11/16 1교시는 특수 상대성 이론의 도입입니다. 교사는 조건을 먼저 못 박습니다. 특수 상대성은 ① 관성계, 즉 등속 직선 운동을 하는 관찰자 사이에서만 성립하고, ② 가속 운동에서는 성립하지 않습니다. 이 조건을 무시하면 모든 계산이 어긋납니다.</p><p>핵심 개념은 동시성의 상대성입니다. 정지한 관찰자에게 동시에 일어난 두 사건도, 운동하는 관찰자에게는 동시가 아닐 수 있습니다. 교사는 분필을 떨어뜨리는 장면을 비유로 씁니다. 가만히 있는 사람에게 분필은 수직으로 떨어지지만, 앞으로 달리는 사람에게는 뒤쪽으로 기울어 떨어지는 것처럼 보입니다. 같은 사건도 관찰자의 운동 상태에 따라 다르게 측정됩니다.</p><p>여기에 상대성 원리(모든 관성계에서 물리 법칙은 같다)와 광속 불변(진공에서 빛의 속도는 관찰자의 운동과 무관하게 같다)이 더해지면, 시간과 길이가 절대적이지 않다는 결론이 나옵니다. 이 두 원리가 모순 없이 성립하려면 시간 팽창과 길이 수축이 필연입니다.</p><p>시험에서는 “왜 시간이 느려지는가”를 <b>광속 불변 + 빛시계</b>로 설명하는 서술형이 나옵니다. 다음 회차(2교시 빛시계)와 붙여서 정리하세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>특수 상대성의 적용 조건 = <b>관성계(등속 직선 운동)</b></li><li>동시성의 상대성 — 같은 사건도 관찰자에 따라 다르게 측정</li><li>두 원리: <b>상대성 원리 + 광속 불변</b></li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>가속 운동(등가속도·원운동)에 특수 상대성을 적용하는 오답.</li><li>‘빛의 속도는 관찰자에 따라 달라진다’는 직관적 오해 — 불변이다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>분필 비유로 동시성의 상대성을 기억.</li><li>조건 두 개(관성계·광속 불변)를 답안 첫 문장에 쓰면 서술형이 안전.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>축전기의 활용</b> (범위 시작) — C=εS/d, Q=CV, 충전·방전. 실생활: 카메라 플래시·자동심장충격기(AED)·터치스크린</li><li><b>자성체</b> — 강자성체·상자성체·반자성체. 실생활: 변압기·MRI·하드디스크</li><li><b>전류의 자기장</b> — 직선 도선·원형 도선·솔레노이드(B∝nI)의 자기장 방향과 세기</li><li><b>전자기 유도</b> — 패러데이 법칙 V=-N·ΔΦ/Δt, 렌츠 법칙. 실생활: 무선충전·RFID·인덕션</li><li><b>에너지띠와 반도체</b> — 도체·부도체·반도체, n형(N·P·As·Sb 자유전자)·p형(Al·B·In·Ga 양공), p-n 접합 다이오드의 순방향·역방향</li><li><b>보어의 수소 원자 모형</b> — 라이먼·발머·파셴 계열, E=hf=hc/λ</li><li><b>스펙트럼</b> — 연속 스펙트럼·선 스펙트럼·흡수 스펙트럼</li><li>빛의 이중성 — 간섭(모르포나비·코팅)·영의 이중슬릿은 <b>파동</b>, 광전효과·콤프턴 효과는 <b>입자</b></li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="a1116_p1_물리학_7칸정리">a1116_p1_물리학_7칸정리 · 37.3KB</button></div>
     <div class="frame" id="appHost"><iframe title="a1116_p1_물리학_7칸정리" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;1교시 물리학 · 7칸 시험 정리 앱&lt;/title&gt;&lt;style&gt;
 :root{--bg:#f0f4f6;--paper:#fff;--ink:#16313f;--muted:#546f7b;--line:#d3e1e6;--a:#007f83;--soft:#e5f4f2;--gold:#e2a849;--warn:#fff3dc;--nav:#16313f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,&#x27;Malgun Gothic&#x27;,sans-serif}body.dark{--bg:#0e1e28;--paper:#182f3b;--ink:#e8f1f4;--muted:#b6cbd4;--line:#36515f;--a:#72dfd3;--soft:#234650;--warn:#443b2d;--nav:#081923}button,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:9px 14px;background:var(--paper);color:var(--ink)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--a);outline-offset:3px}header,main,footer{max-width:1180px;margin:auto;padding:25px 22px}header{padding-top:36px}.row{display:flex;align-items:center;justify-content:space-between;gap:14px}.eyebrow,.tag{font-size:12px;font-weight:800;color:var(--a);letter-spacing:.08em}h1{font-size:clamp(29px,5vw,49px);line-height:1.3;letter-spacing:-.04em;margin:16px 0}h2{font-size:27px;line-height:1.4;margin:0 0 10px}h3{font-size:21px;line-height:1.5;margin:8px 0}p{margin:10px 0}.muted,small{color:var(--muted)}.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{padding:3px 12px;border:1px solid var(--line);border-radius:20px;font-size:13px}nav{position:sticky;top:0;z-index:5;background:var(--nav)}.tabs{max-width:1180px;margin:auto;display:flex;gap:6px;padding:12px 16px;overflow-x:auto}.tabs button{flex:1;min-width:127px;white-space:nowrap;background:transparent;border-color:#4a6470;color:#e6f1f2;font-size:14px}.tabs button[aria-selected=true]{background:#b2ede3;color:#102f36;border-color:#b2ede3}.tools{display:flex;gap:9px;margin:0 0 14px}.tools input{min-width:0;flex:1;border-radius:10px;padding:11px 14px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.card{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:23px;overflow-wrap:anywhere}.infographic{border-top:5px solid var(--a)}.infographic:nth-child(3n){border-top-color:var(--gold)}.card .num{font-size:29px;font-weight:850;color:var(--a);line-height:1}.save{font-size:20px;line-height:1.2;padding:6px 10px}.save[aria-pressed=true]{color:var(--a);background:var(--soft)}.visual{background:var(--soft);padding:18px;border-radius:14px;margin:18px 0}.compare{display:flex;gap:12px}.compare&gt;div{flex:1;min-width:0;text-align:center;padding:14px 5px;background:var(--paper);border:1px solid var(--line);border-radius:10px}.compare b,.compare small,.compare em{display:block}.compare em,em{font-style:normal;color:var(--a);font-size:13px}.symbol{display:block;min-height:62px;font-size:30px;color:var(--a);font-weight:800;letter-spacing:2px}.ribbon{padding:10px 8px;text-align:center;border-top:1px solid var(--line);margin-top:10px;font-weight:700;font-size:14px}.equation{display:flex;align-items:center;justify-content:center;gap:9px;text-align:center}.equation span{font-size:12px}.equation b{display:block;font-size:32px}.equation i{font-style:normal;font-size:26px}.answer{color:var(--a)}.stack&gt;div{padding:13px;background:var(--paper);border-radius:10px;margin:8px 0}.stack span,.stack b,.stack strong{display:block}.stack span{font-size:13px}.stack strong{font-size:26px;color:var(--a)}.steps{display:flex;flex-direction:column;align-items:stretch;text-align:center;gap:7px}.steps&gt;div{border:1px solid var(--line);background:var(--paper);padding:11px;border-radius:10px}.steps b,.steps small,.steps em{display:block}.steps&gt;span{color:var(--a);font-weight:700}.steps.horizontal{flex-direction:row;align-items:center}.horizontal&gt;div{flex:1;padding:9px 3px}.horizontal small{font-size:12px}.formula{font-size:20px;line-height:2;padding:13px;font-weight:750;color:var(--a)}details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--a)}.source{font-size:12px;color:var(--muted);padding-top:12px;border-top:1px solid var(--line);margin-top:15px}.note{background:var(--warn);padding:13px 16px;border-radius:10px;font-size:14px;margin:14px 0 20px}.takeaway{padding:12px 14px;border-left:3px solid var(--a);background:var(--soft);border-radius:0 9px 9px 0;font-size:14px}.caption{font-size:14px;color:var(--muted)}.quote-label{font-size:12px;color:var(--a)}.five{counter-reset:lines;display:flex;flex-direction:column;gap:12px}.five .card{counter-increment:lines;display:flex;align-items:flex-start;gap:18px}.five .card:before{content:counter(lines,decimal-leading-zero);font-size:30px;color:var(--a);font-weight:850}.five p{margin:3px 0}.glossary{margin-top:10px}.glossary h3{color:var(--a)}.clockscene{position:relative;height:135px;max-width:155px;margin:0 auto 8px}.mirror{height:5px;background:var(--ink);width:60px;position:absolute;left:calc(50% - 30px)}.mt{top:10px}.mb{bottom:10px}.verticalbeam{position:absolute;left:50%;top:14px;height:106px;border-left:4px solid var(--a)}.beam{position:absolute;height:4px;width:93px;background:var(--a);transform-origin:0 50%}.b1{left:10px;top:120px;transform:rotate(-55deg)}.b2{left:63px;top:44px;transform:rotate(55deg)}.dot{position:absolute;width:10px;height:10px;border-radius:50%;background:var(--gold)}.d1{left:6px;top:116px}.d2{left:59px;top:39px}.d3{left:112px;top:116px}[hidden]{display:none!important}#status{min-height:24px;font-size:13px;color:var(--muted)}footer{font-size:13px}#empty{text-align:center;padding:25px}.part-index{color:var(--a);font-size:13px;font-weight:800}.special{border-left:4px solid var(--a)!important}@media(max-width:650px){header,main,footer{padding:20px 14px}.grid{grid-template-columns:1fr}.card{padding:20px}.tools{flex-wrap:wrap}.tools input{flex-basis:100%}.tabs{padding:10px}.tabs button{min-width:120px}.row{align-items:flex-start}.visual{padding:13px}.horizontal{gap:4px}.horizontal b{font-size:14px}.horizontal em{font-size:11px}.equation{gap:8px}}@media print{body{background:white;color:black}nav,.tools,.save,#theme,#status{display:none}header,main{max-width:none}section[hidden]{display:block!important}.card[hidden]{display:block!important}.grid{display:block}.card{break-inside:avoid;margin:0 0 14px}.visual{background:#eef5f5}section{margin:25px 0}details&gt;*{display:block}footer{display:block}}
@@ -154,7 +179,7 @@ slider.oninput=stats;$(&#x27;motion&#x27;).onclick=()=&gt;{playing=!playing;$(&#
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">물리학Ⅰ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">물리학Ⅰ 5문항</span></h2>
     <div class="q" data-id="phy-q1" data-a="2">
       <div class="qt">축전기 · 1/5</div>
       <div class="qq">평행판 축전기의 극판 간격을 2배로, 면적을 2배로 하면 전기 용량은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>4배</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>2배</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>변화 없음</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>1/2배</span></button>
@@ -180,7 +205,7 @@ slider.oninput=stats;$(&#x27;motion&#x27;).onclick=()=&gt;{playing=!playing;$(&#
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">28,359자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">28,359자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX)</span></div>
     <details class="raw"><summary>원문 펼치기 (28,359자)</summary><pre class="raw" id="rawBody">2026-11-16(월) 1교시 수업 전사
 물리 · 특수 상대성 이론 / 지구과학 · H-R도
@@ -441,10 +466,23 @@ H-R도: 가로축 = 표면온도/분광형, 세로축 = 광도/절대등급
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/session/f81e8b50-0e7c-421b-bf4e-e954233dc0d7" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/16 1교시 물리 — 특수 상대성 이론</b><span class="sub">https://www.perplexity.ai/session/f81e8b50-0e7c-421b-bf4e-e954233dc0d7</span></span></a><a class="link" href="https://app.baze.co/dashboard/project/27728/56949/0db24e9d-350c-4676-b237-1192c274e3ac" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>1교시 물리학 정리</b><span class="sub">https://app.baze.co/dashboard/project/27728/56949/0db24e9d-350c-4676-b237-1192c274e3ac</span></span></a></div>
     <div class="note">근거: work/perplexity_20261116/summary.md · work/baze_20261116_이관기록.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1116p1.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1116p1.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1116p1.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1116p1.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1116p1.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261109p4phys.html">← PN 접합 다이오드 원리</a><a href="t1116p2.html">11/16 2교시 물리 + 옆반 … →</a></nav>
@@ -481,6 +519,14 @@ H-R도: 가로축 = 표면온도/분광형, 세로축 = 광도/절대등급
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

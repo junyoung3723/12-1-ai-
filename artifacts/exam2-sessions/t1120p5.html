@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 기기 녹음 STT 3건(13:51·13:56·13:59) + 분석 노트 3건</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1120p5">읽음 표시</button>
@@ -183,14 +194,28 @@ AI로 생성된 콘텐츠입니다
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>수행평가 피드백은 ‘평가 기준 → 내 글의 위치 → 고칠 문장’ 순서로 받아들인다.</span></div>
+    <div class="ai-body"><p>11/20 5교시는 세 덩어리입니다. 수행평가 피드백, 공문 작성, 기자 시점 글쓰기입니다. 피드백은 녹음 전사(STT)와 분석 노트로 남아 있어, 교사가 어떤 기준으로 글을 평가했는지 확인할 수 있습니다. 핵심은 <b>표현이 매력적이어도 생각이 없으면 점수가 오르지 않는다</b>는 지적입니다. 표현은 생각을 설명하는 도구이고, 평가는 논지의 명료성과 근거의 충실도에서 갈립니다.</p><p>공문 작성은 목적·근거·일시·대상·요청 사항이 정해진 형식으로 들어가는 실무 글입니다. 문장을 예쁘게 쓰는 것이 아니라, 받는 사람이 무엇을 언제까지 해야 하는지가 한 번에 읽히도록 쓰는 것이 목표입니다. 항목을 빠뜨리면 형식 점수를 잃습니다.</p><p>기자 시점 글쓰기는 사건을 객관적 시점에서 재구성하는 훈련입니다. 1인칭 감상은 빼고, 누가 무엇을 했는지, 왜 문제인지, 어떤 반응이 있었는지를 순서대로 배치합니다. 앞서 한 ‘미래 상황 기사문’과 같은 구조이므로, 리드–본문–전망 틀을 그대로 재사용하면 됩니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>수행평가의 축은 <b>논지 + 근거</b>, 표현은 보조 수단</li><li>공문은 <b>목적·근거·일시·대상·요청</b>의 항목 완비가 점수</li><li>기자 시점 글 = 3인칭·객관·육하원칙 재구성</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>피드백을 ‘문장이 예쁘다/아니다’로만 이해하면 핵심(생각의 부재)을 놓친다.</li><li>공문에서 요청 사항과 기한을 빠뜨리는 것이 가장 흔한 감점.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>공문 5항목 체크리스트를 시험 전날 그대로 암기.</li><li>기사문 리드 한 문장 안에 ‘누가·무엇을·왜’를 넣는 연습.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="a1120_p5_국어_공문작성요약">a1120_p5_국어_공문작성요약 · 24.3KB</button><button class="btn" data-app="a1120_p5_국어_기자시점글쓰기">a1120_p5_국어_기자시점글쓰기 · 22.5KB</button><button class="btn" data-app="a1120_p5_국어_수행평가피드백">a1120_p5_국어_수행평가피드백 · 28.3KB</button></div>
     <div class="frame" id="appHost"><iframe title="a1120_p5_국어_공문작성요약" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;&lt;html lang=&quot;ko&quot;&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;국어 녹음 분석 · kor4_261120_utf8.txt&lt;/title&gt;
 &lt;style&gt;
@@ -253,7 +278,7 @@ $(&#x27;paper&#x27;).innerHTML=&#x27;&lt;h2&gt;전 구간 원문·요약&lt;/h2&
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -279,7 +304,7 @@ $(&#x27;paper&#x27;).innerHTML=&#x27;&lt;h2&gt;전 구간 원문·요약&lt;/h2&
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">41,988자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">41,988자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 기기 녹음 STT 3건(13:51·13:56·13:59) + 분석 노트 3건</span></div>
     <details class="raw"><summary>원문 펼치기 (41,988자)</summary><pre class="raw" id="rawBody"># [1] 13:51 수행평가 피드백 — STT
 
@@ -1045,10 +1070,23 @@ AI로 생성된 콘텐츠입니다
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://app.baze.co/dashboard/project/28636/56949/8f99c0e9-71d5-49df-afe3-7ec6d568ecf6" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>수행평가 피드백</b><span class="sub">https://app.baze.co/dashboard/project/28636/56949/8f99c0e9-71d5-49df-afe3-7ec6d568ecf6</span></span></a><a class="link" href="https://app.baze.co/dashboard/project/28644/56948/69282f8a-a31c-4322-9b45-579a0633f123" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>공문 작성</b><span class="sub">https://app.baze.co/dashboard/project/28644/56948/69282f8a-a31c-4322-9b45-579a0633f123</span></span></a><a class="link" href="https://app.baze.co/dashboard/project/28644/56948/977c3662-1c8d-42c4-8c5e-1cfdc87a18b9" target="_blank" rel="noopener noreferrer"><span class="tag bz">BZ</span><span><b>기자 시점 글쓰기</b><span class="sub">https://app.baze.co/dashboard/project/28644/56948/977c3662-1c8d-42c4-8c5e-1cfdc87a18b9</span></span></a></div>
     <div class="note">근거: data/raw.json 본문 세션 URL</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1120p5.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1120p5.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1120p5.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1120p5.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1120p5.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1118p4.html">← 11/18 4교시(옆반 1반) 독…</a><a href="tr1124p3.html">11/24 3교시 독서와 작문 —… →</a></nav>
@@ -1085,6 +1123,14 @@ AI로 생성된 콘텐츠입니다
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

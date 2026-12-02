@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 수업 기록 요약(아카이브 기록)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="tr1111p2">읽음 표시</button>
@@ -116,19 +127,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 교과서 120~199쪽</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>대립유전자·동형접합·이형접합 — 유전 표기의 기본 세 용어.</span></div>
+    <div class="ai-body"><p>11/11 2교시는 생명의 유전 정보와 대립유전자를 다룬 회차입니다. 대립유전자는 같은 유전자 자리에 존재하는 서로 다른 형태의 유전자입니다. 예를 들어 꽃색 유전자 자리에 A(우성)와 a(열성)가 있으면 둘은 대립유전자입니다.</p><p>동형접합은 두 대립유전자가 같은 경우(AA 또는 aa), 이형접합은 다른 경우(Aa)입니다. 표현형은 겉으로 나타나는 형질, 유전자형은 그 형질을 만드는 유전자의 조합입니다. 우성 형질은 AA와 Aa 모두에서 나타나고, 열성 형질은 aa에서만 나타납니다.</p><p>검정교배는 유전자형을 알아내는 방법입니다. 우성 형질을 가진 개체를 열성 동형(aa)과 교배해, 자손에 열성 형질이 나타나면 그 개체는 이형접합입니다. 자손의 표현형 비율(1:1 또는 모두 우성)로 판정합니다.</p><p>공책 필기(46~47쪽)와 대조해 확인하라고 안내한 회차이므로, 교과서 표기와 필기 표기가 다르면 필기를 우선해 복습하는 것이 좋습니다. 시험에서는 유전자형 표기와 확률 계산(3:1, 1:2:1)이 반복 출제됩니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>대립유전자 = <b>같은 자리</b>의 서로 다른 유전자</li><li>동형접합(AA·aa) / 이형접합(Aa) / 표현형과 유전자형의 구분</li><li><b>검정교배</b>로 유전자형 판별</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>‘대립유전자 = 서로 다른 유전자’로 넓게 이해해 다른 자리 유전자까지 포함하는 오답.</li><li>표현형과 유전자형 용어를 뒤바꿔 쓰는 실수.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘같은 자리, 다른 모양’ 여섯 글자로 대립유전자를 기억.</li><li>검정교배 = 열성 동형과 교배.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>생명의 진화와 다양성</b> (활동지, 교과서 165~171쪽) — 다윈의 자연선택설(변이→생존 경쟁→자연선택), 유전자풀과 대립유전자 빈도 계산</li><li>유전자풀이 변하는 <b>4요인</b> — 돌연변이·자연선택·유전적 부동(병목 효과·창시자 효과)·유전자 흐름</li><li><b>생물의 분류체계</b> — 이명법(속명+종소명), 종&lt;속&lt;과&lt;목&lt;강&lt;문&lt;계&lt;역, <b>3역 6계</b>(세균역·고균역·진핵생물역) 비교표</li><li><b>식물의 분류</b> — 선태·양치·겉씨·속씨식물, 관다발·종자·씨방의 유무</li><li><b>동물의 분류</b> — 발생 과정·배엽, 선구동물과 후구동물, 계통수</li><li>생명공학과 생명윤리 — 「가타카」·「프랑켄슈타인」이 던지는 문제</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
     <div class="q" data-id="bio-q1" data-a="0">
       <div class="qt">분류체계 · 1/5</div>
       <div class="qq">분류 단계를 좁은 것부터 바르게 나열한 것은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>종-속-과-목-강-문-계-역</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>종-속-과-목-항-문-계-역</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>종-속-과-목-문-강-계-역</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>역-계-문-강-목-과-속-종</span></button>
@@ -154,7 +179,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">191자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">191자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 수업 기록 요약(아카이브 기록)</span></div>
     <details class="raw"><summary>원문 펼치기 (191자)</summary><pre class="raw" id="rawBody">11/11 2교시 생명과학 — 생명의 유전 정보와 대립유전자
 11/11 2교시 · 생명과학
@@ -169,10 +194,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: base.json 수업 기록</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1111p2.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1111p2.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1111p2.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1111p2.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1111p2.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tapp1110b.html">← 11/10 6교시 생명과학 — 혈…</a><a href="tapp1112.html">11/12 6교시 생명과학 — 유… →</a></nav>
@@ -209,6 +247,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

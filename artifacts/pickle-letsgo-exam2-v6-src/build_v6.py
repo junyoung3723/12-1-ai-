@@ -41,6 +41,8 @@ def load():
     extra = json.load(open(os.path.join(INCLUDE, 'data', 'extras.json'), encoding='utf-8'))
     courses = json.load(open(os.path.join(ROOT, 'data', 'courses.json'), encoding='utf-8'))
     sessions = json.load(open(os.path.join(ROOT, 'data', 'origins.json'), encoding='utf-8'))
+    ai_path = os.path.join(ROOT, 'data', 'ai_notes.json')
+    ai = json.load(open(ai_path, encoding='utf-8')) if os.path.exists(ai_path) else {}
 
     # 전사본은 6과목만 (지구과학·법과사회 제외)
     raw['transcripts'] = [t for t in raw['transcripts'] if t['subject'] in ORDER]
@@ -53,10 +55,10 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions
+    return base, pro, raw, extra, courses, sessions, ai
 
 
-def build(base, pro, raw, extra, courses, sessions, verify):
+def build(base, pro, raw, extra, courses, sessions, verify, ai):
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
@@ -67,18 +69,19 @@ def build(base, pro, raw, extra, courses, sessions, verify):
         'const EXTRA=' + js_json(extra) + ';\n'
         'const COURSES=' + js_json(courses) + ';\n'
         'const SESS=' + js_json(sessions) + ';\n'
+        'const AINOTE=' + js_json(ai) + ';\n'
         'const VERIFY=' + js_json(verify) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions = load()
+    base, pro, raw, extra, courses, sessions, ai = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']),
-          '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'])
+          '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai))
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
     if scripts != 1:

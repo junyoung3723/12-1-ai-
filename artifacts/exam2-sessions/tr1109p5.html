@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 수업 기록 요약(아카이브 기록)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="tr1109p5">읽음 표시</button>
@@ -116,19 +127,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>투표 제도 지문은 instead of·whichever·병렬구조 세 포인트로 정리된다.</span></div>
+    <div class="ai-body"><p>11/09 5교시는 투표 제도 지문을 다룬 회차입니다. 공개 요약에는 세 가지 문법 포인트가 남아 있습니다. instead of + 동명사, whichever가 이끄는 양보·복합관계 구문, 그리고 병렬구조입니다.</p><p>instead of는 전치사이므로 뒤에 명사나 동명사가 옵니다( instead of voting ). to부정사를 쓰는 in order to와 혼동하기 쉬우니 ‘전치사 뒤 = 명사·동명사’ 규칙으로 구분합니다. whichever는 ‘어느 것이든’이라는 뜻으로, 뒤에 불완전한 절이 오는 복합관계대명사입니다.</p><p>병렬구조는 and·or·but으로 연결된 요소의 형태를 맞추는 것입니다. 예를 들어 ‘to vote, to campaign, and to run for office’처럼 같은 형태를 유지해야 합니다. 어법 문제에서 한 요소만 형태를 바꿔 오답을 만듭니다.</p><p>내용 면에서는 다수대표제·승인투표·단기이양식(STV)을 비교합니다. 승인투표는 찬성하는 후보 모두에게 표를 주는 방식이고, STV는 순위를 매겨 최소 득표자를 제거하며 의석을 배분하는 방식입니다. 세 제도의 대표성과 단순성 사이의 trade-off를 정리해 두세요.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li><b>instead of + 동명사</b> (전치사) vs in order to + 동사원형</li><li><b>whichever</b> = 어느 것이든 (복합관계대명사)</li><li>and·or·but 연결 요소의 <b>병렬구조</b></li><li>세 제도: 다수대표제 · 승인투표 · STV</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>instead of 뒤에 동사원형을 쓰는 오답.</li><li>병렬구조에서 한 요소만 to부정사/동명사로 바꾸는 함정.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>‘전치사 뒤는 명사 아니면 ~ing’ 한 줄.</li><li>세 제도는 ‘표를 어떻게 세는가’로 구분해 표로 정리.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Lesson 3 Life is Sum of Choices</b> — 상관접속사(not A but B 등)와 수일치, 가정법(If it were not for / If it had not been for / Without / But for)</li><li><b>Lesson 4 Create a Greener Tomorrow</b> — 지문(e-waste 전자 폐기물): on one’s way to / the rest of, 사역동사 have+목적어+p.p., 병렬구조, will be contributing to(미래진행)</li><li>Lesson 4 문법 POINT — <b>당위성을 나타내는 that절</b>: suggest·demand·require·insist·recommend + that + (should)+동사원형 ↔ 단순 사실 전달은 직설법</li><li>Lesson 4 문법 — 복합관계대명사(whoever·whichever·whatever)의 쓰임, 어휘(15~99쪽)</li><li><b>10월 모의고사(고2)</b> — 빈칸·순서·문장삽입·어법·어휘 유형</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
     <div class="q" data-id="eng-q1" data-a="2">
       <div class="qt">have + O + p.p. · 1/5</div>
       <div class="qq">She can have it ___ at the repair shop.</div><button class="opt" data-opt="0"><span class="oi">①</span><span>repair</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>repairing</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>repaired</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>to repair</span></button>
@@ -154,7 +179,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">199자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">199자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 수업 기록 요약(아카이브 기록)</span></div>
     <details class="raw"><summary>원문 펼치기 (199자)</summary><pre class="raw" id="rawBody">11/09 5교시 영어Ⅱ — 투표 제도 지문(instead of·whichever·병렬구조)
 11/9 5교시 · 영어Ⅱ
@@ -169,10 +194,23 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: base.json 수업 기록</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1109p5.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1109p5.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/tr1109p5.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1109p5.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/tr1109p5.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261109eng.html">← 영어 문법(no+명사 부정)</a><a href="h20261111p3eng.html">영어Ⅱ 시험 대비 →</a></nav>
@@ -209,6 +247,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

@@ -11,6 +11,14 @@
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
   const C = { '독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c' };
   const LS = 'v6.';
+  // 세션별 웹 페이지 주소 — 회차 하나 = HTML 파일 하나 (artifacts/exam2-sessions/<id>.html)
+  const SITE = {
+    canon: 'https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/',
+    mirror: 'https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/',
+  };
+  const sessUrl = (id, base) => (base || SITE.mirror) + encodeURIComponent(id) + '.html';
+  const pl = (p) => (String(p) === '0' ? '교시 미상' : p + '교시');
+  const aiNote = (id) => (typeof AINOTE !== 'undefined' && AINOTE[id]) || null;
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -158,7 +166,7 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈'], ['#/calendar', '캘린더'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/tools', '도구'], ['#/data', '데이터'],
+      ['#/', '홈'], ['#/calendar', '캘린더'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/links', '세션 링크'], ['#/tools', '도구'], ['#/data', '데이터'],
     ];
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -180,7 +188,7 @@
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
       <div><b>2차고사 스튜디오 v6</b> · 태인고 2학년 2반 · 2026-12-02<br>
-      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · 세션별 HTML ${ALL_LEC.length}개</div>
+      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · 세션별 웹 페이지 ${ALL_LEC.length}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
     </div></div></footer>`;
   }
@@ -204,6 +212,7 @@
               <a class="btn btn-pri" href="#/courses">강의실 들어가기 →</a>
               <a class="btn" href="#/calendar">주별 캘린더</a>
               <a class="btn" href="#/archive">날짜별로 읽기</a>
+              <a class="btn" href="#/links">세션별 웹 링크</a>
             </div>
           </div>
           <div class="hero-side">
@@ -293,6 +302,7 @@
       <span class="lt"><b>${esc(l.title)}</b><span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span></span>
       <span class="tags">
         <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
+        ${aiNote(l.id) ? '<span class="badge ai">AI 해설</span>' : ''}
         ${state.read.has(l.id) ? '<span class="badge ok">읽음</span>' : ''}
       </span>
     </button>`;
@@ -625,7 +635,7 @@
         <button class="icon-btn" data-close aria-label="닫기">✕</button>
       </div>
       <div class="tabs" role="tablist">
-        ${[['sum', '핵심 요약'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크']]
+        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
@@ -663,6 +673,20 @@
           <button class="btn btn-sm" data-tab="src">원본 링크 보기</button>
         </div>`;
     }
+    if (tab === 'ai') {
+      const n = aiNote(l.id);
+      if (!n) return `<div class="empty">이 회차의 AI 해설은 아직 준비 중입니다. 핵심 요약·전사본 원문으로 복습하세요.</div>`;
+      return `<div class="ai-lead"><span class="ai-tag">AI 선생님</span><b>${esc(n.line)}</b></div>
+        <div class="pl-card" style="--g:${G[subj]}"><h4>개념을 풀어서</h4>
+          <div class="ai-body">${String(n.concept || '').split('\n\n').filter(Boolean).map(p => `<p>${esc(p).replace(/&lt;(\/?)b&gt;/g, '<$1b>')}</p>`).join('')}</div></div>
+        <div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
+          <div class="focus-list">${(n.points || []).map(x => `<div class="fi">${x}</div>`).join('')}</div></div>
+        <div class="pl-card trap" style="--g:${G[subj]}"><h4>함정 · 오답 주의</h4>
+          <div class="focus-list">${(n.traps || []).map(x => `<div class="fi">${x}</div>`).join('')}</div></div>
+        <div class="pl-card" style="--g:${G[subj]}"><h4>한눈에 외우는 요약 · 연결 팁</h4>
+          <div class="focus-list">${(n.memo || []).map(x => `<div class="fi">${x}</div>`).join('')}</div></div>
+        <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하고, 원문은 <b>전사본 원문</b> 탭에 있습니다.</div>`;
+    }
     if (tab === 'point') {
       return `<div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
           <div class="focus-list">${FOCUS(subj).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
@@ -690,6 +714,19 @@
           <span class="chip">${nf(l.chars)}자 · ${esc(l.source)}</span>
         </div>
         <pre class="raw" id="rawBody">${esc(l.body)}</pre>`;
+    }
+    if (tab === 'web') {
+      const now = sessUrl(l.id), canon = sessUrl(l.id, SITE.canon);
+      return `<div class="pl-card" style="--g:${G[subj]}"><h4>이 수업의 웹 페이지</h4>
+          <p class="ai-body" style="font-size:13.5px">회차 하나가 HTML 파일 하나입니다. 아래 주소를 열면 지금 보는 내용(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크)을 웹에서 그대로 읽을 수 있습니다. 앱 안에서는 이 플레이어로 끝까지 읽을 수 있어 밖으로 나갈 필요가 없습니다.</p>
+          <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+            <code>${esc(now)}</code>
+            <div class="row" style="margin-top:10px"><a class="btn btn-pri btn-sm" href="${esc(now)}" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+            <button class="btn btn-sm" data-copyurl="${esc(now)}">주소 복사</button></div></div>
+          <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+            <code>${esc(canon)}</code>
+            <div class="row" style="margin-top:10px"><button class="btn btn-sm" data-copyurl="${esc(canon)}">주소 복사</button></div></div>
+          <div class="note">74개 회차 주소 전체는 <a href="#/links">세션 링크</a>에서 한 번에 복사할 수 있습니다.</div></div>`;
     }
     if (tab === 'src') {
       const s = sessOf(l.id);
@@ -935,6 +972,37 @@
   }
 
   /* ---------------------------------- data view ---------------------------------- */
+  function linksView() {
+    const total = ALL_LEC.length;
+    return `${chrome('#/links')}
+    <main class="wrap">
+      <section class="course-head">
+        <span class="eyebrow">세션 링크 · ${total}개 회차</span>
+        <h1 class="course-title">교시마다 <em>하나의 웹 주소</em></h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">수업 하나가 HTML 파일 하나이고, 그 파일마다 주소가 있습니다. 주소를 복사해 메신저·노트에 붙여 두면 시험 전에 바로 열 수 있습니다. 앱 안에서 읽을 때는 각 행의 <b>앱에서 열기</b>를 누르면 플레이어가 열립니다(화면 이동 없음).</p>
+        <div class="row" style="margin-top:14px;gap:8px">
+          <button class="btn btn-pri btn-sm" id="copyAllLinks">전체 주소 복사</button>
+          <a class="btn btn-sm" href="${SITE.mirror}index.html" target="_blank" rel="noopener noreferrer">목록 페이지 열기 ↗</a>
+          <span class="chip">${total}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</span>
+        </div>
+      </section>
+      ${ORDER.map(s => {
+      const list = LEC_BY_SUBJ[s] || []; if (!list.length) return '';
+      return `<section class="chapter card" style="--g:${G[s]}">
+          <div class="chapter-hd"><div><div class="chapter-unit">${esc(s)}</div><h3>${list.length}개 회차 · 웹 주소</h3></div><span class="num">${SHORT[s]}</span></div>
+          ${list.map(l => {
+        const L = dLabel(l.date);
+        return `<div class="lrow2">
+              <span class="lr-d">${L.mm} ${L.dd} · ${pl(l.period)}</span>
+              <a class="lr-t" href="${esc(sessUrl(l.id))}" target="_blank" rel="noopener noreferrer">${esc(l.title)}<span>${esc(sessUrl(l.id))}</span></a>
+              <span class="lr-a"><button class="btn btn-sm" data-copyurl="${esc(sessUrl(l.id))}">복사</button>
+              <button class="btn btn-sm btn-pri" data-lect="${l.id}">앱에서 열기</button></span>
+            </div>`; }).join('')}
+        </section>`; }).join('')}
+      <div class="note">GitHub Pages 배포를 켜면 정식 주소(<code>junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/&lt;회차ID&gt;.html</code>)로 같은 파일이 열립니다. 위 주소는 배포 전에도 바로 열리는 미러입니다.</div>
+    </main>${footer()}`;
+  }
+
   function dataView() {
     const V = VERIFY || {};
     const sessStats = { ok: 0, part: 0, none: 0 };
@@ -964,10 +1032,17 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
-        <div class="pl-card" style="margin-top:16px"><h4>세션별 단일 HTML</h4><div class="focus-list">
+        <div class="pl-card" style="margin-top:16px"><h4>세션별 단일 HTML · 웹 링크</h4><div class="focus-list">
           <div class="fi">회차 하나 = HTML 파일 하나 <b>${ALL_LEC.length}개</b> — 저장소 <code>artifacts/exam2-sessions/</code> (<code>index.html</code>이 목록).</div>
-          <div class="fi">세션 파일에는 해시 라우터가 없어 버튼을 눌러도 첫 화면으로 돌아가지 않습니다. 휴대폰에서 파일을 그대로 열어도 됩니다.</div>
-          <div class="fi">통합 앱에서 주소로 바로 열기: <code>#/lecture/&lt;회차ID&gt;</code></div>
+          <div class="fi">웹 주소: <code>raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/&lt;회차ID&gt;.html</code> — 74개 모두 HTTP 200 확인.</div>
+          <div class="fi">정식 주소: <code>junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/</code> (저장소 Pages 배포를 켜면 같은 경로).</div>
+          <div class="fi"><a href="#/links">세션 링크</a>에서 74개 주소를 한 번에 복사할 수 있습니다.</div>
+          <div class="fi">세션 파일에는 해시 라우터가 없어 버튼을 눌러도 첫 화면으로 돌아가지 않습니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>AI 선생님 해설</h4><div class="focus-list">
+          <div class="fi">74개 회차 전부에 개념 풀이 · 출제 포인트 · 함정 · 암기 팁을 넣었습니다(합계 <b>${nf(ALL_LEC.filter(l => aiNote(l.id)).length)}</b>개 회차).</div>
+          <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
+          <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
           <div class="fi">응시 6과목만 — 지구과학·법과 사회는 비응시(옆반 기록은 지우지 않고 제외).</div>
@@ -1018,6 +1093,7 @@
     else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
+    else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
     else app.innerHTML = homeView();
@@ -1163,6 +1239,23 @@
       const a = RAW.apps.find(x => x.id === aid); const host = $('#appHost');
       if (a && host) host.innerHTML = appFrame(a.html, a.name);
       $$('[data-app]').forEach(b => b.classList.toggle('btn-pri', b === appBtn));
+      return;
+    }
+    if (closest('[data-copyurl]')) {
+      const b = closest('[data-copyurl]'); const url = b.getAttribute('data-copyurl');
+      const done = () => { const t = b.textContent; b.textContent = '복사됨 ✓'; setTimeout(() => { b.textContent = t; }, 1400); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => { });
+      return;
+    }
+    if (closest('#copyAllLinks')) {
+      const b = closest('#copyAllLinks');
+      const lines = ORDER.flatMap(s => (LEC_BY_SUBJ[s] || []).map(l => {
+        const L = dLabel(l.date);
+        return `${L.mm} ${L.dd}(${L.wd}) ${l.period}교시 ${s} — ${l.title}\n${sessUrl(l.id)}`;
+      }));
+      const txt = lines.join('\n');
+      const done = () => { b.textContent = '복사됨 ✓ (74개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => { });
       return;
     }
     const copy = closest('[data-copy]');

@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261110p4kor">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 4·5·6단원 (134~221쪽) + 학습지</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>미래 상황 글쓰기는 조건을 구체화하고, 기사문은 육하원칙으로 재구성한다.</span></div>
+    <div class="ai-body"><p>수행형 글쓰기 두 개가 한 시간에 묶여 있습니다. 하나는 AI에게 ‘2,000자 분량의 미래 상황’을 요청해 읽는 활동, 다른 하나는 그 상황을 <b>기사문</b>으로 다시 쓰는 활동입니다. AI에게 요청할 때 조건을 구체적으로 주지 않으면 뻔한 이야기가 나옵니다. “2,600년 소행성 충돌로 바다가 사라졌다”처럼 시대·사건·결과를 지정해야 쓸 만한 지문이 됩니다.</p><p>기사문은 읽은 내용을 육하원칙(누가·언제·어디서·무엇을·왜·어떻게)으로 재배열하는 글입니다. 여기서 평가되는 것은 창의적 상상력이 아니라 <b>정보의 재조직 능력</b>입니다. 리드(첫 문단)에 핵심 사실을 압축하고, 본문에서 배경과 원인, 반응을 덧붙이며, 마지막에 전망을 놓는 구조를 지키면 됩니다.</p><p>수업 후반부의 또 다른 축은 ‘문제–해결’ 구조입니다. 요즘 사람들이 타인을 배려하지 않는 현상을 문제로 제시하고, 그 원인을 ‘타인의 입장에서 생각하지 못함’으로 진단한 뒤 해결 방안을 제시하는 글쓰기입니다. 문제와 해결 방안의 <b>대응 관계</b>가 어긋나면 아무리 문장이 좋아도 논지가 무너집니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>미래 상황 글은 <b>시대·사건·결과를 지정</b>해야 구체적인 지문이 된다</li><li>기사문 = 육하원칙 재조직, 리드–본문–전망 구조</li><li>문제–해결 글은 원인 진단과 해결책이 <b>1:1로 대응</b>해야 한다</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>기사문에 자기 감상이나 주장을 섞으면 <b>보도문의 객관성</b>이 깨진다.</li><li>해결책이 원인과 다른 층위(예: 원인은 인식 부족, 해결은 벌금)면 논지가 어긋난다.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>기사문 첫 문단 공식: ‘누가 + 언제 + 무엇을 + 어떻게’ 한 문장.</li><li>문제–해결 도식: 문제 → 원인 → 영향 → 해결 → 기대효과 5칸 메모.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>4단원(1) 사회·문화 분야의 글 읽기</b> — 한나 아렌트 「악의 평범성」(<b>교과서 144쪽</b>): 아이히만의 <b>사유의 무능력·말하기의 무능력</b>, 나치의 언어 규칙(완곡어법), 평범한 사람의 악</li><li>4단원 인문·예술 글 — 「로봇의 도덕적 지위」: 로봇을 도덕적 지위의 대상으로 볼 수 있는가, 기능적 입장, 포스트휴먼 시대의 윤리</li><li><b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)</li><li><b>6단원 쓰기</b> — 수필과 일기의 차이, 자기 생각을 덧붙이는 글쓰기, 논설문 쓰기, 정보 조직 방법(열거·인과·시간 순서·공간 순서·비교대조·문제해결)</li><li>학습지 — 소단원 핵심 정리·형성평가·서술형 평가 문항(작품별 필기: 「타인에 대한 상상력」·「안테나를 앞으로 향하게 하라」는 범위 밖 1단원 참고)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">독서와작문 5문항</span></h2>
     <div class="q" data-id="kor-q1" data-a="1">
       <div class="qt">「악의 평범성」 · 1/5</div>
       <div class="qq">아렌트가 ‘악의 평범성’으로 지적한 핵심은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>악한 사람은 태어날 때부터 악하다</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>사유하지 않고 체제의 언어를 반복하는 평범함이 거대한 악에 동참한다</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>악은 전체주의에서만 생기고 민주주의에서는 생기지 않는다</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>아이히만은 정신질환자였다</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">2,817자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">2,817자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (2,817자)</summary><pre class="raw" id="rawBody">지구의 기후요. 예를 들어서 2,600년 소행성이 충돌했다, 바다가. 없어지고, 어쩌고저쩌고, 이렇게 딱 뽑아요. 그러니까 제한돼. 10자 정도가 적당할 것 같은데, 2,000자, 3,000자 사이? 2,000자로 그러한 미래의 상황을 써달라고, 글을 하나 써달라고 해. 그래서 그거를 캡처를 해서 저한테 보내주세요. USB 돌리면 USB에 담아줘야 해요. 그리고 여러분들은 그걸 읽고, 기사문을 쓰는 거예요. 그 미래, 2,600년 지구의 날씨를, 이렇게 해서 기사, 육하원칙에 따라서 어떻게 기사문 작성하는지 알잖아요. 여기 2,700년도야. 아니, 아니, 내가 예를 든 거야. 근데 아무튼, 미래의 기후를 본인이 예상을 하고, 얘한테 써달라고 해야 하는데, 진짜 디테일하게 조건을 줘야 해. 예를 들어서 뭐, &quot;이 기후는 없어졌고, 지구는 적당으로 가라앉았고,&quot; 뭐 이런 식으로. 체계적으로 써달라는 걸 찾아보는 거고요. 무언가 시도를 해보세요. 그걸 읽고, 마음에 드는 걸 기사문으로 작성하시면 됩니다. 알겠죠? 그래도 쉬워요. 얘가 어차피 우리가 글을 쓰는 게 아니라, 글을 읽고 기사문 짧은 거 하나, 몇 장 정도 쓰는 거니까, 1시간이면 충분하거든요. 그래서 어떤 걸로 할지 미리 예상해놓고, 다음 주 금요일, 혹은 다음 날 3교시때  1시간으로 딱 끝내도록 할게요. 한번 준비하세요. 아주 다 Beginning kit is also needed. 정리하는데, 이것도 설명하는 툴이기 때문에 뭐를 해야 돼요? 쟁점 파악하고요, 필자의 관점 파악도 해야 되는데, 그게 전체적인 구조는 뭐라고 했죠? 문제를 하나 주고, 요즘 사람들이 너무나 타인을 배려하지 않는다, 지금 문제를 하나 주고, 그거에 대한 해결 방안으로 이런 게 있을 것 같다, 라는 글이기 때문에 문제와 문제, 뭐라고 했죠? 문제와 해결 방안. 의. 내용 조직이잖아요. 그거에 따라서 적으면0 대박, 외국 나라 봐요라고 하는 거야. 머리는 뭐냐면, 애들이 왜 그렇게 대답을 하냐면, 백과사를 못 하니까. 내 거만 생각하고, 내. 입장에서만 생각을 하니까 이게 문제다. 이걸 확장을 해보면, 성인. 들도 마찬가지인데, 이게 어떻게 되냐. 타인에 대한, 그러니까 주기질성, 타인, 나와 다른 것에 대한 이해력 내지는 포용력이 부족한 현상으로 나아가서, 뭔가 이렇게 인간 자아가 강해졌다. 해결. 방안으로는 뭐예요? 타자에 대한 상상력을 발휘하고, 니체가 말했죠, 익숙하지 않은 것에 대해서 호의를 베풀 줄 아는 그런 사람이 되면 좋겠다. 이렇게 커도 되지 않을까? 나중에 벌써 10년? 아, 나 지금 눈앞이 스케치. 이 라식한 사람들은 히터. 에. 그. 라식 살짝 변화했지. 남자애들이 집에 가기 전에 라식하더라고. 뉴스에서 안 나와도, 이제 안경 때문에 사고 나오는 것 같아요. 가기 전에, 가기 전에. 여자애들은 이모지에 도전할 거지? 안 할 거야? 하면 돼, 렌즈 없으면. 한 달만 먹여. 근데 대학교 때는 안 할 것 같아. 시간이 없겠네. 근데 뭐든, 공부가 끝난 다음에 하면 이제 재밌대요. 하려고요. 뭐든 공부가 끝난 다음에. 그러니까 취직을 딱 하면 하는 게 제일 좋긴 한데, 고3 끝나고 공부. 안 할 거야, 대학교 때는? 경찰서 일할 거 아니야, 너. 아니, 그거 대학교 들어가기 전에. 아니, 그거 대학교 가서도 고3 때부터 공부 더 열심히 할 수도 있잖아. 안 할 것 같아요. 안 돼, 얘네는. 더 열심히 할 거야. 뭐, 뭐. 취업하려는 공부는 진짜. 목숨이 아픈 거야. 열심히 할 수도 있어. 고등학교 때 공부 안 하는 애들이 대학교 때 막 하기도 해요. 너는 아침에 몇 시에 일어났어? 7. 50분 전에 일어났지? 네. 우리 토끼가 있거든요. 돈이. 너무 많아서 크게 해봤어요. 일단 우리가 그동안 타는 상급이 한. 30. 8만 원 정도 있고요. 그리고. 10만 원도 샀잖아. 그다음에 그. 나라에서 학급 교관 1년 동안 쓰라고 주는 돈이 25만 원 있거든요. 어떻게 써야 되는 거지? 그냥 막 이렇게 했거든. 그냥. 그러니까 상급이. 써도 되니까. 그러니까 그냥 휴가 때 사는 거잖아. 휴가라고 생각하지 말고, 그냥 그렇게 해도 돼요. 어차피 내가 이거 바꿔주면 되니까. 저번에도 내가 이거 치워줬거든. 와, 여러분들 소공연. 생필품 사면 되니까, 나야. 바꿔가지고. 상관없어서. 뭐, 어떻게 쓸지 아이디어가 이제 필요해. 아이디어. 착한 동반 주류잡지 먹을 수도 있잖아. 짜장면, 짜장면. 그냥 한번 시켜 먹고 한다면 됐어요. 문제. 근데 뭔 문제. 그러게요. 내일? 내일. 내일 몇 요일이야? 내일 금요일 수업. 아, 아니구나. 다음 주. 다음 주. 다음 주 금요일, 이번 주 금요일, 3일 돌이킬 바찬스라는. 우리 신경 쓰고 있잖아. 그래. 아니, 그리고 금요일 자체가 생필품 주의잖아. 그러니까 그날은 배부를 거야. 수요일 오디션이 뭐예요? 그다음 날? 좋은데요. 그다음 날 금요일 날? 길 한복에 미리 전화해야 되잖아. 짜장면, 탕수육, 볶음밥, 짬뽕으로 한정. 이렇게 해가지고 한번 털자, 그러면. 25만 원은 아마 일반하고 똑같이 쓸 거야. 같이 하자고 할 건데, 너네가 아이디어를 주면 우리 정신대로 마음대로 할 거야. 아이디어를 주면. 문제의 질문. 슬씨고, 우리는 돈은 많이 쓸 시간이 없어. 우리 시간보다 짜장면이 좋을 수도 있어요. 왜냐면 이게 치우고 하면. 그래, 짜장면이 나을 것 같아. 계란 시켜 먹으면. 떡볶이 정도 먹어줘야겠다. 너랑 그 여자친구만 좋은 거 아니야? 그 사진 찍고. 아니, 나쁘지 않아. 그냥 떠도 돼. 하고 하면 쓰지, 뭐. 그다음에요, 그 밑에, 이 글에서 다룬 쟁점과 필자의 관점 태도. 그러니까 이 사람 지금 문제가 있다고 현실이 문제가 있다고 생각하는 거니까, 그러니까 선생님들이</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/52823718-0bda-4207-9185-bad789b51a1b" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>2,000자 미래 상황 글쓰기</b><span class="sub">https://www.perplexity.ai/search/52823718-0bda-4207-9185-bad789b51a1b</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261110p4kor.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261110p4kor.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261110p4kor.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261110p4kor.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261110p4kor.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1106p3.html">← 11/06 3교시 독서와 작문 —…</a><a href="tr1111p3.html">11/11 3교시 독서와 작문 —… →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

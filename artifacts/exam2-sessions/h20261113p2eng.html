@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 전사</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="h20261113p2eng">읽음 표시</button>
@@ -108,19 +119,33 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>발음은 반복, 어순은 take A into account 하나로 잡는다.</span></div>
+    <div class="ai-body"><p>11/13 2교시는 발음과 문장 반복 중심의 수업입니다. 학생들이 담당 단어를 소리 내어 반복하며 철자와 소리의 대응을 익혔습니다. 교사는 목소리를 자기 귀에만 들릴 정도로 낮추라고 안내해, 서로 방해하지 않으면서 반복 횟수를 확보하게 했습니다.</p><p>숙어 어순도 함께 다룹니다. take A into account / take A into consideration은 ‘A를 고려하다’로, 목적어 A가 take 바로 뒤에 온다는 점이 핵심입니다. 수업에서는 take와 into 사이에 대문자 A를 적어 목적어 자리를 표시했습니다. into account A로 쓰는 어순 오류가 가장 흔합니다.</p><p>발음 포인트는 철자와 소리가 다른 단어입니다. 예를 들어 끝부분이 [ʃə]로 나는 단어, 가운데 음절이 [tən]으로 나는 단어처럼 철자만 보고 읽으면 틀리는 경우가 많습니다. 단어장에 발음 기호를 함께 적어 두는 것이 좋습니다.</p><p>이 회차는 지문 독해보다 어휘·발음 훈련의 성격이 강합니다. 시험에서는 어휘 문제와 어법 문제로 간접 출제되므로, 반복한 단어 목록을 복습 카드로 만들어 두면 효율적입니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li><b>take A into account/consideration</b> — 목적어는 take 바로 뒤</li><li>철자와 소리가 다른 단어의 발음 패턴</li><li>반복 낭독으로 철자–소리 대응 익히기</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>into account A 어순 오답 — A는 take 뒤.</li><li>철자대로 발음하는 습관(예: 가운데 음절을 강하게 읽기).</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>숙어는 ‘take + A + into + account’ 네 칸으로 외운다.</li><li>발음 기호를 단어 옆에 병기한 카드 20장.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Lesson 3 Life is Sum of Choices</b> — 상관접속사(not A but B 등)와 수일치, 가정법(If it were not for / If it had not been for / Without / But for)</li><li><b>Lesson 4 Create a Greener Tomorrow</b> — 지문(e-waste 전자 폐기물): on one’s way to / the rest of, 사역동사 have+목적어+p.p., 병렬구조, will be contributing to(미래진행)</li><li>Lesson 4 문법 POINT — <b>당위성을 나타내는 that절</b>: suggest·demand·require·insist·recommend + that + (should)+동사원형 ↔ 단순 사실 전달은 직설법</li><li>Lesson 4 문법 — 복합관계대명사(whoever·whichever·whatever)의 쓰임, 어휘(15~99쪽)</li><li><b>10월 모의고사(고2)</b> — 빈칸·순서·문장삽입·어법·어휘 유형</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">영어Ⅱ 5문항</span></h2>
     <div class="q" data-id="eng-q1" data-a="2">
       <div class="qt">have + O + p.p. · 1/5</div>
       <div class="qq">She can have it ___ at the repair shop.</div><button class="opt" data-opt="0"><span class="oi">①</span><span>repair</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>repairing</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>repaired</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>to repair</span></button>
@@ -146,17 +171,30 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">3,441자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">3,441자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 전사</span></div>
     <details class="raw"><summary>원문 펼치기 (3,441자)</summary><pre class="raw" id="rawBody">2교시 영어- 하지 말아도 되냐? 그러니까. 죄송하지. 몇 번을 말해, 지금. 엇박으로 할 거야, 리. 리. 계절. 계절. 계절. 계절. 얼마니. 얼마니. 얼마니. 얼마니. 왜. 왜. 왜. 왜. 제너레이. 제너레이. 제너레이. 제너레이. 프리딕. 프리딕. 프리딕. 프리딕. 어드레스. 어드레스. 어드레스. 어드레스. 프랙티컬. 프랙티컬. 프랙티컬. 프랙티컬. 어프로치. 어프로치. 어프로치. 어프로치. 엠파워. 엠파워. 엠파워. 엠파워. 디스포저. 디스포저. 디스포저. 디스포저. 디스어셈블. 디스어셈블. 디스어셈블. 디스어셈블. 매니팩처리. 매니팩처리. 매니팩처리. 매니팩처리. 인텐셔널리. 인텐셔널리. 인텐셔널리. 인텐셔널리. 어파이어. 어파이어. 어파이어. 어파이어. 레지스트레이션. 레지스트레이션. 레지스트레이션. 레지스트레이션. 스테이. 스테이. 스테이. 스테이. 스테이. 디멘. 디멘. 디멘. 디멘. 업테인. 업테인. 업테인. 업테인. 인스톨. 인스톨. 인스톨. 인스톨. 커스텀. 커스텀. 커스텀. 커스텀. 프로히비. 프로히비. 프로히비. 프로히비. 에포키. 에포키. 에포키. 에포키. 커스. 커스. 커스. 커스. 인덱스. 인덱스. 인덱스. 인덱스. 슬램. 슬램. 슬램. 슬램. 빌. 빌. 빌. 빌. 로우모드. 로우모드. 로우모드. 로우모드. 레인지. 레인지. 레인지. 레인지. 틱 A 인투 어카운트. 틱. A를 쓰세요, 여기가. 틱 A 인투 어카운트. 틱 A 인투 어카운트. 같은 말이야, 틱 A 인투 컨시더레이션. 틱 A 인투 컨시더레이션. 틱 A 인투 컨시더레이션. 그러니까 틱하고 인투 사이에 A를 쓰세요, 대문자 A. 그다음에 엘리먼. 엘리먼. 엘리먼. 엘리먼. 스퀘어. 스퀘어. 스퀘어. 스퀘어. 웨이브. 웨이브. 웨이브. 웨이브. 웨이브. 웨이브. 폼. 폼. 폼. 폼. 렌틸. 렌틸. 렌틸. 트랜지션. 트랜지션. 트랜지션. 트랜지션. 서스테이너블. 서스테이너블. 서스테이너블. 서스테이너블. 엠피서페이. 엠피서페이. 엠피서페이. 엠피서페이. 이너버티. 이너버티. 이너버티. 이너버티. 슈퍼. 슈퍼. 슈퍼. 슈퍼. 스텝. 스텝. 스텝. 스텝. 베이버리. 베이버리. 베이버리. 베이버리. 인밸러블. 인밸러블. 인밸러블. 인밸러블. 맨티넌스. 맨티넌스. 맨티넌스. 맨티넌스. 익스텐. 익스텐. 익스텐. 익스텐. 렉스텐. 렉스텐. 렉스텐. 렉스텐. 커스터. 커스터. 커스터. 커스터. 퍼스펙티. 퍼스펙티. 퍼스펙티. 퍼스펙티. 리밋. 리밋. 리밋. 리밋. 얼터너티블리. 얼터너티블리. 얼터너티블리. 얼터너티블리. 알겠죠? 5개씩 해도 되고, 여러 개 해도 되고, 다 해봐도 되고, 뜻을. 보여줄 테니까 앞으로 순차적으로 사이클, 엑센토리, 이렇게 발음하는 거예요. 5개, 10개, 아니면 20개, 다 하면 돼요. 10개는 앞에만 할 거예요, 앞 페이지. 위 앞에. 어파이어. 어파이어. 어파이어. 엔진어. 어플라이언스를 애들이 잘 발음 못 해요. 발음하고, 원하면. 알겠죠? 원하면. 알겠죠? 알겠지? 어파이어. 어파이어. 그다음에 해스팅. 여러분, 빨리 하고 나와서 밤비 형이 살짝 편안하게 얘기하면 좋아도 되잖아요. 네. 헤지테이. 헤지테이. 헤지테이. 알겠죠? 헤지테이. 헤지테이. 헤지테이. 헤지테이. 헤지테이. 헤지테이. 그다음에 여러분들 뭐 하냐면, 계절. 계절. 계절. 계절. 계절. 비용. 야, 잠깐만. 샤이니. ○○. ○○. ○○ 어디 갔지? ○○. 저 왜요? 수업 시간에 여기서 지금 굉장히 레이스에 스포이트 들리고 놀라지 마. 그렇죠. 안 들려. 안 들리면 이따가 끝나고 3시간 앉을 거예요. 자, 수업. 엠파워. 시작해도 돼요. 엠파워. 예. 아니, 아니, 아니. 그걸로 외우면 안 돼. 지금. 실수로. 여기서 영어 써야 하는데 지금. 아니지. 끝까지 말할게요. 매트릭스. 여기에는. 매트릭스. 넥선이 굵.  다 외울 거야. 알겠지? 본인 것만 하라고 했어요. 알겠어요? 대답해. 대답해. 네. 아니, 얘기하지 마. 본인 거 하라고. 얘기하지 말라고. 두 명 다 뽑을게. 알겠죠? 대답해. 나와 있는 사람들이 얘기하면 이것도 마찬가지야. 딱 두 명이야. 너 내 말 안 들었어. 두 명? 뭐라고 했어, 내가? 너희 두 명이 민폐면 수업 뒤에까지 다 외워야 돼. 이건 내내 자유가 없이. 아니, 앞에 봐. ○○. 여기서 얘기하기만 해 봐, 이제. 본인이 알아서 해. 두 명이 다들 해줬어. 내가 들어볼까? 시작. 너 얘기하지 말라고 했잖아. 네 귀에 들리게. 네 귀에. 귀에는 없어, 이제. 한 명만 더 걸리면 너희는 없어. 자유가. 계속 이번 시간 내내 뒤에까지. 몇 번만 했어. 내가 그러면서 말하고 있잖아. 내가 다 해줬는데 왜? 다 해줬잖아, 아까. 누가 또 이렇게 크게 말해, 지금? 본인 귀에 들리라고 하는데. 뭐가요, 뭐가요, 지금? 뭐가요? 너는 이제 두 번째지? 아, 뭐 무슨 말 하지 마. 나한테 가까이서 이럴 필요 없어. 그냥 무조건 내 기준에 누가 손 닿지 않으면. 계속 간대. 지금 그렇게 간대. 본인 귀에 들리게 하라고. 알겠어요? 내가 하지 말라고 했잖아. 너희 말은 귀에 한 번. 더 걸리면 뒤에까지 쑥 가고, 다음 시간에도 쑥 들어가고 이럴 거야. 알았지? 몇 번 걸릴 거야. 시작. 얘들아, 진짜 말 안 할 거야. 얘들아, 지금. 말하지 마. 제발 말하지 마. 네가 왜 난리야. 내가 말했잖아. 내가 말했잖아. 선생님이 자기 귀에 들리게 하라고 했지. 제 귀로 들리게 얘들이 말해가지고 제가 하지 말라고 한 거예요. 뭔 말인지 못 알아들어? 그렇게 하면 되잖아. 자기 귀에 들리게. 조용히. 제 귀에 들리니까 됐어요. 그러니까 제가 하지 말라고 했는데. 그러니까 네가 안 했는데. 제가 방금 이모 말은 말할 수 있었는데 시끄럽다고 저한테 뭐라고 했을 수도 있어서. 제 귀에 ○○ 들리게 말하는데. 왜 그런 말을 해. 내가 지금 담임, 아니 영어 교과서 선생님한테 말하는데 네가 왜 말해. 아니, 진짜. 조용히 해. 말귀를 못 알아. 선생님 지금 하려면 조용히 하고 있어야지. 왜 혼자 다시. 말하고 그래. 자기 귀에만 들리게 말 안 하니까 제가 자기 귀에만 들리게 하고. 아니, 얘기는 너도 나와. 분명 누가 진술해. 자, 이렇게. 보여. 그만. 이번 시간에 다 외워야 돼. 얘들아, 어떻게 해야 돼? 쌤, 이제 유인물 없어요? 문법 있잖아. 지금 아직 안 알아듣잖아, 선생님이. 좋아. 그럼 우리가 정확하게 앉아. 우리가 돌아다니고.  몇 년 된 것 같겠지. 선생님이 옛날에 결혼하기 전에는 삼겹살을 일주일에 삼겹살 한 번 안 먹으면 진짜. 정말. 입에서 가시가 돋았는데, 지금은. 그리고. 그러니까 그. 서로. 이렇게 입맛이 찔리면 안 먹기 시작하니, 근데. 뭐 1년에 안 먹고 지나가는 이유도 있잖아. 그렇죠? 선생님 말 들었어? 들었어? 어. 아이고. 이거 따뜻한 거 안 줬어요? 이건 좋네. 이건. 괜찮네. 이거. 아, 근데 이거 만져봐도 그냥 따뜻하네. 이거 좋네. 이거. 주차료 정리 완료. 잠깐만. 정리할 때 말씀하세요. 그리고. 따뜻하면. 취업. 할애비가 만들어.</pre></details>
     <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>영어Ⅱ 발음·문장 반복</b><span class="sub">https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d</span></span></a></div>
     <div class="note">근거: reports/study-records-1019-1201-inventory.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261113p2eng.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261113p2eng.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/h20261113p2eng.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261113p2eng.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/h20261113p2eng.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="h20261111p3eng.html">← 영어Ⅱ 시험 대비</a><a href="tapp1113b.html">11/13 4교시 영어Ⅱ — 소리… →</a></nav>
@@ -193,6 +231,14 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

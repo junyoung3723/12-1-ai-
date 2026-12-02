@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 세션 정리(09:28) · 세션 원문은 계정에만 있음</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1126p1">읽음 표시</button>
@@ -126,14 +137,28 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 단원은 시험 제외 — 수업 중 교사 확인)</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>법원의 종류·3심제·헌재의 5가지 심판 — 구조로 외운다.</span></div>
+    <div class="ai-body"><p>11/26 1교시는 사법부의 구조를 정리합니다. 법원은 대법원(최고 법원, 법률심), 고등법원(항소심), 지방법원과 지원(1심 중심), 가정법원(가사·소년), 행정법원(행정소송 1심), 특허법원(지식재산 항소)으로 나뉩니다. 사건의 성격에 따라 어느 법원이 1심을 맡는지가 달라집니다.</p><p>3심제는 1심(사실과 법률) → 2심 항소(사실·법률 재심리, 형이 달라질 수 있음) → 3심 상고(법령 해석의 통일, 법률심)로 이어집니다. 3심은 사실 심리가 아니라 법 적용의 오류를 다루는 단계라는 점이 핵심입니다.</p><p>헌법재판소는 다섯 가지 심판을 합니다. 위헌법률심판, 탄핵심판, 정당해산심판, 권한쟁의심판, 헌법소원심판입니다. 이 다섯 개를 빠짐없이 쓰는 것이 서술형 포인트입니다.</p><p>사법권 독립은 세 층으로 설명됩니다. 법관의 신분 보장(탄핵이나 금고 이상의 형 없이 파면되지 않고 정년이 보장됨), 직무상 독립(법과 양심에 따라 재판하고 상급자 지시를 받지 않음), 법원의 독립(행정부·입법부의 구체적 사건 간섭 배제)입니다.</p><p>이 회차 기록에는 세션의 사실관계 교정도 함께 남아 있습니다. 탈북민 관련 표현, 보험 처리, 임용시험 설명에 대한 정정으로, 개념 정리에는 사법부 구조와 독립만 담고 있습니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>법원 종류: <b>대법원·고등법원·지방법원(지원)·가정법원·행정법원·특허법원</b></li><li>3심제: 1심 사실+법률 → 2심 항소 → 3심 <b>법률심(상고)</b></li><li>헌재 5심판: <b>위헌법률·탄핵·정당해산·권한쟁의·헌법소원</b></li><li>사법권 독립 3층: 신분 보장 · 직무 독립 · 법원 독립</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>상고심을 ‘사실관계를 다시 심리하는 단계’로 쓰는 오답 — 법률심이다.</li><li>헌재 5심판 중 ‘정당해산’이나 ‘권한쟁의’를 빼먹는 답안.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>5심판 앞글자: 위·탄·정·권·헌.</li><li>독립 3층은 ‘신분–직무–법원’으로.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>Ⅰ. 시민 생활과 정치</b> — 정치의 의미, 민주주의와 이념, 국가의 기능, 시민의 정치 참여, 헌법의 의미·기본 원리, 기본권의 제한과 헌법재판소</li><li><b>Ⅱ. 정치 과정과 참여</b> — 선거·여론·이익집단·정당 등 정치 과정 참여 (NGO 단원은 이번 시험에 내지 않는다고 수업 중 확인)</li><li><b>Ⅲ. 민주 국가의 정부 형태</b> — 권력분립(몽테스키외)과 상호 견제, 대통령제·의원내각제·프랑스식 2원집정부제(동거정부) 비교, 여소야대·레임덕</li><li>국회 — 임기 4년·정원 300명(지역구 254+비례 46), 교섭단체 20인, 본회의 의결 정족수(재적 과반 출석+출석 과반 찬성), 법률안 제정 절차, 재의결 정족수, 헌법 개정 절차</li><li>행정부·사법부 — 정부 형태에 따른 행정부 구성, 사법권 독립·법원의 종류(공책 필기 11/16·11/17)</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="app1126pol">app1126pol · 9.2KB</button></div>
     <div class="frame" id="appHost"><iframe title="app1126pol" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
@@ -259,7 +284,7 @@ document.querySelectorAll(&#x27;.tile&#x27;).forEach(t=&gt;t.addEventListener(&#
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">정치 6문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">정치 6문항</span></h2>
     <div class="q" data-id="pol-q1" data-a="1">
       <div class="qt">국회 정족수 · 1/6</div>
       <div class="qq">재적 300명인 국회에서 대통령의 재의 요구가 있은 뒤 법률안을 재의결하려면?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>재적 과반수 출석 + 출석 과반수 찬성</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>재적 과반수 출석 + 출석 2/3 이상 찬성</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>재적 2/3 이상 출석 + 출석 과반수 찬성</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>재적 2/3 이상 찬성</span></button>
@@ -289,7 +314,7 @@ document.querySelectorAll(&#x27;.tile&#x27;).forEach(t=&gt;t.addEventListener(&#
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">1,088자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">1,088자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 세션 정리(09:28) · 세션 원문은 계정에만 있음</span></div>
     <details class="raw"><summary>원문 펼치기 (1,088자)</summary><pre class="raw" id="rawBody">## 1교시 정치(법과사회) — 사법부: 법원과 헌법재판소 (09:28 세션)
 
@@ -314,10 +339,23 @@ document.querySelectorAll(&#x27;.tile&#x27;).forEach(t=&gt;t.addEventListener(&#
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
     <div class="note">근거: app.baze.co 회의록 (2026-12-02 확인) · downloads/사법부의 구성·권한과 공정한 재판.md — 날짜: 2026년 11월 30일 오전 10:53</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p1.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p1.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1126p1.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1126p1.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1126p1.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="t1124p2.html">← 11/24 2교시 정치 — 사법·…</a><a href="h20261130p3pol.html">사법부의 구성·권한과 공정한 재판 →</a></nav>
@@ -354,6 +392,14 @@ document.querySelectorAll(&#x27;.tile&#x27;).forEach(t=&gt;t.addEventListener(&#
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.

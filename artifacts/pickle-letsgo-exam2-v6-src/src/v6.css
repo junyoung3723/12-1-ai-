@@ -538,3 +538,33 @@ html[data-theme="dark"] .cc-b.part{color:#fbbf24}
 
 .cal-hint{display:none;font-size:11px;color:var(--ink4);margin:-6px 0 10px;text-align:right}
 @media(max-width:860px){ .cal-hint{display:block} }
+
+/* ── AI 선생님 해설 · 세션별 웹 링크 (2026-12-02) ───────────────── */
+.lecture .tags .badge.ai{display:inline-flex;color:#4f46e5;border-color:rgba(79,70,229,.28);background:rgba(79,70,229,.08)}
+html[data-theme="dark"] .lecture .tags .badge.ai{color:#a5b4fc;border-color:rgba(129,140,248,.32);background:rgba(99,102,241,.16)}
+.ai-lead{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;margin-bottom:12px;border-radius:var(--r);
+  background:linear-gradient(135deg,rgba(79,70,229,.08),rgba(6,182,212,.08));border:1px solid var(--line)}
+.ai-lead b{font-size:15.5px;line-height:1.55;letter-spacing:-.01em}
+.ai-tag{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:4px 8px;border-radius:7px;
+  background:var(--g-iris);color:#fff;white-space:nowrap}
+.ai-body{display:grid;gap:10px}
+.ai-body p{margin:0;font-size:14px;line-height:1.82;color:var(--ink2);white-space:pre-wrap}
+.ai-body b{color:var(--ink)}
+.pl-card.trap{background:color-mix(in srgb,var(--surface) 88%,#f59e0b 12%);border-color:rgba(180,83,9,.22)}
+.pl-card.trap h4::before{background:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;
+  color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.lrow2{display:grid;grid-template-columns:72px 1fr auto;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}
+.lrow2:first-of-type{border-top:0}
+.lr-d{font-size:11.5px;color:var(--ink3);line-height:1.45;font-variant-numeric:tabular-nums}
+.lr-t{display:block;min-width:0;text-decoration:none;color:var(--ink);font-size:13.5px;line-height:1.45}
+.lr-t span{display:block;font-size:10.5px;color:var(--ink4);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lr-a{display:flex;gap:6px;flex:none}
+@media(max-width:640px){
+  .lrow2{grid-template-columns:1fr;gap:6px}
+  .lr-d{font-size:11px}
+  .lr-a .btn{flex:1;justify-content:center}
+}

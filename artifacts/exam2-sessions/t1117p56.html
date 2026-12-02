@@ -42,6 +42,16 @@ ol.toc li{margin:3px 0}
 ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
 ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
 ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
 .note{font-size:12px;color:var(--muted);margin-top:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
@@ -93,6 +103,7 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
       <span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX, 33,135자)</span>
     </div>
     <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
       <a class="btn" href="#point">출제 포인트</a>
       <a class="btn" href="#raw">전사본 전문</a>
       <button class="btn" id="readBtn" data-read="t1117p56">읽음 표시</button>
@@ -113,14 +124,28 @@ pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,
     <div class="note">시험 범위: 교과서 120~199쪽</div>
   </section>
 
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>세포 분열 비교표와 유전자 빈도 계산 — 5·6교시 연속 수업의 핵심.</span></div>
+    <div class="ai-body"><p>11/17 5·6교시 연속 수업은 「가타카」에서 출발해 세포 분열 비교, 진화와 유전자 빈도까지 이어집니다. 5교시에서 감수 분열의 의의를 정리했다면, 6교시는 체세포 분열과 감수 분열을 표로 비교하고 집단 유전으로 확장합니다.</p><p>비교표의 축은 다섯 개입니다. 분열 횟수(1회/2회 연속), DNA 복제(S기 1회), 분리 대상(염색분체/1분열 상동 염색체·2분열 염색분체), 딸세포 수(2개/4개), 유전적 동일성(같음/다름)입니다. 이 다섯 줄을 그대로 쓸 수 있으면 서술형은 끝납니다.</p><p>유전자 빈도 계산은 ‘전체 대립유전자 수’를 분모로 잡습니다. 예를 들어 개체 50마리, 유전자 자리가 2개(상동염색체)라면 전체 대립유전자는 100개입니다. 특정 대립유전자가 30개면 빈도는 30%입니다. 개체 수와 대립유전자 수를 혼동하면 계산이 틀어집니다.</p><p>진화 파트는 4요인(돌연변이·자연선택·유전적 부동·유전자 흐름)과 연결됩니다. 하디-바인베르크 평형은 이 조건이 모두 성립할 때 빈도가 유지된다는 모델이므로, ‘어떤 요인이 작용하면 평형이 깨지는가’를 묻는 문제로 나옵니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>분열 비교 5축: 횟수·복제·분리 대상·딸세포 수·유전적 동일성</li><li>유전자 빈도 = <b>대립유전자 수 / 전체 대립유전자 수</b></li><li>하디-바인베르크 평형이 깨지는 조건 = 4요인 작용</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>개체 수를 그대로 분모로 쓰는 오답 — 대립유전자 수는 2배(상동염색체).</li><li>‘체세포 분열에서 상동 염색체가 분리된다’는 혼동.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>비교표 5줄을 손으로 그려 외운다.</li><li>빈도 계산은 ‘분모 = 개체 수 × 2’부터.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
   <section class="card" id="point">
-    <h2><span class="n">02</span>출제 포인트</h2>
+    <h2><span class="n">03</span>출제 포인트</h2>
     <ul class="focus"><li><b>생명의 진화와 다양성</b> (활동지, 교과서 165~171쪽) — 다윈의 자연선택설(변이→생존 경쟁→자연선택), 유전자풀과 대립유전자 빈도 계산</li><li>유전자풀이 변하는 <b>4요인</b> — 돌연변이·자연선택·유전적 부동(병목 효과·창시자 효과)·유전자 흐름</li><li><b>생물의 분류체계</b> — 이명법(속명+종소명), 종&lt;속&lt;과&lt;목&lt;강&lt;문&lt;계&lt;역, <b>3역 6계</b>(세균역·고균역·진핵생물역) 비교표</li><li><b>식물의 분류</b> — 선태·양치·겉씨·속씨식물, 관다발·종자·씨방의 유무</li><li><b>동물의 분류</b> — 발생 과정·배엽, 선구동물과 후구동물, 계통수</li><li>생명공학과 생명윤리 — 「가타카」·「프랑켄슈타인」이 던지는 문제</li></ul>
     <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
   </section>
 
   <section class="card" id="app">
-    <h2><span class="n">03</span>학습앱</h2>
+    <h2><span class="n">04</span>학습앱</h2>
     <div class="apps"><button class="btn on" data-app="a1117_p6_생명과학_세포분열유전자빈도">a1117_p6_생명과학_세포분열유전자빈도 · 41.0KB</button></div>
     <div class="frame" id="appHost"><iframe title="a1117_p6_생명과학_세포분열유전자빈도" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;script&gt;(function(){try{document.addEventListener(&quot;submit&quot;,function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();&lt;/script&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;&lt;title&gt;6교시 생명과학 | 세포분열과 유전자 빈도&lt;/title&gt;&lt;style&gt;
@@ -161,7 +186,7 @@ $(&#x27;resetQuiz&#x27;).onclick=()=&gt;{answers={};renderQuiz();updateScore()};
   </section>
 
   <section class="card" id="quiz">
-    <h2><span class="n">04</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
+    <h2><span class="n">05</span>퀴즈 <span class="chip">생명과학 5문항</span></h2>
     <div class="q" data-id="bio-q1" data-a="0">
       <div class="qt">분류체계 · 1/5</div>
       <div class="qq">분류 단계를 좁은 것부터 바르게 나열한 것은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>종-속-과-목-강-문-계-역</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>종-속-과-목-항-문-계-역</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>종-속-과-목-문-강-계-역</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>역-계-문-강-목-과-속-종</span></button>
@@ -187,7 +212,7 @@ $(&#x27;resetQuiz&#x27;).onclick=()=&gt;{answers={};renderQuiz();updateScore()};
   </section>
 
   <section class="card" id="raw">
-    <h2><span class="n">05</span>전사본 원문 <span class="chip">33,275자</span></h2>
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">33,275자</span></h2>
     <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 수업노트 전사본(DOCX, 33,135자)</span></div>
     <details class="raw"><summary>원문 펼치기 (33,275자)</summary><pre class="raw" id="rawBody">2026-11-17(화) 5·6교시 수업 전사
 생명과학(1반) · 가타카와 세포분열 / 생명과학 · 세포분열 비교·진화·유전자 빈도
@@ -565,10 +590,23 @@ $a$가 6개: $\frac{6}{12} = \frac{1}{2}$
   </section>
 
   <section class="card" id="src">
-    <h2><span class="n">06</span>원본 링크</h2>
+    <h2><span class="n">07</span>원본 링크</h2>
     <div class="links"><a class="link" href="https://www.perplexity.ai/session/087d2fc4-8d93-42b0-99c4-efa0780ecc75" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/17 6교시 생명과학 — 세포분열 비교·진화</b><span class="sub">https://www.perplexity.ai/session/087d2fc4-8d93-42b0-99c4-efa0780ecc75</span></span></a></div>
     <div class="note">근거: work/perplexity_20261117/summary.md</div>
     <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">이 페이지가 곰 파일 하나이고, 아래 주소로 언제든 다시 열 수 있습니다. 친구에게 보내거나 노트에 붙여 두세요.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">미러 · GitHub 원문 렌더</span></div>
+      <code>https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p56.html</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p56.html" target="_blank" rel="noopener noreferrer">새 탭에서 열기 ↗</a>
+      <button class="btn" data-copyurl="https://raw.githack.com/junyoung3723/12-1-ai-/main/artifacts/exam2-sessions/t1117p56.html">주소 복사</button></div></div>
+    <div class="urlbox"><div class="ub-t"><b>정식 주소 (GitHub Pages)</b><span class="chip">배포 켜면 같은 경로</span></div>
+      <code>https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1117p56.html</code>
+      <div class="row" style="margin-top:10px"><button class="btn" data-copyurl="https://junyoung3723.github.io/12-1-ai-/artifacts/exam2-sessions/t1117p56.html">주소 복사</button></div></div>
+    <div class="note">전체 74개 주소는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>
 
   <nav class="pager"><a href="tr1117p5.html">← 11/17 5교시(옆반 1반) 생…</a><a href="t1118p2.html">11/18 2교시 생명과학 — 생… →</a></nav>
@@ -605,6 +643,14 @@ $a$가 6개: $\frac{6}{12} = \frac{1}{2}$
       f.srcdoc=a.html;
       host.appendChild(f);
       document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
     });
   });
   // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
