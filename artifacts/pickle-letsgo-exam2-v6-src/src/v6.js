@@ -968,7 +968,7 @@
       <section class="course-head">
         <span class="eyebrow">선생님 코멘트 · 출제 유추</span>
         <h1 class="course-title">선생님이 직접 말한 <em>시험 신호</em> ${total}건</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">${total ? `전 회차 전사본 ${ALL_LEC.length}개(131만 자+)를 과목별로 끝까지 훑어, “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”·“과제”라고 말한 부분을 골랐습니다. 음성인식 오류와 말더듬은 문맥에 맞게 다듬어 <b>정제문</b>으로 앞세우고, 원문은 카드를 눌러 확인할 수 있습니다.` : '코멘트 데이터가 없습니다.'}</p>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${total ? `전 회차 전사본 ${ALL_LEC.length}개(${Math.round((RAW.coverage&&RAW.coverage.chars||0)/10000)}만 자+)를 과목별로 끝까지 훑어, “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”·“과제”라고 말한 부분을 골랐습니다. 음성인식 오류와 말더듬은 문맥에 맞게 다듬어 <b>정제문</b>으로 앞세우고, 원문은 카드를 눌러 확인할 수 있습니다.` : '코멘트 데이터가 없습니다.'}</p>
         <div class="cal-stats">
           ${CM_ORDER.map(t => `<span><b>${byType[t] || 0}</b> ${esc((CM_TYPES[t] || {}).label || t)}</span>`).join('')}
           <span><b>${ORDER.filter(s => bySubj[s]).length}</b> 과목</span>
