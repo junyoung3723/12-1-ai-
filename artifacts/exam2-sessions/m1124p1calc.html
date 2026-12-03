@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>미적분Ⅰ 11월 24일(화) 1교시 · 11/24 1교시 미적분Ⅰ — 절댓값 함수의 정적분과 넓이 (원음 전사)</title>
+<meta name="description" content="미적분Ⅰ 11월 24일(화) 1교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="./index.html">← 세션 목록</a>
+  <span class="who">미적분Ⅰ · 11월 24일(화) · 1교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">미적분Ⅰ · 11월 24일(화) 1교시 · 13,092자</div>
+    <h1>11/24 1교시 미적분Ⅰ — 절댓값 함수의 정적분과 넓이 (원음 전사)</h1>
+    <div class="chips">
+      <span class="chip miss">원문만</span>
+      <span class="chip">시험 12/09(수) 2교시</span>
+      <span class="chip">Ⅲ. 적분</span>
+      <span class="chip">출처 기기 녹음 STT(삼성 녹음기) — 원음 전사</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="m1124p1calc">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="./t1118p1.html">← 11/18 1교시 미적분Ⅰ — 정…</a><a href="./t1124p7.html">11/24 7교시 미적분Ⅰ — 정… →</a></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    
+    <p class="lead" style="margin-top:0">[00:03] 이걸 직접적인 괴물이기도 하고 나눠야지. 어떻게 인식을 할 명예서까지? FSDX. [00:16] 플러스 203까지 FXDX. 읽어야 되는데 얘 앞에 마이너스 붙여 줘야 돼요. 늘 한꺼번에 쓰는 방법은 어떻게 하는 거냐면 어 너랑 알았네? [00:31] 멀쩡하냐? 어떻게 해야 되냐면 얘를 올리는 방법이 있어. 그냥 그대로 올릴 거예요.
+[00:41] 어떻게 올려? 1대 1대로 올리는 거죠. 그러려면 어떻게든 절댓값을 씌우면 X2 BTM이 위로 올라 그래서 어 통합적으로 나타낼 때는 어떻게 표현드리면 YouTube라인 어디에서 어디까지 0에서 3까지 절대값 FXTX 라고 쓰면 안 돼요. [01:04] 라고 말씀을 이 근데 절댓값 아내가 0보다 작은 부분이 있고 0보다 큰 부분이 있으니까 0보다 큰 부분까지 그냥 냅두고 0보다 작은 부분은 12 바뀔 거야. 여기 기차 함수 식이었는데 여기가 여기만 쳐다보면 분명히 아래로 볼록이었거든. 근데 절댓값이 쉬우면 위로 블록이 될 거 같아.
+[01:25] 절댓값을 씌우면 위로 블록이 될 거란 말이지. 예 식이 바뀐다고. 마이너스 달아 줘서. [01:33] 이제 어떻게 할 거냐면 이제 넓이 이제 넓이 구하세요라고 하게 되면 음 뭐 할 거야? 그래프를 뭐 할 거라고? 그래프 그래프 그려서 어디에서 어디까지를 그냥 그대로 가고 뒤쪽으로 내려온 거는 절대값 빌어서 위로 올려 보내고 이렇게 할 거라고. [01:52] 무슨 말이냐면 예제 1번 이제 1번 이 국산화권 NC 추가로 둘러싸여 도약의 넓이를 구하세요. 어 뭐부터 하라고? 그랬거든요.
+[02:13] 얘부터 굴려야 돼. 얘부터 파악해야 어디서 어디까지 양수인지 음수인지를 금감 알 수 있어. 근데 이 관세도 몇 사이세요? [02:22] 2차 아웃이야. 몇 차 함수 2차 함수. 어 좀 묶어 내면 어떻게 돼? [02:29] XL S 마이너스 3 뭐 이렇게 되지. 이제 내가 연결된 값이 얼마냐면 영하고 삼이야. 그래서 브랜드가 이렇게 되는 거예요. [02:41] 영암 우산 얘가 0이고 얘가 3. 네가 여기서 찍어. 얘가 Y는 X의 제곱 y는 3X5.
+[02:53] 그러고 난 다음에 그래프를 그리고 난 다음에 먹으라고 했냐면 이 그래프하고 X축하고 둘러싸이는 도형이니까 x축하고 둘러싸이는 좀 그렇고요. 여기 좀 양쪽에서 뒤쪽에 있어? 음수 쪽에 있어. [03:07] 그럼 얘를 어떻게 해야 돼? 마이너스 넓이 나올 거니까 얘를 위로 올려야 돼. 그래프가 위로 올라갈수록 나는 절대값을 씌우면 철도 그래프는 어떻게 그려질 거냐면 요렇게 그려 있어 이거.
+[03:19] 파란색이 그럼 빨간색 부분이 위로 올라가자. 무슨 말인지 알겠어? 빨간색 공이 위로 올라가는 거 그럼 얘 파란색 그래프는 어떤 의미냐면 빨간색 그래프를 일단 마이너스만 달아 주면 돼요. [03:33] 절댓값이 왔으니까…</p>
+    <div class="note">시험 범위: Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분 (87~159쪽)</div>
+  </section>
+
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>절댓값이 붙으면 그래프를 x축 위로 접어 올린 뒤, 구간을 나눠 넓이를 더한다.</span></div>
+    <div class="ai-body"><p>11/24 1교시는 정적분으로 넓이를 구하는 회차로, 특히 <b>절댓값이 붙은 함수</b>를 다룹니다. 절댓값을 씌우면 x축 아래에 있던 부분이 위로 1:1 대응으로 접혀 올라갑니다. 즉 그래프의 모양은 그대로 두고 부호만 바꾸는 것이므로, 0보다 큰 구간은 그대로 두고 0보다 작은 구간만 부호를 뒤집어 올린다고 이해하면 됩니다.</p><p>넓이를 구하는 순서는 ① 그래프를 그려 x축과 만나는 점(근)을 찾고 ② 그 점을 경계로 구간을 나누고 ③ 각 구간에서 함수가 x축 위인지 아래인지 판정하고 ④ 아래인 구간은 정적분 값이 음수로 나오므로 마이너스를 붙여 더하는 것입니다. 교사는 “∫|f(x)|dx를 한 번에 쓰면 안 되고, 구간을 나눠야 한다”는 점을 반복해 강조했습니다.</p><p>계산에서는 음수를 두 번 적용하는 실수를 줄이는 것이 핵심입니다. 음수 구간의 정적분 앞에 마이너스를 붙이는 대신 피적분함수 자체의 부호를 정리해 두면 전개 과정에서 헷갈리지 않습니다. 교사는 문제를 풀 때 필요한 능력을 <b>그래프를 그리는 능력</b>과 <b>구간을 설정하는 능력</b> 두 가지로 정리했습니다.</p><p>수업은 예제 1번(0에서 3까지)으로 절댓값 처리와 구간 나누기를 연습하고, 예제 2번으로 같은 유형을 한 번 더 확인한 뒤 마무리됐습니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>절댓값 = x축 아래 부분을 <b>1:1로 접어 올리기</b> — 모양은 그대로, 부호만 바뀐다</li><li>넓이 순서: <b>근 찾기 → 구간 나누기 → 위/아래 판정 → 음수 구간에 마이너스</b></li><li>∫|f(x)|dx는 한 번에 쓰지 않는다 — <b>구간별 정적분의 합</b></li><li>필요한 능력 2가지: 그래프 그리기 · 구간 설정</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>절댓값을 씌운 식을 그대로 적분해 버리는 것 — 반드시 구간을 나눈다.</li><li>음수 구간에서 마이너스를 두 번 적용해 부호가 뒤집히는 계산 실수.</li><li>근을 찾지 않고 눈대중으로 구간을 잡는 것.</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>문제 옆에 ① 근 ② 구간 ③ 부호 ④ 합 순서로 네 칸을 적고 채우기.</li><li>계산은 한 줄씩 — 음수 전개는 괄호로 묶어서.</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">03</span>출제 포인트</h2>
+    <ul class="focus"><li><b>증가·감소의 판정</b> (88쪽, ☆☆ 암기) — f′(x)&gt;0이면 [a, b]에서 증가, f′(x)&lt;0이면 감소. <u>역은 성립하지 않음</u>(반례 y=x³)</li><li><b>극값과 미분계수</b> (91쪽) — 미분가능(연속·매끄러움)이면 극값에서 f′(a)=0. 역은 성립 안 함(반례 y=|x|의 첨점)</li><li>문제 7 극값 조건 a, b 구하기 · <b>문제 8(☆ 시험)</b> 호수 수위 f(x)=0.005x³-0.1425x²+0.9x+323이 극대가 되는 시점 (93쪽)</li><li>그래프 개형 (95쪽) — 문제 2(2)(☆) f(x)=-3x⁴+8x³-6x², 탐구 문제 3</li><li><b>함수의 최대·최소</b> (96쪽, ☆☆) — [-3, 1/2]에서 f(x)=x³+3x²-2의 최댓값 2, 최솟값 -2</li><li>최대·최소의 활용 (97쪽, ☆☆·객관식 고난도) — 한 변 6cm 정사각형 네 귀퉁이를 잘라 만든 상자의 부피 최댓값 16cm³</li><li><b>방정식에의 활용</b> (100쪽, ☆☆ 시험) — x³-3x-k=0이 서로 다른 세 실근을 가지면 -2&lt;k&lt;2 · 탐구 문제 2(☆☆)</li><li>부등식에의 활용 (101쪽, ☆☆) — f(x)-g(x)≥0 꼴로 정리해 최솟값으로 판정 · 예제 3·문제 3·4</li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">04</span>학습앱</h2>
+    <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
+  </section>
+
+  <section class="card" id="quiz">
+    <h2><span class="n">05</span>퀴즈 <span class="chip">미적분Ⅰ 5문항</span></h2>
+    <div class="q" data-id="calc-q1" data-a="2">
+      <div class="qt">최대·최소 · 1/5</div>
+      <div class="qq">f(x) = x³ + 3x² − 2의 [−3, 1/2]에서의 최댓값은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>−2</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>0</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>2</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>7</span></button>
+      <div class="why" hidden>f′(x) = 3x(x + 2) → x = −2에서 극대 2, x = 0에서 극소 −2. 끝값 f(−3) = −2, f(1/2) = −9/8. 후보 중 최댓값은 2다.<br><b>함정</b> 양 끝값을 빼먹거나 극솟값 −2를 최댓값으로 고르는 오류.</div>
+    </div><div class="q" data-id="calc-q2" data-a="False">
+      <div class="qt">증가·감소 · 2/5</div>
+      <div class="qq">함수 f(x) = x³은 실수 전체에서 증가하므로 모든 점에서 f′(x) &gt; 0이다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>$f&#x27;(0)=0$이다. 증가하는 함수라도 도함수가 0이 되는 점이 있을 수 있어 ‘증가 ⇒ f′ &gt; 0’은 성립하지 않는다.<br><b>함정</b> 증가·감소 판정의 역을 그대로 적용하는 대표 오류.</div>
+    </div><div class="q" data-id="calc-q3" data-a="1">
+      <div class="qt">정적분 대칭 · 3/5</div>
+      <div class="qq">∫₋₂¹ (x³ + x²) dx의 값은? (분수로)</div>
+      <div class="why" hidden>비대칭 구간이라 x³을 소거할 수 없다. [x⁴/4 + x³/3]를 대입하면 7/12 − 4/3 = −3/4이다.<br><b>함정</b> 대칭구간이 아닌데 홀수 차수를 지우는 실수. 세션에서 처음 나온 −3/2는 계산 오류였다.</div>
+    </div><div class="q" data-id="calc-q4" data-a="0">
+      <div class="qt">속도·가속도 · 4/5</div>
+      <div class="qq">v(t) = 3t² − 8t일 때 (v(3), a(3))은?</div><button class="opt" data-opt="0"><span class="oi">①</span><span>(3, 10)</span></button><button class="opt" data-opt="1"><span class="oi">②</span><span>(3, 7)</span></button><button class="opt" data-opt="2"><span class="oi">③</span><span>(4, 10)</span></button><button class="opt" data-opt="3"><span class="oi">④</span><span>(10, 3)</span></button>
+      <div class="why" hidden>v(3) = 27 − 24 = 3이고, a(t) = v′(t) = 6t − 8이므로 a(3) = 10이다.<br><b>함정</b> 가속도를 속도 식에 그대로 대입하거나, 미분 대신 적분하는 실수.</div>
+    </div><div class="q" data-id="calc-q5" data-a="False">
+      <div class="qt">극값 조건 · 5/5</div>
+      <div class="qq">f′(a) = 0이면 함수 f는 x = a에서 반드시 극값을 갖는다.</div><button class="opt" data-opt="1"><span class="oi">O</span></button><button class="opt" data-opt="0"><span class="oi">X</span></button>
+      <div class="why" hidden>f(x) = x³은 f′(0) = 0이지만 극값이 아니다. f′의 부호가 a를 지나며 바뀌어야 극값이 된다.<br><b>함정</b> 필요조건을 충분조건으로 바꾸는 오류.</div>
+    </div>
+    <div class="note">정답을 누르면 그 자리에서 해설이 열립니다. 틀린 문항은 같은 브라우저에 기록됩니다.</div>
+  </section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">13,092자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 기기 녹음 STT(삼성 녹음기) — 원음 전사</span></div>
+    <details class="raw"><summary>원문 펼치기 (13,092자)</summary><pre class="raw" id="rawBody">[00:03] 이걸 직접적인 괴물이기도 하고 나눠야지. 어떻게 인식을 할 명예서까지? FSDX. [00:16] 플러스 203까지 FXDX. 읽어야 되는데 얘 앞에 마이너스 붙여 줘야 돼요. 늘 한꺼번에 쓰는 방법은 어떻게 하는 거냐면 어 너랑 알았네? [00:31] 멀쩡하냐? 어떻게 해야 되냐면 얘를 올리는 방법이 있어. 그냥 그대로 올릴 거예요.
+[00:41] 어떻게 올려? 1대 1대로 올리는 거죠. 그러려면 어떻게든 절댓값을 씌우면 X2 BTM이 위로 올라 그래서 어 통합적으로 나타낼 때는 어떻게 표현드리면 YouTube라인 어디에서 어디까지 0에서 3까지 절대값 FXTX 라고 쓰면 안 돼요. [01:04] 라고 말씀을 이 근데 절댓값 아내가 0보다 작은 부분이 있고 0보다 큰 부분이 있으니까 0보다 큰 부분까지 그냥 냅두고 0보다 작은 부분은 12 바뀔 거야. 여기 기차 함수 식이었는데 여기가 여기만 쳐다보면 분명히 아래로 볼록이었거든. 근데 절댓값이 쉬우면 위로 블록이 될 거 같아.
+[01:25] 절댓값을 씌우면 위로 블록이 될 거란 말이지. 예 식이 바뀐다고. 마이너스 달아 줘서. [01:33] 이제 어떻게 할 거냐면 이제 넓이 이제 넓이 구하세요라고 하게 되면 음 뭐 할 거야? 그래프를 뭐 할 거라고? 그래프 그래프 그려서 어디에서 어디까지를 그냥 그대로 가고 뒤쪽으로 내려온 거는 절대값 빌어서 위로 올려 보내고 이렇게 할 거라고. [01:52] 무슨 말이냐면 예제 1번 이제 1번 이 국산화권 NC 추가로 둘러싸여 도약의 넓이를 구하세요. 어 뭐부터 하라고? 그랬거든요.
+[02:13] 얘부터 굴려야 돼. 얘부터 파악해야 어디서 어디까지 양수인지 음수인지를 금감 알 수 있어. 근데 이 관세도 몇 사이세요? [02:22] 2차 아웃이야. 몇 차 함수 2차 함수. 어 좀 묶어 내면 어떻게 돼? [02:29] XL S 마이너스 3 뭐 이렇게 되지. 이제 내가 연결된 값이 얼마냐면 영하고 삼이야. 그래서 브랜드가 이렇게 되는 거예요. [02:41] 영암 우산 얘가 0이고 얘가 3. 네가 여기서 찍어. 얘가 Y는 X의 제곱 y는 3X5.
+[02:53] 그러고 난 다음에 그래프를 그리고 난 다음에 먹으라고 했냐면 이 그래프하고 X축하고 둘러싸이는 도형이니까 x축하고 둘러싸이는 좀 그렇고요. 여기 좀 양쪽에서 뒤쪽에 있어? 음수 쪽에 있어. [03:07] 그럼 얘를 어떻게 해야 돼? 마이너스 넓이 나올 거니까 얘를 위로 올려야 돼. 그래프가 위로 올라갈수록 나는 절대값을 씌우면 철도 그래프는 어떻게 그려질 거냐면 요렇게 그려 있어 이거.
+[03:19] 파란색이 그럼 빨간색 부분이 위로 올라가자. 무슨 말인지 알겠어? 빨간색 공이 위로 올라가는 거 그럼 얘 파란색 그래프는 어떤 의미냐면 빨간색 그래프를 일단 마이너스만 달아 주면 돼요. [03:33] 절댓값이 왔으니까. 음수였던 거지 위로 올라가게끔 다른 다 사라진다. 연인이 자르면 이렇게 될 마이너스 이렇게 세제 제곱 플러스 솔직히. [03:47] 생각해 어디에서 어디까지 둘러싸여 있는지 명확히 넓히냐? 그냥 얘는 그냥 얘는 그대로 어떻게 하면 돼? 여기서 손까지 누구 적고 자꾸 거야?
+[03:58] 빨간색 적고 잘 거야? 파란색 적도 잘 거야? 파란색 적분해야. [04:04] 파란색 누가 중이다. 넓이 구하세요. 그랬으니까. [04:10] 그럼 어떻게 하면 돼? 마이너스 X의 3승 X의 제곱 플러스 3XDX 3X. 사실은 얘 복잡한 게 아니기 때문에 그냥 정적분하고 넓이하고 어 밑에 있네. [04:25] 그러면 아 마이너스 정적분? 이렇게 해 주세요. 마이너스 정격군. [04:32] 아 그럼 어떻게 돼? 마이너스 인테그랄 0에서 3까지. 원래 X의 제곱 마이너스 3x 이렇게 해도 된다고.
+[04:41] 이렇게 해석해 근데 이거 알리엔스가 이걸 쏙 들어갔다고 생각해 봐 요 마이너스가 요 안으로 들어갔다고 생각해 막 얘야. 어떻게 돼 있죠? 무조건 적분하는 거네요. [04:56] 적분한 부분은 섣불리 올려 분모로 내려. 다시 돌려. 마이너스 1/3 필요한 것들까지 0에서 3 40원 윙크 테이크하고 RF 게임 한다. [05:17] 윗끝 대임하는 거 대기 RF 데이반도 무조건 영입을 즉 위끝 대입 하게 되면 마이너스 27/3. 플러스 여기 얼마야? 27/2.
+[05:32] 마이너스 27/2을 얼마나 많이 넣으면 마이너스 커 뭐 마이너스 계산하게 되면 바이러스 9 플러스 20/2. 그러면 2분의 마이너스 18 플러스 27 미분의 부 보시다시피 어 뭐가 어려운 거냐면 그래프 그려 가지고 첫 번째 판단하는 부분이 가장 첫 번째 일 것이고 두 번째 다른 건 점수다는 건 어렵지 않아. 먹어 보려면 그냥 분수 계산이 어려워. [06:14] 딱딱 잘못하다가는 좀 다 틀려. 근데 한번 보다시피 계산이 잘못하면 돼 나가려는 거거든요. 그러니까 될 수 있으면 뚜르륵 말하고 말을 할 때도 숫자 반듯반득하게 써서 꿀맛 처리 제대로 해.
+[06:32] 뭐지? 이렇게 집에 오늘 내가 다룰게. 잠시만요. [06:37] 사실 나도 빨리 설명을 슬기로운 시대는 잘 안 돼. 응? 음 양심이 있으면 하나 얘는 2차 함수라서 쉽게 끝나. [06:57] 내가 시험을 해야 되는데 2차는 되겠어? 아니지. 아니야. [07:01] 2차원이 아니네. 우선 2차 함수를 몇 번 연습해야 돼. 문제 1번 할게. [07:13] 이게 1번을 연습을 몇 번 해야 문제 예제 1번 문제 1번은 아무런 그 계산에 도움이 안 돼. 뭐 이거 이거 정답도 넓히고 하는데. 그래도 연습을 해 봐야 되니까 얘 X 마이너스 XA 제곱 플러스 1.
+[07:35] 어떻게 내 그런가 몇 컴마 몇이야? 내일 몇 시장 몇 개야? 몇 콤마 몇이야? [07:41] 독점 점프가 0콤마 이리야. 아래로 블로기와 위로 블로그야? 위로 오르느냐. [07:50] 중산층 다 하는 거 왜 그게 또 어떻게 그랬냐면 이렇게 그려질 거야. 예 여기가 얼마? 맥주 추격 뭐지? [08:08] 이렇게 있을 거야? 그러면 여기 잡혀가 누구 누군지 궁금하잖아. 어떻게 놓고 부르는데 0이라고 부르면 되지. [08:16] 어떻게? 마이너스 X의 제곱 플러스 2는 0. X의 제곱이 얼마야? [08:22] 1이네. 여기서 뭐뭐 나와? 설마 1 4.
+[08:26] 마이너스 1 어떻게 하면 돼? 널 피부 하면 돼? 어떻게 인테그랄 명에서 0에서 마이너스 1에서 1까지. [08:37] 얘 그대로 접근하는데 마이너스 X의 제곱 플러스 1 DX 이렇게 접근하고. 접근해 줄게. 주문하게 되면 마이너스 1/3 S에서 함수 플러스 X. [08:54] 어디에서 어디까지 마이너스겠습니까? 아 그다음 6회 게임 하면 마인드 1/3 플러스 1 빼기 400 끝 게임 하면 3승이니까 마이너스 나올 거라서 플러스 1/3 마이너스 1 이렇게 될 거야. 그지?
+[09:12] 마이너스 1/3 마이너스 1/3 계산하면 마이너스 2/3 플러스 1 플러스 2 계산하면 플러스 2 자 이렇게 되면 그림을 그리고 난 다음에는 어 아 이거 이쪽 부분에 두 배로 하면 참 좋더라고. 이런 쭉 대책을 뭐라 부르지? Y축 대책이라고 부르지. [09:43] 이 시간 직전에 꼼수를 하나 가르친 적이 있어서 어떤 꼼수였냐면 D1 피자의 기원은 뭐지? 1이지. 혼수지. [09:57] 이번 홀 나오면 뭐 나와? 0 나옴 Y축 대책이네. 그럼 우리 Y축 대칭일 땐 어떻게 해야 되지?
+[10:06] 왜 나오지? Y축 대칭일 때는 나 얘만 외우고 반대로 외운다고. 옆에 2배 나오지 네. [10:18] 반절의 중요. 자 언제 이걸 쓰는 거냐? 아무 때나 쓰는 게 아니고 언제 쓰는 거냐? [10:24] 여기 위크다고 아랫듯이 절대값이 같고 숫자가 똑같을 거예요. 이럴 때 다 쓰는 거 그렇지만 어떻게 돼? 다시 쓰게 되는 인테그랄 그리고 다시 쓰게 되면 0에서 1까지. [10:43] 몇 백 2개 얘랑 똑같다고. 모르겠어요. 예 자 영 되는 거 아니지? [10:57] 2배 되는 거지? 어. 두 배 되는 거야?
+[11:00] 마이너스 1에서 1까지가 아니고 0에서 1까지 되는데 마이너스 1세주고 플러스 1길 이게 왜 쉽냐면 이게 왜 쉽냐면 아래 것을 대응할 필요가 없거든. 어떻게 되는 거냐? 2배에 자 마이너스 엑스레이제로 접근하게 되면 마이너스 1/3 X의 3분 3 똑같아. [11:23] 플러스 X. 0에서 여기까지. 아랫것을 대입할 필요가 없어요. [11:29] 영웅으로 끝나 버리니까. 어떻게 돼? 주배 곱하기 윗급만 대입하면 된다. [11:35] 얼마? 마이너스 1/3 플러스 1. 이렇게 된다.
+[11:39] 이것만 하면 돼. 마이너스 확률 플러스 1 얼마 2/3 설문의 이해잖아. 얘랑 얘랑 바로 끝나고. [11:55] 꼼수를 기억하라는 건 아니야. 헷갈리지 않고 계산만 잘 할 수 있으면 딱 맞지 않아. 그 생각을 잘 할 수 있겠어? [12:04] 자 이제 1번에 1번이 이렇게 했는데 9월 세 번 자 이거는 좀 부쌈해 보이신 분들이 많으면. 노 마을 멍때리는 기계는 그렇지만 이렇게 해서 굉장한 편안할 수 있는 키워드. 다 적었어? [12:40] 아 저거 님 됐어요? 죄송한데 너 좀 풀어. 보호가 죽고 있어.
+[12:53] 씨 일어나고 있어. 푸르르베듯이 씨 아 이제 두 번째 거 두 번째 구도 감사하기도 멘트 함수냐면 2차 함수야. 자 아래로 불러요. [13:11] 이런 게 생겨 근데 누구 추가로 둘러싸여 있는 중이냐면 맥스 추가로 둘러싸여 있는 분이 이렇게 이렇게 x축 이렇게 있으면 어 요 여기가 밑으로 떨어지겠네. 여기를 올리고 있는 거야. 그지? [13:24] 이제 엑셀 좌표 말씀하라고 어떻게 하면 돼? 0배는 잘 짜증나. 이 소외된 가능의 1 마이너스입니다. [13:32] 어디가 마이너스? 인바이러스 인덕플러스 예술계가 S 마이너스 1 X 플러스 2. 이렇게.
+[13:42] 어떻게 돼 있을지 몰라요. 어떻게 돼 있지? 여기가 얼마? [13:49] 마이너스 여기가 얼마? 1 여기 여기 넓 X축하고 둘러싸인 도형의 넓이도락인데 이거 리케이스가 분명히 음수 나올 거라고. 얘를 위로 올려야 돼. [14:00] 위로 올리게 되면 어떻게 되냐? 이렇게 될 거야. 파란색 동네 넓으니까. [14:06] 먼저 그러면 시기 바뀌어 버렸어. 그래도 시기. 빨간색은 X의 제곱 플러스 X 플러스 2였는데 마이너스 2였는데 파란색은 마이너스가 달아줬네. [14:19] 거기에다. 어떻게 돼? 마이너스 X의 제곱 마이너스 X 플러스 2가 되는 거야.
+[14:27] 이게 좀 부담스러운데. 어디에서 어디까지? 마이너스 2에서 똑같이 그래서 이렇게 그날 그날 어디에서 어디까지 마이너스 2에서 끝까지 어떻게 마이너스 X의 제곱 마이너스 F 플러스 2제곱 원래 정적부는 여기 얘에다가 그냥 적분합니다. [14:48] 이테브랄 이테그랄 몇 2에서 1까지 이렇게 적분하는데 이렇게. 그렇지? 네. [15:00] 근데 넓이를 구하고 있기 때문에 여기다 뭘 달아 줘야 막 마이너스 달아 주는 거야. 근데 그 마이너스를 속으로 집어넣은 거지. 그렇죠.
+[15:14] 그래서 문 앞에 되면 마이너스 X에서 분하게 되면 마이너스 1/3 엑스에서 마이너스 1/2 X의 제곱 플러스 2X. 어디서 어디까지 마이너스 2에서 얘를 함께 아까 새로 꼼수를 봅시다. 왜? [15:34] 리크다고 아랫빛이 다르니까. 뭐 어떻게 해야 돼? 이제 막 잘해야 돼. [15:39] 누가 잘 해야 돼. 천천히 해. 천천히 삐끗삐끗해. [15:43] 1부터 1000대 일대입하게 되면 마이너스 1/3 우리가 마이너스
+[16:17] 우리는 뭐라면 만약에 이 계산하게 되니까 마이너스 4 여러분들 안에서 제공하지 말고 참 어느 부분의 1 마이너스 1/1. 그 누구끼리 계산하게 해 준다든지 그다음에 플러스 2 마이너스 8/3 여기 안에서 계산하면 마이너스 6이자에 근데 바깥에 마이너스 붙어 있으니까 플러스 6인은 1/3. 1/3 8/3일렉트로 계산하면 마이너스 9/3에서 3. [17:01] 네? 음 마이너스 3 플러스 2 플러스 6점수만 싹 뺐어요? 거기다가 마이너스 1/2 여기 음 음 부를 수 있으니까 이 앞에간 점수 계산하면 5세기 9/2 말을 하는 게 제일 편하더라고요.
+[17:28] 나를 위해서 부모가 받은 것들이 계산을 했습니다. 글쎄요. 나 지금까지는 한 번도 인상 기한 허편한 거지. [17:43] 근데 2차 함수는 이제 연습한 거예요. 승이야. 연습하고. [17:57] 어 나 거절 당뇨 보기 처음이야. 카드 한도 상향 거절 방향이고 처음에. 뭐지? [18:18] 왜 그러지? 어 내가 최근에 태블릿 PC를 샀어. 울타리를 갑자기 컴퓨터가 딱 갑자기 고장이 나 가지고 삼성전자에가 가지고 그냥 그 테이블 PC를 샀어.
+[18:38] 그랬더니 그게 이제 그 판매를 하시던 분이 제가 말 끝을 그랬거든. 다음번에 우리 1월 달에 겨울에 겨울방학 때 리모델링 할 거라서? 당신 좀 구경 좀 해봐. [18:52] 이렇게 했단 말이야. 내가. 왜냐하면 냉장고랑 전자 그 원래 인터넷이 더 싼 거 알지? [19:00] 어. 원래 다 뭐든지 인터넷이 더 싸잖아. 그래 가지고 이제 그분이 그걸 얘기를 들었어 하고 내 내가 인테리어를 한다는 얘기를 들었잖아. [19:11] 근데 나는 그래서 그때쯤에서 구입할 생각이었지. 이태리아 건물권도 구입할 생각이었지? 아 근데 이번에 삼성 요청했대.
+[19:21] 야구 음 재밌지. 오 아 축하해. 항상 육수해. [19:28] 축하해. 누구를 누구를 이긴 거야? KT를 이긴 거야? [19:32] 아 이기어서 이겼어? 이겼구나. 한번 야불리지 그랬어? [19:37] 아 약 올렸어? 형편없구나. 엊그제 이제 삼성이 육수했다는 거야. [19:41] 나 몰랐지. 오늘은 갑자기 전화가 왔어. 그럼 삼성 우승 기념으로 오늘까지 세일을 해. [19:49] 하드디스크 어마어마하게 세일하는 거야. 어마어마해. 근데 이제 난 삼성이 우승한지도 몰랐으니까 그걸 사실조차 몰랐잖아.
+[20:00] 근데 삼성 우승 세일 기간이라고 첫날 나한테 전화를 준 거야. 그래서 언제까지 세일인데 한번 방문을 해 달래. 아 그리고 나도 그냥 어 계속 잊어 먹고 있다가 주말에. [20:14] 또 일요일 날 엊그저께. 엊그저께 갔어. 이게 오늘까지니까 뭐 며칠 안 남고 갔지. [20:21] 갔는데? [20:23] 오 [20:25] 내가 근데 사고 싶은 것만 고르는데. 뭐라 해야 돼? 1200만원 1800만원 이렇게 나오는데 그 세일을 어쩌고 받고 어쩌고 그 이렇게 어쩌고저쩌고 하니까 또 1200만원대가 나왔어.
+[20:45] 야 거의 신용카드 수준으로 준비를 했거든. 왜냐면 내가 이 거의 20년 18년 만에 이제 모든 가전 제품을 바꾸니까 냉장고 세탁기 건조기 인덕션 다 바꾸니까 어 바꾸는데 1809만원이 1200만원 1300만원대로 떨어졌어 하고 결제를 했단 말이야. 삼성카드 결제를 받아서 근데 어저께 오늘 오늘이 마지막 날인데 어저께 전화가 왔어. [21:17] 밤 늦 저녁에 저녁에 오후에 그 이미 결제 끝났잖아. 결제 끝났는데 그분이 나한테 어. 하나를 업그레이드하면 포인트가 더 60만원 정도 더 저렴하게 살 수가 있고.
+[21:34] 뭔 말인지 몰랐어. 근데 난 60만원 더 저렴하게 살 수 있는데 자기가 돈을 돌려봤더니 그리고 나야 좋은 거 아니야? 그렇군요. [21:41] 알겠다 그렇고 이제 어저께 다시 재구매를 한다고 카드를 결제를 다시 취소하고 어쩌고 하는데. 삼성 카드를 이제 막 만들었기 때문에 그 한 번 결제된 금액에 취소를 하고 다시 재결제를 하게 되면 취소가 한 카드가 2 3일 걸려. 그러면 한도가 이거랑 이거랑 두 개가 붙어 가지고. [22:07] 그 한꺼번에 결제가 안 떨어지는 거야. 한도 한도 상향을 해야 된대요. 처음에 카드를 내더라.
+[22:16] 3번 3인가 봤어요. 근데 이제 내가 한도가 1500만원밖에 1000만원인가밖에 안 되는데 한번 붉은 거가 취소가 아직 안 된 상태에서 결제 승인이 안 나면 상태에서 한번 덕을 보려고 하니까 안 긁히잖아. 근데 상연을 해야 되죠. [22:35] 전화를 했더니 6시간 넘었기 때문에 한도 상향이 지금 안 된대. 내일 된대. 그리고
+[22:53] 그런데 그분이 나한테 새로 전화를 주고 60만원 더 포인트를 줄일 수 있다고 해 가지고 탔어? 갔더니 내가 예산 때문에 인덕션을 갖고 싶은 게 있는데 조금 금액을 낮춰서 이걸 샀거든? 근데 이번에 우승 기념으로 해서 얘보다. [23:15] 얘가 할인이 더 들어가. 더 싼 거야? 제품에서 업그레이드도 있는데 제품은 더 좋은 건데 할인이 덜 많이 돼서 내가 더 싼 거야. [23:28] 어 그거를 해 가지고 나한테 전화를 못 드릴까? 60만원 이득 봤어요. 물건은 더 좋은 거죠.
+[23:37] 요거는 이거 난 당연히 한도가 당연히 올라갈 때마다 상향이 될 거라고 생각은 하고 기자는 이제 저는 문자를 왔길래. 나 지금 우리 엄마 아빠가 지금 사업을 세브란스를 못 입었지가 있거든. 사람들이 우리가 지금 전화를 받아야 돼. [23:55] 근데 난 그 문자일 거라고 생각하고 봤더니 한도 승인이 안 됐어. 네. 서버를 켜셔 가지고 건너 밀렸잖아. [24:06] 서버가 터져 가지고 저 자꾸 안 되는 거야. 그 마지막 날이라서. 인증이 안 되고 막 이래서 마음이 복잡했거든.
+[24:15] 되려나 안 되려나 그랬는데 어떻게 되지? 저는 좀 쉬는 시간이니까 그날 전화드렸. 여기까지? [24:27] 어 씨 저는 왜 이래? 야 오늘 삼성전자 주식 어떻게 어떻게 [24:35] 30초 찍었더만. 네. [24:38] 233 프로 35 프로 올라가는. [24:40] 맛있게 먹을 것 같습니다. [24:42] 지금 항상 그려져 있고. 지금 올라가고 있었다고 하시고 10% 올라갔을 거야? 아 다행이다. [24:52] 이렇게까지 웃기죠. 웃기지 않은 얘기를 했는데 얘는 뭘 해야 되냐면 얘네. 우리는 중간에 뭐가 있다는 게 더 많이 빨리 끝내고 다르게 일어나서
+[25:10] 둘 다 됐습니다. [25:12] 아 빨리 끝내고 자 자 시간이 몇 시에 됐나? 찍 예제 2번까지만 하고 마무리 칠게. 다음 치교 때 그거에 따라 무역 학습하고 좀 더 친구나 없게 이게 예제 2번은 별로 효율적인 게 있어요. [25:34] 왜냐하면 UFO 같은 거는 안 나오거든. 위에프 같은 거는 너무 피곤하고. 예 그 선수 인천 2차 함수인 건 똑같아. [25:43] 그래서 그래프를 그려야 돼. 얘를 그래프를 그릴 건데 마이너스 X를 넣게 되면 어떻게 돼? X 마이너스 2 이렇게 그래프가 어떻게 되냐면 이해가 S축이고?
+[25:59] 뭐지? 어떻게 될 거냐? 이렇게 될 거야. [26:04] 위로블록이 배서. 여기가 얼마? 여기고 여기가 얼마? [26:08] 돼지고기요. 그럼 지금까지는 아까 0부터 2까지만 전부 다 이거 했었죠. 그런데 아이고 여기 보니까 구간이 이렇게 해 버 1부터 3까지. [26:26] 1부터 3까지라고 적기 때문에 1부터 3까지만 그래프를 그릴 거예요. 어디 여기가 1? 감사하게도 영어구 이 사이에가 영하 우위 사이에가 뭐야? [26:40] 어 대출이 특이하진 않잖아. 감사하게 받아들여야 되고 산은 어디에 있어? 여기에 있어.
+[26:49] 그러면 그래프가 다 지워져. 어디까지 지워져? 여기 지워지는 이렇게 뭐 어디가 넓이냐? [27:01] 여기서부터 여기까지만 열 길인 거야. 얘만 그래서 예 맞아요. 얘만. [27:09] 얘 그래프하고 이 그래프 이름은 y는 마이너스 x의 제곱 플러스 그래프가 이거밖에 안 돼. 일부밖에 안 돼. 그리고 X는 1 x는 1 X는 1 하고 y는 x는 3 하고 이렇게 둘러싸인 돌의 넓이는 반응이 수축까지.
+[27:33] X축까지 얘가 X2 하고 둘러싸인 도형의 넓이를 구하지. 그럼 도형은 어디 있냐? 어디가 색집의 도형 여기가 색칠되는 집 여기 그럼 넓이를 구하는 데 있어서 하나는 플러스가 되기 위한 하나는 마이너스가 되겠네. [27:56] 그러니까 어떻게 해야 돼? 얘를 올려줘. 절댓값이 싫어서 얘 올리지 않으면 나는 올리지 않고 올리지 않고 구간을 나눠 가지고 그냥 마이너스만 붙일 거기에서 어디까지 첫 번째 검색을 할 어디에서?
+[28:16] 어디까지 여기에서 한 영에서 여기가 1이지? 1에서 2까지는 그대로 얘 마이너스 X의 제곱 플러스 2 x 예 접근할 거고 그다음 인디그랄 2에서 3까지는 여기 마이너스 x의 제곱 플러스 2x DX. 접근할 건데 밑에 있으니까 넓이를 구하게 되면 어떻게 된데라는 거죠. [28:49] 여기까지? 절댓값이 해서 올리지 않을 거라고. ETC니까. [28:54] 그냥 마이너스만 달아 줄 거야. 이제 이렇게 중요한 건데 여기 마이너스 1/3 X의 3사. 플러스 X의 제곱 어디에서 어디까지 이길 수 있을까요?
+[29:10] 짠 여기 마이너스 이 안에 집어넣어도 돼 라는 집어 줄게. 불러 줄 집어넣게 되면 이 식이 어떻게 바뀌어? 마이너스 집어넣게 되면 이 식이 마이너스가 플러스 엑스해지고 마이너스 이 엑스로 바뀌지 그것 적분하면 어떻게 돼? [29:31] 1/3 엑스에서 마이너스 X의 제곱 얘를 어디에서 어디까지가 바다였나요? 이번에는 사우전까지 이렇게 해서 받아요. 나는 이 마이너스를 여기 속으로 집어넣는 거밖에 없어요.
+[29:47] 그렇게 안 하고 페디 덕분 끝까지 쓰고 2부터 3까지 해 줘. 그럼 여기서 마이너스 여기서도 마이너스 해 가지고 좀 복잡해져 가지고 난 이렇게 쓰는 거야. 자 윗표 대입하고 아래표 대입할 거야. [30:02] 윗끈 얼마 마이너스 8/3 플러스 마이너스 가래 가래 열고 아래끝 1대1. 마이너스 1/3 플러스 1. 이게 앞에서 아 테이크 잡스였어요.
+[30:25] 여기 아랫끝 대입 아래 3분 전에 발 마이너스 4 이렇게 쉰 자 여기 먼저 계산할 수 있는 것 좀 보면 9/3 아이 27/3 약분하면 굳이 꾹빼기 9니까 여기는 없어질 거야. 여기는 그러고 난 다음에 바로 싹 풀려서 계산하게 되면 마이너스 8/3 플러스 4 마이너스 전개하면 플러스 1/3 마이너스 1. 여기 마이너스 전개하면 마이너스 8/3 플러스 3. [31:01] 3분에만 원설 기사님 8/3 1/3 8/3. 계산하면 마이너스 15/3. 마이너스 15/3.
+[31:13] 그다음에 하하 마이너스 1 계산하면 플러스 하루에 15억 계산하면 마이너스 5 플러스 7 계산하면 얼마? 꼼수를 쓸 수가 없는 상황이야. 예 여기 어떻게 해야 돼? [31:35] 적분할 적에 천천히 예상해야지. 천천히 자 첫 번째 무슨 능력이 필요해? 그래프 그리는 능력이 두 번째 구간을 설정해 맞아요. [32:05] 예 그리고 위에 있는 건지 상관없어. X축 밑에 있는 거는 너하고 x축한테 넓이가 안 그러면 절대값이어서 식을 올리는 거 그리고 이 정격분 마이너스를 이세그랄 이세그랄 해갖고 하잖아. ASD까지 이렇게 들어가는 거야.
+[32:42] 이 마이어스를 나는 요 마이너스 마이너스 꺼져서 건강해. 이게 훨씬 더 마이너스를 나중에 여기서 계산할 때 여기 여기 플러스 이 부분 계산을 통해 마이너스를 두 번 적용하지 않아도 되는 이렇게 불편함을 덜 헷갈리는데. 맞는 얘기를 빨리 듣는 어 다음 시간에 기대가 [33:40] 아 누가 행복했는지를 아무것도 가슴 못 보겠어. 가슴 배도 좀 올리면서 [34:10] 어. [34:25] 네 안녕하세요. 큰 빵 아니야? [34:54] 소프트웨어 동그라미 혼자만. [35:01] 지금 아우 캐릭터잖아. 욕이 좋아지고. 여기 이걸 [35:08] 당겼어.
+[35:19] 원래 벌레가 있어? [35:37] 이게 시험 기간에 퍽퍽과 아이고 [35:42] 안녕하 [35:42] 인사하냐? 대** 넣고. 귀여워. [35:45] 자 어제 질문견 봐도 되지. 잘 먹었습니다. 아 너무 너무 웃겼다. [35:51] 그러니까 갑자기 카시노 날라다 보니까. 이거 살 수 있어. 다 넘어져서 늦게 바 [35:56] 누가요? [35:59] 빨갛습니다. 오래 탔지? [36:13] 아 여기서는요. [36:22] 1234 이번에? 이게 뭐 앞에 [36:29] 아니 여기서 어쨌든 여기서 결혼할게요. [36:31] 나 금요일 날 쉬면 좋겠.
+[36:33] 수요일에 보여드릴게요. 아 수요일날은 일단 망한다고 보면 되지. 뭐 해 본 적이 없어 가지고. [36:39] 몰라도 금요일에는 챔피언이라고 해봤어. 잠깐만. 뭐 안 된 거 아니야? [36:43] 또 가려고. 아니 진짜. 진짜요? [36:45] 화이팅 일단 야 지라도 막 갈등이 쏟아져. [36:49] 신메뉴인가? [36:50] 굉장히 힘이 좀 생기는구나 하는 사람 아 진짜. 진짜. 이렇게 부셔. [36:54] 가지고. 한번 키우게 하는데. 질이 너무 찌그러져 날아가. [36:59] 뛰어난데. 얘 얘기를 다 들어보겠습니다. 야 말했
+[37:03] 집에 있는 개인적으로 어제 아니었잖아. 너가. 가이드라인이 나올 [37:07] 그러나 봐요. 네 발견했어. 수영 아버지도 안 나오는데. [37:11] 얼마나 안 받으세요? [37:23] 아니 됐어. AQ. 야 이 종교죠. [37:30] 저 진짜 야 앞으로 썩을. [37:55] 야 언제부터 카메라. 아 놀랄 날 그렇지 않아? 앞으로 일상 속에서 스토리라인 나가면 좀 재밌게 할 것 같아요. [38:28] 본인 자리 돌아가는 게 아니고 이 **들이 지금 [38:56] 우리 엄마도 [39:15] 아무런 상관이 없어. 그냥 이렇게 가는 거구나. 이렇게 됐는데.
+[39:23] 근데 이제 부엌에 가는 거 얘가 이렇게 가잖아요. 우리가 알아볼 수 있고 [39:42] 얘기를 바꾼대요. 네 네. 이게 무슨 말이냐? [39:58] 이게 위에서 마이너스 없는데. 그냥 건축사 많이 주식 선행입니다. 아 그래요? [40:10] 기술적으로 신입사원이 된 거거든요. 어. [40:24] 네. 광고 공부만 해야 되나요? [40:29] 이 부분이 그렇습니다. 기억이 계산하면. [40:35] 계속해서 [40:53] 몰랐어요. 이렇게 담배 피고 네. 전시회가 이렇게 계속 심한 거죠.
+[40:58] 근데 지금 여기 고백 고 그래서 거기에 눈 뜨는 것도 아니고 그다음에 앞에 것도 아니고 뒤에는 어디 도메인 비율로 쓰는 그래서 얘는 너무 황사가 다뤘다라는 거예요. 아니 환상이든. 그래서. [41:26] 전두회에서 전개 회사들 까봤어요. 가자. 전기 하자. [41:31] 전기 하게 되면 여기 TM 환자인 거고. 네. TM 하는 거고. [41:35] 얘는 X의 반항 기부이니까. 맞아. 뒤에 거는 그냥 미부만 하나 하면 되겠. [41:41] 앞에서는 X하고 X에 관한 최대한 그렇기 때문에 고객인데 얘가 카페. [46:09] 그래서 이해가 안 되는 거예요.
+[46:19] 6시간이니까. [46:36] 아니 왜 이렇게 귀찮아. 근데 왜 그래? 이건 진짜 왜 그래? [46:49] 아니 왜 자꾸 내 [46:49] 5월이요.</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">07</span>원본 링크</h2>
+    <div class="empty">이 회차는 원본 세션 링크가 확보되지 않았습니다. 전사본 원문은 위에서 전문으로 읽을 수 있습니다.</div>
+    <div class="note">근거: 기기 녹음 2026-12-04 업로드(원음 전사)</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 앱의 플레이어와 같습니다(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크). 탭을 지정하지 않으면 AI 해설(해설이 없으면 핵심 요약)로 열립니다.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">경고창 없음 · 바로 열림</span></div>
+      <code>https://exam2-1019-1201.deed.page/#/lecture/m1124p1calc</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://exam2-1019-1201.deed.page/#/lecture/m1124p1calc" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
+      <a class="btn" href="https://exam2-1019-1201.deed.page/#/lecture/m1124p1calc/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ↗</a>
+      <button class="btn" data-copyurl="https://exam2-1019-1201.deed.page/#/lecture/m1124p1calc">주소 복사</button></div></div>
+    <div class="note">주소 형식: <code>https://exam2-1019-1201.deed.page/#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. 이 페이지 파일은 세션별 단일 HTML로도 남아 있어 인터넷 없이 읽을 수 있습니다. 97개 주소 전체는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
+  </section>
+
+  <nav class="pager"><a href="./t1118p1.html">← 11/18 1교시 미적분Ⅰ — 정…</a><a href="./t1124p7.html">11/24 7교시 미적분Ⅰ — 정… →</a></nav>
+  <div class="foot">
+    <b>미적분Ⅰ · 11월 24일(화) 1교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    웹에서 이 회차 열기: <a href="https://exam2-1019-1201.deed.page/#/lecture/m1124p1calc" target="_blank" rel="noopener noreferrer">2차고사 스튜디오</a> · <a href="./index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>
