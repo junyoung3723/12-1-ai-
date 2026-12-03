@@ -5,11 +5,11 @@
 (function () {
   'use strict';
 
-  const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
-  const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미' };
-  const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)' };
+  const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
+  const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
+  const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  const C = { '독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c' };
+  const C = { '독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c', '법과사회': '#92400e' };
   const LS = 'v6.';
   // 세션별 웹 주소 — 회차 하나 = 이 앱의 플레이어 딥링크 하나.
   // 배포본(deed.page)은 경고·광고 화면 없이 바로 열린다. 예전의 공개 미러·프록시 주소는 더 쓰지 않는다.
@@ -177,7 +177,8 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈'], ['#/calendar', '캘린더'], ['#/courses', '강의'], ['#/archive', '아카이브'], ['#/links', '세션 링크'], ['#/tools', '도구'], ['#/data', '데이터'],
+      ['#/', '홈', '홈'], ['#/calendar', '캘린더', '캘린더'], ['#/courses', '강의', '강의'], ['#/archive', '아카이브', '기록'],
+      ['#/mock', '실전', '실전'], ['#/cheat', '치트', '치트'], ['#/links', '세션 링크', '링크'], ['#/tools', '도구', '도구'], ['#/data', '데이터', '데이터'],
     ];
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -193,13 +194,13 @@
         <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="테마 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
       </div>
     </div></header>
-    <nav class="tabbar" aria-label="모바일 메뉴">${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}</nav>`;
+    <nav class="tabbar" aria-label="모바일 메뉴">${nav.map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
   }
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>2차고사 스튜디오 v6</b> · 태인고 2학년 2반 · 2026-12-02<br>
-      응시 6과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · 세션별 웹 페이지 ${ALL_LEC.length}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</div>
+      <div><b>2차고사 스튜디오 v7</b> · 태인고 2학년 2반 · 2026-12-03<br>
+      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
     </div></div></footer>`;
   }
@@ -217,10 +218,12 @@
         <div class="hero-in">
           <div>
             <span class="eyebrow">2026 2학기 · 2차고사</span>
-            <h1>여섯 과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
+            <h1>${ORDER.length}과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
             <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
             <div class="hero-cta">
-              <a class="btn btn-pri" href="#/courses">강의실 들어가기 →</a>
+              <a class="btn btn-pri" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항 →</a>
+              <a class="btn" href="#/cheat">10분 치트시트</a>
+              <a class="btn" href="#/courses">강의실 들어가기</a>
               <a class="btn" href="#/calendar">주별 캘린더</a>
               <a class="btn" href="#/archive">날짜별로 읽기</a>
               <a class="btn" href="#/links">세션별 웹 링크</a>
@@ -297,7 +300,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너까지, 새 디자인으로 다시 만들었습니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '31문항에서 무작위'], ['planner', '▦', 'D-6 플래너', '12/01~12/09 할 일'], ['search', '⌕', '통합 검색', '기록·카드·강의 검색'], ['cheat', '▤', '치트시트', '시험 직전 6과목 요약']]
+          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '31문항에서 무작위'], ['planner', '▦', 'D-6 플래너', '12/01~12/09 할 일'], ['search', '⌕', '통합 검색', '기록·카드·강의 검색'], ['cheat', '▤', '치트시트', '시험 직전 ' + ORDER.length + '과목 요약']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -499,7 +502,7 @@
           ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
         </div>`;
     }).join('')}
-        <p class="small muted" style="margin-top:18px;line-height:1.7">※ 6과목(독서와작문·물리학Ⅰ·정치·영어Ⅱ·생명과학·미적분Ⅰ) 기준입니다. 지구과학·법과사회·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+        <p class="small muted" style="margin-top:18px;line-height:1.7">※ ${ORDER.join('·')} 기준입니다. 지구과학·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
       </section>
     </main>${footer()}`;
   }
@@ -808,7 +811,7 @@
     flash: ['▤', '플래시카드', '과목별 카드 뒤집기'],
     quiz: ['◉', '랜덤 퀴즈', '전 과목 무작위 10문항'],
     compare: ['⇄', '비교표', '헷갈리는 개념 22쌍'],
-    cheat: ['▤', '치트시트', '시험 직전 6과목 요약'],
+    cheat: ['▤', '치트시트', '시험 직전 ' + ORDER.length + '과목 요약'],
     essay: ['✎', '서술형 연습', '12문항 · 모범답안'],
     planner: ['▦', 'D-6 플래너', '12/01~12/09 할 일'],
     search: ['⌕', '통합 검색', '기록·카드·강의'],
@@ -1080,10 +1083,10 @@
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
           <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
-          <div class="fi">지구과학·법과사회·인간과심리·보건은 넣지 않았습니다(응시 6과목 원칙).</div>
+          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${ORDER.length}과목).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
-          <div class="fi">응시 6과목만 — 지구과학·법과 사회는 비응시(옆반 기록은 지우지 않고 제외).</div>
+          <div class="fi">응시 ${ORDER.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 추가.</div>
           <div class="fi">공식 2차고사 범위 유지(12/07~12/09).</div>
           <div class="fi">전사 원문 무손실. 급우 이름·연락처는 AGENTS.md 3조에 따라 ○○ 마스킹.</div>
           <div class="fi">데이터 스키마: raw.json(transcripts·apps) / courses(단원&gt;강의) / sessions(원본 링크) — 한별 피클 회차 추가 호환.</div>
@@ -1122,15 +1125,291 @@
     if (timer.on) { clearInterval(timer.id); timer.on = false; }
   }
 
+  /* ==================== v7 · 실전 모의고사 OMR & 10분 치트시트 ==================== */
+  const V7MOCK = (typeof V7 !== 'undefined' && V7.mock) || { subjects: [], items: {}, prep: {} };
+  const V7CHEAT = (typeof V7 !== 'undefined' && V7.cheat) || { subjects: [], items: {} };
+  const MOCK_BY = {};
+  (V7MOCK.subjects || []).forEach(s => { MOCK_BY[s.subj] = (V7MOCK.items || {})[s.subj] || []; });
+  const MOCK_READY = (V7MOCK.subjects || []).filter(s => s.ready);
+  const MOCK_ALL = MOCK_READY.reduce((a, s) => a.concat(MOCK_BY[s.subj].map(q => Object.assign({ subj: s.subj }, q))), []);
+  const MK = 'v7.mock.';
+  const mock = { key: '', title: '', items: [], i: 0, answers: {}, endsAt: 0, timer: null, done: false, retry: false };
+  const cheat = { subj: ORDER[0], timer: null, left: 600 };
+
+  const mockSaved = (key) => { const v = store.get(MK + key, null); return v && typeof v === 'object' ? v : null; };
+  function mockPersist() {
+    if (!mock.key || mock.retry) return;
+    store.set(MK + mock.key, { answers: mock.answers, done: mock.done, endsAt: mock.endsAt });
+  }
+  const mockAnswered = () => Object.keys(mock.answers).length;
+  const mockCorrect = (k) => { const q = mock.items[k]; return q && mock.answers[k] === q.a; };
+
+  function mockCard(s) {
+    const found = MOCK_BY[s.subj] || [];
+    const saved = s.ready ? mockSaved(s.subj) : null;
+    const doneN = saved && saved.done ? Object.keys(saved.answers).filter(k => found[Number(k)] && saved.answers[k] === found[Number(k)].a).length : null;
+    return `<div class="mock-card ${s.ready ? '' : 'pending'}">
+      <div class="mc-top"><span class="chip" style="background:${G[s.subj]};border-color:transparent;color:#fff">${esc(s.subj)}</span>
+        <span class="small muted">${esc(s.exam)}</span></div>
+      <b>${s.ready ? s.count + '문항 · ' + s.minutes + '분' : '실전 20문항 준비 중'}</b>
+      <span class="small muted">${esc(s.ready ? '5지선다 · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
+      ${s.ready
+        ? `<button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '실전 시작')}</button>
+           ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
+        : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
+    </div>`;
+  }
+
+  function mockView() {
+    const wrong = store.get('v7wrong', []);
+    return `${chrome('#/mock')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">v7 · 파이널 실전</span>
+        <h1 class="course-title">실전 모의고사 <em>OMR</em> · ${MOCK_ALL.length}문항</h1>
+        <p class="lead muted" style="margin-top:10px">실제 시험처럼 5지선다로 풀고 한 번에 채점합니다. 문항마다 정답·상세 해설·함정 포인트가 붙고, 틀린 문항은 오답 노트로 모아 다시 풀 수 있습니다. 응시 과목 ${MOCK_READY.length}과목(${MOCK_READY.map(x => x.subj).join('·')}) ${MOCK_ALL.length}문항이 준비되어 있고, 나머지 과목은 기존 퀴즈 기반 예비 문항으로 연습합니다.</p>
+        <div class="hero-cta" style="margin-top:16px">
+          <button class="btn btn-pri" data-mock-start="ALL">전체 ${MOCK_ALL.length}문항 실전 (90분)</button>
+          <a class="btn" href="#/cheat">10분 치트시트 →</a>
+        </div>
+      </section>
+      <section class="sec" style="padding-top:8px">
+        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}은 20문항씩 완성. 나머지 과목은 합류 대기 중입니다.</p></div></div>
+        <div class="grid g-3 mock-cards">${(V7MOCK.subjects || []).map(mockCard).join('')}</div>
+      </section>
+      ${wrong.length ? `<section class="sec" style="padding-top:0">
+        <div class="sec-hd"><div><h2>내 오답 노트</h2><p>모의고사에서 틀린 문항 ${wrong.length}개</p></div>
+          <div style="display:flex;gap:8px"><button class="btn btn-sm" data-mock-retry-wrong>틀린 문항 다시 풀기</button><button class="btn btn-sm" data-mock-clear-wrong>비우기</button></div></div>
+        <div class="grid g-2">${wrong.slice(0, 8).map(w => `<div class="qcard"><div class="qtag"><span class="chip">${esc(w.subj || '')}</span><span class="badge">${esc(w.unit || '')}</span></div>
+          <div class="qq">${esc(w.q)}</div>
+          <div class="small" style="margin-top:8px"><b>정답</b> ${esc((w.opts || [])[w.a] || '')}</div>
+          <div class="why" style="margin-top:8px">${esc(w.why || '')}</div></div>`).join('')}</div>
+      </section>` : ''}
+      <div id="mockHost"></div>
+    </main>${footer()}`;
+  }
+
+  function mockQHTML() {
+    const q = mock.items[mock.i]; if (!q) return '';
+    const pick = mock.answers[mock.i];
+    const last = mock.items.length - 1;
+    return `<div class="qcard mock-q">
+      <div class="qtag"><span class="badge">${mock.i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span>
+        <span class="small muted">${mock.items.length}문항 중 ${mock.i + 1}번</span></div>
+      <div class="qq">${esc(q.q)}</div>
+      <div class="opts">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}"><span class="oi">${'①②③④⑤'[oi] || oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="mock-nav">
+        <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>← 이전</button>
+        <span class="small muted">답을 고르면 자동 저장됩니다</span>
+        <button class="btn btn-sm btn-pri" data-mock-nav="next" ${mock.i === last ? 'data-mock-last="1"' : ''}>${mock.i === last ? '마지막 문항 · 채점하기' : '다음 →'}</button>
+      </div></div>`;
+  }
+
+  function mockOMR() {
+    return mock.items.map((q, i) => {
+      const on = mock.answers[i] !== undefined;
+      return `<button class="omr-b ${on ? 'on' : ''} ${i === mock.i ? 'cur' : ''}" data-mock-goto="${i}" aria-label="${i + 1}번 ${on ? '답함' : '안 함'}">${i + 1}</button>`;
+    }).join('');
+  }
+
+  function mockClockText() {
+    if (mock.done) return '채점 완료';
+    const left = Math.max(0, Math.round((mock.endsAt - Date.now()) / 1000));
+    return (left > 0 ? '⏱ ' : '⏱ 초과 ') + pad(Math.floor(left / 60)) + ':' + pad(left % 60);
+  }
+
+  function mockTick() {
+    const el = $('#mockClock');
+    if (el) el.textContent = mockClockText();
+    if (mock.done || !mock.endsAt) return;
+    if (Date.now() >= mock.endsAt) { mockSubmit(); }
+  }
+
+  function mockStart(key) {
+    let items, title, minutes;
+    if (key === 'ALL') { items = MOCK_ALL; title = '전체 실전 모의고사 ' + MOCK_ALL.length + '문항'; minutes = 90; }
+    else { const s = V7MOCK.subjects.find(x => x.subj === key); items = MOCK_BY[key].map(q => Object.assign({ subj: key }, q)); title = key + ' 실전 모의고사 ' + items.length + '문항'; minutes = (s && s.minutes) || 20; }
+    if (!items.length) return;
+    mock.key = key; mock.title = title; mock.items = items; mock.i = 0; mock.retry = false;
+    const saved = mockSaved(key);
+    mock.answers = (saved && saved.answers) || {};
+    mock.done = !!(saved && saved.done);
+    mock.endsAt = (saved && !saved.done && saved.endsAt > Date.now()) ? saved.endsAt : Date.now() + minutes * 60000;
+    if (mock.done) { mockResult(); return; }
+    mockRender();
+    if (mock.timer) clearInterval(mock.timer);
+    mock.timer = setInterval(mockTick, 1000);
+    mockTick();
+    mockScrollTo($('#mockHost'));
+  }
+
+  function mockRender() {
+    const host = $('#mockHost'); if (!host) return;
+    host.innerHTML = `<div class="mock-shell">
+      <div class="mock-top">
+        <div class="mt-l"><b>${esc(mock.title)}</b> <span class="chip" id="mockProg">${mockAnswered()}/${mock.items.length}</span></div>
+        <div class="mt-r"><span class="mock-clock" id="mockClock">${mockClockText()}</span>
+          <button class="btn btn-sm" data-mock-exit>나가기</button>
+          <button class="btn btn-sm btn-pri" data-mock-submit>채점하기</button></div>
+      </div>
+      <div class="omr" id="mockOMR">${mockOMR()}</div>
+      <div id="mockQHost">${mockQHTML()}</div></div>`;
+  }
+
+  function mockPaintQuestion() {
+    const qh = $('#mockQHost'); if (qh) qh.innerHTML = mockQHTML();
+    const om = $('#mockOMR'); if (om) om.innerHTML = mockOMR();
+    const pr = $('#mockProg'); if (pr) pr.textContent = mockAnswered() + '/' + mock.items.length;
+  }
+
+  function mockSubmit() {
+    if (mock.done) { mockResult(); return; }
+    mock.done = true;
+    if (mock.timer) { clearInterval(mock.timer); mock.timer = null; }
+    mockPersist();
+    const wrongNew = [];
+    mock.items.forEach((q, i) => {
+      if (mock.answers[i] !== q.a) {
+        wrongNew.push({ id: 'v7-' + (q.subj || '') + '-' + (q.n || i), subj: q.subj || '', unit: q.unit || '', q: q.q, opts: q.opts, a: q.a, pick: mock.answers[i], why: q.why || '', trap: q.trap || '', at: new Date().toISOString().slice(0, 10) });
+      }
+    });
+    if (wrongNew.length) {
+      const arr = store.get('v7wrong', []);
+      const ids = new Set(arr.map(w => w.id));
+      const add = wrongNew.filter(w => !ids.has(w.id));
+      store.set('v7wrong', add.concat(arr).slice(0, 80));
+    }
+    mock.retry = mock.key === 'retry';
+    mockResult();
+  }
+
+  function mockResult() {
+    const host = $('#mockHost'); if (!host) return;
+    const total = mock.items.length;
+    const right = mock.items.reduce((a, q, i) => a + (mock.answers[i] === q.a ? 1 : 0), 0);
+    const pct = Math.round(right / total * 100);
+    const units = {};
+    mock.items.forEach((q, i) => { const u = q.subj + ' · ' + (q.unit || '기타'); const o = units[u] = units[u] || { r: 0, t: 0 }; o.t++; if (mock.answers[i] === q.a) o.r++; });
+    const rows = mock.items.map((q, i) => {
+      const ok = mock.answers[i] === q.a;
+      const mine = mock.answers[i] === undefined ? '미응답' : ((q.opts || [])[mock.answers[i]] || '');
+      return `<div class="mr-row ${ok ? 'ok' : 'no'}">
+        <div class="mr-h"><span class="badge">${i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span><b>${ok ? '○' : '×'}</b></div>
+        <div class="qq">${esc(q.q)}</div>
+        ${ok ? '' : `<div class="small" style="margin-top:6px"><b>내 답</b> ${esc(mine)}</div>`}
+        <div class="small" style="margin-top:4px"><b>정답</b> ${esc((q.opts || [])[q.a] || '')}</div>
+        <div class="why" style="margin-top:8px">${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div></div>`;
+    }).join('');
+    host.innerHTML = `<div class="mock-shell">
+      <div class="mock-result-head">
+        <div class="mr-score"><b>${right}</b><span>/ ${total}</span><em>${pct}점</em></div>
+        <div class="mr-meta"><b>${esc(mock.title)}</b><span class="small muted">틀린 ${total - right}문항 · ${new Date().toLocaleString('ko-KR')}</span></div>
+        <div class="mr-actions">
+          ${total - right ? `<button class="btn btn-sm btn-pri" data-mock-retry-wrong>틀린 ${total - right}문항 다시 풀기</button>` : ''}
+          <button class="btn btn-sm" data-mock-start="${esc(mock.retry ? 'ALL' : mock.key)}">다시 응시</button>
+          <button class="btn btn-sm" data-mock-exit>목록으로</button>
+        </div>
+      </div>
+      <div class="mr-units">${Object.entries(units).map(([u, o]) => `<div class="mr-unit"><span>${esc(u)}</span><div class="meter"><i style="width:${Math.round(o.r / o.t * 100)}%"></i></div><b>${o.r}/${o.t}</b></div>`).join('')}</div>
+      <h4 style="font-size:14px;margin:18px 0 10px">문항별 결과와 해설</h4>
+      ${rows}
+    </div>`;
+    requestAnimationFrame(() => requestAnimationFrame(() => mockScrollTo(host)));
+  }
+
+  function mockScrollTo(el) {
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + window.scrollY - 78;
+    window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'auto' });
+  }
+
+  function mockRetryWrong() {
+    const arr = store.get('v7wrong', []);
+    if (!arr.length) return;
+    mock.key = 'retry'; mock.retry = true; mock.title = '오답 재시험 ' + arr.length + '문항';
+    mock.items = arr.map((w, i) => ({ subj: w.subj, unit: w.unit, n: i + 1, q: w.q, opts: w.opts, a: w.a, why: w.why, trap: w.trap }));
+    mock.answers = {}; mock.done = false; mock.i = 0;
+    mock.endsAt = Date.now() + Math.max(5, Math.ceil(arr.length * 1.2)) * 60000;
+    mockRender();
+    if (mock.timer) clearInterval(mock.timer);
+    mock.timer = setInterval(mockTick, 1000);
+  }
+
+  function mockPrepSheet(subj) {
+    const list = (V7MOCK.prep || {})[subj] || [];
+    const body = list.map((q, i) => {
+      const opts = q.type === 'mcq' && q.opts && q.opts.length
+        ? `<div class="opts">${q.opts.map((o, oi) => `<div class="opt ${oi === q.a ? 'right' : ''}"><span class="oi">${'①②③④⑤'[oi] || oi + 1}</span><span>${esc(o)}</span></div>`).join('')}</div>`
+        : q.type === 'ox' ? `<div class="small" style="margin-top:8px"><b>정답</b> ${q.a ? 'O' : 'X'}</div>` : `<div class="small" style="margin-top:8px"><b>정답</b> ${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || ''))}</div>`;
+      return `<div class="qcard"><div class="qtag"><span class="badge">${i + 1}</span><span class="chip">${esc(q.unit || '')}</span></div>
+        <div class="qq">${esc(q.q)}</div>${opts}
+        <div class="why" style="margin-top:10px">${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div></div>`;
+    }).join('');
+    openSheet(`<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+      <div class="sheet-hd"><div class="grab"></div>
+        <div class="sheet-title"><div class="kicker">v7 · 합류 대기</div><h2>${esc(subj)} 예비 개념 확인</h2>
+        <div class="sub"><span class="chip">${list.length}문항</span><span class="muted">정답·해설이 함께 표시됩니다</span></div></div>
+        <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <div class="sheet-bd">${body || '<div class="empty">예비 문항이 없습니다.</div>'}
+        <div class="note">이 과목의 실전 60문항은 pickle-hanbyeol·manus-q가 합류하면 같은 OMR 화면으로 열립니다.</div></div>
+    </div></div>`);
+  }
+
+  /* ---- 10분 치트시트 ---- */
+  function cheatClockText() {
+    const l = Math.max(0, cheat.left);
+    return '⏱ ' + pad(Math.floor(l / 60)) + ':' + pad(l % 60);
+  }
+  function cheatTick() {
+    const el = $('#cheatClock'); if (el) el.textContent = cheatClockText();
+    if (cheat.left <= 0 && cheat.timer) { clearInterval(cheat.timer); cheat.timer = null; }
+  }
+  function cheatStart() {
+    if (cheat.timer) { clearInterval(cheat.timer); cheat.timer = null; }
+    cheat.left = 600; cheatTick();
+    cheat.timer = setInterval(() => { cheat.left -= 1; cheatTick(); }, 1000);
+  }
+  function cheatView() {
+    const items = V7CHEAT.items || {};
+    const s = cheat.subj in items ? cheat.subj : (V7CHEAT.subjects || ORDER)[0];
+    const c = items[s] || { secs: [], numbers: [], traps: [] };
+    return `${chrome('#/cheat')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">v7 · 시험 직전 10분</span>
+        <h1 class="course-title">초압축 벼락치기 <em>치트시트</em></h1>
+        <p class="lead muted" style="margin-top:10px">${ORDER.length}과목 핵심 공식·빈출 키워드·함정 포인트를 한 페이지로 압축했습니다. 타이머를 켜고 10분 동안 한 과목씩 훑은 뒤, 바로 모의고사로 확인하세요.</p>
+        <div class="hero-cta" style="margin-top:16px">
+          <span class="mock-clock" id="cheatClock">${cheatClockText()}</span>
+          <button class="btn btn-pri btn-sm" data-cheat-timer="start">10분 시작</button>
+          <button class="btn btn-sm" data-cheat-timer="stop">멈춤</button>
+          <a class="btn btn-sm" href="#/mock">모의고사로 →</a>
+        </div>
+      </section>
+      <div class="cheat-tabs">${(V7CHEAT.subjects || ORDER).map(x => `<button class="chip ${x === s ? 'on' : ''}" data-cheat-subj="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <section class="sec" style="padding-top:8px">
+        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${esc(c.scope || '')} · ${esc(c.exam || '')}</p></div></div>
+        <div class="grid g-2">${(c.secs || []).map(sec => `<div class="pl-card"><h4>${esc(sec.t)}</h4>
+          <table class="tbl">${sec.rows.map(r => `<tr><th style="width:104px">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table></div>`).join('')}</div>
+        <div class="grid g-2" style="margin-top:16px">
+          ${(c.numbers || []).length ? `<div class="pl-card"><h4>숫자·공식 암기</h4><div class="focus-list">${c.numbers.map(x => `<div class="fi">${esc(x)}</div>`).join('')}</div></div>` : ''}
+          ${(c.traps || []).length ? `<div class="pl-card trap"><h4>함정 포인트</h4><div class="focus-list">${c.traps.map(x => `<div class="fi">${esc(x)}</div>`).join('')}</div></div>` : ''}
+        </div>
+      </section>
+    </main>${footer()}`;
+  }
+
   /* ---------------------------------- render ---------------------------------- */
   function renderBase(h, keepY) {
     const app = $('#app');
+    if (!h.startsWith('#/mock') && mock.timer) { clearInterval(mock.timer); mock.timer = null; }
+    if (!h.startsWith('#/cheat') && cheat.timer) { clearInterval(cheat.timer); cheat.timer = null; }
     let m;
     if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
     else if (h === '#/courses') app.innerHTML = coursesView(null);
     else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
+    else if (h === '#/mock') app.innerHTML = mockView();
+    else if (h === '#/cheat') app.innerHTML = cheatView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -1197,6 +1476,35 @@
       route(); return;
     }
     if (closest('[data-close]')) { closeLecture(); return; }
+    const mStart = closest('[data-mock-start]');
+    if (mStart) { mockStart(mStart.getAttribute('data-mock-start')); return; }
+    if (closest('[data-mock-prep]')) { mockPrepSheet(closest('[data-mock-prep]').getAttribute('data-mock-prep')); return; }
+    const mOpt = closest('[data-mock-opt]');
+    if (mOpt) {
+      mock.answers[mock.i] = Number(mOpt.getAttribute('data-mock-opt'));
+      mockPersist(); mockPaintQuestion(); return;
+    }
+    const mGo = closest('[data-mock-goto]');
+    if (mGo) { mock.i = Number(mGo.getAttribute('data-mock-goto')); mockPaintQuestion(); const qh = $('#mockQHost'); if (qh) qh.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    const mNav = closest('[data-mock-nav]');
+    if (mNav) {
+      const d = mNav.getAttribute('data-mock-nav');
+      if (d === 'prev' && mock.i > 0) mock.i -= 1;
+      else if (d === 'next') { if (mock.i < mock.items.length - 1) mock.i += 1; else { mockSubmit(); return; } }
+      mockPaintQuestion(); return;
+    }
+    if (closest('[data-mock-submit]')) { mockSubmit(); return; }
+    if (closest('[data-mock-exit]')) { mock.done = false; if (mock.timer) { clearInterval(mock.timer); mock.timer = null; } route(); return; }
+    if (closest('[data-mock-retry-wrong]')) { mockRetryWrong(); return; }
+    if (closest('[data-mock-clear-wrong]')) { store.set('v7wrong', []); route(); return; }
+    const cSub = closest('[data-cheat-subj]');
+    if (cSub) { cheat.subj = cSub.getAttribute('data-cheat-subj'); route(); return; }
+    const cTim = closest('[data-cheat-timer]');
+    if (cTim) {
+      if (cTim.getAttribute('data-cheat-timer') === 'start') cheatStart();
+      else if (cheat.timer) { clearInterval(cheat.timer); cheat.timer = null; }
+      return;
+    }
     if (t.classList.contains('sheet')) { if (state.downSheet) closeLecture(); return; }
 
     const lec = closest('[data-lect]');

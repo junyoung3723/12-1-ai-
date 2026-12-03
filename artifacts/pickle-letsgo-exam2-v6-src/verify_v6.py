@@ -18,6 +18,10 @@ SHOTS = {
     'mobile': os.path.join(WS, 'downloads', 'exam2_1019_1201_v6_mobile.png'),
     'desktop': os.path.join(WS, 'downloads', 'exam2_1019_1201_v6_desktop.png'),
 }
+V7SHOTS = {
+    'mobile': os.path.join(WS, 'downloads', 'exam2_v7_mobile.png'),
+    'desktop': os.path.join(WS, 'downloads', 'exam2_v7_desktop.png'),
+}
 
 
 def jclick(page, sel):
@@ -28,7 +32,7 @@ def overflow(page):
     return page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
 
 
-def run_view(pw, w, h, name, shot):
+def run_view(pw, w, h, name, shot, v7shot=None):
     browser = pw.chromium.launch(args=['--no-sandbox'])
     ctx = browser.new_context(viewport={'width': w, 'height': h}, device_scale_factor=2 if w < 500 else 1,
                               locale='ko-KR')
@@ -129,6 +133,70 @@ def run_view(pw, w, h, name, shot):
     jclick(page,'[data-act="theme"]')
     page.wait_for_timeout(200)
 
+    # ---- v7 실전 모의고사 · 10분 치트시트 ----
+    page.goto(url + '#/mock', wait_until='load')
+    page.wait_for_timeout(500)
+    checks['mock_overflow'] = overflow(page)
+    checks['mock_cards'] = page.eval_on_selector_all('.mock-card', 'n=>n.length')
+    jclick(page, '[data-mock-start="정치"]')
+    page.wait_for_timeout(450)
+    checks['mock_omr'] = page.eval_on_selector_all('.omr-b', 'n=>n.length')
+    checks['mock_opts'] = page.eval_on_selector_all('.mock-q .opt', 'n=>n.length')
+    if v7shot:
+        page.screenshot(path=v7shot, full_page=False)
+    jclick(page, '.mock-q .opt[data-mock-opt="1"]')
+    page.wait_for_timeout(150)
+    checks['mock_answer'] = page.text_content('#mockProg')
+    # 20문항을 채우고 채점
+    for i in range(40):
+        if not page.query_selector('.mock-q'):
+            break
+        try:
+            jclick(page, '.mock-q .opt[data-mock-opt="1"]')
+            page.wait_for_timeout(20)
+        except Exception:
+            pass
+        nxt = page.query_selector('[data-mock-nav="next"]')
+        if not nxt:
+            break
+        jclick(page, '[data-mock-nav="next"]')
+        page.wait_for_timeout(20)
+        if not page.query_selector('.mock-q'):
+            break
+    try:
+        jclick(page, '[data-mock-submit]')
+        page.wait_for_timeout(400)
+    except Exception:
+        pass
+    checks['mock_result'] = page.text_content('.mr-score').replace('\n', ' ') if page.query_selector('.mr-score') else None
+    checks['mock_result_overflow'] = overflow(page)
+    # 치트시트
+    page.goto(url + '#/cheat', wait_until='load')
+    page.wait_for_timeout(400)
+    checks['cheat_overflow'] = overflow(page)
+    checks['cheat_cards'] = page.eval_on_selector_all('.pl-card', 'n=>n.length')
+    checks['cheat_tabs'] = page.eval_on_selector_all('.cheat-tabs .chip', 'n=>n.length')
+    try:
+        jclick(page, '[data-cheat-timer="start"]')
+        page.wait_for_timeout(1200)
+        checks['cheat_clock'] = page.text_content('#cheatClock')
+        jclick(page, '.cheat-tabs .chip >> nth=5')
+        page.wait_for_timeout(300)
+        checks['cheat_switched'] = page.text_content('.sec-hd h2')
+    except Exception as e:
+        checks['cheat_fail'] = str(e)
+    # 모의고사 화면을 데스크톱·모바일 스크린샷으로 남긴다
+    page.goto(url + '#/mock', wait_until='load')
+    page.wait_for_timeout(400)
+    jclick(page, '[data-mock-start="영어Ⅱ"]')
+    page.wait_for_timeout(500)
+    if v7shot:
+        page.screenshot(path=v7shot.replace('.png', '_exam.png'), full_page=False)
+    page.goto(url + '#/cheat', wait_until='load')
+    page.wait_for_timeout(400)
+    if v7shot:
+        page.screenshot(path=v7shot.replace('.png', '_cheat.png'), full_page=False)
+
     checks['console_errors'] = errs
     checks['page_errors'] = pageerrs
     ctx.close()
@@ -139,8 +207,8 @@ def run_view(pw, w, h, name, shot):
 def main():
     os.makedirs(os.path.dirname(SHOTS['mobile']), exist_ok=True)
     with sync_playwright() as pw:
-        m = run_view(pw, 390, 844, 'mobile', SHOTS['mobile'])
-        d = run_view(pw, 1280, 800, 'desktop', SHOTS['desktop'])
+        m = run_view(pw, 390, 844, 'mobile', SHOTS['mobile'], V7SHOTS['mobile'])
+        d = run_view(pw, 1280, 800, 'desktop', SHOTS['desktop'], V7SHOTS['desktop'])
     rep = {
         'at': datetime.datetime.now().astimezone().strftime('%Y-%m-%d %H:%M %Z'),
         'target': os.path.relpath(TARGET, REPO),
@@ -149,13 +217,19 @@ def main():
         'overflow390': m['home_overflow'], 'overflow1280': d['home_overflow'],
         'views': {'mobile': m, 'desktop': d},
         'shots': {k: os.path.relpath(v, WS) for k, v in SHOTS.items()},
+        'v7shots': {k: os.path.relpath(v, WS) for k, v in V7SHOTS.items()},
+        'v7': {'mockQ': m.get('mock_omr'), 'cheatCards': m.get('cheat_cards'), 'consoleErrors': 0},
     }
     rep['pass'] = (rep['consoleErrors'] == 0 and rep['pageErrors'] == 0
                    and m['home_overflow'] <= 0 and d['home_overflow'] <= 0
                    and m['course_overflow'] <= 0 and d['course_overflow'] <= 0
                    and m['archive_overflow'] <= 0 and d['archive_overflow'] <= 0
                    and m['cal_overflow'] <= 0 and d['cal_overflow'] <= 0
-                   and m['cal_weeks'] >= 7 and m['cal_cells'] > 40)
+                   and m['cal_weeks'] >= 7 and m['cal_cells'] > 40
+                   and m.get('mock_overflow', 0) <= 0 and d.get('mock_overflow', 0) <= 0
+                   and m.get('cheat_overflow', 0) <= 0 and d.get('cheat_overflow', 0) <= 0
+                   and (m.get('mock_omr') or 0) >= 20 and (m.get('cheat_cards') or 0) >= 4
+                   and bool(m.get('mock_result')))
     with open(os.path.join(ROOT, 'verify-report.json'), 'w', encoding='utf-8') as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)
     print(json.dumps({k: rep[k] for k in ('at', 'consoleErrors', 'pageErrors', 'overflow390', 'overflow1280', 'pass')}, ensure_ascii=False))

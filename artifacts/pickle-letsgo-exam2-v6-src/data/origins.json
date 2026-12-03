@@ -1,6 +1,6 @@
 {
  "meta": {
-  "updated": "2026-12-02",
+  "updated": "2026-12-04",
   "schema": {
    "sessions": "transcriptId -> { perplexity:[{url,label,title?}], baze:[{url,label,title?}], status:'linked'|'partial'|'missing', evidence:[파일 경로], note }",
    "status": "linked = 퍼플렉시티+베이즈 원본이 모두 있음(앱 배지 '원본 연동') · partial = 한쪽만(앱 배지 '일부 연동') · missing = 원본 세션 링크 없음(본문만 제공)"
@@ -1097,7 +1097,7 @@
      "title": "사법부의 구성·권한과 공정한 재판"
     }
    ],
-   "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차",
+   "note": "6과목 전수 수집(10/19~12/01)에서 추가한 회차 / 2026-12-03 마누스 원음 전사 추가",
    "evidence": [
     "reports/study-records-1019-1201-inventory.md"
    ]
@@ -1246,7 +1246,7 @@
     }
    ],
    "baze": [],
-   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영.",
+   "note": "2026-12-02 퍼플렉시티 데이터 내보내기에서 첫 질문 전문을 확보해 전사본으로 반영. / 2026-12-03 마누스 원음 전사 추가",
    "evidence": [
     "base.json 수업 기록",
     "퍼플렉시티 데이터 내보내기 2026-12-02"
@@ -1282,6 +1282,126 @@
    "evidence": [
     "퍼플렉시티 데이터 내보내기 2026-12-02",
     "base.json 시간표(요일·교시 과목) 대조"
+   ]
+  },
+  "m1106p4eng": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "원음 전사만 확보 — 퍼플렉시티·베이즈 원본 링크 미확인",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1123p5phys": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "파일명과 전사 내용 불일치 — 내용은 물리학Ⅰ",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1123p9calc": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "4MB 업로드 상한으로 앱 미탑재(원음 전사는 artifacts/manus-q-audio-transcripts-2026-12-03/에 보관)",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1130p1phys": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "원음 전사만 확보 — 퍼플렉시티·베이즈 원본 링크 미확인",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1130p4phys": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "원음 전사만 확보 — 퍼플렉시티·베이즈 원본 링크 미확인",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1130p7kor": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "원음 전사만 확보 — 퍼플렉시티·베이즈 원본 링크 미확인",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1201p3calc1": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "4MB 업로드 상한으로 앱 미탑재(원음 전사는 artifacts/manus-q-audio-transcripts-2026-12-03/에 보관)",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "m1202p2bio": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "원음 전사만 확보 — 퍼플렉시티·베이즈 원본 링크 미확인",
+   "evidence": [
+    "artifacts/manus-q-audio-transcripts-2026-12-03/"
+   ]
+  },
+  "law1022p1": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/cb73ddc6-8046-4457-bb5a-2cdaf0e9f32f",
+     "label": "퍼플렉시티 세션",
+     "title": "10/22 1교시 법과사회 — 죄형법정주의 5원칙"
+    }
+   ],
+   "baze": [],
+   "note": "2026-12-02 퍼플렉시티 내보내기에서 확보",
+   "evidence": [
+    "artifacts/manus-q-perplexity-review"
+   ]
+  },
+  "law1117p2": {
+   "status": "partial",
+   "perplexity": [
+    {
+     "url": "https://www.perplexity.ai/session/fb45055d-5dde-4a09-8398-8e31341d3c96",
+     "label": "퍼플렉시티 세션",
+     "title": "11/17 2교시 법과사회 — 형사절차·헌재·노동법"
+    }
+   ],
+   "baze": [],
+   "note": "2026-12-02 퍼플렉시티 내보내기에서 확보",
+   "evidence": [
+    "artifacts/manus-q-perplexity-review"
+   ]
+  },
+  "law1116p3": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "11/16 3교시 정치 전사에 함께 기록된 법과사회 구간",
+   "evidence": [
+    "data/raw.json t1116p3"
+   ]
+  },
+  "law1124p2": {
+   "status": "missing",
+   "perplexity": [],
+   "baze": [],
+   "note": "11/24 2교시 정치 전사에 함께 기록된 청소년 근로 구간",
+   "evidence": [
+    "data/raw.json t1124p2"
    ]
   }
  }

@@ -10,7 +10,7 @@ import json, glob, os, sys, hashlib
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 INCLUDE = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-src')
-ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ']
+ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회']
 OUTS = [
     os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html'),
     os.path.join(REPO, 'exports', 'exam2-6subjects-v6.html'),
@@ -24,12 +24,21 @@ def js_json(obj):
 
 def load():
     base = json.load(open(os.path.join(INCLUDE, 'base.json'), encoding='utf-8'))
+    ov_path = os.path.join(ROOT, 'data', 'base_overlay.json')   # 총괄 보강분(법과사회 등)을 base에 덮어 병합
+    if os.path.exists(ov_path):
+        for _s, _v in json.load(open(ov_path, encoding='utf-8')).items():
+            base.setdefault('subjects', {})[_s] = _v
     subs = []
     for f in sorted(glob.glob(os.path.join(INCLUDE, 'data', '*.json'))):
         n = os.path.basename(f)
         if n in ('raw.json', 'extras.json'):
             continue
         subs.append(json.load(open(f, encoding='utf-8')))
+    # 총괄 추가 과목(법과사회) 카드·퀴즈 — 다른 에이전트 원본을 건드리지 않고 여기서 합친다
+    for extra_f in sorted(glob.glob(os.path.join(ROOT, 'data', 'subject_cards_*.json'))):
+        d = json.load(open(extra_f, encoding='utf-8'))
+        if not any(x['subj'] == d['subj'] for x in subs):
+            subs.append(d)
     subs.sort(key=lambda d: ORDER.index(d['subj']))
     assert [d['subj'] for d in subs] == ORDER, [d['subj'] for d in subs]
     pro = {'subjects': subs,
@@ -45,6 +54,8 @@ def load():
     ai = json.load(open(ai_path, encoding='utf-8')) if os.path.exists(ai_path) else {}
     cpath = os.path.join(ROOT, 'data', 'concepts.json')
     concepts = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {'subjects': {}}
+    v7path = os.path.join(ROOT, 'data', 'v7.json')
+    v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
 
     # 전사본은 6과목만 (지구과학·법과사회 제외)
     raw['transcripts'] = [t for t in raw['transcripts'] if t['subject'] in ORDER]
@@ -57,10 +68,10 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7):
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
@@ -73,18 +84,22 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts):
         'const SESS=' + js_json(sessions) + ';\n'
         'const AINOTE=' + js_json(ai) + ';\n'
         'const CONCEPTS=' + js_json(concepts) + ';\n'
+        'const V7=' + js_json(v7) + ';\n'
         'const VERIFY=' + js_json(verify) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7 = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
+    mkm = v7.get('mock', {})
+    print('v7: 모의고사', sum(x['count'] for x in mkm.get('subjects', [])), '문항 |',
+          '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
     if scripts != 1:
