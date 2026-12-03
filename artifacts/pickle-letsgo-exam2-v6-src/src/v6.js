@@ -35,8 +35,14 @@
   const CM_BY_LEC = {};
   CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
   const CM_TYPES = CM.types || {};
-  const cmSubj = { v: '전체' };
-  const cmType = { v: '전체' };
+  // 회차별 내장 학습앱 100개 (data/apps97.json → const SAPP)
+  const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
+  const SAPP_BY_LEC = {};
+  SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
+  // 한별 피클 수확물(채팅 7건 + BAZE 3건) — `#/tasks`
+  const HARV = (typeof HARVEST !== 'undefined' && HARVEST) ? HARVEST : { chat: [], baze: [] };
+  // 퍼플렉시티에 올린 질문 원문(한별 피클 55세션 수확, PR #58)
+  const QP = (typeof QUESTIONS !== 'undefined' && QUESTIONS && QUESTIONS.prompts) ? QUESTIONS.prompts : {};
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -49,10 +55,20 @@
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
   };
+  // ── 테마 6종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다)
+  const SKINS = {
+    studio: { label: '스튜디오', short: '스튜디오', desc: '기본 라이트·다크 · 모던 학습 UI', sw: 'linear-gradient(135deg,#fcfcfe,#6366f1)' },
+    folio: { label: 'FOLIO 2026 에디토리얼', short: 'FOLIO', desc: '아이보리 페이퍼 / 오닉스 · 세리프', sw: 'linear-gradient(135deg,#f6f2ea 45%,#0a0a0c 46%)' },
+    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플/시안 글로우', sw: 'linear-gradient(135deg,#07090e,#8b5cf6)' },
+    sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)' },
+    crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)' },
+    midnight: { label: '미드나잇 오렌지', short: '미드나잇', desc: '미드나잇 네이비 · 코랄 포인트', sw: 'linear-gradient(135deg,#0b1020,#ff7a45)' },
+  };
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
     theme: store.get('theme', 'light'),
+    skin: SKINS[store.get('skin', 'studio')] ? store.get('skin', 'studio') : 'studio',
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -110,11 +126,14 @@
   const APP_BY = {};                  // "date|period" -> apps
   RAW.apps.forEach(a => { const k = a.date + '|' + a.period; (APP_BY[k] = APP_BY[k] || []).push(a); });
   const appsFor = (lec) => {
+    const out = [];
+    const own = SAPP_BY_LEC[lec.id];                 // 1순위: 그 회차 전용 학습앱(1:1)
+    if (own) out.push({ id: own.id, name: own.name, kb: own.kb, html: own.html, own: true });
     const exact = (APP_BY[lec.date + '|' + lec.period] || []);
     const same = exact.filter(a => a.subject === lec.subject);   // 같은 과목 우선(다른 반 앱이 섞이지 않게)
-    if (same.length) return same;
-    if (exact.length) return exact;
-    return RAW.apps.filter(a => a.subject === lec.subject && a.date === lec.date);
+    (same.length ? same : exact).forEach(a => out.push(a));
+    if (!out.length) RAW.apps.filter(a => a.subject === lec.subject && a.date === lec.date).forEach(a => out.push(a));
+    return out;
   };
 
   const S = BASE.subjects || {};
@@ -185,7 +204,7 @@
   function chrome(route) {
     const nav = [
       ['#/', '홈', '홈'], ['#/calendar', '캘린더', '캘린더'], ['#/courses', '강의', '강의'], ['#/archive', '아카이브', '기록'],
-      ['#/mock', '실전', '실전'], ['#/cheat', '치트', '치트'], ['#/comments', '선생님 코멘트', '코멘트'], ['#/links', '세션 링크', '링크'], ['#/tools', '도구', '도구'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/mock', '실전', '실전'], ['#/cheat', '치트', '치트'], ['#/comments', '선생님 코멘트', '코멘트'], ['#/tasks', '수행·과제', '과제'], ['#/links', '세션 링크', '링크'], ['#/tools', '도구', '도구'], ['#/data', '데이터', '데이터'],
     ];
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -198,7 +217,10 @@
         ${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}
       </nav>
       <div class="hdr-act">
-        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="테마 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
+        <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
+          <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
+        </details>
+        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
       </div>
     </div></header>
     <nav class="tabbar" aria-label="모바일 메뉴">${nav.map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
@@ -207,7 +229,7 @@
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
       <div><b>2차고사 스튜디오 v7</b> · 태인고 2학년 2반 · 2026-12-04<br>
-      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
     </div></div></footer>`;
   }
@@ -231,6 +253,8 @@
               <a class="btn btn-pri" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항 →</a>
               <a class="btn" href="#/cheat">10분 치트시트</a>
               <a class="btn" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
+              <a class="btn" href="#/apps">학습앱 ${SAPPS.length}개</a>
+              <a class="btn" href="#/tasks">수행·과제 ${(HARV.chat || []).length + (HARV.baze || []).length}건</a>
               <a class="btn" href="#/courses">강의실 들어가기</a>
               <a class="btn" href="#/calendar">주별 캘린더</a>
               <a class="btn" href="#/archive">날짜별로 읽기</a>
@@ -750,9 +774,14 @@
     if (tab === 'app') {
       const apps = appsFor(l);
       if (!apps.length) return `<div class="empty">이 회차에 연결된 학습앱이 없습니다. 전사본·퀴즈로 공부할 수 있습니다.</div>`;
-      return `<div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
+      const own = apps.find(a => a.own);
+      return `<div class="app-bar">
+          <div class="app-bar-t">${own ? `<b>이 회차 전용 학습앱</b><span class="small muted">전사본 ${nf(l.chars)}자 + AI 해설로 만든 1:1 앱</span>` : '<b>연결된 학습앱</b>'}</div>
+          <div class="row"><button class="btn btn-sm" data-app-full>⛶ 전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
+        </div>
+        <div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
         <div class="app-frame" id="appHost">${apps[0] ? appFrame(apps[0].html, apps[0].name) : ''}</div>
-        <div class="note" style="margin-top:10px">학습앱은 원본 HTML을 그대로 실행합니다. 버튼을 누르면 다른 앱으로 바뀝니다.</div>`;
+        <div class="note" style="margin-top:10px">카드 뒤집기·빈칸 입력·원문 대조·문장 재조립·시험 신호를 한 화면에서 합니다. <b>전체 화면</b>을 누르면 앱만 크게 볼 수 있습니다.</div>`;
     }
     if (tab === 'quiz') {
       const qs = (PRO_SUB[subj] || {}).quiz || [];
@@ -779,7 +808,22 @@
     }
     if (tab === 'src') {
       const s = sessOf(l.id);
-      return `<div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티 · 베이즈 AI 원본</h4>
+      const qp = QP[l.id];
+      const q0 = String(l.body || '').trim();
+      const qs = q0.slice(0, 600) + (q0.length > 600 ? '…' : '');
+      return `<div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티에 올린 질문 원문</h4>
+          ${qp ? `<p class="ai-body" style="display:block;font-size:13px">이 수업을 정리할 때 퍼플렉시티에 올린 첫 질문입니다(질문 ${nf(qp.query_chars || 0)}자 · 답변 ${nf(qp.answer_chars || 0)}자 · ${qp.turns || 1}턴). 아래는 그 원문 앞부분이고, 전문은 ‘질문 전문 보기’로 확인합니다.</p>
+          <blockquote class="cm-q" style="max-height:230px;overflow:auto">${esc(qp.prompt)}</blockquote>
+          <div class="row" style="margin-top:8px">
+            <button class="btn btn-sm" data-copytext="${esc(qp.prompt)}">질문 원문 복사</button>
+            ${qp.url ? `<a class="btn btn-sm" href="${esc(qp.url)}" target="_blank" rel="noopener noreferrer">퍼플렉시티에서 열기 ↗</a>` : ''}
+            <button class="btn btn-sm" data-tab="raw">전사본 전문</button>
+          </div>
+          ${(qp.followups || []).length ? `<details class="cm-raw" style="margin-top:10px"><summary>이어서 물어본 질문 ${qp.followups.length}개</summary>${qp.followups.map(x => `<blockquote>「${esc(x)}」</blockquote>`).join('')}</details>` : ''}`
+        : `<p class="ai-body" style="display:block;font-size:13px">${/퍼플릭시티|perplexity/i.test(l.source || '') ? '이 수업은 전사본 전문을 퍼플렉시티에 올려 정리한 경우입니다. 아래가 그때 올린 질문(녹음 전사)의 첫부분입니다.' : '이 회차의 원본 자료 소스: <b>' + esc(l.source) + '</b>. 아래는 전사본 첫부분(질문에 해당하는 내용)입니다.'}</p>
+          <blockquote class="cm-q" style="max-height:230px;overflow:auto">${esc(qs)}</blockquote>
+          <div class="row" style="margin-top:8px"><button class="btn btn-sm" data-tab="raw">전문 보기</button><button class="btn btn-sm" data-copytext="${esc(q0.slice(0, 4000))}">질문 원문 복사</button></div>`}</div>
+        <div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티 · 베이즈 AI 원본</h4>
         ${(s.perplexity && s.perplexity.length) || (s.baze && s.baze.length) ? linkList(s) :
         `<div class="empty" style="padding:24px">이 회차는 원본 세션 링크가 확보되지 않았습니다.<br><span class="small">전사본 원문은 <b>전사본 원문</b> 탭에서 전문으로 읽을 수 있습니다.</span></div>`}
         ${s.evidence ? `<div class="small muted" style="margin-top:12px">근거: ${s.evidence.map(esc).join(' · ')}</div>` : ''}
@@ -833,12 +877,30 @@
     wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
     focus: ['◎', '출제 포인트', '과목별 핵심만'],
   };
-  /* ------------------------- 선생님 코멘트 · 출제 유추 ------------------------- */
-  const CM_ORDER = ['exam', 'scope', 'key', 'trap'];
+  /* ------------------------- 선생님 코멘트 · 출제 유추 (v53) ------------------------- */
+  const CM_ORDER = ['exam', 'scope', 'key', 'trap', 'task'];
+  const CM_FONT = {
+    sans: { label: '고딕', css: '-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',Pretendard,system-ui,sans-serif' },
+    serif: { label: '명조', css: 'Georgia,\'Nanum Myeongjo\',\'AppleMyungjo\',Batang,serif' },
+    mono: { label: '모노', css: 'ui-monospace,SFMono-Regular,Consolas,\'D2Coding\',monospace' },
+    round: { label: '둥근', css: '\'Trebuchet MS\',\'Apple SD Gothic Neo\',ui-rounded,system-ui,sans-serif' },
+  };
+  const cmUI = {
+    q: '', subj: '전체', type: '전체', lec: '',
+    cols: [1, 2, 3, 4].includes(+store.get('cm.cols', 3)) ? +store.get('cm.cols', 3) : 3,
+    font: CM_FONT[store.get('cm.font', 'sans')] ? store.get('cm.font', 'sans') : 'sans',
+    size: [13, 15, 17].includes(+store.get('cm.size', 15)) ? +store.get('cm.size', 15) : 15,
+  };
+  const cmSave = () => { store.set('cm.cols', cmUI.cols); store.set('cm.font', cmUI.font); store.set('cm.size', cmUI.size); };
+  const cmHay = (c) => [c.topic, c.clean, c.quote, c.note, c.subj, c.date, String(c.p), (c.lec.length && (T[c.lec] || {}).title) || '', ((CM_TYPES[c.type] || {}).label || '')]
+    .join(' ').toLowerCase();
   function cmFiltered() {
+    const words = cmUI.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     return CM.comments
-      .filter(c => cmSubj.v === '전체' || c.subj === cmSubj.v)
-      .filter(c => cmType.v === '전체' || c.type === cmType.v)
+      .filter(c => cmUI.subj === '전체' || c.subj === cmUI.subj)
+      .filter(c => cmUI.type === '전체' || c.type === cmUI.type)
+      .filter(c => !cmUI.lec || c.lec === cmUI.lec)
+      .filter(c => !words.length || words.every(w => cmHay(c).includes(w)))
       .slice()
       .sort((a, b) => {
         const t = CM_ORDER.indexOf(a.type) - CM_ORDER.indexOf(b.type);
@@ -846,66 +908,188 @@
         return (a.date + pad(a.p)) < (b.date + pad(b.p)) ? 1 : -1;
       });
   }
-  function cmCard(c) {
+  // 검색어를 굵게 표시
+  function cmHi(text) {
+    const s = esc(text);
+    const words = cmUI.q.trim().split(/\s+/).filter(w => w.length > 1).slice(0, 3).map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length) return s;
+    try { return s.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>'); } catch (e) { return s; }
+  }
+  function cmTile(c) {
     const ty = CM_TYPES[c.type] || { label: c.type, color: '#6d28d9' };
     const l = T[c.lec];
     const L = dLabel(c.date);
-    return `<article class="cm-card" style="--c:${C[c.subj] || '#6366f1'};--t:${ty.color}">
-      <div class="cm-top">
-        <span class="cm-type">${esc(ty.label)}</span>
-        <span class="cm-subj">${esc(c.subj)}</span>
-        <span class="cm-when">${L.mm} ${L.dd}(${L.wd}) ${c.p}교시</span>
-      </div>
-      <div class="cm-topic">${esc(c.topic)}</div>
-      <blockquote class="cm-q">「${esc(c.quote)}」</blockquote>
-      <p class="cm-note">${esc(c.note)}</p>
-      <div class="cm-foot">
-        ${l ? `<button class="btn btn-sm" data-lect="${esc(c.lec)}">회차 열기 →</button>` : ''}
-        <span class="cm-src">${esc(l ? l.title : c.lec)}</span>
-      </div>
+    return `<article class="cm-tile" role="button" tabindex="0" data-cm-card="${esc(c.id)}" style="--c:${C[c.subj] || '#6366f1'};--t:${ty.color}">
+      <div class="cm-tile-top"><span class="cm-type">${esc(ty.label)}</span><span class="cm-subj">${esc(SHORT[c.subj] || c.subj)}</span>
+        <span class="cm-when">${L.mm}/${L.dd} ${c.p ? c.p + '교시' : ''}</span></div>
+      <div class="cm-topic">${cmHi(c.topic)}</div>
+      <p class="cm-clean">${cmHi(c.clean)}</p>
+      <div class="cm-tile-foot"><span>${esc(l ? (l.title || '').slice(0, 26) : c.lec)}</span><span class="cm-more">자세히 →</span></div>
     </article>`;
   }
-  function commentsView() {
+  function cmDetail(c) {
+    const ty = CM_TYPES[c.type] || { label: c.type, color: '#6d28d9' };
+    const l = T[c.lec];
+    const L = dLabel(c.date);
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true" style="--c:${C[c.subj] || '#6366f1'};--t:${ty.color}">
+      <div class="sheet-hd"><div class="grab"></div><div class="sheet-title">
+        <div class="kicker">${esc(c.subj)} · ${L.full} ${c.p ? c.p + '교시' : ''}</div>
+        <h2>${esc(c.topic)}</h2>
+        <div class="sub"><span class="cm-type">${esc(ty.label)}</span>${l ? `<span class="muted">${esc(l.title)}</span>` : ''}</div>
+      </div><button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <div class="sheet-bd">
+        <div class="cm-d-clean">${esc(c.clean)}</div>
+        <div class="pl-card" style="margin-top:14px"><h4>왜 중요한가</h4><p style="margin:0;font-size:13.5px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
+        <details class="cm-raw"><summary>수업 전사 원문 보기</summary><blockquote>「${esc(c.quote)}」</blockquote></details>
+        <div class="row" style="margin-top:14px">
+          ${l ? `<button class="btn btn-pri btn-sm" data-lect="${esc(c.lec)}">이 수업 열기 →</button>` : ''}
+          <button class="btn btn-sm" data-copytext="${esc(c.clean)}">정제문 복사</button>
+        </div>
+      </div>
+      <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button><span class="small muted" style="margin-left:auto">${esc(c.id)}</span></div>
+    </div></div>`;
+  }
+  function cmListHTML() {
     const list = cmFiltered();
+    if (!list.length) return '<div class="empty">이 조건에 맞는 코멘트가 없습니다. 검색어나 필터를 지워 보세요.</div>';
+    return list.map(cmTile).join('');
+  }
+  function commentsView() {
     const total = CM.comments.length;
     const byType = {}; CM.comments.forEach(c => { byType[c.type] = (byType[c.type] || 0) + 1; });
     const bySubj = {}; CM.comments.forEach(c => { bySubj[c.subj] = (bySubj[c.subj] || 0) + 1; });
     const fc = CM.forecast || {};
-    const subjChip = (s, label) => `<button class="cm-chip${cmSubj.v === s ? ' on' : ''}" data-cm-subj="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${bySubj[s] || 0}</b>`}</button>`;
-    const typeChip = (s, label) => `<button class="cm-chip t${cmType.v === s ? ' on' : ''}" style="${s === '전체' ? '' : `--t:${(CM_TYPES[s] || {}).color || '#6d28d9'}`}" data-cm-type="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${byType[s] || 0}</b>`}</button>`;
+    const subjChip = (s, label) => `<button class="cm-chip${cmUI.subj === s ? ' on' : ''}" data-cm-subj="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${bySubj[s] || 0}</b>`}</button>`;
+    const typeChip = (s, label) => `<button class="cm-chip t${cmUI.type === s ? ' on' : ''}" style="${s === '전체' ? '' : `--t:${(CM_TYPES[s] || {}).color || '#6d28d9'}`}" data-cm-type="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${byType[s] || 0}</b>`}</button>`;
+    const lecOpts = [...new Set(CM.comments.map(c => c.lec))].map(id => T[id] ? `<option value="${esc(id)}"${cmUI.lec === id ? ' selected' : ''}>${esc(T[id].subject)} ${dLabel(T[id].date).mm}/${dLabel(T[id].date).dd} — ${esc((T[id].title || '').slice(0, 34))}</option>` : '').join('');
+    const f = CM_FONT[cmUI.font];
     return `${chrome('#/comments')}
-    <main class="wrap">
+    <main class="wrap cm-wrap">
       <section class="course-head">
         <span class="eyebrow">선생님 코멘트 · 출제 유추</span>
         <h1 class="course-title">선생님이 직접 말한 <em>시험 신호</em> ${total}건</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">${CM.comments.length ? '전 회차 전사본에서 “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”라고 말한 부분만 골라 그대로 인용했습니다. 인용을 누르면 그 수업으로 바로 들어갑니다.' : '코멘트 데이터가 없습니다.'}</p>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${total ? `전 회차 전사본 ${ALL_LEC.length}개(131만 자+)를 과목별로 끝까지 훑어, “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”·“과제”라고 말한 부분을 골랐습니다. 음성인식 오류와 말더듬은 문맥에 맞게 다듬어 <b>정제문</b>으로 앞세우고, 원문은 카드를 눌러 확인할 수 있습니다.` : '코멘트 데이터가 없습니다.'}</p>
         <div class="cal-stats">
           ${CM_ORDER.map(t => `<span><b>${byType[t] || 0}</b> ${esc((CM_TYPES[t] || {}).label || t)}</span>`).join('')}
           <span><b>${ORDER.filter(s => bySubj[s]).length}</b> 과목</span>
         </div>
       </section>
-      <section class="sec" style="padding-top:10px">
-        <div class="cm-filters">
+      <section class="sec" style="padding-top:8px">
+        <div class="cm-toolbar">
+          <div class="cm-search"><span class="cm-ico">⌕</span>
+            <input id="cmQ" type="search" value="${esc(cmUI.q)}" placeholder="검색 — 주제·문장·과목·날짜 (예: 별표, 127쪽, 히스타민)" aria-label="코멘트 검색">
+            <button class="cm-x" id="cmClear" aria-label="검색 지우기">✕</button></div>
           <div class="cm-f-row">${subjChip('전체', '전체 과목')}${ORDER.map(s => subjChip(s, SHORT[s] + ' ' + s)).join('')}</div>
           <div class="cm-f-row">${typeChip('전체', '전체 유형')}${CM_ORDER.map(t => typeChip(t, (CM_TYPES[t] || {}).label || t)).join('')}</div>
+          <div class="cm-f-row cm-f-last">
+            <select id="cmLec" aria-label="회차로 바로 가기"><option value="">회차 전체 (${new Set(CM.comments.map(c => c.lec)).size}개 수업)</option>${lecOpts}</select>
+            <div class="cm-seg" role="group" aria-label="열 수">${[1, 2, 3, 4].map(n => `<button data-cm-cols="${n}" class="${cmUI.cols === n ? 'on' : ''}">${n}열</button>`).join('')}</div>
+            <div class="cm-seg" role="group" aria-label="글꼴">${Object.entries(CM_FONT).map(([k, v]) => `<button data-cm-font="${k}" class="${cmUI.font === k ? 'on' : ''}" style="font-family:${v.css}">${v.label}</button>`).join('')}</div>
+            <div class="cm-seg" role="group" aria-label="글자 크기">${[[13, '작게'], [15, '보통'], [17, '크게']].map(([n, l]) => `<button data-cm-size="${n}" class="${cmUI.size === n ? 'on' : ''}">${l}</button>`).join('')}</div>
+          </div>
+          <div class="cm-count"><b id="cmCount">${cmFiltered().length}</b> / ${total}건 · 열 ${cmUI.cols} · ${f.label} ${cmUI.size}px<span class="cm-hint">카드를 누르면 원문과 해설이 열립니다</span></div>
         </div>
-        <div class="cm-list">${list.length ? list.map(cmCard).join('') : '<div class="empty">이 필터에 해당하는 코멘트가 없습니다.</div>'}</div>
+        <div class="cm-grid" id="cmGrid" style="--cols:${cmUI.cols};--fs:${cmUI.size}px;font-family:${f.css}">${cmListHTML()}</div>
       </section>
       ${Object.keys(fc).length ? `<section class="sec">
         <div class="sec-hd"><div><h2>이번 2차고사 AI 출제 유추</h2><p>위 코멘트와 회차별 AI 해설을 종합해 정리한 예상 포인트입니다. 확률은 코멘트의 직접성(출제 예고 &gt; 개념 강조)을 기준으로 매겼습니다.</p></div></div>
         <div class="grid g-2">
           ${ORDER.filter(s => fc[s]).map(s => {
-      const f = fc[s];
+      const f2 = fc[s];
       return `<article class="cm-fc" style="--c:${C[s]}">
             <div class="cm-fc-hd"><span class="dot-g" style="background:${G[s]}">${SHORT[s]}</span><div><b>${esc(s)}</b><span class="small muted">${esc((S[s] || {}).exam || '')}</span></div></div>
-            <p class="cm-sum">${esc(f.summary)}</p>
-            <div class="cm-kws">${(f.keywords || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
-            <div class="cm-qs">${(f.questions || []).map(q => `<div class="cm-q-row"><span class="cm-p" style="--p:${Math.round((q.p || 0) * 100)}">${Math.round((q.p || 0) * 100)}%</span><div><b>${esc(q.q)}</b><span class="small muted">${esc(q.why)}</span></div></div>`).join('')}</div>
+            <p class="cm-sum">${esc(f2.summary)}</p>
+            <div class="cm-kws">${(f2.keywords || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+            <div class="cm-qs">${(f2.questions || []).map(q => `<div class="cm-q-row"><span class="cm-p" style="--p:${Math.round((q.p || 0) * 100)}">${Math.round((q.p || 0) * 100)}%</span><div><b>${esc(q.q)}</b><span class="small muted">${esc(q.why)}</span></div></div>`).join('')}</div>
             <div class="cm-foot"><a class="btn btn-sm" href="#/course/${encodeURIComponent(s)}">${esc(s)} 강의실 →</a><a class="btn btn-sm" href="#/mock">모의고사</a></div>
           </article>`;
     }).join('')}
         </div>
       </section>` : ''}
+    </main>${footer()}`;
+  }
+  function cmRepaint() {
+    const g = $('#cmGrid'); if (!g) return;
+    const f = CM_FONT[cmUI.font];
+    g.style.setProperty('--cols', cmUI.cols);
+    g.style.setProperty('--fs', cmUI.size + 'px');
+    g.style.fontFamily = f.css;
+    g.innerHTML = cmListHTML();
+    const n = $('#cmCount'); if (n) n.textContent = cmFiltered().length;
+    $$('[data-cm-subj]').forEach(b => b.classList.toggle('on', b.getAttribute('data-cm-subj') === cmUI.subj));
+    $$('[data-cm-type]').forEach(b => b.classList.toggle('on', b.getAttribute('data-cm-type') === cmUI.type));
+    $$('[data-cm-cols]').forEach(b => b.classList.toggle('on', +b.getAttribute('data-cm-cols') === cmUI.cols));
+    $$('[data-cm-font]').forEach(b => b.classList.toggle('on', b.getAttribute('data-cm-font') === cmUI.font));
+    $$('[data-cm-size]').forEach(b => b.classList.toggle('on', +b.getAttribute('data-cm-size') === cmUI.size));
+    const cnt = $('.cm-count');
+    if (cnt) cnt.innerHTML = `<b id="cmCount">${cmFiltered().length}</b> / ${CM.comments.length}건 · 열 ${cmUI.cols} · ${f.label} ${cmUI.size}px<span class="cm-hint">카드를 누르면 원문과 해설이 열립니다</span>`;
+  }
+  function bindCm() {
+    const q = $('#cmQ');
+    if (q) {
+      q.value = cmUI.q;
+      q.addEventListener('input', () => { cmUI.q = q.value; cmRepaint(); });
+    }
+    const cl = $('#cmClear');
+    if (cl) cl.onclick = () => { cmUI.q = ''; if (q) q.value = ''; cmRepaint(); q && q.focus(); };
+    const sel = $('#cmLec');
+    if (sel) sel.onchange = () => { cmUI.lec = sel.value; cmRepaint(); };
+  }
+
+  /* ---------------------- 한별 피클 수확물 · 수행·과제 기록 ---------------------- */
+  function tasksView() {
+    const chat = HARV.chat || [], baze = HARV.baze || [];
+    const typeOf = (r) => (r.type || '').split('·')[0];
+    const bySubj = {}; chat.forEach(r => { bySubj[r.subject] = (bySubj[r.subject] || 0) + 1; });
+    const card = (r) => {
+      const c = r.content || {};
+      const lines = [];
+      const push = (k, v) => { if (!v) return; if (Array.isArray(v)) v.forEach(x => lines.push(typeof x === 'string' ? `<li>${esc(x)}</li>` : `<li>${esc(Object.values(x).join(' · '))}</li>`)); else if (typeof v === 'object') lines.push(`<li>${esc(Object.values(v).join(' · '))}</li>`); else lines.push(`<li><b>${esc(k)}</b> ${esc(v)}</li>`); };
+      Object.entries(c).forEach(([k, v]) => push(k, v));
+      return `<article class="cm-fc" style="--c:${C[r.subject] || '#6366f1'}">
+        <div class="cm-fc-hd"><span class="dot-g" style="background:${G[r.subject] || '#6d28d9'}">${SHORT[r.subject] || '기'}</span><div><b>${esc(r.topic || r.id)}</b><span class="small muted">${esc(r.subject)} · ${esc(r.date)} ${esc(r.time_kst || '')} · ${esc(r.type || '')}</span></div></div>
+        <p class="cm-sum">${esc(r.summary || '')}</p>
+        ${lines.length ? `<ul class="li" style="font-size:12.8px;line-height:1.65">${lines.slice(0, 8).join('')}</ul>` : ''}
+        ${(r.verbatim || []).length ? `<details class="cm-raw" style="margin-top:8px"><summary>대화 원문</summary><blockquote>「${esc(r.verbatim[0])}」</blockquote></details>` : ''}
+      </article>`;
+    };
+    return `${chrome('#/tasks')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">수행평가 · 과제 · 기록</span>
+        <h1 class="course-title">앱에 없던 <em>공부 기록</em> ${chat.length + baze.length}건</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">한별 피클이 채팅 기록과 BAZE 회의록을 전수 검사해 찾아낸 2차고사 자료입니다. 앱의 전사본·해설·모의고사와 문구를 대조해 <b>겹치지 않는 것만</b> 담았습니다. 급우·교사 실명은 ○○ 처리.</p>
+        <div class="cal-stats"><span><b>${chat.length}</b> 채팅 수확</span><span><b>${baze.length}</b> BAZE 신규</span><span><b>${Object.keys(bySubj).length}</b> 과목</span></div></section>
+      <section class="sec" style="padding-top:8px">
+        <div class="sec-hd"><div><h2>채팅에서 나온 공부 기록</h2><p>수행평가 과제 조건·실험 계산·오답노트·구술 피드백 — 대화에서만 만들어져 앱에 없던 것.</p></div></div>
+        <div class="grid g-2">${chat.map(card).join('')}</div>
+      </section>
+      <section class="sec">
+        <div class="sec-hd"><div><h2>BAZE 회의록에서 새로 찾은 수업</h2><p>전사본은 <a href="#/archive">아카이브</a>와 각 과목 강의실에 ‘추가 회차’로 들어가 있습니다.</p></div></div>
+        <div class="grid g-2">${baze.map(b => `<article class="cm-fc" style="--c:${C[b.subject] || '#6366f1'}">
+          <div class="cm-fc-hd"><span class="dot-g" style="background:${G[b.subject] || '#6d28d9'}">${SHORT[b.subject] || '기'}</span><div><b>${esc(b.title)}</b><span class="small muted">${esc(b.subject)} · ${esc(b.date)} · ${nf(b.chars)}자</span></div></div>
+          <p class="cm-sum">${esc(b.summary)}</p>
+          <div class="cm-foot"><button class="btn btn-sm" data-lect="${esc(b.id)}">이 수업 열기 →</button>${b.url ? `<a class="btn btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">BAZE 원문 ↗</a>` : ''}</div>
+        </article>`).join('')}</div>
+      </section>
+    </main>${footer()}`;
+  }
+
+  /* --------------------------- 회차별 학습앱 100개 --------------------------- */
+  function appsIndexView() {
+    const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
+    return `${chrome('#/apps')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">회차별 내장 학습앱</span>
+        <h1 class="course-title">수업 ${SAPPS.length}개 = 학습앱 <em>${SAPPS.length}개</em></h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">회차 하나에 앱 하나(1:1)입니다. 앱은 그 수업의 전사본과 AI 해설만으로 만듭니다 — 핵심 카드 회전, 빈칸 입력, 원문 대조(O/X), 문장 재조립, 그리고 그 회차의 선생님 코멘트.</p></section>
+      ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
+        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}개 회차 · 앱 ${bySubj[s].length}개</p></div></div>
+        <div class="grid g-3">${bySubj[s].map(a => {
+      const l = T[a.lectid] || {};
+      const L = dLabel(a.date);
+      return `<button class="tool" data-lect-app="${esc(a.lectid)}"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc((l.title || a.name).slice(0, 34))}</b><span>${L.mm}/${L.dd} ${a.period ? a.period + '교시' : '교시 미상'} · ${a.kb}KB</span></button>`;
+    }).join('')}</div>
+      </section>`).join('')}
     </main>${footer()}`;
   }
 
@@ -916,6 +1100,10 @@
         <p class="lead muted" style="margin-top:10px;font-size:14px">모두 새 디자인으로 다시 만들었습니다. 진도와 북마크는 이 브라우저에 저장됩니다.</p></section>
       <section class="sec" style="padding-top:14px"><div class="grid g-3">
         ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+      </div></section>
+      <section class="sec"><div class="grid g-2">
+        <a class="tool" href="#/apps" style="text-decoration:none"><span class="ti">▣</span><b>회차별 내장 학습앱 ${SAPPS.length}개</b><span>수업 1개 = 앱 1개 · 카드·빈칸·대조·재조립</span></a>
+        <a class="tool" href="#/tasks" style="text-decoration:none"><span class="ti">✎</span><b>수행·과제 기록 ${(HARV.chat || []).length + (HARV.baze || []).length}건</b><span>채팅·BAZE에서 찾은 과제 조건과 실험 계산</span></a>
       </div></section>
     </main>${footer()}`;
   }
@@ -1184,11 +1372,17 @@
   }
 
   /* ---------------------------------- sheet control ---------------------------------- */
-  // 내장 학습앱: 폼 submit·상위 프레임 이동으로 앱이 처음 화면으로 되돌아가는 것을 막는다.
+  // 내장 학습앱: 폼 submit·상위 프레임 이동으로 앱이 처음 화면으로 되돌아가는 것을 막고,
+  // 앱 안의 `#앵커` 클릭이 상위 해시 라우터를 건드리지 않게 앱 안에서만 스크롤시킨다(한별 요청 1).
   const APP_GUARD = '<script>(function(){try{'
     + 'document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);'
-    + 'document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;'
-    + 'if(a&&/^#/.test(a.getAttribute("href")||"")){/* 같은 문서 안 이동은 그대로 */}},false);'
+    + 'document.addEventListener("click",function(e){'
+    + 'var a=e.target&&e.target.closest?e.target.closest("a[href^=\'#\']"):null;if(!a)return;'
+    + 'e.preventDefault();e.stopPropagation();'
+    + 'var id=(a.getAttribute("href")||"").slice(1);if(!id)return;'
+    + 'var el=document.getElementById(id)||document.getElementsByName(id)[0];'
+    + 'if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"});'
+    + '},true);'
     + '}catch(err){}})();<\/script>';
   function appFrame(html, title) {
     let h = String(html || '');
@@ -1196,6 +1390,22 @@
     else h = APP_GUARD + h;
     return `<iframe title="${esc(title || '학습앱')}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="${esc(h)}"></iframe>`;
   }
+  // 학습앱 전체 화면(한별 요청 3) — iframe만 화면에 채운다. 브라우저 전체화면이 막히면 CSS로 대체한다.
+  function appFullscreen() {
+    const host = $('#appHost');
+    const f = host && host.querySelector('iframe');
+    if (!host || !f) return;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    const fallback = () => { host.classList.toggle('app-fx'); document.body.classList.toggle('lock', host.classList.contains('app-fx') || !!state.sheet); };
+    try {
+      const p = f.requestFullscreen ? f.requestFullscreen() : null;
+      if (p && p.catch) p.catch(fallback); else if (!p) fallback();
+    } catch (e) { fallback(); }
+  }
+  document.addEventListener('fullscreenchange', () => {
+    const host = $('#appHost'); if (!host) return;
+    host.classList.toggle('app-fx', !!document.fullscreenElement);
+  });
   function openSheet(html) {
     closeSheet();
     const host = document.createElement('div');
@@ -1498,7 +1708,9 @@
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
     else if (h === '#/mock') app.innerHTML = mockView();
     else if (h === '#/cheat') app.innerHTML = cheatView();
-    else if (h === '#/comments') app.innerHTML = commentsView();
+    else if (h === '#/comments') { app.innerHTML = commentsView(); bindCm(); }
+    else if (h === '#/tasks') app.innerHTML = tasksView();
+    else if (h === '#/apps') app.innerHTML = appsIndexView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -1531,14 +1743,15 @@
   }
 
   // 강의 열기/닫기 — history에 한 칸을 쌓아 '뒤로'가 목록으로 돌아가고, 닫으면 원래 스크롤로 복귀한다.
-  function openLecture(id) {
+  function openLecture(id, tab) {
     if (!T[id]) return;
     const h = location.hash || '';
     if (!h.startsWith('#/lecture/')) { state.base = h || '#/'; state.baseY = window.scrollY; }
     state.restore = { hash: state.base || '#/', y: state.baseY || 0 };
-    state.tab = 'sum';
+    state.tab = tab || 'sum';
     openSheet(playerSheet(id));
-    try { history.pushState({ lec: id }, '', '#/lecture/' + id); state.pushed = true; } catch (e) { }
+    try { history.pushState({ lec: id }, '', '#/lecture/' + id + (tab && tab !== 'sum' ? '/' + tab : '')); state.pushed = true; } catch (e) { }
+    requestAnimationFrame(() => { const on = $('.tab.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' }); });
   }
 
   function closeLecture() {
@@ -1558,9 +1771,24 @@
     const t = e.target;
     const closest = (sel) => t.closest(sel);
 
+    const skSum = closest('.skindd > summary');
+    if (skSum) { e.preventDefault(); const d = skSum.parentElement; d.open = !d.open; return; }
+    const sk = closest('[data-set-skin]');
+    if (sk) {
+      const k = sk.getAttribute('data-set-skin');
+      if (SKINS[k]) {
+        state.skin = k;
+        store.set('skin', k);
+        document.documentElement.setAttribute('data-skin', k);
+        const d = sk.closest('details'); if (d) d.open = false;
+        route();
+      }
+      return;
+    }
     if (closest('[data-act="theme"]')) {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.setAttribute('data-skin', state.skin);
       store.set('theme', state.theme);
       route(); return;
     }
@@ -1589,9 +1817,25 @@
     const cSub = closest('[data-cheat-subj]');
     if (cSub) { cheat.subj = cSub.getAttribute('data-cheat-subj'); route(); return; }
     const cmSub = closest('[data-cm-subj]');
-    if (cmSub) { cmSubj.v = cmSub.getAttribute('data-cm-subj'); route(); return; }
+    if (cmSub) { cmUI.subj = cmSub.getAttribute('data-cm-subj'); cmUI.lec = ''; const s = $('#cmLec'); if (s) s.value = ''; cmRepaint(); return; }
     const cmTy = closest('[data-cm-type]');
-    if (cmTy) { cmType.v = cmTy.getAttribute('data-cm-type'); route(); return; }
+    if (cmTy) { cmUI.type = cmTy.getAttribute('data-cm-type'); cmRepaint(); return; }
+    const cmCols = closest('[data-cm-cols]');
+    if (cmCols) { cmUI.cols = +cmCols.getAttribute('data-cm-cols'); cmSave(); cmRepaint(); return; }
+    const cmFont = closest('[data-cm-font]');
+    if (cmFont) { cmUI.font = cmFont.getAttribute('data-cm-font'); cmSave(); cmRepaint(); return; }
+    const cmSize = closest('[data-cm-size]');
+    if (cmSize) { cmUI.size = +cmSize.getAttribute('data-cm-size'); cmSave(); cmRepaint(); return; }
+    const cmCard = closest('[data-cm-card]');
+    if (cmCard) {
+      const c = CM.comments.find(x => x.id === cmCard.getAttribute('data-cm-card'));
+      if (c) openSheet(cmDetail(c));
+      return;
+    }
+    const appFull = closest('[data-app-full]');
+    if (appFull) { appFullscreen(); return; }
+    const lectApp = closest('[data-lect-app]');
+    if (lectApp) { openLecture(lectApp.getAttribute('data-lect-app'), 'app'); return; }
     const cTim = closest('[data-cheat-timer]');
     if (cTim) {
       if (cTim.getAttribute('data-cheat-timer') === 'start') cheatStart();
@@ -1680,6 +1924,15 @@
       const a = RAW.apps.find(x => x.id === aid); const host = $('#appHost');
       if (a && host) host.innerHTML = appFrame(a.html, a.name);
       $$('[data-app]').forEach(b => b.classList.toggle('btn-pri', b === appBtn));
+      return;
+    }
+    const copyText = closest('[data-copytext]');
+    if (copyText) {
+      const txt = copyText.getAttribute('data-copytext') || '';
+      const done = () => { const t = copyText.textContent; copyText.textContent = '복사됨 ✓'; setTimeout(() => { copyText.textContent = t; }, 1400); };
+      const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback);
+      else fallback();
       return;
     }
     if (closest('[data-copyurl]')) {
@@ -1825,6 +2078,7 @@
 
   /* ---------------------------------- boot ---------------------------------- */
   document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.setAttribute('data-skin', state.skin);
   document.addEventListener('DOMContentLoaded', () => {
     // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
     route();
