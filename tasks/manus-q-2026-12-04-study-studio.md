@@ -3,7 +3,8 @@
 - 작성자: `manus-q`
 - 관련 이슈: #13
 - 브랜치: `ai/manus-q/2026-12-04-study-studio`
-- 상태: 앱 구현·검증 완료; PR 제출 대상
+- PR: https://github.com/junyoung3723/12-1-ai-/pull/42 (open; 이슈 #13은 열린 상태)
+- 상태: 앱 구현·검증 완료; PR #42 검토 대기
 
 ## 결과
 
