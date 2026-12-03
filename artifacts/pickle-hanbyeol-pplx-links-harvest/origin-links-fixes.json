@@ -1,0 +1,545 @@
+{
+ "meta": {
+  "title": "원본 링크 보정 — 확정 추가 4건 · 오연결 제거 · 중복 회차/중복 링크 정리",
+  "author": "pickle-hanbyeol",
+  "generated": "2026-12-04 (KST)",
+  "base": {
+   "repo": "junyoung3723/12-1-ai-",
+   "commit": "da751ae2a45011e15753aae58feb18d7251f8718",
+   "data_path": "artifacts/pickle-letsgo-exam2-v6-src/data/{origins,raw}.json",
+   "origins_sessions": 99,
+   "transcripts": 97,
+   "status_counts": {
+    "linked": 14,
+    "partial": 60,
+    "missing": 25
+   },
+   "rounds_without_any_link": 25
+  },
+  "sources": [
+   "exports/folio-2026-taein-edition.html 내 RAW/SESS/COURSES/BASE 데이터",
+   "work/12-1-ai-folio-ref/artifacts/pickle-letsgo-exam2-v6-src/data/{raw,origins,courses,ai_notes}.json (main, shallow clone 2026-12-04 01:25)",
+   "reports/study-records-1019-1201.json (185레코드, source_ref 포함)",
+   "reports/perplexity-A-all-sessions-2025-09-to-2026-11.csv (4,970세션 메타)",
+   "reports/perplexity-2026-08-to-11-inventory.csv (1,177세션, 2026-08-01~11-25)",
+   "work/perplexity-export/A/conversations-20261125_153822-1ae9d37f.json (4,970세션 본문)",
+   "work/perplexity-export/J/conversations-20261125_140316-3324b97c.json",
+   "work/12-1-ai-/artifacts/exam2-sessions/*.{html} 78개(세션별 HTML, 원문 출처 표기)",
+   "Gmail ○○ — [DB/…] 적재 메일(전사본 메타데이터)",
+   "memory/topics/school-and-study/docs/taein-timetable-2026-2.md (2-2·2-1 시간표)"
+  ],
+  "method": "앱(FOLIO) 76회차 전수 × main raw/origins 대조 → 날짜·교시·과목 후보 세션과 전사 본문 문자열 대조로 확정. 이번 PR에서 main 최신 commit 기준으로 상태를 다시 확인했다(아래 current_status/current_perplexity).",
+  "limits": [
+   "퍼플렉시티 세션 페이지는 익명 접속이 Cloudflare 403이라 링크 생존 여부(404/리다이렉트)를 확인하지 못했다.",
+   "8645e8ac·12b2c7a0은 계정 export(4,970건)에 없어 본문을 확인하지 못했다.",
+   "BAZE 회의록 본문(스크립트)은 로컬에 없어 72b62d0f의 실제 수업 날짜·교시를 확정하지 못했다.",
+   "11/30~12/02 회차는 12/02 이후 퍼플렉시티 라이브/export가 이 작업 범위에 없어 새 링크를 찾지 못했다(별도 수집 작업에서 확인 필요)."
+  ],
+  "how_to_apply": [
+   "confirmed_additions는 근거가 확정된 4건이다. origins.json의 해당 회차 perplexity/baze 배열에 그대로 추가한다.",
+   "같은 세션이 이미 다른 회차에 붙어 있는 경우(shared_with) 회차를 합치거나 라벨에 \"공유\"를 적는다. 앱은 한 세션을 두 회차에 붙여도 동작하지만, \"원본 링크 보유\" 통계가 부풀 수 있다.",
+   "removals·duplicate_link_entries는 지우기 전에 raw/ai_notes에서 그 회차가 다른 근거를 갖는지 확인한다(규칙 5: 남의 파일 삭제 금지 → 되돌리는 커밋/정정 코멘트로 남긴다).",
+   "deferred_candidates는 자동 반영하지 말고 총괄 판단으로 남긴다."
+  ],
+  "current_no_link_rounds": [
+   "tapp1110b",
+   "tapp1112",
+   "tapp1113a",
+   "tapp1113b",
+   "h20261123p1phys",
+   "tr1106p3",
+   "tr1109p1",
+   "tr1109p5",
+   "tr1111p2",
+   "tr1111p3",
+   "tr1113p0",
+   "tr1118p4",
+   "tr1124p3",
+   "m1106p4eng",
+   "m1123p5phys",
+   "m1123p9calc",
+   "m1130p1phys",
+   "m1130p4phys",
+   "m1130p7kor",
+   "m1201p3calc1",
+   "m1202p2bio",
+   "law1116p3",
+   "law1124p2",
+   "m1124p1calc",
+   "m1124p2pol"
+  ],
+  "shared_session_rounds": {
+   "eddb3d98-d244-4e4e-a093-50188c1e94d5": [
+    "h20261126p5bio",
+    "t1126p5"
+   ],
+   "34365c1a-b153-41e1-8da7-3918f8d0c32c": [
+    "h20261021p1eng",
+    "h20261021p1phys"
+   ],
+   "cb73ddc6-8046-4457-bb5a-2cdaf0e9f32f": [
+    "h20261022p1pol",
+    "law1022p1"
+   ]
+  }
+ },
+ "confirmed_additions": [
+  {
+   "action": "add",
+   "round": {
+    "transcriptId": "tr1124p3",
+    "date": "2026-11-24",
+    "period": "3",
+    "subject": "독서와작문",
+    "title": "11/24 3교시 독서와 작문 — 주제 통합적 읽기(빌 게이츠·인류세·DMZ 르포) (원음 전사)",
+    "chars": 24921,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/session/424ade05-5ae7-4f95-99e0-0873003d521f",
+   "label": "퍼플렉시티 세션(공유 — 11/24 정치·법과사회·독서 3교시)",
+   "confidence": "high",
+   "shared_with": [
+    "t1124p2",
+    "law1124p2"
+   ],
+   "evidence": "세션 질의 8,219자 안에 11/24 3교시 독서 수업의 학습목표·교과서 39쪽·\"주제 통합적 읽기 6단계\" 구간이 그대로 들어 있다(문자열 위치 6,901자 지점부터). 회차 본문(기기 녹음 24,921자)은 같은 수업의 후반부(빌 게이츠·인류세·DMZ 르포)라 세션에는 없는 대목이 있다 → 링크는 \"같은 수업 세션\" 근거이고 본문 전체를 대체하지 않는다.",
+   "caveat": "회차를 그대로 두고 링크만 추가할지, t1124p2와 한 회차로 합칠지는 총괄 판단. 합치면 \"원본 링크 보유\" 통계에서 1회차가 줄어든다."
+  },
+  {
+   "action": "add",
+   "round": {
+    "transcriptId": "law1124p2",
+    "date": "2026-11-24",
+    "period": "2",
+    "subject": "법과사회",
+    "title": "11/24 2교시 법과사회 — 청소년 근로 보호(근로기준법)",
+    "chars": 7318,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/session/424ade05-5ae7-4f95-99e0-0873003d521f",
+   "label": "퍼플렉시티 세션(공유 — 11/24 정치와 같은 녹음)",
+   "confidence": "high",
+   "shared_with": [
+    "t1124p2"
+   ],
+   "evidence": "같은 8,219자 질의 1,059자 지점에 \"근로기준법·연소자 고용\" 구간이 있고, 회차 본문(7,318자)의 근로기준법 1회·연소 5회가 모두 세션 안에 있다. raw.json의 law1124p2 본문은 t1124p2 본문에 포함된다.",
+   "caveat": "정치·법과사회가 한 녹음에서 분리된 회차라 세션을 공유한다. 라벨에 공유 표기를 권한다."
+  },
+  {
+   "action": "add",
+   "round": {
+    "transcriptId": "law1116p3",
+    "date": "2026-11-16",
+    "period": "3",
+    "subject": "법과사회",
+    "title": "11/16 3교시 법과사회 — 범죄 성립 3단계와 형사절차",
+    "chars": 9135,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/session/4487b1c5-3486-47ab-a230-7024c2a038cf",
+   "label": "퍼플렉시티 세션(공유 — 11/16 3교시 정치 전사)",
+   "confidence": "high",
+   "shared_with": [
+    "t1116p3"
+   ],
+   "evidence": "law1116p3 본문 9,135자를 20조각으로 나눠 t1116p3 본문(21,763자)과 대조한 결과 20/20이 그대로 존재 — 같은 DOCX 전사에서 법과사회 구간만 분리한 회차다. t1116p3에는 이미 같은 세션이 붙어 있다.",
+   "caveat": "BAZE 9d00ac92(3교시 정치 정리)·d8f966ac(보강 정치)도 같은 수업이다. BAZE까지 붙이면 한 회의록이 두 회차에 걸린다.",
+   "optional_baze": [
+    {
+     "url": "https://app.baze.co/dashboard/project/27728/56949/9d00ac92-5892-4167-9048-dc0f13da2562",
+     "label": "베이즈 세션(공유)",
+     "confidence": "medium"
+    }
+   ]
+  },
+  {
+   "action": "merge",
+   "round": {
+    "transcriptId": "tapp1113b",
+    "date": "2026-11-13",
+    "period": 4,
+    "subject": "영어Ⅱ",
+    "title": "11/13 4교시 영어Ⅱ — 소리에서 철자로 (앱 본문 전재)",
+    "chars": 4000,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d",
+   "label": "퍼플렉시티 원본(11/13 4교시 영어)",
+   "confidence": "high",
+   "shared_with": [
+    "h20261113p2eng"
+   ],
+   "evidence": "tapp1113b는 기존 학습앱 HTML 전재(4,000자)로 원본이 없다. 같은 11/13 영어 수업이 h20261113p2eng(3,441자, d45fe3a9 연결)와 두 회차로 나뉘어 있고, tapp1113b 본문에만 \"take A into consideration\"·52개 어휘 반복이 남아 있다. 시간표상 11/13(금) 2-2는 2교시 음악·4교시 영어라 \"2교시 영어\" 라벨이 틀렸고, 두 회차는 4교시 한 수업이다.",
+   "caveat": "세션을 tapp1113b에 또 붙이지 말고 회차를 하나로 합친 뒤 교시를 4교시로 고친다(한 세션이 두 회차에 중복 연결되는 것을 막는다)."
+  }
+ ],
+ "removals": [
+  {
+   "action": "remove",
+   "round": {
+    "transcriptId": "h20261021p1phys",
+    "date": "2026-10-21",
+    "period": 1,
+    "subject": "물리학Ⅰ",
+    "title": "10/19 1교시 물리 기록 정리",
+    "chars": 2324,
+    "current_status": "partial",
+    "current_perplexity": [
+     "https://www.perplexity.ai/search/3d732441-d6ef-4816-9e4e-d9f308696a34",
+     "https://www.perplexity.ai/session/34365c1a-b153-41e1-8da7-3918f8d0c32c"
+    ],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/session/34365c1a-b153-41e1-8da7-3918f8d0c32c",
+   "confidence": "high",
+   "why": "이 세션의 답변은 10/21 1교시 영어 수업 정리(상관접속사·병렬구조)이고, 같은 세션이 h20261021p1eng에 정상 연결돼 있다. 물리 회차에 남아 있는 것은 오연결이다.",
+   "also_check": {
+    "url": "https://www.perplexity.ai/search/3d732441-d6ef-4816-9e4e-d9f308696a34",
+    "issue": "제목이 \"10/19 1교시 물리\"이고 답변은 환경 독후감 영상 프롬프트다. ai_notes.json이 이미 이 회차를 \"물리가 아니라 환경 독서 에세이 — 귀속 확인\" 으로 표시해 두었다. 회차 자체를 어디로 귀속할지(10/19 국어? 10/21?) 총괄 판단이 필요하다."
+   }
+  }
+ ],
+ "duplicate_link_entries": {
+  "issue": "같은 세션을 /search/와 /session/ 두 줄로 등록해 링크가 2개처럼 보이는 회차",
+  "after_removal": "UUID 기준 1개만 남긴다(저장소 schema 표기와 맞춰 /session/<uuid> 유지).",
+  "items": [
+   {
+    "transcriptId": "h20261028p2bio",
+    "subject": "생명과학",
+    "date": "2026-10-28",
+    "period": 2,
+    "uuid": [
+     "b2c9bc40-515a-44d4-a3d6-7d31466e6cf5"
+    ],
+    "urls_to_keep": [
+     "https://www.perplexity.ai/session/b2c9bc40-515a-44d4-a3d6-7d31466e6cf5"
+    ],
+    "urls_to_drop": [
+     "https://www.perplexity.ai/search/b2c9bc40-515a-44d4-a3d6-7d31466e6cf5"
+    ],
+    "verified_in_main": true
+   },
+   {
+    "transcriptId": "h20261028p3eng",
+    "subject": "영어Ⅱ",
+    "date": "2026-10-28",
+    "period": 3,
+    "uuid": [
+     "acff300b-906b-41f8-8d28-f2e5d57257de"
+    ],
+    "urls_to_keep": [
+     "https://www.perplexity.ai/session/acff300b-906b-41f8-8d28-f2e5d57257de"
+    ],
+    "urls_to_drop": [
+     "https://www.perplexity.ai/search/acff300b-906b-41f8-8d28-f2e5d57257de"
+    ],
+    "verified_in_main": true
+   },
+   {
+    "transcriptId": "h20261109p2phys",
+    "subject": "물리학Ⅰ",
+    "date": "2026-11-09",
+    "period": 2,
+    "uuid": [
+     "91237ba9-35c4-4705-b64a-ed1dce120216"
+    ],
+    "urls_to_keep": [
+     "https://www.perplexity.ai/session/91237ba9-35c4-4705-b64a-ed1dce120216"
+    ],
+    "urls_to_drop": [
+     "https://www.perplexity.ai/search/91237ba9-35c4-4705-b64a-ed1dce120216"
+    ],
+    "verified_in_main": true
+   },
+   {
+    "transcriptId": "h20261109p3pol",
+    "subject": "정치",
+    "date": "2026-11-09",
+    "period": 3,
+    "uuid": [
+     "eda4b22f-a8b9-49c5-8c78-6dcfbd765f8f"
+    ],
+    "urls_to_keep": [
+     "https://www.perplexity.ai/session/eda4b22f-a8b9-49c5-8c78-6dcfbd765f8f"
+    ],
+    "urls_to_drop": [
+     "https://www.perplexity.ai/search/eda4b22f-a8b9-49c5-8c78-6dcfbd765f8f"
+    ],
+    "verified_in_main": true
+   },
+   {
+    "transcriptId": "h20261112p7calc",
+    "subject": "미적분Ⅰ",
+    "date": "2026-11-12",
+    "period": 7,
+    "uuid": [
+     "9453160d-be1e-432e-986a-a5803fcf3c28"
+    ],
+    "urls_to_keep": [
+     "https://www.perplexity.ai/session/9453160d-be1e-432e-986a-a5803fcf3c28"
+    ],
+    "urls_to_drop": [
+     "https://www.perplexity.ai/search/9453160d-be1e-432e-986a-a5803fcf3c28"
+    ],
+    "verified_in_main": true
+   }
+  ]
+ },
+ "duplicate_rounds": {
+  "issue": "같은 수업이 두 회차로 등록되어 회차 수·링크 보유 통계를 부풀리는 쌍",
+  "confirmed": [
+   {
+    "a": {
+     "transcriptId": "t1117p4",
+     "date": "2026-11-17",
+     "period": 4,
+     "subject": "영어Ⅱ",
+     "title": "11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ②",
+     "chars": 23479,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/session/442659ed-5f7c-41cb-bbd6-389193f99a1e"
+     ],
+     "current_baze": []
+    },
+    "b": {
+     "transcriptId": "h20261117p4kor",
+     "date": "2026-11-17",
+     "period": 4,
+     "subject": "독서와작문",
+     "title": "11/17 4교시 국어 + 옆반 영어 — 로봇의 도덕적 지위 ②",
+     "chars": 23479,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/search/5a8c6199-d101-43ae-8d2d-962c6cc0b4f1"
+     ],
+     "current_baze": []
+    },
+    "body_identical": true,
+    "why": "본문 23,479자가 같은데 링크가 다름(442659ed vs 5a8c6199). 5a8c6199는 11/25 이후 라이브에서 삭제된 세션이다."
+   },
+   {
+    "a": {
+     "transcriptId": "t1126p5",
+     "date": "2026-11-26",
+     "period": "6",
+     "subject": "생명과학",
+     "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생",
+     "chars": 14028,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/session/eddb3d98-d244-4e4e-a093-50188c1e94d5"
+     ],
+     "current_baze": []
+    },
+    "b": {
+     "transcriptId": "h20261126p5bio",
+     "date": "2026-11-26",
+     "period": "6",
+     "subject": "생명과학",
+     "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생",
+     "chars": 14028,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/session/eddb3d98-d244-4e4e-a093-50188c1e94d5"
+     ],
+     "current_baze": []
+    },
+    "body_identical": true,
+    "why": "제목·본문(14,028자)·링크(eddb3d98)까지 같은 완전 중복."
+   }
+  ],
+  "suspected": [
+   {
+    "a": {
+     "transcriptId": "tapp1113b",
+     "date": "2026-11-13",
+     "period": 4,
+     "subject": "영어Ⅱ",
+     "title": "11/13 4교시 영어Ⅱ — 소리에서 철자로 (앱 본문 전재)",
+     "chars": 4000,
+     "current_status": "missing",
+     "current_perplexity": [],
+     "current_baze": []
+    },
+    "b": {
+     "transcriptId": "h20261113p2eng",
+     "date": "2026-11-13",
+     "period": 2,
+     "subject": "영어Ⅱ",
+     "title": "영어Ⅱ 발음·문장 반복",
+     "chars": 3441,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/search/d45fe3a9-90a4-4d0b-bc93-47bef294bf0d"
+     ],
+     "current_baze": []
+    },
+    "body_identical": false,
+    "why": "같은 11/13 영어 수업(4교시) — tapp1113b는 학습앱 HTML 전재. 통합 시 교시를 4교시로 정정."
+   },
+   {
+    "a": {
+     "transcriptId": "tr1118p4",
+     "date": "2026-11-18",
+     "period": "4",
+     "subject": "독서와작문",
+     "title": "11/18 4교시(옆반 1반) 독서와 작문 — 「카메라와 워커」·「눈길」 · 옆반(1반)",
+     "chars": 159,
+     "current_status": "missing",
+     "current_perplexity": [],
+     "current_baze": []
+    },
+    "b": {
+     "transcriptId": "h20261118kor",
+     "date": "2026-11-18",
+     "period": 0,
+     "subject": "독서와작문",
+     "title": "「카메라와 워커」 수업",
+     "chars": 9770,
+     "current_status": "partial",
+     "current_perplexity": [
+      "https://www.perplexity.ai/search/20df6e47-381d-45df-a9eb-3c52c4ee3183"
+     ],
+     "current_baze": []
+    },
+    "body_identical": false,
+    "why": "같은 11/18 「카메라와 워커」 수업. tr1118p4는 159자 요약뿐. 단 「카메라와 워커」는 시험범위 제외 상태를 유지한다."
+   }
+  ]
+ },
+ "deferred_candidates": [
+  {
+   "round": {
+    "transcriptId": "tr1106p3",
+    "date": "2026-11-06",
+    "period": "3",
+    "subject": "독서와작문",
+    "title": "11/06 3교시 독서와작문 — 「악의 평범성」 아이히만·아렌트 원음 전사",
+    "chars": 18049,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "baze",
+   "url": "https://app.baze.co/dashboard/meeting-notes/72b62d0f-347a-48c8-b400-66d01dab7471",
+   "confidence": "low-medium",
+   "evidence": "BAZE 회의록 주제 “「악의 평범성」과 아이히만 재판의 쟁점 이해”가 악의 평범성 회차(11/04·11/06·11/13 3교시) 중 하나와 일치. 날짜 확정 안 됨.",
+   "why_deferred": "BAZE 72b62d0f가 「악의 평범성」 회의록이지만 11/04·11/06·11/13 세 후보 중 날짜 확정 불가 — 한 회의록을 두 회차에 붙이지 않는다."
+  },
+  {
+   "round": {
+    "transcriptId": "tr1118p4",
+    "date": "2026-11-18",
+    "period": "4",
+    "subject": "독서와작문",
+    "title": "11/18 4교시(옆반 1반) 독서와 작문 — 「카메라와 워커」·「눈길」 · 옆반(1반)",
+    "chars": 159,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/search/20df6e47-381d-45df-a9eb-3c52c4ee3183",
+   "confidence": "medium",
+   "evidence": "11/18 같은 날 「카메라와 워커」·「눈길」 수업. h20261118kor 본문 = 20df6e47 첫 질의.",
+   "why_deferred": "20df6e47은 11/18 08:50 업로드라 4교시 수업과 시각이 충돌. 게다가 4교시 라벨 자체가 시간표(2-1 수 3교시 독서)와 어긋난다."
+  },
+  {
+   "round": {
+    "transcriptId": "tr1113p0",
+    "date": "2026-11-13",
+    "period": "0",
+    "subject": "정치",
+    "title": "11/13 정치 보충 — 대통령제와 2원집정부제 · 보충 · 교시 미확인",
+    "chars": 159,
+    "current_status": "missing",
+    "current_perplexity": [],
+    "current_baze": []
+   },
+   "kind": "perplexity",
+   "url": "https://www.perplexity.ai/search/8645e8ac-af90-4866-9b5c-1c30d1714748",
+   "confidence": "low-medium",
+   "evidence": "11/13 유일한 비영어 장문 수업 전사. “대통령제 전시회” 연장선.",
+   "why_deferred": "8645e8ac은 계정 export(4,970·4,695건)에 없어 본문 미확인. 11/10 1교시 정치(f3b69fa2)와 첫 문장이 같아 중복 업로드 가능성."
+  }
+ ],
+ "other_issues": [
+  {
+   "code": "stale_app",
+   "severity": "high",
+   "title": "앱이 GitHub 최신 main보다 22회차 뒤처져 있음 (76 vs 96강의/98세션)",
+   "detail": "exports/folio-2026-taein-edition.html(2026-12-03 02:38 빌드)는 6과목 76회차다. main의 data/raw.json은 96개 전사 + 세션만 있는 2건(m1123p9calc·m1201p3calc1) = 98세션이고 법과사회가 들어간 7과목 체제다. 앱을 이 데이터로 다시 빌드하지 않으면, 사용자가 보는 화면에는 법과사회 4회차를 포함한 22회차가 아예 없다.",
+   "action": "새 빌드에 main raw.json·origins.json(2026-12-04 갱신)을 그대로 넣고, 이 보고서의 링크 보정을 함께 반영."
+  },
+  {
+   "code": "duplicate_rounds",
+   "severity": "high",
+   "title": "같은 수업이 두 회차로 등록된 중복 2쌍(+의심 2쌍)",
+   "detail": "① t1117p4 = h20261117p4kor (본문 200자가 동일, 링크는 442659ed vs 5a8c6199로 다름) ② h20261126p5bio = t1126p5 (제목·본문·링크 eddb3d98 모두 동일) ③ 의심: tapp1113b ≈ h20261113p2eng(같은 영어 수업) ④ 의심: tr1118p4 ≈ h20261118kor(같은 카메라와 워커 수업).",
+   "action": "회차 수를 세거나 “원본 링크 보유” 통계를 낼 때 중복이 부풀린다. 통합 후 교시·과목을 시간표에 맞춰 정정."
+  },
+  {
+   "code": "duplicate_link_entries",
+   "severity": "medium",
+   "title": "같은 세션을 /search/와 /session/ 두 줄로 중복 등록한 회차 5건",
+   "detail": "h20261028p2bio, h20261028p3eng, h20261109p2phys, h20261109p3pol, h20261112p7calc — 같은 UUID를 /search/와 /session/으로 각각 넣어 링크가 2개인 것처럼 보인다(원본 링크 탭에 같은 세션이 두 번 표시됨).",
+   "action": "UUID 기준으로 중복 제거. 한 형식으로 통일(앱 기존 링크는 /search/ 32건, /session/ 34건으로 섞여 있음)."
+  },
+  {
+   "code": "wrong_cross_link",
+   "severity": "medium",
+   "title": "다른 과목 세션이 잘못 연결된 회차 1건(+1건 의심)",
+   "detail": "h20261021p1phys(10/21 1교시 물리)에 34365c1a가 “10/21 1교시 물리학Ⅰ — 반도체와 특수 상대성 이론”이라는 제목으로 붙어 있으나, 이 세션의 실제 답변은 “1교시 영어 수업 정리(상관접속사·병렬구조)”다. 같은 세션이 h20261021p1eng에도 정상 연결돼 있다. 또 3d732441은 “10/19 1교시 물리 기록 정리”로 10/21 회차에 붙어 날짜가 어긋난다(답변은 환경 독후감 영상 프롬프트).",
+   "action": "34365c1a를 물리 회차에서 제거, 3d732441의 회차 귀속 확인."
+  },
+  {
+   "code": "summary_as_transcript",
+   "severity": "medium",
+   "title": "요약만 있는 회차 8건이 “전사본 원문” 탭에서 전문처럼 보임",
+   "detail": "tr1106p3(178자)·tr1109p1(186)·tr1109p5(199)·tr1111p2(191)·tr1111p3(227)·tr1113p0(159)·tr1118p4(159)·tr1124p3(232). 앱의 원본 링크 안내문은 “전사본 원문은 전사본 원문 탭에서 전문으로 읽을 수 있습니다”라고 하지만 실제로는 200자 안팎 요약뿐이다.",
+   "action": "해당 회차는 “전사본 미보존(수업 기록 요약)”으로 표시하고 안내문을 바꿔야 한다. tr1124p3는 링크를 붙이면 본문도 8,219자 전사로 보강 가능."
+  },
+  {
+   "code": "period_subject_labels",
+   "severity": "medium",
+   "title": "교시·과목 라벨이 시간표와 어긋나는 회차",
+   "detail": "① h20261113p2eng를 “2교시 영어”로 표시하지만 11/13(금) 2-2는 2교시 음악·4교시 영어 → 4교시가 맞다(tapp1113b와 같은 수업). ② tr1118p4 “4교시 옆반 1반 독서” — 2-1 수요일 4교시는 영어, 3교시가 독서. ③ tapp1112 “6교시 생명과학” — 학습앱 출처는 “방과후”, 2-2 목요일 6교시는 인간과 심리. ④ tr1113p0 “0교시”는 교시 미확인 표기. ⑤ 11/09 3교시를 앱은 “정치”로 표기하나 시간표는 법과사회(최동준).",
+   "action": "시간표(2-2/2-1) 기준으로 교시 라벨을 재검증. 특히 11/13 영어 회차 통합 시 4교시로."
+  },
+  {
+   "code": "no_learning_app",
+   "severity": "low",
+   "title": "학습앱이 연결되지 않은 회차 51/76",
+   "detail": "RAW.apps 38개가 날짜·교시로만 매칭되어, 같은 날 같은 과목 앱이 있어도 교시가 다르면 “이 회차에 연결된 학습앱이 없습니다”가 뜬다.",
+   "action": "기능 문제는 아니지만, 사용자가 학습앱 탭을 자주 열람하므로 과목·날짜 폴백 매칭을 넓힐지 검토."
+  },
+  {
+   "code": "link_format",
+   "severity": "low",
+   "title": "퍼플렉시티 링크 형식 혼용(/search/ 32건, /session/ 34건)",
+   "detail": "같은 세션을 가리키는 두 형식이 섞여 있다. 익명 접속은 둘 다 Cloudflare 403이라 어느 형식이 살아 있는지 이 환경에서 확인할 수 없었다.",
+   "action": "로그인된 브라우저에서 두 형식 중 하나를 열어 확인하고, 살아 있는 형식으로 통일."
+  }
+ ],
+ "apply_order": [
+  "1. confirmed_additions 4건을 origins.json에 반영(+ 선택: tapp1113b↔h20261113p2eng 회차 통합).",
+  "2. removals 1건(34365c1a)과 duplicate_link_entries 5건을 정리한다.",
+  "3. duplicate_rounds 통합은 회차 id를 참조하는 courses/ai_notes/sessions HTML을 함께 고쳐야 하므로 별도 커밋으로.",
+  "4. 그 뒤 v6 앱을 다시 빌드한다. 현재 배포본(FOLIO 76회차)은 main(98세션)보다 22회차 뒤처져 있어, 링크만 고쳐도 화면에는 안 보인다."
+ ],
+ "verify_after_apply": "python3 - <<'EOF'\nimport json,re\no=json.load(open(\"artifacts/pickle-letsgo-exam2-v6-src/data/origins.json\"))[\"sessions\"]\nfor tid in (\"tr1124p3\",\"law1124p2\",\"law1116p3\"):\n    print(tid, [e[\"url\"] for e in o[tid][\"perplexity\"]])\nprint(\"h20261021p1phys\", [e[\"url\"] for e in o[\"h20261021p1phys\"][\"perplexity\"]])\nmiss=[k for k,v in o.items() if not v.get(\"perplexity\") and not v.get(\"baze\")]\nprint(\"no-link rounds\", len(miss))\nEOF"
+}
