@@ -145,7 +145,7 @@ def merge():
         'updated': '2026-12-04',
         'author': 'pickle-letsgo + pickle-hanbyeol',
         'note': ('실전 파이널 모의고사 — 5지선다 OMR, 자동 채점, 문항별 해설·함정 포인트. '
-                 '7과목 140문항(법과사회 40문항: 총괄 초안 20 + 한별 심화 20). '
+                 '7과목 160문항(법과사회 40문항: 총괄 초안 20 + 한별 심화 20). '
                  '10분 치트시트 7과목. 사용자 지시(2026-12-04)로 비시험범위 작품 1편을 문항·치트시트에서 제외.'),
         'readySubjects': [s for s in ORDER if s in ready],
         'totalReady': sum(s['count'] for s in mock['subjects'] if s['ready']),
