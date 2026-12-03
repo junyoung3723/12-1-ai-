@@ -1,0 +1,111 @@
+{
+ "author": "pickle-hanbyeol",
+ "date": "2026-12-04",
+ "ok": true,
+ "totalItems": 160,
+ "totalReady": 160,
+ "subjects": [
+  {
+   "subj": "독서와작문",
+   "ready": true,
+   "count": 20,
+   "minutes": 20,
+   "prep": 0
+  },
+  {
+   "subj": "물리학Ⅰ",
+   "ready": true,
+   "count": 20,
+   "minutes": 20,
+   "prep": 0
+  },
+  {
+   "subj": "정치",
+   "ready": true,
+   "count": 20,
+   "minutes": 25,
+   "prep": 0
+  },
+  {
+   "subj": "영어Ⅱ",
+   "ready": true,
+   "count": 20,
+   "minutes": 25,
+   "prep": 0
+  },
+  {
+   "subj": "생명과학",
+   "ready": true,
+   "count": 20,
+   "minutes": 20,
+   "prep": 0
+  },
+  {
+   "subj": "미적분Ⅰ",
+   "ready": true,
+   "count": 20,
+   "minutes": 25,
+   "prep": 0
+  },
+  {
+   "subj": "법과사회",
+   "ready": true,
+   "count": 40,
+   "minutes": 40,
+   "prep": 0
+  }
+ ],
+ "answerDistribution": {
+  "독서와작문": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "물리학Ⅰ": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "정치": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "영어Ⅱ": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "생명과학": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "미적분Ⅰ": {
+   "0": 4,
+   "1": 4,
+   "2": 4,
+   "3": 4,
+   "4": 4
+  },
+  "법과사회": {
+   "0": 8,
+   "1": 8,
+   "2": 8,
+   "3": 8,
+   "4": 8
+  }
+ },
+ "excludedScopeRemoved": [],
+ "errors": []
+}

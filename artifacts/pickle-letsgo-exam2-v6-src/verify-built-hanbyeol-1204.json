@@ -1,0 +1,46 @@
+{
+ "author": "pickle-hanbyeol",
+ "date": "2026-12-04",
+ "html": "artifacts/exam2-full-1019-1201-app.html",
+ "bytes": 4289353,
+ "subjects": {
+  "독서와작문": [
+   true,
+   20,
+   20
+  ],
+  "물리학Ⅰ": [
+   true,
+   20,
+   20
+  ],
+  "정치": [
+   true,
+   20,
+   20
+  ],
+  "영어Ⅱ": [
+   true,
+   20,
+   20
+  ],
+  "생명과학": [
+   true,
+   20,
+   20
+  ],
+  "미적분Ⅰ": [
+   true,
+   20,
+   20
+  ],
+  "법과사회": [
+   true,
+   40,
+   40
+  ]
+ },
+ "totalReady": 160,
+ "errors": [],
+ "ok": true
+}
