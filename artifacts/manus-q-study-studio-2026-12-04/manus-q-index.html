@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202d32">
+  <meta name="description" content="6과목 시험 학습 아카이브와 7개 주제별 고전문학 필기를 연결한 공부 스튜디오">
+  <title>공부 스튜디오 — 6과목 아카이브 × 주제별 필기</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root{--ink:#20282b;--muted:#647075;--paper:#f4f1e9;--panel:#fffdf8;--line:#d8d4ca;--deep:#1c3036;--lime:#d2e88c;--coral:#dd8469;--serif:"Iowan Old Style","Palatino Linotype","Noto Serif KR",serif;--sans:Inter,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;--shadow:0 24px 70px rgba(27,39,42,.13)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}a{color:inherit}.top-progress{position:fixed;z-index:50;inset:0 0 auto;height:3px;background:transparent}.top-progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--coral),var(--lime));transition:width .12s linear}.topbar{position:sticky;z-index:20;top:3px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,68px);background:rgba(244,241,233,.88);border-bottom:1px solid rgba(216,212,202,.75);backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.11em;text-transform:uppercase}.brand-mark{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--lime);font:italic 16px var(--serif)}.nav-actions{display:flex;align-items:center;gap:8px}.nav-actions button,.button{border:1px solid var(--line);border-radius:999px;background:rgba(255,253,248,.7);color:var(--ink);padding:9px 15px;font:700 12px var(--sans);cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}.nav-actions button:hover,.button:hover{transform:translateY(-2px);border-color:var(--deep)}.nav-actions button[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:#fff}.hero{position:relative;isolation:isolate;overflow:hidden;min-height:590px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);align-items:center;gap:30px;padding:clamp(56px,9vw,120px) clamp(22px,8vw,120px);background:radial-gradient(ellipse at 88% 12%,rgba(210,232,140,.18),transparent 32%),linear-gradient(135deg,#182a30 0%,#243b3e 55%,#4f5a4b 100%);color:#f7f4eb}.eyebrow{margin:0 0 18px;color:var(--lime);font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}.hero h1{max-width:760px;margin:0;font:500 clamp(45px,7vw,94px)/1.03 var(--serif);letter-spacing:-.045em}.hero h1 em{color:var(--lime);font-weight:400}.hero-copy{position:relative;z-index:2}.hero-copy>p:last-child{max-width:580px;margin:24px 0 0;color:#d6ded8;font-size:15px;line-height:1.85}.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}.hero-meta span{border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:7px 12px;color:#e9eee5;font-size:11px;letter-spacing:.04em}.orb-stage{position:relative;min-height:360px;display:grid;place-items:center;perspective:900px}.orb{position:relative;width:min(34vw,330px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 33% 25%,#e9f4b8 0%,#b8cc80 18%,#8c9c68 37%,#41595a 67%,#24373c 100%);box-shadow:inset -28px -36px 65px rgba(7,22,26,.5),inset 16px 14px 36px rgba(255,255,255,.32),0 35px 80px rgba(4,12,14,.38);transform:rotateX(12deg) rotateY(-20deg);animation:float 7s ease-in-out infinite}.orb:before,.orb:after{content:"";position:absolute;inset:-18% -26%;border:1px solid rgba(239,240,201,.48);border-radius:50%;transform:rotate(-28deg) scaleY(.42);box-shadow:0 0 20px rgba(210,232,140,.12)}.orb:after{inset:-4% -37%;transform:rotate(48deg) scaleY(.28);border-color:rgba(221,132,105,.6)}.orb span{color:#203238;font:italic 112px/1 var(--serif);text-shadow:0 4px 12px rgba(255,255,255,.18)}.orb-note{position:absolute;right:4%;bottom:8%;color:#dbe1d9;font:italic 12px var(--serif);letter-spacing:.12em}.section{padding:clamp(58px,8vw,104px) clamp(20px,8vw,120px)}.section-head{display:grid;grid-template-columns:1fr minmax(260px,.8fr);align-items:end;gap:28px;margin-bottom:30px}.index-label{display:block;margin-bottom:10px;color:#78827b;font-size:10px;font-weight:800;letter-spacing:.2em}.section h2{margin:0;font:500 clamp(34px,4.6vw,62px)/1.1 var(--serif);letter-spacing:-.035em}.section-head p{max-width:480px;margin:0;color:var(--muted);font-size:14px}.shelves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.shelf-card{position:relative;overflow:hidden;min-height:275px;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(22px,3vw,36px);border:1px solid var(--line);border-radius:20px;background:var(--panel);box-shadow:0 10px 30px rgba(28,41,44,.04);transition:transform .25s ease,box-shadow .25s ease}.shelf-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.shelf-card.dark{background:linear-gradient(145deg,#263c40,#182c32);border-color:#263c40;color:#f5f2e9}.shelf-card.literature{background:linear-gradient(145deg,#f9eee4,#fffaf2)}.shelf-card .kicker{display:flex;justify-content:space-between;gap:10px;color:#76827c;font-size:10px;font-weight:800;letter-spacing:.14em}.shelf-card.dark .kicker{color:#d2e88c}.shelf-card h3{max-width:600px;margin:28px 0 10px;font:500 clamp(26px,3.5vw,42px)/1.12 var(--serif);letter-spacing:-.025em}.shelf-card p{max-width:530px;margin:0;color:var(--muted);font-size:13px}.shelf-card.dark p{color:#dae1db}.topic-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px}.topic-tags span{border:1px solid rgba(50,66,63,.18);border-radius:999px;padding:5px 9px;color:#42514e;font-size:10px}.launch{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:10px 16px;border:0;border-radius:99px;background:var(--deep);color:#fff;font:700 12px var(--sans);cursor:pointer;transition:transform .2s ease}.dark .launch{background:var(--lime);color:#203238}.launch:hover{transform:translateX(3px)}.reader{padding:0 clamp(14px,4vw,56px) clamp(70px,9vw,120px);scroll-margin-top:78px}.reader-shell{overflow:hidden;border:1px solid #c8c8bf;border-radius:20px;background:#e8e8e1;box-shadow:var(--shadow)}.reader-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 16px;background:#f9f8f2;border-bottom:1px solid #d9d8d0}.reader-title{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800}.reader-dot{width:8px;height:8px;border-radius:50%;background:#8db35d;box-shadow:0 0 0 4px rgba(141,179,93,.14)}.reader-caption{color:var(--muted);font-size:10px}.reader-placeholder{min-height:350px;display:grid;place-items:center;padding:34px;text-align:center}.reader-placeholder h3{margin:0;font:500 28px var(--serif)}.reader-placeholder p{max-width:520px;color:var(--muted);font-size:13px}.reader-placeholder .button{background:var(--deep);color:#fff}.reader iframe{display:none;width:100%;height:min(82vh,1040px);min-height:670px;border:0;background:#fff}.reader iframe.visible{display:block}.coverage{background:#e6e3d9}.coverage-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}.coverage-card{padding:22px;border:1px solid rgba(42,58,59,.13);border-radius:16px;background:rgba(255,253,248,.68)}.coverage-card h3{margin:0 0 10px;font:600 18px var(--serif)}.coverage-card p,.coverage-card li{color:#596469;font-size:12px;line-height:1.8}.coverage-card ul{padding-left:18px;margin:10px 0 0}.coverage-card strong{color:var(--ink)}.site-foot{display:flex;justify-content:space-between;gap:16px;padding:22px clamp(20px,8vw,120px);background:var(--deep);color:#dbe1d9;font-size:10px;letter-spacing:.08em}.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}@keyframes float{0%,100%{transform:translateY(0) rotateX(12deg) rotateY(-20deg)}50%{transform:translateY(-14px) rotateX(16deg) rotateY(-12deg)}}
+    @media(max-width:780px){.topbar{padding:10px 14px}.brand{font-size:10px}.brand-mark{width:26px;height:26px}.nav-actions button{padding:8px 10px;font-size:10px}.hero{min-height:680px;grid-template-columns:1fr;gap:0;padding:70px 24px 34px}.hero h1{font-size:clamp(50px,12vw,76px)}.hero-copy>p:last-child{font-size:13px}.orb-stage{min-height:220px;margin-top:4px}.orb{width:min(48vw,220px)}.orb span{font-size:78px}.section-head{grid-template-columns:1fr;gap:14px}.shelves,.coverage-grid{grid-template-columns:1fr}.shelf-card{min-height:250px}.reader{padding-inline:10px}.reader-shell{border-radius:14px}.reader-head{align-items:flex-start;flex-direction:column}.reader iframe{height:78vh;min-height:580px}.site-foot{flex-direction:column}.orb-note{right:10%;bottom:0}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <div class="top-progress" aria-hidden="true"><span id="readProgress"></span></div>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">文</span><span>STUDY STUDIO / 2026</span></a>
+    <nav class="nav-actions" aria-label="학습 도구">
+      <button type="button" data-open="archive" aria-pressed="false">6과목</button>
+      <button type="button" data-open="literature" aria-pressed="false">작품 필기</button>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero scene">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">학습 아카이브 · 개념과 필기 중심</p>
+        <h1>읽고, 연결하고,<br><em>내 것으로</em> 남기다.</h1>
+        <p>6과목 수업 기록·개념·복습 도구와, 사진에서 확인된 고전문학 주제별 필기를 한곳에 모았습니다. 작품 노트는 날짜·교시가 확인된 수업 기록과 분리해 주제별로 읽습니다.</p>
+        <div class="hero-meta"><span>6 SUBJECTS</span><span>7 LITERATURE TOPICS</span><span>NOTES BEFORE QUIZZES</span></div>
+      </div>
+      <div class="orb-stage" aria-hidden="true"><div class="orb"><span>知</span></div><div class="orb-note">field notes / study edition</div></div>
+    </section>
+    <section class="section" id="shelves">
+      <div class="section-head reveal"><div><span class="index-label">01 / STUDY SHELVES</span><h2>오늘 펼칠 서재</h2></div><p>시험 범위·수업 흐름을 복습하거나, 작품별 개념과 심화 해설을 읽을 수 있습니다. 두 화면은 서로 다른 자료 상태를 유지합니다.</p></div>
+      <div class="shelves">
+        <article class="shelf-card dark reveal">
+          <div><div class="kicker"><span>COURSE ARCHIVE</span><span>01</span></div><h3>여섯 과목,<br>수업의 맥락까지.</h3><p>독서와 작문·물리학Ⅰ·정치·영어Ⅱ·생명과학Ⅰ·미적분Ⅰ 통합 앱. 강의, AI 설명, 원문·출처 링크, 학습 도구를 그대로 엽니다.</p><div class="topic-tags"><span>독서와 작문</span><span>물리학Ⅰ</span><span>정치</span><span>영어Ⅱ</span><span>생명과학Ⅰ</span><span>미적분Ⅰ</span></div></div>
+          <button class="launch" type="button" data-open="archive">통합 앱 열기 <span aria-hidden="true">↗</span></button>
+        </article>
+        <article class="shelf-card literature reveal">
+          <div><div class="kicker"><span>CLASSIC LITERATURE / TOPIC NOTES</span><span>02</span></div><h3>작품마다<br>작은 서재 하나.</h3><p>개념 → 심화 설명 → 필기 노트 순서로 읽습니다. 개인 기록이나 원본 사진은 싣지 않았고, 보류된 주제는 임의로 섞지 않았습니다.</p><div class="topic-tags"><span>상춘곡</span><span>사미인곡</span><span>누항사</span><span>만분가</span><span>물의 이치 산문</span><span>정석가</span><span>규원가</span></div></div>
+          <button class="launch" type="button" data-open="literature">주제별 필기 열기 <span aria-hidden="true">↗</span></button>
+        </article>
+      </div>
+    </section>
+    <section class="reader" id="reader" aria-label="학습 앱 읽기 화면">
+      <div class="reader-shell">
+        <div class="reader-head"><div class="reader-title"><span class="reader-dot" aria-hidden="true"></span><span id="readerTitle">학습 화면을 선택해 주세요</span></div><span class="reader-caption" id="readerCaption">선택한 앱은 이 영역에서 열립니다</span></div>
+        <div class="reader-placeholder" id="readerPlaceholder"><div><h3>어느 서재를 펼칠까요?</h3><p>위의 카드에서 여섯 과목 통합 앱 또는 작품별 필기 서재를 골라 주세요. 원래의 학습 도구와 문학 노트는 각각 독립된 화면으로 유지됩니다.</p><button class="button" type="button" data-open="archive">6과목 앱 열기</button></div></div>
+        <iframe id="studyFrame" title="선택한 학습 앱" loading="lazy"></iframe>
+      </div>
+    </section>
+    <section class="section coverage" id="coverage">
+      <div class="section-head reveal"><div><span class="index-label">02 / WHAT IS VERIFIED</span><h2>자료 상태도<br>함께 기록합니다.</h2></div><p>확인된 내용과 아직 확인이 끝나지 않은 자료를 구분합니다. 앱에 자료가 있다는 이유만으로 전체 수집 완료라고 표시하지 않습니다.</p></div>
+      <div class="coverage-grid">
+        <article class="coverage-card reveal"><h3>작품 필기 자료</h3><p><strong>사진 감사 51장 중 학습 자료 40장</strong>을 7개 주제로 정리했습니다: 상춘곡 6, 사미인곡 10, 누항사 4, 만분가 11, 물의 이치 산문 2, 정석가 1, 규원가 6.</p><p>개인 일기·생활 메모 5장은 제외했고, 판독 또는 주제를 확정할 수 없는 6장은 보류했습니다. 사진 원본과 원본 파일명은 이 앱에 포함하지 않았습니다.</p></article>
+        <article class="coverage-card reveal"><h3>날짜·교시와 과목 범위</h3><p>작품별 노트에는 날짜·교시를 부여하지 않았습니다. 수업 타임라인은 기존 앱에서 확인 근거가 있는 회차만 해당 날짜·교시로 표시하며, 나머지는 후보·미확정 상태를 유지합니다.</p><p>작품별 노트의 공식 시험범위 페이지 매핑은 별도로 검증되지 않았으므로, 이를 교과서 전 페이지 완성본이라고 주장하지 않습니다.</p></article>
+        <article class="coverage-card reveal"><h3>아직 전수 확인되지 않은 학교 자료</h3><ul><li>최근 BAZE 감사: 프로젝트 카드 57개 목록, 본문 최소 16개, 회의록 5페이지 확인 — 전수 검토 완료 아님.</li><li>11/17 영어 첨부는 파일명만 확인됐고 원본 바이트·SHA-256은 미확보라 보류.</li><li>확정되지 않은 자료는 과목·날짜·교시를 추정해 넣지 않습니다.</li></ul></article>
+        <article class="coverage-card reveal"><h3>Perplexity 원문 보존</h3><p>원문 질문·답변은 확인된 출처와 범위대로 원문/해설/전사와 구분해야 합니다. 열린 PR #22·#23·#36은 아직 병합되지 않았으며, 이 스튜디오는 그 안의 자료를 전부 병합한 것처럼 표시하지 않습니다. 원문·답변 전체 범위도 아직 완전 수집으로 단정하지 않습니다.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-foot"><span>STUDY STUDIO / 2026</span><span>확인된 자료는 연결하고, 모르는 것은 미확정으로 둡니다.</span></footer>
+  <script>
+    (()=>{
+      const routes={
+        archive:{src:'../exam2-full-1019-1201-app.html',title:'여섯 과목 통합 학습 앱',caption:'수업 기록 · 개념 · AI 설명 · 복습 도구'},
+        literature:{src:'poem-study/manus-q-index.html',title:'고전문학 주제별 필기 서재',caption:'7개 주제 · 개념 · 심화 읽기 · 필기 노트'}
+      };
+      const frame=document.getElementById('studyFrame'), placeholder=document.getElementById('readerPlaceholder');
+      const title=document.getElementById('readerTitle'), caption=document.getElementById('readerCaption');
+      function openStudy(key){
+        const route=routes[key]; if(!route)return;
+        if(frame.dataset.view!==key){frame.src=route.src;frame.dataset.view=key;}
+        frame.classList.add('visible');placeholder.hidden=true;title.textContent=route.title;caption.textContent=route.caption;
+        document.querySelectorAll('[data-open]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.open===key)));
+        document.getElementById('reader').scrollIntoView({behavior:'smooth',block:'start'});
+      }
+      document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openStudy(b.dataset.open)));
+      const progress=document.getElementById('readProgress');
+      const updateProgress=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%';};
+      addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+      if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+      if(location.hash==='#archive')openStudy('archive');if(location.hash==='#literature')openStudy('literature');
+    })();
+  </script>
+</body>
+</html>
