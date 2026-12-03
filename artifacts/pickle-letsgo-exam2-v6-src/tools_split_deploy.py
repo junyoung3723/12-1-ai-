@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 SRC = os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html')
 OUT = '/workspace/deploy/exam2_full/site'
-CHARS_PER_PART = 760000   # 한글 3바이트 기준 약 2.2MB
+CHARS_PER_PART = int(os.environ.get('CHARS_PER_PART', '600000'))   # 한글 3바이트 기준 약 2.2MB
 # 배포본 파일은 이름이 고정이라 deed.page CDN이 옛 사본을 캐시한다(s-maxage=86400).
 # script 태그에 버전 쿼리를 붙여 매 배포마다 새 URL로 받게 한다.
 import time

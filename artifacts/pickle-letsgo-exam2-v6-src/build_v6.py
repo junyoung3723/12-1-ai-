@@ -56,6 +56,12 @@ def load():
     concepts = json.load(open(cpath, encoding='utf-8')) if os.path.exists(cpath) else {'subjects': {}}
     tpath = os.path.join(ROOT, 'data', 'comments.json')
     teach = json.load(open(tpath, encoding='utf-8')) if os.path.exists(tpath) else {'comments': [], 'types': {}, 'forecast': {}}
+    sappath = os.path.join(ROOT, 'data', 'apps97.json')
+    sapp = json.load(open(sappath, encoding='utf-8')) if os.path.exists(sappath) else []
+    qpath = os.path.join(ROOT, 'data', 'questions.json')
+    questions = json.load(open(qpath, encoding='utf-8')) if os.path.exists(qpath) else {'prompts': {}, 'unlinked': []}
+    hpath = os.path.join(ROOT, 'data', 'harvest.json')
+    harvest = json.load(open(hpath, encoding='utf-8')) if os.path.exists(hpath) else {'chat': [], 'baze': []}
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
 
@@ -70,10 +76,10 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions):
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
@@ -89,16 +95,19 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const V7=' + js_json(v7) + ';\n'
         'const VERIFY=' + js_json(verify) + ';\n'
         'const TEACH=' + js_json(teach) + ';\n'
+        'const SAPP=' + js_json(sapp) + ';\n'
+        'const HARVEST=' + js_json(harvest) + ';\n'
+        'const QUESTIONS=' + js_json(questions) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach)
-    print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']),
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions)
+    print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
     print('comments', teach.get('meta', {}).get('count'))
