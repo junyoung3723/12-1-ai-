@@ -1,0 +1,608 @@
+{
+  "meta": {
+    "title": "중복 대조·제외 증빙 (dedup audit)",
+    "author": "pickle-hanbyeol (@junghanbyeol4)",
+    "generated": "2026-12-04T01:51:37+09:00",
+    "method": "각 후보의 핵심 문구를 앱 데이터(raw·ai_notes·concepts·v7·comments)에서 문자열 대조하고, 일치한 식별자를 기록했다. 문구가 걸리지 않은 후보는 신규, 걸린 후보는 중복/보완으로 판정했다.",
+    "app_data_path": "artifacts/pickle-letsgo-exam2-v6-src/data",
+    "app_data_baseline": "main"
+  },
+  "counts": {
+    "candidates_reviewed": 16,
+    "new": 5,
+    "supplement": 2,
+    "excluded_duplicate": 6,
+    "excluded_out_of_scope": 3,
+    "records": 7
+  },
+  "included": [
+    {
+      "id": "chat-hb-2026-11-23-phys-perf-tasks",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가",
+      "status": "new",
+      "matched": 0,
+      "checked": 5,
+      "evidence": {
+        "실험1": [],
+        "실험3": [],
+        "실험4": [],
+        "생활 속 물리": [],
+        "서적만": []
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-24-phys-exp1-draft",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가·문제풀이",
+      "status": "new",
+      "matched": 0,
+      "checked": 6,
+      "evidence": {
+        "충격량": [],
+        "0.376": [],
+        "6.26": [],
+        "방사형": [],
+        "삼각뿔": [],
+        "60g": []
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-24-phys-exp3-draft",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가·개념정리",
+      "status": "supplement",
+      "matched": 4,
+      "checked": 6,
+      "evidence": {
+        "무선충전": [
+          "ai_notes:h20261019p2phys",
+          "v7:cheat:물리학Ⅰ"
+        ],
+        "패러데이": [
+          "v7:cheat:물리학Ⅰ",
+          "v7:mock:물리학Ⅰ"
+        ],
+        "진동판": [
+          "raw:h20261019p1phys",
+          "raw:h20261021phys"
+        ],
+        "네오디뮴": [
+          "raw:h20261019p2phys"
+        ],
+        "에너지 변환": [],
+        "종이컵": []
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-01-eng-speaking-patterns",
+      "subject": "영어Ⅱ",
+      "type": "수행평가·암기체크",
+      "status": "new",
+      "matched": 0,
+      "checked": 4,
+      "evidence": {
+        "Are you good at": [],
+        "I'd like to visit": [],
+        "Have you heard about": [],
+        "good at": []
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-01-eng-speaking-rehearsal",
+      "subject": "영어Ⅱ",
+      "type": "구술 피드백",
+      "status": "new",
+      "matched": 0,
+      "checked": 4,
+      "evidence": {
+        "soccer player": [],
+        "robot pet": [],
+        "museum": [],
+        "visit France": []
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-02-sci-item16-note",
+      "subject": "물리학Ⅰ",
+      "type": "오답노트",
+      "status": "new",
+      "matched": 1,
+      "checked": 5,
+      "evidence": {
+        "전자석 기중기": [],
+        "냉장고 자석": [],
+        "드론": [],
+        "코일이 받는 힘": [],
+        "전자석": [
+          "raw:h20261019p2phys",
+          "raw:h20261021phys"
+        ]
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-26-eng-inquiry-report",
+      "subject": "영어Ⅱ",
+      "type": "수행평가",
+      "status": "supplement",
+      "matched": 3,
+      "checked": 5,
+      "evidence": {
+        "4,500만": [
+          "raw:tr1127p3"
+        ],
+        "수리 카페": [
+          "raw:t1127p4"
+        ],
+        "재활용 20": [],
+        "과태료": [],
+        "3쪽": [
+          "raw:t1118p2"
+        ]
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "ex-2026-11-18-perplexity-followups",
+      "date": "2026-11-18",
+      "time_kst": "19:56",
+      "subject": "영어Ⅱ·생명과학·독서와작문·미적분Ⅰ",
+      "what": "퍼플렉시티 4개 수업 세션 후속질문 결과 요약(영어 변형 3문항 정답, 생명 병목·3역 6계·학명 오류 5문항, 국어 수능형 3문항, 미적 정적분 정정)",
+      "reason": "duplicate",
+      "reason_detail": "앱(ai_notes·raw)에 같은 개념·문항 해설이 들어 있고, 11/18 3개 수업 세션은 reports/perplexity-period-sessions-2026-12-04.json(55세션)에 질문·답변 전문으로 이미 수집됨",
+      "phrases": [
+        "e-waste",
+        "병목",
+        "창시자",
+        "3역 6계",
+        "학명",
+        "정적분"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-11-18.jsonl",
+        "seq": [
+          1000
+        ]
+      },
+      "matched": {
+        "e-waste": [
+          "raw:t1118p3",
+          "ai_notes:t1118p3",
+          "ai_notes:t1125p3",
+          "v7:cheat:영어Ⅱ",
+          "v7:mock:영어Ⅱ"
+        ],
+        "병목": [
+          "raw:tapp1112",
+          "ai_notes:tapp1112",
+          "v7:cheat:생명과학",
+          "v7:mock:생명과학"
+        ],
+        "창시자": [
+          "raw:tapp1112",
+          "raw:m1202p2bio",
+          "ai_notes:tapp1112",
+          "v7:cheat:생명과학",
+          "v7:mock:생명과학"
+        ],
+        "3역 6계": [
+          "raw:t1118p2",
+          "ai_notes:t1118p2",
+          "v7:cheat:생명과학",
+          "v7:mock:생명과학"
+        ],
+        "학명": [
+          "raw:tr1117p5",
+          "raw:t1117p56",
+          "raw:t1118p2",
+          "raw:m1202p2bio"
+        ],
+        "정적분": [
+          "raw:h20261111p1calc",
+          "raw:h20261112p7calc",
+          "raw:t1117p1",
+          "raw:t1117p3",
+          "raw:tr1117p3c",
+          "raw:t1117p7",
+          "raw:h20261117p방과후calc",
+          "raw:t1118p1",
+          "raw:t1124p7",
+          "raw:tbaze1126mat",
+          "raw:m1124p1calc",
+          "ai_notes:h20261111p1calc",
+          "ai_notes:t1117p1",
+          "ai_notes:tr1117p3c",
+          "ai_notes:t1117p7",
+          "ai_notes:t1118p1",
+          "ai_notes:t1124p7",
+          "ai_notes:tbaze1126mat",
+          "ai_notes:m1124p1calc",
+          "v7:cheat:미적분Ⅰ",
+          "v7:mock:미적분Ⅰ",
+          "comments:c068",
+          "comments:c073"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-11-25-calc-eng-session-summary",
+      "date": "2026-11-25",
+      "time_kst": "23:40",
+      "subject": "미적분Ⅰ·영어Ⅱ",
+      "what": "그날 퍼플렉시티 세션 정리 카드(미적 정적분 예제 1·2·3 = 2·8·9, 영어 수리 가능성 지수 시험 포인트 9개)",
+      "reason": "duplicate",
+      "reason_detail": "같은 내용이 reports/perplexity-2026-11-25.md §1·§3에 원문으로 정리돼 있고, 지문 개념은 앱 ai_notes·concepts·v7 치트시트에 수록됨",
+      "phrases": [
+        "수리 가능성",
+        "whereas",
+        "take A into account",
+        "정적분",
+        "예제"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-11-25.jsonl",
+        "seq": [
+          8814,
+          8817
+        ]
+      },
+      "matched": {
+        "수리 가능성": [
+          "raw:t1125p3",
+          "ai_notes:t1125p3",
+          "ai_notes:t1127p4",
+          "v7:cheat:영어Ⅱ",
+          "v7:mock:영어Ⅱ"
+        ],
+        "whereas": [],
+        "take A into account": [
+          "raw:tapp1113b",
+          "ai_notes:h20261113p2eng",
+          "v7:cheat:영어Ⅱ",
+          "v7:mock:영어Ⅱ"
+        ],
+        "정적분": [
+          "raw:h20261111p1calc",
+          "raw:h20261112p7calc",
+          "raw:t1117p1",
+          "raw:t1117p3",
+          "raw:tr1117p3c",
+          "raw:t1117p7",
+          "raw:h20261117p방과후calc",
+          "raw:t1118p1",
+          "raw:t1124p7",
+          "raw:tbaze1126mat",
+          "raw:m1124p1calc",
+          "ai_notes:h20261111p1calc",
+          "ai_notes:t1117p1",
+          "ai_notes:tr1117p3c",
+          "ai_notes:t1117p7",
+          "ai_notes:t1118p1",
+          "ai_notes:t1124p7",
+          "ai_notes:tbaze1126mat",
+          "ai_notes:m1124p1calc",
+          "v7:cheat:미적분Ⅰ",
+          "v7:mock:미적분Ⅰ",
+          "comments:c068",
+          "comments:c073"
+        ],
+        "예제": [
+          "raw:h20261104p1calc",
+          "raw:h20261111p1calc",
+          "raw:t1117p1",
+          "raw:t1117p3",
+          "raw:tr1117p3c",
+          "raw:t1117p7",
+          "raw:h20261117p방과후calc",
+          "raw:t1124p7",
+          "raw:tbaze1126mat",
+          "raw:m1124p1calc",
+          "ai_notes:tbaze1126mat",
+          "ai_notes:m1124p1calc",
+          "ai_notes:bz1130eng"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-12-02-official-scope",
+      "date": "2026-12-02",
+      "time_kst": "00:35",
+      "subject": "7과목",
+      "what": "2학기 2차고사 공식 시험범위 카드(독서 4·5·6단원 134~221쪽 / 미적 87~159 / 영어 Lesson 3·4+10월 모평 / 정치 Ⅰ~Ⅲ / 생명 120~199 / 물리 98~194쪽 18문항)",
+      "reason": "duplicate",
+      "reason_detail": "v7.json cheat.items[*].scope에 같은 쪽수·단원이, concepts.json에 단원 요약이 이미 들어 있음 (법과사회 69~109쪽도 v7에 반영)",
+      "phrases": [
+        "134~221",
+        "87~159",
+        "120~199",
+        "98~194",
+        "Lesson 3"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-12-02.jsonl",
+        "seq": [
+          12330
+        ]
+      },
+      "matched": {
+        "134~221": [
+          "v7:cheat:독서와작문"
+        ],
+        "87~159": [
+          "v7:cheat:미적분Ⅰ"
+        ],
+        "120~199": [
+          "v7:cheat:생명과학"
+        ],
+        "98~194": [
+          "v7:cheat:물리학Ⅰ"
+        ],
+        "Lesson 3": [
+          "ai_notes:h20261019eng",
+          "ai_notes:h20261021p1eng",
+          "ai_notes:t1116p5",
+          "ai_notes:bz1130eng",
+          "v7:cheat:영어Ⅱ"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-11-23-korean-performance-feedback",
+      "date": "2026-11-23",
+      "time_kst": "19:33",
+      "subject": "독서와작문",
+      "what": "11/20 국어 수행평가 피드백·공문 작성·기자 시점 글쓰기 정리(과제가 '긴 글 쓰기'에서 '긴 글 읽고 요약'으로 변경, 한글→USB→캡처→메일 제출 절차)",
+      "reason": "duplicate",
+      "reason_detail": "11/20 5교시 전사본이 앱에 있고(t1120p5), ai_notes t1120p5가 피드백·공문·기자 시점 글쓰기를 이미 설명함. 남는 차이는 제출 절차(운영 정보)뿐이라 공부 데이터로 넣지 않음",
+      "phrases": [
+        "기자 시점",
+        "공문",
+        "요약"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-11-23.jsonl",
+        "seq": [
+          5725
+        ]
+      },
+      "matched": {
+        "기자 시점": [
+          "raw:t1120p5",
+          "ai_notes:t1120p5"
+        ],
+        "공문": [
+          "raw:tr1106p3",
+          "raw:m1106p4eng",
+          "raw:t1120p5",
+          "raw:h20261130p3pol",
+          "raw:bz1201pol",
+          "ai_notes:t1120p5",
+          "v7:cheat:독서와작문",
+          "v7:mock:독서와작문"
+        ],
+        "요약": [
+          "raw:h20261021phys",
+          "raw:h20261021p2kor",
+          "raw:tr1109p1",
+          "raw:tr1109p5",
+          "raw:h20261111p1calc",
+          "raw:tr1111p2",
+          "raw:tr1111p3",
+          "raw:tr1113p0",
+          "raw:t1116p1",
+          "raw:t1116p2",
+          "raw:t1117p3",
+          "raw:t1118p2",
+          "raw:tr1118p4",
+          "raw:t1120p5",
+          "raw:tbaze1123pol",
+          "raw:tr1124p3",
+          "raw:tbaze1126mat",
+          "ai_notes:h20261021p2kor",
+          "ai_notes:h20261103p3kor",
+          "ai_notes:tr1106p3",
+          "ai_notes:h20261118kor",
+          "ai_notes:tr1118p4",
+          "ai_notes:t1126p4",
+          "ai_notes:tr1113p0",
+          "ai_notes:tr1109p5",
+          "ai_notes:h20261111p3eng",
+          "v7:mock:독서와작문"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-11-26-perplexity-day-summary",
+      "date": "2026-11-26",
+      "time_kst": "21:22",
+      "subject": "정치·독서와작문·생명과학",
+      "what": "11/26 퍼플렉시티 수업 세션 요약(정치 사법부·탈북민 보호, 독서 DMZ·인류세, 생명 5계·원시대기·식물 진화 4단계·배발생)",
+      "reason": "duplicate",
+      "reason_detail": "해당 세션들이 앱 raw/ai_notes에 이미 수록돼 있고, 세션 단위 원문·질문은 55세션 보고서에 있음",
+      "phrases": [
+        "5계",
+        "원시대기",
+        "오존층",
+        "DMZ",
+        "사법부"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-11-26.jsonl",
+        "seq": [
+          9340
+        ]
+      },
+      "matched": {
+        "5계": [
+          "ai_notes:h20261126p5bio",
+          "ai_notes:t1126p5"
+        ],
+        "원시대기": [],
+        "오존층": [
+          "raw:t1126p4",
+          "raw:h20261126p5bio",
+          "raw:t1126p5",
+          "ai_notes:h20261126p5bio",
+          "ai_notes:t1126p5",
+          "v7:cheat:생명과학",
+          "v7:mock:생명과학"
+        ],
+        "DMZ": [
+          "raw:tr1124p3",
+          "raw:t1126p4",
+          "ai_notes:tr1124p3",
+          "ai_notes:t1126p4",
+          "ai_notes:tr1127p3",
+          "ai_notes:h20261021p1phys",
+          "v7:cheat:독서와작문",
+          "v7:mock:독서와작문"
+        ],
+        "사법부": [
+          "raw:t1116p3",
+          "raw:tbaze1123pol",
+          "raw:t1126p1",
+          "raw:h20261130p3pol",
+          "ai_notes:t1124p2",
+          "ai_notes:t1126p1",
+          "ai_notes:h20261130p3pol",
+          "ai_notes:m1124p2pol",
+          "ai_notes:bz1201pol",
+          "v7:cheat:정치"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-12-04-camera-walker-scope",
+      "date": "2026-12-04",
+      "time_kst": "01:28",
+      "subject": "7과목",
+      "what": "사용자 지시 '카메라와 워커는 시험범위 아님, 앱에서 아예 빼기'",
+      "reason": "already_applied",
+      "reason_detail": "PR #51(머지됨)에서 v7 모의고사·치트시트·개념카드·퀴즈에서 제외 완료(수업 전사 원문 3건만 보존). 별도 데이터로 중복 추가하지 않음",
+      "phrases": [
+        "카메라",
+        "워커"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-12-04.jsonl",
+        "seq": [
+          14229
+        ]
+      },
+      "matched": {
+        "카메라": [
+          "raw:h20261019p1phys",
+          "raw:h20261109p3pol",
+          "raw:t1117p3",
+          "raw:tr1117p3c",
+          "raw:tr1117p5",
+          "raw:t1117p56",
+          "raw:h20261118kor",
+          "raw:t1118p1",
+          "raw:t1118p3",
+          "raw:tr1118p4",
+          "raw:tr1124p3",
+          "raw:bz1130eng",
+          "raw:m1124p1calc",
+          "ai_notes:h20261118kor",
+          "ai_notes:tr1118p4",
+          "ai_notes:h20261019p1phys"
+        ],
+        "워커": [
+          "raw:h20261118kor",
+          "raw:tr1118p4",
+          "ai_notes:h20261118kor",
+          "ai_notes:tr1118p4"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-12-02-history-note",
+      "date": "2026-12-02",
+      "time_kst": "08:15",
+      "subject": "역사(범위 밖)",
+      "what": "영국 아프리카 종단 정책 오답노트(카이로-케이프타운, 3C, 파쇼다 사건, 보어 전쟁)",
+      "reason": "out_of_scope",
+      "reason_detail": "2차고사 7과목(독서와작문·물리학Ⅰ·정치·영어Ⅱ·생명과학·미적분Ⅰ·법과사회)에 없는 과목",
+      "phrases": [
+        "종단",
+        "파쇼다",
+        "보어"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-12-02.jsonl",
+        "seq": [
+          13064
+        ]
+      },
+      "matched": {
+        "종단": [],
+        "파쇼다": [],
+        "보어": [
+          "raw:h20261111p3eng",
+          "raw:t1118p3",
+          "raw:bz1202eng",
+          "ai_notes:tr1109p1",
+          "ai_notes:bz1201eng",
+          "v7:cheat:물리학Ⅰ"
+        ]
+      }
+    },
+    {
+      "id": "ex-2026-11-21-math1-notes",
+      "date": "2026-11-21",
+      "time_kst": "02:08",
+      "subject": "수학Ⅰ(범위 밖)",
+      "what": "수학Ⅰ 노트 14장 풀이 검수(Q3·Q4·Q6·Q7 정답 교정)",
+      "reason": "out_of_scope",
+      "reason_detail": "수학Ⅰ은 2차고사 응시 7과목이 아님(미적분Ⅰ만 응시)",
+      "phrases": [
+        "수학Ⅰ",
+        "6√3",
+        "-130/3"
+      ],
+      "source": {
+        "day_file": "memory/history/2026-11-21.jsonl",
+        "seq": [
+          3305
+        ]
+      },
+      "matched": {
+        "수학Ⅰ": [],
+        "6√3": [],
+        "-130/3": []
+      }
+    },
+    {
+      "id": "ex-2026-11-20-riddles",
+      "date": "2026-11-20",
+      "time_kst": "19:06",
+      "subject": "-",
+      "what": "수수께끼 정답 대화('정답은 숨!', '정답은 강이야')",
+      "reason": "out_of_scope",
+      "reason_detail": "과목 공부 내용이 아닌 놀이 대화",
+      "phrases": [],
+      "source": {
+        "day_file": "memory/history/2026-11-20.jsonl",
+        "seq": [
+          2346
+        ]
+      },
+      "matched": {}
+    }
+  ],
+  "duplicates_inside_app": {
+    "note": "이번 대조에서 앱 안의 명백한 중복 데이터는 새로 발견하지 못했다. 다만 2026-12-04 다른 작업에서 확인된 중복 회차 2쌍·물리↔영어 오연결 1건은 reports/missing-origin-links-2026-12-04.json에 정리돼 있고, 이 PR 범위(대화기록 발 데이터)에서는 수정하지 않았다.",
+    "references": [
+      "reports/missing-origin-links-2026-12-04.md",
+      "reports/perplexity-period-sessions-2026-12-04.md"
+    ]
+  },
+  "gaps": [
+    "법과사회: 대화기록에는 공부 내용이 없다(전사본 3건은 워크스페이스에 있으나 대화 발이 아님). 앱에는 subject_cards_law.json(카드 9·퀴즈 5)과 치트시트가 있음.",
+    "생명과학·정치·독서와작문·미적분Ⅰ: 대화 발 신규 데이터 없음 — 개념·문항은 앱과 55세션 보고서가 이미 덮고 있다.",
+    "수행평가 제출 상태(실험1·3, 생활 속 물리)는 2026-11-30 이후 확인 기록이 없어 최종 제출 여부는 미확인.",
+    "같은 시험지 사진(attachments/2026-12-02/camera-709ad629464342769f57b736ca24b325.jpg)에 17번 전동기 코일 회전 문항(4점, 옳지 않은 것 = ④)이 함께 찍혀 있으나 대화에서 다루지 않아 레코드로 넣지 않았다 — 후속 수확 후보."
+  ]
+}
