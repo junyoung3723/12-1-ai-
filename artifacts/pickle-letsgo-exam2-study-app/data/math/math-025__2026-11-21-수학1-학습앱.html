@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수학Ⅰ 학습 노트 — 지수·로그 / 삼각함수 / 수열</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --panel:#ffffff; --ink:#16181d; --sub:#5b6270; --line:#e3e6ec;
+    --accent:#1f6feb; --accent-soft:#e8f0fe; --good:#0f8a5f; --warn:#b4232a;
+    --trig:#c2410c; --seq:#0e7490; --prob:#6d28d9;
+    --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 6px 18px rgba(16,24,40,.05);
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1116; --panel:#161b22; --ink:#e8ecf2; --sub:#9aa4b2; --line:#242b36;
+    --accent:#6ea8fe; --accent-soft:#16233a; --good:#3ecf8e; --warn:#ff7b72;
+    --trig:#fb923c; --seq:#22d3ee; --prob:#c4b5fd;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.62; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:22px 16px 80px}
+  header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:14px 0 10px;margin-bottom:18px}
+  .toprow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  h1{font-size:19px;margin:0;letter-spacing:-.2px}
+  h1 small{display:block;font-size:12px;color:var(--sub);font-weight:500;letter-spacing:0;margin-top:2px}
+  .spacer{flex:1}
+  .btn{
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);
+    border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:6px;transition:.15s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .searchrow{margin-top:10px;display:flex;gap:8px;align-items:center}
+  input[type="search"]{
+    flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:10px 12px;font-size:14px;color:var(--ink);font-family:inherit;outline:none;
+  }
+  input[type="search"]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--sub);
+    border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;font-family:inherit;transition:.15s;
+  }
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+  .metaline{font-size:12px;color:var(--sub);margin:4px 0 0}
+  section.unit{margin:26px 0 0}
+  section.unit > h2{
+    font-size:14px;letter-spacing:.06em;text-transform:none;color:var(--sub);
+    margin:0 0 12px;font-weight:700;display:flex;align-items:center;gap:8px
+  }
+  section.unit > h2::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--accent)}
+  section.unit[data-unit="trig"] > h2::before{background:var(--trig)}
+  section.unit[data-unit="seq"] > h2::before{background:var(--seq)}
+  section.unit[data-unit="prob"] > h2::before{background:var(--prob)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 16px 14px;box-shadow:var(--shadow);position:relative;
+  }
+  .card.wide{grid-column:1/-1}
+  .card h3{margin:0 0 8px;font-size:15.5px;letter-spacing:-.2px}
+  .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;
+    padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:8px
+  }
+  .tag.trig{color:var(--trig);background:color-mix(in srgb,var(--trig) 12%,transparent)}
+  .tag.seq{color:var(--seq);background:color-mix(in srgb,var(--seq) 12%,transparent)}
+  .tag.prob{color:var(--prob);background:color-mix(in srgb,var(--prob) 14%,transparent)}
+  .card p{margin:0 0 8px;font-size:14px}
+  .card ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+  .card li{margin:3px 0}
+  .f{font-family:"Cambria Math","Times New Roman",Georgia,serif;font-style:italic;white-space:nowrap}
+  .fm{
+    display:block;background:var(--accent-soft);border-radius:10px;padding:9px 12px;margin:8px 0;
+    font-family:"Cambria Math","Times New Roman",Georgia,serif;font-size:15px;text-align:center;overflow-x:auto;white-space:nowrap
+  }
+  .fig{margin:10px 0 4px}
+  .fig svg{width:100%;height:auto;display:block}
+  .cap{font-size:12px;color:var(--sub);text-align:center;margin-top:4px}
+  .ans{
+    border-left:3px solid var(--good);background:color-mix(in srgb,var(--good) 9%,transparent);
+    padding:8px 12px;border-radius:0 8px 8px 0;font-size:14px;margin:6px 0 2px
+  }
+  .warn{border-left:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,transparent);
+    padding:8px 12px;border-radius:0 8px 8px 0;font-size:13.5px;margin:8px 0 0;color:var(--ink)}
+  .qhead{display:flex;gap:10px;align-items:flex-start;cursor:pointer;user-select:none}
+  .qno{
+    flex:0 0 auto;font-weight:800;font-size:13px;color:#fff;background:var(--prob);
+    border-radius:8px;padding:4px 9px;margin-top:1px
+  }
+  .qhead h3{margin:0;font-size:15px}
+  .chev{flex:0 0 auto;color:var(--sub);font-size:13px;margin-top:2px;transition:.2s}
+  .card.open .chev{transform:rotate(90deg)}
+  .steps{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+  .card.open .steps{display:block}
+  .steps ol{margin:0;padding-left:20px;font-size:14px}
+  .steps li{margin:7px 0}
+  .flash .answer{
+    filter:blur(6px);cursor:pointer;transition:filter .18s;user-select:none
+  }
+  .flash .answer.revealed{filter:none;user-select:auto}
+  .hint{font-size:12px;color:var(--sub);margin-top:6px}
+  .empty{padding:40px 0;text-align:center;color:var(--sub);font-size:14px}
+  footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--sub)}
+  @media (max-width:520px){
+    h1{font-size:17px}
+    .grid{grid-template-columns:1fr}
+    .wrap{padding:16px 12px 60px}
+  }
+  @media print{
+    header.top{position:static} .btn,.chips,input{display:none}
+    .steps{display:block!important} .flash .answer{filter:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="toprow">
+      <h1>수학Ⅰ 학습 노트 <small>지수·로그 · 삼각함수 · 수열 + 문제 11문항</small></h1>
+      <div class="spacer"></div>
+      <button class="btn" id="themeBtn" aria-pressed="false" title="다크 모드">🌙 다크</button>
+      <button class="btn" id="flashBtn" aria-pressed="false" title="정답 가리기">🃏 암기 모드</button>
+    </div>
+    <div class="searchrow">
+      <input type="search" id="q" placeholder="키워드 검색: 로그, 사인법칙, 부분분수, Q7 …" autocomplete="off">
+    </div>
+    <div class="chips" id="chips" role="tablist">
+      <button class="chip" data-filter="all" aria-pressed="true" role="tab">전체</button>
+      <button class="chip" data-filter="exp" aria-pressed="false" role="tab">지수·로그</button>
+      <button class="chip" data-filter="trig" aria-pressed="false" role="tab">삼각함수</button>
+      <button class="chip" data-filter="seq" aria-pressed="false" role="tab">수열</button>
+      <button class="chip" data-filter="prob" aria-pressed="false" role="tab">문제풀이</button>
+    </div>
+    <p class="metaline" id="count"></p>
+  </header>
+
+  <main id="app">
+    <section class="unit" data-unit="exp">
+      <h2>Ⅰ. 지수함수와 로그함수</h2>
+      <div class="grid" id="grid-exp"></div>
+    </section>
+
+    <section class="unit" data-unit="trig">
+      <h2>Ⅱ. 삼각함수</h2>
+      <div class="grid" id="grid-trig"></div>
+    </section>
+
+    <section class="unit" data-unit="seq">
+      <h2>Ⅲ. 수열</h2>
+      <div class="grid" id="grid-seq"></div>
+    </section>
+
+    <section class="unit" data-unit="prob">
+      <h2>문제풀이 11문항 — 클릭하면 단계별 해설</h2>
+      <div class="grid" id="grid-prob"></div>
+    </section>
+
+    <div class="empty" id="empty" hidden>조건에 맞는 카드가 없습니다. 검색어나 필터를 바꿔 보세요.</div>
+  </main>
+
+  <footer>
+    손글씨 노트 14장(2026-11-21)을 판독해 만든 학습용 요약입니다. 정답 표시가 있는 문항은 풀이를 검산했고,
+    판독이 불확실한 문항(Q9)은 그 사실을 카드에 적어 두었습니다. 오프라인에서 그대로 열립니다.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- SVG helpers ---------- */
+  var NS = "http://www.w3.org/2000/svg";
+  function svgEl(tag, attrs){
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs){
+      var v = attrs[k];
+      if (k === "stroke" || k === "fill"){
+        e.style.setProperty(k, v);
+      } else {
+        e.setAttribute(k, v);
+      }
+    }
+    return e;
+  }
+  function paint(el, prop, val){
+    el.style.setProperty(prop, val);
+    return el;
+  }
+  function pts(list){
+    return list.map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+  }
+  function polyline(list, cls){
+    var p = svgEl("polyline", { points: pts(list), fill: "none", class: cls,
+      "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round" });
+    return p;
+  }
+
+  // 1) 지수함수 / 로그함수 대칭 그림
+  function diagramExpLog(){
+    var s = svgEl("svg", { viewBox: "0 0 640 420", role: "img", "aria-label": "지수함수와 로그함수의 y=x 대칭" });
+    s.setAttribute("class", "dg");
+    var ox = 300, oy = 320, sc = 60;
+    s.appendChild(svgEl("rect", {x:0,y:0,width:640,height:420,fill:"none"}));
+    // 격자
+    for (var i = -4; i <= 5; i++){
+      if (i === 0) continue;
+      s.appendChild(svgEl("line", {x1: ox + sc*i, y1: 12, x2: ox + sc*i, y2: 408, stroke: "var(--line)", "stroke-width": 1}));
+      s.appendChild(svgEl("line", {x1: 12, y1: oy - sc*i, x2: 628, y2: oy - sc*i, stroke: "var(--line)", "stroke-width": 1}));
+    }
+    // 축
+    s.appendChild(svgEl("line", {x1: 12, y1: oy, x2: 628, y2: oy, stroke: "var(--ink)", "stroke-width": 1.4}));
+    s.appendChild(svgEl("line", {x1: ox, y1: 408, x2: ox, y2: 12, stroke: "var(--ink)", "stroke-width": 1.4}));
+    var lbl = function(t,x,y,size,color,anchor){
+      var e = svgEl("text", {x:x, y:y, "font-size": size||13, fill: color||"var(--sub)", "text-anchor": anchor||"middle"});
+      e.setAttribute("font-style","italic"); e.textContent = t; return e;
+    };
+    s.appendChild(lbl("x", 640, oy-8, 14, "var(--ink)", "end"));
+    s.appendChild(lbl("y", ox+12, 20, 14, "var(--ink)", "start"));
+    s.appendChild(lbl("O", ox-12, oy+16, 13, "var(--sub)"));
+    s.appendChild(lbl("1", ox+sc, oy+16, 12));
+    s.appendChild(lbl("1", ox-12, oy-sc+4, 12));
+    // y = x
+    s.appendChild(svgEl("line", {x1: ox - sc*1.2, y1: oy + sc*1.2, x2: ox + sc*4.2, y2: oy - sc*4.2,
+      stroke: "var(--sub)", "stroke-width": 1.3, "stroke-dasharray": "6 5"}));
+    s.appendChild(lbl("y = x", ox + sc*3.5, oy - sc*3.85, 13, "var(--sub)"));
+    // y = 2^x
+    var exp = [], t;
+    for (var k = 0; k <= 200; k++){
+      t = -4.4 + k*9.0/200;
+      var X = ox + sc*t, Y = oy - sc*Math.pow(2, t);
+      if (Y > 8 && Y < 412 && X > 12 && X < 628) exp.push([X, Y]);
+    }
+    var eP = paint(polyline(exp), "stroke", "var(--accent)");
+    // y = log2 x
+    var lg = [];
+    for (var k2 = 0; k2 <= 400; k2++){
+      t = 0.02 + k2*10/400;
+      var X2 = ox + sc*t, Y2 = oy - sc*Math.log(t)/Math.LN2;
+      if (Y2 > 8 && Y2 < 412 && X2 > 12 && X2 < 628) lg.push([X2, Y2]);
+    }
+    var lP = paint(polyline(lg), "stroke", "var(--trig)");
+    s.appendChild(eP); s.appendChild(lP);
+    var t1 = svgEl("text", {x: 452, y: 62, "font-size": 13.5, fill: "var(--accent)", "font-weight": 700});
+    t1.textContent = "y = aˣ (a>1)"; s.appendChild(t1);
+    var t2 = svgEl("text", {x: 150, y: 210, "font-size": 13.5, fill: "var(--trig)", "font-weight": 700});
+    t2.textContent = "y = logₐx"; s.appendChild(t2);
+    return s;
+  }
+
+  // 2) 단위원 올싸탄코
+  function diagramUnitCircle(){
+    var s = svgEl("svg", { viewBox: "0 0 320 300", role: "img", "aria-label": "단위원과 사분면 부호" });
+    var cx = 160, cy = 150, r = 100;
+    s.appendChild(svgEl("line", {x1: cx-r-34, y1: cy, x2: cx+r+34, y2: cy, stroke: "var(--ink)", "stroke-width": 1.3}));
+    s.appendChild(svgEl("line", {x1: cx, y1: cy+r+30, x2: cx, y2: cy-r-26, stroke: "var(--ink)", "stroke-width": 1.3}));
+    s.appendChild(svgEl("circle", {cx: cx, cy: cy, r: r, fill: "none", stroke: "var(--ink)", "stroke-width": 1.6}));
+    var q = [
+      {x: cx + 48, y: cy - 46, n: "1사분면", v: "ALL +", c: "var(--accent)"},
+      {x: cx - 48, y: cy - 46, n: "2사분면", v: "sin +", c: "var(--trig)"},
+      {x: cx - 48, y: cy + 52, n: "3사분면", v: "tan +", c: "var(--seq)"},
+      {x: cx + 48, y: cy + 52, n: "4사분면", v: "cos +", c: "var(--good)"}
+    ];
+    q.forEach(function(item){
+      var a = svgEl("text", {x: item.x, y: item.y, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle"});
+      a.textContent = item.n; s.appendChild(a);
+      var b = svgEl("text", {x: item.x, y: item.y + 17, "font-size": 14, fill: item.c, "font-weight": 800, "text-anchor": "middle"});
+      b.textContent = item.v; s.appendChild(b);
+    });
+    var tipx = cx + 70*Math.cos(-Math.PI/6), tipy = cy + 70*Math.sin(-Math.PI/6);
+    s.appendChild(svgEl("line", {x1: cx, y1: cy, x2: tipx, y2: tipy, stroke: "var(--accent)", "stroke-width": 2}));
+    s.appendChild(svgEl("circle", {cx: tipx, cy: tipy, r: 3.5, fill: "var(--accent)"}));
+    var th = svgEl("text", {x: cx + 44, y: cy + 10, "font-size": 12.5, fill: "var(--accent)", "font-style":"italic"});
+    th.textContent = "θ"; s.appendChild(th);
+    var lg = svgEl("text", {x: cx, y: cy + r + 28, "font-size": 13, fill: "var(--sub)", "text-anchor": "middle", "font-weight": 700});
+    lg.textContent = "올싸탄코 = ALL · sin · tan · cos"; s.appendChild(lg);
+    return s;
+  }
+
+  // 3) sin / cos / tan 그래프
+  function diagramWaves(){
+    var s = svgEl("svg", { viewBox: "0 0 640 520", role: "img", "aria-label": "사인·코사인·탄젠트 그래프" });
+    var L = 40, R = 600, A = 70, n = 120;
+    function wavePanel(top, fn, color, name, zeroAt){
+      var Y = top + 100;
+      s.appendChild(svgEl("line", {x1: L-16, y1: Y, x2: R+16, y2: Y, stroke: "var(--ink)", "stroke-width": 1.2}));
+      s.appendChild(svgEl("line", {x1: L, y1: Y + 84, x2: L, y2: Y - 84, stroke: "var(--ink)", "stroke-width": 1.2}));
+      // 기준선 ±1
+      [1,-1].forEach(function(k){
+        s.appendChild(svgEl("line", {x1: L, y1: Y - A*k, x2: R, y2: Y - A*k, stroke: "var(--line)", "stroke-width": 1, "stroke-dasharray": "4 4"}));
+      });
+      var list = [];
+      for (var i = 0; i <= n; i++){
+        var t = 2*Math.PI*i/n;
+        list.push([L + (R-L)*i/n, Y - A*fn(t)]);
+      }
+      var p = paint(polyline(list), "stroke", color); s.appendChild(p);
+      // 눈금
+      [0.5,1,1.5,2].forEach(function(m){
+        var x = L + (R-L)*m/2;
+        s.appendChild(svgEl("line", {x1: x, y1: Y-4, x2: x, y2: Y+4, stroke: "var(--sub)", "stroke-width": 1}));
+        var tx = svgEl("text", {x: x, y: Y + 20, "font-size": 11.5, fill: "var(--sub)", "text-anchor": "middle"});
+        tx.textContent = (m === 0.5 ? "π/2" : m === 1 ? "π" : m === 1.5 ? "3π/2" : "2π");
+        s.appendChild(tx);
+      });
+      var nm = svgEl("text", {x: L + 6, y: top + 16, "font-size": 13, fill: color, "font-weight": 700});
+      nm.textContent = name; s.appendChild(nm);
+      var one = svgEl("text", {x: L - 6, y: Y - A + 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "end"});
+      one.textContent = "+1"; s.appendChild(one);
+      var minus = svgEl("text", {x: L - 6, y: Y + A + 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "end"});
+      minus.textContent = "−1"; s.appendChild(minus);
+    }
+    wavePanel(30, Math.sin, "var(--accent)", "y = sin x  (주기 2π, 원점 대칭)", true);
+    wavePanel(210, Math.cos, "var(--trig)", "y = cos x  (주기 2π, y축 대칭)", false);
+
+    // tan 패널
+    var Y2 = 460, L2 = 40, R2 = 600;
+    s.appendChild(svgEl("line", {x1: L2-16, y1: Y2, x2: R2+16, y2: Y2, stroke: "var(--ink)", "stroke-width": 1.2}));
+    s.appendChild(svgEl("line", {x1: L2, y1: Y2 + 60, x2: L2, y2: Y2 - 60, stroke: "var(--ink)", "stroke-width": 1.2}));
+    // 점근선
+    [-2, 0, 2].forEach(function(m){
+      var x = L2 + (R2-L2)*(m + 0.5)/2;
+      s.appendChild(svgEl("line", {x1: x, y1: Y2 - 60, x2: x, y2: Y2 + 60, stroke: "var(--sub)", "stroke-width": 1, "stroke-dasharray": "5 5"}));
+      var tl = svgEl("text", {x: x, y: Y2 + 20, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle"});
+      tl.textContent = (m === -2 ? "−π/2" : m === 0 ? "π/2" : "3π/2");
+      s.appendChild(tl);
+    });
+    function tanBranch(t0, t1){
+      var list = [];
+      for (var i = 0; i <= 60; i++){
+        var t = t0 + (t1 - t0)*i/60;
+        var x = L2 + (R2-L2)*(t + Math.PI/2)/(2*Math.PI);
+        var y = Y2 - 26*Math.tan(t);
+        list.push([x, Math.max(Y2-58, Math.min(Y2+58, y))]);
+      }
+      var p = paint(polyline(list), "stroke", "var(--seq)"); return p;
+    }
+    s.appendChild(tanBranch(-1.45, 1.45));
+    s.appendChild(tanBranch(Math.PI-1.45, Math.PI+1.45));
+    var tn = svgEl("text", {x: L2 + 6, y: Y2 - 44, "font-size": 13, fill: "var(--seq)", "font-weight": 700});
+    tn.textContent = "y = tan x  (주기 π, 점근선 x = nπ + π/2)"; s.appendChild(tn);
+    return s;
+  }
+
+  // 4) 등차 / 등비 구조
+  function diagramSeq(){
+    var s = svgEl("svg", { viewBox: "0 0 640 240", role: "img", "aria-label": "등차수열과 등비수열 구조" });
+    // 등차
+    var base = 150, w = 34, x0 = 26;
+    var hs = [42, 62, 82, 102, 122];
+    hs.forEach(function(h, i){
+      var x = x0 + i*48;
+      s.appendChild(svgEl("rect", {x: x, y: base - h, width: w, height: h, fill: "color-mix(in srgb, var(--accent) 22%, transparent)", stroke: "var(--accent)", "stroke-width": 1.4, rx: 3}));
+      var lb = svgEl("text", {x: x + w/2, y: base + 16, "font-size": 11.5, fill: "var(--sub)", "text-anchor": "middle"});
+      lb.textContent = "a" + (i+1); s.appendChild(lb);
+      if (i < 4){
+        var d = svgEl("text", {x: x + w + 7, y: base - h - 10, "font-size": 13, fill: "var(--accent)", "font-weight": 700});
+        d.textContent = "+d"; s.appendChild(d);
+      }
+    });
+    s.appendChild(svgEl("line", {x1: 20, y1: base, x2: 300, y2: base, stroke: "var(--ink)", "stroke-width": 1.2}));
+    var t1 = svgEl("text", {x: 26, y: 30, "font-size": 13, fill: "var(--ink)", "font-weight": 700});
+    t1.textContent = "등차수열: 같은 수 d를 더하기"; s.appendChild(t1);
+    var f1 = svgEl("text", {x: 26, y: 222, "font-size": 12.5, fill: "var(--sub)"});
+    f1.textContent = "aₙ = a + (n−1)d,  Sₙ = n(a+l)/2"; s.appendChild(f1);
+
+    // 등비
+    var x1 = 360;
+    var gs = [26, 40, 58, 82, 114];
+    gs.forEach(function(h, i){
+      var x = x1 + i*48;
+      s.appendChild(svgEl("rect", {x: x, y: base - h, width: w, height: h, fill: "color-mix(in srgb, var(--trig) 22%, transparent)", stroke: "var(--trig)", "stroke-width": 1.4, rx: 3}));
+      var lb2 = svgEl("text", {x: x + w/2, y: base + 16, "font-size": 11.5, fill: "var(--sub)", "text-anchor": "middle"});
+      lb2.textContent = "a" + (i+1); s.appendChild(lb2);
+      if (i < 4){
+        var r = svgEl("text", {x: x + w + 7, y: base - h - 10, "font-size": 13, fill: "var(--trig)", "font-weight": 700});
+        r.textContent = "×r"; s.appendChild(r);
+      }
+    });
+    s.appendChild(svgEl("line", {x1: 354, y1: base, x2: 634, y2: base, stroke: "var(--ink)", "stroke-width": 1.2}));
+    var t2 = svgEl("text", {x: 360, y: 30, "font-size": 13, fill: "var(--ink)", "font-weight": 700});
+    t2.textContent = "등비수열: 같은 수 r을 곱하기"; s.appendChild(t2);
+    var f2 = svgEl("text", {x: 360, y: 222, "font-size": 12.5, fill: "var(--sub)"});
+    f2.textContent = "aₙ = arⁿ⁻¹,  Sₙ = a(1−rⁿ)/(1−r) (r≠1)"; s.appendChild(f2);
+    return s;
+  }
+
+  /* ---------- 개념 데이터 ---------- */
+  var cards = [
+    { u:"exp", id:"exp-root", tag:"지수", title:"거듭제곱근과 지수법칙",
+      summary:"n제곱근의 개수와 근호·지수 계산의 기본 규칙.",
+      detail:"<p><b>n제곱근</b>: a&gt;0이면 n이 짝수일 때 ±ⁿ√a, 홀수일 때 ⁿ√a. a=0이면 0, a&lt;0은 짝수 제곱근이 없고 홀수면 ⁿ√a.</p>"+
+             "<span class='fm'>ⁿ√a·ⁿ√b = ⁿ√(ab),  (ⁿ√a)<sup>m</sup> = ⁿ√(a<sup>m</sup>),  ⁿ√(aⁿ) = a (a&gt;0)</span>"+
+             "<span class='fm'>a<sup>m</sup>a<sup>n</sup>=a<sup>m+n</sup>,  a<sup>−n</sup>=1/a<sup>n</sup>,  a<sup>m/n</sup>=ⁿ√(a<sup>m</sup>)</span>"+
+             "<p>a<sup>m/n</sup>에서 a&gt;0 조건이 붙는 이유: 음수의 유리수 거듭제곱은 실수가 아닐 수 있기 때문.</p>"},
+
+    { u:"exp", id:"exp-log", tag:"로그", title:"로그의 정의와 성질",
+      summary:"aˣ=N을 x로 푸는 도구. 밑 조건과 진수 조건이 항상 먼저.",
+      detail:"<span class='fm'>aˣ = N  ⇔  x = log<sub>a</sub>N   (a&gt;0, a≠1, N&gt;0)</span>"+
+             "<span class='fm'>log<sub>a</sub>MN = log<sub>a</sub>M + log<sub>a</sub>N,  log<sub>a</sub>(M/N) = log<sub>a</sub>M − log<sub>a</sub>N</span>"+
+             "<span class='fm'>log<sub>a</sub>M<sup>k</sup> = k·log<sub>a</sub>M,  log<sub>a</sub>1 = 0,  log<sub>a</sub>a = 1</span>"+
+             "<p>확장: log<sub>a<sup>m</sup></sub>b<sup>n</sup> = (n/m)log<sub>a</sub>b, a<sup>log<sub>a</sub>b</sup> = b (b&gt;0).</p>"},
+
+    { u:"exp", id:"exp-basechange", tag:"로그", title:"밑 변환 공식",
+      summary:"밑이 다를 때 하나로 통일하는 방법.",
+      detail:"<span class='fm'>log<sub>a</sub>b = log<sub>c</sub>b / log<sub>c</sub>a = 1 / log<sub>b</sub>a</span>"+
+             "<span class='fm'>log<sub>a</sub>b · log<sub>b</sub>c · log<sub>c</sub>a = 1</span>"+
+             "<p>문제에서 밑이 2와 3처럼 다르면 log<sub>c</sub> 꼴로 바꿔 더하거나, 1/a + 1/b 꼴로 뒤집어 쓰는 쪽이 빠를 때가 많습니다.</p>"},
+
+    { u:"exp", id:"exp-graph", tag:"그래프", title:"지수함수 y = aˣ",
+      summary:"정의역 실수 전체, 치역 (0, ∞), 점근선 x축, 점 (0,1) 통과.",
+      wide:true, diagram:"exp",
+      detail:"<p>a&gt;1이면 증가, 0&lt;a&lt;1이면 감소. 평행이동 y = a<sup>x−m</sup> + n, 대칭이동은 x축 → y = −aˣ, y축 → y = a<sup>−x</sup>, 원점 → y = −a<sup>−x</sup>.</p>"+
+             "<p><b>최대·최소</b>: 닫힌 구간에서는 양 끝값을 비교(증가면 오른쪽 끝이 최대). 지수에 문자가 있으면 지수부분의 최대·최소로 판단하고, aˣ = t로 치환할 때는 t&gt;0 범위를 꼭 적습니다.</p>"},
+
+    { u:"exp", id:"exp-inverse", tag:"그래프", title:"로그함수 = 지수함수의 역함수",
+      summary:"y = x에 대하여 대칭. 점근선이 x축에서 y축으로 바뀐다.",
+      detail:"<p>y = log<sub>a</sub>x는 정의역 (0, ∞), 치역 실수 전체, 점근선 y축, 점 (1,0) 통과.</p>"+
+             "<p>역함수이므로 그래프가 y = x에 대해 대칭이고, 밑이 같아야 짝이 됩니다. 로그방정식·부등식은 <b>진수 &gt; 0</b>을 먼저 쓰고, 0&lt;a&lt;1이면 부등호를 뒤집습니다.</p>"},
+
+    { u:"exp", id:"exp-log10", tag:"상용로그", title:"지표·가수와 자릿수",
+      summary:"m자리 수 ⇔ 지표 m−1. 소수 부분이 같으면 숫자 배열이 같다.",
+      detail:"<span class='fm'>N = a×10<sup>n</sup> (1 ≤ a &lt; 10)  ⇒  log N = n + log a</span>"+
+             "<p>n이 <b>지표</b>, log a가 <b>가수</b>(0 ≤ 가수 &lt; 1). 정수 N의 자릿수는 지표 + 1.</p>"+
+             "<p>두 수의 가수가 같으면 숫자 배열은 같고 자릿수만 다릅니다. 예: log 2 = 0.3010, log 20 = 1.3010.</p>"+
+             "<div class='warn'>주의: 문제에서 log 2 = 0.3처럼 근삿값을 주면 그 값으로 답을 내야 합니다. 실제 log 2 = 0.30103과 차이가 커서 2¹⁰²⁴처럼 큰 수에서는 자릿수가 1 늘어납니다.</div>"},
+
+    { u:"exp", id:"exp-eq", tag:"방정식", title:"지수·로그 방정식과 부등식",
+      summary:"밑을 같게 만든 뒤 지수(또는 진수)를 비교.",
+      detail:"<ul><li>a<sup>f(x)</sup> = a<sup>g(x)</sup> ⇔ f(x) = g(x) (a&gt;0, a≠1)</li>"+
+             "<li>밑이 다르면 한쪽으로 모아 인수분해: a<sup>f</sup> = b<sup>f</sup> ⇔ f = 0 또는 a = b</li>"+
+             "<li>a<sup>2x</sup> − 5a<sup>x</sup> + 4 = 0 같은 꼴은 t = a<sup>x</sup> (t&gt;0) 치환</li>"+
+             "<li>로그부등식은 진수 조건 → 밑에 따른 부등호 방향 → 교집합 순서</li></ul>"},
+
+    { u:"trig", id:"trig-rad", tag:"정의", title:"일반각·호도법·부채꼴",
+      summary:"1라디안 = 180°/π, 부채꼴은 l = rθ, S = ½r²θ.",
+      detail:"<p>일반각 = 360°×n + α. 사분면은 360°n + 90°k를 경계로 나눕니다.</p>"+
+             "<span class='fm'>l = rθ,  S = ½r²θ = ½rl</span>"+
+             "<p>θ는 반드시 라디안. 60°를 60으로 넣는 실수가 가장 흔합니다.</p>"},
+
+    { u:"trig", id:"trig-def", tag:"정의", title:"삼각함수의 정의와 부호",
+      summary:"동경 위의 점 (x, y)에 대하여 sin=y/r, cos=x/r, tan=y/x. 올싸탄코.",
+      wide:true, diagram:"circle",
+      detail:"<span class='fm'>sin θ = y/r,  cos θ = x/r,  tan θ = y/x,  sin²θ + cos²θ = 1,  tan θ = sin θ / cos θ</span>"+
+             "<p>부호는 사분면으로 결정: 1사분면 ALL +, 2사분면 sin만 +, 3사분면 tan만 +, 4사분면 cos만 +.</p>"},
+
+    { u:"trig", id:"trig-graph", tag:"그래프", title:"sin · cos · tan 그래프",
+      summary:"sin·cos은 주기 2π, tan는 주기 π. y = a·sin(bx+c)+d의 최대·최소·주기.",
+      wide:true, diagram:"waves",
+      detail:"<span class='fm'>최대 |a| + d,  최소 −|a| + d,  주기 2π/|b|</span>"+
+             "<p>sin은 원점 대칭(기함수), cos은 y축 대칭(우함수), tan는 점근선 x = nπ + π/2를 가지며 치역은 실수 전체입니다.</p>"},
+
+    { u:"trig", id:"trig-shift", tag:"공식", title:"일반각 변환 — nπ/2 ± θ",
+      summary:"n이 짝수면 함수 유지, 홀수면 sin↔cos 교체. 부호는 원래 각의 사분면.",
+      detail:"<ul><li>sin(2nπ+θ) = sin θ, cos(2nπ+θ) = cos θ, tan(nπ+θ) = tan θ</li>"+
+             "<li>sin(−θ) = −sin θ, cos(−θ) = cos θ, tan(−θ) = −tan θ</li>"+
+             "<li>sin(π−θ) = sin θ, sin(π+θ) = −sin θ → sin(π±θ) = ∓sin θ</li>"+
+             "<li>cos(π±θ) = −cos θ</li>"+
+             "<li>sin(π/2−θ) = cos θ, sin(π/2+θ) = cos θ → 둘 다 +cos θ</li>"+
+             "<li>cos(π/2−θ) = sin θ, cos(π/2+θ) = −sin θ → cos(π/2±θ) = ∓sin θ</li>"+
+             "<li>sin(3π/2−θ) = −cos θ (부호까지 확인!)</li></ul>"+
+             "<div class='warn'>노트에서 자주 틀린 지점: sin(3π/2−θ)를 +cos θ로 적는 것, sin(π±θ)의 ±와 ∓를 바꿔 쓰는 것.</div>"},
+
+    { u:"trig", id:"trig-law", tag:"활용", title:"사인법칙 · 코사인법칙",
+      summary:"외접원 반지름 R이 보이면 사인법칙, 두 변과 끼인각이면 코사인법칙.",
+      detail:"<span class='fm'>a/sin A = b/sin B = c/sin C = 2R</span>"+
+             "<span class='fm'>a² = b² + c² − 2bc·cos A</span>"+
+             "<p>코사인법칙 변형: cos A = (b² + c² − a²) / 2bc. 각을 구할 때, 또는 세 변으로 넓이를 구할 때 씁니다.</p>"},
+
+    { u:"trig", id:"trig-area", tag:"활용", title:"삼각형·사각형의 넓이",
+      summary:"S = ½bc·sinA = abc/4R = 2R²sinA·sinB·sinC.",
+      detail:"<span class='fm'>S = ½ab·sin C = abc/4R = 2R² sin A sin B sin C</span>"+
+             "<p>사각형은 대각선으로 두 삼각형으로 나눠 더합니다. 평행사변형은 S = ab·sin θ.</p>"+
+             "<p>한 각을 두 조각으로 쪼갤 때는 두 조각의 합이 원래 각과 같은지 먼저 확인 — 여기서 sin 값을 잘못 넣는 실수가 자주 나옵니다.</p>"},
+
+    { u:"seq", id:"seq-ap", tag:"등차", title:"등차수열",
+      summary:"같은 수 d를 더하는 수열. 일반항·합·등차중항.",
+      wide:true, diagram:"seq",
+      detail:"<span class='fm'>a<sub>n+1</sub> − a<sub>n</sub> = d(상수)  ⇒  a<sub>n</sub> = a + (n−1)d</span>"+
+             "<span class='fm'>S<sub>n</sub> = n(a + l)/2 = n{2a + (n−1)d}/2</span>"+
+             "<p>세 수 a, b, c가 등차수열이면 2b = a + c. 합에서 일반항으로 갈 때는 a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub> (n ≥ 2).</p>"},
+
+    { u:"seq", id:"seq-gp", tag:"등비", title:"등비수열",
+      summary:"같은 수 r을 곱하는 수열. r=1인 경우를 따로 확인.",
+      detail:"<span class='fm'>a<sub>n+1</sub>/a<sub>n</sub> = r(상수)  ⇒  a<sub>n</sub> = ar<sup>n−1</sup></span>"+
+             "<span class='fm'>S<sub>n</sub> = a(1−r<sup>n</sup>)/(1−r) (r≠1),  S<sub>n</sub> = na (r=1)</span>"+
+             "<p>등비중항: b² = ac. 공비를 구할 때 r<sup>n</sup> = k 꼴이면 r = ±k<sup>1/n</sup>이고, 항의 부호 조건이 r의 부호를 결정합니다.</p>"+
+             "<div class='warn'>합 공식에서 분모 (1−r)을 지우면 답이 완전히 달라집니다. r이 √2 같은 무리수면 답도 무리수 꼴로 남겨 두세요.</div>"},
+
+    { u:"seq", id:"seq-sn", tag:"관계", title:"Sₙ과 aₙ의 관계",
+      summary:"a₁ = S₁, aₙ = Sₙ − Sₙ₋₁ (n≥2).",
+      detail:"<span class='fm'>a<sub>1</sub> = S<sub>1</sub>,  a<sub>n</sub> = S<sub>n</sub> − S<sub>n−1</sub> (n ≥ 2)</span>"+
+             "<p>S<sub>n</sub> = An² + Bn + C 꼴이면 C = 0일 때 첫 항부터 등차수열이고, C ≠ 0이면 첫 항만 예외인 수열입니다.</p>"+
+             "<p>구한 a<sub>n</sub>이 n = 1에서도 성립하는지 마지막에 확인하는 습관이 필요합니다.</p>"},
+
+    { u:"seq", id:"seq-sigma", tag:"시그마", title:"시그마 성질과 거듭제곱의 합",
+      summary:"Σk, Σk², Σk³는 외워서 바로 쓰는 공식.",
+      detail:"<span class='fm'>Σk = n(n+1)/2,  Σk² = n(n+1)(2n+1)/6,  Σk³ = {n(n+1)/2}²</span>"+
+             "<p>성질: Σ(a<sub>k</sub> ± b<sub>k</sub>) = Σa<sub>k</sub> ± Σb<sub>k</sub>, Σc·a<sub>k</sub> = cΣa<sub>k</sub>, Σc = cn.</p>"+
+             "<p>(2k−1)이나 (2k+1)이 보이면 Σk 꼴로 풀어 쓰는 것이 기본.</p>"},
+
+    { u:"seq", id:"seq-frac", tag:"부분분수", title:"부분분수와 무리식의 합",
+      summary:"1/(k(k+1)) 꼴은 차를 만들어 텔레스코핑.",
+      detail:"<span class='fm'>1/{k(k+1)} = 1/k − 1/(k+1)</span>"+
+             "<span class='fm'>1/{(2k−1)(2k+1)} = ½{1/(2k−1) − 1/(2k+1)}</span>"+
+             "<span class='fm'>1/{k(k+a)(k+2a)} = {1/(2a)}{1/(k(k+a)) − 1/((k+a)(k+2a))}</span>"+
+             "<p>무리식은 분모를 유리화: 1/(√(k+a)+√(k+b)) = {√(k+a) − √(k+b)}/(a−b).</p>"}
+  ];
+
+  /* ---------- 문제 데이터 ---------- */
+  var problems = [
+    { id:"Q1", tag:"지수", title:"N+1의 자릿수",
+      q:"N = (2+1)(2²+1)(2⁴+1)⋯(2⁵¹²+1)일 때, N+1은 몇 자리 수인가? (log 2 = 0.3)",
+      steps:[
+        "앞에 (2−1)을 곱해도 값은 그대로: (2−1)(2+1) = 2²−1.",
+        "이어서 (2²−1)(2²+1) = 2⁴−1, (2⁴−1)(2⁴+1) = 2⁸−1 … 계속 망원경처럼 접힙니다.",
+        "마지막 항까지 접으면 N = 2¹⁰²⁴ − 1, 따라서 N+1 = 2¹⁰²⁴.",
+        "log(N+1) = 1024 × 0.3 = 307.2 → 지표 307 → 308자리."
+      ],
+      ans:"308자리 (노트 정답). 단 실제 log 2 = 0.30103으로는 308.25 → 309자리이므로, 근삿값이 주어질 때만 308." },
+
+    { id:"Q2", tag:"상용로그", title:"3²⁰의 자릿수",
+      q:"log 2 = 0.3010, log 3 = 0.4771일 때 3²⁰은 몇 자리 수인가?",
+      steps:["log 3²⁰ = 20 × 0.4771 = 9.542.","지표가 9이므로 자릿수는 9 + 1 = 10."],
+      ans:"10자리 (노트 정답)." },
+
+    { id:"Q3", tag:"삼각함수", title:"삼각형에서 선분 AD의 길이",
+      q:"AB = 20, AC = 15, ∠A = 120°이고 D가 BC 위의 점으로 ∠BAD = 30°일 때 AD의 길이.",
+      steps:[
+        "넓이: S = ½ × 20 × 15 × sin120° = 150 × √3/2 = 75√3.",
+        "같은 넓이를 AD로 두 조각내면 ½ × 20 × AD × sin30° + ½ × 15 × AD × sin∠DAC.",
+        "∠DAC = 120° − 30° = 90°이므로 sin90° = 1. → 5AD + 7.5AD = 12.5AD.",
+        "75√3 = 12.5AD → AD = 6√3 (≈ 10.39)."
+      ],
+      ans:"AD = 6√3",
+      warn:"노트는 둘째 항에 sin120°를 넣어 60/(4+3√3)으로 흘러갔습니다. 두 조각의 각 합이 120°가 되는지 먼저 확인." },
+
+    { id:"Q4", tag:"수열", title:"근과 계수로 만든 합",
+      q:"x² + 6x − (2n−1)(2n+1) = 0의 두 근 αₙ, βₙ에 대하여 Σ(n=1~13) (αₙ/βₙ + βₙ/αₙ)의 값.",
+      steps:[
+        "근과 계수: α + β = −6, αβ = −(2n−1)(2n+1) = −(4n²−1).",
+        "α/β + β/α = (α² + β²)/αβ = {(α+β)² − 2αβ}/αβ = 36/αβ − 2.",
+        "= −36/(4n²−1) − 2 = −2 − 18{1/(2n−1) − 1/(2n+1)}.",
+        "Σ(n=1~13) = −26 − 18(1 − 1/27) = −26 − 52/3 = −130/3."
+      ],
+      ans:"−130/3 (≈ −43.33)",
+      warn:"노트는 αβ를 +(2n−1)(2n+1)로 적어 부호가 전부 뒤집혔고 마지막 계산도 미완. 12항까지면 −1032/25." },
+
+    { id:"Q5", tag:"등차", title:"Sₙ에서 일반항을 거쳐 합까지",
+      q:"등차수열 {aₙ}의 첫째항부터 제n항까지의 합이 Sₙ = n² + n일 때, Σ(k=1~10) k·aₖ의 값.",
+      steps:[
+        "a₁ = S₁ = 2. aₙ = Sₙ − Sₙ₋₁ = (n²+n) − ((n−1)²+(n−1)) = 2n.",
+        "즉 aₙ = 2n (첫째항 2, 공차 2)이고 n = 1에서도 성립.",
+        "Σk·aₖ = Σ2k² = 2 × 10·11·21/6 = 770."
+      ],
+      ans:"770 (노트 정답)" },
+
+    { id:"Q6", tag:"등비", title:"등비수열 제9항부터 제16항까지의 합",
+      q:"등비수열 {aₙ}에서 a₅ = 6, a₁₅ = 192일 때 제9항부터 제16항까지의 합.",
+      steps:[
+        "a₅ = ar⁴ = 6, a₁₅ = ar¹⁴ = 192. 나누면 r¹⁰ = 32 = 2⁵ → r = √2.",
+        "a = 6/r⁴ = 6/4 = 3/2. a₉ = ar⁸ = (3/2) × 16 = 24.",
+        "8개 항의 합 = 24{(√2)⁸ − 1}/(√2 − 1) = 24 × 15/(√2 − 1).",
+        "분모를 유리화하면 360(√2 + 1)."
+      ],
+      ans:"360(1 + √2) ≈ 869.1",
+      warn:"노트는 a를 구할 때 a·r⁹ = 6을 써서 a = 3/(8√2)로 어긋났고, 합 공식의 분모 (r−1)을 지워 765가 나왔습니다." },
+
+    { id:"Q7", tag:"로그", title:"로그가 정수가 되는 자연수의 개수",
+      q:"10 ≤ x < 1000인 자연수 x에 대하여 log x³ − log(1/x²)이 정수가 되는 x의 개수.",
+      steps:[
+        "log x³ − log(x⁻²) = 3log x + 2log x = 5log x. 이 값이 정수 k.",
+        "1 ≤ log x < 3이므로 5 ≤ k < 15 → k = 5, 6, …, 14 (10가지).",
+        "x = 10^(k/5)이 자연수가 되려면 k가 5의 배수여야 함.",
+        "k = 5 → x = 10, k = 10 → x = 100. 나머지는 무리수."
+      ],
+      ans:"2개 (x = 10, 100)",
+      warn:"노트는 k의 개수 10개를 답으로 적었습니다. 이는 x를 실수로 볼 때의 개수이고, '자연수' 조건에서 2개로 줄어듭니다." },
+
+    { id:"Q8", tag:"삼각함수", title:"직선과 사인곡선의 교점 개수",
+      q:"0 ≤ x ≤ 10π에서 직선 y = 1 − x/(5π)와 y = sin x의 교점의 개수.",
+      steps:[
+        "직선은 (0, 1)에서 (10π, −1)로 천천히 내려갑니다.",
+        "[0, 5π]는 직선이 0 이상: sin이 양수인 세 반주기 [0,π], [2π,3π], [4π,5π]에서 각 2개 → 6개(이 중 x = 5π는 두 그래프가 만나는 점).",
+        "[5π, 10π]는 직선이 음수: sin이 더 아래로 내려가는 [5π,6π] 1개, [7π,8π] 2개, [9π,10π] 2개 → 5개.",
+        "합계 11개. 교점의 x/π 값: 0.376, 0.666, 2.19, 2.859, 4.06, 5, 5.94, 7.141, 7.81, 9.334, 9.624."
+      ],
+      ans:"11개 (노트 정답)" },
+
+    { id:"Q9", tag:"지수·로그", title:"지수 조건을 로그로 바꾸는 문항 (미완성)",
+      q:"9^a = 3, 9^b = 4일 때 6^{(2a+3b)/(1−2b)}의 값. (노트 판독)",
+      steps:[
+        "a = log₉3 = 1/2, b = log₉4.",
+        "2a + 3b = 1 + log₉4³ = log₉576, 1 − 2b = log₉9 − log₉16 = log₉(9/16).",
+        "지수 = log₉576 / log₉(9/16) = log_(9/16)576 = 2·log_(3/4)24 ≈ −11.05.",
+        "값이 2.5×10⁻⁹ 수준의 무리수가 되어 예쁜 답이 나오지 않습니다."
+      ],
+      ans:"판독 불확실 — 교재 원문 확인 필요",
+      warn:"노트는 1 − 2b를 log₉48로 적었는데 이는 오기입니다. 지수 식의 분자·분모를 다시 확인하지 않으면 답을 확정할 수 없습니다." },
+
+    { id:"Q10", tag:"지수·로그", title:"2^a = 3^b = c의 조건 해석 (2023 9모 고2 16번)",
+      q:"양수 a, b, c가 2^a = 3^b = c, a² + b² = 2ab(a + b − 1)을 만족할 때 log₆c의 값.",
+      steps:[
+        "a = log₂c, b = log₃c.",
+        "조건: a² + b² = 2ab(a + b) − 2ab → (a + b)² = 2ab(a + b).",
+        "a + b > 0이므로 a + b = 2ab → 1/a + 1/b = 2.",
+        "1/a = log_c2, 1/b = log_c3 → log_c6 = 2 → log₆c = 1/2."
+      ],
+      ans:"1/2 (노트 정답, 정답 ②)" },
+
+    { id:"Q11", tag:"삼각함수", title:"|f(x)| = 3의 실근의 합 (2023 9모 고2 27번)",
+      q:"n ≥ 4인 자연수, 0 ≤ x ≤ 4에서 f(x) = (n/2)cos πx + 1. |f(x)| = 3의 서로 다른 모든 실근의 합을 g(n)이라 할 때 Σ(n=4~10) g(n).",
+      steps:[
+        "주기 2, 최대 n/2 + 1, 최소 −n/2 + 1. y = |f(x)|와 y = 3의 교점의 x좌표 합이 g(n).",
+        "n = 4: 최대가 정확히 3 → x = 0, 2, 4 → g = 6.",
+        "n = 5, 6, 7: 각 주기에서 2개씩, 합이 8.",
+        "n = 8: 최소의 절댓값이 3이 되어 경계점이 늘어 12.",
+        "n = 9, 10: 한 주기에 4개 → 합 16.",
+        "6 + 8×3 + 12 + 16×2 = 74."
+      ],
+      ans:"74",
+      warn:"노트는 '실근의 합'을 '실근의 개수'로 옮겨 적었습니다. 개수로 풀면 3+4+4+4+6+8+8 = 37로 완전히 다른 답." }
+  ];
+
+  /* ---------- 렌더 ---------- */
+  var diagrams = { exp: diagramExpLog, circle: diagramUnitCircle, waves: diagramWaves, seq: diagramSeq };
+
+  function makeConcept(c){
+    var el = document.createElement("article");
+    el.className = "card" + (c.wide ? " wide" : "");
+    el.dataset.unit = c.u;
+    var html = "<span class='tag " + c.u + "'>" + c.tag + "</span><h3>" + c.title + "</h3>";
+    if (c.summary) html += "<p>" + c.summary + "</p>";
+    html += "<div class='answer'>" + c.detail + "</div>";
+    el.innerHTML = html;
+    if (c.diagram && diagrams[c.diagram]){
+      var fig = document.createElement("div");
+      fig.className = "fig";
+      fig.appendChild(diagrams[c.diagram]());
+      var cap = document.createElement("p");
+      cap.className = "cap";
+      cap.textContent = c.diagram === "exp" ? "지수함수와 로그함수는 y = x에 대하여 대칭"
+        : c.diagram === "circle" ? "올싸탄코 — 사분면 부호 암기"
+        : c.diagram === "waves" ? "sin·cos은 주기 2π, tan는 주기 π"
+        : "등차는 같은 수를 더하고, 등비는 같은 수를 곱한다";
+      fig.appendChild(cap);
+      el.insertBefore(fig, el.querySelector(".answer"));
+    }
+    return el;
+  }
+
+  function makeProblem(p){
+    var el = document.createElement("article");
+    el.className = "card";
+    el.dataset.unit = "prob";
+    var head = document.createElement("div");
+    head.className = "qhead";
+    head.innerHTML = "<span class='qno'>" + p.id + "</span>" +
+      "<h3>" + p.title + "</h3><span class='chev'>▶</span>";
+    var steps = document.createElement("div");
+    steps.className = "steps";
+    var ol = "<ol>" + p.steps.map(function(s){ return "<li>" + s + "</li>"; }).join("") + "</ol>";
+    ol += "<div class='ans answer'><b>답</b> · " + p.ans + "</div>";
+    if (p.warn) ol += "<div class='warn'>" + p.warn + "</div>";
+    steps.innerHTML = ol;
+    var q = document.createElement("p");
+    q.style.margin = "10px 0 0";
+    q.innerHTML = "<span style='color:var(--sub);font-size:13px'>" + p.q + "</span>";
+    el.appendChild(head); el.appendChild(q); el.appendChild(steps);
+    head.addEventListener("click", function(){ el.classList.toggle("open"); });
+    return el;
+  }
+
+  var all = [];
+  cards.forEach(function(c){
+    var el = makeConcept(c);
+    el.dataset.text = (c.title + " " + (c.summary||"") + " " + c.detail + " " + c.tag).replace(/<[^>]*>/g, " ").toLowerCase();
+    document.getElementById("grid-" + c.u).appendChild(el);
+    all.push(el);
+  });
+  problems.forEach(function(p){
+    var el = makeProblem(p);
+    el.dataset.text = (p.id + " " + p.title + " " + p.q + " " + p.steps.join(" ") + " " + p.ans + " " + (p.warn||"")).toLowerCase();
+    document.getElementById("grid-prob").appendChild(el);
+    all.push(el);
+  });
+
+  /* ---------- 필터 / 검색 ---------- */
+  var state = { filter: "all", q: "" };
+  var sections = Array.prototype.slice.call(document.querySelectorAll("section.unit"));
+
+  function apply(){
+    var shown = 0;
+    all.forEach(function(el){
+      var okUnit = state.filter === "all" || el.dataset.unit === state.filter;
+      var okText = !state.q || el.dataset.text.indexOf(state.q) !== -1;
+      var vis = okUnit && okText;
+      el.hidden = !vis;
+      if (vis) shown++;
+    });
+    sections.forEach(function(sec){
+      var g = sec.querySelector(".grid");
+      var has = Array.prototype.some.call(g.children, function(c){ return !c.hidden; });
+      sec.hidden = !has;
+    });
+    document.getElementById("empty").hidden = shown !== 0;
+    document.getElementById("count").textContent = shown + "개 카드 표시 중" + (state.q ? " · “" + state.q + "”" : "");
+  }
+
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    state.filter = b.dataset.filter;
+    Array.prototype.forEach.call(this.children, function(c){ c.setAttribute("aria-pressed", String(c === b)); });
+    apply();
+  });
+
+  var qi = document.getElementById("q");
+  qi.addEventListener("input", function(){
+    state.q = this.value.trim().toLowerCase();
+    apply();
+  });
+
+  /* ---------- 다크 모드 / 암기 모드 ---------- */
+  var themeBtn = document.getElementById("themeBtn");
+  themeBtn.addEventListener("click", function(){
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    if (dark){ document.documentElement.removeAttribute("data-theme"); }
+    else { document.documentElement.setAttribute("data-theme", "dark"); }
+    themeBtn.setAttribute("aria-pressed", String(!dark));
+    themeBtn.textContent = !dark ? "☀️ 라이트" : "🌙 다크";
+    try { localStorage.setItem("math1-theme", !dark ? "dark" : "light"); } catch(e){}
+  });
+  try {
+    var saved = localStorage.getItem("math1-theme");
+    if (saved === "dark"){
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeBtn.setAttribute("aria-pressed", "true");
+      themeBtn.textContent = "☀️ 라이트";
+    }
+  } catch(e){}
+
+  var flashBtn = document.getElementById("flashBtn");
+  flashBtn.addEventListener("click", function(){
+    var on = document.body.classList.toggle("flash");
+    flashBtn.setAttribute("aria-pressed", String(on));
+    flashBtn.textContent = on ? "🃏 암기 모드 켜짐" : "🃏 암기 모드";
+    document.querySelectorAll(".answer").forEach(function(a){ a.classList.remove("revealed"); });
+  });
+
+  document.addEventListener("click", function(e){
+    var a = e.target.closest(".answer");
+    if (a && document.body.classList.contains("flash")) a.classList.toggle("revealed");
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
