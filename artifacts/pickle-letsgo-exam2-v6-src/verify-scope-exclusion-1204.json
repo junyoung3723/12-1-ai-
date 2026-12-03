@@ -1,0 +1,43 @@
+{
+ "author": "pickle-hanbyeol",
+ "date": "2026-12-04",
+ "removed": [
+  {
+   "file": "base.json",
+   "where": "focus[2]",
+   "before": "<b>5단원 문학</b> — 「카메라와 워커」·「눈길」: 인물·상황·서술자의 태도 파악, 작품 해석(11/17·11/18 수업 기록)"
+  },
+  {
+   "file": "kor.json",
+   "where": "object kor-04",
+   "removed": true
+  },
+  {
+   "file": "kor.json",
+   "where": "object kor-q3",
+   "removed": true
+  },
+  {
+   "file": "kor.json",
+   "where": "text",
+   "before": "「카메라와 워커」 = 진로·성공관의 갈등 / "
+  },
+  {
+   "file": "kor.json",
+   "where": "text",
+   "before": "「카메라와 워커」의 인물과 섞지 말 것. "
+  },
+  {
+   "file": "extras.json",
+   "where": "cheat 5단원 문학",
+   "before": "3행 → 2행"
+  },
+  {
+   "file": "extras.json",
+   "where": "planner 2026-12-02",
+   "before": "5단원 「카메라와 워커」·「눈길」 정리 + 161~190쪽"
+  }
+ ],
+ "residualInExamScope": 0,
+ "ok": true
+}
