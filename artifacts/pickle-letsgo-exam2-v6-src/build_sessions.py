@@ -17,9 +17,10 @@ REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 INCLUDE = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-src')
 OUT = os.path.join(REPO, 'artifacts', 'exam2-sessions')
 
+N_SESS = 0
 ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회']
 SHORT = {'독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미'}
-C = {'독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c'}
+C = {'독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c', '법과사회': '#92400e'}
 WD = ['월', '화', '수', '목', '금', '토', '일']
 AI_MARK = ' <em class="ai">AI</em>'
 # 회차 웹 주소 — 배포본(deed.page) 앱의 플레이어 딥링크. 경고·광고 화면 없이 바로 열린다.
@@ -283,7 +284,7 @@ def _web_section(t):
       <div class="row" style="margin-top:10px"><a class="btn pri" href="{esc(m)}" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
       <a class="btn" href="{esc(m)}/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ↗</a>
       <button class="btn" data-copyurl="{esc(m)}">주소 복사</button></div></div>
-    <div class="note">주소 형식: <code>{esc(SITE)}#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. 이 페이지 파일은 피클 앱의 ‘세션 76회차’ 미니앱에도 들어 있어 인터넷 없이도 읽을 수 있습니다. 76개 주소 전체는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
+    <div class="note">주소 형식: <code>{esc(SITE)}#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. 이 페이지 파일은 세션별 단일 HTML로도 남아 있어 인터넷 없이 읽을 수 있습니다. {N_SESS}개 주소 전체는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
   </section>"""
 
 
@@ -553,6 +554,8 @@ def main():
         by[s].sort(key=lambda x: (x['date'], int(re.sub(r'\D', '', str(x['period'])) or 0)))
     flat = [t for s in ORDER for t in by.get(s, [])]
     pos = {t['id']: i for i, t in enumerate(flat)}
+    global N_SESS
+    N_SESS = len(flat)
 
     total = 0
     for t in flat:

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>법과사회 11월 17일(화) 2교시 · 11/17 2교시 법과사회 — 형사절차 심화(기소유예·보석·상소)와 헌법재판</title>
+<meta name="description" content="법과사회 11월 17일(화) 2교시 수업 기록 — 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문·원본 링크.">
+<style>
+:root{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--ok:#15803d;--warn:#b45309;--miss:#78716c;--sh:0 10px 30px rgba(38,43,35,.06);--r:16px}
+@media (prefers-color-scheme:dark){:root{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}}
+html[data-theme="light"]{--paper:#f5f3ee;--surface:#fffefa;--surface2:#faf8f2;--ink:#20251f;--ink2:#3f463c;--muted:#71776f;--line:#e3e0d6;--line2:#efece3;--acc:#2f5140;--acc2:#e8f0e9;--sh:0 10px 30px rgba(38,43,35,.06)}
+html[data-theme="dark"]{--paper:#141613;--surface:#1b1e1a;--surface2:#20241f;--ink:#e8e6df;--ink2:#cfccc2;--muted:#9aa096;--line:#2e332c;--line2:#262a24;--acc:#9dc9ab;--acc2:#233026;--sh:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;overflow-wrap:anywhere;word-break:break-word}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--acc);padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.top .who{font-size:12px;color:var(--muted);margin-left:auto;letter-spacing:.02em}
+.icon{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:34px;height:34px;border-radius:10px;font-size:15px;cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 18px 90px}
+.hero{padding:26px 0 18px;border-bottom:1px solid var(--line2)}
+.kicker{font-size:12.5px;letter-spacing:.06em;font-weight:700;color:var(--acc);text-transform:none}
+h1{font-size:clamp(22px,5.2vw,30px);line-height:1.32;margin:8px 0 12px;letter-spacing:-.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:11.5px;padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface2);white-space:normal;max-width:100%}
+.chip.ok{border-color:#bfe3c9;background:#eaf6ee;color:#166534}
+.chip.part{border-color:#f3dfb3;background:#fdf3df;color:#92400e}
+.chip.miss{background:var(--surface2);color:var(--muted)}
+html[data-theme="dark"] .chip.ok{background:#1d2f23;color:#8ed3a3;border-color:#2f4d38}
+html[data-theme="dark"] .chip.part{background:#33290f;color:#f0c680;border-color:#54401a}
+.pager{display:flex;gap:8px;padding:14px 0 0}
+.pager a,.pager span{flex:1;text-align:center;font-size:13px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--surface);text-decoration:none;color:var(--ink2)}
+.pager span{opacity:.45}
+section.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin:16px 0;box-shadow:var(--sh)}
+section.card>h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+section.card>h2 .n{font-size:11px;color:var(--muted);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.lead{font-size:14.5px;color:var(--ink2);white-space:pre-wrap;margin:0}
+ol.toc{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink2)}
+ol.toc li{margin:3px 0}
+ul.focus{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.focus li{font-size:13.5px;line-height:1.62;color:var(--ink2);padding:10px 12px;background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--acc);border-radius:10px}
+ul.focus li b{color:var(--ink)}
+.ai-line{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.6;font-weight:700;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(47,81,64,.07),rgba(20,120,120,.06));margin-bottom:12px}
+.ai-line .tag{flex:none;font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:7px;background:var(--acc);color:#fff;white-space:nowrap}
+.ai-body p{margin:0 0 10px;font-size:14px;line-height:1.85;color:var(--ink2)}
+.ai-body p:last-child{margin-bottom:0}
+ul.trap li{border-left-color:#b45309}
+ul.trap li::marker{color:#b45309}
+.urlbox{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);margin:10px 0}
+.urlbox .ub-t{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.urlbox .ub-t b{font-size:13px}
+.urlbox code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,"D2Coding",monospace;color:var(--ink2);word-break:break-all;background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:13px;padding:8px 13px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+html[data-theme="dark"] .btn.pri{color:#0f1512}
+.btn:active{transform:translateY(1px)}
+.apps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.apps .btn.on{background:var(--acc2);border-color:var(--acc);font-weight:700}
+.frame{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface2)}
+.frame iframe{display:block;width:100%;height:70vh;min-height:420px;border:0;background:#fff}
+.empty{font-size:13px;color:var(--muted);padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
+.q{border:1px solid var(--line);border-radius:12px;padding:12px 13px;margin:10px 0;background:var(--surface2)}
+.q .qt{font-size:11.5px;color:var(--muted);margin-bottom:5px}
+.q .qq{font-size:14px;font-weight:650;line-height:1.6;margin-bottom:9px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;font:inherit;font-size:13.5px;padding:9px 11px;margin:5px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer}
+.opt .oi{font-weight:700;color:var(--acc)}
+.opt.right{border-color:#86c79a;background:#eaf6ee;color:#14532d}
+.opt.wrong{border-color:#e8b4ad;background:#fdecea;color:#7f1d1d}
+.why{font-size:13px;line-height:1.62;color:var(--ink2);margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.why b{color:var(--ink)}
+details.raw{border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+details.raw>summary{cursor:pointer;padding:12px 14px;font-size:13.5px;font-weight:700;color:var(--acc)}
+pre.raw{margin:0;padding:0 14px 14px;font:13px/1.72 ui-monospace,SFMono-Regular,"D2Coding",Menlo,monospace;white-space:pre-wrap;word-break:break-word;color:var(--ink2);max-height:70vh;overflow:auto}
+.links{display:grid;gap:8px}
+.link{display:flex;align-items:center;gap:10px;text-decoration:none;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.link .tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:3px 7px;border-radius:6px;background:var(--acc);color:#fff}
+.link .tag.bz{background:#7c3aed}
+.link b{font-size:13.5px;display:block;line-height:1.4}
+.link .sub{font-size:11.5px;color:var(--muted);word-break:break-all}
+.foot{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;font-size:12px;color:var(--muted);line-height:1.7}
+@media (max-width:420px){section.card{padding:15px 14px 13px;border-radius:14px}.wrap{padding:0 12px 80px}}
+@media print{.top,.pager,.btn,.apps{display:none}section.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="./index.html">← 세션 목록</a>
+  <span class="who">법과사회 · 11월 17일(화) · 2교시</span>
+  <button class="icon" id="themeBtn" aria-label="라이트/다크 전환">☾</button>
+</div>
+<div class="wrap">
+  <header class="hero">
+    <div class="kicker">법과사회 · 11월 17일(화) 2교시 · 3,300자</div>
+    <h1>11/17 2교시 법과사회 — 형사절차 심화(기소유예·보석·상소)와 헌법재판</h1>
+    <div class="chips">
+      <span class="chip part">일부 연동</span>
+      <span class="chip">시험 미정</span>
+      <span class="chip">Ⅲ. 사회생활과 법</span>
+      <span class="chip">출처 퍼플렉시티 세션 정리(2026-12-02 내보내기)</span>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <a class="btn" href="#ai">AI 해설</a>
+      <a class="btn" href="#point">출제 포인트</a>
+      <a class="btn" href="#raw">전사본 전문</a>
+      <button class="btn" id="readBtn" data-read="law1117p2">읽음 표시</button>
+    </div>
+  </header>
+
+  <nav class="pager"><a href="./law1116p3.html">← 11/16 3교시 법과사회 — 범…</a><a href="./law1124p2.html">11/24 2교시 법과사회 — 청… →</a></nav>
+
+  <section class="card" id="sum">
+    <h2><span class="n">01</span>핵심 요약</h2>
+    <ol class="toc"><li>형사절차: 기소유예와 집행유예</li><li>헌법재판소와 대법원</li><li>헌법소원</li><li>상소제도</li><li>**항소**: 1심 판결에 불복해 2심을 구하는 상소입니다.</li><li>**상고**: 2심 판결에 불복해 대법원에 상급심을 구하는 상소입니다.</li><li>**항고**: 판결이 아니라 **명령·결정·처분** 등에 대해 불복하는 절차입니다.</li><li>사법권의 독립</li></ol>
+    <p class="lead" style="margin-top:12px">수업 내용을 **헌법·형사절차·노동법**으로 정리하면 아래와 같습니다. 다만 녹취에 몇 가지 사실 오류가 있어, 시험 대비용으로는 아래의 **수정된 핵심**을 기준으로 외우는 것이 좋습니다.
+
+## 형사절차: 기소유예와 집행유예
+
+| 구분 | 기소유예 | 집행유예 |
+|---|---|---|
+| 결정 주체 | 검사 | 법원(판사) |
+| 시점 | 기소 전 | 유죄 판결 후 |
+| 의미 | 검사가 기소하지 않음 | 형을 선고하되 일정 기간 집행을 유예 |
+| 전과·불이익 | 기소되지 않았으므로 피고인이 아님 | 유죄 판결이므로 전과가 생김 |
+| 형사보상 청구 | 원칙적으로 불가 | 무죄가 확정된 경우에 가능 |
+
+갑이 **기소유예**를 받았다면 검사가 기소하지 않은 것이므로, 갑은 재판을 받지 않았고 피고인이 아닙니다. 반대로 을이 유죄 판결을 받고 집행유예를 받았다면, 을은 이미 유죄가 인정된 상태입니다. 따라서 “갑과 을 모두 피고인으로 전환된다”는 설명은 틀립니다. 기소되어야 피고인이 됩니다.
+
+## 헌법재판소와 대법원
+
+- **헌법재판소**: 법률의 위헌 여부를 심판하며, 법원의 제청을 받아 심판합니다. 위헌 결정을 받은 법률 또는 조항은 원칙적으로 그 결정일부터 효력을 상실합니다.[1]
+- **대법원**: 명령·규칙·처분이 헌법이나 법률에 위반되는지에 대한 **최종 심사권**을 가집니다.[2][1]
+- 법원은 재판의 전제가 되는 법률의 위헌 여부에 대해, **당사자의 신청이 없어도 직권으로** 헌법재판소에 위헌 법률 심판을 제청할 수 있습니다.[1]
+- 따라서 “대법원이 헌법재판소에 위헌 법률 심판을 청구한다”는 표현보다는, **법원이 헌법재판소에 제청한다**가 정확합니다.[2][1]
+- 헌법재판소는 9명의 재판관으로 구성되며, 재판관은 대통령이 임명합니다. 다만 대통령이 임명하기 전에 국회의 인사청문회 등 절차가 따로 있으므로, “지명”과 “임명”은 구분해야 합니다.
+
+## 헌법소원
+
+- **권리구제형 헌법소원**: 공권력의 행사 또는 불행사로 인해 헌법상 보장된 기본권을 침해받은 사람이 청구하는 제도입니다.
+- **법률에 대한 헌법소원**: 법률이 기본권을 침해하는지 다투는 제도로, 과거에는 제한적이었으나 현재는 일정 요건을 갖춘 경우 가능합니다. 다만 녹취에서 “재판 전 헌법소원 가능 여부”는 제도 변화와 예외가 있어, 단순히 “가능하다/불가능하다”로 외우기보다 **법률에 대한 헌법소원은 별도의 요건이 있다**고 정리하는 편이 안전합니다.[3]
+- 헌법재판소의 결정에서 “인용”은 청구가 받아들여진 것이고, “기각”은 청구가 이유 없다고 판단된 것입니다.
+
+## 상소제도
+
+- **항소**: 1심 판결에 불복해 2심을 구하는 상소입니다.
+- **상고**: 2심 판결에 불복해 대법원에 상급심을 구하는 상소입니다.
+- **항고**: 판결이 아니라 **명령…</p>
+    <div class="note">시험 범위: —</div>
+  </section>
+
+
+  <section class="card" id="ai">
+    <h2><span class="n">02</span>AI 선생님 해설 <span class="chip">개념 · 포인트 · 함정 · 암기</span></h2>
+    <div class="ai-line"><span class="tag">한 줄</span><span>기소유예는 검사, 집행유예는 법원 — 주체와 시점이 다르다.</span></div>
+    <div class="ai-body"><p>11/17 2교시는 형사절차 심화와 헌법재판, 상소 제도를 정리했습니다. 기소유예는 검사가 기소하지 않고 끝내는 처분이고, 집행유예는 법원이 유죄를 선고한 뒤 형의 집행을 미루는 것입니다.</p><p>헌법재판에서는 법원이 위헌법률심판을 제청하고, 개인은 헌법소원을 청구합니다. 상소는 항소(1심→2심), 상고(2심→대법원), 항고(명령·결정)로 나뉩니다.</p></div>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">출제 포인트</b></div>
+    <ul class="focus"><li>기소유예(검사·기소 전) vs 집행유예(법원·유죄 판결 후)</li><li>위헌법률심판은 법원의 제청, 헌법소원은 개인의 청구</li><li>항소·상고·항고의 대상 구분</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">함정 · 오답 주의</b></div>
+    <ul class="focus trap"><li>기소유예를 법원의 판단으로 쓰기</li><li>제청과 청구의 주체를 뒤바꾸기</li><li>항고를 판결에 대한 불복으로 쓰기</li></ul>
+    <div class="note" style="margin:14px 0 6px"><b style="color:var(--ink)">한눈에 외우는 요약 · 연결 팁</b></div>
+    <ul class="focus"><li>검사=기소, 판사=형</li><li>1심→항소, 2심→상고, 명령·결정→항고</li></ul>
+    <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하세요.</div>
+  </section>
+
+  <section class="card" id="point">
+    <h2><span class="n">03</span>출제 포인트</h2>
+    <ul class="focus"><li>이 과목의 출제 포인트가 아직 정리되지 않았습니다.</li></ul>
+    <div class="note">범위표·수업 기록 기준입니다. 시험 전 범위표를 한 번 더 확인하세요.</div>
+  </section>
+
+  <section class="card" id="app">
+    <h2><span class="n">04</span>학습앱</h2>
+    <div class="empty">이 회차에 따로 저장된 학습앱은 없습니다. 전사본 원문과 퀴즈로 복습하세요.</div>
+  </section>
+
+  <section class="card" id="quiz"><h2><span class="n">05</span>퀴즈</h2><div class="empty">이 과목의 퀴즈 묶음이 아직 없습니다.</div></section>
+
+  <section class="card" id="raw">
+    <h2><span class="n">06</span>전사본 원문 <span class="chip">3,300자</span></h2>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="copyBtn">전문 복사</button><span class="chip">출처 퍼플렉시티 세션 정리(2026-12-02 내보내기)</span></div>
+    <details class="raw"><summary>원문 펼치기 (3,300자)</summary><pre class="raw" id="rawBody">수업 내용을 **헌법·형사절차·노동법**으로 정리하면 아래와 같습니다. 다만 녹취에 몇 가지 사실 오류가 있어, 시험 대비용으로는 아래의 **수정된 핵심**을 기준으로 외우는 것이 좋습니다.
+
+## 형사절차: 기소유예와 집행유예
+
+| 구분 | 기소유예 | 집행유예 |
+|---|---|---|
+| 결정 주체 | 검사 | 법원(판사) |
+| 시점 | 기소 전 | 유죄 판결 후 |
+| 의미 | 검사가 기소하지 않음 | 형을 선고하되 일정 기간 집행을 유예 |
+| 전과·불이익 | 기소되지 않았으므로 피고인이 아님 | 유죄 판결이므로 전과가 생김 |
+| 형사보상 청구 | 원칙적으로 불가 | 무죄가 확정된 경우에 가능 |
+
+갑이 **기소유예**를 받았다면 검사가 기소하지 않은 것이므로, 갑은 재판을 받지 않았고 피고인이 아닙니다. 반대로 을이 유죄 판결을 받고 집행유예를 받았다면, 을은 이미 유죄가 인정된 상태입니다. 따라서 “갑과 을 모두 피고인으로 전환된다”는 설명은 틀립니다. 기소되어야 피고인이 됩니다.
+
+## 헌법재판소와 대법원
+
+- **헌법재판소**: 법률의 위헌 여부를 심판하며, 법원의 제청을 받아 심판합니다. 위헌 결정을 받은 법률 또는 조항은 원칙적으로 그 결정일부터 효력을 상실합니다.[1]
+- **대법원**: 명령·규칙·처분이 헌법이나 법률에 위반되는지에 대한 **최종 심사권**을 가집니다.[2][1]
+- 법원은 재판의 전제가 되는 법률의 위헌 여부에 대해, **당사자의 신청이 없어도 직권으로** 헌법재판소에 위헌 법률 심판을 제청할 수 있습니다.[1]
+- 따라서 “대법원이 헌법재판소에 위헌 법률 심판을 청구한다”는 표현보다는, **법원이 헌법재판소에 제청한다**가 정확합니다.[2][1]
+- 헌법재판소는 9명의 재판관으로 구성되며, 재판관은 대통령이 임명합니다. 다만 대통령이 임명하기 전에 국회의 인사청문회 등 절차가 따로 있으므로, “지명”과 “임명”은 구분해야 합니다.
+
+## 헌법소원
+
+- **권리구제형 헌법소원**: 공권력의 행사 또는 불행사로 인해 헌법상 보장된 기본권을 침해받은 사람이 청구하는 제도입니다.
+- **법률에 대한 헌법소원**: 법률이 기본권을 침해하는지 다투는 제도로, 과거에는 제한적이었으나 현재는 일정 요건을 갖춘 경우 가능합니다. 다만 녹취에서 “재판 전 헌법소원 가능 여부”는 제도 변화와 예외가 있어, 단순히 “가능하다/불가능하다”로 외우기보다 **법률에 대한 헌법소원은 별도의 요건이 있다**고 정리하는 편이 안전합니다.[3]
+- 헌법재판소의 결정에서 “인용”은 청구가 받아들여진 것이고, “기각”은 청구가 이유 없다고 판단된 것입니다.
+
+## 상소제도
+
+- **항소**: 1심 판결에 불복해 2심을 구하는 상소입니다.
+- **상고**: 2심 판결에 불복해 대법원에 상급심을 구하는 상소입니다.
+- **항고**: 판결이 아니라 **명령·결정·처분** 등에 대해 불복하는 절차입니다.
+- 모든 사건이 반드시 3심까지 가는 것은 아닙니다. 특허, 선거, 가사 등 일부 사건은 심급 제한이나 특별절차가 적용될 수 있습니다.
+- 1심이 단독판사였던 사건의 항소심이 지방법원 합의부에서 진행될 수 있고, 반드시 고등법원으로 가는 것은 아닙니다.
+
+## 사법권의 독립
+
+- 사법권은 법을 적용하고 분쟁을 판단하는 국가권력입니다.
+- 헌법은 **법원의 독립**과 **법관의 독립**을 보장합니다.
+- 법관은 임기 중 원칙적으로 파면되지 않지만, **금고 이상의 형을 받거나 심신장애로 장기간 직무를 수행할 수 없는 경우 등 법률이 정한 사유**가 있으면 파면될 수 있습니다. 따라서 “판사는 절대 파면될 수 없다”는 설명은 틀립니다.
+
+## 국가기관의 견제
+
+- **국회**: 대통령, 국무총리, 국무위원 등에 대해 탄핵소추를 발의할 수 있습니다.
+- **헌법재판소**: 국회의 탄핵소추를 받아 탄핵 심판을 합니다.
+- **대법원장·헌법재판소장**: 대통령이 임명하되, 헌법재판소장의 임명에는 국회의 동의가 필요합니다.
+- 국회가 대법원장이나 헌법재판소장에 대해 할 수 있는 것은 **탄핵소추**이며, 일반적인 “해임 건의”가 아닙니다. 국무총리·국무위원에 대한 해임건의는 별도 제도입니다.
+
+## 노동법의 등장
+
+근대 자본주의에서는 **자유방임주의**와 **계약자유의 원칙**에 따라 임금·근로시간·근로조건을 사용자와 근로자가 자유롭게 정했습니다. 그러나 경제적 약자인 근로자는 저임금·장시간 노동·열악한 작업환경을 감수해야 했고, 이를 개선하기 위해 국가가 개입하는 **사회법**, 특히 **노동법**이 등장했습니다.
+
+- 노동법의 목적: 근로자의 인간다운 생활과 생존권 보장
+- 대표 법률: 근로기준법, 노동조합 및 노동관계조정법, 최저임금법 등
+- 핵심 원리: 계약자유를 제한하더라도 최저 기준을 보장하여 근로자를 보호
+
+## 근로기준법 핵심
+
+- **근로시간**: 원칙적으로 1일 8시간, 1주 40시간을 넘을 수 없습니다.[4][5]
+- **연장근로**: 근로자와 사용자가 합의하면 1주 12시간 한도로 연장할 수 있습니다. 따라서 일반적인 한도는 주 52시간입니다.[5][6][7]
+- **휴게시간**: 4시간 근로 시 30분 이상, 8시간 근로 시 1시간 이상을 **근로시간 도중**에 부여해야 합니다.[8][9][10]
+- 휴게시간은 근로시간에 포함되지 않으며, 원칙적으로 임금도 지급되지 않습니다.[8]
+- **임금**: 통화로 직접 근로자에게 전액 지급하고, 매월 1회 이상 일정한 날짜에 지급해야 합니다.
+- **최저임금**: 2026년 적용 최저임금은 시간급 10,320원입니다. 일급은 82,560원, 월 환산액은 2,156,880원입니다. 녹취의 “12,320원”은 잘못된 수치입니다.[11][12][13]
+- 근로기준법 기준은 **최저기준**이므로, 이보다 불리한 근로조건을 정한 근로계약은 그 부분이 무효이고 법정 기준이 적용됩니다.
+- 근로계약서에는 임금, 근로시간, 휴일, 휴가, 업무 내용 등을 **서면으로 명시**하는 것이 원칙입니다.
+
+## 시험용 오답 정리
+
+- **기소유예 = 검사의 처분**, **집행유예 = 법원의 판결**
+- **기소유예를 받은 사람은 피고인이 아니다**
+- **위헌 법률 심판 제청은 법원**, **명령·규칙·처분의 최종 심사는 대법원**
+- **헌법재판소는 법률의 위헌 여부를 심판한다**
+- **대법원은 헌법재판소의 심판을 ‘청구’하는 기관이 아니라, 법원이 제청한다**
+- **판사도 금고 이상의 형 등 법정 사유가 있으면 파면될 수 있다**
+- **탄핵소추는 국회가 하고, 탄핵심판은 헌법재판소가 한다**
+- **2026년 최저임금은 시간급 10,320원이다**[12][11]
+- **휴게시간은 근로시간 도중에 주어야 하며, 근로시간에 포함되지 않는다**[10][8]</pre></details>
+    <div class="note">급우 이름·연락처는 AGENTS.md 3조에 따라 ○○로 가렸습니다.</div>
+  </section>
+
+  <section class="card" id="src">
+    <h2><span class="n">07</span>원본 링크</h2>
+    <div class="links"><a class="link" href="https://www.perplexity.ai/session/fb45055d-5dde-4a09-8398-8e31341d3c96" target="_blank" rel="noopener noreferrer"><span class="tag">PX</span><span><b>11/17 2교시 법과사회 — 형사절차·헌재·노동법</b><span class="sub">https://www.perplexity.ai/session/fb45055d-5dde-4a09-8398-8e31341d3c96</span></span></a></div>
+    <div class="note">근거: artifacts/manus-q-perplexity-review</div>
+    <div class="note">퍼플렉시티·베이즈 링크는 구글 계정으로 로그인해야 열립니다.</div>
+  </section>
+
+  <section class="card" id="web">
+    <h2><span class="n">08</span>이 수업의 웹 주소</h2>
+    <p class="lead" style="font-size:13.5px;margin-bottom:6px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 앱의 플레이어와 같습니다(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크). 탭을 지정하지 않으면 AI 해설(해설이 없으면 핵심 요약)로 열립니다.</p>
+    <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">경고창 없음 · 바로 열림</span></div>
+      <code>https://exam2-1019-1201.deed.page/#/lecture/law1117p2</code>
+      <div class="row" style="margin-top:10px"><a class="btn pri" href="https://exam2-1019-1201.deed.page/#/lecture/law1117p2" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
+      <a class="btn" href="https://exam2-1019-1201.deed.page/#/lecture/law1117p2/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ↗</a>
+      <button class="btn" data-copyurl="https://exam2-1019-1201.deed.page/#/lecture/law1117p2">주소 복사</button></div></div>
+    <div class="note">주소 형식: <code>https://exam2-1019-1201.deed.page/#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. 이 페이지 파일은 세션별 단일 HTML로도 남아 있어 인터넷 없이 읽을 수 있습니다. 96개 주소 전체는 <a href="index.html">세션 목록</a>과 통합 앱의 ‘세션 링크’에서 한 번에 볼 수 있습니다.</div>
+  </section>
+
+  <nav class="pager"><a href="./law1116p3.html">← 11/16 3교시 법과사회 — 범…</a><a href="./law1124p2.html">11/24 2교시 법과사회 — 청… →</a></nav>
+  <div class="foot">
+    <b>법과사회 · 11월 17일(화) 2교시</b> · 세션별 단일 HTML (pickle-hanbyeol, 2026-12-02)<br>
+    웹에서 이 회차 열기: <a href="https://exam2-1019-1201.deed.page/#/lecture/law1117p2" target="_blank" rel="noopener noreferrer">2차고사 스튜디오</a> · <a href="./index.html">세션 목록</a>
+  </div>
+</div>
+<script>window.__APPS__=[];</script>
+<script>
+(function(){
+  var K='sess.';
+  function get(k,d){try{var v=localStorage.getItem(K+k);return v==null?d:JSON.parse(v)}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem(K+k,JSON.stringify(v))}catch(e){}}
+  document.documentElement.setAttribute('data-theme',get('theme','light'));
+  var tb=document.getElementById('themeBtn');
+  function paintT(){tb.textContent=document.documentElement.getAttribute('data-theme')==='dark'?'☀':'☾'}
+  paintT();
+  tb.addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);set('theme',t);paintT();
+  });
+  // 학습앱 전환 — 페이지 이동 없이 iframe 문서만 바꾼다.
+  var apps=window.__APPS__||[];
+  document.querySelectorAll('[data-app]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var a=apps.filter(function(x){return x.id===b.getAttribute('data-app')})[0];
+      var host=document.getElementById('appHost');
+      if(!a||!host) return;
+      host.innerHTML='';
+      var f=document.createElement('iframe');
+      f.title=a.name||'학습앱';
+      f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups allow-modals');
+      f.srcdoc=a.html;
+      host.appendChild(f);
+      document.querySelectorAll('[data-app]').forEach(function(x){x.classList.toggle('on',x===b)});
+    });
+  });
+  // 웹 주소 복사 (이 회차의 링크)
+  document.querySelectorAll('[data-copyurl]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.getAttribute('data-copyurl');
+      function done(){var t=b.textContent;b.textContent='복사됨 ✓';setTimeout(function(){b.textContent=t},1400)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done).catch(function(){})}
+    });
+  });
+  // 퀴즈 — 정답을 누르면 그 자리에서 해설이 열린다.
+  document.querySelectorAll('.q').forEach(function(q){
+    q.querySelectorAll('[data-opt]').forEach(function(b){
+      b.addEventListener('click',function(){
+        if(q.dataset.done) return; q.dataset.done='1';
+        var a=Number(q.dataset.a), pick=Number(b.getAttribute('data-opt'));
+        q.querySelectorAll('[data-opt]').forEach(function(x){
+          var v=Number(x.getAttribute('data-opt'));
+          if(v===a) x.classList.add('right'); else if(v===pick) x.classList.add('wrong');
+        });
+        var w=q.querySelector('.why'); if(w) w.hidden=false;
+        var arr=get('wrong',[]); if(pick!==a){arr.push(q.dataset.id);set('wrong',arr.slice(-200))}
+      });
+    });
+  });
+  // 읽음 표시
+  var rb=document.getElementById('readBtn');
+  if(rb){var id=rb.getAttribute('data-read');
+    function paint(){var on=(get('read',[])||[]).indexOf(id)>=0;rb.textContent=on?'✓ 읽음':'읽음 표시';rb.classList.toggle('pri',on)}
+    paint();
+    rb.addEventListener('click',function(){
+      var arr=get('read',[])||[]; var i=arr.indexOf(id);
+      if(i>=0) arr.splice(i,1); else arr.push(id);
+      set('read',arr); paint();
+    });
+  }
+  // 전사본 복사
+  var cb=document.getElementById('copyBtn');
+  if(cb){cb.addEventListener('click',function(){
+    var el=document.getElementById('rawBody'); if(!el) return;
+    var t=el.textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb.textContent='복사됨 ✓';setTimeout(function(){cb.textContent='전문 복사'},1500)}).catch(function(){cb.textContent='복사 실패'})}
+    else{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);cb.textContent='선택됨 — 길게 눌러 복사'}
+  })}
+})();
+</script>
+<script>(function(){try{document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);}catch(err){}})();</script>
+</body>
+</html>
