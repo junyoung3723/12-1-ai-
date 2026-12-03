@@ -1,0 +1,38 @@
+from playwright.sync_api import sync_playwright
+T = '/workspace/work/12-1-ai-/artifacts/exam2-full-1019-1201-app.html'
+url = 'file://' + T
+import urllib.parse
+law = urllib.parse.quote('법과사회')
+with sync_playwright() as pw:
+    b = pw.chromium.launch(args=['--no-sandbox'])
+    ctx = b.new_context(viewport={'width': 390, 'height': 844}, locale='ko-KR', device_scale_factor=2)
+    p = ctx.new_page(); errs = []; perrs = []
+    p.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+    p.on('pageerror', lambda e: perrs.append(str(e)))
+    p.goto(url + '#/course/' + law, wait_until='load'); p.wait_for_timeout(700)
+    print('law cards', p.eval_on_selector_all('.subject-card, .course-hero', 'n=>n.length'))
+    print('law chapters', p.eval_on_selector_all('.chapter', 'n=>n.length'))
+    print('law lectures', p.eval_on_selector_all('.lecture', 'n=>n.length'))
+    print('overflow', p.evaluate('()=>document.documentElement.scrollWidth-window.innerWidth'))
+    p.screenshot(path='/workspace/downloads/exam2_v7_law_course.png')
+    p.click('.lecture'); p.wait_for_timeout(500)
+    print('player', p.text_content('.sheet-title h2'))
+    p.click('.tab:has-text("AI 해설")'); p.wait_for_timeout(300)
+    print('ai len', len(p.inner_text('#plBody')))
+    p.click('.tab:has-text("전사본 원문")'); p.wait_for_timeout(300)
+    print('raw len', p.eval_on_selector('#rawBody', 'n=>n.textContent.length'))
+    p.click('.sheet [data-close]'); p.wait_for_timeout(300)
+    p.goto(url + '#/cheat', wait_until='load'); p.wait_for_timeout(500)
+    tabs = p.eval_on_selector_all('.cheat-tabs .chip', 'n=>n.map(x=>x.textContent.trim())')
+    print('cheat tabs', tabs)
+    p.click('[data-cheat-subj="법과사회"]'); p.wait_for_timeout(400)
+    print('cheat subject', p.text_content('.sec-hd h2'))
+    p.screenshot(path='/workspace/downloads/exam2_v7_law_cheat.png')
+    p.goto(url + '#/mock', wait_until='load'); p.wait_for_timeout(500)
+    cards = p.eval_on_selector_all('.mock-card b', 'n=>n.map(x=>x.textContent.trim())')
+    print('mock cards', cards)
+    p.click('[data-mock-start="법과사회"]'); p.wait_for_timeout(500)
+    print('law omr', p.eval_on_selector_all('.omr-b', 'n=>n.length'), 'q', p.text_content('.mock-q .qq')[:50])
+    p.screenshot(path='/workspace/downloads/exam2_v7_law_mock.png')
+    print('console', errs, 'pageerrors', perrs)
+    ctx.close(); b.close()

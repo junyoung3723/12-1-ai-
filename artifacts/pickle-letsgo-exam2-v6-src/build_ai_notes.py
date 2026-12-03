@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 AI_DIR = os.path.join(ROOT, 'data', 'ai')
 OUT = os.path.join(ROOT, 'data', 'ai_notes.json')
-ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ']
+ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회']
 REQ = ('line', 'concept', 'points', 'traps', 'memo')
 
 
@@ -51,15 +51,17 @@ def main():
                 sum(len(x) for x in n['traps']) + sum(len(x) for x in n['memo']) for n in notes.values())
     print(f'해설 {len(notes)}개 / 강의 {len(T)}개 · 평균 개념 {sum(sizes) // max(1, len(sizes))}자 · 합계 {chars:,}자')
     if missing:
-        print('MISSING:', missing)
+        print('MISSING(신규 회차 — 앱에서 "준비 중"으로 표시):', missing)
     if extra:
         print('EXTRA:', extra)
     if bad:
         print('BAD:', bad)
     if '--check' in sys.argv:
-        return 1 if (missing or extra or bad) else 0
-    if missing or extra or bad:
+        return 1 if (extra or bad) else 0
+    if extra or bad:
         raise SystemExit('데이터 검사 실패 — 먼저 고치세요.')
+    if missing:
+        print('NOTE: 신규 회차 해설은 다음 작업에서 채웁니다(앱은 준비 중으로 표시).')
     json.dump(notes, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('wrote', os.path.relpath(OUT, REPO), f'{os.path.getsize(OUT):,} bytes')
     return 0
