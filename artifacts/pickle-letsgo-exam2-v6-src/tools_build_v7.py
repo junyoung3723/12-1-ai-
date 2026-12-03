@@ -25,6 +25,28 @@ EXAM = {'독서와작문': '12/07(월) 1교시', '물리학Ⅰ': '12/07(월) 2�
 MINE = {'정치': POL, '영어Ⅱ': ENG, '미적분Ⅰ': CALC, '법과사회': LAW}
 
 
+def balance_options(items, seed):
+    """정답 위치를 ①~⑤에 고르게 분배한다(원본 해설은 그대로, 선지만 자리를 바꾼다)."""
+    import random
+    rnd = random.Random(seed)
+    out = []
+    for i, q in enumerate(items):
+        q = dict(q)
+        opts = list(q['opts'])
+        target = i % 5
+        a = q['a']
+        if a != target:
+            opts[a], opts[target] = opts[target], opts[a]
+            q['opts'] = opts
+            q['a'] = target
+        out.append(q)
+    # 순서를 한 번 섞어 과목 안에서 위치가 규칙적으로 보이지 않게 한다
+    rnd.shuffle(out)
+    for i, q in enumerate(out, 1):
+        q['n'] = i
+    return out
+
+
 def seed(subj):
     """기존 퀴즈(객관식·OX·단답)를 '예비 개념 확인'으로 변환 — 시험 OMR에는 넣지 않는다."""
     p = os.path.join(INCLUDE, FILES[subj])
@@ -42,7 +64,7 @@ def main():
     subjects, items, prep = [], {}, {}
     for s in ORDER:
         if s in MINE:
-            qs = [{k: v for k, v in q.items()} for q in MINE[s]]
+            qs = balance_options(MINE[s], seed=hash(s) % 10000)
             for q in qs:
                 q['seed'] = False
             ready, minutes = True, 25
