@@ -282,7 +282,7 @@
 
       <section class="sec">
         <div class="sec-hd">
-          <div><h2>날짜 블록 아카이브</h2><p>10/19 ~ 12/02 · ${days}일의 기록. 날짜 블록을 누르면 그날의 글이 펼쳐집니다.</p></div>
+          <div><h2>날짜 블록 아카이브</h2><p>${(() => { const ds = ALL_LEC.map(l => l.date).filter(Boolean).sort(); const f = d => d.slice(5, 7).replace(/^0/, '') + '/' + d.slice(8, 10); return ds.length ? f(ds[0]) + ' ~ ' + f(ds[ds.length - 1]) : '10/19 ~ 12/02'; })()} · ${days}일의 기록. 날짜 블록을 누르면 그날의 글이 펼쳐집니다.</p></div>
           <a class="btn btn-sm" href="#/archive">전체 보기</a>
         </div>
         <div class="grid g-3">
