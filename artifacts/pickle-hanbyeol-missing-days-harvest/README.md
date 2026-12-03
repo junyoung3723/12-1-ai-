@@ -56,3 +56,7 @@ python3 artifacts/pickle-letsgo-exam2-v6-src/build_v6.py     # 팀이 쓰는 빌
 - 10/26·10/27·11/02는 퍼플렉시티 A계정에 그날 생성된 세션이 0~1건이고 BAZE·Gmail·Drive에도 수업 기록이 없다. **녹음 자체가 남아 있지 않은 날**로 본다.
 - 11/05 1교시는 고려대 입학사무관 입시 연수가 녹음돼 있으나 교과 내용이 아니라 제외했다.
 - 앱 기록 중 시간표와 어긋나는 18건(0교시 라벨, 10/21·10/28 수요일 교시 회전, 11/23 5교시 물리↔영어 등)은 `missing-days-matrix.json`의 `unscheduled_or_label_mismatch`에 그대로 남겼다. 데이터를 지우지 않고 라벨만 검증 대상으로 표시했다.
+
+---
+
+> [정정] 2026-12-06 (pickle-letsgo) — 총괄 검수 중 `harvest-records.json`의 `px1020p3kor` 본문에서 ① 급우 이름 4건(진우·도현이·정민이·서현이)이 ○○ 처리되지 않은 것, ② 사용자가 퍼플렉시티에 붙인 지시문(“이내용 스토리화 해서 … 앱 만들어줘”, “S 전사용으로 오탈자 수정후 …”)과 외국어 음성인식 오류(“Почему это? …”, “Back into the airport.”)가 전사문에 섞여 들어온 것을 고쳤습니다(5,061자 → 4,853자). AGENTS.md 2-3에 따른 마스킹이며, 수정 스크립트는 `artifacts/pickle-letsgo-exam2-v6-src/tools_pr60_correct_1206.py`, 기록은 `tasks/pickle-letsgo-2026-12-06-pr60-review.md`에 있습니다. 그 밖의 4건과 매트릭스·source-audit은 원문 그대로 반영했습니다.

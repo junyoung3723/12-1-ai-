@@ -79,14 +79,41 @@ def load():
     return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions
 
 
+def raw_block(raw, target=1300000):
+    """RAW 를 4MB 상한에 걸리지 않게 여러 const 로 나눠 내보낸다.
+
+    deed.page 요청 본문 상한이 4MB라, 전사가 늘면 `const RAW=` 한 덩어리가 4MB를 넘는다.
+    껍데기(RAW) + 전사 묶음(RAWP1..n)으로 쪼개고 마지막에 concat 으로 이어 붙인다.
+    (클래식 스크립트는 최상위 const 를 공유하므로 뒤 파일에서 이어 붙여도 그대로 보인다.)
+    """
+    skel = {k: v for k, v in raw.items() if k != 'transcripts'}
+    skel['transcripts'] = []
+    groups, cur, size = [], [], 0
+    for t in raw['transcripts']:
+        b = len(json.dumps(t, ensure_ascii=False).encode())
+        if cur and size + b > target:
+            groups.append(cur)
+            cur, size = [], 0
+        cur.append(t)
+        size += b
+    if cur:
+        groups.append(cur)
+    out = 'const RAW=' + js_json(skel) + ';\n'
+    for n, g in enumerate(groups, 1):
+        out += 'const RAWP%d=' % n + js_json(g) + ';\n'
+    out += 'RAW.transcripts=[].concat(' + ','.join('RAWP%d' % n for n in range(1, len(groups) + 1)) + ');\n'
+    return out, [len(g) for g in groups]
+
+
 def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions):
+    rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
-        'const RAW=' + js_json(raw) + ';\n'
+        + rawjs +
         'const EXTRA=' + js_json(extra) + ';\n'
         'const COURSES=' + js_json(courses) + ';\n'
         'const SESS=' + js_json(sessions) + ';\n'
