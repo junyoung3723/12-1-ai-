@@ -1,0 +1,637 @@
+{
+  "meta": {
+    "title": "대화기록(피클 채팅) 발 2학기 2차고사 7과목 공부 데이터 수확",
+    "author": "pickle-hanbyeol (@junghanbyeol4)",
+    "generated": "2026-12-04T01:52:43+09:00",
+    "source_scope": {
+      "history_days_checked": 19,
+      "history_range": "2026-11-16 ~ 2026-12-04",
+      "history_messages_scanned": {
+        "user_text": 1041,
+        "assistant_text": 3005
+      },
+      "episodes_checked": "memory/episodes 155건 중 제목·TLDR상 공부 관련 41건 — 모두 같은 세션의 요약이라 대화 원문(history)과 내용이 겹쳐 별도 수확 없음",
+      "topics_checked": [
+        "school-and-study (본문 확인)",
+        "github-ai-collab (본문 확인)"
+      ],
+      "attachments_checked": "attachments/2026-11-17~2026-12-04 — 공부 관련 첨부 중 영어Ⅱ 수행평가 원고(2026-11-26)와 시험지 16번 사진(2026-12-02) 확인"
+    },
+    "subjects": [
+      "독서와작문",
+      "물리학Ⅰ",
+      "정치",
+      "영어Ⅱ",
+      "생명과학",
+      "미적분Ⅰ",
+      "법과사회"
+    ],
+    "dedup_basis": [
+      "artifacts/pickle-letsgo-exam2-v6-src/data/raw.json (전사 97건) — main 기준",
+      "artifacts/pickle-letsgo-exam2-v6-src/data/ai_notes.json",
+      "artifacts/pickle-letsgo-exam2-v6-src/data/concepts.json",
+      "artifacts/pickle-letsgo-exam2-v6-src/data/v7.json (모의 160문항·치트시트 7과목)",
+      "artifacts/pickle-letsgo-exam2-v6-src/data/comments.json (선생님 코멘트 80건)",
+      "reports/perplexity-period-sessions-2026-12-04.json (55세션 질문·답변)",
+      "reports/missing-origin-links-2026-12-04.json (누락·중복 회차 정리)"
+    ],
+    "privacy": "급우·교사 실명은 ○○, 학번·전화·메일·주소는 제외.",
+    "quote_policy": "`verbatim`은 대화에 남은 문장을 그대로 옮기되 마크다운 강조 기호(**, `)만 덜어냈다. 내용·어순은 고치지 않았다.",
+    "note": "대화기록에는 수업 내용 원문이 거의 남지 않는다(수업은 퍼플렉시티·BAZE 전사로 흘러가고, 그 전사는 이미 앱에 있다). 이 수확물은 채팅에서만 만들어져 앱에 없는 수행평가·오답노트·말하기 연습 데이터에 집중했다."
+  },
+  "counts": {
+    "candidates_reviewed": 16,
+    "new": 5,
+    "supplement": 2,
+    "excluded_duplicate": 6,
+    "excluded_out_of_scope": 3,
+    "records": 7
+  },
+  "records": [
+    {
+      "id": "chat-hb-2026-11-23-phys-perf-tasks",
+      "date": "2026-11-23",
+      "time_kst": "22:53",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가",
+      "topic": "수행평가 3건 과제 조건·평가 기준과 마감",
+      "status": "new",
+      "summary": "클래스룸 물리학Ⅰ 과제 8건을 열어 확인한 결과, 실험은 1·2·3 세 개뿐이고 실험2만 제출 완료. 남은 실험1·실험3·생활 속 물리(20점)의 제출 요건과 감점 기준을 정리했다.",
+      "content": {
+        "tasks": [
+          {
+            "name": "실험1 — 충격력을 감소시키는 장치 구상하기",
+            "requirements": [
+              "완성품 사진 2장(서로 다른 각도)",
+              "충격량 계산",
+              "장치를 그렇게 만든 의도",
+              "소감"
+            ]
+          },
+          {
+            "name": "실험3 — 스피커를 구성하여 만들기",
+            "requirements": [
+              "제작한 스피커 사진",
+              "소리가 나는 원리",
+              "무선충전 원리",
+              "에너지 변환"
+            ]
+          },
+          {
+            "name": "수행평가 — 생활 속 물리 현상의 원리 탐구 및 설명(20점)",
+            "requirements": [
+              "전자기기·AI 인용 금지, 서적만 허용",
+              "'어디에 쓰인다'가 아니라 '왜 그런 현상이 생기는지'를 원리 중심으로 서술해야 감점이 없다"
+            ]
+          }
+        ],
+        "status_notes": [
+          "실험은 1·2·3 총 3개(실험4 없음) — 실험2 '전류와 전압 계산하기'만 10/6 사진 2장으로 제출 완료",
+          "주간 과제 5건(2주·3주·11월 1주·2주째·3째주)은 비공개 댓글에 답안이 2개씩 이미 있어 '완료로 표시'만 남음",
+          "수행 점수 마감은 11/30(월)"
+        ]
+      },
+      "verbatim": [
+        "실험은 1·2·3 총 3개(실험4 없음)이고, 실험2만 완료, 실험1·실험3이 남았어요.",
+        "생활 속 물리 탐구는 \"어디에 쓰인다\"가 아니라 왜 그런 현상이 생기는지 원리 중심으로 써야 감점이 없어요."
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-11-23.jsonl",
+        "seq": [
+          6653,
+          6758
+        ],
+        "role": "assistant",
+        "note": "클래스룸 '태인고 물리학' 수업·과제 확인 결과 카드"
+      },
+      "app_use": [
+        "수행평가 탭의 과제 체크리스트",
+        "실험 보고서 템플릿(사진·계산·원리·소감 4항목)"
+      ],
+      "dedup": {
+        "result": "new",
+        "checked_phrases": [
+          "실험1",
+          "실험3",
+          "실험4",
+          "생활 속 물리",
+          "서적만"
+        ],
+        "note": "앱 전사에는 '생활 속 물리' 수행평가 안내가 없고, 실험1·실험3 과제 조건도 없다.",
+        "evidence": {
+          "실험1": [],
+          "실험3": [],
+          "실험4": [],
+          "생활 속 물리": [],
+          "서적만": []
+        },
+        "matched_phrase_count": 0,
+        "checked_phrase_count": 5
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-24-phys-exp1-draft",
+      "date": "2026-11-24",
+      "time_kst": "08:13",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가·문제풀이",
+      "topic": "실험1 충격력 감소 장치 — 충격량 계산과 장치 원리",
+      "status": "new",
+      "summary": "2m 낙하 조건에서 달걀(60g) 충격량을 계산하고(≈0.38 N·s), 충돌 시간을 늘려 충격력을 줄이는 장치 구조를 원리와 함께 정리했다.",
+      "content": {
+        "setup": "준비물: 나무젓가락·굵은 빨대·고무줄·비닐봉지·박스테이프·달걀 / 2m 높이에서 낙하",
+        "calculation": [
+          {
+            "label": "달걀 질량",
+            "value": "60 g = 0.06 kg(특란 평균 기준)"
+          },
+          {
+            "label": "충돌 직전 속력",
+            "value": "v = √(2gh) = √(2 × 9.8 × 2) ≈ 6.26 m/s"
+          },
+          {
+            "label": "충격량",
+            "value": "I = |Δp| = m·v = 0.06 × 6.26 ≈ 0.376 N·s (약 0.38 N·s)"
+          },
+          {
+            "label": "핵심 원리",
+            "value": "충격량 I = F × Δt 는 같으므로, 장치로 충돌 시간 Δt를 늘리면 달걀이 받는 평균 충격력 F가 줄어든다"
+          }
+        ],
+        "structure": [
+          {
+            "part": "중앙 고정·탄성 감쇠부",
+            "how": "달걀을 지퍼백/비닐에 넣고 나무젓가락과 고무줄로 삼각뿔 뼈대 중앙에 고정 — 고무줄 탄성과 뼈대가 직접 충격을 1차 흡수"
+          },
+          {
+            "part": "사방 방사형 빨대 완충 다리",
+            "how": "굵은 빨대를 위·아래·좌우 사방으로 뻗어 테이프로 고정 — 어느 방향으로 떨어져도 빨대가 먼저 닿아 휘면서 Δt를 늘리고 충격을 분산"
+          },
+          {
+            "part": "비닐·테이프 결합",
+            "value": "연결부를 감싸 낙하 중 구조가 분리되지 않게 보강"
+          }
+        ],
+        "concept_link": "교과서의 충격량-충격력 관계(F = I/Δt)를 실험으로 확인"
+      },
+      "verbatim": [
+        "충격량(I) = |Δp| = m × v = 0.06kg × 6.26 m/s ≈ 0.376 N·s (약 0.38 N·s)",
+        "→ 충격량(I = F × Δt)은 같으므로, 장치를 통해 충돌 시간(Δt)을 늘리면 달걀이 받는 평균 충격력(F)을 크게 줄일 수 있습니다."
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-11-24.jsonl",
+        "seq": [
+          6909
+        ],
+        "role": "assistant",
+        "note": "실험1 제출용 글 초안 카드"
+      },
+      "app_use": [
+        "물리 수행평가 실험 카드",
+        "충격량 계산 예제",
+        "서술형 답안 템플릿"
+      ],
+      "dedup": {
+        "result": "new",
+        "checked_phrases": [
+          "충격량",
+          "0.376",
+          "6.26",
+          "방사형",
+          "삼각뿔",
+          "60g"
+        ],
+        "evidence": {
+          "충격량": [],
+          "0.376": [],
+          "6.26": [],
+          "방사형": [],
+          "삼각뿔": [],
+          "60g": []
+        },
+        "matched_phrase_count": 0,
+        "checked_phrase_count": 6
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-24-phys-exp3-draft",
+      "date": "2026-11-24",
+      "time_kst": "08:40",
+      "subject": "물리학Ⅰ",
+      "type": "수행평가·개념정리",
+      "topic": "실험3 스피커 만들기 — 소리·무선충전 원리와 에너지 변환",
+      "status": "supplement",
+      "summary": "스피커와 무선충전을 같은 전자기 원리로 묶어 설명하고, 각 장치의 에너지 변환 사슬을 정리했다. 개념(전자기 유도·패러데이)은 앱에 이미 있으나, 실험 제출용 정리와 변환 사슬은 새로 남긴다.",
+      "content": {
+        "speaker": "음성 신호(교류 전류)가 에나멜선 코일에 흐르면 코일 주위에 세기·방향이 변하는 자기장이 생기고, 이 자기장이 영구자석(네오디뮴)의 자기장과 상호작용해 서로 밀고 당기는 전자기력이 발생한다. 코일이 앞뒤로 진동하며 진동판(종이컵)과 공기를 진동시켜 소리가 난다.",
+        "wireless_charging": "송신부(충전 패드) 코일에 교류 전류가 흐르면 변하는 자기장이 생기고, 이 자기장이 수신부(스마트폰) 코일을 통과할 때 자기선속이 변해 전자기 유도(패러데이 법칙)로 유도 전류가 생겨 배터리가 충전된다.",
+        "energy_chain": {
+          "스피커": "전기 에너지 → 자기 에너지(자기장) → 운동(진동) 에너지 → 소리 에너지",
+          "무선충전": "전기 에너지 → 자기 에너지(자기장) → 전기 에너지 → 화학 에너지(배터리)"
+        },
+        "one_line": "스피커는 '전류가 자기장 속에서 받는 힘', 무선충전은 '변하는 자기장이 만드는 전류' — 둘 다 전기와 자기의 상호작용이다."
+      },
+      "verbatim": [
+        "- 스피커: 전기 에너지 → 자기 에너지(자기장) → 운동(진동) 에너지 → 소리 에너지",
+        "- 무선충전: 전기 에너지 → 자기 에너지(자기장) → 전기 에너지 → 화학 에너지(배터리 충전)"
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-11-24.jsonl",
+        "seq": [
+          6931
+        ],
+        "role": "assistant",
+        "note": "실험3 제출용 글 초안 카드"
+      },
+      "app_use": [
+        "물리 전자기 단원 개념 카드",
+        "수행평가 서술 템플릿",
+        "에너지 변환 비교표"
+      ],
+      "dedup": {
+        "result": "partial",
+        "checked_phrases": [
+          "무선충전",
+          "패러데이",
+          "진동판",
+          "네오디뮴",
+          "에너지 변환",
+          "종이컵"
+        ],
+        "evidence": {
+          "무선충전": [
+            "ai_notes:h20261019p2phys",
+            "v7:cheat:물리학Ⅰ"
+          ],
+          "패러데이": [
+            "v7:cheat:물리학Ⅰ",
+            "v7:mock:물리학Ⅰ"
+          ],
+          "진동판": [
+            "raw:h20261019p1phys",
+            "raw:h20261021phys"
+          ],
+          "네오디뮴": [
+            "raw:h20261019p2phys"
+          ],
+          "에너지 변환": [],
+          "종이컵": []
+        },
+        "matched_phrase_count": 4,
+        "checked_phrase_count": 6
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-01-eng-speaking-patterns",
+      "date": "2026-12-01",
+      "time_kst": "10:18",
+      "subject": "영어Ⅱ",
+      "type": "수행평가·암기체크",
+      "topic": "5~8과 영어 말하기 수행평가 대화 패턴과 감점 포인트",
+      "status": "new",
+      "summary": "2개 단원을 랜덤 추첨하는 말하기 수행평가의 과(lesson)별 A/B 역할과 문형, 감점되는 문법 포인트를 정리했다.",
+      "content": {
+        "format": "5~8과 중 2개 단원 랜덤 추첨 · 누가 먼저 말하는지(A/B)를 과마다 구분",
+        "lessons": [
+          {
+            "lesson": "5과",
+            "order": "내가 먼저(A)",
+            "lines": [
+              "Are you good at [명사 / -ing]?",
+              "(선생님) Yes, I am.",
+              "I'm sure you will be [a/an + 직업·사람]."
+            ]
+          },
+          {
+            "lesson": "6과",
+            "order": "선생님 A → 내가 B",
+            "lines": [
+              "I'd like to visit [나라].",
+              "I'd like to [동사원형]."
+            ]
+          },
+          {
+            "lesson": "7과",
+            "order": "선생님 A → 내가 B",
+            "lines": [
+              "I prefer [선생님] because [주어 + 동사]."
+            ]
+          },
+          {
+            "lesson": "8과",
+            "order": "내가 먼저(A)",
+            "lines": [
+              "Have you heard about [a + 단수명사 / 복수명사]?",
+              "(선생님) Yes, I have. / No, I haven't."
+            ]
+          }
+        ],
+        "deduction_points": [
+          "good at 뒤에는 -ing 또는 명사",
+          "like to 뒤에는 동사원형",
+          "because 뒤에는 주어+동사가 있는 절",
+          "a 3D printer처럼 관사 a를 빠뜨리지 않기"
+        ]
+      },
+      "verbatim": [
+        "**감점 주의** `good at` 뒤엔 `-ing`나 명사, `like to` 뒤엔 동사원형, `because` 뒤엔 `she/he ~` 문장, `a 3D printer`처럼 관사 `a` 빠뜨리지 않기!"
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-12-01.jsonl",
+        "seq": [
+          11176
+        ],
+        "role": "assistant",
+        "note": "영어 말하기 수행평가 암기 체크 카드"
+      },
+      "app_use": [
+        "영어 말하기 연습 카드",
+        "문형 플래시카드",
+        "감점 포인트 퀴즈"
+      ],
+      "dedup": {
+        "result": "new",
+        "checked_phrases": [
+          "Are you good at",
+          "I'd like to visit",
+          "Have you heard about",
+          "good at"
+        ],
+        "evidence": {
+          "Are you good at": [],
+          "I'd like to visit": [],
+          "Have you heard about": [],
+          "good at": []
+        },
+        "matched_phrase_count": 0,
+        "checked_phrase_count": 4
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-01-eng-speaking-rehearsal",
+      "date": "2026-12-01",
+      "time_kst": "10:21–10:25",
+      "subject": "영어Ⅱ",
+      "type": "구술 피드백",
+      "topic": "영어 말하기 수행평가 리허설 — 실제로 틀린 문장과 교정",
+      "status": "new",
+      "summary": "본인이 말한 답변을 한 문장씩 검수해 실제 실수(주어 you 누락, 동사 visit 누락, France 철자)와 통과 문장을 남겼다.",
+      "content": {
+        "checked": [
+          {
+            "said": "Are you good at soccer?",
+            "verdict": "통과"
+          },
+          {
+            "said": "I'm sure will be a good soccer player",
+            "verdict": "감점",
+            "fix": "I'm sure you will be a good soccer player.",
+            "reason": "주어 you 누락"
+          },
+          {
+            "said": "I'd like to Fance",
+            "verdict": "감점",
+            "fix": "I'd like to visit France.",
+            "reason": "동사 visit 누락, France 철자"
+          },
+          {
+            "said": "I'd like to go to the museum",
+            "verdict": "통과",
+            "reason": "관사 the까지 정확"
+          },
+          {
+            "said": "I prefer ○○T because she is cool",
+            "verdict": "통과",
+            "reason": "because 뒤 절 완성"
+          },
+          {
+            "said": "Have you heard about a robot pet?",
+            "verdict": "통과",
+            "reason": "관사 a 사용"
+          }
+        ],
+        "repeat_before_test": [
+          "I'm sure you will be ~",
+          "I'd like to visit France."
+        ]
+      },
+      "verbatim": [
+        "👉 `I'm sure **you** will be a good soccer player.` — 이거 빼먹으면 문법 감점되니까 `sure you` 꼭 붙여서",
+        "1️⃣ 동사 **visit** 빠졌어요! 2️⃣ `France` (프랑스, r 넣어서)"
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-12-01.jsonl",
+        "seq": [
+          11188,
+          11211
+        ],
+        "role": "assistant",
+        "note": "리허설 대화(사용자 발화 + 교정)"
+      },
+      "app_use": [
+        "영어 말하기 오답 카드",
+        "시험 직전 3문장 체크"
+      ],
+      "dedup": {
+        "result": "new",
+        "checked_phrases": [
+          "soccer player",
+          "robot pet",
+          "museum",
+          "visit France"
+        ],
+        "note": "대화문 문형은 앱에 없음. 'France'는 11/27 영어 수업 전사에 단어로만 나온다.",
+        "evidence": {
+          "soccer player": [],
+          "robot pet": [],
+          "museum": [],
+          "visit France": []
+        },
+        "matched_phrase_count": 0,
+        "checked_phrase_count": 4
+      }
+    },
+    {
+      "id": "chat-hb-2026-12-02-sci-item16-note",
+      "date": "2026-12-02",
+      "time_kst": "08:04",
+      "subject": "물리학Ⅰ",
+      "subject_confidence": "inferred",
+      "subject_note": "사용자는 '과학 시험'이라고만 했고, 보기가 전자기(전동기·전자석)라 물리학Ⅰ로 추정",
+      "type": "오답노트",
+      "topic": "과학 16번 오답노트 — ㄱ~ㅂ 보기를 '전자기 이용 방식'으로 분류 (12-03 정정 반영)",
+      "status": "new",
+      "summary": "정답 ②(ㄱ·ㅁ)를 기준으로 나머지 보기 ㄴ·ㄷ·ㄹ·ㅂ이 어떤 원리인지 분류했다. 12-02 카드에서 ㄴ·ㄷ 설명이 뒤바뀌어 나갔고, 12-03에 시험지 원문 기준으로 정정했다.",
+      "content": {
+        "exam_question": "16. 자기장에서 전류가 흐르는 코일이 받는 힘을 이용한 도구를 <보기>에서 모두 고른 것은? (3점)",
+        "options": [
+          "① ㄱ, ㄴ",
+          "② ㄱ, ㅁ",
+          "③ ㄱ, ㄴ, ㄹ",
+          "④ ㄱ, ㄷ, ㅁ",
+          "⑤ ㄴ, ㄹ, ㅂ"
+        ],
+        "selected": "②",
+        "answer": "② ㄱ, ㅁ — 자기장에서 전류가 흐르는 코일이 받는 힘을 이용한 것",
+        "items": [
+          {
+            "label": "ㄱ",
+            "example": "드론",
+            "principle": "프로펠러를 돌리는 전동기(모터) — 자기장 속 코일이 받는 힘(회전)",
+            "match_answer": true
+          },
+          {
+            "label": "ㅁ",
+            "example": "스피커",
+            "principle": "코일에 전류가 흐를 때 자석 사이에서 받는 힘으로 진동판을 울림",
+            "match_answer": true
+          },
+          {
+            "label": "ㄴ",
+            "example": "전자석 기중기",
+            "principle": "전류가 흐를 때만 자석이 되는 전자석(전류가 만드는 자기장)으로 무거운 철을 들어 올림",
+            "match_answer": false
+          },
+          {
+            "label": "ㄷ",
+            "example": "자기 부상 열차",
+            "principle": "전자석이 만드는 자기장(자기력·밀고 당기는 힘)으로 열차를 띄워 움직임 — 코일 회전력이 아님",
+            "match_answer": false
+          },
+          {
+            "label": "ㄹ",
+            "example": "MRI 장치",
+            "principle": "강한 전자석(전류가 만드는 강한 자기장)으로 몸속 수소 원자 신호를 영상으로 만듦",
+            "match_answer": false
+          },
+          {
+            "label": "ㅂ",
+            "example": "냉장고 자석",
+            "principle": "전류 없이 영구 자석 자체의 자기력으로 붙음",
+            "match_answer": false
+          }
+        ],
+        "grouping": [
+          "ㄱ·ㅁ = 전류가 흐르는 코일이 움직이는 힘(회전·진동)을 이용 → 전동기(드론·선풍기), 스피커",
+          "ㄴ·ㄷ·ㄹ = 전류로 강한 자석(전자석) 자체를 만들어 이용",
+          "ㅂ = 전류 없이 원래 자석(영구 자석)의 힘만 이용"
+        ],
+        "correction": {
+          "date": "2026-12-03",
+          "what": "12-02 카드에서 ㄴ·ㄷ의 이름이 반대로 표기됨",
+          "fixed": "ㄴ = 전자석 기중기, ㄷ = 자기 부상 열차 (시험지 원문 기준)"
+        }
+      },
+      "verbatim": [
+        "- **ㄱ, ㅁ**: 전류가 흐르는 코일이 **움직이는 힘(회전·진동)**을 이용 → 전동기(드론·선풍기), 스피커",
+        "- **ㄴ, ㄷ, ㄹ**: 전류로 **강한 자석(전자석) 자체**를 만들어 이용",
+        "시험지 원문 기준으로는 ㄴ이 전자석 기중기, ㄷ이 자기 부상 열차니까 오답노트 적으실 때 순서만 맞춰서 적어 두세요!"
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-12-02.jsonl",
+        "seq": [
+          13035
+        ],
+        "role": "assistant",
+        "note": "12-02 오답노트 카드 + 12-03 정정(memory/history/2026-12-03.jsonl seq 13949)",
+        "evidence_files": [
+          "attachments/2026-12-02/camera-709ad629464342769f57b736ca24b325.jpg (시험지 16번 사진 — 보기 ㄱ~ㅂ·선택지 ② 확인)"
+        ]
+      },
+      "app_use": [
+        "오답노트 카드",
+        "전자기 이용 사례 4분류 퀴즈",
+        "함정 포인트(코일 회전 vs 전자석)"
+      ],
+      "dedup": {
+        "result": "new",
+        "checked_phrases": [
+          "전자석 기중기",
+          "냉장고 자석",
+          "드론",
+          "코일이 받는 힘",
+          "전자석"
+        ],
+        "note": "'전자석'·'자기 부상'은 물리 수업 전사(h20261021phys)에 개념으로만 나오고, 보기 ㄱ~ㅂ 분류는 앱에 없다.",
+        "evidence": {
+          "전자석 기중기": [],
+          "냉장고 자석": [],
+          "드론": [],
+          "코일이 받는 힘": [],
+          "전자석": [
+            "raw:h20261019p2phys",
+            "raw:h20261021phys"
+          ]
+        },
+        "matched_phrase_count": 1,
+        "checked_phrase_count": 5
+      }
+    },
+    {
+      "id": "chat-hb-2026-11-26-eng-inquiry-report",
+      "date": "2026-11-26",
+      "time_kst": "08:11",
+      "subject": "영어Ⅱ",
+      "type": "수행평가",
+      "topic": "자유탐구 수행평가 — 영문 기사 선정·한국어 보고서 구성",
+      "status": "supplement",
+      "summary": "BBC Future의 프랑스 수리 가능성 지수 기사로 자유탐구 보고서를 쓰는 조건(한국어 작성·세특)과 3쪽 4단 구성을 정리했다. 기사 내용은 수업 전사에 이미 있어 다시 싣지 않는다.",
+      "content": {
+        "conditions": [
+          "영문 기사를 읽고 선정 이유·내용 요약·배울 점·느낀 점을 모두 한국어로 작성(세특에 영어가 들어가면 안 됨)",
+          "분량 3쪽, 구성: 1) 선정 이유 → 2) 내용 요약 → 3) 배울 점 → 4) 느낀 점과 앞으로의 다짐 → 출처",
+          "본인 수리/폐기 경험을 한두 문장 넣으면 세특용으로 자연스럽다"
+        ],
+        "article_ref": "BBC Future 「버려지는 문화를 거부하는 나라」(프랑스 수리 가능성 지수) — 기사 내용·통계는 앱 전사 t1127p4(11/27 4교시 영어Ⅱ)·tr1127p3에 이미 있으므로 여기서는 다시 싣지 않는다."
+      },
+      "verbatim": [
+        "- **구성** 1. 선정 이유 → 2. 내용 요약 → 3. 배울 점 → 4. 느낀 점과 앞으로의 다짐 → 출처"
+      ],
+      "source": {
+        "kind": "pickle_chat",
+        "day_file": "memory/history/2026-11-26.jsonl",
+        "seq": [
+          8945
+        ],
+        "role": "assistant",
+        "note": "영어Ⅱ 자유탐구 초안 카드(첨부는 attachments/2026-11-26/의 수행평가 원고 .txt — 파일명에 성명·학번이 있어 경로는 적지 않음)"
+      },
+      "app_use": [
+        "영어 수행평가 탭",
+        "보고서 4단 구성 템플릿"
+      ],
+      "dedup": {
+        "result": "partial",
+        "checked_phrases": [
+          "4,500만",
+          "수리 카페",
+          "재활용 20",
+          "과태료",
+          "3쪽"
+        ],
+        "note": "기사 내용은 앱에 있음(raw:tr1127p3·raw:t1127p4). 보고서 4단 구성·한국어 작성·3쪽 조건만 신규.",
+        "evidence": {
+          "4,500만": [
+            "raw:tr1127p3"
+          ],
+          "수리 카페": [
+            "raw:t1127p4"
+          ],
+          "재활용 20": [],
+          "과태료": [],
+          "3쪽": [
+            "raw:t1118p2"
+          ]
+        },
+        "matched_phrase_count": 3,
+        "checked_phrase_count": 5
+      }
+    }
+  ]
+}
