@@ -1,0 +1,85 @@
+{
+  "name": "FOLIO 2026 · TAEIN EDITION — design tokens",
+  "author": "pickle-hanbyeol",
+  "date": "2026-12-04",
+  "source": "folio-2026-taein-edition.html (같은 폴더) 에서 추출",
+  "themes": {
+    "dark": {
+      "color-scheme": "dark",
+      "--bg__onyx": "#0A0A0C",
+      "--bg2": "#0D0D10",
+      "--bg3": "#121216",
+      "--bg-elev": "#101014",
+      "--fg__ivory": "#F2EDE4",
+      "--fg2": "#CFC7B8",
+      "--fg3": "#8B8478",
+      "--fg4": "#615C54",
+      "--hair": "rgba(242,237,228,.12)",
+      "--hair2": "rgba(242,237,228,.22)",
+      "--hair3": "rgba(242,237,228,.06)",
+      "--gold": "#C8A96A",
+      "--gold-soft": "rgba(200,169,106,.16)",
+      "--accent": "#C8A96A",
+      "shadow": "0 40px 120px -60px rgba(0,0,0,.95), 0 2px 10px rgba(0,0,0,.5)"
+    },
+    "light": {
+      "color-scheme": "light",
+      "--bg__ivory-paper": "#F6F2EA",
+      "--bg2": "#F2EDE3",
+      "--bg3": "#EDE7DC",
+      "--bg-elev": "#FBF8F2",
+      "--fg": "#141311",
+      "--fg2": "#3B362C",
+      "--fg3": "#6E6759",
+      "--fg4": "#948C7C",
+      "--hair": "rgba(20,19,17,.14)",
+      "--hair2": "rgba(20,19,17,.26)",
+      "--gold": "#8A6A31",
+      "--accent": "#7A241B",
+      "shadow": "0 30px 90px -60px rgba(40,32,20,.55), 0 1px 3px rgba(40,32,20,.08)"
+    }
+  },
+  "type": {
+    "--serif": "\"Bodoni Moda\",\"Hahmlet\",\"Nanum Myeongjo\",\"Noto Serif KR\",\"AppleMyungjo\",\"Batang\",Georgia,serif",
+    "--body": "\"Pretendard\",-apple-system,\"Apple SD Gothic Neo\",\"Malgun Gothic\",\"Noto Sans KR\",sans-serif",
+    "--mono": "\"JetBrains Mono\",ui-monospace,\"SF Mono\",Menlo,Consolas,monospace",
+    "role": "세리프 디스플레이(제목·인용) + 산세리프 본문 + 모노 인덱스(번호·라벨)"
+  },
+  "shape": {
+    "--r-xs": "2px",
+    "--r-sm": "3px",
+    "--r": "4px",
+    "--r-lg": "6px",
+    "--maxw": "1240px",
+    "rule": "1px 헤어라인(--hair) · 그림자 대신 선 · 둥근 모서리 최소화"
+  },
+  "motion": {
+    "--ease": "cubic-bezier(.22,1,.36,1)",
+    "--ease-io": "cubic-bezier(.65,.05,.36,1)",
+    "scroll-progress-var": "--p (0~1, 스크롤 진행도로 각 요소의 회전·이동을 구동, 68곳에서 사용)",
+    "3d": "hero-stage perspective:1400px · stage-ring transform:rotateX(74deg) · hover/scroll 시 rotateY(-11~11deg) 카드 틸트",
+    "observers": "IntersectionObserver 13곳(등장 애니메이션) · requestAnimationFrame 28곳(스크롤 연동)",
+    "a11y": "prefers-reduced-motion 49곳에서 모션 축소 대응",
+    "smooth": "scroll-behavior:smooth"
+  },
+  "subject-accents": {
+    "독서와작문": "#B4674A",
+    "물리학Ⅰ": "#4B6A8A",
+    "정치": "#97764F",
+    "영어Ⅱ": "#4E7268",
+    "생명과학": "#6B7A4E",
+    "미적분Ⅰ": "#8E3B2E",
+    "법과사회(신규 제안)": "기존 --g-iris #97764F 계열을 피해 딥 올리브/브라스 중 하나로 분리 지정"
+  },
+  "proposal": {
+    "target": "artifacts/pickle-letsgo-exam2-v6-src (v7 실전 앱)",
+    "ideas": [
+      "표지·홈 히어로를 FOLIO의 오닉스/아이보리 페이퍼 2테마 + 세리프 디스플레이 + 헤어라인 규칙으로 교체",
+      "모의고사 카드를 3D 틸트 카드(rotateY ±11°, perspective 1400px)로 — 스크롤 진행도(--p)에 따라 회전·패럴랙스",
+      "과목 색은 muted editorial ink 팔레트(네온 제거), 법과사회는 별도 잉크색 신규 지정",
+      "치트시트는 '에디토리얼 페이지' 레이아웃(모노 인덱스 번호 + 세리프 소제목 + 1px 룰)",
+      "결과 리포트는 큰 세리프 숫자 + 얇은 룰 표, prefers-reduced-motion에서 모션 정지"
+    ],
+    "reuse": "이 폴더의 HTML·design tokens JSON을 그대로 참조 구현으로 사용"
+  }
+}

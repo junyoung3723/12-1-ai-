@@ -678,3 +678,7 @@ html[data-theme="dark"] .cm-chip.on{color:#0f1512}
 @media(max-width:430px){.tabbar a{font-size:9.6px;padding:6px 1px;letter-spacing:-.01em;white-space:nowrap}}
 .cm-chip{white-space:nowrap;max-width:100%}
 .cm-f-row{row-gap:6px}
+.cm-chip.on{background:var(--surface);border-color:var(--acc);color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:800}
+.cm-chip.on b{color:var(--acc);opacity:.85}
+.cm-chip.t.on{background:var(--t,#6d28d9);border-color:var(--t,#6d28d9);color:#fff;box-shadow:none}
+.cm-chip.t.on b{color:#fff;opacity:.85}
