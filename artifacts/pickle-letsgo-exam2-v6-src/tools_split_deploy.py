@@ -15,6 +15,10 @@ REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 SRC = os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html')
 OUT = '/workspace/deploy/exam2_full/site'
 CHARS_PER_PART = 760000   # 한글 3바이트 기준 약 2.2MB
+# 배포본 파일은 이름이 고정이라 deed.page CDN이 옛 사본을 캐시한다(s-maxage=86400).
+# script 태그에 버전 쿼리를 붙여 매 배포마다 새 URL로 받게 한다.
+import time
+VER = os.environ.get('SPLIT_VER') or time.strftime('%Y%m%d%H%M')
 
 
 def main():
@@ -47,7 +51,7 @@ def main():
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(body)
-    tags = ''.join('<script src="%s"></script>\n' % n for n in names)
+    tags = ''.join('<script src="%s?v=%s"></script>\n' % (n, VER) for n in names)
     html = head + tags + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
 

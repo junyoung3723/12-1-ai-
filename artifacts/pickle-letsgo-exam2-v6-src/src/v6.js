@@ -30,6 +30,13 @@
   const pl = (p) => (String(p) === '0' ? '교시 미상' : p + '교시');
   const aiNote = (id) => (typeof AINOTE !== 'undefined' && AINOTE[id]) || null;
   const CONCEPT = (subj) => (typeof CONCEPTS !== 'undefined' && CONCEPTS.subjects && CONCEPTS.subjects[subj]) || null;
+  // 선생님 코멘트 모음 · 출제 유추 (data/comments.json → const TEACH)
+  const CM = (typeof TEACH !== 'undefined' && TEACH && TEACH.comments) ? TEACH : { meta: {}, types: {}, comments: [], forecast: {} };
+  const CM_BY_LEC = {};
+  CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
+  const CM_TYPES = CM.types || {};
+  const cmSubj = { v: '전체' };
+  const cmType = { v: '전체' };
 
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -178,7 +185,7 @@
   function chrome(route) {
     const nav = [
       ['#/', '홈', '홈'], ['#/calendar', '캘린더', '캘린더'], ['#/courses', '강의', '강의'], ['#/archive', '아카이브', '기록'],
-      ['#/mock', '실전', '실전'], ['#/cheat', '치트', '치트'], ['#/links', '세션 링크', '링크'], ['#/tools', '도구', '도구'], ['#/data', '데이터', '데이터'],
+      ['#/mock', '실전', '실전'], ['#/cheat', '치트', '치트'], ['#/comments', '선생님 코멘트', '코멘트'], ['#/links', '세션 링크', '링크'], ['#/tools', '도구', '도구'], ['#/data', '데이터', '데이터'],
     ];
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -199,8 +206,8 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>2차고사 스튜디오 v7</b> · 태인고 2학년 2반 · 2026-12-03<br>
-      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목</div>
+      <div><b>2차고사 스튜디오 v7</b> · 태인고 2학년 2반 · 2026-12-04<br>
+      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.</div>
     </div></div></footer>`;
   }
@@ -223,6 +230,7 @@
             <div class="hero-cta">
               <a class="btn btn-pri" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항 →</a>
               <a class="btn" href="#/cheat">10분 치트시트</a>
+              <a class="btn" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
               <a class="btn" href="#/courses">강의실 들어가기</a>
               <a class="btn" href="#/calendar">주별 캘린더</a>
               <a class="btn" href="#/archive">날짜별로 읽기</a>
@@ -698,9 +706,13 @@
     const subj = l.subject, meta = S[subj] || {}, deep = DEEP(subj);
     if (tab === 'sum') {
       const ol = outline(l.body);
+      const cs = CM_BY_LEC[l.id] || [];
       return `<div class="pl-meta">
           <span class="chip">${esc(meta.exam || '')}</span><span class="chip">${esc(meta.scope || '')}</span>
         </div>
+        ${cs.length ? `<div class="pl-card cm-in" style="--g:${G[subj]}"><h4>이 수업의 선생님 코멘트 ${cs.length}건</h4>
+          <div class="focus-list">${cs.map(c => `<div class="fi"><b style="color:${(CM_TYPES[c.type] || {}).color || '#6d28d9'}">${esc((CM_TYPES[c.type] || {}).label || c.type)}</b> — ${esc(c.note)}<br><span class="small muted">「${esc(c.quote)}」</span></div>`).join('')}</div>
+          <div class="row" style="margin-top:8px"><a class="btn btn-sm" href="#/comments">코멘트 모음 전체 →</a></div></div>` : ''}
         ${ol.length ? `<div class="pl-card" style="--g:${G[subj]}"><h4>이 수업의 목차</h4>
           <div class="focus-list">${ol.map(o => `<div class="fi">${esc(o)}</div>`).join('')}</div></div>` : ''}
         <div class="pl-card" style="--g:${G[subj]}"><h4>첫 단락</h4>
@@ -821,6 +833,82 @@
     wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
     focus: ['◎', '출제 포인트', '과목별 핵심만'],
   };
+  /* ------------------------- 선생님 코멘트 · 출제 유추 ------------------------- */
+  const CM_ORDER = ['exam', 'scope', 'key', 'trap'];
+  function cmFiltered() {
+    return CM.comments
+      .filter(c => cmSubj.v === '전체' || c.subj === cmSubj.v)
+      .filter(c => cmType.v === '전체' || c.type === cmType.v)
+      .slice()
+      .sort((a, b) => {
+        const t = CM_ORDER.indexOf(a.type) - CM_ORDER.indexOf(b.type);
+        if (t) return t;
+        return (a.date + pad(a.p)) < (b.date + pad(b.p)) ? 1 : -1;
+      });
+  }
+  function cmCard(c) {
+    const ty = CM_TYPES[c.type] || { label: c.type, color: '#6d28d9' };
+    const l = T[c.lec];
+    const L = dLabel(c.date);
+    return `<article class="cm-card" style="--c:${C[c.subj] || '#6366f1'};--t:${ty.color}">
+      <div class="cm-top">
+        <span class="cm-type">${esc(ty.label)}</span>
+        <span class="cm-subj">${esc(c.subj)}</span>
+        <span class="cm-when">${L.mm} ${L.dd}(${L.wd}) ${c.p}교시</span>
+      </div>
+      <div class="cm-topic">${esc(c.topic)}</div>
+      <blockquote class="cm-q">「${esc(c.quote)}」</blockquote>
+      <p class="cm-note">${esc(c.note)}</p>
+      <div class="cm-foot">
+        ${l ? `<button class="btn btn-sm" data-lect="${esc(c.lec)}">회차 열기 →</button>` : ''}
+        <span class="cm-src">${esc(l ? l.title : c.lec)}</span>
+      </div>
+    </article>`;
+  }
+  function commentsView() {
+    const list = cmFiltered();
+    const total = CM.comments.length;
+    const byType = {}; CM.comments.forEach(c => { byType[c.type] = (byType[c.type] || 0) + 1; });
+    const bySubj = {}; CM.comments.forEach(c => { bySubj[c.subj] = (bySubj[c.subj] || 0) + 1; });
+    const fc = CM.forecast || {};
+    const subjChip = (s, label) => `<button class="cm-chip${cmSubj.v === s ? ' on' : ''}" data-cm-subj="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${bySubj[s] || 0}</b>`}</button>`;
+    const typeChip = (s, label) => `<button class="cm-chip t${cmType.v === s ? ' on' : ''}" style="${s === '전체' ? '' : `--t:${(CM_TYPES[s] || {}).color || '#6d28d9'}`}" data-cm-type="${esc(s)}">${esc(label)}${s === '전체' ? '' : ` <b>${byType[s] || 0}</b>`}</button>`;
+    return `${chrome('#/comments')}
+    <main class="wrap">
+      <section class="course-head">
+        <span class="eyebrow">선생님 코멘트 · 출제 유추</span>
+        <h1 class="course-title">선생님이 직접 말한 <em>시험 신호</em> ${total}건</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${CM.comments.length ? '전 회차 전사본에서 “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”라고 말한 부분만 골라 그대로 인용했습니다. 인용을 누르면 그 수업으로 바로 들어갑니다.' : '코멘트 데이터가 없습니다.'}</p>
+        <div class="cal-stats">
+          ${CM_ORDER.map(t => `<span><b>${byType[t] || 0}</b> ${esc((CM_TYPES[t] || {}).label || t)}</span>`).join('')}
+          <span><b>${ORDER.filter(s => bySubj[s]).length}</b> 과목</span>
+        </div>
+      </section>
+      <section class="sec" style="padding-top:10px">
+        <div class="cm-filters">
+          <div class="cm-f-row">${subjChip('전체', '전체 과목')}${ORDER.map(s => subjChip(s, SHORT[s] + ' ' + s)).join('')}</div>
+          <div class="cm-f-row">${typeChip('전체', '전체 유형')}${CM_ORDER.map(t => typeChip(t, (CM_TYPES[t] || {}).label || t)).join('')}</div>
+        </div>
+        <div class="cm-list">${list.length ? list.map(cmCard).join('') : '<div class="empty">이 필터에 해당하는 코멘트가 없습니다.</div>'}</div>
+      </section>
+      ${Object.keys(fc).length ? `<section class="sec">
+        <div class="sec-hd"><div><h2>이번 2차고사 AI 출제 유추</h2><p>위 코멘트와 회차별 AI 해설을 종합해 정리한 예상 포인트입니다. 확률은 코멘트의 직접성(출제 예고 &gt; 개념 강조)을 기준으로 매겼습니다.</p></div></div>
+        <div class="grid g-2">
+          ${ORDER.filter(s => fc[s]).map(s => {
+      const f = fc[s];
+      return `<article class="cm-fc" style="--c:${C[s]}">
+            <div class="cm-fc-hd"><span class="dot-g" style="background:${G[s]}">${SHORT[s]}</span><div><b>${esc(s)}</b><span class="small muted">${esc((S[s] || {}).exam || '')}</span></div></div>
+            <p class="cm-sum">${esc(f.summary)}</p>
+            <div class="cm-kws">${(f.keywords || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+            <div class="cm-qs">${(f.questions || []).map(q => `<div class="cm-q-row"><span class="cm-p" style="--p:${Math.round((q.p || 0) * 100)}">${Math.round((q.p || 0) * 100)}%</span><div><b>${esc(q.q)}</b><span class="small muted">${esc(q.why)}</span></div></div>`).join('')}</div>
+            <div class="cm-foot"><a class="btn btn-sm" href="#/course/${encodeURIComponent(s)}">${esc(s)} 강의실 →</a><a class="btn btn-sm" href="#/mock">모의고사</a></div>
+          </article>`;
+    }).join('')}
+        </div>
+      </section>` : ''}
+    </main>${footer()}`;
+  }
+
   function toolsView() {
     return `${chrome('#/tools')}
     <main class="wrap">
@@ -1410,6 +1498,7 @@
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
     else if (h === '#/mock') app.innerHTML = mockView();
     else if (h === '#/cheat') app.innerHTML = cheatView();
+    else if (h === '#/comments') app.innerHTML = commentsView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -1499,6 +1588,10 @@
     if (closest('[data-mock-clear-wrong]')) { store.set('v7wrong', []); route(); return; }
     const cSub = closest('[data-cheat-subj]');
     if (cSub) { cheat.subj = cSub.getAttribute('data-cheat-subj'); route(); return; }
+    const cmSub = closest('[data-cm-subj]');
+    if (cmSub) { cmSubj.v = cmSub.getAttribute('data-cm-subj'); route(); return; }
+    const cmTy = closest('[data-cm-type]');
+    if (cmTy) { cmType.v = cmTy.getAttribute('data-cm-type'); route(); return; }
     const cTim = closest('[data-cheat-timer]');
     if (cTim) {
       if (cTim.getAttribute('data-cheat-timer') === 'start') cheatStart();
