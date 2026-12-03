@@ -2,7 +2,7 @@
   "meta": {
     "title": "중복 대조·제외 증빙 (dedup audit)",
     "author": "pickle-hanbyeol (@junghanbyeol4)",
-    "generated": "2026-12-04T01:51:37+09:00",
+    "generated": "2026-12-04T01:52:43+09:00",
     "method": "각 후보의 핵심 문구를 앱 데이터(raw·ai_notes·concepts·v7·comments)에서 문자열 대조하고, 일치한 식별자를 기록했다. 문구가 걸리지 않은 후보는 신규, 걸린 후보는 중복/보완으로 판정했다.",
     "app_data_path": "artifacts/pickle-letsgo-exam2-v6-src/data",
     "app_data_baseline": "main"

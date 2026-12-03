@@ -298,7 +298,7 @@ RECORDS = [
             "day_file": "memory/history/2026-11-26.jsonl",
             "seq": [8945],
             "role": "assistant",
-            "note": "영어Ⅱ 자유탐구 초안 카드(첨부: attachments/2026-11-26/2208_정준영_영어_자유탐구_수행평가.txt)",
+            "note": "영어Ⅱ 자유탐구 초안 카드(첨부는 attachments/2026-11-26/의 수행평가 원고 .txt — 파일명에 성명·학번이 있어 경로는 적지 않음)",
         },
         "app_use": ["영어 수행평가 탭", "보고서 4단 구성 템플릿"],
         "dedup": {
