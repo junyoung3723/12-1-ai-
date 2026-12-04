@@ -41,6 +41,8 @@
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
   // 한별 피클 수확물(채팅 7건 + BAZE 3건) — `#/tasks`
   const HARV = (typeof HARVEST !== 'undefined' && HARVEST) ? HARVEST : { chat: [], baze: [] };
+  // 퍼플렉시티 학습 질문·답변 — 전수 재조사에서 새로 찾은 공부 세션(data/pplx_study.json → const PPLXQ)
+  const PPLX = (typeof PPLXQ !== 'undefined' && PPLXQ) ? PPLXQ : { meta: {}, sessions: [] };
   // 퍼플렉시티에 올린 질문 원문(한별 피클 55세션 수확, PR #58)
   const QP = (typeof QUESTIONS !== 'undefined' && QUESTIONS && QUESTIONS.prompts) ? QUESTIONS.prompts : {};
 
@@ -257,9 +259,9 @@
     const nav = [
       ['#/', '홈', '홈'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
-      ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
-    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data']);
+    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data', '#/pplx']);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
     <header class="hdr"><div class="wrap hdr-in">
@@ -1160,7 +1162,66 @@
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 104개 --------------------------- */
+  /* ---------------------- 퍼플렉시티 학습 질문·답변 (전수 재조사) ---------------------- */
+  function pplxView() {
+    const S = PPLX.sessions || [];
+    const meta = PPLX.meta || {};
+    const c0 = meta.counts || {};
+    const subs = ORDER.filter(s => S.some(x => x.subject === s));
+    const card = (s) => {
+      const qa = s.qa || [];
+      return `<article class="cm-fc px-card" style="--c:${C[s.subject] || '#6366f1'}" data-subj="${esc(s.subject)}" data-txt="${esc((s.title + ' ' + qa.map(x => x.q + ' ' + x.a).join(' ')).toLowerCase())}">
+        <div class="cm-fc-hd"><span class="dot-g" style="background:${G[s.subject] || '#6d28d9'}">${SHORT[s.subject] || '기'}</span><div><b>${esc(s.title)}</b><span class="small muted">${esc(s.date)} ${s.period ? s.period + '교시' : '교시 미상'} · ${esc(s.kind || '')} · ${s.turns || qa.length}턴 · 질문 ${nf(s.q_chars)}자 / 답변 ${nf(s.a_chars)}자</span></div></div>
+        ${s.note ? `<p class="cm-sum">${esc(s.note)}</p>` : ''}
+        ${s.prompt_excerpt && s.lesson ? `<details class="cm-raw" style="margin-top:6px"><summary>첫 질문(수업 전사본) 앞부분</summary><blockquote class="cm-q">${esc(s.prompt_excerpt)}</blockquote></details>` : ''}
+        <div class="row" style="margin-top:8px">
+          ${s.lesson ? `<button class="btn btn-sm" data-lect="${esc(s.lesson)}">이 수업 열기 →</button>` : ''}
+          ${s.url ? `<a class="btn btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">퍼플렉시티 원본 ${ic('upRight')}</a>` : ''}
+        </div>
+        ${qa.map((x, j) => `<details class="cm-raw" style="margin-top:8px"><summary>질문 ${j + 1}. ${esc(String(x.q).slice(0, 54))}${String(x.q).length > 54 ? '…' : ''}</summary>
+          <blockquote class="cm-q" style="white-space:pre-wrap">${esc(x.q)}</blockquote>
+          <div class="ai-body" style="display:block;white-space:pre-wrap;font-size:13px;line-height:1.7">${esc(x.a)}</div>
+        </details>`).join('')}
+      </article>`;
+    };
+    return `${chrome('#/pplx')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">퍼플렉시티 학습 질문·답변</span>
+        <h1 class="course-title">새로 찾은 공부 세션 <em>${S.length}건</em> — 질문과 AI 답변 전문</h1>
+        <p class="lead muted" style="margin-top:8px">10/19~12/05 퍼플렉시티를 전수(기간 ${nf(c0.period_sessions || 0)}세션 + 라이브 12/03~05) 훑어, 앱에 없던 7과목 공부 세션만 담았습니다. 첫 질문이 수업 전사본인 경우 전문은 그 회차의 <b>전사본</b> 탭에 있고, 여기에는 이어서 물어본 질문과 답변을 실었습니다. 급우·교사 실명은 ○○ 처리.</p>
+        <div class="cal-stats"><span><b>${S.length}</b> 새 세션</span><span><b>${nf(c0.new_q_chars || 0)}</b>자 질문</span><span><b>${nf(c0.new_a_chars || 0)}</b>자 답변</span><span><b>${subs.length}</b> 과목</span></div></section>
+      <section class="sec" style="padding-top:8px">
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+          <input id="pxQ" class="srch" placeholder="질문·답변 검색" style="max-width:260px">
+          <button class="btn btn-sm btn-pri" data-psub="">전체 ${S.length}</button>
+          ${subs.map(sb => `<button class="btn btn-sm" data-psub="${esc(sb)}">${esc(sb)} ${S.filter(x => x.subject === sb).length}</button>`).join('')}
+        </div>
+        <div class="grid g-2" id="pxList">${S.map(card).join('')}</div>
+        <div class="empty" id="pxEmpty" style="padding:28px" hidden>조건에 맞는 세션이 없습니다.</div>
+      </section>
+    </main>${footer()}`;
+  }
+  function bindPplx() {
+    const q = $('#pxQ'), empty = $('#pxEmpty');
+    let sub = '';
+    const apply = () => {
+      const t = (q && q.value || '').trim().toLowerCase();
+      let n = 0;
+      $$('.px-card').forEach(el => {
+        const ok = (!sub || el.dataset.subj === sub) && (!t || (el.dataset.txt || '').includes(t));
+        el.hidden = !ok; if (ok) n++;
+      });
+      if (empty) empty.hidden = n > 0;
+    };
+    if (q) q.addEventListener('input', apply);
+    $$('[data-psub]').forEach(b => b.addEventListener('click', () => {
+      sub = b.dataset.psub || '';
+      $$('[data-psub]').forEach(x => x.classList.toggle('btn-pri', x === b));
+      apply();
+    }));
+  }
+
+  /* ---------------------- 회차별 학습앱 105개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
@@ -1852,6 +1913,7 @@
     else if (h === '#/cheat') app.innerHTML = cheatView();
     else if (h === '#/comments') { app.innerHTML = commentsView(); bindCm(); }
     else if (h === '#/tasks') app.innerHTML = tasksView();
+    else if (h === '#/pplx') { app.innerHTML = pplxView(); bindPplx(); }
     else if (h === '#/apps') app.innerHTML = appsIndexView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
