@@ -111,12 +111,20 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
     if os.path.exists(css_extra):
         css = css + '\n' + open(css_extra, encoding='utf-8').read()
+    # FOLIO 2026 스킨 레이어 — v6·v60 뒤에 덧붙여 html[data-skin^="folio"] 에만 적용한다.
+    folio_css = os.path.join(ROOT, 'src', 'folio.css')
+    if os.path.exists(folio_css):
+        css = css + '\n' + open(folio_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
     v60 = os.path.join(ROOT, 'src', 'v60.js')
     if os.path.exists(v60):
         js = js.replace('  /* V60_INSERT */', open(v60, encoding='utf-8').read())
+    # FOLIO 2026 스킨 레이어 — 같은 IIFE 안(v60 블록 뒤)에 합친다. 기능 코드는 건드리지 않는다.
+    fj = os.path.join(ROOT, 'src', 'folio.js')
+    if os.path.exists(fj) and '  /* FOLIO_INSERT */' in js:
+        js = js.replace('  /* FOLIO_INSERT */', open(fj, encoding='utf-8').read())
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'

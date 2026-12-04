@@ -1,0 +1,1016 @@
+{
+ "target": "file:///workspace/work-12-1-ai/artifacts/exam2-full-1019-1201-app.html",
+ "console": [],
+ "pageerrors": [],
+ "views": {
+  "desktop": {
+   "default": {
+    "skin": "hix",
+    "theme": "dark",
+    "bg": "rgb(13, 15, 18)",
+    "color": "rgb(234, 236, 239)",
+    "skinLabel": "차콜",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": false,
+    "prog": false,
+    "secLabels": 0,
+    "readPref": "1",
+    "lectures": 13
+   },
+   "click": {
+    "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+    "lectures": 22,
+    "player": true,
+    "player_hash": "#/lecture/tapp1113a",
+    "closed": true
+   },
+   "folio": {
+    "skin": "folio",
+    "theme": "dark",
+    "bg": "rgb(10, 10, 12)",
+    "color": "rgb(242, 237, 228)",
+    "skinLabel": "오닉스",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": true,
+    "prog": true,
+    "secLabels": 5,
+    "persisted": "folio"
+   },
+   "folio-ivory": {
+    "skin": "folio-ivory",
+    "theme": "light",
+    "bg": "rgb(246, 242, 234)",
+    "color": "rgb(20, 19, 17)",
+    "skinLabel": "아이보리",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": true,
+    "prog": true,
+    "secLabels": 5,
+    "persisted": "folio-ivory"
+   },
+   "back_to_hix": {
+    "skin": "hix",
+    "theme": "dark",
+    "bg": "rgb(13, 15, 18)",
+    "color": "rgb(234, 236, 239)",
+    "skinLabel": "차콜",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": false,
+    "prog": false,
+    "secLabels": 0
+   },
+   "console": [],
+   "pageerrors": []
+  },
+  "mobile": {
+   "default": {
+    "skin": "hix",
+    "theme": "dark",
+    "bg": "rgb(13, 15, 18)",
+    "color": "rgb(234, 236, 239)",
+    "skinLabel": "차콜",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": false,
+    "prog": false,
+    "secLabels": 0,
+    "readPref": "1",
+    "lectures": 13
+   },
+   "click": {
+    "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+    "lectures": 22,
+    "player": true,
+    "player_hash": "#/lecture/tapp1113a",
+    "closed": true
+   },
+   "folio": {
+    "skin": "folio",
+    "theme": "dark",
+    "bg": "rgb(10, 10, 12)",
+    "color": "rgb(242, 237, 228)",
+    "skinLabel": "오닉스",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": true,
+    "prog": true,
+    "secLabels": 5,
+    "persisted": "folio"
+   },
+   "folio-ivory": {
+    "skin": "folio-ivory",
+    "theme": "light",
+    "bg": "rgb(246, 242, 234)",
+    "color": "rgb(20, 19, 17)",
+    "skinLabel": "아이보리",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": true,
+    "prog": true,
+    "secLabels": 5,
+    "persisted": "folio-ivory"
+   },
+   "back_to_hix": {
+    "skin": "hix",
+    "theme": "dark",
+    "bg": "rgb(13, 15, 18)",
+    "color": "rgb(234, 236, 239)",
+    "skinLabel": "차콜",
+    "skinOptions": [
+     "folio",
+     "folio-ivory",
+     "studio",
+     "hix",
+     "sepia",
+     "crisp",
+     "midnight"
+    ],
+    "overflow": 0,
+    "hdrOverflow": 0,
+    "stage": false,
+    "meta": false,
+    "prog": false,
+    "secLabels": 0
+   },
+   "console": [],
+   "pageerrors": []
+  }
+ },
+ "skins": {},
+ "routes": {
+  "desktop/hix/home": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3113
+  },
+  "desktop/hix/d3": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1906
+  },
+  "desktop/hix/courses": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3401
+  },
+  "desktop/hix/course": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3401
+  },
+  "desktop/hix/lecture": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3401
+  },
+  "desktop/hix/mock": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1149
+  },
+  "desktop/hix/cheat": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1927
+  },
+  "desktop/hix/comments": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 12519
+  },
+  "desktop/hix/calendar": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 5147
+  },
+  "desktop/hix/archive": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 10340
+  },
+  "desktop/hix/apps": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6220
+  },
+  "desktop/hix/links": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 7203
+  },
+  "desktop/hix/data": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2362
+  },
+  "desktop/hix/hub": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2635
+  },
+  "desktop/hix/tools": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1583
+  },
+  "desktop/hix/tasks": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3272
+  },
+  "desktop/hix/day": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1000
+  },
+  "desktop/folio/home": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3940
+  },
+  "desktop/folio/d3": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2428
+  },
+  "desktop/folio/courses": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio/course": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio/lecture": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio/mock": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1452
+  },
+  "desktop/folio/cheat": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2046
+  },
+  "desktop/folio/comments": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 11476
+  },
+  "desktop/folio/calendar": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4450
+  },
+  "desktop/folio/archive": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 8484
+  },
+  "desktop/folio/apps": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 7683
+  },
+  "desktop/folio/links": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 7233
+  },
+  "desktop/folio/data": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2533
+  },
+  "desktop/folio/hub": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2165
+  },
+  "desktop/folio/tools": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1706
+  },
+  "desktop/folio/tasks": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3501
+  },
+  "desktop/folio/day": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1000
+  },
+  "desktop/folio-ivory/home": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3940
+  },
+  "desktop/folio-ivory/d3": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2428
+  },
+  "desktop/folio-ivory/courses": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio-ivory/course": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio-ivory/lecture": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "desktop/folio-ivory/mock": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1452
+  },
+  "desktop/folio-ivory/cheat": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2046
+  },
+  "desktop/folio-ivory/comments": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 11476
+  },
+  "desktop/folio-ivory/calendar": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4450
+  },
+  "desktop/folio-ivory/archive": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 8484
+  },
+  "desktop/folio-ivory/apps": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 7683
+  },
+  "desktop/folio-ivory/links": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 7233
+  },
+  "desktop/folio-ivory/data": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2533
+  },
+  "desktop/folio-ivory/hub": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2165
+  },
+  "desktop/folio-ivory/tools": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1706
+  },
+  "desktop/folio-ivory/tasks": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3501
+  },
+  "desktop/folio-ivory/day": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 1000
+  },
+  "mobile/hix/home": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6292
+  },
+  "mobile/hix/d3": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3390
+  },
+  "mobile/hix/courses": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4900
+  },
+  "mobile/hix/course": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4900
+  },
+  "mobile/hix/lecture": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4900
+  },
+  "mobile/hix/mock": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2157
+  },
+  "mobile/hix/cheat": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3321
+  },
+  "mobile/hix/comments": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 36533
+  },
+  "mobile/hix/calendar": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 5559
+  },
+  "mobile/hix/archive": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 11843
+  },
+  "mobile/hix/apps": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 15058
+  },
+  "mobile/hix/links": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 15061
+  },
+  "mobile/hix/data": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4075
+  },
+  "mobile/hix/hub": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 5595
+  },
+  "mobile/hix/tools": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3404
+  },
+  "mobile/hix/tasks": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6521
+  },
+  "mobile/hix/day": {
+   "skin": "hix",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 844
+  },
+  "mobile/folio/home": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6151
+  },
+  "mobile/folio/d3": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3620
+  },
+  "mobile/folio/courses": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio/course": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio/lecture": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio/mock": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2252
+  },
+  "mobile/folio/cheat": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3132
+  },
+  "mobile/folio/comments": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 33273
+  },
+  "mobile/folio/calendar": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4653
+  },
+  "mobile/folio/archive": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 9331
+  },
+  "mobile/folio/apps": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 15680
+  },
+  "mobile/folio/links": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 14613
+  },
+  "mobile/folio/data": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3821
+  },
+  "mobile/folio/hub": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4078
+  },
+  "mobile/folio/tools": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3119
+  },
+  "mobile/folio/tasks": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6660
+  },
+  "mobile/folio/day": {
+   "skin": "folio",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 844
+  },
+  "mobile/folio-ivory/home": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6151
+  },
+  "mobile/folio-ivory/d3": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3620
+  },
+  "mobile/folio-ivory/courses": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio-ivory/course": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio-ivory/lecture": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4524
+  },
+  "mobile/folio-ivory/mock": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 2252
+  },
+  "mobile/folio-ivory/cheat": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3132
+  },
+  "mobile/folio-ivory/comments": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 33273
+  },
+  "mobile/folio-ivory/calendar": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4653
+  },
+  "mobile/folio-ivory/archive": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 9331
+  },
+  "mobile/folio-ivory/apps": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 15680
+  },
+  "mobile/folio-ivory/links": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 14613
+  },
+  "mobile/folio-ivory/data": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3821
+  },
+  "mobile/folio-ivory/hub": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 4078
+  },
+  "mobile/folio-ivory/tools": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 3119
+  },
+  "mobile/folio-ivory/tasks": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 6660
+  },
+  "mobile/folio-ivory/day": {
+   "skin": "folio-ivory",
+   "theme": "dark",
+   "overflow": 0,
+   "bodyOverflow": 0,
+   "height": 844
+  }
+ },
+ "shots": [
+  "/workspace/downloads/공부앱_pr73_folio_확인.png"
+ ],
+ "summary": {
+  "console_errors": 0,
+  "page_errors": 0,
+  "routes_checked": 102,
+  "routes_with_overflow": {},
+  "desktop_default": {
+   "skin": "hix",
+   "theme": "dark",
+   "bg": "rgb(13, 15, 18)",
+   "color": "rgb(234, 236, 239)",
+   "skinLabel": "차콜",
+   "skinOptions": [
+    "folio",
+    "folio-ivory",
+    "studio",
+    "hix",
+    "sepia",
+    "crisp",
+    "midnight"
+   ],
+   "overflow": 0,
+   "hdrOverflow": 0,
+   "stage": false,
+   "meta": false,
+   "prog": false,
+   "secLabels": 0,
+   "readPref": "1",
+   "lectures": 13
+  },
+  "desktop_folio": {
+   "skin": "folio",
+   "theme": "dark",
+   "bg": "rgb(10, 10, 12)",
+   "stage": false,
+   "prog": true,
+   "persisted": "folio"
+  },
+  "desktop_folio_ivory": {
+   "skin": "folio-ivory",
+   "theme": "light",
+   "bg": "rgb(246, 242, 234)",
+   "stage": false,
+   "persisted": "folio-ivory"
+  },
+  "mobile_default": {
+   "skin": "hix",
+   "theme": "dark",
+   "bg": "rgb(13, 15, 18)",
+   "color": "rgb(234, 236, 239)",
+   "skinLabel": "차콜",
+   "skinOptions": [
+    "folio",
+    "folio-ivory",
+    "studio",
+    "hix",
+    "sepia",
+    "crisp",
+    "midnight"
+   ],
+   "overflow": 0,
+   "hdrOverflow": 0,
+   "stage": false,
+   "meta": false,
+   "prog": false,
+   "secLabels": 0,
+   "readPref": "1",
+   "lectures": 13
+  },
+  "click_desktop": {
+   "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+   "lectures": 22,
+   "player": true,
+   "player_hash": "#/lecture/tapp1113a",
+   "closed": true
+  },
+  "click_mobile": {
+   "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+   "lectures": 22,
+   "player": true,
+   "player_hash": "#/lecture/tapp1113a",
+   "closed": true
+  }
+ }
+}
