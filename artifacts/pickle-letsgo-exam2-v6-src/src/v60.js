@@ -40,7 +40,7 @@
   /* ---------- D-3~D-1 3일 플랜 (앱이 제안하는 순서 · 체크는 이 브라우저에 저장) ---------- */
   const D3_PLAN = [
     {
-      key: 'd3', lab: 'D-3 · 12/04 (금)', tag: '첫날 과목 먼저', focus: '독서와작문 · 물리학Ⅰ',
+      key: 'd3', date: '2026-12-04', lab: 'D-3 · 12/04 (금)', tag: '첫날 과목 먼저', focus: '독서와작문 · 물리학Ⅰ',
       tasks: [
         { s: '독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원', t: '강의 21개 · AI 해설로 단원 구조 잡기', min: 80, go: '#/course/독서와작문' },
         { s: '독서와작문 선생님 코멘트 · 출제 유추', t: '시험 신호 12건 + 유추 랭킹 확인', min: 25, go: '#/comments' },
@@ -50,7 +50,7 @@
       ],
     },
     {
-      key: 'd2', lab: 'D-2 · 12/05 (토)', tag: '같은 교시 과목 묶기', focus: '정치 · 법과사회 · 영어Ⅱ',
+      key: 'd2', date: '2026-12-05', lab: 'D-2 · 12/05 (토)', tag: '같은 교시 과목 묶기', focus: '정치 · 법과사회 · 영어Ⅱ',
       tasks: [
         { s: '정치 Ⅰ~Ⅲ (NGO 단원 제외)', t: '16강의 · 코멘트 30건', min: 70, go: '#/course/정치' },
         { s: '법과사회 Ⅱ~Ⅲ (69~109쪽)', t: '정치와 같은 교시 — 5강의 + 코멘트', min: 55, go: '#/course/법과사회' },
@@ -60,7 +60,7 @@
       ],
     },
     {
-      key: 'd1', lab: 'D-1 · 12/06 (일)', tag: '새 과목 + 전체 복습', focus: '생명과학 · 미적분Ⅰ',
+      key: 'd1', date: '2026-12-06', lab: 'D-1 · 12/06 (일)', tag: '새 과목 + 전체 복습', focus: '생명과학 · 미적분Ⅰ',
       tasks: [
         { s: '생명과학 120~199쪽', t: '13강의 · 그림·표 중심', min: 80, go: '#/course/생명과학' },
         { s: '미적분Ⅰ Ⅱ-03 ~ Ⅲ 적분(87~159쪽)', t: '13강의 · 계산 실수 점검', min: 80, go: '#/course/미적분Ⅰ' },
@@ -72,10 +72,16 @@
     },
   ];
   const planOn = (k) => !!(store.get('d3plan', {})[k]);
+  // 오늘 날짜에 맞는 플랜 칸(예전에는 시험일 인덱스를 써서 12/05에도 12/04 칸을 보여 주던 오류가 있었다)
+  function planTodayKey() {
+    const t = DAY0(new Date()); const iso = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
+    const hit = D3_PLAN.find(d => d.date === iso); if (hit) return hit.key;
+    return iso < D3_PLAN[0].date ? D3_PLAN[0].key : '';
+  }
 
   /* ---------- 30기능 목록 ---------- */
   const FEATURES = [
-    { g: '시간·계획', i: '◷', t: 'D-3 집중 모드', d: '오늘부터 3일 플랜·남은 시간·다음 시험', go: '#/d3' },
+    { g: '시간·계획', i: '◷', t: '시험 집중 모드', d: '오늘부터 3일 플랜·남은 시간·다음 시험', go: '#/d3' },
     { g: '시간·계획', i: '▤', t: '시험 시간표 · 당일 규정', d: '12/07~12/09 교시별 과목과 리마인더', go: '#/d3' },
     { g: '시간·계획', i: '☑', t: '3일 플랜 체크', d: 'D-3~D-1 할 일을 체크하며 진행률 확인', tool: 'plan3' },
     { g: '시간·계획', i: '▦', t: '주별 캘린더 그리드', d: '10/19~12/03 수업·기록을 시간표로', go: '#/calendar' },
@@ -170,7 +176,8 @@
       <span class="m-hide">3일 플랜 <b>${D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0)}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)}</b></span>
       <span class="sp"></span>
       <span class="m-hide">회독 <b>${roundTotal()}</b>회 · 형광펜 <b>${hlCount()}</b></span>
-      <a href="#/d3">D-3 집중 모드 →</a>
+      ${d3BarExtra()}
+      <a href="#/d3">${esc(I.label)} 집중 모드 →</a>
     </div></div>`;
   }
 
@@ -181,7 +188,7 @@
     const planAll = D3_PLAN.reduce((n, d) => n + d.tasks.length, 0);
     const readN = ALL_LEC.filter(l => state.read.has(l.id)).length;
     const mockP = MOCK_ALL.length;
-    const todayKey = I.todayIdx >= 0 ? ['d3', 'd2', 'd1'][I.todayIdx] : (I.phase === 'before' ? 'd3' : 'd1');
+    const todayKey = planTodayKey() || (I.phase === 'before' ? 'd1' : '');
     return `${chrome('#/d3')}
     <main class="wrap">
       <section class="d3hero">
@@ -213,7 +220,7 @@
       </section>
 
       <section class="sec">
-        <div class="sec-hd"><div><h2>D-3 ~ D-1 3일 집중 플랜</h2>
+        <div class="sec-hd"><div><h2>시험 전 3일 집중 플랜 (12/04~12/06)</h2>
           <p>첫 시험 순서대로 배치했습니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.</p></div>
           <span class="chip">${planDone}/${planAll} 완료</span></div>
         <div class="d3cols">
@@ -276,7 +283,7 @@
   }
   function toolD3Plan() {
     const done = D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0);
-    return `<div class="small muted" style="margin-bottom:12px">3일 플랜 ${done}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)} 완료 · 체크하면 앱 전체 상단 D-3 바에 반영됩니다.</div>
+    return `<div class="small muted" style="margin-bottom:12px">3일 플랜 ${done}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)} 완료 · 체크하면 앱 전체 상단 D-day 바에 반영됩니다.</div>
       ${D3_PLAN.map(d => `<div class="d3day" style="margin-bottom:10px">
         <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
         ${d.tasks.map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${esc(t.t)} · ${t.min}분</em></span></label>`; }).join('')}
@@ -306,11 +313,11 @@
         <div class="fh-grid">
           ${list.map(f => {
         const idx = FEATURES.indexOf(f) + 1;
-        const attrs = f.go ? `href="${esc(f.go)}"` : `data-tool="${esc(f.tool)}"`;
+        const attrs = f.go ? `href="${esc(f.go)}"` : f.act ? `data-feature-act="${esc(f.act)}"` : `data-tool="${esc(f.tool)}"`;
         const tag = f.go ? 'a' : 'button';
         return `<${tag} class="fh-card" ${attrs}>
               <span class="n">${pad(idx)}</span><span class="ic">${esc(f.i)}</span>
-              <b>${esc(f.t)}</b><span class="d">${esc(f.d)}</span>
+              <b>${esc(f.t)}${f.nw ? ' <span class="badge v65-new">NEW</span>' : ''}</b><span class="d">${esc(f.d)}</span>
               <span class="go">${f.go ? '열기 →' : '도구 열기 →'}</span>
             </${tag}>`;
       }).join('')}

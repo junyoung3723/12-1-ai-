@@ -63,3 +63,22 @@ python3 build_v6.py                  # verify-report.json을 앱 '데이터' 탭
 ## 개인정보
 
 `AGENTS.md` 3조에 따라 전사본의 급우 이름·연락처는 `○○`로 마스킹된 원본(`raw.json`)을 그대로 사용합니다. 본문 글자 수는 마스킹 전후로 의미 있는 내용 손실이 없습니다(이름만 치환).
+
+## v65 · 2026-12-05 — 시험 이틀 전 다듬기 + 새 기능 10가지 (pickle-letsgo)
+
+| 파일 | 내용 |
+|---|---|
+| `src/v65.js` | 새 기능 10가지. `build_v6.py`가 `src/v6.js`의 `/* V65_INSERT */` 자리에 넣는다 |
+| `src/v65.css` | 새 기능 스타일 + 대비·터치 영역·좁은 화면 보정. `v60.css` 다음에 붙는다 |
+| `src/sw.js` | 오프라인 저장 서비스 워커. `tools_split_deploy.py`가 배포 폴더에 `sw.js`로 복사(캐시 이름 = 배포 버전) |
+| `tools_v65_patch_1205.py` | `src/v6.js`·`src/v60.js`·`src/head.html` 제자리 수정(버그·D-day·hook). 다시 돌려도 안전(이미 적용된 항목은 건너뜀) |
+
+새 화면: `#/today`(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), `#/review`(오답 간격 반복), `#/progress`(준비도 대시보드·남은 범위).
+새 도구: `scope`·`sleep`·`post`·`backup`·`offline` + 집중 모드(머리글 ◎ 버튼, 단축키 F).
+저장 키: 모두 `v6.v65.*` (localStorage가 막히면 이번 세션 동안 메모리에 보관). 외부 요청·추적 코드 없음.
+
+```bash
+python3 tools_v65_patch_1205.py   # 이미 적용돼 있으면 0 of N
+python3 build_v6.py               # artifacts/ + exports/ 쓰기
+python3 tools_split_deploy.py     # 배포 폴더에 index.html + d1~d4.js + sw.js
+```

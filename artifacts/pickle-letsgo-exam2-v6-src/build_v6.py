@@ -108,15 +108,20 @@ def raw_block(raw, target=1300000):
 def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
-    css_extra = os.path.join(ROOT, 'src', 'v60.css')
-    if os.path.exists(css_extra):
-        css = css + '\n' + open(css_extra, encoding='utf-8').read()
+    for extra in ('v60.css', 'v65.css'):   # v65: 2026-12-05 다듬기·새 기능 10가지
+        css_extra = os.path.join(ROOT, 'src', extra)
+        if os.path.exists(css_extra):
+            css = css + '\n' + open(css_extra, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
     v60 = os.path.join(ROOT, 'src', 'v60.js')
     if os.path.exists(v60):
         js = js.replace('  /* V60_INSERT */', open(v60, encoding='utf-8').read())
+    # v65 추가 블록(교시 타이머·자동 배정·간격 반복·대시보드 등 10기능)을 V65_INSERT 위치에 합친다.
+    v65 = os.path.join(ROOT, 'src', 'v65.js')
+    if os.path.exists(v65):
+        js = js.replace('  /* V65_INSERT */', open(v65, encoding='utf-8').read())
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'

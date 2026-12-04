@@ -6,7 +6,7 @@ deed.page 는 요청 본문 4MB 상한이라 4.2MB 단일 파일이 413이 된�
 (클래식 스크립트의 최상위 const 는 전역 렉시컬 환경을 공유하므로 뒤 스크립트에서 그대로 보인다.)
 
 사용: python3 tools_split_deploy.py
-출력: /workspace/deploy/exam2_full/site/{index.html,d1.js,d2.js,d3.js}
+출력: /workspace/deploy/exam2_full/site/{index.html,d1.js,d2.js,d3.js,…,sw.js}
 """
 import os, re, sys
 
@@ -54,6 +54,11 @@ def main():
     tags = ''.join('<script src="%s?v=%s"></script>\n' % (n, VER) for n in names)
     html = head + tags + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
+    # v65: 오프라인 저장용 서비스 워커(같은 사이트 파일만 캐시). 캐시 이름에 배포 버전을 넣어 새 배포 때 옛 캐시를 비운다.
+    sw = os.path.join(ROOT, 'src', 'sw.js')
+    if os.path.exists(sw):
+        open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(open(sw, encoding='utf-8').read().replace('__VER__', VER))
+        names = names + ['sw.js']
 
     print('parts', [(n, len(p), len(p.encode())) for n, p in zip(names, parts)])
     tot = 0

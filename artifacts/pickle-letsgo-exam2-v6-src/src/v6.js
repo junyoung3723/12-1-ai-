@@ -51,9 +51,17 @@
   const pad = (n) => String(n).padStart(2, '0');
 
   /* ---------------------------------- state ---------------------------------- */
+  const STORE_MEM = {};               // localStorage 대신 쓰는 메모리 사본(이번 세션 한정)
+  const STORE_FAIL = { on: false };
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
+    get(k, d) {
+      if (Object.prototype.hasOwnProperty.call(STORE_MEM, LS + k)) { try { return JSON.parse(STORE_MEM[LS + k]); } catch (e) { return d; } }
+      try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    set(k, v) {
+      const s = JSON.stringify(v);
+      try { localStorage.setItem(LS + k, s); delete STORE_MEM[LS + k]; } catch (e) { STORE_MEM[LS + k] = s; STORE_FAIL.on = true; }
+    },
   };
   // ── 테마 6종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다)
   const SKINS = {
@@ -210,11 +218,12 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈', '홈'], ['#/d3', 'D-3', 'D-3'], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
-      ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
+      ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
+      ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
+      ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
       ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
-    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data']);
+    const MOB = new Set(['#/', '#/today', '#/d3', '#/courses', '#/mock', '#/review', '#/progress', '#/hub', '#/tools']);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
     <header class="hdr"><div class="wrap hdr-in">
@@ -229,7 +238,8 @@
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
           <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
         </details>
-        ${state.skin === 'hix' ? '' : `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>`}
+        <button class="icon-btn" data-v65="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">◎</button>
+        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="${state.theme === 'dark' ? '라이트 모드로' : '다크 모드로'} 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
       </div>
     </div></header>
     ${d3Bar()}
@@ -260,9 +270,10 @@
             <h1>${ORDER.length}과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
             <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
             <div class="hero-cta">
-              <a class="btn btn-pri" href="#/d3">D-3 집중 모드 →</a>
+              <a class="btn btn-pri" href="#/today">오늘 할 공부 자동 배정 →</a>
               <a class="btn" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항</a>
-              <a class="btn" href="#/hub">기능 30가지</a>
+              <a class="btn" href="#/review">오답 간격 반복</a>
+              <a class="btn" href="#/hub">기능 ${FEATURES.length}가지</a>
               <a class="btn" href="#/cheat">10분 치트시트</a>
               <a class="btn" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
               <a class="btn" href="#/apps">학습앱 ${SAPPS.length}개</a>
@@ -283,7 +294,7 @@
               </div>
               <div class="dbar"><i style="width:${pct(readN, total)}%"></i></div>
               <div class="small">원본 링크 ${linked}/${total} · 회독 ${roundTotal()}회 · 형광펜 ${hlCount()}개</div>
-              <a class="btn btn-pri btn-sm" href="#/d3">D-3 집중 모드 열기 →</a>
+              <a class="btn btn-pri btn-sm" href="#/d3">${esc(examInfo().label)} 집중 모드 열기 →</a>
             </div>
             <div class="side-card">
               <div class="small muted">원본 연동 현황</div>
@@ -297,7 +308,7 @@
       </section>
 
       <section class="sec" style="border-top:0;padding-top:26px">
-        <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘D-3 모드’에는 당일 규정 리마인더가 있습니다.</p></div>
+        <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘${esc(examInfo().label)} 모드’에는 당일 규정 리마인더가, ‘오늘’ 화면에는 교시 카운트다운이 있습니다.</p></div>
           <a class="btn btn-sm" href="#/d3">당일 규정 보기</a></div>
         <div class="grid g-3">
           ${EXAM_DAYS.map(day => `<div class="d3day">
@@ -309,17 +320,18 @@
 
       <section class="sec" style="border-top:0;padding-top:8px">
         <div class="sec-hd">
-          <div><h2>D-3 3일 집중 플랜</h2><p>오늘 12/04부터 시험 전날까지. 첫 시험 과목부터 순서대로 놓았습니다.</p></div>
-          <a class="btn btn-sm" href="#/d3">D-3 모드 열기</a>
+          <div><h2>시험 전 3일 집중 플랜</h2><p>12/04(금)~12/06(일), 첫 시험 과목부터 순서대로 놓았습니다. 오늘 날짜 칸에 ‘오늘’ 표시가 붙습니다.</p></div>
+          <a class="btn btn-sm" href="#/d3">${esc(examInfo().label)} 모드 열기</a>
         </div>
         <div class="d3cols">
           ${D3_PLAN.map(d => {
       const dn = d.tasks.filter(t => planOn(d.key + '|' + t.s)).length;
-      return `<div class="d3day">
-              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
+      const isNow = d.key === planTodayKey();
+      return `<div class="d3day ${isNow ? 'now' : ''}">
+              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${isNow ? '오늘 · ' : ''}${esc(d.focus)}</span></div>
               <div class="small muted">${dn}/${d.tasks.length} 완료</div>
               ${d.tasks.slice(0, 3).map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${t.min}분</em></span></label>`; }).join('')}
-              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — D-3 모드에서 전체 보기</div>` : ''}
+              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — 집중 모드 화면에서 전체 보기</div>` : ''}
             </div>`;
     }).join('')}
         </div>
@@ -379,8 +391,8 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너까지, 새 디자인으로 다시 만들었습니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', '☑', 'D-3 3일 플랜', '12/04~12/06 체크'], ['rounds', '◔', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'O/X', 'OX 퀵즈', '함정 문장 20문항'], ['cheat', '▤', '10분 치트시트', '시험 직전 ' + ORDER.length + '과목']]
-        .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+          ${['scope', 'sleep', 'timer', 'flash', 'quiz', 'ox', 'cheat', 'backup', 'offline'].filter(k => TOOLS[k])
+        .map(k => `<button class="tool" data-tool="${k}"><span class="ti">${TOOLS[k][0]}</span><b>${esc(TOOLS[k][1])}</b><span>${esc(TOOLS[k][2])}</span></button>`).join('')}
         </div>
       </section>
     </main>${footer()}`;
@@ -925,7 +937,7 @@
     mask: ['◐', '암기 가림막', '답을 가리고 떠올리기'],
     wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
     focus: ['◎', '출제 포인트', '과목별 핵심만'],
-    plan3: ['☑', 'D-3 3일 플랜', '12/04~12/06 체크리스트'],
+    plan3: ['☑', '시험 전 3일 플랜', '12/04~12/06 체크리스트'],
     rounds: ['◔', '회독 카운터', '강의별 회독 횟수'],
     ox: ['O/X', 'OX 퀴즈', '함정 문장 20문항'],
     kw: ['✓', '서술형 키워드 체크', '내 답의 키워드 점검'],
@@ -1188,6 +1200,7 @@
     else if (k === 'forecast') body = toolForecast(opt && opt.subj);
     else if (k === 'checklist') body = toolChecklist();
     else if (k === 'prefs') body = toolPrefs();
+    else if (V65_TOOLS[k]) body = V65_TOOLS[k](opt);
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">도구</div><h2>${esc(title)}</h2></div>
       <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
@@ -1284,7 +1297,7 @@
       <div><b>${state.mark.size}</b><span>북마크</span></div>
       <div><b>${ALL_LEC.filter(l => sessCount(l.id)).length}</b><span>원본 연동</span></div>
       <div><b>${Object.keys(byDate).length}</b><span>기록한 날</span></div></div>
-      <h4 style="font-size:14px;margin:10px 0 8px">과목별 진도</h4>
+      <h4 style="font-size:14px;margin:10px 0 8px">과목별 진도 <a href="#/progress" class="small" style="margin-left:6px">준비도 대시보드 →</a></h4>
       ${ORDER.map(s => { const L = LEC_BY_SUBJ[s] || []; const r = L.filter(l => state.read.has(l.id)).length; return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:84px;font-size:13px">${esc(s)}</span><div class="meter" style="flex:1"><i style="width:${pct(r, L.length)}%;background:${G[s]}"></i></div><span class="small muted">${r}/${L.length}</span></div>`; }).join('')}
       <h4 style="font-size:14px;margin:18px 0 8px">북마크한 강의</h4>
       ${state.mark.size ? ALL_LEC.filter(l => state.mark.has(l.id)).map(l => `<button class="post" data-lect="${l.id}"><span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span></button>`).join('') : '<div class="empty">아직 없습니다. 플레이어에서 북마크할 수 있습니다.</div>'}`;
@@ -1420,6 +1433,11 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v65 · 2026-12-05 (시험 이틀 전 다듬기 + 새 기능 10가지)</h4><div class="focus-list">
+          <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위).</div>
+          <div class="fi"><b>새 도구</b> — 남은 범위 체크 · 수면·컨디션 · 가채점·회고 · 기록 내보내기/가져오기 · 오프라인 저장 · 집중 모드(F).</div>
+          <div class="fi"><b>다듬기</b> — D-day·제목을 기기 날짜로 계산, 오늘 플랜 강조 오류 수정, 모든 테마 라이트·다크 전환, 6개 테마 글자 대비 4.5:1 이상, 모바일 터치 영역 44px, 검색 하이라이트·지연 입력, 저장 실패 시 메모리 보관.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v60 · 2026-12-04 (D-3 전면 업데이트)</h4><div class="focus-list">
           <div class="fi"><b>D-3 집중 모드</b> — 오늘(12/04) 기준 첫 시험까지 <b>${examInfo().days > 0 ? 'D-' + examInfo().days : '시험 기간'}</b>. 상단 D-3 바·3일 플랜(16개)·시험 시간표·당일 규정 리마인더를 홈과 메인 흐름에 넣었습니다.</div>
           <div class="fi"><b>기능 30가지</b> — 회독 카운터·형광펜·읽기 설정·OX·서술형 키워드 체크·출제 유추 랭킹·시험 직전 체크리스트·D-3 플랜·왼쪽 OMR 응답표·문항 시각 힌트를 새로 넣었습니다. <a href="#/hub">기능 허브</a>에서 한눈에 보입니다.</div>
@@ -1486,6 +1504,9 @@
     document.body.classList.add('lock');
     state.sheet = node;
     timerPaint();
+    try { v65AfterSheet(); } catch (e) { }
+    // 시트를 열면 첫 버튼으로 초점을 옮긴다(키보드·스크린리더)
+    const fb = node.querySelector('[data-close]'); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { } }
   }
   function closeSheet() {
     if (state.sheet) { state.sheet.remove(); state.sheet = null; }
@@ -1810,7 +1831,9 @@
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
+    else if ((m = v65View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
+    try { v65After(h); } catch (e) { }
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
@@ -1888,8 +1911,9 @@
     }
     if (closest('[data-act="theme"]')) {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      if (!SKIN_BOTH.has(state.skin)) { state.skin = state.theme === 'dark' ? 'hix' : 'studio'; store.set('skin2', state.skin); }
       document.documentElement.setAttribute('data-theme', state.theme);
-  document.documentElement.setAttribute('data-skin', state.skin);
+      document.documentElement.setAttribute('data-skin', state.skin);
       store.set('theme', state.theme);
       route(); return;
     }
@@ -2063,7 +2087,7 @@
       return;
     }
     const rd = closest('[data-read]');
-    if (rd) {
+    if (rd && rd !== document.documentElement) {
       const id = rd.getAttribute('data-read');
       if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
       saveRead();
@@ -2228,16 +2252,22 @@
     }
   });
 
+  let sqT = 0;
+  const markQ = (text, q) => { const s = String(text || ''); const i = s.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? esc(s) : esc(s.slice(0, i)) + '<mark>' + esc(s.slice(i, i + q.length)) + '</mark>' + esc(s.slice(i + q.length)); };
+  const snipQ = (body, q) => { const s = String(body || '').replace(/\s+/g, ' '); const i = s.toLowerCase().indexOf(q.toLowerCase()); if (i < 0) return ''; const a = Math.max(0, i - 28); return (a ? '…' : '') + s.slice(a, i + q.length + 40) + '…'; };
   document.addEventListener('input', (e) => {
     if (e.target.id !== 'sq') return;
-    const q = e.target.value.trim(); const host = $('#sres'); if (!host) return;
+    clearTimeout(sqT); const tgt = e.target; sqT = setTimeout(() => runSearch(tgt), 150);
+  });
+  function runSearch(tgt) {
+    const q = tgt.value.trim(); const host = $('#sres'); if (!host) return;
     if (q.length < 1) { host.innerHTML = '<div class="empty">검색어를 입력하세요.</div>'; return; }
     const hits = [];
     ARTICLES.forEach(a => { const hay = (a.t + ' ' + (a.k || []).join(' ') + ' ' + a.s + ' ' + (a.d)).toLowerCase(); if (hay.includes(q.toLowerCase())) hits.push({ t: a.t, s: a.s + ' · ' + a.d, go: 'art', v: a.key }); });
     ORDER.forEach(s => ((PRO_SUB[s] || {}).cards || []).forEach(c => { if ((c.q + c.a + c.unit).toLowerCase().includes(q.toLowerCase())) hits.push({ t: c.q, s: s + ' · 카드', go: 'card', v: s + '|' + c.id }); }));
-    ALL_LEC.forEach(l => { if ((l.title + l.body).toLowerCase().includes(q.toLowerCase())) hits.push({ t: l.title, s: l.subject + ' · 강의 원문', go: 'lec', v: l.id }); });
-    host.innerHTML = hits.length ? hits.slice(0, 40).map(h => `<button class="post" data-search-go="${h.go}" data-search-v="${esc(h.v)}"><span class="pi">⌕</span><span class="pt">${esc(h.t.slice(0, 90))}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>';
-  });
+    ALL_LEC.forEach(l => { if ((l.title + l.body).toLowerCase().includes(q.toLowerCase())) hits.push({ t: l.title, s: l.subject + ' · 강의 원문', go: 'lec', v: l.id, sn: snipQ(l.body, q) }); });
+    host.innerHTML = (hits.length ? `<div class="small muted" role="status" style="margin:0 0 8px">${hits.length > 40 ? '40+' : hits.length}건</div>` : '') + (hits.length ? hits.slice(0, 40).map(h => `<button class="post" data-search-go="${h.go}" data-search-v="${esc(h.v)}"><span class="pi">⌕</span><span class="pt">${markQ(h.t.slice(0, 90), q)}${h.sn ? `<small class="v65-snip">${markQ(h.sn, q)}</small>` : ''}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>');
+  }
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-search-go]'); if (!b) return;
@@ -2272,6 +2302,9 @@
 
   /* ---------------------------------- boot ---------------------------------- */
   /* V60_INSERT */
+  /* V65_INSERT */
+  const SKIN_BOTH = new Set(['studio', 'folio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
+  if (!SKIN_BOTH.has(state.skin)) state.theme = (SKINS[state.skin] && SKINS[state.skin].def) || 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { applyPref(); } catch (e) { }
