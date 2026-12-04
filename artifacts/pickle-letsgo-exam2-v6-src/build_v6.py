@@ -115,6 +115,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     folio_css = os.path.join(ROOT, 'src', 'folio.css')
     if os.path.exists(folio_css):
         css = css + '\n' + open(folio_css, encoding='utf-8').read()
+    # JELLYKIT 레이어 — 찾기(⌘K)·이어보기·실전 도구. 모든 스킨 공통(.jk- 접두사만 사용).
+    jelly_css = os.path.join(ROOT, 'src', 'jelly.css')
+    if os.path.exists(jelly_css):
+        css = css + '\n' + open(jelly_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -125,6 +129,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     fj = os.path.join(ROOT, 'src', 'folio.js')
     if os.path.exists(fj) and '  /* FOLIO_INSERT */' in js:
         js = js.replace('  /* FOLIO_INSERT */', open(fj, encoding='utf-8').read())
+    # JELLYKIT 레이어 — FOLIO 뒤(부팅 직전)에 합친다. 기존 함수·상태는 읽기만 한다.
+    jj = os.path.join(ROOT, 'src', 'jelly.js')
+    if os.path.exists(jj) and '  /* JELLY_INSERT */' in js:
+        js = js.replace('  /* JELLY_INSERT */', open(jj, encoding='utf-8').read())
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'

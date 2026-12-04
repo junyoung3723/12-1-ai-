@@ -1,0 +1,365 @@
+{
+ "target": "file:///workspace/work/12-1-ai-jellykit/artifacts/exam2-full-1019-1201-app.html",
+ "console": [],
+ "pageerrors": [],
+ "routes": {
+  "hix #/": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/d3": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/courses": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/course/독서와작문": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/lecture/h20261019kor": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/mock": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/cheat": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/comments": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/calendar": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/archive": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/apps": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/links": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/data": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/hub": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/tools": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/tasks": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "hix #/day/2026-12-04": {
+   "over": 0,
+   "skin": "hix",
+   "ok": true
+  },
+  "studio #/": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/d3": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/courses": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/course/독서와작문": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/lecture/h20261019kor": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/mock": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/cheat": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/comments": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/calendar": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/archive": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/apps": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/links": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/data": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/hub": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/tools": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/tasks": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "studio #/day/2026-12-04": {
+   "over": 0,
+   "skin": "studio",
+   "ok": true
+  },
+  "folio #/": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/d3": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/courses": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/course/독서와작문": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/lecture/h20261019kor": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/mock": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/cheat": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/comments": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/calendar": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/archive": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/apps": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/links": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/data": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/hub": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/tools": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/tasks": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio #/day/2026-12-04": {
+   "over": 0,
+   "skin": "folio",
+   "ok": true
+  },
+  "folio-ivory #/": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/d3": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/courses": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/course/독서와작문": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/lecture/h20261019kor": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/mock": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/cheat": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/comments": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/calendar": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/archive": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/apps": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/links": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/data": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/hub": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/tools": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/tasks": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  },
+  "folio-ivory #/day/2026-12-04": {
+   "over": 0,
+   "skin": "folio-ivory",
+   "ok": true
+  }
+ },
+ "data": {
+  "lectures": 104,
+  "apps": 38,
+  "cards": 60,
+  "quiz": 35,
+  "ai": 104,
+  "comments": 200,
+  "concepts": 28,
+  "mock": 160,
+  "cheat": 7,
+  "sApps": 104,
+  "chars": 1378800,
+  "hub_title": "공부 기능 30가지",
+  "hub_cards": 30
+ },
+ "errors": [],
+ "console_errors": [],
+ "ok": true
+}

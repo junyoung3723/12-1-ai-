@@ -1196,7 +1196,8 @@
 
   function toolSheet(k, opt) {
     const title = k === 'plan3' ? planTitle() : (TOOLS[k] ? TOOLS[k][1] : '');
-    let body = '';
+    // JELLYKIT 레이어가 추가한 도구(서술형 Diff·계산기·단위 변환·데이터 관리)는 여기서 본문을 받는다.
+    let body = (typeof jkToolSheetBody === 'function') ? jkToolSheetBody(k, opt) : '';
     if (k === 'timer') body = toolTimer();
     else if (k === 'flash') body = toolFlash(opt && opt.subj);
     else if (k === 'quiz') body = toolQuiz();
@@ -2319,6 +2320,7 @@
   /* ---------------------------------- boot ---------------------------------- */
   /* V60_INSERT */
   /* FOLIO_INSERT */
+  /* JELLY_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
