@@ -70,7 +70,9 @@
     theme: store.get('theme', 'dark'),
     // v60: 기본 테마를 힉스필드(딥 옵시디언 글래스)로 바꾼다. 키를 skin2로 올려
     //      예전에 'studio'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
-    skin: SKINS[store.get('skin2', 'hix')] ? store.get('skin2', 'hix') : 'hix',
+    // v65(2026-12-05, pickle-hanbyeol): 기본 스킨을 FOLIO 2026(다크 오닉스)으로. 키를 skin3로 올려
+    //      예전에 'hix'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
+    skin: SKINS[store.get('skin3', 'folio')] ? store.get('skin3', 'folio') : 'folio',
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -1875,7 +1877,7 @@
       const k = sk.getAttribute('data-set-skin');
       if (SKINS[k]) {
         state.skin = k;
-        store.set('skin2', k);
+        store.set('skin3', k);
         // 테마별 기본 밝기로 맞춘다(힉스필드·미드나잇은 다크, 나머지는 라이트).
         state.theme = (SKINS[k] && SKINS[k].def) || 'light';
         store.set('theme', state.theme);
@@ -2272,6 +2274,7 @@
 
   /* ---------------------------------- boot ---------------------------------- */
   /* V60_INSERT */
+  /* FOLIO_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { applyPref(); } catch (e) { }
