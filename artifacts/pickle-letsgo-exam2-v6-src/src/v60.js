@@ -5,12 +5,16 @@
      이 블록은 v6.js 의 IIFE 안에 그대로 삽입된다(함수 선언은 위쪽에서도 보인다).
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* ---------- 시험 일정 (저장소 검증값: base.json 시험일 + 2026-12-04 사용자 지시) ---------- */
+  /* ---------- 시험 일정 (base.json exam·selection 검증값: 12/07~12/09, 응시 6과목) ---------- */
+  // 응시 6과목: 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ
+  // 비응시(옆반 기록만 수록): 법과사회 · 지구과학 — 시간표에 시험 과목으로 넣지 않는다.
   const EXAM_DAYS = [
     { d: '2026-12-07', wd: '월', lab: '12/07 (월)', note: '1일차', slots: [{ p: 1, subjs: ['독서와작문'] }, { p: 2, subjs: ['물리학Ⅰ'] }] },
-    { d: '2026-12-08', wd: '화', lab: '12/08 (화)', note: '2일차', slots: [{ p: 2, subjs: ['정치', '법과사회'] }, { p: 3, subjs: ['영어Ⅱ'] }] },
+    { d: '2026-12-08', wd: '화', lab: '12/08 (화)', note: '2일차', slots: [{ p: 2, subjs: ['정치'] }, { p: 3, subjs: ['영어Ⅱ'] }] },
     { d: '2026-12-09', wd: '수', lab: '12/09 (수)', note: '3일차', slots: [{ p: 1, subjs: ['생명과학'] }, { p: 2, subjs: ['미적분Ⅰ'] }] },
   ];
+  const EXAM_SUBJECTS = EXAM_DAYS.reduce((a, x) => a.concat(x.slots.reduce((b, s) => b.concat(s.subjs), [])), []);
+  const NON_EXAM = ['법과사회'];   // 앱에는 학습 자료로 있지만 이번 시험 응시 과목은 아님
   const DAY0 = (dt) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
   const parseD = (s) => new Date(s + 'T00:00:00');
   function examInfo() {
@@ -37,80 +41,113 @@
     return `${I.nextDay.lab} ${I.next.p}교시 ${I.next.subjs.join(' · ')}`;
   }
 
-  /* ---------- D-3~D-1 3일 플랜 (앱이 제안하는 순서 · 체크는 이 브라우저에 저장) ---------- */
-  const D3_PLAN = [
+  /* ---------- 날짜 기준 집중 플랜 (오늘 접속 날짜로 D-2·D-1·D-Day가 자동 계산) ----------
+     체크는 이 브라우저에 저장(localStorage 키 d3plan 유지 — 예전 체크와 호환). */
+  const PLAN_SRC = [
     {
-      key: 'd3', date: '2026-12-04', lab: 'D-3 · 12/04 (금)', tag: '첫날 과목 먼저', focus: '독서와작문 · 물리학Ⅰ',
+      key: 'd2', date: '2026-12-05', tag: '토 · 1일차 과목 먼저', focus: '독서와작문 · 물리학Ⅰ',
       tasks: [
         { s: '독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원', t: '강의 21개 · AI 해설로 단원 구조 잡기', min: 80, go: '#/course/독서와작문' },
         { s: '독서와작문 선생님 코멘트 · 출제 유추', t: '시험 신호 12건 + 유추 랭킹 확인', min: 25, go: '#/comments' },
         { s: '물리학Ⅰ 2-1-3 축전기 ~ 3-2-3 시간 팽창', t: '16강의 · 공식·그래프 위주', min: 90, go: '#/course/물리학Ⅰ' },
         { s: '독서와작문 실전 20문항 · 40분', t: 'OMR로 풀고 오답 노트까지', min: 50, go: '#/mock' },
         { s: '물리학Ⅰ 실전 20문항 · 40분', t: '틀린 문항은 시각 힌트로 복기', min: 50, go: '#/mock' },
+        { s: '내일 과목 30분 예고편 — 정치 Ⅰ~Ⅲ 훑기', t: '단원 제목과 코멘트만 눈에 익히기', min: 30, go: '#/course/정치' },
       ],
     },
     {
-      key: 'd2', date: '2026-12-05', lab: 'D-2 · 12/05 (토)', tag: '같은 교시 과목 묶기', focus: '정치 · 법과사회 · 영어Ⅱ',
+      key: 'd1', date: '2026-12-06', tag: '일 · 2·3일차 과목 몰아보기', focus: '정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ',
       tasks: [
         { s: '정치 Ⅰ~Ⅲ (NGO 단원 제외)', t: '16강의 · 코멘트 30건', min: 70, go: '#/course/정치' },
-        { s: '법과사회 Ⅱ~Ⅲ (69~109쪽)', t: '정치와 같은 교시 — 5강의 + 코멘트', min: 55, go: '#/course/법과사회' },
         { s: '영어Ⅱ Lesson 3·4 + 10월 모의고사', t: '19강의 · 지문 구조 표시', min: 80, go: '#/course/영어Ⅱ' },
-        { s: '정치·법과사회·영어Ⅱ 실전 각 20문항', t: '과목별 40분 · 오답은 키워드로', min: 120, go: '#/mock' },
-        { s: '서술형 키워드 체크', t: '12문항 중 해당 과목 3문항', min: 25, tool: 'kw' },
+        { s: '생명과학 120~199쪽', t: '13강의 · 그림·표 중심', min: 70, go: '#/course/생명과학' },
+        { s: '미적분Ⅰ Ⅱ-03 ~ Ⅲ 적분(87~159쪽)', t: '13강의 · 계산 실수 점검', min: 70, go: '#/course/미적분Ⅰ' },
+        { s: '정치·영어Ⅱ·생명과학·미적분Ⅰ 실전 각 20문항', t: '80문항 · 과목별 40분', min: 160, go: '#/mock' },
+        { s: '오답 노트 전체 다시 풀기', t: '모의고사 오답만 모아 재시험', min: 40, go: '#/mock' },
+        { s: '치트시트 6과목 10분씩', t: '10분 타이머로 한 과목씩', min: 60, go: '#/cheat' },
+        { s: '시험 직전 체크리스트 · 1일차 준비물', t: '준비물·당일 규정 확인', min: 10, tool: 'checklist' },
       ],
     },
     {
-      key: 'd1', date: '2026-12-06', lab: 'D-1 · 12/06 (일)', tag: '새 과목 + 전체 복습', focus: '생명과학 · 미적분Ⅰ',
+      key: 'x07', date: '2026-12-07', tag: '시험 1일차', focus: '독서와작문 · 물리학Ⅰ',
       tasks: [
-        { s: '생명과학 120~199쪽', t: '13강의 · 그림·표 중심', min: 80, go: '#/course/생명과학' },
-        { s: '미적분Ⅰ Ⅱ-03 ~ Ⅲ 적분(87~159쪽)', t: '13강의 · 계산 실수 점검', min: 80, go: '#/course/미적분Ⅰ' },
-        { s: '생명과학·미적분Ⅰ 실전 각 20문항', t: '과목별 40분', min: 90, go: '#/mock' },
-        { s: '오답 노트 전체 다시 풀기', t: '모의고사 오답만 모아 재시험', min: 40, go: '#/mock' },
-        { s: '치트시트 7과목 10분씩', t: '10분 타이머로 한 과목씩', min: 70, go: '#/cheat' },
-        { s: '시험 직전 체크리스트', t: '준비물·당일 규정 확인', min: 10, tool: 'checklist' },
+        { s: '독서와작문 치트시트 10분', t: '시험 직전 마지막 요약', min: 10, go: '#/cheat' },
+        { s: '물리학Ⅰ 공식·그래프 한 장', t: '축전기~상대성 공식만', min: 10, go: '#/cheat' },
+      ],
+    },
+    {
+      key: 'x08', date: '2026-12-08', tag: '시험 2일차', focus: '정치 · 영어Ⅱ',
+      tasks: [
+        { s: '정치 헌법·정부형태·국회 3권한', t: '코멘트에서 짚은 함정만', min: 10, go: '#/cheat' },
+        { s: '영어Ⅱ 어법·빈칸 핵심', t: 'Lesson 3·4 요약', min: 10, go: '#/cheat' },
+      ],
+    },
+    {
+      key: 'x09', date: '2026-12-09', tag: '시험 3일차', focus: '생명과학 · 미적분Ⅰ',
+      tasks: [
+        { s: '생명과학 유전·분류·발생', t: '그림·표 중심 10분', min: 10, go: '#/cheat' },
+        { s: '미적분Ⅰ 정적분·넓이 공식', t: '계산 실수 점검', min: 10, go: '#/cheat' },
       ],
     },
   ];
-  const planOn = (k) => !!(store.get('d3plan', {})[k]);
-  // 오늘 날짜에 맞는 플랜 칸(예전에는 시험일 인덱스를 써서 12/05에도 12/04 칸을 보여 주던 오류가 있었다)
-  function planTodayKey() {
-    const t = DAY0(new Date()); const iso = `${t.getFullYear()}-${pad(t.getMonth() + 1)}-${pad(t.getDate())}`;
-    const hit = D3_PLAN.find(d => d.date === iso); if (hit) return hit.key;
-    return iso < D3_PLAN[0].date ? D3_PLAN[0].key : '';
+  function planDayOf(dateStr) {
+    const x = parseD(dateStr);
+    const I = examInfo();
+    const dd = Math.round((I.first - x) / 86400000);
+    const tag = dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + (-dd);
+    return { dd, lab: `${tag} · ${x.getMonth() + 1}/${pad(x.getDate())} (${WD[x.getDay()]})` };
   }
+  function planDays() {
+    const I = examInfo();
+    const all = PLAN_SRC.map(p => Object.assign({}, p, planDayOf(p.date), { d: parseD(p.date) }));
+    if (I.phase === 'before') return all.filter(p => p.dd > 0 && p.d >= I.today);
+    if (I.phase === 'exam') return all.filter(p => p.d.getTime() === I.today.getTime());
+    return [];
+  }
+  function planTitle() {
+    const I = examInfo();
+    if (I.phase === 'before') return I.days >= 2 ? 'D-' + I.days + ' 주말 집중 플랜' : 'D-1 마지막 정리 플랜';
+    if (I.phase === 'exam') return '시험 기간 당일 플랜';
+    return '시험 종료 — 오답 복기';
+  }
+  function planCounts() {
+    const days = planDays();
+    return { done: days.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0), all: days.reduce((n, d) => n + d.tasks.length, 0) };
+  }
+  const planOn = (k) => !!(store.get('d3plan', {})[k]);
 
   /* ---------- 30기능 목록 ---------- */
   const FEATURES = [
-    { g: '시간·계획', i: '◷', t: '시험 집중 모드', d: '오늘부터 3일 플랜·남은 시간·다음 시험', go: '#/d3' },
-    { g: '시간·계획', i: '▤', t: '시험 시간표 · 당일 규정', d: '12/07~12/09 교시별 과목과 리마인더', go: '#/d3' },
-    { g: '시간·계획', i: '☑', t: '3일 플랜 체크', d: 'D-3~D-1 할 일을 체크하며 진행률 확인', tool: 'plan3' },
-    { g: '시간·계획', i: '▦', t: '주별 캘린더 그리드', d: '10/19~12/03 수업·기록을 시간표로', go: '#/calendar' },
-    { g: '읽기', i: '▶', t: '강의 플레이어 8탭', d: '요약·AI 해설·포인트·앱·퀴즈·원문·링크', go: '#/courses' },
-    { g: '읽기', i: '▣', t: '내장 학습앱 ' + SAPPS.length + '개', d: '수업 1개 = 앱 1개(카드·빈칸·대조·재조립)', go: '#/apps' },
-    { g: '읽기', i: '❝', t: '선생님 코멘트 ' + CM.comments.length + '건', d: '시험 신호만 골라 정제문·원문으로', go: '#/comments' },
-    { g: '읽기', i: '◎', t: '출제 유추 랭킹', d: '코멘트·해설을 종합한 예상 포인트 확률순', tool: 'forecast' },
-    { g: '읽기', i: '▥', t: '날짜 블록 아카이브', d: '수업이 있던 날을 블로그처럼', go: '#/archive' },
-    { g: '읽기', i: '⌕', t: '통합 검색', d: '기록·카드·강의·코멘트를 한 번에', tool: 'search' },
-    { g: '읽기', i: '◔', t: '회독 카운터', d: '강의별 읽은 횟수를 세어 과목별 회독', tool: 'rounds' },
-    { g: '읽기', i: '★', t: '북마크', d: '다시 볼 강의를 모아 두기', tool: 'progress' },
-    { g: '읽기', i: '▮', t: '형광펜', d: 'AI 해설·요약 문단에 밑줄 저장 — 플레이어에서 켜기', go: '#/courses' },
-    { g: '읽기', i: 'Aa', t: '읽기 설정', d: '글꼴·글자 크기·행간·단 수 조절', tool: 'prefs' },
-    { g: '암기', i: '◐', t: '암기 가림막', d: '답을 가리고 먼저 떠올리기', tool: 'mask' },
-    { g: '암기', i: '▤', t: '플래시카드', d: '과목별 카드 뒤집기', tool: 'flash' },
-    { g: '암기', i: '⇄', t: '비교표', d: '헷갈리는 개념 22쌍 나란히', tool: 'compare' },
-    { g: '암기', i: '⚠', t: '오개념 방어', d: '자주 틀리는 함정 문장', tool: 'guard' },
-    { g: '암기', i: '◉', t: '랜덤 퀴즈', d: '전 과목 무작위 10문항', tool: 'quiz' },
-    { g: '실전', i: 'O/X', t: 'OX 퀴즈', d: '함정 문장으로 만든 O/X 20문항', tool: 'ox' },
-    { g: '실전', i: '✎', t: '서술형 연습', d: '12문항 · 모범답안 공개', tool: 'essay' },
-    { g: '실전', i: '✓', t: '서술형 키워드 체크', d: '내 답에 들어간 키워드와 빠진 키워드', tool: 'kw' },
-    { g: '실전', i: '◍', t: '실전 OMR ' + MOCK_ALL.length + '문항', d: '5지선다 · 자동 채점 · 문항별 해설', go: '#/mock' },
-    { g: '실전', i: '▤', t: '왼쪽 OMR 응답표', d: '전체 문항 번호·응답·표시·채점 상태', go: '#/mock' },
-    { g: '실전', i: '⏱', t: '시험 타이머 40분', d: '과목별 40분 · 초과 표시', go: '#/mock' },
-    { g: '실전', i: '◈', t: '문항 시각 힌트', d: '답을 글로 주지 않는 개념 구조 도식', go: '#/mock' },
-    { g: '실전', i: '✗', t: '오답 노트', d: '틀린 문항만 모아 재시험', go: '#/mock' },
-    { g: '집중', i: '⏱', t: '포모도로 타이머', d: '25분 집중 · 5분 휴식', tool: 'timer' },
-    { g: '집중', i: '▤', t: '10분 치트시트', d: '7과목 초압축 요약 + 타이머', go: '#/cheat' },
-    { g: '집중', i: '☑', t: '시험 직전 체크리스트', d: '준비물·당일 규정·마지막 확인', tool: 'checklist' },
+    { g: '시간·계획', i: 'clock', t: examInfo().label + ' 집중 모드', d: '오늘부터 시험 전날까지 날짜별 플랜·다음 시험', go: '#/d3' },
+    { g: '시간·계획', i: 'cards', t: '시험 시간표 · 당일 규정', d: '12/07~12/09 교시별 과목과 리마인더', go: '#/d3' },
+    { g: '시간·계획', i: 'plan', t: planTitle() + ' 체크', d: planDays().map(p => p.lab.split(' · ')[0]).join(' · ') + ' 할 일 진행률', tool: 'plan3' },
+    { g: '시간·계획', i: 'planner', t: '주별 캘린더 그리드', d: '10/19~12/03 수업·기록을 시간표로', go: '#/calendar' },
+    { g: '읽기', i: 'play', t: '강의 플레이어 8탭', d: '요약·AI 해설·포인트·앱·퀴즈·원문·링크', go: '#/courses' },
+    { g: '읽기', i: 'layers', t: '내장 학습앱 ' + SAPPS.length + '개', d: '수업 1개 = 앱 1개(카드·빈칸·대조·재조립)', go: '#/apps' },
+    { g: '읽기', i: 'quote', t: '선생님 코멘트 ' + CM.comments.length + '건', d: '시험 신호만 골라 정제문·원문으로', go: '#/comments' },
+    { g: '읽기', i: 'target', t: '출제 유추 랭킹', d: '코멘트·해설을 종합한 예상 포인트 확률순', tool: 'forecast' },
+    { g: '읽기', i: 'archive', t: '날짜 블록 아카이브', d: '수업이 있던 날을 날짜별로', go: '#/archive' },
+    { g: '읽기', i: 'search', t: '통합 검색', d: '기록·카드·강의·코멘트를 한 번에', tool: 'search' },
+    { g: '읽기', i: 'progress', t: '회독 카운터', d: '강의별 읽은 횟수를 세어 과목별 회독', tool: 'rounds' },
+    { g: '읽기', i: 'star', t: '북마크', d: '다시 볼 강의를 모아 두기', tool: 'progress' },
+    { g: '읽기', i: 'highlight', t: '형광펜', d: 'AI 해설·요약 문단에 밑줄 저장 — 플레이어에서 켜기', go: '#/courses' },
+    { g: '읽기', i: 'prefs', t: '읽기 설정', d: '글꼴·글자 크기·행간·단 수 조절', tool: 'prefs' },
+    { g: '암기', i: 'mask', t: '암기 가림막', d: '답을 가리고 먼저 떠올리기', tool: 'mask' },
+    { g: '암기', i: 'cards', t: '플래시카드', d: '과목별 카드 뒤집기', tool: 'flash' },
+    { g: '암기', i: 'compare', t: '비교표', d: '헷갈리는 개념 22쌍 나란히', tool: 'compare' },
+    { g: '암기', i: 'alert', t: '오개념 방어', d: '자주 틀리는 함정 문장', tool: 'guard' },
+    { g: '암기', i: 'quiz', t: '랜덤 퀴즈', d: '전 과목 무작위 10문항', tool: 'quiz' },
+    { g: '실전', i: 'ox', t: 'OX 퀴즈', d: '함정 문장으로 만든 O/X 20문항', tool: 'ox' },
+    { g: '실전', i: 'pen', t: '서술형 연습', d: '12문항 · 모범답안 공개', tool: 'essay' },
+    { g: '실전', i: 'kw', t: '서술형 키워드 체크', d: '내 답에 들어간 키워드와 빠진 키워드', tool: 'kw' },
+    { g: '실전', i: 'ox', t: '실전 OMR ' + MOCK_ALL.length + '문항', d: '5지선다 · 자동 채점 · 문항별 해설', go: '#/mock' },
+    { g: '실전', i: 'cards', t: '왼쪽 OMR 응답표', d: '전체 문항 번호·응답·표시·채점 상태', go: '#/mock' },
+    { g: '실전', i: 'timer', t: '시험 타이머 40분', d: '과목별 40분 · 초과 표시', go: '#/mock' },
+    { g: '실전', i: 'target', t: '문항 시각 힌트', d: '답을 글로 주지 않는 개념 구조 도식', go: '#/mock' },
+    { g: '실전', i: 'wrong', t: '오답 노트', d: '틀린 문항만 모아 재시험', go: '#/mock' },
+    { g: '집중', i: 'timer', t: '포모도로 타이머', d: '25분 집중 · 5분 휴식', tool: 'timer' },
+    { g: '집중', i: 'cards', t: '10분 치트시트', d: '7과목 초압축 요약 + 타이머', go: '#/cheat' },
+    { g: '집중', i: 'plan', t: '시험 직전 체크리스트', d: '준비물·당일 규정·마지막 확인', tool: 'checklist' },
   ];
   const FH_GROUPS = ['시간·계획', '읽기', '암기', '실전', '집중'];
 
@@ -138,7 +175,7 @@
   };
   function applyPref() {
     const r = document.documentElement.style;
-    document.documentElement.setAttribute('data-read', PREF.cols > 1 ? 'cols' : '1');
+    document.documentElement.setAttribute('data-read-pref', PREF.cols > 1 ? 'cols' : '1');
     r.setProperty('--read-font', PREF_FONT[PREF.font] || PREF_FONT.sans);
     r.setProperty('--read-size', PREF.size + 'px');
     r.setProperty('--read-lh', String(PREF.lh));
@@ -166,29 +203,31 @@
   }
   const roundTotal = () => Object.values(store.get('rounds', {})).reduce((n, v) => n + v, 0);
 
-  /* ---------- D-3 바 (모든 화면 상단) ---------- */
+  /* ---------- D-2 바 (모든 화면 상단 · 라벨은 오늘 날짜로 자동 계산) ---------- */
   function d3Bar() {
     const I = examInfo();
+    const pc = planCounts();
     return `<div class="d3bar"><div class="wrap d3bar-in">
       <span class="dd"><i></i>${esc(I.label)}</span>
       <span>다음 시험 <b>${esc(nextExamText())}</b></span>
       <span class="sp"></span>
-      <span class="m-hide">3일 플랜 <b>${D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0)}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)}</b></span>
+      <span class="m-hide">${esc(planTitle())} <b>${pc.done}/${pc.all}</b></span>
       <span class="sp"></span>
       <span class="m-hide">회독 <b>${roundTotal()}</b>회 · 형광펜 <b>${hlCount()}</b></span>
       ${d3BarExtra()}
-      <a href="#/d3">${esc(I.label)} 집중 모드 →</a>
+      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
     </div></div>`;
   }
 
-  /* ---------- D-3 집중 모드 화면 ---------- */
+  /* ---------- D-2 집중 모드 화면 ---------- */
   function d3View() {
     const I = examInfo();
-    const planDone = D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0);
-    const planAll = D3_PLAN.reduce((n, d) => n + d.tasks.length, 0);
+    const days = planDays();
+    const pc = planCounts();
     const readN = ALL_LEC.filter(l => state.read.has(l.id)).length;
     const mockP = MOCK_ALL.length;
-    const todayKey = planTodayKey() || (I.phase === 'before' ? 'd1' : '');
+    const todayPlan = days.find(d => d.d.getTime() === I.today.getTime());
+    const firstPlan = todayPlan || days[0] || PLAN_SRC[0];
     return `${chrome('#/d3')}
     <main class="wrap">
       <section class="d3hero">
@@ -200,19 +239,19 @@
             <div class="dclock">
               <span>강의 <b>${readN}/${ALL_LEC.length}</b> 읽음</span>
               <span>실전 <b>${mockP}</b>문항</span>
-              <span>플랜 <b>${planDone}/${planAll}</b></span>
+              <span>플랜 <b>${pc.done}/${pc.all}</b></span>
               <span>회독 <b>${roundTotal()}</b>회</span>
             </div>
-            <div class="dbar"><i style="width:${pct(planDone, planAll)}%"></i></div>
-            <div class="small">오늘 먼저: <b>${esc(D3_PLAN.find(d => d.key === todayKey) ? D3_PLAN.find(d => d.key === todayKey).focus : '독서와작문 · 물리학Ⅰ')}</b> — 첫 시험 과목부터. 남은 시간은 플랜 체크로 관리합니다.</div>
+            <div class="dbar"><i style="width:${pct(pc.done, pc.all)}%"></i></div>
+            <div class="small">${I.phase === 'before' ? '오늘 먼저' : '오늘 시험'}: <b>${esc(firstPlan.focus)}</b> — ${I.phase === 'before' ? '첫 시험 과목부터. 토·일 핵심 과목만 남겼습니다.' : '시험 직전 10분 요약만 확인하세요.'}</div>
             <div class="row" style="margin-top:4px">
               <a class="btn btn-pri btn-sm" href="#/mock">실전 20문항 · 40분</a>
               <a class="btn btn-sm" href="#/cheat">10분 치트시트</a>
-              <button class="btn btn-sm" data-tool="plan3">3일 플랜 체크</button>
+              <button class="btn btn-sm" data-tool="plan3">${esc(planTitle())} 체크</button>
             </div>
             <div class="d3-today">
-              <b>오늘 먼저 할 3가지</b>
-              ${(D3_PLAN.find(d => d.key === todayKey) || D3_PLAN[0]).tasks.slice(0, 3).map((t, i) => `<div class="d3-t"><span class="no">${i + 1}</span><span>${esc(t.s)}<em>${t.min}분</em></span>${t.go ? `<a href="${esc(t.go)}">열기 →</a>` : `<button data-tool="${esc(t.tool || 'checklist')}">열기 →</button>`}</div>`).join('')}
+              <b>${todayPlan ? '오늘 먼저 할 3가지' : '다음 날 먼저 할 3가지'}</b>
+              ${firstPlan.tasks.slice(0, 3).map((t, i) => `<div class="d3-t"><span class="no">${i + 1}</span><span>${esc(t.s)}<em>${t.min}분</em></span>${t.go ? `<a href="${esc(t.go)}">열기 →</a>` : `<button data-tool="${esc(t.tool || 'checklist')}">열기 →</button>`}</div>`).join('')}
             </div>
           </div>
           ${examTableHTML(I)}
@@ -220,14 +259,15 @@
       </section>
 
       <section class="sec">
-        <div class="sec-hd"><div><h2>시험 전 3일 집중 플랜 (12/04~12/06)</h2>
-          <p>첫 시험 순서대로 배치했습니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.</p></div>
-          <span class="chip">${planDone}/${planAll} 완료</span></div>
-        <div class="d3cols">
-          ${D3_PLAN.map(d => {
+        <div class="sec-hd"><div><h2>${esc(planTitle())}</h2>
+          <p>${I.phase === 'before' ? '토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)을 몰아 봅니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.' : '시험 당일에는 그날 과목의 10분 요약만 봅니다.'}</p></div>
+          <span class="chip">${pc.done}/${pc.all} 완료</span></div>
+        ${days.length ? `<div class="d3cols">
+          ${days.map(d => {
       const dn = d.tasks.filter(t => planOn(d.key + '|' + t.s)).length;
-      return `<div class="d3day ${d.key === todayKey ? 'now' : ''}">
-              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${d.key === todayKey ? '오늘' : d.tag}</span></div>
+      const isToday = d.d.getTime() === I.today.getTime();
+      return `<div class="d3day ${isToday ? 'now' : ''}">
+              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${isToday ? '오늘' : d.tag}</span></div>
               <div class="small muted">${esc(d.focus)} · ${dn}/${d.tasks.length} 완료</div>
               ${d.tasks.map(t => {
         const k = d.key + '|' + t.s;
@@ -239,7 +279,7 @@
       }).join('')}
             </div>`;
     }).join('')}
-        </div>
+        </div>` : `<div class="note">시험이 끝났습니다. 오답 노트와 AI 해설로 복기하세요. <a href="#/mock">오답 노트 열기 →</a></div>`}
       </section>
 
       <section class="sec" id="rules">
@@ -260,7 +300,7 @@
             <div class="fi">시험 중 질문은 손 들고 감독관에게</div>
           </div></div>
         </div>
-        <div class="note" style="margin-top:14px">
+        <div class="note" style="margin-top:16px">
           <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 이 화면의 시험 날짜·교시·과목은 저장소에서 확인된 값(12/07~12/09)만 썼습니다. 입실 시각·준비물처럼 확인되지 않은 값은 ‘미확인’으로 두었으니 학교 공지·담임 안내를 우선하세요.
         </div>
       </section>
@@ -269,7 +309,7 @@
 
   function examTableHTML(I) {
     return `<div class="tt">
-      <div class="tt-hd"><b>2차고사 시간표</b><span class="chip">12/07 ~ 12/09</span></div>
+      <div class="tt-hd"><b>2차고사 시간표</b><span class="chip">12/07 ~ 12/09 · 응시 6과목</span></div>
       ${EXAM_DAYS.map(day => {
       const isToday = I.todayIdx >= 0 && EXAM_DAYS[I.todayIdx] === day;
       return `<div class="tt-day">
@@ -278,13 +318,15 @@
             <span class="tt-sub">${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}</span></div>`).join('')}
         </div>`;
     }).join('')}
-      <div class="small muted">교시 순서는 저장소 데이터 기준입니다. 시험 시작·종료 시각은 학교 공지 확인(미확인).</div>
+      <div class="small muted">교시 순서는 저장소 데이터(base.json exam) 기준입니다. 시험 시작·종료 시각은 학교 공지 확인(미확인). 법과사회·지구과학은 옆반 기록만 있어 <b>응시 과목에서 제외</b>했습니다(법과사회 자료는 참고용).</div>
     </div>`;
   }
   function toolD3Plan() {
-    const done = D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0);
-    return `<div class="small muted" style="margin-bottom:12px">3일 플랜 ${done}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)} 완료 · 체크하면 앱 전체 상단 D-day 바에 반영됩니다.</div>
-      ${D3_PLAN.map(d => `<div class="d3day" style="margin-bottom:10px">
+    const days = planDays();
+    const pc = planCounts();
+    if (!days.length) return '<div class="empty">시험이 끝났습니다. 오답 노트로 복기하세요.</div>';
+    return `<div class="small muted" style="margin-bottom:12px">${esc(planTitle())} ${pc.done}/${pc.all} 완료 · 체크하면 앱 전체 상단 ${esc(examInfo().label)} 바에 반영됩니다.</div>
+      ${days.map(d => `<div class="d3day" style="margin-bottom:12px">
         <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
         ${d.tasks.map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${esc(t.t)} · ${t.min}분</em></span></label>`; }).join('')}
       </div>`).join('')}`;
@@ -303,8 +345,8 @@
     <main class="wrap">
       <section class="course-head">
         <span class="eyebrow">기능 허브 · ${n}가지</span>
-        <h1 class="course-title">공부에 쓰는 <em>${n}가지 기능</em>을 한 화면에</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">읽기·암기·실전·집중을 나눠 놓았습니다. 카드를 누르면 바로 열리고, 체크·진도·형광펜은 이 브라우저에 저장됩니다.</p>
+        <h1 class="course-title">공부 기능 ${n}가지</h1>
+        <p class="lead muted" style="margin-top:8px;font-size:12px">읽기·암기·실전·집중. 카드를 누르면 열리고, 체크·진도·형광펜은 브라우저에 저장됩니다.</p>
         <div class="fh-stat">${stats.map(([v, l]) => `<div><b>${nf(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
       </section>
       ${FH_GROUPS.map(g => {
@@ -316,14 +358,14 @@
         const attrs = f.go ? `href="${esc(f.go)}"` : f.act ? `data-feature-act="${esc(f.act)}"` : `data-tool="${esc(f.tool)}"`;
         const tag = f.go ? 'a' : 'button';
         return `<${tag} class="fh-card" ${attrs}>
-              <span class="n">${pad(idx)}</span><span class="ic">${esc(f.i)}</span>
-              <b>${esc(f.t)}${f.nw ? ' <span class="badge v65-new">NEW</span>' : ''}</b><span class="d">${esc(f.d)}</span>
-              <span class="go">${f.go ? '열기 →' : '도구 열기 →'}</span>
+              <span class="n">${pad(idx)}</span><span class="ic">${ic(f.i)}</span>
+              <b>${esc(f.t)}${f.nw ? ' <span class="badge v67-new">NEW</span>' : ''}</b><span class="d">${esc(f.d)}</span>
+              <span class="go">${f.go ? '열기' : '도구'} ${ic('arrowR')}</span>
             </${tag}>`;
       }).join('')}
         </div>`;
     }).join('')}
-      <div class="note" style="margin-top:22px">이 앱은 학생이 공부하려고 만든 도구입니다. 학교 공식 발행물이 아니며, 시험 일정은 저장소에서 확인된 값만 사용합니다.</div>
+      <div class="note" style="margin-top:24px">이 앱은 학생이 공부하려고 만든 도구입니다. 학교 공식 발행물이 아니며, 시험 일정은 저장소에서 확인된 값만 사용합니다.</div>
     </main>${footer()}`;
   }
 
@@ -335,8 +377,8 @@
     const list = LEC_BY_SUBJ[s] || [];
     const tot = list.reduce((n, l) => n + roundsOf(l.id), 0);
     const chs = (COURSE.find(c => c.subj === s) || { chapters: [] }).chapters;
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${ORDER.map(x => `<button class="chip" data-rounds-subj="${esc(x)}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
-      <div class="small muted" style="margin-bottom:10px">${esc(s)} · ${chs.length}단원 · ${list.length}강의 · 총 <b>${tot}</b>회독</div>
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${ORDER.map(x => `<button class="chip" data-rounds-subj="${esc(x)}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="small muted" style="margin-bottom:12px">${esc(s)} · ${chs.length}단원 · ${list.length}강의 · 총 <b>${tot}</b>회독</div>
       ${chs.map(ch => {
       const chTot = ch.lectures.reduce((n, l) => n + roundsOf(l.id), 0);
       return `<div class="round-ch"><div class="round-ch-hd"><b>${esc(ch.unit || ch.title)}</b><span>${ch.lectures.filter(l => roundsOf(l.id) > 0).length}/${ch.lectures.length}강의 · ${chTot}회독</span></div>
@@ -384,10 +426,10 @@
     if (!oxState.list.length || oxState.filter !== s) oxNew(s);
     const right = oxState.list.reduce((n, o, i) => n + (oxState.picked[i] === o.a ? 1 : 0), 0);
     const done = oxState.picked.filter(x => x !== undefined).length;
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         ${['전체', ...ORDER].map(x => `<button class="chip" data-ox-subj="${esc(x)}" style="${x === s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="small muted">${oxState.list.length}문항 · O/X로 답하고 바로 해설</span>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="small muted">${oxState.list.length}문항 · O/X로 답하고 바로 해설</span>
         <span class="kw-score">정답 <b>${right}</b> / ${done || 0}</span>
         <button class="btn btn-sm" data-ox-new="1" style="margin-left:auto">새 20문항</button></div>
       <div class="ox-q">
@@ -412,10 +454,10 @@
     const s = subj || kwState.subj || '전체';
     kwState.subj = s;
     const list = (EXTRA.essay || []).filter(e => s === '전체' || e.s === s);
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         ${['전체', ...ORDER].map(x => `<button class="chip" data-kw-subj="${esc(x)}" style="${x === s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div class="small muted" style="margin-bottom:10px">답을 쓴 뒤 <b>내 답에 들어간 키워드</b>를 눌러 보세요. 빠진 키워드가 채점에서 감점되는 자리입니다.</div>
+      <div class="small muted" style="margin-bottom:12px">답을 쓴 뒤 <b>내 답에 들어간 키워드</b>를 눌러 보세요. 빠진 키워드가 채점에서 감점되는 자리입니다.</div>
       ${list.length ? list.map(e => {
       const k = 'kw:' + e.id;
       const on = store.get('kw', {})[k] || [];
@@ -441,11 +483,11 @@
       (f.questions || []).forEach(q => rows.push({ subj: x, p: q.p || 0, q: q.q, why: q.why }));
     });
     rows.sort((a, b) => b.p - a.p);
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <button class="chip" data-fc-subj="" style="${!s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">전체</button>
         ${ORDER.filter(x => (CM.forecast || {})[x]).map(x => `<button class="chip" data-fc-subj="${esc(x)}" style="${s === x ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div class="small muted" style="margin-bottom:10px">코멘트의 직접성(출제 예고 &gt; 개념 강조)으로 매긴 확률입니다. 확률은 예측이며 확정이 아닙니다.</div>
+      <div class="small muted" style="margin-bottom:12px">코멘트의 직접성(출제 예고 &gt; 개념 강조)으로 매긴 확률입니다. 확률은 예측이며 확정이 아닙니다.</div>
       ${rows.map((r, i) => `<div class="cm-q-row" style="--c:${C[r.subj] || '#6366f1'}">
         <span class="cm-p">${Math.round(r.p * 100)}%</span>
         <div><b>${esc(r.q)}</b><span class="small muted">${esc(r.subj)} — ${esc(r.why || '')}</span></div>
@@ -455,7 +497,7 @@
   /* ---------- 도구: 시험 직전 체크리스트 ---------- */
   function toolChecklist() {
     const done = CHECK_ITEMS.filter(c => isD3(c.k)).length;
-    return `<div class="small muted" style="margin-bottom:10px">${done}/${CHECK_ITEMS.length} 확인 · 체크는 이 브라우저에 저장됩니다.</div>
+    return `<div class="small muted" style="margin-bottom:12px">${done}/${CHECK_ITEMS.length} 확인 · 체크는 이 브라우저에 저장됩니다.</div>
       <div class="chk-list">
       ${CHECK_ITEMS.map(c => `<label class="chk-item"><input type="checkbox" data-check="${esc(c.k)}" ${isD3(c.k) ? 'checked' : ''}><div><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div></label>`).join('')}
       </div>
@@ -473,7 +515,7 @@
       <div class="pref-row"><b>행간</b><div class="seg">${lhs.map(([n, l]) => `<button data-pref-lh="${n}" class="${PREF.lh === n ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="pref-row"><b>단 수</b><div class="seg">${[1, 2, 3].map(c => `<button data-pref-cols="${c}" class="${PREF.cols === c ? 'on' : ''}">${c}단</button>`).join('')}</div></div>
     </div>
-    <div class="pl-card" style="margin-top:14px"><h4>이 설정이 적용되는 곳</h4>
+    <div class="pl-card" style="margin-top:16px"><h4>이 설정이 적용되는 곳</h4>
       <div class="readable" style="font-size:var(--read-size,15px);line-height:var(--read-lh,1.8);font-family:var(--read-font,sans-serif)">
         <p>강의 플레이어의 AI 해설과 요약 문단, 날짜 글의 본문에 바로 적용됩니다. 지금 이 문단도 같은 설정으로 보입니다.</p>
         <p>시험 직전에는 글자를 조금 크게, 새벽 회독에는 행간을 넓게 두는 식으로 바꿔 쓰세요.</p>
@@ -481,7 +523,7 @@
     <div class="pl-card" style="margin-top:12px"><h4>형광펜</h4>
       <div class="focus-list"><div class="fi">플레이어에서 <b>형광펜</b> 버튼을 켜면 AI 해설·요약 문단을 눌러 밑줄을 남길 수 있습니다.</div>
       <div class="fi">저장된 형광펜 <b>${hlCount()}</b>개 · 회독 <b>${roundTotal()}</b>회</div></div>
-      <button class="btn btn-sm" data-hl-clear="1" style="margin-top:10px">형광펜 모두 지우기</button></div>`;
+      <button class="btn btn-sm" data-hl-clear="1" style="margin-top:12px">형광펜 모두 지우기</button></div>`;
   }
 
   /* ---------- 문항 시각 힌트 (글자로 답을 주지 않는 개념 구조 도식) ---------- */
@@ -538,7 +580,7 @@
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title">
         <div class="kicker">시각 힌트 · ${esc(q.subj || '')} ${mock.i + 1}번</div><h2>${esc(q.unit || '개념 구조')}</h2>
         <div class="sub"><span class="chip">글자 없는 단서</span><span class="muted">답을 알려 주지 않습니다</span></div></div>
-        <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">${mockHintHTML()}</div>
       <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div>
     </div></div>`);

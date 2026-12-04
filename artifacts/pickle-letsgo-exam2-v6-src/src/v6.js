@@ -35,7 +35,7 @@
   const CM_BY_LEC = {};
   CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
   const CM_TYPES = CM.types || {};
-  // 회차별 내장 학습앱 100개 (data/apps97.json → const SAPP)
+  // 회차별 내장 학습앱 102개 (data/apps97.json → const SAPP)
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
@@ -49,6 +49,47 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const nf = (n) => Number(n || 0).toLocaleString('ko-KR');
   const pad = (n) => String(n).padStart(2, '0');
+
+  /* ---------- 아이콘 (패스 3) — 장식 기호 대신 1.5px 선 SVG ---------- */
+  const IPATH = {
+    book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    play: '<path d="M8 5.5v13L18 12z"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    star: '<path d="M12 4.5l2.35 4.9 5.15.7-3.75 3.65.9 5.2L12 16.5l-4.65 2.45.9-5.2L4.5 10.1l5.15-.7z"/>',
+    highlight: '<path d="M4 20h16"/><path d="M7.5 16.5l7.5-7.5 3 3-7.5 7.5H7.5z"/><path d="M13.5 6.5l4 4"/>',
+    timer: '<circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.4 1.4M9.5 3h5"/>',
+    clock: '<circle cx="12" cy="12" r="7.5"/><path d="M12 8v4.2l2.8 1.6"/>',
+    cards: '<rect x="3.5" y="6" width="12" height="14" rx="1.5"/><path d="M7.5 3H20v13"/>',
+    quiz: '<circle cx="12" cy="12" r="8"/><path d="M9.8 9.6a2.2 2.2 0 1 1 3.5 1.9c-.8.6-1.3 1.1-1.3 2.1"/><path d="M12 16.8h.01"/>',
+    compare: '<path d="M4 9h12l-3-3M20 15H8l3 3"/>',
+    pen: '<path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M13.5 5.5l4 4"/>',
+    planner: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+    alert: '<path d="M12 4.5l8.5 15h-17z"/><path d="M12 10v4M12 17h.01"/>',
+    progress: '<path d="M4 12a8 8 0 1 1 8 8"/><path d="M12 12V4M4 12h8"/>',
+    mask: '<circle cx="12" cy="12" r="8"/><path d="M12 4v16"/>',
+    wrong: '<circle cx="12" cy="12" r="8"/><path d="M9 9l6 6M15 9l-6 6"/>',
+    target: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+    plan: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 12l2.5 2.5 6-6"/>',
+    rounds: '<path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M17.7 3v3.4h-3.4M6.3 21v-3.4h3.4"/>',
+    ox: '<path d="M5 8a4 4 0 1 1 8 0c0 2.2-4 3.3-4 5.5"/><path d="M9 17h.01"/><path d="M15 15l4 4M19 15l-4 4"/>',
+    kw: '<path d="M5 12.5l4 4L19 6.5"/>',
+    forecast: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',
+    checklist: '<path d="M4 7h10M4 12h10M4 17h10"/><path d="M17.5 6.5l1.5 1.5 3-3"/>',
+    prefs: '<path d="M5 7V5h14v2M12 5v14M9 19h6"/>',
+    layers: '<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+    quote: '<path d="M10 6H6a2 2 0 0 0-2 2v3h5V8"/><path d="M10 11c0 3-1.5 5-4 6"/><path d="M20 6h-4a2 2 0 0 0-2 2v3h5V8"/><path d="M20 11c0 3-1.5 5-4 6"/>',
+    archive: '<rect x="3.5" y="4.5" width="17" height="4.5" rx="1.2"/><path d="M5 9v10a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V9M10 13h4"/>',
+    expand: '<path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/>',
+    flag: '<path d="M6 21V4h11l-2.2 4L17 12H6"/>',
+    arrowL: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    upRight: '<path d="M7 17L17 7M9 7h8v8"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+  };
+  const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IPATH[n] || ''}</svg>`;
 
   /* ---------------------------------- state ---------------------------------- */
   const STORE_MEM = {};               // localStorage 대신 쓰는 메모리 사본(이번 세션 한정)
@@ -65,12 +106,12 @@
   };
   // ── 테마 6종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다)
   const SKINS = {
-    studio: { label: '스튜디오', short: '스튜디오', desc: '기본 라이트·다크 · 모던 학습 UI', sw: 'linear-gradient(135deg,#fcfcfe,#6366f1)', def: 'light' },
-    folio: { label: 'FOLIO 2026 에디토리얼', short: 'FOLIO', desc: '아이보리 페이퍼 / 오닉스 · 세리프', sw: 'linear-gradient(135deg,#f6f2ea 45%,#0a0a0c 46%)', def: 'light' },
-    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플/시안 글로우', sw: 'linear-gradient(135deg,#07090e,#8b5cf6)', def: 'dark' },
-    sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
-    crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
-    midnight: { label: '미드나잇 오렌지', short: '미드나잇', desc: '미드나잇 네이비 · 코랄 포인트', sw: 'linear-gradient(135deg,#0b1020,#ff7a45)', def: 'dark' },
+    studio: { label: '라이트', short: '라이트', desc: '화이트 배경 · 잉크 블루', sw: 'linear-gradient(135deg,#f7f8fa,#3b82f6)', def: 'light' },
+    folio: { label: 'FOLIO 세리프', short: 'FOLIO', desc: '같은 팔레트 · 세리프 제목', sw: 'linear-gradient(135deg,#f6f2ea 45%,#14171c 46%)', def: 'light' },
+    hix: { label: '딥 차콜', short: '차콜', desc: '딥 차콜 다크 · 잉크 블루', sw: 'linear-gradient(135deg,#0d0f12,#3b82f6)', def: 'dark' },
+    sepia: { label: '웜 페이퍼', short: '웜', desc: '눈부심 줄인 미색 · 같은 강조색', sw: 'linear-gradient(135deg,#f4ecdc,#3b82f6)', def: 'light' },
+    crisp: { label: '고대비', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
+    midnight: { label: '딥 블랙', short: '딥블랙', desc: '더 어두운 차콜 · 잉크 블루', sw: 'linear-gradient(135deg,#08090b,#3b82f6)', def: 'dark' },
   };
   const state = {
     read: new Set(store.get('read', [])),
@@ -228,7 +269,7 @@
     return `
     <header class="hdr"><div class="wrap hdr-in">
       <a class="brand" href="#/" aria-label="홈">
-        <span class="brand-mark"></span>
+        <span class="brand-mark" aria-hidden="true">${ic('book')}</span>
         <span class="brand-txt"><span class="brand-kicker">2026 2학기 · 2차고사</span><span class="brand-name">태인고 2학년 2학기</span></span>
       </a>
       <nav class="nav" aria-label="주요 메뉴">
@@ -238,8 +279,8 @@
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
           <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
         </details>
-        <button class="icon-btn" data-v65="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">◎</button>
-        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="${state.theme === 'dark' ? '라이트 모드로' : '다크 모드로'} 전환">${state.theme === 'dark' ? '☀' : '☾'}</button>
+        <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
+        <button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="${state.theme === 'dark' ? '라이트 모드로' : '다크 모드로'} 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>
       </div>
     </div></header>
     ${d3Bar()}
@@ -248,8 +289,8 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · 2026-12-04 (v64)<br>
-      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v66 · 2026-12-05)<br>
+      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -263,75 +304,60 @@
     const days = Object.keys(byDate).length;
     return `${chrome('#/')}
     <main class="wrap">
-      <section class="hero">
-        <div class="hero-in">
-          <div>
-            <span class="eyebrow">2026 2학기 · 2차고사</span>
-            <h1>${ORDER.length}과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
-            <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
-            <div class="hero-cta">
-              <a class="btn btn-pri" href="#/today">오늘 할 공부 자동 배정 →</a>
-              <a class="btn" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항</a>
-              <a class="btn" href="#/review">오답 간격 반복</a>
-              <a class="btn" href="#/hub">기능 ${FEATURES.length}가지</a>
-              <a class="btn" href="#/cheat">10분 치트시트</a>
-              <a class="btn" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
-              <a class="btn" href="#/apps">학습앱 ${SAPPS.length}개</a>
-              <a class="btn" href="#/courses">강의실 들어가기</a>
-              <a class="btn" href="#/calendar">주별 캘린더</a>
-              <a class="btn" href="#/archive">날짜별로 읽기</a>
-              <a class="btn" href="#/links">세션별 웹 링크</a>
+      <section class="brief">
+        <div class="brief-hd">
+          <div class="brief-title">
+            <h1>태인고 2-2 · 2차고사</h1>
+            <div class="brief-meta">
+              <span class="dtag">${esc(examInfo().label)}</span>
+              <span>12/07 (월) 1교시 독서와작문</span>
+              <span>응시 ${EXAM_SUBJECTS.length}과목 · ${total}회차</span>
+              <span>원본 연동 ${linked}/${total}</span>
+              <span>회독 ${roundTotal()}회</span>
             </div>
           </div>
-          <div class="hero-side">
-            <div class="d3-count">
-              <div class="dnum">${esc(examInfo().label)}<em>${examInfo().phase === 'before' ? '첫 시험까지' : examInfo().phase === 'exam' ? '시험 기간' : '종료'}</em></div>
-              <div class="dnext">다음 시험 <b>${esc(nextExamText())}</b></div>
-              <div class="dclock">
-                <span>강의 <b>${readN}/${total}</b></span>
-                <span>실전 <b>${MOCK_ALL.length}</b>문항</span>
-                <span>플랜 <b>${D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0)}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)}</b></span>
-              </div>
-              <div class="dbar"><i style="width:${pct(readN, total)}%"></i></div>
-              <div class="small">원본 링크 ${linked}/${total} · 회독 ${roundTotal()}회 · 형광펜 ${hlCount()}개</div>
-              <a class="btn btn-pri btn-sm" href="#/d3">${esc(examInfo().label)} 집중 모드 열기 →</a>
-            </div>
-            <div class="side-card">
-              <div class="small muted">원본 연동 현황</div>
-              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
-                <span class="badge ok">퍼플렉시티·베이즈 ${linked}</span>
-                <span class="badge miss">원문만 ${plain}</span>
-              </div>
-            </div>
-          </div>
+          <a class="btn btn-pri" href="#/d3">${esc(examInfo().label)} 집중 모드</a>
+        </div>
+        <div class="exam-strip" aria-label="시험 시간표 요약">
+          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span>${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}">${esc(sj)}</a>`).join('')}</div>`).join('')}</div>`).join('')}
+        </div>
+        <div class="subj-progress" aria-label="과목별 진도">
+          ${ORDER.map(subj => {
+        const lec = LEC_BY_SUBJ[subj] || [];
+        const rn = lec.filter(l => state.read.has(l.id)).length;
+        const rt = lec.reduce((n, l) => n + roundsOf(l.id), 0);
+        return `<div class="sp-item"><div class="sp-hd"><b>${esc(subj)}</b><span>${rn}/${lec.length} 읽음 · 회독 ${rt}</span></div><div class="sp-bar"><i style="width:${pct(rn, lec.length)}%"></i></div></div>`;
+      }).join('')}
+        </div>
+        <div class="brief-actions">
+          <a class="btn btn-sm" href="#/today">오늘 자동 배정·교시 타이머</a>
+          <a class="btn btn-sm" href="#/review">오답 간격 반복</a>
+          <a class="btn btn-sm" href="#/progress">준비도 대시보드</a>
+          <a class="btn btn-sm" href="#/mock">실전 ${MOCK_ALL.length}문항</a>
+          <a class="btn btn-sm" href="#/hub">기능 ${FEATURES.length}가지</a>
+          <a class="btn btn-sm" href="#/cheat">10분 치트시트</a>
+          <a class="btn btn-sm" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
+          <a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a>
+          <a class="btn btn-sm" href="#/courses">강의실</a>
+          <a class="btn btn-sm" href="#/calendar">주별 캘린더</a>
+          <a class="btn btn-sm" href="#/archive">날짜별 아카이브</a>
+          <a class="btn btn-sm" href="#/links">세션 링크</a>
         </div>
       </section>
 
-      <section class="sec" style="border-top:0;padding-top:26px">
-        <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘${esc(examInfo().label)} 모드’에는 당일 규정 리마인더가, ‘오늘’ 화면에는 교시 카운트다운이 있습니다.</p></div>
-          <a class="btn btn-sm" href="#/d3">당일 규정 보기</a></div>
-        <div class="grid g-3">
-          ${EXAM_DAYS.map(day => `<div class="d3day">
-            <div class="d3day-hd"><b>${esc(day.lab)}</b><span class="tag">${esc(day.note)}</span></div>
-            ${day.slots.map(sl => `<div class="tt-row"><span class="p">${sl.p}교시</span><span class="tt-sub">${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}</span></div>`).join('')}
-          </div>`).join('')}
-        </div>
-      </section>
-
-      <section class="sec" style="border-top:0;padding-top:8px">
+      <section class="sec" style="border-top:0;padding-top:16px">
         <div class="sec-hd">
-          <div><h2>시험 전 3일 집중 플랜</h2><p>12/04(금)~12/06(일), 첫 시험 과목부터 순서대로 놓았습니다. 오늘 날짜 칸에 ‘오늘’ 표시가 붙습니다.</p></div>
+          <div><h2>${esc(planTitle())}</h2><p>${examInfo().phase === 'before' ? '토요일 1일차 과목, 일요일 2·3일차 과목. 체크는 이 브라우저에 저장됩니다.' : '당일 과목의 10분 요약만 봅니다.'}</p></div>
           <a class="btn btn-sm" href="#/d3">${esc(examInfo().label)} 모드 열기</a>
         </div>
         <div class="d3cols">
-          ${D3_PLAN.map(d => {
+          ${planDays().map(d => {
       const dn = d.tasks.filter(t => planOn(d.key + '|' + t.s)).length;
-      const isNow = d.key === planTodayKey();
-      return `<div class="d3day ${isNow ? 'now' : ''}">
-              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${isNow ? '오늘 · ' : ''}${esc(d.focus)}</span></div>
+      return `<div class="d3day ${d.d.getTime() === examInfo().today.getTime() ? 'now' : ''}">
+              <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
               <div class="small muted">${dn}/${d.tasks.length} 완료</div>
               ${d.tasks.slice(0, 3).map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${t.min}분</em></span></label>`; }).join('')}
-              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — 집중 모드 화면에서 전체 보기</div>` : ''}
+              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — ${esc(examInfo().label)} 모드에서 전체 보기</div>` : ''}
             </div>`;
     }).join('')}
         </div>
@@ -365,7 +391,7 @@
       </section>
 
       <section class="sec">
-        <div class="sec-hd"><div><h2>최근 강의</h2><p>가장 최근 수업부터. 클릭하면 요약·원문·원본 링크가 한 번에 열립니다.</p></div></div>
+        <div class="sec-hd"><div><h2>최근 강의</h2><p>최근 수업 6건. 누르면 요약·AI 해설·원문·원본 링크가 열립니다.</p></div></div>
         <div class="grid g-2">
           ${ALL_LEC.slice().sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6).map(l => lecRow(l)).join('')}
         </div>
@@ -389,10 +415,10 @@
       </section>
 
       <section class="sec">
-        <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너까지, 새 디자인으로 다시 만들었습니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
+        <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너. 진도와 북마크는 이 브라우저에 저장됩니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${['scope', 'sleep', 'timer', 'flash', 'quiz', 'ox', 'cheat', 'backup', 'offline'].filter(k => TOOLS[k])
-        .map(k => `<button class="tool" data-tool="${k}"><span class="ti">${TOOLS[k][0]}</span><b>${esc(TOOLS[k][1])}</b><span>${esc(TOOLS[k][2])}</span></button>`).join('')}
+          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', TOOLS.quiz[2]], ['scope', 'checklist', '남은 범위 체크', '단원별 남음·1회독·완벽'], ['sleep', 'moon', '수면·컨디션', '권장 취침·카페인 컷'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
+        .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
     </main>${footer()}`;
@@ -402,8 +428,8 @@
     const ch = CHAPTER_OF[l.id] || {};
     const st = lecStatus(l);
     const L = dLabel(l.date);
-    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '16px'}">
-      <span class="play">${inChapter && idx != null ? pad(idx + 1) : '▶'}</span>
+    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '12px'}">
+      <span class="play">${inChapter && idx != null ? pad(idx + 1) : ic('play')}</span>
       <span class="lt"><b>${esc(l.title)}</b><span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span></span>
       <span class="tags">
         <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
@@ -425,14 +451,14 @@
       <section class="course-head">
         <span class="eyebrow">강의실 · ${esc(meta.exam || '')}</span>
         <h1 class="course-title">${esc(active)} <span class="muted" style="font-weight:500;font-size:.55em">${lecAll.length}강의 · ${c.chapters.length}단원</span></h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(meta.scope || '')}</p>
+        <p class="lead muted" style="margin-top:8px">${esc(meta.scope || '')}</p>
       </section>
       <div class="course-layout">
         <aside class="rail" aria-label="과목 선택">
           ${ORDER.map(s => `<a href="#/course/${encodeURIComponent(s)}" class="${s === active ? 'on' : ''}"><span class="sw" style="background:${G[s]}"></span>${esc(s)}</a>`).join('')}
         </aside>
         <div>
-          <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
+          <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;flex-wrap:wrap">
             <span class="chip dot">${rn}/${lecAll.length} 읽음</span>
             <span class="chip">${lecAll.filter(l => sessCount(l.id)).length}강의 원본 연동</span>
             <span class="chip">${nf(lecAll.reduce((n, l) => n + l.chars, 0))}자</span>
@@ -446,7 +472,7 @@
             </div>
             <div class="ov-side">
               <h4>한눈에</h4>
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip">${esc(meta.exam || '')}</span><span class="chip">${esc(meta.scope || '')}</span></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">${esc(meta.exam || '')}</span><span class="chip">${esc(meta.scope || '')}</span></div>
               <div class="small muted" style="margin-top:4px">${esc((DEEP(active).points || []).length)}개 보강 포인트 · ${esc((DEEP(active).traps || []).length)}개 함정</div>
             </div>
           </div>
@@ -566,7 +592,7 @@
       <section class="course-head">
         <span class="eyebrow">캘린더 · 10/19 ~ 12/02 · 7주</span>
         <h1 class="course-title">주별 × 날짜 × 교시 격자</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">주 단위 카드 안에 가로는 요일, 세로는 1~7교시입니다. 색이 있는 칸을 누르면 그 수업이 열립니다.</p>
+        <p class="lead muted" style="margin-top:8px">주 단위 카드 안에 가로는 요일, 세로는 1~7교시입니다. 색이 있는 칸을 누르면 그 수업이 열립니다.</p>
         <div class="cal-stats">
           <span><b>${nCell}</b> 기록된 칸</span><span><b>${nLec}</b> 강의</span><span><b>${nLink}</b> 원본 링크</span><span><b>${ws.length}</b> 주</span>
         </div>
@@ -593,7 +619,7 @@
           ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
         </div>`;
     }).join('')}
-        <p class="small muted" style="margin-top:18px;line-height:1.7">※ ${ORDER.join('·')} 기준입니다. 지구과학·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+        <p class="small muted" style="margin-top:16px;line-height:1.7">※ ${ORDER.join('·')} 기준입니다. 지구과학·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
       </section>
     </main>${footer()}`;
   }
@@ -606,9 +632,9 @@
       <section class="course-head">
         <span class="eyebrow">아카이브 · 10/19 ~ 12/02</span>
         <h1 class="course-title">날짜 블록으로 읽는 2차고사</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">블로그 피드처럼 하루씩 쌓였습니다. 날짜를 누르면 그날의 글이 열리고, 글은 아티클처럼 읽힙니다.</p>
+        <p class="lead muted" style="margin-top:8px">블로그 피드처럼 하루씩 쌓였습니다. 날짜를 누르면 그날의 글이 열리고, 글은 아티클처럼 읽힙니다.</p>
       </section>
-      <section class="sec" style="padding-top:20px">
+      <section class="sec" style="padding-top:16px">
         <div class="feed">
           ${dates.map(d => {
       const L = dLabel(d); const list = byDate[d];
@@ -635,7 +661,7 @@
               <div class="db"><div class="dd">${L.dd}</div><div class="mm">${L.mm}</div><div class="wd">${L.wd}</div></div>
               <div class="fp"><div class="fcard" style="background:var(--surface2);box-shadow:none">
                 <div class="fmeta"><span class="badge">${e.kind === 'exam' ? '시험' : e.kind === 'weekend' ? '주말' : '안내'}</span></div>
-                <h3 style="font-size:14px">${esc(e.label)}</h3>
+                <h3>${esc(e.label)}</h3>
               </div></div>
             </div>`;
     }).join('')}
@@ -650,13 +676,13 @@
     return `${chrome('#/archive')}
     <main class="wrap">
       <section class="course-head">
-        <a class="btn btn-sm" href="#/archive">← 아카이브</a>
-        <h1 class="course-title" style="margin-top:14px">${L.full}</h1>
-        <p class="lead muted" style="margin-top:8px;font-size:14px">${list.length}건의 수업·기록</p>
+        <a class="btn btn-sm" href="#/archive">${ic('arrowL')}아카이브</a>
+        <h1 class="course-title" style="margin-top:16px">${L.full}</h1>
+        <p class="lead muted" style="margin-top:8px">${list.length}건의 수업·기록</p>
       </section>
-      <section class="sec" style="padding-top:10px">
+      <section class="sec" style="padding-top:12px">
         <div class="posts" style="gap:12px">
-          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px 18px;border-radius:14px">
+          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px;border-radius:12px">
             <span class="pi">${a.p || '·'}</span>
             <span class="pt" style="white-space:normal"><b style="display:block;font-size:14.5px">${esc(a.t)}</b>
               <span class="small muted">${esc(a.s)} · ${esc(a.kind === 'transcript' ? a.src : (a.src || ''))}</span></span>
@@ -675,7 +701,7 @@
     const rest = full.slice(5200);
     return `<div class="readfull" id="rf-${t.id}">${parasHTML(head)}</div>
       ${rest ? `<div class="readfull" id="rfr-${t.id}" hidden></div>
-      <button class="btn btn-sm" data-expand="${t.id}" style="margin:10px 0 18px">전문 더 보기 +${nf(rest.length)}자</button>` : ''}
+      <button class="btn btn-sm" data-expand="${t.id}" style="margin:12px 0 18px">전문 더 보기 +${nf(rest.length)}자</button>` : ''}
       <div class="readmeta"><span class="chip">${esc(t.subject)}</span><span class="chip">${t.period ? t.period + '교시' : '교시 미확정'}</span><span class="muted small">${esc(t.date)} · ${nf(t.chars)}자</span></div>`;
   }
   /* 전사 원문을 문장 단위 문단으로 나눠 읽기 좋게 (원문 글자는 유지) */
@@ -711,7 +737,7 @@
           <h2>${esc(a.t)}</h2>
           <div class="sub"><span class="chip" style="background:${G[a.s]};border-color:transparent;color:#fff">${esc(a.s)}</span>${a.tag ? `<span class="badge">${esc(a.tag)}</span>` : ''}<span class="muted">${esc(a.src || '')}</span></div>
         </div>
-        <button class="icon-btn" data-close aria-label="닫기">✕</button>
+        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="sheet-bd"><article class="read">
         ${a.k && a.k.length ? `<p class="lede">${esc(a.k[0])}</p>
@@ -719,7 +745,7 @@
         `<p class="lede">${a.kind === 'transcript' ? (T[a.tid] ? `${esc(T[a.tid].source || '')} · ${nf(T[a.tid].chars)}자 · 아래는 전사 원문입니다.` : '이 회차는 전사본 원문으로만 남아 있습니다.') : '이 날의 기록입니다.'}</p>`}
         ${a.kind === 'transcript' && T[a.tid] ? readArticle(T[a.tid]) : ''}
         ${rel.length && a.kind !== 'transcript' ? `<h3>이 날의 수업 원문</h3>
-          <div class="posts" style="margin-top:10px">${rel.map(l => `<button class="post" data-lect="${l.id}">
+          <div class="posts" style="margin-top:12px">${rel.map(l => `<button class="post" data-lect="${l.id}">
             <span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span>
             <span class="pd">${sessCount(l.id) ? '원본 연동' : '원문만'}</span></button>`).join('')}</div>` : ''}
         ${(() => { const s = rel[0] ? sessOf(rel[0].id) : null; return s && (s.perplexity.length || s.baze.length) ? `<h3>원본 링크</h3>${linkList(s)}` : ''; })()}
@@ -733,13 +759,13 @@
     const rows = [];
     (s.perplexity || []).forEach(l => rows.push(['P', '퍼플렉시티', l]));
     (s.baze || []).forEach(l => rows.push(['B', '베이즈 AI', l]));
-    return `<div class="links" style="margin-top:10px">${rows.map(([i, k, l]) => `
+    return `<div class="links" style="margin-top:12px">${rows.map(([i, k, l]) => `
       <a class="linkrow" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">
         <span class="li" style="background:${i === 'P' ? 'color-mix(in srgb,#0ea5e9 16%,transparent)' : 'color-mix(in srgb,#10b981 16%,transparent)'}">${i}</span>
         <span class="lx"><b>${esc(l.label || k)}</b><span>${esc(l.title || '')}</span></span>
-        <span class="go">열기 ↗</span>
+        <span class="go">열기 ${ic('upRight')}</span>
       </a>`).join('')}</div>
-    ${s.note ? `<div class="note" style="margin-top:10px">${esc(s.note)}</div>` : ''}`;
+    ${s.note ? `<div class="note" style="margin-top:12px">${esc(s.note)}</div>` : ''}`;
   }
 
   /* ---------------------------------- player ---------------------------------- */
@@ -762,7 +788,7 @@
             <span class="muted">${nf(l.chars)}자 · ${esc(ch.unit || '')}</span>
           </div>
         </div>
-        <button class="icon-btn" data-close aria-label="닫기">✕</button>
+        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
         ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
@@ -770,10 +796,10 @@
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
       <div class="sheet-ft">
-        <button class="btn btn-sm ${state.read.has(l.id) ? 'btn-pri' : ''}" data-read="${l.id}">${state.read.has(l.id) ? '✓ 읽음' : '읽음 표시'}</button>
-        <button class="btn btn-sm" data-bookmark="${l.id}">${state.mark.has(l.id) ? '★ 저장됨' : '☆ 북마크'}</button>
-        <button class="btn btn-sm ${state.hlmode ? 'hlbtn on' : ''}" data-hl-mode>${state.hlmode ? '▮ 형광펜 켜짐' : '▮ 형광펜'}</button>
-        <span class="round-ctl" style="margin-left:2px"><button data-round-player="${l.id}" data-d="-1" aria-label="회독 줄이기">−</button><b id="plRound">${roundsOf(l.id)}</b>회독<button data-round-player="${l.id}" data-d="1" aria-label="회독 늘리기">+</button></span>
+        <button class="btn btn-sm ${state.read.has(l.id) ? 'btn-pri' : ''}" data-read="${l.id}" aria-pressed="${state.read.has(l.id)}">${ic('check')}${state.read.has(l.id) ? '읽음' : '읽음 표시'}</button>
+        <button class="btn btn-sm" data-bookmark="${l.id}" aria-pressed="${state.mark.has(l.id)}">${ic('star', state.mark.has(l.id) ? 'fill' : '')}${state.mark.has(l.id) ? '저장됨' : '북마크'}</button>
+        <button class="btn btn-sm ${state.hlmode ? 'hlbtn on' : ''}" data-hl-mode>${ic('highlight')}${state.hlmode ? '형광펜 켜짐' : '형광펜'}</button>
+        <span class="round-ctl" style="margin-left:4px"><button data-round-player="${l.id}" data-d="-1" aria-label="회독 줄이기">−</button><b id="plRound">${roundsOf(l.id)}</b>회독<button data-round-player="${l.id}" data-d="1" aria-label="회독 늘리기">+</button></span>
         <button class="btn btn-ghost btn-sm" data-close>닫기</button>
         <span class="small muted" style="margin-left:auto">${navPrevNext(l)}</span>
       </div>
@@ -782,9 +808,9 @@
   function navPrevNext(l) {
     const list = LEC_BY_SUBJ[l.subject]; const i = list.findIndex(x => x.id === l.id);
     const p = list[i - 1], n = list[i + 1];
-    return `<span style="display:inline-flex;gap:6px">
-      ${p ? `<button class="btn btn-sm" data-lect="${p.id}">← 이전</button>` : ''}
-      ${n ? `<button class="btn btn-sm" data-lect="${n.id}">다음 →</button>` : ''}</span>`;
+    return `<span style="display:inline-flex;gap:8px">
+      ${p ? `<button class="btn btn-sm" data-lect="${p.id}">${ic('arrowL')}이전</button>` : ''}
+      ${n ? `<button class="btn btn-sm" data-lect="${n.id}">다음${ic('arrowR')}</button>` : ''}</span>`;
   }
 
   function playerBody(l, tab) {
@@ -804,7 +830,7 @@
           <p class="hlp ${hlHas(l.id, 'sum:0') ? 'hl' : ''}" data-hl="sum:0" style="font-size:var(--read-size,14px);line-height:var(--read-lh,1.78);font-family:var(--read-font,inherit);color:var(--ink2);white-space:pre-wrap">${esc(excerpt(l.body, 1100))}${l.body.length > 1100 ? '…' : ''}</p></div>
         <div class="pl-card" style="--g:${G[subj]}"><h4>이 과목 시험 범위</h4>
           <div class="focus-list">${FOCUS(subj).slice(0, 3).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
           <button class="btn btn-sm" data-tab="raw">전사본 전문 읽기</button>
           <button class="btn btn-sm" data-tab="src">원본 링크 보기</button>
         </div>`;
@@ -838,11 +864,11 @@
       const own = apps.find(a => a.own);
       return `<div class="app-bar">
           <div class="app-bar-t">${own ? `<b>이 회차 전용 학습앱</b><span class="small muted">전사본 ${nf(l.chars)}자 + AI 해설로 만든 1:1 앱</span>` : '<b>연결된 학습앱</b>'}</div>
-          <div class="row"><button class="btn btn-sm" data-app-full>⛶ 전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
+          <div class="row"><button class="btn btn-sm" data-app-full>${ic('expand')}전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
         </div>
         <div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
         <div class="app-frame" id="appHost">${apps[0] ? appFrame(apps[0].html, apps[0].name) : ''}</div>
-        <div class="note" style="margin-top:10px">카드 뒤집기·빈칸 입력·원문 대조·문장 재조립·시험 신호를 한 화면에서 합니다. <b>전체 화면</b>을 누르면 앱만 크게 볼 수 있습니다.</div>`;
+        <div class="note" style="margin-top:12px">카드 뒤집기·빈칸 입력·원문 대조·문장 재조립·시험 신호를 한 화면에서 합니다. <b>전체 화면</b>을 누르면 앱만 크게 볼 수 있습니다.</div>`;
     }
     if (tab === 'quiz') {
       const qs = (PRO_SUB[subj] || {}).quiz || [];
@@ -862,8 +888,8 @@
           <p class="ai-body" style="display:block;font-size:13.5px">아래 주소를 누르면 <b>영어 경고·광고 화면 없이</b> 이 회차가 바로 열립니다. 열리는 화면은 지금 보는 앱과 같습니다(핵심 요약 · AI 해설 · 학습앱 · 퀴즈 · 전사본 · 원본 링크). 탭을 지정하지 않으면 AI 해설(해설이 없으면 핵심 요약)로 열리고, <b>요약부터 열기</b>로도 열 수 있습니다. 앱 안에서는 이 플레이어로 끝까지 읽을 수 있어 밖으로 나갈 필요가 없습니다.</p>
           <div class="urlbox"><div class="ub-t"><b>지금 바로 열리는 주소</b><span class="chip">경고창 없이 바로 열림</span></div>
             <code>${esc(now)}</code>
-            <div class="row" style="margin-top:10px"><a class="btn btn-pri btn-sm" href="${esc(now)}" target="_blank" rel="noopener noreferrer">지금 열기 ↗</a>
-            <a class="btn btn-sm" href="${esc(now)}/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ↗</a>
+            <div class="row" style="margin-top:12px"><a class="btn btn-pri btn-sm" href="${esc(now)}" target="_blank" rel="noopener noreferrer">지금 열기 ${ic('upRight')}</a>
+            <a class="btn btn-sm" href="${esc(now)}/sum" target="_blank" rel="noopener noreferrer">요약부터 열기 ${ic('upRight')}</a>
             <button class="btn btn-sm" data-copyurl="${esc(now)}">주소 복사</button></div></div>
           <div class="note">주소 형식: <code>${esc(SITE.home)}#/lecture/&lt;회차ID&gt;</code> — 탭을 바꾸려면 뒤에 <code>/ai</code>·<code>/sum</code>·<code>/raw</code>를 붙입니다. ${ALL_LEC.length}개 회차 주소 전체는 <a href="#/links">세션 링크</a>에서 한 번에 복사할 수 있습니다.</div></div>`;
     }
@@ -873,15 +899,15 @@
       const q0 = String(l.body || '').trim();
       const qs = q0.slice(0, 600) + (q0.length > 600 ? '…' : '');
       return `<div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티에 올린 질문 원문</h4>
-          ${qp ? `<p class="ai-body" style="display:block;font-size:13px">이 수업을 정리할 때 퍼플렉시티에 올린 첫 질문입니다(질문 ${nf(qp.query_chars || 0)}자 · 답변 ${nf(qp.answer_chars || 0)}자 · ${qp.turns || 1}턴). 아래는 그 원문 앞부분이고, 전문은 ‘질문 전문 보기’로 확인합니다.</p>
+          ${qp ? `<p class="ai-body" style="display:block">이 수업을 정리할 때 퍼플렉시티에 올린 첫 질문입니다(질문 ${nf(qp.query_chars || 0)}자 · 답변 ${nf(qp.answer_chars || 0)}자 · ${qp.turns || 1}턴). 아래는 그 원문 앞부분이고, 전문은 ‘질문 전문 보기’로 확인합니다.</p>
           <blockquote class="cm-q" style="max-height:230px;overflow:auto">${esc(qp.prompt)}</blockquote>
           <div class="row" style="margin-top:8px">
             <button class="btn btn-sm" data-copytext="${esc(qp.prompt)}">질문 원문 복사</button>
-            ${qp.url ? `<a class="btn btn-sm" href="${esc(qp.url)}" target="_blank" rel="noopener noreferrer">퍼플렉시티에서 열기 ↗</a>` : ''}
+            ${qp.url ? `<a class="btn btn-sm" href="${esc(qp.url)}" target="_blank" rel="noopener noreferrer">퍼플렉시티에서 열기 ${ic('upRight')}</a>` : ''}
             <button class="btn btn-sm" data-tab="raw">전사본 전문</button>
           </div>
-          ${(qp.followups || []).length ? `<details class="cm-raw" style="margin-top:10px"><summary>이어서 물어본 질문 ${qp.followups.length}개</summary>${qp.followups.map(x => `<blockquote>「${esc(x)}」</blockquote>`).join('')}</details>` : ''}`
-        : `<p class="ai-body" style="display:block;font-size:13px">${/퍼플릭시티|perplexity/i.test(l.source || '') ? '이 수업은 전사본 전문을 퍼플렉시티에 올려 정리한 경우입니다. 아래가 그때 올린 질문(녹음 전사)의 첫부분입니다.' : '이 회차의 원본 자료 소스: <b>' + esc(l.source) + '</b>. 아래는 전사본 첫부분(질문에 해당하는 내용)입니다.'}</p>
+          ${(qp.followups || []).length ? `<details class="cm-raw" style="margin-top:12px"><summary>이어서 물어본 질문 ${qp.followups.length}개</summary>${qp.followups.map(x => `<blockquote>「${esc(x)}」</blockquote>`).join('')}</details>` : ''}`
+        : `<p class="ai-body" style="display:block">${/퍼플릭시티|perplexity/i.test(l.source || '') ? '이 수업은 전사본 전문을 퍼플렉시티에 올려 정리한 경우입니다. 아래가 그때 올린 질문(녹음 전사)의 첫부분입니다.' : '이 회차의 원본 자료 소스: <b>' + esc(l.source) + '</b>. 아래는 전사본 첫부분(질문에 해당하는 내용)입니다.'}</p>
           <blockquote class="cm-q" style="max-height:230px;overflow:auto">${esc(qs)}</blockquote>
           <div class="row" style="margin-top:8px"><button class="btn btn-sm" data-tab="raw">전문 보기</button><button class="btn btn-sm" data-copytext="${esc(q0.slice(0, 4000))}">질문 원문 복사</button></div>`}</div>
         <div class="pl-card" style="--g:${G[subj]}"><h4>퍼플렉시티 · 베이즈 AI 원본</h4>
@@ -917,33 +943,33 @@
     return `<div class="qcard" data-q="${q.id}">
       <div class="qtag"><span class="badge">${i + 1}</span><span class="chip">단답</span></div>
       <div class="qq">${esc(q.q)}</div>
-      <div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1;padding:10px 12px" data-short="${q.id}" placeholder="답을 입력">
+      <div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1;padding:12px" data-short="${q.id}" placeholder="답을 입력">
       <button class="btn btn-sm" data-short-check="${q.id}">확인</button></div>
       <div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || q.why || ''))}</div></div>`;
   }
 
   /* ---------------------------------- tools ---------------------------------- */
   const TOOLS = {
-    timer: ['⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'],
-    flash: ['▤', '플래시카드', '과목별 카드 뒤집기'],
-    quiz: ['◉', '랜덤 퀴즈', '전 과목 무작위 10문항'],
-    compare: ['⇄', '비교표', '헷갈리는 개념 22쌍'],
-    cheat: ['▤', '치트시트', '시험 직전 ' + ORDER.length + '과목 요약'],
-    essay: ['✎', '서술형 연습', '12문항 · 모범답안'],
-    planner: ['▦', '시험 플래너', '12/01~12/09 할 일'],
-    search: ['⌕', '통합 검색', '기록·카드·강의'],
-    guard: ['⚠', '오개념 방어', '자주 틀리는 함정'],
-    progress: ['◔', '내 진도', '읽음·북마크'],
-    mask: ['◐', '암기 가림막', '답을 가리고 떠올리기'],
-    wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
-    focus: ['◎', '출제 포인트', '과목별 핵심만'],
-    plan3: ['☑', '시험 전 3일 플랜', '12/04~12/06 체크리스트'],
-    rounds: ['◔', '회독 카운터', '강의별 회독 횟수'],
-    ox: ['O/X', 'OX 퀴즈', '함정 문장 20문항'],
-    kw: ['✓', '서술형 키워드 체크', '내 답의 키워드 점검'],
-    forecast: ['◉', '출제 유추 랭킹', '확률순 예상 포인트'],
-    checklist: ['☑', '시험 직전 체크', '준비물·당일 규정'],
-    prefs: ['Aa', '읽기 설정 · 형광펜', '글꼴·크기·행간·단'],
+    timer: ['timer', '포모도로 타이머', '25분 집중 · 5분 휴식'],
+    flash: ['cards', '플래시카드', '과목별 카드 뒤집기'],
+    quiz: ['quiz', '랜덤 퀴즈', '전 과목 무작위 10문항'],
+    compare: ['compare', '비교표', '헷갈리는 개념 22쌍'],
+    cheat: ['archive', '치트시트', '시험 직전 ' + ORDER.length + '과목 요약'],
+    essay: ['pen', '서술형 연습', '12문항 · 모범답안'],
+    planner: ['planner', '시험 플래너', '12/01~12/09 할 일'],
+    search: ['search', '통합 검색', '기록·카드·강의'],
+    guard: ['alert', '오개념 방어', '자주 틀리는 함정'],
+    progress: ['progress', '내 진도', '읽음·북마크'],
+    mask: ['mask', '암기 가림막', '답을 가리고 떠올리기'],
+    wrong: ['wrong', '오답 노트', '틀린 문항만 다시'],
+    focus: ['target', '출제 포인트', '과목별 핵심만'],
+    plan3: ['plan', '집중 플랜 체크', '오늘부터 시험 전날까지 체크리스트'],
+    rounds: ['rounds', '회독 카운터', '강의별 회독 횟수'],
+    ox: ['ox', 'OX 퀴즈', '함정 문장 20문항'],
+    kw: ['kw', '서술형 키워드 체크', '내 답의 키워드 점검'],
+    forecast: ['forecast', '출제 유추 랭킹', '확률순 예상 포인트'],
+    checklist: ['checklist', '시험 직전 체크', '준비물·당일 규정'],
+    prefs: ['prefs', '읽기 설정 · 형광펜', '글꼴·크기·행간·단'],
   };
   TOOLS.cheat[2] = '시험 직전 ' + ORDER.length + '과목 요약';
   /* ------------------------- 선생님 코멘트 · 출제 유추 (v53) ------------------------- */
@@ -1005,12 +1031,12 @@
         <div class="kicker">${esc(c.subj)} · ${L.full} ${c.p ? c.p + '교시' : ''}</div>
         <h2>${esc(c.topic)}</h2>
         <div class="sub"><span class="cm-type">${esc(ty.label)}</span>${l ? `<span class="muted">${esc(l.title)}</span>` : ''}</div>
-      </div><button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      </div><button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">
         <div class="cm-d-clean">${esc(c.clean)}</div>
-        <div class="pl-card" style="margin-top:14px"><h4>왜 중요한가</h4><p style="margin:0;font-size:13.5px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
+        <div class="pl-card" style="margin-top:16px"><h4>왜 중요한가</h4><p style="margin:0;font-size:15px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
         <details class="cm-raw"><summary>수업 전사 원문 보기</summary><blockquote>「${esc(c.quote)}」</blockquote></details>
-        <div class="row" style="margin-top:14px">
+        <div class="row" style="margin-top:16px">
           ${l ? `<button class="btn btn-pri btn-sm" data-lect="${esc(c.lec)}">이 수업 열기 →</button>` : ''}
           <button class="btn btn-sm" data-copytext="${esc(c.clean)}">정제문 복사</button>
         </div>
@@ -1037,7 +1063,7 @@
       <section class="course-head">
         <span class="eyebrow">선생님 코멘트 · 출제 유추</span>
         <h1 class="course-title">선생님이 직접 말한 <em>시험 신호</em> ${total}건</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">${total ? `전 회차 전사본 ${ALL_LEC.length}개(${Math.round((RAW.coverage&&RAW.coverage.chars||0)/10000)}만 자+)를 과목별로 끝까지 훑어, “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”·“과제”라고 말한 부분을 골랐습니다. 음성인식 오류와 말더듬은 문맥에 맞게 다듬어 <b>정제문</b>으로 앞세우고, 원문은 카드를 눌러 확인할 수 있습니다.` : '코멘트 데이터가 없습니다.'}</p>
+        <p class="lead muted" style="margin-top:8px">${total ? `전 회차 전사본 ${ALL_LEC.length}개(${Math.round((RAW.coverage&&RAW.coverage.chars||0)/10000)}만 자+)를 과목별로 끝까지 훑어, “이거 시험에 낸다”·“안 낸다”·“밑줄·별표”·“감점·실수”·“과제”라고 말한 부분을 골랐습니다. 음성인식 오류와 말더듬은 문맥에 맞게 다듬어 <b>정제문</b>으로 앞세우고, 원문은 카드를 눌러 확인할 수 있습니다.` : '코멘트 데이터가 없습니다.'}</p>
         <div class="cal-stats">
           ${CM_ORDER.map(t => `<span><b>${byType[t] || 0}</b> ${esc((CM_TYPES[t] || {}).label || t)}</span>`).join('')}
           <span><b>${ORDER.filter(s => bySubj[s]).length}</b> 과목</span>
@@ -1045,9 +1071,9 @@
       </section>
       <section class="sec" style="padding-top:8px">
         <div class="cm-toolbar">
-          <div class="cm-search"><span class="cm-ico">⌕</span>
+          <div class="cm-search"><span class="cm-ico">${ic('search')}</span>
             <input id="cmQ" type="search" value="${esc(cmUI.q)}" placeholder="검색 — 주제·문장·과목·날짜 (예: 별표, 127쪽, 히스타민)" aria-label="코멘트 검색">
-            <button class="cm-x" id="cmClear" aria-label="검색 지우기">✕</button></div>
+            <button class="cm-x" id="cmClear" aria-label="검색 지우기">${ic('close')}</button></div>
           <div class="cm-f-row">${subjChip('전체', '전체 과목')}${ORDER.map(s => subjChip(s, SHORT[s] + ' ' + s)).join('')}</div>
           <div class="cm-f-row">${typeChip('전체', '전체 유형')}${CM_ORDER.map(t => typeChip(t, (CM_TYPES[t] || {}).label || t)).join('')}</div>
           <div class="cm-f-row cm-f-last">
@@ -1126,7 +1152,7 @@
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">수행평가 · 과제 · 기록</span>
         <h1 class="course-title">앱에 없던 <em>공부 기록</em> ${chat.length + baze.length}건</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">한별 피클이 채팅 기록과 BAZE 회의록을 전수 검사해 찾아낸 2차고사 자료입니다. 앱의 전사본·해설·모의고사와 문구를 대조해 <b>겹치지 않는 것만</b> 담았습니다. 급우·교사 실명은 ○○ 처리.</p>
+        <p class="lead muted" style="margin-top:8px">한별 피클이 채팅 기록과 BAZE 회의록을 전수 검사해 찾아낸 2차고사 자료입니다. 앱의 전사본·해설·모의고사와 문구를 대조해 <b>겹치지 않는 것만</b> 담았습니다. 급우·교사 실명은 ○○ 처리.</p>
         <div class="cal-stats"><span><b>${chat.length}</b> 채팅 수확</span><span><b>${baze.length}</b> BAZE 신규</span><span><b>${Object.keys(bySubj).length}</b> 과목</span></div></section>
       <section class="sec" style="padding-top:8px">
         <div class="sec-hd"><div><h2>채팅에서 나온 공부 기록</h2><p>수행평가 과제 조건·실험 계산·오답노트·구술 피드백 — 대화에서만 만들어져 앱에 없던 것.</p></div></div>
@@ -1137,20 +1163,20 @@
         <div class="grid g-2">${baze.map(b => `<article class="cm-fc" style="--c:${C[b.subject] || '#6366f1'}">
           <div class="cm-fc-hd"><span class="dot-g" style="background:${G[b.subject] || '#6d28d9'}">${SHORT[b.subject] || '기'}</span><div><b>${esc(b.title)}</b><span class="small muted">${esc(b.subject)} · ${esc(b.date)} · ${nf(b.chars)}자</span></div></div>
           <p class="cm-sum">${esc(b.summary)}</p>
-          <div class="cm-foot"><button class="btn btn-sm" data-lect="${esc(b.id)}">이 수업 열기 →</button>${b.url ? `<a class="btn btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">BAZE 원문 ↗</a>` : ''}</div>
+          <div class="cm-foot"><button class="btn btn-sm" data-lect="${esc(b.id)}">이 수업 열기 →</button>${b.url ? `<a class="btn btn-sm" href="${esc(b.url)}" target="_blank" rel="noopener noreferrer">BAZE 원문 ${ic('upRight')}</a>` : ''}</div>
         </article>`).join('')}</div>
       </section>
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 100개 --------------------------- */
+  /* --------------------------- 회차별 학습앱 102개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">회차별 내장 학습앱</span>
         <h1 class="course-title">수업 ${SAPPS.length}개 = 학습앱 <em>${SAPPS.length}개</em></h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">회차 하나에 앱 하나(1:1)입니다. 앱은 그 수업의 전사본과 AI 해설만으로 만듭니다 — 핵심 카드 회전, 빈칸 입력, 원문 대조(O/X), 문장 재조립, 그리고 그 회차의 선생님 코멘트.</p></section>
+        <p class="lead muted" style="margin-top:8px">회차 하나에 앱 하나(1:1)입니다. 앱은 그 수업의 전사본과 AI 해설만으로 만듭니다 — 핵심 카드 회전, 빈칸 입력, 원문 대조(O/X), 문장 재조립, 그리고 그 회차의 선생님 코멘트.</p></section>
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}개 회차 · 앱 ${bySubj[s].length}개</p></div></div>
         <div class="grid g-3">${bySubj[s].map(a => {
@@ -1165,20 +1191,20 @@
   function toolsView() {
     return `${chrome('#/tools')}
     <main class="wrap">
-      <section class="course-head"><span class="eyebrow">학습 도구</span><h1 class="course-title">필요한 것만 골라 쓰는 도구함</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">모두 새 디자인으로 다시 만들었습니다. 진도와 북마크는 이 브라우저에 저장됩니다.</p></section>
-      <section class="sec" style="padding-top:14px"><div class="grid g-3">
-        ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+      <section class="course-head"><span class="eyebrow">학습 도구</span><h1 class="course-title">도구함</h1>
+        <p class="lead muted" style="margin-top:8px;font-size:12px">타이머·카드·퀴즈·플래너. 체크와 진도는 이 브라우저에 저장됩니다.</p></section>
+      <section class="sec" style="padding-top:16px"><div class="grid g-3">
+        ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => k === 'plan3' ? `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${esc(planTitle())}</b><span>${esc(planDays().map(p => p.lab.split(' · ')[0]).join('·'))} 체크</span></button>` : `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${esc(t)}</b><span>${s}</span></button>`).join('')}
       </div></section>
       <section class="sec"><div class="grid g-2">
-        <a class="tool" href="#/apps" style="text-decoration:none"><span class="ti">▣</span><b>회차별 내장 학습앱 ${SAPPS.length}개</b><span>수업 1개 = 앱 1개 · 카드·빈칸·대조·재조립</span></a>
-        <a class="tool" href="#/tasks" style="text-decoration:none"><span class="ti">✎</span><b>수행·과제 기록 ${(HARV.chat || []).length + (HARV.baze || []).length}건</b><span>채팅·BAZE에서 찾은 과제 조건과 실험 계산</span></a>
+        <a class="tool" href="#/apps" style="text-decoration:none"><span class="ti">${ic('layers')}</span><b>회차별 내장 학습앱 ${SAPPS.length}개</b><span>수업 1개 = 앱 1개 · 카드·빈칸·대조·재조립</span></a>
+        <a class="tool" href="#/tasks" style="text-decoration:none"><span class="ti">${ic('pen')}</span><b>수행·과제 기록 ${(HARV.chat || []).length + (HARV.baze || []).length}건</b><span>채팅·BAZE에서 찾은 과제 조건과 실험 계산</span></a>
       </div></section>
     </main>${footer()}`;
   }
 
   function toolSheet(k, opt) {
-    const title = TOOLS[k] ? TOOLS[k][1] : '';
+    const title = k === 'plan3' ? planTitle() : (TOOLS[k] ? TOOLS[k][1] : '');
     let body = '';
     if (k === 'timer') body = toolTimer();
     else if (k === 'flash') body = toolFlash(opt && opt.subj);
@@ -1200,10 +1226,10 @@
     else if (k === 'forecast') body = toolForecast(opt && opt.subj);
     else if (k === 'checklist') body = toolChecklist();
     else if (k === 'prefs') body = toolPrefs();
-    else if (V65_TOOLS[k]) body = V65_TOOLS[k](opt);
+    else if (V67_TOOLS[k]) body = V67_TOOLS[k](opt);
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">도구</div><h2>${esc(title)}</h2></div>
-      <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+      <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd" id="toolBody">${body}</div>
       <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div>
     </div></div>`;
@@ -1234,13 +1260,13 @@
   function toolFlash(subj) {
     const s = subj && PRO_SUB[subj] ? subj : ORDER[0];
     const cards = (PRO_SUB[s] || {}).cards || [];
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-flash-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-flash-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
       <div class="fc" id="fc" data-i="0"><div class="fc-in" id="fcIn">
         <div class="fc-face" id="fcFront"><span class="chip">${esc(s)} · 1/${cards.length}</span><div class="q">${cards[0] ? cards[0].q : '카드가 없습니다'}</div><div class="small muted" style="margin-top:auto">눌러서 답 보기</div></div>
         <div class="fc-face back" id="fcBack"><span class="chip">답</span><div class="a">${cards[0] ? cards[0].a : ''}</div>${cards[0] && cards[0].f ? `<div class="note" style="margin-top:auto">${esc(cards[0].f)}</div>` : ''}</div>
       </div></div>
-      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn btn-sm" data-fc="-1">←</button>
-      <button class="btn btn-sm" data-fc="flip">뒤집기</button><button class="btn btn-sm" data-fc="1">→</button></div>`;
+      <div style="display:flex;gap:8px;justify-content:center;margin-top:16px"><button class="btn btn-sm" data-fc="-1">${ic('arrowL')}</button>
+      <button class="btn btn-sm" data-fc="flip">뒤집기</button><button class="btn btn-sm" data-fc="1">${ic('arrowR')}</button></div>`;
   }
   const flashState = { subj: ORDER[0], i: 0 };
   function flashPaint() {
@@ -1258,24 +1284,24 @@
       ${pick.map((q, i) => `<div class="qcard" data-q="${q.id}"><div class="qtag"><span class="badge">${i + 1}</span><span class="chip">${esc(q.subj)}</span></div>${quizBody(q)}</div>`).join('')}`;
   }
   function quizBody(q) {
-    if (q.type === 'mcq') return `<div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o, oi) => `<button class="opt" data-opt="${oi}" data-qi="${q.id}" data-a="${q.a}"><span class="oi">${'①②③④'[oi]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="why" hidden>${esc(q.why || '')}</div>`;
+    if (q.type === 'mcq') return `<div class="qq">${esc(q.q)}</div><div class="opts">${q.opts.map((o, oi) => `<button class="opt" data-opt="${oi}" data-qi="${q.id}" data-a="${q.a}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="why" hidden>${esc(q.why || '')}</div>`;
     if (q.type === 'ox') { const a = q.a ? 1 : 0; return `<div class="qq">${esc(q.q)}</div><div class="oxrow"><button class="opt" data-ox="1" data-qi="${q.id}" data-a="${a}" style="flex:1;justify-content:center">O</button><button class="opt" data-ox="0" data-qi="${q.id}" data-a="${a}" style="flex:1;justify-content:center">X</button></div><div class="why" hidden>${esc(q.why || '')}</div>`; }
-    return `<div class="qq">${esc(q.q)}</div><div style="display:flex;gap:8px;margin-top:10px"><input class="srch" style="flex:1" data-short="${q.id}" placeholder="답 입력"><button class="btn btn-sm" data-short-check="${q.id}">확인</button></div><div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || ''))}</div>`;
+    return `<div class="qq">${esc(q.q)}</div><div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1" data-short="${q.id}" placeholder="답 입력"><button class="btn btn-sm" data-short-check="${q.id}">확인</button></div><div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || ''))}</div>`;
   }
   function toolCompare() {
-    return EXTRA.compare.map(c => `<div style="margin-bottom:18px"><h4 style="font-size:14px">${esc(c.s)} · ${esc(c.t)}</h4>
+    return EXTRA.compare.map(c => `<div style="margin-bottom:16px"><h4>${esc(c.s)} · ${esc(c.t)}</h4>
       <div class="cmp"><div><h4>${esc(c.l.n)}</h4>${c.l.r.map(r => `<div class="r"><b>${esc(r[0])}</b><span>${r[1]}</span></div>`).join('')}</div>
       <div><h4>${esc(c.r.n)}</h4>${c.r.r.map(r => `<div class="r"><b>${esc(r[0])}</b><span>${r[1]}</span></div>`).join('')}</div></div></div>`).join('');
   }
   function toolCheat() {
     return EXTRA.cheat.map(c => `<div class="pl-card"><h4>${esc(c.s)} · ${esc(c.exam)}</h4><div class="small muted" style="margin-bottom:8px">${esc(c.scope)}</div>
-      ${c.secs.map(sec => `<div style="margin-top:10px"><b style="font-size:13px">${esc(sec.t)}</b>
+      ${c.secs.map(sec => `<div style="margin-top:12px"><b>${esc(sec.t)}</b>
         <table class="tbl">${sec.rows.map(r => `<tr><th style="width:96px">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</table></div>`).join('')}</div>`).join('');
   }
   function toolEssay() {
     return EXTRA.essay.map(e => `<div class="qcard"><div class="qtag"><span class="badge">${esc(e.id)}</span><span class="chip">${esc(e.s)}</span><span class="chip">${e.pts}점</span></div>
       <div class="qq">${esc(e.q)}</div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">${(e.keys || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">${(e.keys || []).map(k => `<span class="chip">${esc(k)}</span>`).join('')}</div>
       <button class="btn btn-sm" data-essay="${e.id}" style="margin-top:12px">모범답안 보기</button>
       <div class="why" id="es-${e.id}" hidden>${esc(e.model)}</div></div>`).join('');
   }
@@ -1284,7 +1310,7 @@
       ${d.tasks.map((t, i) => { const k = d.d + '|' + i; const on = store.get('plan', {})[k]; return `<label class="plan-task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${k}" ${on ? 'checked' : ''}><span>${esc(t.s)} — ${esc(t.t)}</span><span class="m">${t.min}분</span></label>`; }).join('')}</div>`).join('');
   }
   function toolSearch() {
-    return `<div class="srch"><span class="muted">⌕</span><input id="sq" placeholder="과목·개념·키워드 (예: 정족수, 전세포, 넓이)" autocomplete="off"></div>
+    return `<div class="srch"><span class="muted">${ic('search')}</span><input id="sq" placeholder="과목·개념·키워드 (예: 정족수, 전세포, 넓이)" autocomplete="off"></div>
       <div class="res" id="sres"><div class="empty">검색어를 입력하세요. 기록 53건 · 카드 52장 · 강의 ${ALL_LEC.length}개를 한 번에 찾습니다.</div></div>`;
   }
   function toolGuard() {
@@ -1297,9 +1323,9 @@
       <div><b>${state.mark.size}</b><span>북마크</span></div>
       <div><b>${ALL_LEC.filter(l => sessCount(l.id)).length}</b><span>원본 연동</span></div>
       <div><b>${Object.keys(byDate).length}</b><span>기록한 날</span></div></div>
-      <h4 style="font-size:14px;margin:10px 0 8px">과목별 진도 <a href="#/progress" class="small" style="margin-left:6px">준비도 대시보드 →</a></h4>
-      ${ORDER.map(s => { const L = LEC_BY_SUBJ[s] || []; const r = L.filter(l => state.read.has(l.id)).length; return `<div style="display:flex;align-items:center;gap:10px;margin:8px 0"><span style="width:84px;font-size:13px">${esc(s)}</span><div class="meter" style="flex:1"><i style="width:${pct(r, L.length)}%;background:${G[s]}"></i></div><span class="small muted">${r}/${L.length}</span></div>`; }).join('')}
-      <h4 style="font-size:14px;margin:18px 0 8px">북마크한 강의</h4>
+      <h4 style="margin:8px 0">과목별 진도 <a href="#/progress" class="small" style="margin-left:6px">준비도 대시보드 →</a></h4>
+      ${ORDER.map(s => { const L = LEC_BY_SUBJ[s] || []; const r = L.filter(l => state.read.has(l.id)).length; return `<div style="display:flex;align-items:center;gap:12px;margin:8px 0"><span style="width:84px">${esc(s)}</span><div class="meter" style="flex:1"><i style="width:${pct(r, L.length)}%;background:${G[s]}"></i></div><span class="small muted">${r}/${L.length}</span></div>`; }).join('')}
+      <h4 style="margin:16px 0 8px">북마크한 강의</h4>
       ${state.mark.size ? ALL_LEC.filter(l => state.mark.has(l.id)).map(l => `<button class="post" data-lect="${l.id}"><span class="pi">${l.period}</span><span class="pt">${esc(l.title)}</span></button>`).join('') : '<div class="empty">아직 없습니다. 플레이어에서 북마크할 수 있습니다.</div>'}`;
   }
 
@@ -1310,7 +1336,7 @@
     maskState.subj = s; maskState.i = 0;
     const cards = (PRO_SUB[s] || {}).cards || [];
     const c = cards[0];
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip" data-mask-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${ORDER.map(x => `<button class="chip" data-mask-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
       <div class="mask-card" id="maskCard" role="button" tabindex="0" aria-label="눌러서 답 확인">
         <span class="chip">${esc(s)} · <b id="maskPos">1</b>/${cards.length}</span>
         <div class="mq" id="maskQ">${c ? esc(c.q) : '카드가 없습니다'}</div>
@@ -1318,9 +1344,9 @@
         <div class="small muted" id="maskTip">답이 흐려져 있습니다. 먼저 떠올린 뒤 눌러 확인하세요.</div>
       </div>
       <div style="display:flex;gap:8px;justify-content:center;margin-top:16px">
-        <button class="btn btn-sm" data-mask="prev">←</button>
+        <button class="btn btn-sm" data-mask="prev">${ic('arrowL')}</button>
         <button class="btn btn-sm btn-pri" data-mask="flip">답 보기</button>
-        <button class="btn btn-sm" data-mask="next">→</button></div>`;
+        <button class="btn btn-sm" data-mask="next">${ic('arrowR')}</button></div>`;
   }
   function maskPaint() {
     const cards = (PRO_SUB[maskState.subj] || {}).cards || [];
@@ -1334,14 +1360,14 @@
   function toolWrong() {
     const arr = store.get('wrong', []);
     if (!arr.length) return '<div class="empty">아직 틀린 문항이 없습니다. 랜덤 퀴즈를 먼저 풀어 보세요.</div><div style="margin-top:12px"><button class="btn btn-sm" data-tool="quiz">퀴즈 풀기</button></div>';
-    return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="small muted">${arr.length}문항 저장됨</span>
+    return `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="small muted">${arr.length}문항 저장됨</span>
       <button class="btn btn-sm" data-wrong-clear="1">모두 지우기</button></div>` +
       arr.map((w, i) => `<div class="qcard"><div class="qtag"><span class="chip">${esc(w.subj || '')}</span><span class="badge">${esc(w.at || '')}</span></div>
         <div class="qq">${esc(w.q)}</div>
         <div class="small" style="margin-top:8px"><b>내 답</b> ${esc(Array.isArray(w.opts) && w.opts.length ? (w.opts[w.pick] || '') : w.pick)}</div>
-        <div class="small" style="margin-top:3px"><b>정답</b> ${esc(Array.isArray(w.opts) && w.opts.length ? (w.opts[w.a] || '') : w.a)}</div>
+        <div class="small" style="margin-top:4px"><b>정답</b> ${esc(Array.isArray(w.opts) && w.opts.length ? (w.opts[w.a] || '') : w.a)}</div>
         <div class="why" style="margin-top:8px">${esc(w.why || '')}</div>
-        <button class="btn btn-sm" data-wrong-del="${i}" style="margin-top:10px">이 문항 지우기</button></div>`).join('');
+        <button class="btn btn-sm" data-wrong-del="${i}" style="margin-top:12px">이 문항 지우기</button></div>`).join('');
   }
   function pushWrong(id, pick) {
     let q = null, subj = '';
@@ -1355,7 +1381,7 @@
 
   function toolFocus(subj) {
     const s = subj && S[subj] ? subj : ORDER[0];
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-focus-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">${ORDER.map(x => `<button class="chip ${x === s ? 'dot' : ''}" data-focus-subj="${x}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
       <div class="pl-card" style="--g:${G[s]}"><h4>출제 포인트</h4><div class="focus-list">${FOCUS(s).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
       ${DEEP(s).points && DEEP(s).points.length ? `<div class="pl-card"><h4>보강</h4><div class="focus-list">${DEEP(s).points.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}
       ${DEEP(s).traps && DEEP(s).traps.length ? `<div class="pl-card"><h4>함정</h4><div class="focus-list">${DEEP(s).traps.map(f => `<div class="fi">${f}</div>`).join('')}</div></div>` : ''}`;
@@ -1369,10 +1395,10 @@
       <section class="course-head">
         <span class="eyebrow">세션 링크 · ${total}개 회차</span>
         <h1 class="course-title">교시마다 <em>하나의 웹 주소</em></h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">회차마다 웹 주소가 하나씩 있고, 누르면 <b>경고·광고 화면 없이</b> 그 회차의 플레이어가 바로 열립니다. 앱 안에서는 각 행의 <b>앱에서 열기</b>를 누르면 화면 이동 없이 현재 앱에서 열립니다.</p>
-        <div class="row" style="margin-top:14px;gap:8px">
+        <p class="lead muted" style="margin-top:8px">회차마다 웹 주소가 하나씩 있고, 누르면 <b>경고·광고 화면 없이</b> 그 회차의 플레이어가 바로 열립니다. 앱 안에서는 각 행의 <b>앱에서 열기</b>를 누르면 화면 이동 없이 현재 앱에서 열립니다.</p>
+        <div class="row" style="margin-top:16px;gap:8px">
           <button class="btn btn-pri btn-sm" id="copyAllLinks">전체 주소 복사</button>
-          <a class="btn btn-sm" href="${SITE.home}" target="_blank" rel="noopener noreferrer">웹에서 앱 열기 ↗</a>
+          <a class="btn btn-sm" href="${SITE.home}" target="_blank" rel="noopener noreferrer">웹에서 앱 열기 ${ic('upRight')}</a>
           <span class="chip">${total}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</span>
         </div>
       </section>
@@ -1400,13 +1426,13 @@
     return `${chrome('#/data')}
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">데이터 · 검증</span><h1 class="course-title">이 앱이 무엇으로 만들어졌는지</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">앱은 단일 HTML이고 외부 CDN·폰트를 쓰지 않습니다. 모든 수치는 앱 안의 데이터에서 계산됩니다.</p></section>
-      <section class="sec" style="padding-top:14px">
+        <p class="lead muted" style="margin-top:8px">앱은 단일 HTML이고 외부 CDN·폰트를 쓰지 않습니다. 모든 수치는 앱 안의 데이터에서 계산됩니다.</p></section>
+      <section class="sec" style="padding-top:16px">
         <div class="stat">
           <div><b>${ALL_LEC.length}</b><span>강의(전사본)</span></div>
           <div><b>${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}</b><span>전사 원문 글자</span></div>
           <div><b>${sessStats.ok + sessStats.part}</b><span>원본 링크 연결</span></div>
-          <div><b>${RAW.apps.length}</b><span>내장 학습앱</span></div>
+          <div><b>${SAPPS.length}</b><span>내장 학습앱</span></div>
         </div>
         <div class="grid g-2" style="margin-top:16px">
           <div class="pl-card"><h4>원본 연동</h4><div class="focus-list">
@@ -1433,22 +1459,34 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
-        <div class="pl-card" style="margin-top:16px"><h4>v65 · 2026-12-05 (시험 이틀 전 다듬기 + 새 기능 10가지)</h4><div class="focus-list">
+        <div class="pl-card" style="margin-top:16px"><h4>v67 · 2026-12-05 (새 기능 10가지 · 접근성·모바일 다듬기)</h4><div class="focus-list">
           <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위).</div>
           <div class="fi"><b>새 도구</b> — 남은 범위 체크 · 수면·컨디션 · 가채점·회고 · 기록 내보내기/가져오기 · 오프라인 저장 · 집중 모드(F).</div>
-          <div class="fi"><b>다듬기</b> — D-day·제목을 기기 날짜로 계산, 오늘 플랜 강조 오류 수정, 모든 테마 라이트·다크 전환, 6개 테마 글자 대비 4.5:1 이상, 모바일 터치 영역 44px, 검색 하이라이트·지연 입력, 저장 실패 시 메모리 보관.</div>
+          <div class="fi"><b>다듬기</b> — 모든 테마 라이트·다크 전환, 6개 테마 글자 대비 4.5:1 이상, 모바일 터치 영역 44px, 280px 화면 넘침 0, 검색 하이라이트·지연 입력, 저장 실패 시 메모리 보관, 시트 초점 이동.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v66 · 2026-12-05 (딥 차콜 디자인 · 클릭 버그 수정)</h4><div class="focus-list">
+          <div class="fi"><b>클릭 버그 수정</b> — 문서 루트의 data-read 속성이 모든 클릭을 ‘읽음’ 토글로 가로채던 문제를 고쳤습니다. 읽기 설정 속성은 <code>data-read-pref</code>로 분리하고, 읽음 버튼(<code>button[data-read]</code>)만 반응합니다.</div>
+          <div class="fi"><b>딥 차콜 · 잉크 블루</b> — 배경 #0D0F12 · 카드 #14171C · 본문 #EAECEF · 강조 #3B82F6 하나. 퍼플·시안 그라데이션과 네온 글로우, 과한 블러를 걷어냈습니다.</div>
+          <div class="fi"><b>첫 화면</b> — 큰 히어로를 줄이고 맨 위에 D-2 시험 시간표 스트립과 7과목 회독 진도를 두었습니다.</div>
+          <div class="fi"><b>타이포·아이콘</b> — Pretendard · JetBrains Mono, 12/15/20/28px · 400/600. 장식 기호는 1.5px 선 SVG로 통일했습니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v65 · 2026-12-05 (D-2 전환 · 데이터 정정)</h4><div class="focus-list">
+          <div class="fi"><b>${esc(examInfo().label)} 자동 계산</b> — 하드코딩된 D-3을 없애고 12/07 첫 시험 기준으로 오늘 날짜에 따라 <b>D-2 / D-1 / D-DAY</b>와 토·일 플랜이 바뀝니다(오늘은 ${esc(examInfo().label)}).</div>
+          <div class="fi"><b>주말 플랜</b> — 토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)으로 묶었습니다. 3일 플랜을 2일×주말 기준으로 다시 계산합니다.</div>
+          <div class="fi"><b>시험 시간표 정정</b> — 법과사회는 응시 과목이 아니어서 12/08 2교시를 정치만 남기고, 법과사회·지구과학은 옆반 참고 자료로 표시했습니다.</div>
+          <div class="fi"><b>데이터 정정</b> — 전사 없는 유령 세션 키 2개 제거, 물리로 잘못 묶인 환경 독서 기록을 독서와작문으로 정정, 과잉 마스킹(지명·드브로이) 복원.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v60 · 2026-12-04 (D-3 전면 업데이트)</h4><div class="focus-list">
-          <div class="fi"><b>D-3 집중 모드</b> — 오늘(12/04) 기준 첫 시험까지 <b>${examInfo().days > 0 ? 'D-' + examInfo().days : '시험 기간'}</b>. 상단 D-3 바·3일 플랜(16개)·시험 시간표·당일 규정 리마인더를 홈과 메인 흐름에 넣었습니다.</div>
+          <div class="fi"><b>D-3 집중 모드</b> — 2026-12-04에 넣은 3일 플랜·상단 D-3 바·시험 시간표·당일 규정 리마인더. v65부터는 오늘 날짜에 맞춰 D-2·D-1로 자동 표시됩니다.</div>
           <div class="fi"><b>기능 30가지</b> — 회독 카운터·형광펜·읽기 설정·OX·서술형 키워드 체크·출제 유추 랭킹·시험 직전 체크리스트·D-3 플랜·왼쪽 OMR 응답표·문항 시각 힌트를 새로 넣었습니다. <a href="#/hub">기능 허브</a>에서 한눈에 보입니다.</div>
-          <div class="fi"><b>기본 UI = 힉스필드</b> — 딥 옵시디언(#07090e) + 66px 닷·스퀘어 그리드 + 퍼플·시안 앰비언트 글로우 + 블러 글래스 카드. 기존 5개 테마(스튜디오·FOLIO·새벽·고대비·미드나잇)는 상단 테마 선택에서 그대로 씁니다.</div>
+          <div class="fi"><b>기본 UI</b> — v60에서는 힉스필드(퍼플·시안 글로우)였고, v66에서 딥 차콜·잉크 블루 단일 팔레트로 교체했습니다. 테마 6종은 상단 테마 선택에서 그대로 씁니다.</div>
           <div class="fi"><b>실전</b> — 과목별 기본 20문항·40분 / 심화 20문항·30분(순서 섞기), 왼쪽 OMR에 응답·현재·표시·채점 상태.</div>
           <div class="fi"><b>출처 발췌</b> — 대화 원문 발췌·출처 아카이브를 저장소 <code>artifacts/manus-q-conversation-study-sources-2026-12-04/</code>에 보존했습니다(대화 보고값은 확정 자료로 쓰지 않음).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
           <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
-          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${ORDER.length}과목).</div>
+          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
           <div class="fi">응시 ${ORDER.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 추가.</div>
@@ -1503,10 +1541,9 @@
     document.body.appendChild(node);
     document.body.classList.add('lock');
     state.sheet = node;
+    try { v67AfterSheet(); } catch (e) { }
+    { const fb = node.querySelector('[data-close]'); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { } } }
     timerPaint();
-    try { v65AfterSheet(); } catch (e) { }
-    // 시트를 열면 첫 버튼으로 초점을 옮긴다(키보드·스크린리더)
-    const fb = node.querySelector('[data-close]'); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { } }
   }
   function closeSheet() {
     if (state.sheet) { state.sheet.remove(); state.sheet = null; }
@@ -1544,7 +1581,7 @@
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
            <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
@@ -1557,7 +1594,7 @@
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">v7 · 파이널 실전 · 기본 / 심화</span>
         <h1 class="course-title">실전 모의고사 <em>OMR</em> · ${MOCK_ALL.length}문항</h1>
-        <p class="lead muted" style="margin-top:10px">실제 시험처럼 5지선다로 풀고 한 번에 채점합니다. 왼쪽 OMR에 전체 문항 번호와 응답·표시·채점 상태가 한눈에 보이고, 문항마다 <b>시각 힌트</b>(답을 글로 주지 않는 개념 구조 도식)와 <b>나중에 볼 표시</b>가 있습니다. 기본은 과목당 20문항·40분, 심화는 같은 문항을 30분으로 압축하고 순서를 섞습니다.</p>
+        <p class="lead muted" style="margin-top:12px">실제 시험처럼 5지선다로 풀고 한 번에 채점합니다. 왼쪽 OMR에 전체 문항 번호와 응답·표시·채점 상태가 한눈에 보이고, 문항마다 <b>시각 힌트</b>(답을 글로 주지 않는 개념 구조 도식)와 <b>나중에 볼 표시</b>가 있습니다. 기본은 과목당 20문항·40분, 심화는 같은 문항을 30분으로 압축하고 순서를 섞습니다.</p>
         <div class="hero-cta" style="margin-top:16px">
           <button class="btn btn-pri" data-mock-start="ALL">전체 ${MOCK_ALL.length}문항 실전 (90분)</button>
           <a class="btn" href="#/cheat">10분 치트시트 →</a>
@@ -1590,14 +1627,14 @@
         <span class="small muted">${mock.items.length}문항 중 ${mock.i + 1}번${mock.mode === 'hard' ? ' · 심화' : ''}</span></div>
       <div class="qq">${esc(q.q)}</div>
       <div class="hint-bar">
-        <button class="btn btn-sm" data-mock-hint>◈ 시각 힌트</button>
-        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag>${flagged ? '⚑ 표시함' : '⚐ 나중에 볼 문항'}</button>
+        <button class="btn btn-sm" data-mock-hint>${ic('target')}시각 힌트</button>
+        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
       </div>
-      <div class="opts">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}"><span class="oi">${'①②③④⑤'[oi] || oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="opts">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="mock-nav">
-        <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>← 이전</button>
+        <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>${ic('arrowL')}이전</button>
         <span class="small muted">답을 고르면 자동 저장됩니다</span>
-        <button class="btn btn-sm btn-pri" data-mock-nav="next" ${mock.i === last ? 'data-mock-last="1"' : ''}>${mock.i === last ? '마지막 문항 · 채점하기' : '다음 →'}</button>
+        <button class="btn btn-sm btn-pri" data-mock-nav="next" ${mock.i === last ? 'data-mock-last="1"' : ''}>${mock.i === last ? '마지막 문항 · 채점하기' : '다음' + ic('arrowR')}</button>
       </div></div>`;
   }
 
@@ -1706,9 +1743,9 @@
       const ok = mock.answers[i] === q.a;
       const mine = mock.answers[i] === undefined ? '미응답' : ((q.opts || [])[mock.answers[i]] || '');
       return `<div class="mr-row ${ok ? 'ok' : 'no'}">
-        <div class="mr-h"><span class="badge">${i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span><b>${ok ? '○' : '×'}</b></div>
+        <div class="mr-h"><span class="badge">${i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span><b class="mk ${ok ? 'ok' : 'no'}">${ok ? ic('check') : ic('close')}</b></div>
         <div class="qq">${esc(q.q)}</div>
-        ${ok ? '' : `<div class="small" style="margin-top:6px"><b>내 답</b> ${esc(mine)}</div>`}
+        ${ok ? '' : `<div class="small" style="margin-top:8px"><b>내 답</b> ${esc(mine)}</div>`}
         <div class="small" style="margin-top:4px"><b>정답</b> ${esc((q.opts || [])[q.a] || '')}</div>
         <div class="why" style="margin-top:8px">${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div></div>`;
     }).join('');
@@ -1723,7 +1760,7 @@
         </div>
       </div>
       <div class="mr-units">${Object.entries(units).map(([u, o]) => `<div class="mr-unit"><span>${esc(u)}</span><div class="meter"><i style="width:${Math.round(o.r / o.t * 100)}%"></i></div><b>${o.r}/${o.t}</b></div>`).join('')}</div>
-      <h4 style="font-size:14px;margin:18px 0 10px">문항별 결과와 해설</h4>
+      <h4 style="margin:16px 0 8px">문항별 결과와 해설</h4>
       ${rows}
     </div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => mockScrollTo(host)));
@@ -1751,17 +1788,17 @@
     const list = (V7MOCK.prep || {})[subj] || [];
     const body = list.map((q, i) => {
       const opts = q.type === 'mcq' && q.opts && q.opts.length
-        ? `<div class="opts">${q.opts.map((o, oi) => `<div class="opt ${oi === q.a ? 'right' : ''}"><span class="oi">${'①②③④⑤'[oi] || oi + 1}</span><span>${esc(o)}</span></div>`).join('')}</div>`
+        ? `<div class="opts">${q.opts.map((o, oi) => `<div class="opt ${oi === q.a ? 'right' : ''}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></div>`).join('')}</div>`
         : q.type === 'ox' ? `<div class="small" style="margin-top:8px"><b>정답</b> ${q.a ? 'O' : 'X'}</div>` : `<div class="small" style="margin-top:8px"><b>정답</b> ${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || ''))}</div>`;
       return `<div class="qcard"><div class="qtag"><span class="badge">${i + 1}</span><span class="chip">${esc(q.unit || '')}</span></div>
         <div class="qq">${esc(q.q)}</div>${opts}
-        <div class="why" style="margin-top:10px">${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div></div>`;
+        <div class="why" style="margin-top:12px">${esc(q.why || '')}${q.trap ? `<br><b>함정</b> ${esc(q.trap)}` : ''}</div></div>`;
     }).join('');
     openSheet(`<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div>
         <div class="sheet-title"><div class="kicker">v7 · 합류 대기</div><h2>${esc(subj)} 예비 개념 확인</h2>
         <div class="sub"><span class="chip">${list.length}문항</span><span class="muted">정답·해설이 함께 표시됩니다</span></div></div>
-        <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">${body || '<div class="empty">예비 문항이 없습니다.</div>'}
         <div class="note">이 과목의 실전 60문항은 pickle-hanbyeol·manus-q가 합류하면 같은 OMR 화면으로 열립니다.</div></div>
     </div></div>`);
@@ -1789,7 +1826,7 @@
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">v7 · 시험 직전 10분</span>
         <h1 class="course-title">초압축 벼락치기 <em>치트시트</em></h1>
-        <p class="lead muted" style="margin-top:10px">${ORDER.length}과목 핵심 공식·빈출 키워드·함정 포인트를 한 페이지로 압축했습니다. 타이머를 켜고 10분 동안 한 과목씩 훑은 뒤, 바로 모의고사로 확인하세요.</p>
+        <p class="lead muted" style="margin-top:12px">${ORDER.length}과목 핵심 공식·빈출 키워드·함정 포인트를 한 페이지로 압축했습니다. 타이머를 켜고 10분 동안 한 과목씩 훑은 뒤, 바로 모의고사로 확인하세요.</p>
         <div class="hero-cta" style="margin-top:16px">
           <span class="mock-clock" id="cheatClock">${cheatClockText()}</span>
           <button class="btn btn-pri btn-sm" data-cheat-timer="start">10분 시작</button>
@@ -1831,10 +1868,10 @@
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
-    else if ((m = v65View(h))) app.innerHTML = m;
+    else if ((m = v67View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
-    try { v65After(h); } catch (e) { }
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    try { v67After(h); } catch (e) { }
   }
 
   function route() {
@@ -1996,7 +2033,7 @@
     if (closest('[data-hl-mode]')) {
       state.hlmode = !state.hlmode;
       document.body.classList.toggle('hlmode', state.hlmode);
-      const b = $('[data-hl-mode]'); if (b) { b.classList.toggle('on', state.hlmode); b.textContent = state.hlmode ? '▮ 형광펜 켜짐' : '▮ 형광펜'; }
+      const b = $('[data-hl-mode]'); if (b) { b.classList.toggle('on', state.hlmode); b.innerHTML = ic('highlight') + (state.hlmode ? '형광펜 켜짐' : '형광펜'); }
       return;
     }
     const hlp = closest('[data-hl]');
@@ -2086,17 +2123,17 @@
       if (k === 'timer') timerPaint();
       return;
     }
-    const rd = closest('[data-read]');
-    if (rd && rd !== document.documentElement) {
+    const rd = closest('button[data-read]');
+    if (rd) {
       const id = rd.getAttribute('data-read');
       if (state.read.has(id)) state.read.delete(id); else state.read.add(id);
       saveRead();
       rd.classList.toggle('btn-pri', state.read.has(id));
-      rd.textContent = state.read.has(id) ? '✓ 읽음' : '읽음 표시';
+      rd.innerHTML = ic('check') + (state.read.has(id) ? '읽음' : '읽음 표시');
       return;
     }
     const bk = closest('[data-bookmark]');
-    if (bk) { const id = bk.getAttribute('data-bookmark'); if (state.mark.has(id)) state.mark.delete(id); else state.mark.add(id); saveMark(); bk.textContent = state.mark.has(id) ? '★ 저장됨' : '☆ 북마크'; return; }
+    if (bk) { const id = bk.getAttribute('data-bookmark'); if (state.mark.has(id)) state.mark.delete(id); else state.mark.add(id); saveMark(); bk.innerHTML = ic('star', state.mark.has(id) ? 'fill' : '') + (state.mark.has(id) ? '저장됨' : '북마크'); return; }
 
     // quiz options
     const opt = closest('[data-opt]');
@@ -2147,7 +2184,7 @@
     const copyText = closest('[data-copytext]');
     if (copyText) {
       const txt = copyText.getAttribute('data-copytext') || '';
-      const done = () => { const t = copyText.textContent; copyText.textContent = '복사됨 ✓'; setTimeout(() => { copyText.textContent = t; }, 1400); };
+      const done = () => { const t = copyText.textContent; copyText.textContent = '복사됨'; setTimeout(() => { copyText.textContent = t; }, 1400); };
       const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback);
       else fallback();
@@ -2155,7 +2192,7 @@
     }
     if (closest('[data-copyurl]')) {
       const b = closest('[data-copyurl]'); const url = b.getAttribute('data-copyurl');
-      const done = () => { const t = b.textContent; b.textContent = '복사됨 ✓'; setTimeout(() => { b.textContent = t; }, 1400); };
+      const done = () => { const t = b.textContent; b.textContent = '복사됨'; setTimeout(() => { b.textContent = t; }, 1400); };
       // 앱 화면(미니앱)에는 클립보드가 없어 복사가 막힌다. 그럴 때는 주소를 선택해 길게 눌러 복사하게 한다.
       const sel = () => {
         try { const box = b.closest('.urlbox'); const code = box ? box.querySelector('code') : null; if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } } catch (e) { }
@@ -2172,7 +2209,7 @@
         return `${L.mm} ${L.dd}(${L.wd}) ${l.period}교시 ${s} — ${l.title}\n${sessUrl(l.id)}`;
       }));
       const txt = lines.join('\n');
-      const done = () => { b.textContent = '복사됨 ✓ (' + ALL_LEC.length + '개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
+      const done = () => { b.textContent = '복사됨 (' + ALL_LEC.length + '개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => { });
       return;
     }
@@ -2184,7 +2221,7 @@
         try { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { }
         copy.textContent = '원문을 길게 눌러 복사'; setTimeout(() => copy.textContent = '전문 복사', 1800);
       };
-      if (el && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(() => { copy.textContent = '복사됨 ✓'; setTimeout(() => copy.textContent = '전문 복사', 1500); }).catch(sel);
+      if (el && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(() => { copy.textContent = '복사됨'; setTimeout(() => copy.textContent = '전문 복사', 1500); }).catch(sel);
       else sel();
       return;
     }
@@ -2266,7 +2303,7 @@
     ARTICLES.forEach(a => { const hay = (a.t + ' ' + (a.k || []).join(' ') + ' ' + a.s + ' ' + (a.d)).toLowerCase(); if (hay.includes(q.toLowerCase())) hits.push({ t: a.t, s: a.s + ' · ' + a.d, go: 'art', v: a.key }); });
     ORDER.forEach(s => ((PRO_SUB[s] || {}).cards || []).forEach(c => { if ((c.q + c.a + c.unit).toLowerCase().includes(q.toLowerCase())) hits.push({ t: c.q, s: s + ' · 카드', go: 'card', v: s + '|' + c.id }); }));
     ALL_LEC.forEach(l => { if ((l.title + l.body).toLowerCase().includes(q.toLowerCase())) hits.push({ t: l.title, s: l.subject + ' · 강의 원문', go: 'lec', v: l.id, sn: snipQ(l.body, q) }); });
-    host.innerHTML = (hits.length ? `<div class="small muted" role="status" style="margin:0 0 8px">${hits.length > 40 ? '40+' : hits.length}건</div>` : '') + (hits.length ? hits.slice(0, 40).map(h => `<button class="post" data-search-go="${h.go}" data-search-v="${esc(h.v)}"><span class="pi">⌕</span><span class="pt">${markQ(h.t.slice(0, 90), q)}${h.sn ? `<small class="v65-snip">${markQ(h.sn, q)}</small>` : ''}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>');
+    host.innerHTML = hits.length ? hits.slice(0, 40).map(h => `<button class="post" data-search-go="${h.go}" data-search-v="${esc(h.v)}"><span class="pi">${ic('search')}</span><span class="pt">${markQ(h.t.slice(0, 90), q)}${h.sn ? `<small class="v67-snip">${markQ(h.sn, q)}</small>` : ''}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>';
   }
 
   document.addEventListener('click', (e) => {
@@ -2302,14 +2339,24 @@
 
   /* ---------------------------------- boot ---------------------------------- */
   /* V60_INSERT */
-  /* V65_INSERT */
+  /* V67_INSERT */
   const SKIN_BOTH = new Set(['studio', 'folio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
   if (!SKIN_BOTH.has(state.skin)) state.theme = (SKINS[state.skin] && SKINS[state.skin].def) || 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
+  try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
   try { applyPref(); } catch (e) { }
   document.addEventListener('DOMContentLoaded', () => {
     // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
     route();
   });
+  // deed.page 무료 배지(우하단 고정)가 있으면 하단 탭·시트 버튼을 비켜 준다.
+  // 로컬 단일본처럼 배지가 없는 환경에서는 여백을 늘리지 않는다.
+  (function badgeWatch() {
+    let n = 0;
+    const t = setInterval(() => {
+      if (document.querySelector('[data-deed-badge]')) { document.body.classList.add('has-deed-badge'); clearInterval(t); }
+      else if (++n > 20) clearInterval(t);
+    }, 100);
+  })();
 })();

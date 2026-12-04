@@ -1,5 +1,5 @@
 {
- "at": "2026-12-04 01:04 KST",
+ "at": "2026-12-05 00:37 KST",
  "target": "artifacts/exam2-full-1019-1201-app.html",
  "consoleErrors": 0,
  "pageErrors": 0,
@@ -7,13 +7,15 @@
  "overflow1280": 0,
  "views": {
   "mobile": {
-   "home_overflow": 0,
-   "home_title": "2차고사 스튜디오 v7 · 실전 모의고사 80문항 · 태인고 2-2",
-   "course_overflow": 0,
-   "course_has_chapters": 2,
-   "player_open": 1,
-   "player_title": "11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·H-R도",
-   "player_overflow": 0,
+   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+   "d3_plan_labels": [
+    "D-2 · 12/05 (토)",
+    "D-1 · 12/06 (일)"
+   ],
+   "hub_cards": 30,
+   "mock_all_omr": 160,
+   "apps_count": 101,
+   "cm_count": "180",
    "tabs": [
     "핵심 요약",
     "AI 해설",
@@ -24,43 +26,39 @@
     "원본 링크",
     "웹 링크"
    ],
-   "raw_len": 28359,
-   "src_links": 2,
-   "cal_overflow": 0,
-   "cal_weeks": 7,
-   "cal_cells": 69,
-   "cal_empty": 157,
-   "cal_stats": "\n          74 기록된 칸69 강의51 원본 링크7 주\n        ",
-   "cal_player_open": 1,
-   "archive_overflow": 0,
-   "feed_days": 30,
-   "article_open": 1,
-   "quiz_cards": 10,
-   "quiz_why_visible": 1,
-   "dark_overflow": 0,
-   "mock_overflow": 0,
-   "mock_cards": 7,
-   "mock_omr": 20,
-   "mock_opts": 5,
-   "mock_answer": "1/20",
-   "mock_result": "4/ 2020점",
-   "mock_result_overflow": 0,
-   "cheat_overflow": 0,
-   "cheat_cards": 6,
-   "cheat_tabs": 7,
-   "cheat_clock": "⏱ 09:59",
-   "cheat_switched": "미적분Ⅰ",
-   "console_errors": [],
-   "page_errors": []
+   "skin_buttons": [
+    "studio",
+    "folio",
+    "hix",
+    "sepia",
+    "crisp",
+    "midnight"
+   ],
+   "date_modes": {
+    "12-06": {
+     "label": "D-1첫 시험까지",
+     "days": 1
+    },
+    "12-07": {
+     "label": "D-DAY시험 기간",
+     "days": 1
+    },
+    "12-10": {
+     "label": "D+1시험 종료",
+     "days": 0
+    }
+   }
   },
   "desktop": {
-   "home_overflow": 0,
-   "home_title": "2차고사 스튜디오 v7 · 실전 모의고사 80문항 · 태인고 2-2",
-   "course_overflow": 0,
-   "course_has_chapters": 2,
-   "player_open": 1,
-   "player_title": "11/16 1교시 물리 + 옆반 지구과학 — 특수상대성·H-R도",
-   "player_overflow": 0,
+   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+   "d3_plan_labels": [
+    "D-2 · 12/05 (토)",
+    "D-1 · 12/06 (일)"
+   ],
+   "hub_cards": 30,
+   "mock_all_omr": 160,
+   "apps_count": 101,
+   "cm_count": "180",
    "tabs": [
     "핵심 요약",
     "AI 해설",
@@ -71,47 +69,37 @@
     "원본 링크",
     "웹 링크"
    ],
-   "raw_len": 28359,
-   "src_links": 2,
-   "cal_overflow": 0,
-   "cal_weeks": 7,
-   "cal_cells": 69,
-   "cal_empty": 157,
-   "cal_stats": "\n          74 기록된 칸69 강의51 원본 링크7 주\n        ",
-   "cal_player_open": 1,
-   "archive_overflow": 0,
-   "feed_days": 30,
-   "article_open": 1,
-   "quiz_cards": 10,
-   "quiz_why_visible": 1,
-   "dark_overflow": 0,
-   "mock_overflow": 0,
-   "mock_cards": 7,
-   "mock_omr": 20,
-   "mock_opts": 5,
-   "mock_answer": "1/20",
-   "mock_result": "4/ 2020점",
-   "mock_result_overflow": 0,
-   "cheat_overflow": 0,
-   "cheat_cards": 6,
-   "cheat_tabs": 7,
-   "cheat_clock": "⏱ 09:59",
-   "cheat_switched": "미적분Ⅰ",
-   "console_errors": [],
-   "page_errors": []
+   "skin_buttons": [
+    "studio",
+    "folio",
+    "hix",
+    "sepia",
+    "crisp",
+    "midnight"
+   ],
+   "date_modes": {
+    "12-06": {
+     "label": "D-1첫 시험까지",
+     "days": 1
+    },
+    "12-07": {
+     "label": "D-DAY시험 기간",
+     "days": 1
+    },
+    "12-10": {
+     "label": "D+1시험 종료",
+     "days": 0
+    }
+   }
   }
  },
  "shots": {
-  "mobile": "downloads/exam2_1019_1201_v6_mobile.png",
-  "desktop": "downloads/exam2_1019_1201_v6_desktop.png"
- },
- "v7shots": {
-  "mobile": "downloads/exam2_v7_mobile.png",
-  "desktop": "downloads/exam2_v7_desktop.png"
+  "home": "downloads/공부앱_오류데이터수정_홈.png",
+  "detail": "downloads/공부앱_기능검증_상세.png"
  },
  "v7": {
-  "mockQ": 20,
-  "cheatCards": 6,
+  "mockQ": 160,
+  "cheatCards": null,
   "consoleErrors": 0
  },
  "pass": true

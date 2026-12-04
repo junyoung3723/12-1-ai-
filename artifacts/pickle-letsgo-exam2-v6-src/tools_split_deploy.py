@@ -54,7 +54,7 @@ def main():
     tags = ''.join('<script src="%s?v=%s"></script>\n' % (n, VER) for n in names)
     html = head + tags + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
-    # v65: 오프라인 저장용 서비스 워커(같은 사이트 파일만 캐시). 캐시 이름에 배포 버전을 넣어 새 배포 때 옛 캐시를 비운다.
+    # v67: 오프라인 저장용 서비스 워커(같은 사이트 파일만 캐시). 캐시 이름에 배포 버전을 넣어 새 배포 때 옛 캐시를 비운다.
     sw = os.path.join(ROOT, 'src', 'sw.js')
     if os.path.exists(sw):
         open(os.path.join(OUT, 'sw.js'), 'w', encoding='utf-8').write(open(sw, encoding='utf-8').read().replace('__VER__', VER))
