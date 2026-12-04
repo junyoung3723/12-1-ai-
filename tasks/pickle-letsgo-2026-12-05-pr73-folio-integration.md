@@ -36,8 +36,24 @@
 | 클릭 회귀 | 과목 카드→강의실(22강)→플레이어→닫기, 읽음 표시(`v6.read` 1), 데스크톱·390 모두 PASS (`tools_click_verify.py`) |
 | 기록 | `verify-pr73-folio-1205.json` |
 
-## 4. 산출물
+## 4. 머지·배포
+
+- 통합 PR **#78** → `main` **`1e6d6fe`** (2026-12-05 01:30 KST)
+- 원 PR **#73**은 검수 코멘트 후 superseded로 닫음(브랜치 유지), 이슈 **#25**에 2단계 보고 코멘트
+- `SPLIT_VER=20261205v70 python3 tools_split_deploy.py` → `publish.sh deploy/exam2_full/site --slug exam2-1019-1201`
+- 라이브 **v70**: 6 files · **7,107,571 bytes** · `https://v70--exam2-1019-1201.deed.page/` 200 · manifest 버전 70
+- 분할: index 382,002 · d1 1,242,992 · d2 1,275,723 · d3 1,224,809 · d4 2,933,665 · d5 48,380
+- 라이브 재검증(`tools_verify_pr73_folio.py https://exam2-1019-1201.deed.page/`): 기본 `rgb(13,15,18)`, FOLIO `#0A0A0C`, 아이보리 `#F6F2EA`, 102조합 콘솔 0·예외 0·넘침 0, 클릭 회귀 PASS
+- 단일본 md5 `580f2e094ebf6d1c97d803f8ff5d59da` (7,107,352 bytes) — 빌드와 동일
+
+## 5. 남은 일
+
+- FOLIO 3D 프리즘 히어로: v66에서 홈 히어로가 `.brief`로 축소되어 프리즘 판이 들어갈 자리가 없다. 살리려면 홈 히어로 레이아웃을 다시 잡는 별도 작업이 필요(현재는 지표 줄·진행바·SEC 번호까지 적용).
+- `artifacts/exam2-sessions/` 색인 표기는 12/04 이후 데이터와 어긋나 있음(97회차) — 이번 작업 범위 밖.
+
+## 6. 산출물
 
 - 라이브: `https://exam2-1019-1201.deed.page/` (v70)
 - 단일본: `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html`
 - 스크린샷: `downloads/공부앱_pr73_folio_확인.png` (기본 딥 차콜 / FOLIO 다크 오닉스 / FOLIO 라이트 아이보리)
+- 페이지별 확인 컷: `downloads/_pr73/`
