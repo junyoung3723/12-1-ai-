@@ -5,16 +5,19 @@
      이 블록은 v6.js 의 IIFE 안에 그대로 삽입된다(함수 선언은 위쪽에서도 보인다).
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* ---------- 시험 일정 (base.json exam·selection 검증값: 12/07~12/09, 응시 6과목) ---------- */
-  // 응시 6과목: 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ
-  // 비응시(옆반 기록만 수록): 법과사회 · 지구과학 — 시간표에 시험 과목으로 넣지 않는다.
-  const EXAM_DAYS = [
-    { d: '2026-12-07', wd: '월', lab: '12/07 (월)', note: '1일차', slots: [{ p: 1, subjs: ['독서와작문'] }, { p: 2, subjs: ['물리학Ⅰ'] }] },
-    { d: '2026-12-08', wd: '화', lab: '12/08 (화)', note: '2일차', slots: [{ p: 2, subjs: ['정치'] }, { p: 3, subjs: ['영어Ⅱ'] }] },
-    { d: '2026-12-09', wd: '수', lab: '12/09 (수)', note: '3일차', slots: [{ p: 1, subjs: ['생명과학'] }, { p: 2, subjs: ['미적분Ⅰ'] }] },
-  ];
-  const EXAM_SUBJECTS = EXAM_DAYS.reduce((a, x) => a.concat(x.slots.reduce((b, s) => b.concat(s.subjs), [])), []);
-  const NON_EXAM = ['법과사회'];   // 앱에는 학습 자료로 있지만 이번 시험 응시 과목은 아님
+  /* ---------- 학교 공식 시험 시간표·범위 ---------- */
+  const EXAM_DAYS = EXAM_SCOPE.days.map(day => ({
+    d: day.date,
+    wd: day.weekday,
+    lab: day.label,
+    note: day.dayNote,
+    slots: day.slots.map(slot => ({ p: slot.period, time: slot.time, subjs: [slot.label] })),
+  }));
+  // 기존 집중플랜·치트시트는 앱에 이미 있는 6과목 학습자료를 기준으로 유지한다.
+  const APP_STUDY_SUBJECTS = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
+  const OFFICIAL_SCOPE_SUBJECTS = Array.from(new Set(
+    EXAM_SCOPE.days.flatMap(day => day.slots.flatMap(slot => slot.subjects.map(subject => subject.name)))
+  ));
   const DAY0 = (dt) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
   const parseD = (s) => new Date(s + 'T00:00:00');
   function examInfo() {
@@ -300,7 +303,7 @@
           </div></div>
         </div>
         <div class="note" style="margin-top:16px">
-          <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 이 화면의 시험 날짜·교시·과목은 저장소에서 확인된 값(12/07~12/09)만 썼습니다. 입실 시각·준비물처럼 확인되지 않은 값은 ‘미확인’으로 두었으니 학교 공지·담임 안내를 우선하세요.
+          <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 시험 날짜·교시·시간·범위는 학교 공지를 기준으로 정리했습니다. 슬래시 표기는 원문 그대로이며, 선택·병행 여부는 공지에 별도 설명이 없습니다. <a href="#/scope">공식 범위와 출처 보기</a> · 입실·준비물은 학교 공지·담임 안내를 우선하세요.
         </div>
       </section>
     </main>${footer()}`;
@@ -308,16 +311,16 @@
 
   function examTableHTML(I) {
     return `<div class="tt">
-      <div class="tt-hd"><b>2차고사 시간표</b><span class="chip">12/07 ~ 12/09 · 응시 6과목</span></div>
+      <div class="tt-hd"><b>2차고사 시간표</b><span class="chip">12/07 ~ 12/09 · ${EXAM_DAYS.reduce((n, day) => n + day.slots.length, 0)}개 슬롯 · ${OFFICIAL_SCOPE_SUBJECTS.length}개 범위 과목</span></div>
       ${EXAM_DAYS.map(day => {
       const isToday = I.todayIdx >= 0 && EXAM_DAYS[I.todayIdx] === day;
       return `<div class="tt-day">
           <div class="tt-d"><b>${esc(day.lab)}</b><span>${esc(day.note)}</span>${isToday ? '<span class="today">오늘</span>' : ''}</div>
           ${day.slots.map(sl => `<div class="tt-row"><span class="p">${sl.p}교시</span>
-            <span class="tt-sub">${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}</span></div>`).join('')}
+            <span class="tt-sub">${sl.subjs.map(sj => `<a href="#/scope" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}<small class="scope-time">${esc(sl.time)}</small></span></div>`).join('')}
         </div>`;
     }).join('')}
-      <div class="small muted">교시 순서는 저장소 데이터(base.json exam) 기준입니다. 시험 시작·종료 시각은 학교 공지 확인(미확인). 법과사회·지구과학은 옆반 기록만 있어 <b>응시 과목에서 제외</b>했습니다(법과사회 자료는 참고용).</div>
+      <div class="small muted">교시·시간은 학교 공식 시간표, 범위는 공식 시험범위 PDF 기준입니다. 슬래시 표기는 원문 그대로이며 선택·병행 여부는 공지에 별도 설명이 없습니다. <a href="#/scope">날짜별 범위와 공식 출처 보기</a>.</div>
     </div>`;
   }
   function toolD3Plan() {
