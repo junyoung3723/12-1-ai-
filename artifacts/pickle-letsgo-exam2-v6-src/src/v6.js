@@ -2317,4 +2317,13 @@
     // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
     route();
   });
+  // deed.page 무료 배지(우하단 고정)가 있으면 하단 탭·시트 버튼을 비켜 준다.
+  // 로컬 단일본처럼 배지가 없는 환경에서는 여백을 늘리지 않는다.
+  (function badgeWatch() {
+    let n = 0;
+    const t = setInterval(() => {
+      if (document.querySelector('[data-deed-badge]')) { document.body.classList.add('has-deed-badge'); clearInterval(t); }
+      else if (++n > 20) clearInterval(t);
+    }, 100);
+  })();
 })();

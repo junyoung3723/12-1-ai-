@@ -158,10 +158,12 @@ b, strong, .btn, .badge, .chip, .nav a, .tab, .brand-name, .subj-name, .dnum,
   .brand-kicker{display:none}
   .nav{display:none}
   .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:0;justify-content:space-around;
-    padding:6px 8px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+    padding:6px 8px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+  .has-deed-badge .tabbar{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   .tabbar a{flex:1;text-align:center;color:var(--ink3);padding:10px 4px;border-radius:8px;min-height:44px}
   .tabbar a.on{color:var(--acc);background:var(--acc-soft);font-weight:600}
-  body{padding-bottom:104px}
+  body{padding-bottom:72px}
+  body.has-deed-badge{padding-bottom:104px}
   .hdr-in{height:56px}
 }
 
@@ -327,7 +329,8 @@ b, strong, .btn, .badge, .chip, .nav a, .tab, .brand-name, .subj-name, .dnum,
   .sheet-in{border-radius:0;max-height:100vh;height:100%}
   .sheet-hd{padding:16px}
   .sheet-bd{padding:16px}
-  .sheet-ft{padding:10px 16px calc(40px + env(safe-area-inset-bottom))}
+  .sheet-ft{padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+  .has-deed-badge .sheet-ft{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
   .sheet-hd .grab{display:block}
 }
 .tabs{display:flex;flex-wrap:nowrap;gap:4px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;background:var(--paper);z-index:3;flex:none;scrollbar-width:none}
