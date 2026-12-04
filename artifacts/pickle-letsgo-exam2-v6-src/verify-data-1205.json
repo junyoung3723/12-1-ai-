@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-05 00:37 KST",
+ "summary": {
+  "transcripts": 101,
+  "apps97": 101,
+  "ai_notes": 101,
+  "comments": 180,
+  "origins": 101,
+  "courses_placed": 101,
+  "mock": 160,
+  "cheat_subjects": 7
+ },
+ "issues": {
+  "period-mismatch": 3
+ },
+ "blocking": {},
+ "pass": true
+}
