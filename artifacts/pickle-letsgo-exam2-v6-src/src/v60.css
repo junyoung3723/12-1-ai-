@@ -584,6 +584,47 @@ html[data-read-pref="cols"] .readable{column-count:var(--read-cols,1);column-gap
 .cal-ev{background:var(--acc-soft)!important;border-color:var(--acc)!important;color:var(--ink)!important}
 .cal-hint{color:var(--ink3)}
 
+/* ─────────── 날짜별 공식 시험범위 ─────────── */
+.scope-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.scope-time{display:block;margin-left:auto;color:var(--ink3);font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scope-notice{margin:16px 0;padding:16px;border:1px solid color-mix(in srgb,var(--warn) 48%,var(--line));border-radius:12px;background:var(--surface)}
+.scope-notice b{display:block;color:var(--warn);font-size:12px;margin-bottom:4px}
+.scope-notice p{color:var(--ink2);font-size:13px;line-height:1.7}
+.scope-days{display:grid;gap:16px;padding:8px 0 24px}
+.scope-day{min-width:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.scope-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line)}
+.scope-day-head h2{margin-top:4px;font-size:20px}
+.scope-day-head .tag{flex:none;color:var(--ink3);font-size:12px}
+.scope-slots{display:grid;gap:12px;padding:16px}
+.scope-slot{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--paper2);overflow:hidden}
+.scope-slot-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.scope-slot-head h3{display:flex;align-items:baseline;gap:12px;font-size:15px}
+.scope-slot-head h3 span{color:var(--ink3);font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+.scope-slot-label{color:var(--acc);font-size:13px;text-align:right}
+.scope-subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:12px}
+.scope-subject{min-width:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.scope-subject h4{font-size:14px;color:var(--ink);margin-bottom:6px}
+.scope-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:700;vertical-align:1px;border:1px solid var(--line)}
+.scope-badge.on{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--acc-soft)}
+.scope-badge.ref{color:var(--ink3);border-color:var(--line);background:var(--paper2)}
+.scope-subject.is-ref{background:var(--paper2);border-style:dashed}
+.scope-subject.is-ref h4{color:var(--ink2)}
+.scope-refnote{color:var(--ink3);font-style:normal}
+.scope-subject p{color:var(--ink2);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.scope-subject small{display:block;color:var(--ink3);font-size:12px;margin-top:6px}
+.scope-disclaimer{padding:0 0 24px;line-height:1.7}
+.scope-disclaimer a{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.exam-strip .slot .scope-time{flex:none}
+@media(max-width:640px){
+  .scope-links .btn{flex:1 1 100%;justify-content:flex-start;white-space:normal;text-align:left}
+  .scope-day-head{align-items:flex-start}
+  .scope-slot-head{align-items:flex-start;flex-direction:column}
+  .scope-slot-head h3{width:100%;justify-content:space-between}
+  .scope-slot-label{text-align:left}
+  .scope-subjects{grid-template-columns:1fr}
+  .scope-slots{padding:12px}
+}
+
 /* ─────────── 앱 프레임 · 푸터 ─────────── */
 .app-frame{border-radius:12px}
 .app-bar{background:var(--surface);border-bottom:1px solid var(--line);color:var(--ink3)}
