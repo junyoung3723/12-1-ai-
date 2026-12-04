@@ -51,10 +51,13 @@
 - `tools_click_verify.py`(로컬) — 홈·과목·강의·플레이어·탭·읽음 표시 전 항목 PASS, 콘솔 0·넘침 0
 - 스크린샷: `downloads/공부앱_bio1008_확인.png`
 
-## 6. 배포
+## 6. 배포 (2026-12-05)
 
-- `SPLIT_VER=…` → `tools_split_deploy.py` → `tar -czf site_v69.tar.gz -C site .` → `POST /v1/sites?slug=exam2-1019-1201`
-- 결과는 `deploy/exam2_full/NOTES_v69.md`에 기록.
+- PR #75 → main `b14b2e1` 머지.
+- `SPLIT_VER=20261205v69 python3 tools_split_deploy.py` → `tar -czf site_v69.tar.gz -C site .` → `POST /v1/sites?slug=exam2-1019-1201` → **HTTP 200, v69, 6 files, 7,028,183 bytes**.
+- 라이브 `tools_verify_bio1008_1205.py https://exam2-1019-1201.deed.page/` — 390·1280 모두 PASS(콘솔 0·예외 0·넘침 0, 코멘트 9건, 전사본 `화9`).
+- 단일본 `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` md5 `818ffac8…` 빌드와 동일.
+- 상세: `deploy/exam2_full/NOTES_v69.md`.
 
 ## 7. 참고
 
