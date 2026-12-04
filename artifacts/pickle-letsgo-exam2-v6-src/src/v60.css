@@ -294,9 +294,9 @@ html[data-skin="sepia"] .sec{padding:48px 0}
   position:sticky;top:76px;border:1px solid var(--line);border-radius:16px;background:var(--surface);
   padding:12px;display:flex;flex-direction:column;gap:9px;
 }
-@media(max-width:900px){.omr-side{position:static;order:-1}.omr-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))!important;max-height:150px;overflow:auto}}
+@media(max-width:900px){.omr-side{position:static;order:-1}.omr-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;max-height:none;overflow:visible}}
 .omr-side h4{margin:0;font-size:11.5px;letter-spacing:.04em;color:var(--ink3);font-weight:800}
-.omr-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.omr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;align-items:stretch}
 html[data-skin="hix"] .nav a{padding:7px 10px}
 html[data-skin="hix"] .brand{flex:none;min-width:190px}
 html[data-skin="hix"] .brand-name{overflow:visible;text-overflow:clip}
@@ -310,11 +310,13 @@ html[data-skin="hix"] .nav a{flex:none}
 }
 .omr-b{
   aspect-ratio:1/1;border:1px solid var(--line2);border-radius:8px;background:rgba(255,255,255,.02);
-  font-size:11.5px;font-weight:800;color:var(--ink3);display:grid;place-items:center;font-variant-numeric:tabular-nums;
+  min-width:44px;min-height:44px;font-size:11.5px;font-weight:800;color:var(--ink3);display:grid;place-items:center;font-variant-numeric:tabular-nums;
 }
 .omr-b.on{background:rgba(139,92,246,.22);border-color:rgba(139,92,246,.65);color:#fff}
 .omr-b.flag{box-shadow:inset 0 0 0 2px rgba(251,191,36,.85)}
 .omr-b.cur{outline:2px solid #22d3ee;outline-offset:1px}
+.omr-side :focus-visible,.mock-q :focus-visible{outline:3px solid #22d3ee;outline-offset:3px;box-shadow:0 0 0 2px #07090e}
+.mock-q button{min-height:44px}
 .omr-b.ok{background:rgba(45,212,191,.2);border-color:rgba(45,212,191,.6);color:#9ff5e6}
 .omr-b.no{background:rgba(251,113,133,.18);border-color:rgba(251,113,133,.6);color:#ffc9d2}
 .omr-legend{display:flex;flex-wrap:wrap;gap:5px;font-size:10.5px;color:var(--ink4);border-top:1px solid var(--line);padding-top:8px}
