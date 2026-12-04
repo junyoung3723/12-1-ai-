@@ -404,7 +404,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너. 진도와 북마크는 이 브라우저에 저장됩니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀵즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
+          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -415,7 +415,7 @@
     const ch = CHAPTER_OF[l.id] || {};
     const st = lecStatus(l);
     const L = dLabel(l.date);
-    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '16px'}">
+    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '12px'}">
       <span class="play">${inChapter && idx != null ? pad(idx + 1) : ic('play')}</span>
       <span class="lt"><b>${esc(l.title)}</b><span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span></span>
       <span class="tags">
@@ -669,7 +669,7 @@
       </section>
       <section class="sec" style="padding-top:12px">
         <div class="posts" style="gap:12px">
-          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px 18px;border-radius:14px">
+          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px;border-radius:12px">
             <span class="pi">${a.p || '·'}</span>
             <span class="pt" style="white-space:normal"><b style="display:block;font-size:14.5px">${esc(a.t)}</b>
               <span class="small muted">${esc(a.s)} · ${esc(a.kind === 'transcript' ? a.src : (a.src || ''))}</span></span>
@@ -930,7 +930,7 @@
     return `<div class="qcard" data-q="${q.id}">
       <div class="qtag"><span class="badge">${i + 1}</span><span class="chip">단답</span></div>
       <div class="qq">${esc(q.q)}</div>
-      <div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1;padding:12px 12px" data-short="${q.id}" placeholder="답을 입력">
+      <div style="display:flex;gap:8px;margin-top:12px"><input class="srch" style="flex:1;padding:12px" data-short="${q.id}" placeholder="답을 입력">
       <button class="btn btn-sm" data-short-check="${q.id}">확인</button></div>
       <div class="why" hidden>${esc(Array.isArray(q.a) ? q.a.join(' / ') : (q.a || q.why || ''))}</div></div>`;
   }
@@ -1021,7 +1021,7 @@
       </div><button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">
         <div class="cm-d-clean">${esc(c.clean)}</div>
-        <div class="pl-card" style="margin-top:16px"><h4>왜 중요한가</h4><p style="margin:0;font-size:13.5px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
+        <div class="pl-card" style="margin-top:16px"><h4>왜 중요한가</h4><p style="margin:0;font-size:15px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
         <details class="cm-raw"><summary>수업 전사 원문 보기</summary><blockquote>「${esc(c.quote)}」</blockquote></details>
         <div class="row" style="margin-top:16px">
           ${l ? `<button class="btn btn-pri btn-sm" data-lect="${esc(c.lec)}">이 수업 열기 →</button>` : ''}

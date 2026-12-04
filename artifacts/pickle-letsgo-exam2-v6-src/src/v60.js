@@ -126,7 +126,7 @@
     { g: '읽기', i: 'layers', t: '내장 학습앱 ' + SAPPS.length + '개', d: '수업 1개 = 앱 1개(카드·빈칸·대조·재조립)', go: '#/apps' },
     { g: '읽기', i: 'quote', t: '선생님 코멘트 ' + CM.comments.length + '건', d: '시험 신호만 골라 정제문·원문으로', go: '#/comments' },
     { g: '읽기', i: 'target', t: '출제 유추 랭킹', d: '코멘트·해설을 종합한 예상 포인트 확률순', tool: 'forecast' },
-    { g: '읽기', i: 'archive', t: '날짜 블록 아카이브', d: '수업이 있던 날을 블로그처럼', go: '#/archive' },
+    { g: '읽기', i: 'archive', t: '날짜 블록 아카이브', d: '수업이 있던 날을 날짜별로', go: '#/archive' },
     { g: '읽기', i: 'search', t: '통합 검색', d: '기록·카드·강의·코멘트를 한 번에', tool: 'search' },
     { g: '읽기', i: 'progress', t: '회독 카운터', d: '강의별 읽은 횟수를 세어 과목별 회독', tool: 'rounds' },
     { g: '읽기', i: 'star', t: '북마크', d: '다시 볼 강의를 모아 두기', tool: 'progress' },
