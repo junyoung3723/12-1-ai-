@@ -210,7 +210,7 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈', '홈'], ['#/d3', 'D-3', 'D-3'], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
+      ['#/', '홈', '홈'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
       ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
@@ -238,8 +238,8 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · 2026-12-04 (v64)<br>
-      응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v65 · 2026-12-05)<br>
+      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -257,10 +257,10 @@
         <div class="hero-in">
           <div>
             <span class="eyebrow">2026 2학기 · 2차고사</span>
-            <h1>${ORDER.length}과목, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
+            <h1>${EXAM_SUBJECTS.length}과목 시험, ${total}개의 수업을<br><em>한 곳에서</em> 읽고 듣습니다.</h1>
             <p class="lead">메가스터디처럼 강의를 골라 클릭하고, 블로그처럼 날짜별로 읽습니다. 모든 강의에는 핵심 요약·출제 포인트·학습앱·퀴즈·전사본 원문이 붙어 있고, 퍼플렉시티와 베이즈 AI의 원본 링크로 바로 건너갈 수 있습니다.</p>
             <div class="hero-cta">
-              <a class="btn btn-pri" href="#/d3">D-3 집중 모드 →</a>
+              <a class="btn btn-pri" href="#/d3">${esc(examInfo().label)} 집중 모드 →</a>
               <a class="btn" href="#/mock">실전 모의고사 ${MOCK_ALL.length}문항</a>
               <a class="btn" href="#/hub">기능 30가지</a>
               <a class="btn" href="#/cheat">10분 치트시트</a>
@@ -279,11 +279,11 @@
               <div class="dclock">
                 <span>강의 <b>${readN}/${total}</b></span>
                 <span>실전 <b>${MOCK_ALL.length}</b>문항</span>
-                <span>플랜 <b>${D3_PLAN.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0)}/${D3_PLAN.reduce((n, d) => n + d.tasks.length, 0)}</b></span>
+                <span>플랜 <b>${planCounts().done}/${planCounts().all}</b></span>
               </div>
               <div class="dbar"><i style="width:${pct(readN, total)}%"></i></div>
               <div class="small">원본 링크 ${linked}/${total} · 회독 ${roundTotal()}회 · 형광펜 ${hlCount()}개</div>
-              <a class="btn btn-pri btn-sm" href="#/d3">D-3 집중 모드 열기 →</a>
+              <a class="btn btn-pri btn-sm" href="#/d3">${esc(examInfo().label)} 집중 모드 열기 →</a>
             </div>
             <div class="side-card">
               <div class="small muted">원본 연동 현황</div>
@@ -297,7 +297,7 @@
       </section>
 
       <section class="sec" style="border-top:0;padding-top:26px">
-        <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘D-3 모드’에는 당일 규정 리마인더가 있습니다.</p></div>
+        <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시(응시 6과목). 교시를 누르면 그 과목 강의실로 가고, ‘${esc(examInfo().label)} 모드’에는 당일 규정 리마인더가 있습니다.</p></div>
           <a class="btn btn-sm" href="#/d3">당일 규정 보기</a></div>
         <div class="grid g-3">
           ${EXAM_DAYS.map(day => `<div class="d3day">
@@ -309,17 +309,17 @@
 
       <section class="sec" style="border-top:0;padding-top:8px">
         <div class="sec-hd">
-          <div><h2>D-3 3일 집중 플랜</h2><p>오늘 12/04부터 시험 전날까지. 첫 시험 과목부터 순서대로 놓았습니다.</p></div>
-          <a class="btn btn-sm" href="#/d3">D-3 모드 열기</a>
+          <div><h2>${esc(planTitle())}</h2><p>오늘 ${esc(examInfo().label)} — ${examInfo().phase === 'before' ? '토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)을 몰아 봅니다.' : '당일 과목의 10분 요약만 봅니다.'}</p></div>
+          <a class="btn btn-sm" href="#/d3">${esc(examInfo().label)} 모드 열기</a>
         </div>
         <div class="d3cols">
-          ${D3_PLAN.map(d => {
+          ${planDays().map(d => {
       const dn = d.tasks.filter(t => planOn(d.key + '|' + t.s)).length;
-      return `<div class="d3day">
+      return `<div class="d3day ${d.d.getTime() === examInfo().today.getTime() ? 'now' : ''}">
               <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
               <div class="small muted">${dn}/${d.tasks.length} 완료</div>
               ${d.tasks.slice(0, 3).map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${t.min}분</em></span></label>`; }).join('')}
-              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — D-3 모드에서 전체 보기</div>` : ''}
+              ${d.tasks.length > 3 ? `<div class="small muted">+ ${d.tasks.length - 3}개 더 — ${esc(examInfo().label)} 모드에서 전체 보기</div>` : ''}
             </div>`;
     }).join('')}
         </div>
@@ -379,7 +379,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너까지, 새 디자인으로 다시 만들었습니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', '☑', 'D-3 3일 플랜', '12/04~12/06 체크'], ['rounds', '◔', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'O/X', 'OX 퀵즈', '함정 문장 20문항'], ['cheat', '▤', '10분 치트시트', '시험 직전 ' + ORDER.length + '과목']]
+          ${[['timer', '⏱', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', '▤', '플래시카드', '과목별 카드 뒤집기'], ['quiz', '◉', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', '☑', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', '◔', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'O/X', 'OX 퀵즈', '함정 문장 20문항'], ['cheat', '▤', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -925,7 +925,7 @@
     mask: ['◐', '암기 가림막', '답을 가리고 떠올리기'],
     wrong: ['✗', '오답 노트', '틀린 문항만 다시'],
     focus: ['◎', '출제 포인트', '과목별 핵심만'],
-    plan3: ['☑', 'D-3 3일 플랜', '12/04~12/06 체크리스트'],
+    plan3: ['☑', '집중 플랜 체크', '오늘부터 시험 전날까지 체크리스트'],
     rounds: ['◔', '회독 카운터', '강의별 회독 횟수'],
     ox: ['O/X', 'OX 퀴즈', '함정 문장 20문항'],
     kw: ['✓', '서술형 키워드 체크', '내 답의 키워드 점검'],
@@ -1156,7 +1156,7 @@
       <section class="course-head"><span class="eyebrow">학습 도구</span><h1 class="course-title">필요한 것만 골라 쓰는 도구함</h1>
         <p class="lead muted" style="margin-top:10px;font-size:14px">모두 새 디자인으로 다시 만들었습니다. 진도와 북마크는 이 브라우저에 저장됩니다.</p></section>
       <section class="sec" style="padding-top:14px"><div class="grid g-3">
-        ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
+        ${Object.entries(TOOLS).filter(([k]) => k !== 'focus').map(([k, [i, t, s]]) => k === 'plan3' ? `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${esc(planTitle())}</b><span>${esc(planDays().map(p => p.lab.split(' · ')[0]).join('·'))} 체크</span></button>` : `<button class="tool" data-tool="${k}"><span class="ti">${i}</span><b>${t}</b><span>${s}</span></button>`).join('')}
       </div></section>
       <section class="sec"><div class="grid g-2">
         <a class="tool" href="#/apps" style="text-decoration:none"><span class="ti">▣</span><b>회차별 내장 학습앱 ${SAPPS.length}개</b><span>수업 1개 = 앱 1개 · 카드·빈칸·대조·재조립</span></a>
@@ -1166,7 +1166,7 @@
   }
 
   function toolSheet(k, opt) {
-    const title = TOOLS[k] ? TOOLS[k][1] : '';
+    const title = k === 'plan3' ? planTitle() : (TOOLS[k] ? TOOLS[k][1] : '');
     let body = '';
     if (k === 'timer') body = toolTimer();
     else if (k === 'flash') body = toolFlash(opt && opt.subj);
@@ -1393,7 +1393,7 @@
           <div><b>${ALL_LEC.length}</b><span>강의(전사본)</span></div>
           <div><b>${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}</b><span>전사 원문 글자</span></div>
           <div><b>${sessStats.ok + sessStats.part}</b><span>원본 링크 연결</span></div>
-          <div><b>${RAW.apps.length}</b><span>내장 학습앱</span></div>
+          <div><b>${SAPPS.length}</b><span>내장 학습앱</span></div>
         </div>
         <div class="grid g-2" style="margin-top:16px">
           <div class="pl-card"><h4>원본 연동</h4><div class="focus-list">
@@ -1420,8 +1420,14 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v65 · 2026-12-05 (D-2 전환 · 데이터 정정)</h4><div class="focus-list">
+          <div class="fi"><b>${esc(examInfo().label)} 자동 계산</b> — 하드코딩된 D-3을 없애고 12/07 첫 시험 기준으로 오늘 날짜에 따라 <b>D-2 / D-1 / D-DAY</b>와 토·일 플랜이 바뀝니다(오늘은 ${esc(examInfo().label)}).</div>
+          <div class="fi"><b>주말 플랜</b> — 토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)으로 묶었습니다. 3일 플랜을 2일×주말 기준으로 다시 계산합니다.</div>
+          <div class="fi"><b>시험 시간표 정정</b> — 법과사회는 응시 과목이 아니어서 12/08 2교시를 정치만 남기고, 법과사회·지구과학은 옆반 참고 자료로 표시했습니다.</div>
+          <div class="fi"><b>데이터 정정</b> — 전사 없는 유령 세션 키 2개 제거, 물리로 잘못 묶인 환경 독서 기록을 독서와작문으로 정정, 과잉 마스킹(지명·드브로이) 복원.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v60 · 2026-12-04 (D-3 전면 업데이트)</h4><div class="focus-list">
-          <div class="fi"><b>D-3 집중 모드</b> — 오늘(12/04) 기준 첫 시험까지 <b>${examInfo().days > 0 ? 'D-' + examInfo().days : '시험 기간'}</b>. 상단 D-3 바·3일 플랜(16개)·시험 시간표·당일 규정 리마인더를 홈과 메인 흐름에 넣었습니다.</div>
+          <div class="fi"><b>D-3 집중 모드</b> — 2026-12-04에 넣은 3일 플랜·상단 D-3 바·시험 시간표·당일 규정 리마인더. v65부터는 오늘 날짜에 맞춰 D-2·D-1로 자동 표시됩니다.</div>
           <div class="fi"><b>기능 30가지</b> — 회독 카운터·형광펜·읽기 설정·OX·서술형 키워드 체크·출제 유추 랭킹·시험 직전 체크리스트·D-3 플랜·왼쪽 OMR 응답표·문항 시각 힌트를 새로 넣었습니다. <a href="#/hub">기능 허브</a>에서 한눈에 보입니다.</div>
           <div class="fi"><b>기본 UI = 힉스필드</b> — 딥 옵시디언(#07090e) + 66px 닷·스퀘어 그리드 + 퍼플·시안 앰비언트 글로우 + 블러 글래스 카드. 기존 5개 테마(스튜디오·FOLIO·새벽·고대비·미드나잇)는 상단 테마 선택에서 그대로 씁니다.</div>
           <div class="fi"><b>실전</b> — 과목별 기본 20문항·40분 / 심화 20문항·30분(순서 섞기), 왼쪽 OMR에 응답·현재·표시·채점 상태.</div>
@@ -1430,7 +1436,7 @@
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
           <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
-          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${ORDER.length}과목).</div>
+          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
           <div class="fi">응시 ${ORDER.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 추가.</div>
@@ -2274,6 +2280,7 @@
   /* V60_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
+  try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
   try { applyPref(); } catch (e) { }
   document.addEventListener('DOMContentLoaded', () => {
     // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
