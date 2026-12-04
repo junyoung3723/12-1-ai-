@@ -35,7 +35,7 @@
   const CM_BY_LEC = {};
   CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
   const CM_TYPES = CM.types || {};
-  // 회차별 내장 학습앱 100개 (data/apps97.json → const SAPP)
+  // 회차별 내장 학습앱 102개 (data/apps97.json → const SAPP)
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
@@ -1156,7 +1156,7 @@
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 100개 --------------------------- */
+  /* --------------------------- 회차별 학습앱 102개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
