@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""v67 (2026-12-05, pickle-letsgo) — 시험 이틀 전 다듬기 + 새 기능 10가지 hook 패치 (v66 위에 적용).
+"""v67 (2026-12-05, pickle-letsgo) — main v70(FOLIO 2026 스킨·104회차) 위에 다시 적용. 학습 도구 50(#/study-tools) 메뉴 포함.
+원래: 시험 이틀 전 다듬기 + 새 기능 10가지 hook 패치 (v66 위에 적용).
 
 src/v6.js · src/v60.js · src/head.html 을 제자리에서 고친다(한 번만 적용, 다시 돌리면 건너뜀).
 새 기능 10가지는 src/v67.js · src/v67.css 에 따로 있고 build_v6.py 가 합친다.
@@ -49,9 +50,9 @@ V6 = [
       ['#/hub', '기능 30', '기능'],""",
      """      ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
-      ['#/hub', '기능 ' + FEATURES.length, '기능'],"""),
+      ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '학습도구'],"""),
     ("""    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data']);""",
-     """    const MOB = new Set(['#/', '#/today', '#/d3', '#/courses', '#/mock', '#/review', '#/progress', '#/hub', '#/tools']);"""),
+     """    const MOB = new Set(['#/', '#/today', '#/d3', '#/courses', '#/mock', '#/review', '#/progress', '#/hub', '#/study-tools', '#/tools']);"""),
     # 3) 머리글: 집중 모드 버튼 + 모든 테마에서 라이트·다크 전환(차콜 테마에서는 전환 버튼이 없어 라이트로 못 가던 문제)
     ("""        ${state.skin === 'hix' ? '' : `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>`}""",
      """        <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
@@ -72,7 +73,7 @@ V6 = [
     # 6) 데이터 탭 업데이트 기록
     ("""        <div class="pl-card" style="margin-top:16px"><h4>v66 · 2026-12-05 (딥 차콜 디자인 · 클릭 버그 수정)</h4>""",
      """        <div class="pl-card" style="margin-top:16px"><h4>v67 · 2026-12-05 (새 기능 10가지 · 접근성·모바일 다듬기)</h4><div class="focus-list">
-          <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위).</div>
+          <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위), <a href="#/study-tools">학습 도구</a>(jellykit 무료 도구 50개 · 과목별 추천·즐겨찾기).</div>
           <div class="fi"><b>새 도구</b> — 남은 범위 체크 · 수면·컨디션 · 가채점·회고 · 기록 내보내기/가져오기 · 오프라인 저장 · 집중 모드(F).</div>
           <div class="fi"><b>다듬기</b> — 모든 테마 라이트·다크 전환, 6개 테마 글자 대비 4.5:1 이상, 모바일 터치 영역 44px, 280px 화면 넘침 0, 검색 하이라이트·지연 입력, 저장 실패 시 메모리 보관, 시트 초점 이동.</div>
         </div></div>
@@ -101,7 +102,7 @@ V6 = [
   document.documentElement.setAttribute('data-skin', state.skin);""",
      """    if (closest('[data-act="theme"]')) {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      if (!SKIN_BOTH.has(state.skin)) { state.skin = state.theme === 'dark' ? 'hix' : 'studio'; store.set('skin2', state.skin); }
+      if (!SKIN_BOTH.has(state.skin)) { state.skin = SKIN_PAIR[state.skin] || (state.theme === 'dark' ? 'hix' : 'studio'); store.set('skin3', state.skin); }
       document.documentElement.setAttribute('data-theme', state.theme);
       document.documentElement.setAttribute('data-skin', state.skin);"""),
     # 10) 검색: 입력 지연(150ms) + 일치 부분 <mark> + 원문 일치 문장 미리보기
@@ -125,10 +126,13 @@ V6 = [
   }"""),
     # 11) v67 블록 삽입 위치 + 첫 화면 테마 정리
     ("""  /* V60_INSERT */
+  /* FOLIO_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);""",
      """  /* V60_INSERT */
   /* V67_INSERT */
-  const SKIN_BOTH = new Set(['studio', 'folio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
+  /* FOLIO_INSERT */
+  const SKIN_BOTH = new Set(['studio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
+  const SKIN_PAIR = { folio: 'folio-ivory', 'folio-ivory': 'folio' };   // v70 FOLIO 2026: 다크 오닉스 ↔ 라이트 아이보리
   if (!SKIN_BOTH.has(state.skin)) state.theme = (SKINS[state.skin] && SKINS[state.skin].def) || 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);"""),
 ]

@@ -1,0 +1,402 @@
+[
+ {
+  "test": "title shows D-2 from device date",
+  "pass": true,
+  "info": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)"
+ },
+ {
+  "test": "nav label D-2 (no hardcoded D-3)",
+  "pass": true,
+  "info": "D-2"
+ },
+ {
+  "test": "home plan highlights 12/05 column",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "d3 view today = D-2 plan",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "hub lists 40 features",
+  "pass": true,
+  "info": "40"
+ },
+ {
+  "test": "hub NEW badges = 10",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "today: next exam = 12/07 1교시 독서와작문",
+  "pass": true,
+  "info": "다음 시험\n12/07 (월) 1교시 · 독서와작문\n1일 22시간 59분\n시작까지 · 09:00 시작(설정값)"
+ },
+ {
+  "test": "auto pomodoro produced blocks",
+  "pass": true,
+  "info": "16"
+ },
+ {
+  "test": "first block is a Monday subject (독서와작문/물리학Ⅰ)",
+  "pass": true,
+  "info": "10:01\n독서와작문\n4단원 · 사회·문화 글 「악의 평범성」 — 사유의 무능력과 말하기의 무능력\n시작"
+ },
+ {
+  "test": "focus timer persisted",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "focus mode on (data-zen) + floating bar",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tabbar hidden in focus mode",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "focus mode off",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "F key toggles focus mode",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "d3bar shows running focus pill",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "condition saved",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "low mood tip shown",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "bedtime recomputed (07:00 - 7.5h = 23:30)",
+  "pass": true,
+  "info": "권장 취침\n23:30\n13시간 29분 남음"
+ },
+ {
+  "test": "post-exam score saved",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "period time editable",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "SRS: 10 new items enrolled",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "SRS: graded + explanation shown",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "SRS: box/due updated",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "SRS: next card renders",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "progress table 7 rows",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "scope cycles 남음→1회독",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "scope cycles →완벽",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "readiness reflects scope",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: backup",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: offline",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: sleep",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: scope",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: post",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: search",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: progress",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "tool sheet opens: plan3",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "export JSON has all v6.* keys",
+  "pass": true,
+  "info": "(10, 10)"
+ },
+ {
+  "test": "offline tool reports unsupported on file://",
+  "pass": true,
+  "info": "상태\n지원 안 됨\n지금 온라인\n저장된 파일\n0개"
+ },
+ {
+  "test": "search highlights matches with <mark>",
+  "pass": true,
+  "info": "축전기의 전기 용량을 정의하고, 평행판 축전기의 용량을 결정하는 요인을 쓰시오.\n물리학Ⅰ · 카드\n전기용량·저항 도입 수업\n…아. 그래서. 이 전기 에너지를 뭐야, 소비하면서 축전"
+ },
+ {
+  "test": "theme toggle on hix → studio light",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "studio toggles to dark (both-theme skin)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "no page/console errors (12/05 session)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "import merges keys after reload",
+  "pass": true,
+  "info": "v6.v67.cond,v6.v67.focus,v6.v67.zen,v6.skin3,v6.v67.ptimes,v6.v67.scope,v6.v67.log,v6.v67.srs,v6.v67.post,v6.v67.sleep | bk:v6.v67.cond,v6.v67.focus,v6.v67.zen,v6.skin3,v6.v67.ptimes,v6.v67.scope,v6.v67.log,v6.v67.srs,v6.v67.post,v6.v67.sleep"
+ },
+ {
+  "test": "no errors (import session)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "exam day label D-DAY",
+  "pass": true,
+  "info": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-DAY)"
+ },
+ {
+  "test": "exam day: 1교시 독서와작문 in progress",
+  "pass": true,
+  "info": "지금 시험 중\n12/07 (월) 1교시 · 독서와작문\n29:59\n종료까지 · 09:00~09:50"
+ },
+ {
+  "test": "countdown ticks",
+  "pass": true,
+  "info": "('29:59', '29:58')"
+ },
+ {
+  "test": "auto plan excludes finished? (독서와작문 still running → present ok)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "no errors (exam day)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "storage blocked: state kept in memory this session",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "no errors (storage blocked)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "nav has 학습 도구 link (tabbar)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "nav has 학습 도구 link (header)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "study-tools: 50 cards",
+  "pass": true,
+  "info": "50"
+ },
+ {
+  "test": "study-tools: 50 unique jellykit URLs",
+  "pass": true,
+  "info": "50"
+ },
+ {
+  "test": "study-tools: all links new tab + rel noopener",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "study-tools: data defined once (JK slugs unique in source)",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "study-tools: external caption",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "category chip PDF filters (9)",
+  "pass": true,
+  "info": "9"
+ },
+ {
+  "test": "category chip aria-pressed",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "subject 미적분 → 계산기 recommended",
+  "pass": true,
+  "info": "['공학용 계산기 Pro', '공학용 계산기 (간단)', '이차방정식 풀이기', '로그 계산기', '거듭제곱·거듭제곱근 계산기', '분수 계산기']"
+ },
+ {
+  "test": "subject 물리 → 계산기·단위 변환 recommended",
+  "pass": true,
+  "info": "['공학용 계산기 Pro', '공학용 계산기 (간단)', '거듭제곱·거듭제곱근 계산기', '비율 계산기', '단위 변환기 (통합)', '길이 변환기', '속력 변환기', '온도 변환기']"
+ },
+ {
+  "test": "search 글자 → 글자 수 세기",
+  "pass": true,
+  "info": "['글자 수 세기']"
+ },
+ {
+  "test": "search keeps input focus",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "search empty state",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "favorite saved to localStorage",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "favorite star aria-pressed + first in grid",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "★ filter shows only favorites (2)",
+  "pass": true,
+  "info": "2"
+ },
+ {
+  "test": "favorites persist after reload",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "favorite toggles off",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "star buttons ≥44px",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "chips ≥44px tall",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "card opens new tab (jellykit)",
+  "pass": true,
+  "info": "https://jellykit.site/tools/pomodoro-timer/"
+ },
+ {
+  "test": "no errors (study-tools)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "storage blocked: favorite kept in memory",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "no errors (study-tools, storage blocked)",
+  "pass": true,
+  "info": "[]"
+ },
+ {
+  "test": "folio skin boots dark",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "theme toggle folio → folio-ivory light",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "study-tools renders on folio-ivory",
+  "pass": true,
+  "info": ""
+ },
+ {
+  "test": "no errors (folio)",
+  "pass": true,
+  "info": "[]"
+ }
+]

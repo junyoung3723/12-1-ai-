@@ -10,9 +10,14 @@
 - v66 팔레트 글자 대비 보정(WCAG AA 4.5:1)은 `v67.css` 끝에서 덮어쓴다(main 파일은 건드리지 않음).
 - 버그·다듬기, 새 기능 10가지 — PR 본문 참고.
 
+## 학습 도구 50 (jellykit) — 2026-12-05 추가
+- 그사이 main이 v70(FOLIO 2026 스킨 두 버전·skin3 키)·104회차로 바뀌어 **main을 다시 병합**했다. `v6.js`·`head.html`·`folio.*`·데이터는 main 그대로, `tools_v67_patch_1205.py`만 고쳐(메뉴 항목, `skin3` 키, FOLIO 오닉스↔아이보리 라이트·다크 짝, `V67_INSERT` 위치) 다시 적용. CSS 순서 v60 → v67 → folio(FOLIO 스킨은 자기 팔레트 유지).
+- 새 화면 `#/study-tools` (머리글·탭바 메뉴 "학습 도구"): https://jellykit.site 무료 브라우저 도구 547개 중 시험 공부·노트 정리용 50개. 분류 칩 9개·과목별 추천(미적분·물리·생명과학·정치·영어·독서와 작문·공통)·검색·★즐겨찾기(`v6.v67.jkfav`, 저장 막히면 메모리). 카드는 새 탭(`target=_blank rel="noopener noreferrer"`). 데이터는 `src/v67.js`의 `JK_TOOLS` 한 곳, slug로 중복 제거. 50개 URL 모두 HTTP 200 확인(2026-12-05).
+- 기존 `#/tools`(앱 내장 도구)는 그대로 두고 경로를 따로 썼다.
+
 ## 확인 방법
 - `python3 tools_v67_patch_1205.py && python3 build_v6.py` → 두 출력 파일 md5 동일.
-- 기능 스모크 `tools_verify_v67_1205.py` 51/51 (가짜 시계 12/05 10:00, 12/07 09:20 KST, localStorage 차단 포함).
+- 기능 스모크 `tools_verify_v67_1205.py` 80/80 (학습 도구 50·FOLIO 전환 포함, 결과 `verify-v67-tools50-1205.json`; 병합 전 51/51) (가짜 시계 12/05 10:00, 12/07 09:20 KST, localStorage 차단 포함).
 - headless Chromium: 17개 화면 × 280/344/360/717/1280px — 콘솔·페이지 오류 0, 가로 넘침 0. axe(WCAG 2 A/AA) 360·1280 × 다크/라이트 위반 0.
 - 글자 대비(axe color-contrast): 6개 테마 9가지 조합 × 17개 화면 위반 0 (보정 전 차콜 다크 241건, 라이트 357건).
 - 로컬 http 서버에서 오프라인 저장 → 네트워크 끊고 새로 고침 → 앱 정상 표시.

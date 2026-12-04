@@ -35,7 +35,7 @@
   const CM_BY_LEC = {};
   CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
   const CM_TYPES = CM.types || {};
-  // 회차별 내장 학습앱 102개 (data/apps97.json → const SAPP)
+  // 회차별 내장 학습앱 104개 (data/apps97.json → const SAPP)
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
@@ -104,10 +104,12 @@
       try { localStorage.setItem(LS + k, s); delete STORE_MEM[LS + k]; } catch (e) { STORE_MEM[LS + k] = s; STORE_FAIL.on = true; }
     },
   };
-  // ── 테마 6종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다)
+  // ── 테마 7종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다) · FOLIO 2026 두 버전은 folio.js가 등록한다.
   const SKINS = {
     studio: { label: '라이트', short: '라이트', desc: '화이트 배경 · 잉크 블루', sw: 'linear-gradient(135deg,#f7f8fa,#3b82f6)', def: 'light' },
-    folio: { label: 'FOLIO 세리프', short: 'FOLIO', desc: '같은 팔레트 · 세리프 제목', sw: 'linear-gradient(135deg,#f6f2ea 45%,#14171c 46%)', def: 'light' },
+    // v70(PR #73): FOLIO 2026 두 버전 — folio.js가 같은 정의로 다시 등록한다(초기 상태 판정용으로 여기에도 둔다).
+    folio: { label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프', sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark' },
+    'folio-ivory': { label: 'FOLIO 2026 · 라이트 아이보리', short: '아이보리', desc: '아이보리 페이퍼 · 잉크 세리프 · 헤어라인', sw: 'linear-gradient(135deg,#f6f2ea 52%,#c2410c 53%)', def: 'light' },
     hix: { label: '딥 차콜', short: '차콜', desc: '딥 차콜 다크 · 잉크 블루', sw: 'linear-gradient(135deg,#0d0f12,#3b82f6)', def: 'dark' },
     sepia: { label: '웜 페이퍼', short: '웜', desc: '눈부심 줄인 미색 · 같은 강조색', sw: 'linear-gradient(135deg,#f4ecdc,#3b82f6)', def: 'light' },
     crisp: { label: '고대비', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
@@ -119,7 +121,9 @@
     theme: store.get('theme', 'dark'),
     // v60: 기본 테마를 힉스필드(딥 옵시디언 글래스)로 바꾼다. 키를 skin2로 올려
     //      예전에 'studio'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
-    skin: SKINS[store.get('skin2', 'hix')] ? store.get('skin2', 'hix') : 'hix',
+    // v70(2026-12-05, PR #73 통합): FOLIO 2026 스킨 두 버전을 선택기에 추가하며 키를 skin3로 올린다.
+    //      단, 기본값은 사용자가 고른 딥 차콜 다크(hix)를 그대로 유지한다(FOLIO로 덮어쓰지 않음).
+    skin: SKINS[store.get('skin3', 'hix')] ? store.get('skin3', 'hix') : 'hix',
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -261,10 +265,10 @@
     const nav = [
       ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
-      ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
+      ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '학습도구'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
       ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
-    const MOB = new Set(['#/', '#/today', '#/d3', '#/courses', '#/mock', '#/review', '#/progress', '#/hub', '#/tools']);
+    const MOB = new Set(['#/', '#/today', '#/d3', '#/courses', '#/mock', '#/review', '#/progress', '#/hub', '#/study-tools', '#/tools']);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
     <header class="hdr"><div class="wrap hdr-in">
@@ -289,7 +293,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v66 · 2026-12-05)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v70 · 2026-12-05)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -780,7 +784,7 @@
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div>
         <div class="sheet-title">
-          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${l.period}교시</div>
+          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${pl(l.period)}</div>
           <h2>${esc(l.title)}</h2>
           <div class="sub">
             <span class="chip" style="background:${G[l.subject]};border-color:transparent;color:#fff">${SHORT[l.subject]}</span>
@@ -1169,7 +1173,7 @@
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 102개 --------------------------- */
+  /* --------------------------- 회차별 학습앱 104개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
@@ -1459,8 +1463,13 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v70 · 2026-12-05 (FOLIO 2026 스킨 추가)</h4><div class="focus-list">
+          <div class="fi"><b>스킨 선택에 FOLIO 2026 두 가지 추가</b> — <code>FOLIO 2026 · 다크 오닉스</code>와 <code>FOLIO 2026 · 라이트 아이보리</code>. 상단 테마 선택에서 고르면 같은 데이터·기능 그대로 에디토리얼 레이아웃(세리프 제목·모노 라벨·1px 헤어라인)으로 바뀝니다.</div>
+          <div class="fi"><b>기본 화면은 그대로</b> — 딥 차콜 다크(#0D0F12 + #3B82F6)가 기본입니다. FOLIO는 선택 옵션이며 기본값을 덮지 않습니다.</div>
+          <div class="fi"><b>데이터·기능 불변</b> — 회차 수·AI 해설·모의고사·코멘트 수는 그대로이고, 읽음·형광펜·회독 설정도 스킨과 무관하게 유지됩니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v67 · 2026-12-05 (새 기능 10가지 · 접근성·모바일 다듬기)</h4><div class="focus-list">
-          <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위).</div>
+          <div class="fi"><b>새 화면</b> — <a href="#/today">오늘</a>(교시 타이머·자동 배정 포모도로·수면/컨디션·가채점), <a href="#/review">복습</a>(오답 간격 반복), <a href="#/progress">진도</a>(준비도·남은 범위), <a href="#/study-tools">학습 도구</a>(jellykit 무료 도구 50개 · 과목별 추천·즐겨찾기).</div>
           <div class="fi"><b>새 도구</b> — 남은 범위 체크 · 수면·컨디션 · 가채점·회고 · 기록 내보내기/가져오기 · 오프라인 저장 · 집중 모드(F).</div>
           <div class="fi"><b>다듬기</b> — 모든 테마 라이트·다크 전환, 6개 테마 글자 대비 4.5:1 이상, 모바일 터치 영역 44px, 280px 화면 넘침 0, 검색 하이라이트·지연 입력, 저장 실패 시 메모리 보관, 시트 초점 이동.</div>
         </div></div>
@@ -1479,7 +1488,7 @@
         <div class="pl-card" style="margin-top:16px"><h4>v60 · 2026-12-04 (D-3 전면 업데이트)</h4><div class="focus-list">
           <div class="fi"><b>D-3 집중 모드</b> — 2026-12-04에 넣은 3일 플랜·상단 D-3 바·시험 시간표·당일 규정 리마인더. v65부터는 오늘 날짜에 맞춰 D-2·D-1로 자동 표시됩니다.</div>
           <div class="fi"><b>기능 30가지</b> — 회독 카운터·형광펜·읽기 설정·OX·서술형 키워드 체크·출제 유추 랭킹·시험 직전 체크리스트·D-3 플랜·왼쪽 OMR 응답표·문항 시각 힌트를 새로 넣었습니다. <a href="#/hub">기능 허브</a>에서 한눈에 보입니다.</div>
-          <div class="fi"><b>기본 UI</b> — v60에서는 힉스필드(퍼플·시안 글로우)였고, v66에서 딥 차콜·잉크 블루 단일 팔레트로 교체했습니다. 테마 6종은 상단 테마 선택에서 그대로 씁니다.</div>
+          <div class="fi"><b>기본 UI</b> — v60에서는 힉스필드(퍼플·시안 글로우)였고, v66에서 딥 차콜·잉크 블루 단일 팔레트로 교체했습니다. 테마는 상단 테마 선택에서 그대로 씁니다(v70부터 7종).</div>
           <div class="fi"><b>실전</b> — 과목별 기본 20문항·40분 / 심화 20문항·30분(순서 섞기), 왼쪽 OMR에 응답·현재·표시·채점 상태.</div>
           <div class="fi"><b>출처 발췌</b> — 대화 원문 발췌·출처 아카이브를 저장소 <code>artifacts/manus-q-conversation-study-sources-2026-12-04/</code>에 보존했습니다(대화 보고값은 확정 자료로 쓰지 않음).</div>
         </div></div>
@@ -1935,7 +1944,7 @@
       const k = sk.getAttribute('data-set-skin');
       if (SKINS[k]) {
         state.skin = k;
-        store.set('skin2', k);
+        store.set('skin3', k);
         // 테마별 기본 밝기로 맞춘다(힉스필드·미드나잇은 다크, 나머지는 라이트).
         state.theme = (SKINS[k] && SKINS[k].def) || 'light';
         store.set('theme', state.theme);
@@ -1948,7 +1957,7 @@
     }
     if (closest('[data-act="theme"]')) {
       state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      if (!SKIN_BOTH.has(state.skin)) { state.skin = state.theme === 'dark' ? 'hix' : 'studio'; store.set('skin2', state.skin); }
+      if (!SKIN_BOTH.has(state.skin)) { state.skin = SKIN_PAIR[state.skin] || (state.theme === 'dark' ? 'hix' : 'studio'); store.set('skin3', state.skin); }
       document.documentElement.setAttribute('data-theme', state.theme);
       document.documentElement.setAttribute('data-skin', state.skin);
       store.set('theme', state.theme);
@@ -2340,7 +2349,9 @@
   /* ---------------------------------- boot ---------------------------------- */
   /* V60_INSERT */
   /* V67_INSERT */
-  const SKIN_BOTH = new Set(['studio', 'folio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
+  /* FOLIO_INSERT */
+  const SKIN_BOTH = new Set(['studio', 'crisp']);   // 라이트·다크 둘 다 있는 테마
+  const SKIN_PAIR = { folio: 'folio-ivory', 'folio-ivory': 'folio' };   // v70 FOLIO 2026: 다크 오닉스 ↔ 라이트 아이보리
   if (!SKIN_BOTH.has(state.skin)) state.theme = (SKINS[state.skin] && SKINS[state.skin].def) || 'dark';
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);

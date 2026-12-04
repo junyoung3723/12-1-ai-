@@ -6,6 +6,7 @@
        5 과목별 남은 범위 체크          6 오프라인 저장(서비스 워커)
        7 학습 기록 내보내기·가져오기     8 집중 모드
        9 수면·컨디션 체크·취침 알림     10 시험 끝난 과목 가채점·회고
+     + 학습 도구 50 (#/study-tools · jellykit.site 외부 링크 · 분류/과목 필터·검색·즐겨찾기)
      모든 기록은 store(v6.v67.*)에 저장된다. localStorage가 막히면 메모리로 대신한다.
      외부 요청·추적 코드는 없다(서비스 워커는 같은 사이트 파일만 캐시).
      이 블록은 v6.js 의 IIFE 안 V67_INSERT 위치에 들어간다.
@@ -507,11 +508,151 @@
     { g: '실전', i: 'pen', t: '가채점·회고', d: '끝난 과목 예상 점수·고칠 점 기록', tool: 'post', nw: 1 },
   );
 
+  /* ---------- 학습 도구 50 (jellykit.site · 2026-12-05) ----------
+     jellykit.site 무료 브라우저 도구 547개 중 시험 공부·노트 정리에 쓸 50개. 각 URL은 2026-12-05 HTTP 200 확인.
+     [slug, 한국어 이름, 원래 이름, 용도, 묶음, 추천 과목(·로 구분)] — 데이터는 여기 한 곳에만 둔다. */
+  const JK_BASE = 'https://jellykit.site/tools/';
+  const JK_GRP = { calc: '계산기', unit: '단위 변환', stat: '통계·그래프', time: '시간·집중', pdf: 'PDF', img: '이미지', write: '글쓰기', note: '노트·암기', audio: '녹음·듣기' };
+  const JK_SUBJ = { mij: '미적분', phy: '물리', bio: '생명과학', pol: '정치', eng: '영어', dok: '독서와 작문', all: '공통' };
+  const JK_SUBJ_KEY = { mij: '미적분Ⅰ', phy: '물리학Ⅰ', bio: '생명과학', pol: '정치', eng: '영어Ⅱ', dok: '독서와작문' };
+  const JK_TOOLS = (() => {
+    const seen = new Set(); const out = [];
+    [
+    ["scientific-calculator-pro","공학용 계산기 Pro","Scientific Calculator Pro","삼각함수·로그·거듭제곱까지 한 번에, 미적분·물리 계산 검산","calc","mij·phy"],
+    ["scientific-calculator","공학용 계산기 (간단)","Scientific Calculator","계산 기록이 남아 풀이 단계별 값을 다시 확인","calc","mij·phy"],
+    ["quadratic-solver","이차방정식 풀이기","Quadratic Equation Solver","ax²+bx+c=0 근을 바로 구해 풀이 답 맞추기","calc","mij"],
+    ["logarithm-calculator","로그 계산기","Logarithm Calculator","임의 밑 log·ln·log₂ 값 확인, 지수·로그 문제 검산","calc","mij"],
+    ["exponent-calculator","거듭제곱·거듭제곱근 계산기","Exponent & Root Calculator","n제곱·n제곱근 값 확인, 극한·수열 계산 보조","calc","mij·phy"],
+    ["fraction-calculator","분수 계산기","Fraction Calculator","분수 사칙연산을 약분까지, 손계산 실수 점검","calc","mij"],
+    ["percentage-calculator","백분율 계산기","Percentage Calculator","~의 몇 %, 증감률 계산, 정치 자료·통계 해석","calc","pol·bio"],
+    ["ratio-calculator","비율 계산기","Ratio Calculator","a:b=c:x 풀이·약분, 유전 분리비·비례 문제","calc","bio·phy"],
+    ["unit-converter","단위 변환기 (통합)","Unit Converter","길이·질량·온도·속력 등 단위를 한 화면에서 변환","unit","phy·bio"],
+    ["length-converter","길이 변환기","Length Converter","nm·μm·km 등 길이 단위 즉시 변환 (파장·세포 크기)","unit","phy·bio"],
+    ["speed-converter","속력 변환기","Speed Converter","km/h ↔ m/s 변환, 운동 문제 단위 맞추기","unit","phy"],
+    ["temperature-converter","온도 변환기","Temperature Converter","℃·K·℉ 변환, 열·효소 온도 문항 단위 확인","unit","phy·bio"],
+    ["statistics-calculator","통계 계산기","Statistics Calculator","평균·중앙값·표준편차, 실험 자료·여론조사 수치 분석","stat","bio·pol"],
+    ["average-calculator","평균 계산기","Average Calculator","숫자 목록의 합·평균, 모의고사 점수 평균 내기","stat","all"],
+    ["weighted-average","가중 평균 계산기","Weighted Average","과목별 단위수·반영비율을 넣어 성적 가중 평균 계산","stat","all"],
+    ["csv-chart","CSV 그래프","CSV Charts","표 데이터를 막대·꺾은선·산점도로, 자료 해석·탐구 보고서","stat","pol·bio·phy"],
+    ["pomodoro-timer","뽀모도로 타이머","Pomodoro Timer","25분 집중·5분 휴식 반복으로 공부 리듬 유지","time","all"],
+    ["timer","카운트다운 타이머","Countdown Timer","실전처럼 시간 재고 문제 풀기 (알람)","time","all"],
+    ["stopwatch","스톱워치","Stopwatch","문항당 걸린 시간 랩으로 기록","time","all"],
+    ["countdown-timer","D-day 카운트다운","Countdown","시험일까지 남은 시간 실시간 표시","time","all"],
+    ["date-difference","날짜 계산기","Date Difference","두 날짜 사이 일수·주 수로 남은 공부 기간 계획","time","all"],
+    ["noise-generator","백색·핑크·브라운 소음","White / Pink / Brown Noise","집중용 배경 소음 재생","time","all"],
+    ["pdf-viewer","PDF 뷰어","PDF Viewer","확대·검색되는 PDF 읽기, 학습지·기출 보기","pdf","all"],
+    ["pdf-merge","PDF 합치기","Merge PDF","과목별 학습지·기출을 한 파일로 묶기","pdf","all"],
+    ["pdf-split","PDF 나누기","Split PDF","단원·범위별로 PDF 쪼개기","pdf","all"],
+    ["pdf-compress","PDF 용량 줄이기","Compress PDF","큰 스캔본 PDF를 제출·공유용으로 압축","pdf","all"],
+    ["images-to-pdf","이미지 → PDF","Images to PDF","필기·문제 사진을 한 PDF로 묶어 노트 만들기","pdf","all"],
+    ["pdf-editor","PDF 편집기","PDF Editor","PDF에 글·이미지 추가, 학습지에 바로 풀이 적기","pdf","all"],
+    ["pdf-annotate","PDF 주석","PDF Annotator","형광펜·밑줄·메모로 지문·개념 정리","pdf","dok·eng"],
+    ["pdf-to-text","PDF → 텍스트","PDF to Text","PDF 글을 복사 가능한 텍스트로 뽑아 요약·단어장 만들기","pdf","eng·dok"],
+    ["pdf-n-up","PDF 모아찍기","N-up PDF (Pages per Sheet)","한 장에 2·4쪽씩 배치해 인쇄 분량 줄이기","pdf","all"],
+    ["image-compress","이미지 압축","Image Compressor","필기 사진 용량 줄여 저장·공유","img","all"],
+    ["image-crop","이미지 자르기","Image Cropper","문제·그래프 부분만 잘라 오답노트에 붙이기","img","all"],
+    ["image-rotate","이미지 회전","Image Rotator","옆으로 찍힌 필기 사진 똑바로 돌리기","img","all"],
+    ["image-convert","이미지 형식 변환","Image Converter","PNG·JPEG·WebP·AVIF 사이 형식 변환","img","all"],
+    ["screenshot-stitch-vertical","스크린샷 세로 이어붙이기","Stitch Screenshots (Vertical)","여러 장 캡처를 한 장의 긴 정리 이미지로","img","all"],
+    ["word-counter","단어 수 세기","Word Counter","영어 서술형·에세이 단어 수 확인","write","eng"],
+    ["character-counter","글자 수 세기","Character Counter","공백 포함/제외 글자 수, 작문 분량 제한 맞추기","write","dok"],
+    ["reading-time","읽기 시간 계산","Reading Time","지문 읽기·발표 시간 예상","write","dok·eng"],
+    ["text-analyzer","글 분석기","Text Analyzer","문장·문단 수와 읽기 시간으로 글 구조 점검","write","dok"],
+    ["duplicate-word-finder","반복 단어 찾기","Duplicate Word Finder","작문에서 자주 쓴 단어·중복 표현 고치기","write","dok·eng"],
+    ["text-cleaner","텍스트 정리","Text Cleaner","복사한 글의 공백·중복 줄 정리, 노트 다듬기","write","all"],
+    ["shuffle-lines","줄 순서 섞기","Shuffle Lines","단어장·개념 목록을 섞어 암기 카드처럼 복습","note","eng·bio"],
+    ["random-picker","랜덤 뽑기","Random Picker","목록에서 무작위로 골라 랜덤 문제·발표 순서 정하기","note","all"],
+    ["markdown-editor","마크다운 편집기","Markdown Editor","미리보기 보며 요점 노트 작성","note","all"],
+    ["markdown-to-pdf","마크다운 → PDF","Markdown to PDF","작성한 노트를 깔끔한 PDF로 인쇄","note","all"],
+    ["diff-checker","글 비교 (차이 확인)","Diff Checker","고치기 전·후 작문이나 해석을 나란히 비교","write","dok·eng"],
+    ["qr-generator","QR 코드 만들기","QR Code Generator","학습 자료 링크를 QR로 만들어 친구와 공유","note","all"],
+    ["voice-recorder","음성 녹음기","Voice Recorder","영어 말하기·본문 낭독 녹음 후 다시 듣기","audio","eng"],
+    ["audio-speed","오디오 속도 조절","Change Audio Speed","영어 듣기 파일을 느리게/빠르게 재생용으로 변환","audio","eng"]
+    ].forEach(r => {
+      if (!r || seen.has(r[0])) return; seen.add(r[0]);             // slug 기준 중복 제거
+      out.push({ slug: r[0], ko: r[1], en: r[2], use: r[3], grp: r[4], subj: String(r[5] || '').split('·').filter(Boolean), url: JK_BASE + r[0] + '/' });
+    });
+    return out;
+  })();
+  const JK_BY = {}; JK_TOOLS.forEach(t => { JK_BY[t.slug] = t; });
+  const jkUI = { grp: '', subj: '', q: '', fav: false };
+  const jkFavs = () => { const v = store.get('v67.jkfav', []); return Array.isArray(v) ? v.filter(s => JK_BY[s]) : []; };
+  function jkList() {
+    const fav = new Set(jkFavs()); const q = jkUI.q.trim().toLowerCase();
+    return JK_TOOLS.filter(t => (!jkUI.grp || t.grp === jkUI.grp) && (!jkUI.subj || t.subj.includes(jkUI.subj)) && (!jkUI.fav || fav.has(t.slug))
+      && (!q || (t.ko + ' ' + t.en + ' ' + t.use + ' ' + JK_GRP[t.grp] + ' ' + t.subj.map(s => JK_SUBJ[s]).join(' ')).toLowerCase().includes(q)));
+  }
+  function jkGridHTML() {
+    const fav = new Set(jkFavs()); const L = jkList();
+    // 즐겨찾기한 도구를 앞으로 (원래 순서 유지)
+    L.sort((a, b) => (fav.has(b.slug) ? 1 : 0) - (fav.has(a.slug) ? 1 : 0));
+    const cnt = `<p class="small muted v67-jk-cnt" role="status" aria-live="polite">${L.length}개 도구${jkUI.fav ? ' · 즐겨찾기만' : ''}${fav.size ? ` · ★ ${fav.size}개 저장` : ''}</p>`;
+    if (!L.length) return cnt + `<div class="empty">${jkUI.fav && !fav.size ? '아직 즐겨찾기한 도구가 없습니다. 카드의 ☆를 눌러 추가하세요.' : '조건에 맞는 도구가 없습니다. 검색어나 필터를 바꿔 보세요.'}</div>`;
+    return cnt + `<ul class="v67-jk-grid">${L.map(t => {
+      const on = fav.has(t.slug);
+      return `<li class="v67-jk-card${on ? ' fav' : ''}">
+        <a class="v67-jk-a" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer">
+          <span class="v67-jk-n">${esc(t.ko)}</span>
+          <span class="v67-jk-en">${esc(t.en)} <span aria-hidden="true">↗</span><span class="sr-only">(새 탭에서 열림)</span></span>
+          <span class="v67-jk-u">${esc(t.use)}</span>
+          <span class="v67-jk-tags"><span class="badge">${esc(JK_GRP[t.grp])}</span>${t.subj.map(s => `<span class="v67-jk-s">${esc(JK_SUBJ[s])}</span>`).join('')}</span>
+        </a>
+        <button type="button" class="v67-jk-star" data-v67-jkfav="${esc(t.slug)}" aria-pressed="${on}" aria-label="${esc(t.ko)} 즐겨찾기 ${on ? '해제' : '추가'}" title="즐겨찾기">${on ? '★' : '☆'}</button>
+      </li>`;
+    }).join('')}</ul>`;
+  }
+  function jkChipsHTML() {
+    const nFav = jkFavs().length;
+    const gc = (k) => JK_TOOLS.filter(t => t.grp === k).length;
+    return `<div class="v67-chips v67-jk-chips" role="group" aria-label="분류 거르기">
+        <button type="button" class="chip ${!jkUI.grp && !jkUI.fav ? 'on' : ''}" data-v67-jkgrp="" aria-pressed="${!jkUI.grp && !jkUI.fav}">전체 ${JK_TOOLS.length}</button>
+        <button type="button" class="chip ${jkUI.fav ? 'on' : ''}" data-v67-jkfavonly="1" aria-pressed="${jkUI.fav}">★ 즐겨찾기 ${nFav}</button>
+        ${Object.keys(JK_GRP).map(k => `<button type="button" class="chip ${jkUI.grp === k ? 'on' : ''}" data-v67-jkgrp="${k}" aria-pressed="${jkUI.grp === k}">${esc(JK_GRP[k])} ${gc(k)}</button>`).join('')}
+      </div>
+      <div class="v67-chips v67-jk-chips" role="group" aria-label="과목별 추천">
+        <span class="small muted v67-jk-lab">과목별 추천</span>
+        <button type="button" class="chip ${!jkUI.subj ? 'on' : ''}" data-v67-jksubj="" aria-pressed="${!jkUI.subj}">모든 과목</button>
+        ${Object.keys(JK_SUBJ).map(k => `<button type="button" class="chip ${jkUI.subj === k ? 'on' : ''}" data-v67-jksubj="${k}" aria-pressed="${jkUI.subj === k}"${JK_SUBJ_KEY[k] && G[JK_SUBJ_KEY[k]] ? ` style="--g:${G[JK_SUBJ_KEY[k]]}"` : ''}>${esc(JK_SUBJ[k])}</button>`).join('')}
+      </div>`;
+  }
+  function jkPaint(full) {
+    const g = $('#v67jkgrid'); if (g) g.innerHTML = jkGridHTML();
+    if (full) { const c = $('#v67jkchips'); if (c) c.innerHTML = jkChipsHTML(); }
+  }
+  function studyToolsView() {
+    return `${chrome('#/study-tools')}
+    <main class="wrap v67-jk">
+      <section class="course-head"><span class="eyebrow">학습 도구 50 · jellykit.site</span>
+        <h1 class="course-title">계산·변환·PDF·글자 수, <em>필요한 도구</em>를 바로</h1>
+        <p class="lead muted" style="margin-top:8px;font-size:14px">시험 공부와 노트 정리에 쓸 무료 도구 50개를 골랐습니다. 카드를 누르면 새 탭에서 열립니다. ☆를 누르면 이 기기에 즐겨찾기로 남습니다.</p>
+        <p class="small muted v67-jk-note">외부 사이트 · 파일은 브라우저에서만 처리</p></section>
+      <div class="v67-jk-search"><label for="v67jkq" class="sr-only">도구 검색</label>
+        <input id="v67jkq" type="search" placeholder="도구 검색 (예: 계산기, PDF, 글자 수)" value="${esc(jkUI.q)}" autocomplete="off" enterkeyhint="search"></div>
+      <div id="v67jkchips">${jkChipsHTML()}</div>
+      <section class="sec" style="border-top:0;padding-top:6px"><div id="v67jkgrid">${jkGridHTML()}</div></section>
+      <p class="small muted" style="margin:18px 0 8px">도구는 jellykit.site에서 운영하는 외부 사이트입니다. 이 앱은 링크만 모아 두며, 계정·기록을 보내지 않습니다. 즐겨찾기는 이 기기 브라우저에만 저장됩니다.</p>
+    </main>${footer()}`;
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const f = t.closest('[data-v67-jkfav]');
+    if (f) { const s = f.getAttribute('data-v67-jkfav'); if (!JK_BY[s]) return; const L = jkFavs(); const i = L.indexOf(s); if (i >= 0) L.splice(i, 1); else L.push(s); store.set('v67.jkfav', L); jkPaint(true); const nb = document.querySelector(`[data-v67-jkfav="${s}"]`); if (nb && nb.focus) { try { nb.focus({ preventScroll: true }); } catch (er) { } } return; }
+    const g = t.closest('[data-v67-jkgrp]'); if (g) { jkUI.grp = g.getAttribute('data-v67-jkgrp'); jkUI.fav = false; jkPaint(true); return; }
+    const fo = t.closest('[data-v67-jkfavonly]'); if (fo) { jkUI.fav = !jkUI.fav; if (jkUI.fav) jkUI.grp = ''; jkPaint(true); return; }
+    const sj = t.closest('[data-v67-jksubj]'); if (sj) { jkUI.subj = sj.getAttribute('data-v67-jksubj'); jkPaint(true); return; }
+  });
+  let jkT = 0;
+  document.addEventListener('input', (e) => {
+    if (!e.target || e.target.id !== 'v67jkq') return;
+    jkUI.q = e.target.value; clearTimeout(jkT); jkT = setTimeout(() => jkPaint(false), 120);
+  });
+
   /* ---------- 화면 hook ---------- */
   function v67View(h) {
     if (h === '#/today') return todayView();
     if (h === '#/review') return reviewView();
     if (h === '#/progress') return progressView();
+    if (h === '#/study-tools') return studyToolsView();
     return '';
   }
   function v67After(h) {

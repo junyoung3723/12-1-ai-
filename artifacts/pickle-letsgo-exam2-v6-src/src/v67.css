@@ -169,6 +169,30 @@ html .hdr-in .brand{min-width:0;flex:1 1 auto}
 @media (max-width:860px){.d3bar-in{padding-left:16px;padding-right:16px}}
 @media (max-width:330px){ .rail{grid-template-columns:repeat(2,minmax(0,1fr))!important} .rail a{min-width:0;overflow:hidden;text-overflow:ellipsis} }
 
+/* ═══ v67 · 학습 도구 50 (jellykit.site 외부 링크) ═══ */
+.v67-jk-note{display:inline-block;margin-top:8px;padding:3px 10px;border:1px solid var(--line2,var(--line));border-radius:999px;color:var(--ink2)}
+.v67-jk-search{margin:10px 0 6px}
+.v67-jk-search input{width:100%;max-width:520px;min-height:44px;box-sizing:border-box;padding:10px 14px;border:1px solid var(--line2,var(--line));border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.v67-jk-chips{align-items:center}
+.v67-jk-chips .chip{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.v67-jk-lab{margin-right:2px}
+.v67-jk-cnt{margin:4px 0 10px}
+.v67-jk-grid{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.v67-jk-card{position:relative;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);transition:border-color .15s}
+.v67-jk-card:hover{border-color:var(--acc)}
+.v67-jk-card.fav{border-color:var(--acc)}
+.v67-jk-a{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:12px 54px 12px 14px;color:var(--ink);text-decoration:none;border-radius:14px;overflow-wrap:anywhere}
+.v67-jk-a:hover .v67-jk-n{text-decoration:underline}
+.v67-jk-n{font-weight:700;font-size:15px;line-height:1.35}
+.v67-jk-en{font-size:12px;color:var(--ink3)}
+.v67-jk-u{font-size:13px;color:var(--ink2);line-height:1.45}
+.v67-jk-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.v67-jk-s{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line2,var(--line));color:var(--ink2)}
+.v67-jk-star{position:absolute;top:4px;right:4px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;color:var(--ink3);font-size:20px;line-height:1;border-radius:10px;cursor:pointer}
+.v67-jk-star[aria-pressed="true"]{color:var(--acc)}
+.v67-jk-star:hover{background:var(--acc-soft,rgba(59,130,246,.1))}
+@media (max-width:330px){ .v67-jk-a{padding-right:48px} .v67-jk-chips .chip{padding-left:10px;padding-right:10px} }
+
 /* ═══ v67 · 글자 대비 WCAG AA(4.5:1) 보정 — v66 팔레트 위에 덮어쓰기(v60.css는 그대로) ═══
    다크: --ink3 #7B8391→#8F97A4, --ink4 #5C636F→#858D9B, 강조 글자 #3B82F6→#60A5FA,
          흰 글자 버튼 바탕 #3B82F6→#2563EB
