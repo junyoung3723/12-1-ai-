@@ -62,6 +62,8 @@ def load():
     questions = json.load(open(qpath, encoding='utf-8')) if os.path.exists(qpath) else {'prompts': {}, 'unlinked': []}
     hpath = os.path.join(ROOT, 'data', 'harvest.json')
     harvest = json.load(open(hpath, encoding='utf-8')) if os.path.exists(hpath) else {'chat': [], 'baze': []}
+    ppath = os.path.join(ROOT, 'data', 'pplx_study.json')
+    pplx = json.load(open(ppath, encoding='utf-8')) if os.path.exists(ppath) else {'meta': {}, 'sessions': []}
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
 
@@ -76,7 +78,7 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx
 
 
 def raw_block(raw, target=1300000):
@@ -105,12 +107,16 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
     if os.path.exists(css_extra):
         css = css + '\n' + open(css_extra, encoding='utf-8').read()
+    # 테마 정체성 레이어 — v60 뒤에 붙여 테마별 토큰(힉스필드·스튜디오·새벽·고대비·미드나잇)을 되돌린다.
+    themes_css = os.path.join(ROOT, 'src', 'themes.css')
+    if os.path.exists(themes_css):
+        css = css + '\n' + open(themes_css, encoding='utf-8').read()
     # FOLIO 2026 스킨 레이어 — v6·v60 뒤에 덧붙여 html[data-skin^="folio"] 에만 적용한다.
     folio_css = os.path.join(ROOT, 'src', 'folio.css')
     if os.path.exists(folio_css):
@@ -148,15 +154,16 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const SAPP=' + js_json(sapp) + ';\n'
         'const HARVEST=' + js_json(harvest) + ';\n'
         'const QUESTIONS=' + js_json(questions) + ';\n'
+        'const PPLXQ=' + js_json(pplx) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})

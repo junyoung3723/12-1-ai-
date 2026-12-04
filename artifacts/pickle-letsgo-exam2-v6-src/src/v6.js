@@ -41,6 +41,8 @@
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
   // 한별 피클 수확물(채팅 7건 + BAZE 3건) — `#/tasks`
   const HARV = (typeof HARVEST !== 'undefined' && HARVEST) ? HARVEST : { chat: [], baze: [] };
+  // 퍼플렉시티 학습 질문·답변 — 전수 재조사에서 새로 찾은 공부 세션(data/pplx_study.json → const PPLXQ)
+  const PPLX = (typeof PPLXQ !== 'undefined' && PPLXQ) ? PPLXQ : { meta: {}, sessions: [] };
   // 퍼플렉시티에 올린 질문 원문(한별 피클 55세션 수확, PR #58)
   const QP = (typeof QUESTIONS !== 'undefined' && QUESTIONS && QUESTIONS.prompts) ? QUESTIONS.prompts : {};
 
@@ -96,26 +98,32 @@
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
   };
-  // ── 테마 7종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다) · FOLIO 2026 두 버전은 folio.js가 등록한다.
+  // ── 테마 7종 ── 기본 테마(힉스필드)를 맨 앞에 두고, FOLIO 2026 두 버전은 맨 뒤에 둔다.
+  //    각 테마의 색·재질은 themes.css(기본 5종) · folio.css(FOLIO 2종)가 테마별로 따로 정의한다.
   const SKINS = {
-    studio: { label: '라이트', short: '라이트', desc: '화이트 배경 · 잉크 블루', sw: 'linear-gradient(135deg,#f7f8fa,#3b82f6)', def: 'light' },
+    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플·시안 글로우', sw: 'linear-gradient(135deg,#07090e,#9471f6)', def: 'dark' },
+    studio: { label: '스튜디오', short: '스튜디오', desc: '화이트·차콜 · 잉크 블루 모던', sw: 'linear-gradient(135deg,#f7f8fa,#2563eb)', def: 'light' },
+    sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
+    crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
+    midnight: { label: '미드나잇 오렌지', short: '미드나잇', desc: '미드나잇 네이비 · 코랄 포인트', sw: 'linear-gradient(135deg,#0b1020,#ff7a45)', def: 'dark' },
     // v70(PR #73): FOLIO 2026 두 버전 — folio.js가 같은 정의로 다시 등록한다(초기 상태 판정용으로 여기에도 둔다).
     folio: { label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프', sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark' },
     'folio-ivory': { label: 'FOLIO 2026 · 라이트 아이보리', short: '아이보리', desc: '아이보리 페이퍼 · 잉크 세리프 · 헤어라인', sw: 'linear-gradient(135deg,#f6f2ea 52%,#c2410c 53%)', def: 'light' },
-    hix: { label: '딥 차콜', short: '차콜', desc: '딥 차콜 다크 · 잉크 블루', sw: 'linear-gradient(135deg,#0d0f12,#3b82f6)', def: 'dark' },
-    sepia: { label: '웜 페이퍼', short: '웜', desc: '눈부심 줄인 미색 · 같은 강조색', sw: 'linear-gradient(135deg,#f4ecdc,#3b82f6)', def: 'light' },
-    crisp: { label: '고대비', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
-    midnight: { label: '딥 블랙', short: '딥블랙', desc: '더 어두운 차콜 · 잉크 블루', sw: 'linear-gradient(135deg,#08090b,#3b82f6)', def: 'dark' },
   };
+  // 라이트/다크 두 판이 모두 있는 테마만 ☀/☾ 전환 버튼을 보여 준다(테마 정체성 고정).
+  const SKIN_THEME_TOGGLE = { studio: true, crisp: true };
+  const DEFAULT_SKIN = 'hix';
+  const _skin0 = SKINS[store.get('skin3', DEFAULT_SKIN)] ? store.get('skin3', DEFAULT_SKIN) : DEFAULT_SKIN;
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
-    theme: store.get('theme', 'dark'),
+    // 저장된 theme가 없으면 지금 테마의 고유 밝기로 시작한다(힉스필드 → 다크, 스튜디오 → 라이트).
+    theme: store.get('theme', (SKINS[_skin0] && SKINS[_skin0].def) || 'dark'),
     // v60: 기본 테마를 힉스필드(딥 옵시디언 글래스)로 바꾼다. 키를 skin2로 올려
     //      예전에 'studio'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
     // v70(2026-12-05, PR #73 통합): FOLIO 2026 스킨 두 버전을 선택기에 추가하며 키를 skin3로 올린다.
-    //      단, 기본값은 사용자가 고른 딥 차콜 다크(hix)를 그대로 유지한다(FOLIO로 덮어쓰지 않음).
-    skin: SKINS[store.get('skin3', 'hix')] ? store.get('skin3', 'hix') : 'hix',
+    // v71(2026-12-05, pickle-hanbyeol): 기본 테마는 힉스필드. 저장값이 없거나 모르는 값이면 힉스필드로.
+    skin: _skin0,
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -127,6 +135,12 @@
   };
   const saveRead = () => store.set('read', Array.from(state.read));
   const saveMark = () => store.set('mark', Array.from(state.mark));
+  // 밝기가 한 가지인 테마(힉스필드·새벽·미드나잇·FOLIO 두 버전)는 저장된 theme 값과 무관하게
+  // 테마 고유 밝기로 고정한다 — 테마 정체성이 다른 테마의 밝기로 새지 않게.
+  if (!SKIN_THEME_TOGGLE[state.skin]) {
+    const d = (SKINS[state.skin] && SKINS[state.skin].def) || 'light';
+    if (state.theme !== d) { state.theme = d; store.set('theme', d); }
+  }
 
   /* ---------------------------------- data ---------------------------------- */
   const T = {};                       // transcriptId -> transcript
@@ -257,9 +271,9 @@
     const nav = [
       ['#/', '홈', '홈'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
-      ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
-    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data']);
+    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data', '#/pplx']);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
     <header class="hdr"><div class="wrap hdr-in">
@@ -272,9 +286,9 @@
       </nav>
       <div class="hdr-act">
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
-          <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
+          <div class="skinmenu" role="group" aria-label="테마 7종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
         </details>
-        ${state.skin === 'hix' ? '' : `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>`}
+        ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
       </div>
     </div></header>
     ${d3Bar()}
@@ -1160,7 +1174,66 @@
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 104개 --------------------------- */
+  /* ---------------------- 퍼플렉시티 학습 질문·답변 (전수 재조사) ---------------------- */
+  function pplxView() {
+    const S = PPLX.sessions || [];
+    const meta = PPLX.meta || {};
+    const c0 = meta.counts || {};
+    const subs = ORDER.filter(s => S.some(x => x.subject === s));
+    const card = (s) => {
+      const qa = s.qa || [];
+      return `<article class="cm-fc px-card" style="--c:${C[s.subject] || '#6366f1'}" data-subj="${esc(s.subject)}" data-txt="${esc((s.title + ' ' + qa.map(x => x.q + ' ' + x.a).join(' ')).toLowerCase())}">
+        <div class="cm-fc-hd"><span class="dot-g" style="background:${G[s.subject] || '#6d28d9'}">${SHORT[s.subject] || '기'}</span><div><b>${esc(s.title)}</b><span class="small muted">${esc(s.date)} ${s.period ? s.period + '교시' : '교시 미상'} · ${esc(s.kind || '')} · ${s.turns || qa.length}턴 · 질문 ${nf(s.q_chars)}자 / 답변 ${nf(s.a_chars)}자</span></div></div>
+        ${s.note ? `<p class="cm-sum">${esc(s.note)}</p>` : ''}
+        ${s.prompt_excerpt && s.lesson ? `<details class="cm-raw" style="margin-top:6px"><summary>첫 질문(수업 전사본) 앞부분</summary><blockquote class="cm-q">${esc(s.prompt_excerpt)}</blockquote></details>` : ''}
+        <div class="row" style="margin-top:8px">
+          ${s.lesson ? `<button class="btn btn-sm" data-lect="${esc(s.lesson)}">이 수업 열기 →</button>` : ''}
+          ${s.url ? `<a class="btn btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">퍼플렉시티 원본 ${ic('upRight')}</a>` : ''}
+        </div>
+        ${qa.map((x, j) => `<details class="cm-raw" style="margin-top:8px"><summary>질문 ${j + 1}. ${esc(String(x.q).slice(0, 54))}${String(x.q).length > 54 ? '…' : ''}</summary>
+          <blockquote class="cm-q" style="white-space:pre-wrap">${esc(x.q)}</blockquote>
+          <div class="ai-body" style="display:block;white-space:pre-wrap;font-size:13px;line-height:1.7">${esc(x.a)}</div>
+        </details>`).join('')}
+      </article>`;
+    };
+    return `${chrome('#/pplx')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">퍼플렉시티 학습 질문·답변</span>
+        <h1 class="course-title">새로 찾은 공부 세션 <em>${S.length}건</em> — 질문과 AI 답변 전문</h1>
+        <p class="lead muted" style="margin-top:8px">10/19~12/05 퍼플렉시티를 전수(기간 ${nf(c0.period_sessions || 0)}세션 + 라이브 12/03~05) 훑어, 앱에 없던 7과목 공부 세션만 담았습니다. 첫 질문이 수업 전사본인 경우 전문은 그 회차의 <b>전사본</b> 탭에 있고, 여기에는 이어서 물어본 질문과 답변을 실었습니다. 급우·교사 실명은 ○○ 처리.</p>
+        <div class="cal-stats"><span><b>${S.length}</b> 새 세션</span><span><b>${nf(c0.new_q_chars || 0)}</b>자 질문</span><span><b>${nf(c0.new_a_chars || 0)}</b>자 답변</span><span><b>${subs.length}</b> 과목</span></div></section>
+      <section class="sec" style="padding-top:8px">
+        <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center">
+          <input id="pxQ" class="srch" placeholder="질문·답변 검색" style="max-width:260px">
+          <button class="btn btn-sm btn-pri" data-psub="">전체 ${S.length}</button>
+          ${subs.map(sb => `<button class="btn btn-sm" data-psub="${esc(sb)}">${esc(sb)} ${S.filter(x => x.subject === sb).length}</button>`).join('')}
+        </div>
+        <div class="grid g-2" id="pxList">${S.map(card).join('')}</div>
+        <div class="empty" id="pxEmpty" style="padding:28px" hidden>조건에 맞는 세션이 없습니다.</div>
+      </section>
+    </main>${footer()}`;
+  }
+  function bindPplx() {
+    const q = $('#pxQ'), empty = $('#pxEmpty');
+    let sub = '';
+    const apply = () => {
+      const t = (q && q.value || '').trim().toLowerCase();
+      let n = 0;
+      $$('.px-card').forEach(el => {
+        const ok = (!sub || el.dataset.subj === sub) && (!t || (el.dataset.txt || '').includes(t));
+        el.hidden = !ok; if (ok) n++;
+      });
+      if (empty) empty.hidden = n > 0;
+    };
+    if (q) q.addEventListener('input', apply);
+    $$('[data-psub]').forEach(b => b.addEventListener('click', () => {
+      sub = b.dataset.psub || '';
+      $$('[data-psub]').forEach(x => x.classList.toggle('btn-pri', x === b));
+      apply();
+    }));
+  }
+
+  /* ---------------------- 회차별 학습앱 105개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
@@ -1853,6 +1926,7 @@
     else if (h === '#/cheat') app.innerHTML = cheatView();
     else if (h === '#/comments') { app.innerHTML = commentsView(); bindCm(); }
     else if (h === '#/tasks') app.innerHTML = tasksView();
+    else if (h === '#/pplx') { app.innerHTML = pplxView(); bindPplx(); }
     else if (h === '#/apps') app.innerHTML = appsIndexView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
