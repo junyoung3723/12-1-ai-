@@ -43,6 +43,10 @@ D-2 CTA→`#/d3`, 네비 탭→`#/courses`, 과목 카드→`#/course/…`, 강�
 - 스크린샷 `downloads/공부앱_unslop_홈.png`(390), `downloads/공부앱_unslop_상세.png`(1280, 플레이어 AI 해설)
 - 검증 도구 `tools_click_verify.py`, `tools_shot_pages.py`, `tools_shot_final.py`, `tools_unslop_patch.py`
 
-## 4. 배포
+## 4. 배포 결과
 
-- PR·머지·라이브 v66: 아래 ‘배포 결과’ 참고.
+- PR **#68** → main 머지 **`04e00cd`** (2026-12-05 01:04 KST).
+- `https://exam2-1019-1201.deed.page/` = **v66**, 5 files, **6,969,345 bytes** (배포 응답 HTTP 200). 고정 주소 `https://v66--exam2-1019-1201.deed.page/` 도 200.
+- 단일본 `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` = 빌드와 md5 동일(`1e67a97b2d6d7b49fa5962f90c815ec8`), 6,969,170 bytes.
+- 라이브 검증: `tools_click_verify.py https://exam2-1019-1201.deed.page/` — 1280×900·390×844 모두 네비·과목 카드·강의 카드→플레이어·탭→AI 해설·읽음 표시(`v6.read` 1건)·닫기·홈 복귀 PASS, 콘솔 0·예외 0·가로 넘침 0.
+- 배포 기록: `deploy/exam2_full/NOTES_v66.md`, 응답 `deploy/exam2_full/up_v66.json`.
