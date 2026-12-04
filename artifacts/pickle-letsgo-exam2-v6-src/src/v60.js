@@ -118,36 +118,36 @@
 
   /* ---------- 30기능 목록 ---------- */
   const FEATURES = [
-    { g: '시간·계획', i: '◷', t: examInfo().label + ' 집중 모드', d: '오늘부터 시험 전날까지 날짜별 플랜·다음 시험', go: '#/d3' },
-    { g: '시간·계획', i: '▤', t: '시험 시간표 · 당일 규정', d: '12/07~12/09 교시별 과목과 리마인더', go: '#/d3' },
-    { g: '시간·계획', i: '☑', t: planTitle() + ' 체크', d: planDays().map(p => p.lab.split(' · ')[0]).join(' · ') + ' 할 일 진행률', tool: 'plan3' },
-    { g: '시간·계획', i: '▦', t: '주별 캘린더 그리드', d: '10/19~12/03 수업·기록을 시간표로', go: '#/calendar' },
-    { g: '읽기', i: '▶', t: '강의 플레이어 8탭', d: '요약·AI 해설·포인트·앱·퀴즈·원문·링크', go: '#/courses' },
-    { g: '읽기', i: '▣', t: '내장 학습앱 ' + SAPPS.length + '개', d: '수업 1개 = 앱 1개(카드·빈칸·대조·재조립)', go: '#/apps' },
-    { g: '읽기', i: '❝', t: '선생님 코멘트 ' + CM.comments.length + '건', d: '시험 신호만 골라 정제문·원문으로', go: '#/comments' },
-    { g: '읽기', i: '◎', t: '출제 유추 랭킹', d: '코멘트·해설을 종합한 예상 포인트 확률순', tool: 'forecast' },
-    { g: '읽기', i: '▥', t: '날짜 블록 아카이브', d: '수업이 있던 날을 블로그처럼', go: '#/archive' },
-    { g: '읽기', i: '⌕', t: '통합 검색', d: '기록·카드·강의·코멘트를 한 번에', tool: 'search' },
-    { g: '읽기', i: '◔', t: '회독 카운터', d: '강의별 읽은 횟수를 세어 과목별 회독', tool: 'rounds' },
-    { g: '읽기', i: '★', t: '북마크', d: '다시 볼 강의를 모아 두기', tool: 'progress' },
-    { g: '읽기', i: '▮', t: '형광펜', d: 'AI 해설·요약 문단에 밑줄 저장 — 플레이어에서 켜기', go: '#/courses' },
-    { g: '읽기', i: 'Aa', t: '읽기 설정', d: '글꼴·글자 크기·행간·단 수 조절', tool: 'prefs' },
-    { g: '암기', i: '◐', t: '암기 가림막', d: '답을 가리고 먼저 떠올리기', tool: 'mask' },
-    { g: '암기', i: '▤', t: '플래시카드', d: '과목별 카드 뒤집기', tool: 'flash' },
-    { g: '암기', i: '⇄', t: '비교표', d: '헷갈리는 개념 22쌍 나란히', tool: 'compare' },
-    { g: '암기', i: '⚠', t: '오개념 방어', d: '자주 틀리는 함정 문장', tool: 'guard' },
-    { g: '암기', i: '◉', t: '랜덤 퀴즈', d: '전 과목 무작위 10문항', tool: 'quiz' },
-    { g: '실전', i: 'O/X', t: 'OX 퀴즈', d: '함정 문장으로 만든 O/X 20문항', tool: 'ox' },
-    { g: '실전', i: '✎', t: '서술형 연습', d: '12문항 · 모범답안 공개', tool: 'essay' },
-    { g: '실전', i: '✓', t: '서술형 키워드 체크', d: '내 답에 들어간 키워드와 빠진 키워드', tool: 'kw' },
-    { g: '실전', i: '◍', t: '실전 OMR ' + MOCK_ALL.length + '문항', d: '5지선다 · 자동 채점 · 문항별 해설', go: '#/mock' },
-    { g: '실전', i: '▤', t: '왼쪽 OMR 응답표', d: '전체 문항 번호·응답·표시·채점 상태', go: '#/mock' },
-    { g: '실전', i: '⏱', t: '시험 타이머 40분', d: '과목별 40분 · 초과 표시', go: '#/mock' },
-    { g: '실전', i: '◈', t: '문항 시각 힌트', d: '답을 글로 주지 않는 개념 구조 도식', go: '#/mock' },
-    { g: '실전', i: '✗', t: '오답 노트', d: '틀린 문항만 모아 재시험', go: '#/mock' },
-    { g: '집중', i: '⏱', t: '포모도로 타이머', d: '25분 집중 · 5분 휴식', tool: 'timer' },
-    { g: '집중', i: '▤', t: '10분 치트시트', d: '7과목 초압축 요약 + 타이머', go: '#/cheat' },
-    { g: '집중', i: '☑', t: '시험 직전 체크리스트', d: '준비물·당일 규정·마지막 확인', tool: 'checklist' },
+    { g: '시간·계획', i: 'clock', t: examInfo().label + ' 집중 모드', d: '오늘부터 시험 전날까지 날짜별 플랜·다음 시험', go: '#/d3' },
+    { g: '시간·계획', i: 'cards', t: '시험 시간표 · 당일 규정', d: '12/07~12/09 교시별 과목과 리마인더', go: '#/d3' },
+    { g: '시간·계획', i: 'plan', t: planTitle() + ' 체크', d: planDays().map(p => p.lab.split(' · ')[0]).join(' · ') + ' 할 일 진행률', tool: 'plan3' },
+    { g: '시간·계획', i: 'planner', t: '주별 캘린더 그리드', d: '10/19~12/03 수업·기록을 시간표로', go: '#/calendar' },
+    { g: '읽기', i: 'play', t: '강의 플레이어 8탭', d: '요약·AI 해설·포인트·앱·퀴즈·원문·링크', go: '#/courses' },
+    { g: '읽기', i: 'layers', t: '내장 학습앱 ' + SAPPS.length + '개', d: '수업 1개 = 앱 1개(카드·빈칸·대조·재조립)', go: '#/apps' },
+    { g: '읽기', i: 'quote', t: '선생님 코멘트 ' + CM.comments.length + '건', d: '시험 신호만 골라 정제문·원문으로', go: '#/comments' },
+    { g: '읽기', i: 'target', t: '출제 유추 랭킹', d: '코멘트·해설을 종합한 예상 포인트 확률순', tool: 'forecast' },
+    { g: '읽기', i: 'archive', t: '날짜 블록 아카이브', d: '수업이 있던 날을 블로그처럼', go: '#/archive' },
+    { g: '읽기', i: 'search', t: '통합 검색', d: '기록·카드·강의·코멘트를 한 번에', tool: 'search' },
+    { g: '읽기', i: 'progress', t: '회독 카운터', d: '강의별 읽은 횟수를 세어 과목별 회독', tool: 'rounds' },
+    { g: '읽기', i: 'star', t: '북마크', d: '다시 볼 강의를 모아 두기', tool: 'progress' },
+    { g: '읽기', i: 'highlight', t: '형광펜', d: 'AI 해설·요약 문단에 밑줄 저장 — 플레이어에서 켜기', go: '#/courses' },
+    { g: '읽기', i: 'prefs', t: '읽기 설정', d: '글꼴·글자 크기·행간·단 수 조절', tool: 'prefs' },
+    { g: '암기', i: 'mask', t: '암기 가림막', d: '답을 가리고 먼저 떠올리기', tool: 'mask' },
+    { g: '암기', i: 'cards', t: '플래시카드', d: '과목별 카드 뒤집기', tool: 'flash' },
+    { g: '암기', i: 'compare', t: '비교표', d: '헷갈리는 개념 22쌍 나란히', tool: 'compare' },
+    { g: '암기', i: 'alert', t: '오개념 방어', d: '자주 틀리는 함정 문장', tool: 'guard' },
+    { g: '암기', i: 'quiz', t: '랜덤 퀴즈', d: '전 과목 무작위 10문항', tool: 'quiz' },
+    { g: '실전', i: 'ox', t: 'OX 퀴즈', d: '함정 문장으로 만든 O/X 20문항', tool: 'ox' },
+    { g: '실전', i: 'pen', t: '서술형 연습', d: '12문항 · 모범답안 공개', tool: 'essay' },
+    { g: '실전', i: 'kw', t: '서술형 키워드 체크', d: '내 답에 들어간 키워드와 빠진 키워드', tool: 'kw' },
+    { g: '실전', i: 'ox', t: '실전 OMR ' + MOCK_ALL.length + '문항', d: '5지선다 · 자동 채점 · 문항별 해설', go: '#/mock' },
+    { g: '실전', i: 'cards', t: '왼쪽 OMR 응답표', d: '전체 문항 번호·응답·표시·채점 상태', go: '#/mock' },
+    { g: '실전', i: 'timer', t: '시험 타이머 40분', d: '과목별 40분 · 초과 표시', go: '#/mock' },
+    { g: '실전', i: 'target', t: '문항 시각 힌트', d: '답을 글로 주지 않는 개념 구조 도식', go: '#/mock' },
+    { g: '실전', i: 'wrong', t: '오답 노트', d: '틀린 문항만 모아 재시험', go: '#/mock' },
+    { g: '집중', i: 'timer', t: '포모도로 타이머', d: '25분 집중 · 5분 휴식', tool: 'timer' },
+    { g: '집중', i: 'cards', t: '10분 치트시트', d: '7과목 초압축 요약 + 타이머', go: '#/cheat' },
+    { g: '집중', i: 'plan', t: '시험 직전 체크리스트', d: '준비물·당일 규정·마지막 확인', tool: 'checklist' },
   ];
   const FH_GROUPS = ['시간·계획', '읽기', '암기', '실전', '집중'];
 
@@ -175,7 +175,7 @@
   };
   function applyPref() {
     const r = document.documentElement.style;
-    document.documentElement.setAttribute('data-read', PREF.cols > 1 ? 'cols' : '1');
+    document.documentElement.setAttribute('data-read-pref', PREF.cols > 1 ? 'cols' : '1');
     r.setProperty('--read-font', PREF_FONT[PREF.font] || PREF_FONT.sans);
     r.setProperty('--read-size', PREF.size + 'px');
     r.setProperty('--read-lh', String(PREF.lh));
@@ -214,7 +214,7 @@
       <span class="m-hide">${esc(planTitle())} <b>${pc.done}/${pc.all}</b></span>
       <span class="sp"></span>
       <span class="m-hide">회독 <b>${roundTotal()}</b>회 · 형광펜 <b>${hlCount()}</b></span>
-      <a href="#/d3">${esc(I.label)} 집중 모드 →</a>
+      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
     </div></div>`;
   }
 
@@ -299,7 +299,7 @@
             <div class="fi">시험 중 질문은 손 들고 감독관에게</div>
           </div></div>
         </div>
-        <div class="note" style="margin-top:14px">
+        <div class="note" style="margin-top:16px">
           <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 이 화면의 시험 날짜·교시·과목은 저장소에서 확인된 값(12/07~12/09)만 썼습니다. 입실 시각·준비물처럼 확인되지 않은 값은 ‘미확인’으로 두었으니 학교 공지·담임 안내를 우선하세요.
         </div>
       </section>
@@ -325,7 +325,7 @@
     const pc = planCounts();
     if (!days.length) return '<div class="empty">시험이 끝났습니다. 오답 노트로 복기하세요.</div>';
     return `<div class="small muted" style="margin-bottom:12px">${esc(planTitle())} ${pc.done}/${pc.all} 완료 · 체크하면 앱 전체 상단 ${esc(examInfo().label)} 바에 반영됩니다.</div>
-      ${days.map(d => `<div class="d3day" style="margin-bottom:10px">
+      ${days.map(d => `<div class="d3day" style="margin-bottom:12px">
         <div class="d3day-hd"><b>${esc(d.lab)}</b><span class="tag">${esc(d.focus)}</span></div>
         ${d.tasks.map(t => { const k = d.key + '|' + t.s; const on = planOn(k); return `<label class="d3task ${on ? 'done' : ''}"><input type="checkbox" data-plan="${esc(k)}" ${on ? 'checked' : ''}><span><b>${esc(t.s)}</b><em>${esc(t.t)} · ${t.min}분</em></span></label>`; }).join('')}
       </div>`).join('')}`;
@@ -344,8 +344,8 @@
     <main class="wrap">
       <section class="course-head">
         <span class="eyebrow">기능 허브 · ${n}가지</span>
-        <h1 class="course-title">공부에 쓰는 <em>${n}가지 기능</em>을 한 화면에</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">읽기·암기·실전·집중을 나눠 놓았습니다. 카드를 누르면 바로 열리고, 체크·진도·형광펜은 이 브라우저에 저장됩니다.</p>
+        <h1 class="course-title">공부 기능 ${n}가지</h1>
+        <p class="lead muted" style="margin-top:8px;font-size:12px">읽기·암기·실전·집중. 카드를 누르면 열리고, 체크·진도·형광펜은 브라우저에 저장됩니다.</p>
         <div class="fh-stat">${stats.map(([v, l]) => `<div><b>${nf(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>
       </section>
       ${FH_GROUPS.map(g => {
@@ -357,14 +357,14 @@
         const attrs = f.go ? `href="${esc(f.go)}"` : `data-tool="${esc(f.tool)}"`;
         const tag = f.go ? 'a' : 'button';
         return `<${tag} class="fh-card" ${attrs}>
-              <span class="n">${pad(idx)}</span><span class="ic">${esc(f.i)}</span>
+              <span class="n">${pad(idx)}</span><span class="ic">${ic(f.i)}</span>
               <b>${esc(f.t)}</b><span class="d">${esc(f.d)}</span>
-              <span class="go">${f.go ? '열기 →' : '도구 열기 →'}</span>
+              <span class="go">${f.go ? '열기' : '도구'} ${ic('arrowR')}</span>
             </${tag}>`;
       }).join('')}
         </div>`;
     }).join('')}
-      <div class="note" style="margin-top:22px">이 앱은 학생이 공부하려고 만든 도구입니다. 학교 공식 발행물이 아니며, 시험 일정은 저장소에서 확인된 값만 사용합니다.</div>
+      <div class="note" style="margin-top:24px">이 앱은 학생이 공부하려고 만든 도구입니다. 학교 공식 발행물이 아니며, 시험 일정은 저장소에서 확인된 값만 사용합니다.</div>
     </main>${footer()}`;
   }
 
@@ -376,8 +376,8 @@
     const list = LEC_BY_SUBJ[s] || [];
     const tot = list.reduce((n, l) => n + roundsOf(l.id), 0);
     const chs = (COURSE.find(c => c.subj === s) || { chapters: [] }).chapters;
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">${ORDER.map(x => `<button class="chip" data-rounds-subj="${esc(x)}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
-      <div class="small muted" style="margin-bottom:10px">${esc(s)} · ${chs.length}단원 · ${list.length}강의 · 총 <b>${tot}</b>회독</div>
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">${ORDER.map(x => `<button class="chip" data-rounds-subj="${esc(x)}" style="${x === s ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>
+      <div class="small muted" style="margin-bottom:12px">${esc(s)} · ${chs.length}단원 · ${list.length}강의 · 총 <b>${tot}</b>회독</div>
       ${chs.map(ch => {
       const chTot = ch.lectures.reduce((n, l) => n + roundsOf(l.id), 0);
       return `<div class="round-ch"><div class="round-ch-hd"><b>${esc(ch.unit || ch.title)}</b><span>${ch.lectures.filter(l => roundsOf(l.id) > 0).length}/${ch.lectures.length}강의 · ${chTot}회독</span></div>
@@ -425,10 +425,10 @@
     if (!oxState.list.length || oxState.filter !== s) oxNew(s);
     const right = oxState.list.reduce((n, o, i) => n + (oxState.picked[i] === o.a ? 1 : 0), 0);
     const done = oxState.picked.filter(x => x !== undefined).length;
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         ${['전체', ...ORDER].map(x => `<button class="chip" data-ox-subj="${esc(x)}" style="${x === s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span class="small muted">${oxState.list.length}문항 · O/X로 답하고 바로 해설</span>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><span class="small muted">${oxState.list.length}문항 · O/X로 답하고 바로 해설</span>
         <span class="kw-score">정답 <b>${right}</b> / ${done || 0}</span>
         <button class="btn btn-sm" data-ox-new="1" style="margin-left:auto">새 20문항</button></div>
       <div class="ox-q">
@@ -453,10 +453,10 @@
     const s = subj || kwState.subj || '전체';
     kwState.subj = s;
     const list = (EXTRA.essay || []).filter(e => s === '전체' || e.s === s);
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         ${['전체', ...ORDER].map(x => `<button class="chip" data-kw-subj="${esc(x)}" style="${x === s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div class="small muted" style="margin-bottom:10px">답을 쓴 뒤 <b>내 답에 들어간 키워드</b>를 눌러 보세요. 빠진 키워드가 채점에서 감점되는 자리입니다.</div>
+      <div class="small muted" style="margin-bottom:12px">답을 쓴 뒤 <b>내 답에 들어간 키워드</b>를 눌러 보세요. 빠진 키워드가 채점에서 감점되는 자리입니다.</div>
       ${list.length ? list.map(e => {
       const k = 'kw:' + e.id;
       const on = store.get('kw', {})[k] || [];
@@ -482,11 +482,11 @@
       (f.questions || []).forEach(q => rows.push({ subj: x, p: q.p || 0, q: q.q, why: q.why }));
     });
     rows.sort((a, b) => b.p - a.p);
-    return `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+    return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
         <button class="chip" data-fc-subj="" style="${!s ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">전체</button>
         ${ORDER.filter(x => (CM.forecast || {})[x]).map(x => `<button class="chip" data-fc-subj="${esc(x)}" style="${s === x ? 'background:var(--acc);color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}
       </div>
-      <div class="small muted" style="margin-bottom:10px">코멘트의 직접성(출제 예고 &gt; 개념 강조)으로 매긴 확률입니다. 확률은 예측이며 확정이 아닙니다.</div>
+      <div class="small muted" style="margin-bottom:12px">코멘트의 직접성(출제 예고 &gt; 개념 강조)으로 매긴 확률입니다. 확률은 예측이며 확정이 아닙니다.</div>
       ${rows.map((r, i) => `<div class="cm-q-row" style="--c:${C[r.subj] || '#6366f1'}">
         <span class="cm-p">${Math.round(r.p * 100)}%</span>
         <div><b>${esc(r.q)}</b><span class="small muted">${esc(r.subj)} — ${esc(r.why || '')}</span></div>
@@ -496,7 +496,7 @@
   /* ---------- 도구: 시험 직전 체크리스트 ---------- */
   function toolChecklist() {
     const done = CHECK_ITEMS.filter(c => isD3(c.k)).length;
-    return `<div class="small muted" style="margin-bottom:10px">${done}/${CHECK_ITEMS.length} 확인 · 체크는 이 브라우저에 저장됩니다.</div>
+    return `<div class="small muted" style="margin-bottom:12px">${done}/${CHECK_ITEMS.length} 확인 · 체크는 이 브라우저에 저장됩니다.</div>
       <div class="chk-list">
       ${CHECK_ITEMS.map(c => `<label class="chk-item"><input type="checkbox" data-check="${esc(c.k)}" ${isD3(c.k) ? 'checked' : ''}><div><b>${esc(c.t)}</b><span>${esc(c.d)}</span></div></label>`).join('')}
       </div>
@@ -514,7 +514,7 @@
       <div class="pref-row"><b>행간</b><div class="seg">${lhs.map(([n, l]) => `<button data-pref-lh="${n}" class="${PREF.lh === n ? 'on' : ''}">${l}</button>`).join('')}</div></div>
       <div class="pref-row"><b>단 수</b><div class="seg">${[1, 2, 3].map(c => `<button data-pref-cols="${c}" class="${PREF.cols === c ? 'on' : ''}">${c}단</button>`).join('')}</div></div>
     </div>
-    <div class="pl-card" style="margin-top:14px"><h4>이 설정이 적용되는 곳</h4>
+    <div class="pl-card" style="margin-top:16px"><h4>이 설정이 적용되는 곳</h4>
       <div class="readable" style="font-size:var(--read-size,15px);line-height:var(--read-lh,1.8);font-family:var(--read-font,sans-serif)">
         <p>강의 플레이어의 AI 해설과 요약 문단, 날짜 글의 본문에 바로 적용됩니다. 지금 이 문단도 같은 설정으로 보입니다.</p>
         <p>시험 직전에는 글자를 조금 크게, 새벽 회독에는 행간을 넓게 두는 식으로 바꿔 쓰세요.</p>
@@ -522,7 +522,7 @@
     <div class="pl-card" style="margin-top:12px"><h4>형광펜</h4>
       <div class="focus-list"><div class="fi">플레이어에서 <b>형광펜</b> 버튼을 켜면 AI 해설·요약 문단을 눌러 밑줄을 남길 수 있습니다.</div>
       <div class="fi">저장된 형광펜 <b>${hlCount()}</b>개 · 회독 <b>${roundTotal()}</b>회</div></div>
-      <button class="btn btn-sm" data-hl-clear="1" style="margin-top:10px">형광펜 모두 지우기</button></div>`;
+      <button class="btn btn-sm" data-hl-clear="1" style="margin-top:12px">형광펜 모두 지우기</button></div>`;
   }
 
   /* ---------- 문항 시각 힌트 (글자로 답을 주지 않는 개념 구조 도식) ---------- */
@@ -579,7 +579,7 @@
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title">
         <div class="kicker">시각 힌트 · ${esc(q.subj || '')} ${mock.i + 1}번</div><h2>${esc(q.unit || '개념 구조')}</h2>
         <div class="sub"><span class="chip">글자 없는 단서</span><span class="muted">답을 알려 주지 않습니다</span></div></div>
-        <button class="icon-btn" data-close aria-label="닫기">✕</button></div>
+        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">${mockHintHTML()}</div>
       <div class="sheet-ft"><button class="btn btn-ghost btn-sm" data-close>닫기</button></div>
     </div></div>`);
