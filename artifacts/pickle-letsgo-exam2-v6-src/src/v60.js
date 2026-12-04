@@ -209,13 +209,13 @@
     const pc = planCounts();
     return `<div class="d3bar"><div class="wrap d3bar-in">
       <span class="dd"><i></i>${esc(I.label)}</span>
-      <span>다음 시험 <b>${esc(nextExamText())}</b></span>
+      <span class="v67-nx"><span class="v67-nxl">다음 시험 </span><b>${esc(v67NextText())}</b></span>
       <span class="sp"></span>
       <span class="m-hide">${esc(planTitle())} <b>${pc.done}/${pc.all}</b></span>
       <span class="sp"></span>
       <span class="m-hide">회독 <b>${roundTotal()}</b>회 · 형광펜 <b>${hlCount()}</b></span>
       ${d3BarExtra()}
-      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
+      <a href="#/d3" class="v67-d3go" aria-label="${esc(I.label)} 집중 모드"><span class="v67-d3l">${esc(I.label)} 집중 모드</span> ${ic('arrowR')}</a>
     </div></div>`;
   }
 

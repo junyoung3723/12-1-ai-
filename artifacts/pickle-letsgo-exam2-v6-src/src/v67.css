@@ -233,3 +233,100 @@ html[data-skin="crisp"] .cc-b.none{color:var(--ink)}
   .hdr-in .nav::-webkit-scrollbar{display:none}
   .hdr-in .nav a{flex:none}
 }
+
+/* ═══ v67.2 · 홈 '시험 흐름' · 바로가기 · 모바일 D-day 바 한 줄 (pickle-letsgo 2026-12-05) ═══ */
+.v67b-top{display:grid;gap:12px;margin:16px 0 4px}
+@media (min-width:1000px){.v67b-top{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}}
+.v67b-flow{padding:14px 16px;min-width:0}
+.v67b-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.v67b-hd .k{font-size:12px;font-weight:700;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:1px 8px}
+.v67b-hd b{font-size:17px;color:var(--ink)}
+.v67b-hd .small{flex-basis:100%;min-width:0;overflow-wrap:anywhere}
+.v67b-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:var(--acc-soft,rgba(96,165,250,.1));color:var(--ink)}
+.v67b-note .btn{margin-left:6px}
+.v67b-slots{display:grid;gap:8px;margin-top:10px}
+.v67b-slot{border:1px solid var(--line);border-left:4px solid var(--g,var(--acc));border-radius:12px;background:var(--surface);min-width:0}
+.v67b-slot.cur{border-color:var(--acc);border-left-color:var(--g,var(--acc))}
+.v67b-slot.done{opacity:1;border-style:dashed;border-left-style:solid}
+.v67b-slot>summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;cursor:pointer;list-style:none}
+.v67b-slot>summary::-webkit-details-marker{display:none}
+.v67b-slot>summary .p{font-size:12.5px;color:var(--ink2);flex:none}
+.v67b-slot>summary .s{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.v67b-slot>summary .t{font-size:12px;color:var(--ink3);font-family:var(--mono);flex:none}
+.v67b-slot>summary .st{font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:999px;border:1px solid var(--line2,var(--line));color:var(--ink);flex:none}
+.v67b-slot.cur>summary .st{border-color:var(--acc);color:var(--acc)}
+.v67b-slot>summary .n{font-size:12px;color:var(--ink2);font-family:var(--mono);flex:none;min-width:2.4em;text-align:right}
+.v67b-list{list-style:none;margin:0;padding:0 8px 8px;display:grid;gap:2px}
+.v67b-list li{display:flex;align-items:center;gap:6px;min-width:0;border-top:1px solid var(--line3,var(--line))}
+.v67b-chk{display:flex;align-items:flex-start;gap:10px;flex:1 1 auto;min-width:0;min-height:44px;padding:8px 4px;cursor:pointer}
+.v67b-chk input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc-fill,var(--acc))}
+.v67b-chk span{display:flex;flex-direction:column;min-width:0}
+.v67b-chk b{font-size:14px;color:var(--ink)}
+.v67b-chk em{font-style:normal;font-size:12.5px;color:var(--ink2);overflow-wrap:anywhere;line-height:1.45}
+.v67b-list li.on b{text-decoration:line-through;text-decoration-color:var(--ink3)}
+.v67b-go{flex:none;min-height:44px;min-width:52px}
+.v67b-end{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:4px 12px 12px}
+.v67b-end .btn{min-height:44px}
+.v67b-done{padding:4px 12px 12px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.v67b-done .btn{min-height:44px}
+.v67b-foot{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;color:var(--ink2)}
+.v67b-link{background:none;border:0;padding:0 2px;min-height:44px;color:var(--acc);font:inherit;text-decoration:underline;cursor:pointer}
+.v67b-src{margin:6px 0 0;color:var(--ink2)}
+.v67b-sc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
+.v67b-sc a,.v67b-sc button{display:flex;align-items:center;gap:10px;min-height:52px;min-width:0;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;font:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+.v67b-sc a:hover,.v67b-sc button:hover{border-color:var(--acc)}
+.v67b-sc .ti{flex:none;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--acc-soft,rgba(96,165,250,.12));color:var(--acc)}
+.v67b-sc .ti .ic{width:16px;height:16px}
+.v67b-sc .tx{display:flex;flex-direction:column;min-width:0}
+.v67b-sc .tx b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v67b-sc .tx span{font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:640px) and (max-width:999px){.v67b-sc{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-width:300px){.v67b-sc{grid-template-columns:minmax(0,1fr)}.v67b-sc a,.v67b-sc button{min-height:46px}}
+html[data-zen] .v67b-sc{display:none}
+
+/* 모바일 D-day 바: 3줄(약 120px) → 한 줄. 진행 수치는 홈·D-day 화면에 그대로 있다. */
+@media (max-width:640px){
+  .d3bar-in{flex-wrap:nowrap;gap:8px;min-height:40px;padding-top:0;padding-bottom:0;overflow:hidden}
+  .d3bar .m-hide,.d3bar .sp{display:none}
+  .d3bar .dd{flex:none;padding:1px 6px}
+  .d3bar .v67-nx{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .d3bar .v67-nxl{display:none}
+  .d3bar .v67-pill{flex:none;min-height:40px}
+  .d3bar a.v67-d3go{flex:none;min-height:40px;min-width:44px;justify-content:center;margin-left:0}
+  .d3bar .v67-d3l{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+@media (max-width:640px) and (pointer:coarse){ .d3bar-in{min-height:44px} .d3bar a.v67-d3go,.d3bar .v67-pill{min-height:44px} }
+/* FOLIO 2026 모바일 탭바: 4열 격자(메뉴 10개 → 3줄·약 140px, 글자 8~9px) → 한 줄 가로 스크롤 */
+@media (max-width:860px){
+  html[data-skin^="folio"] body .tabbar{display:flex!important;grid-template-columns:none;overflow-x:auto;scrollbar-width:none}
+  html[data-skin^="folio"] body .tabbar a{flex:1 0 auto;min-width:56px;border-bottom:0!important;border-right:1px solid var(--line3);font-size:11px!important;letter-spacing:.02em!important;color:var(--ink3)}
+  html[data-skin^="folio"] body .tabbar a.on{color:var(--ink)}
+  html[data-skin^="folio"] body{padding-bottom:64px}
+}
+/* FOLIO 2026(v70) 위 보정: 좁은 화면 머리글 넘침(집중 모드 버튼이 더해져 '아이보리' 이름이 밀어냄) · 글자 대비 AA */
+@media (max-width:420px){
+  html[data-skin^="folio"] body .skindd>summary{font-size:0;gap:0;min-width:44px;padding-left:0;padding-right:0;justify-content:center}
+  html[data-skin^="folio"] body .hdr-act{gap:6px}
+}
+html[data-skin^="folio"][data-theme="dark"][data-skin]{--ink4:#8F887C}
+html[data-skin^="folio"][data-theme="light"][data-skin]{--ink4:#6A6355}
+html[data-skin^="folio"][data-skin] .v67b-hd .k,html[data-skin^="folio"][data-skin] .v67b-slot.cur>summary .st,
+html[data-skin^="folio"][data-skin] .v67b-link,html[data-skin^="folio"][data-skin] .v67b-sc .ti,
+html[data-skin^="folio"][data-skin] .dtag,html[data-skin^="folio"][data-skin] .badge.ai{color:var(--acc-t)}
+html[data-skin^="folio"] .v67b-slot,html[data-skin^="folio"] .v67b-sc a,html[data-skin^="folio"] .v67b-sc button,html[data-skin^="folio"] .v67b-note{border-radius:var(--r,3px)}
+html[data-skin^="folio"] .v67b-hd b{font-family:var(--serif);font-weight:600}
+/* v60.css 604행이 !important로 강의 목록 'AI' 배지를 --acc(#C2410C, 다크 바탕 3.8:1)로 칠한다 → FOLIO에서는 글자용 --acc-t */
+html[data-skin^="folio"][data-skin] .lecture .tags .badge.ai{color:var(--acc-t)!important}
+/* FOLIO 280px: 'FOLIO 2026' 글자가 머리글 버튼을 화면 밖으로 밀던 문제(49px 넘침) */
+@media (max-width:330px){
+  html[data-skin^="folio"] body .hdr-in .brand{flex:1 1 auto;min-width:0;overflow:hidden}
+  html[data-skin^="folio"] body .hdr-in .brand-txt{min-width:0;overflow:hidden}
+  html[data-skin^="folio"] body .hdr-in .brand-name{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  html[data-skin^="folio"] body .hdr-act{gap:4px;flex:none}
+  .v67b-slot>summary .t{display:none}
+}
+html[data-skin^="folio"][data-theme="light"][data-skin] .v67-set .badge.mk{color:var(--acc-t)}
+/* FOLIO: '지금 시험 중' 칸(--ok 섞은 바탕) 위 보조 글자 대비 */
+html[data-skin^="folio"][data-skin] .v67-live.on .k,html[data-skin^="folio"][data-skin] .v67-live.on .small.muted{color:var(--ink2)}
+/* FOLIO 스킨 메뉴: folio.css의 고정 폭(300px)이 v71 좁은 화면 보정(left/right 12px)을 이겨 280px에서 오른쪽이 잘리던 문제 */
+@media (max-width:520px){ html[data-skin^="folio"] body .skinmenu{width:auto;max-width:none;left:12px;right:12px} }

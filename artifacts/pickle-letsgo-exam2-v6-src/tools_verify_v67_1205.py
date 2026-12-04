@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v67 기능 스모크 테스트 (headless chromium, pickle-letsgo 2026-12-05) — main v70(FOLIO·skin3) 병합 후 + 학습 도구 50(#/study-tools).
+"""v67 기능 스모크 테스트 (headless chromium, pickle-letsgo 2026-12-05) — main v70(FOLIO·skin3) 병합 후 + 학습 도구 50(#/study-tools) + v67.2 시험 흐름(G).
 usage: python3 tools_verify_v67_1205.py ../exam2-full-1019-1201-app.html /tmp/v67-smoke.json [스크린샷 폴더]"""
 import json, os, sys
 from playwright.sync_api import sync_playwright
@@ -12,8 +12,8 @@ def ok(name, cond, info=''):
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    def page(clock, w=360, h=780, init=None, skin='hix'):
-        ctx = b.new_context(viewport={'width': w, 'height': h}, timezone_id='Asia/Seoul', locale='ko-KR', accept_downloads=True)
+    def page(clock, w=360, h=780, init=None, skin='hix', dl=True):
+        ctx = b.new_context(viewport={'width': w, 'height': h}, timezone_id='Asia/Seoul', locale='ko-KR', accept_downloads=dl)  # file:// + accept_downloads → 새로고침 때 localStorage가 비는 Playwright 동작이 있어 새로고침 검사는 dl=False
         ctx.add_init_script(FAKE % clock)
         if init: ctx.add_init_script(init)
         if skin: ctx.add_init_script("try{if(!localStorage.getItem('v6.skin3'))localStorage.setItem('v6.skin3',JSON.stringify('%s'))}catch(e){}" % skin)
@@ -109,9 +109,9 @@ with sync_playwright() as p:
     ok('no page/console errors (12/05 session)', not errs, errs[:3])
     # import (merge) into fresh context
     ctx.close()
-    ctx, pg, errs = page('2026-12-05T21:00:00+09:00')
+    ctx, pg, errs = page('2026-12-05T21:00:00+09:00', dl=False)
     pg.evaluate("location.hash='#/tools'"); pg.wait_for_timeout(120); pg.locator('[data-tool="backup"]').first.click(); pg.wait_for_timeout(150)
-    pg.fill('#v67paste', json.dumps(bk)); pg.locator('[data-v67="import-paste"]').click(); pg.wait_for_timeout(200); pg.wait_for_timeout(2300); pg.wait_for_load_state('load')
+    pg.fill('#v67paste', json.dumps(bk)); pg.locator('[data-v67="import-paste"]').click(); pg.wait_for_timeout(200); pg.wait_for_timeout(3300); pg.wait_for_load_state('load')
     ok('import merges keys after reload', pg.evaluate("!!localStorage.getItem('v6.v67.srs') && !!localStorage.getItem('v6.v67.post')"), pg.evaluate("Object.keys(localStorage).join(',')") + ' | bk:' + ','.join(bk['keys'].keys()))
     ok('no errors (import session)', not errs, errs[:3])
     ctx.close()
@@ -200,6 +200,79 @@ with sync_playwright() as p:
     ok('study-tools renders on folio-ivory', pg.locator('.v67-jk-card').count() == 50)
     ok('no errors (folio)', not errs, errs[:3])
     ctx.close()
+    # G) v67.2 — 홈 '시험 흐름'(D-2·D-1·당일·시험 직후 전환) · 바로가기 · 한 줄 D-day 바 · FOLIO 탭바
+    ctx, pg, errs = page('2026-12-05T10:00:00+09:00', dl=False)
+    ok('v67.2 home: flow card on top', pg.locator('main > .v67b-top #v67flow').count() == 1)
+    ok('v67.2 D-2: head 다음 시험 · 12/07', '다음 시험' in pg.locator('.v67b-hd .k').inner_text() and '12/07' in pg.locator('.v67b-hd b').inner_text(), pg.locator('.v67b-hd').inner_text())
+    ok('v67.2 D-2: 1교시 독서와작문 open first, 2교시 물리학Ⅰ', pg.locator('.v67b-slot').count() == 2 and pg.locator('.v67b-slot').first.get_attribute('open') is not None and '독서와작문' in pg.locator('.v67b-slot').first.locator('summary').inner_text() and '물리학Ⅰ' in pg.locator('.v67b-slot').nth(1).locator('summary').inner_text())
+    sc = pg.locator('.v67b-slot').first.locator('.v67b-list li').count(); ok('v67.2 per-period checklist ≥4 items', sc >= 4, sc)
+    ok('v67.2 scope text comes from cheat data', '134~221쪽' in pg.locator('.v67b-slot').first.inner_text())
+    pg.locator('.v67b-slot').first.locator('input[data-v67b-chk]').first.check(); pg.wait_for_timeout(100)
+    ok('v67.2 check saved (v6.v67.pchk)', pg.evaluate("Object.keys(JSON.parse(localStorage.getItem('v6.v67.pchk')||'{}')).some(k=>k.startsWith('2026-12-07|1|독서와작문|'))"))
+    ok('v67.2 summary count updates', pg.locator('.v67b-slot').first.locator('summary .n').inner_text().startswith('1/'))
+    pg.evaluate("location.hash='#/today'"); pg.wait_for_timeout(200); pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(300)
+    ok('v67.2 check persists across re-render (store)', pg.locator('.v67b-slot').first.locator('input[data-v67b-chk]').first.is_checked(), str(pg.evaluate("localStorage.getItem('v6.v67.pchk')")))
+    ok('v67.2 shortcuts: 10 incl. 학습 도구', pg.locator('.v67b-sc > *').count() == 10 and pg.locator('.v67b-sc a[href="#/study-tools"]').count() == 1)
+    ok('issue #61: title 태인고등학교 2학년 2학기 (no 태인고 2-2)', '태인고등학교 2학년 2학기' in pg.locator('.brief h1').inner_text() and '2-2' not in pg.locator('main').inner_text())
+    ok('home meta next exam computed', '12/07 (월) 1교시 독서와작문' in pg.locator('.brief-meta').inner_text())
+    hb = pg.evaluate("(()=>{const a=document.querySelector('.hdr').getBoundingClientRect(),b=document.querySelector('.d3bar').getBoundingClientRect();return [Math.round(a.height),Math.round(b.height)]})()")
+    ok('360px: header+D-day bar ≤ 110px (was 180)', sum(hb) <= 110, hb)
+    ok('360px: D-day bar one line with next exam', '12/07' in pg.locator('.d3bar .v67-nx').inner_text() and hb[1] <= 48, hb)
+    pg.locator('.v67b-slot').nth(1).locator('summary').click(); pg.wait_for_timeout(100)
+    pg.locator('.v67b-slot').nth(1).locator('[data-v67b-go="cheat"]').first.click(); pg.wait_for_timeout(300)
+    ok('v67.2 열기 → cheat sheet on that subject', pg.evaluate("location.hash") == '#/cheat' and '물리학Ⅰ' in pg.locator('.cheat-tabs .chip.on').inner_text())
+    pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(300)
+    pg.locator('.v67b-slot').first.locator('[data-v67b-go="cm"]').click(); pg.wait_for_timeout(300)
+    ok('v67.2 열기 → comments filtered to subject', pg.evaluate("location.hash") == '#/comments' and '독서와작문' in pg.locator('[data-cm-subj].on').inner_text())
+    pg.evaluate("location.hash='#/'"); pg.wait_for_timeout(300)
+    pg.locator('.v67b-sc [data-tool="scope"]').click(); pg.wait_for_timeout(200)
+    ok('shortcut opens 남은 범위 sheet', pg.locator('.sheet #toolBody .v67-scope-grid').count() == 1); pg.locator('[data-close]').first.click(); pg.wait_for_timeout(150)
+    pg.locator('.v67b-foot [data-tool="examtime"]').click(); pg.wait_for_timeout(200)
+    ok('미확인 기본값 → 교시 시각 sheet', pg.locator('.sheet #toolBody #v67live').count() == 1); pg.locator('[data-close]').first.click(); pg.wait_for_timeout(150)
+    pg.locator('.v67b-sc [data-v67="zen"]').click(); pg.wait_for_timeout(100)
+    ok('shortcut toggles focus mode', pg.evaluate("document.documentElement.hasAttribute('data-zen')")); pg.locator('#v67zen [data-v67="zen-off"]').click()
+    ok('label 앱 제작 샘플 · 학교 공식 발행 아님 on flow', '앱 제작 샘플 · 학교 공식 발행 아님' in pg.locator('#v67flow').inner_text())
+    if shots: pg.screenshot(path=os.path.join(shots, 'm360-home-flow-d2.png'))
+    ok('no errors (v67.2 D-2)', not errs, errs[:3]); ctx.close()
+
+    ctx, pg, errs = page('2026-12-06T20:00:00+09:00')
+    ok('v67.2 D-1: head 내일 시험 · 12/07', '내일 시험' in pg.locator('.v67b-hd .k').inner_text() and '12/07' in pg.locator('.v67b-hd b').inner_text())
+    ok('v67.2 D-1: both periods open', pg.locator('.v67b-slot[open]').count() == 2)
+    if shots: pg.screenshot(path=os.path.join(shots, 'm360-home-flow-d1.png'))
+    ok('no errors (v67.2 D-1)', not errs, errs[:3]); ctx.close()
+
+    ctx, pg, errs = page('2026-12-07T09:20:00+09:00')
+    ok('v67.2 exam day: head 오늘 시험', '오늘 시험' in pg.locator('.v67b-hd .k').inner_text())
+    ok('v67.2 exam day: 1교시 시험 중', '시험 중' in pg.locator('.v67b-slot.cur summary').inner_text() and '독서와작문' in pg.locator('.v67b-slot.cur summary').inner_text())
+    pg.locator('[data-v67b-end]').click(); pg.wait_for_timeout(350)
+    ok('v67.2 시험 끝 → cur = 2교시 물리학Ⅰ', '물리학Ⅰ' in pg.locator('.v67b-slot.cur summary').inner_text(), pg.locator('#v67flow').inner_text()[:200])
+    ok('v67.2 시험 끝 → note 다음은 2교시', '다음은 2교시 물리학Ⅰ' in pg.locator('.v67b-note').inner_text())
+    ok('v67.2 시험 끝 → shared with 가채점 (post.done)', pg.evaluate("JSON.parse(localStorage.getItem('v6.v67.post'))['독서와작문'].done") is True)
+    ok('v67.2 D-day bar next = 2교시 물리학Ⅰ', '2교시 물리학Ⅰ' in pg.locator('.d3bar .v67-nx').inner_text(), pg.locator('.d3bar .v67-nx').inner_text())
+    if shots: pg.screenshot(path=os.path.join(shots, 'm360-home-flow-examday-after1.png'))
+    pg.locator('.v67b-note [data-v67b-undo]').click(); pg.wait_for_timeout(300)
+    ok('v67.2 끝 표시 취소 → back to 1교시', '독서와작문' in pg.locator('.v67b-slot.cur summary').inner_text())
+    ok('no errors (v67.2 exam day)', not errs, errs[:3]); ctx.close()
+
+    ctx, pg, errs = page('2026-12-07T10:55:00+09:00')
+    ok('v67.2 after last period (time) → 내일 시험 12/08', '내일 시험' in pg.locator('.v67b-hd .k').inner_text() and '12/08' in pg.locator('.v67b-hd b').inner_text(), pg.locator('.v67b-hd').inner_text())
+    ok('v67.2 오늘 시험 끝 note', '오늘 시험이 모두 끝났어요' in pg.locator('#v67flow').inner_text())
+    ok('v67.2 D-day bar next = 12/08 정치', '12/08' in pg.locator('.d3bar .v67-nx').inner_text() and '정치' in pg.locator('.d3bar .v67-nx').inner_text(), pg.locator('.d3bar .v67-nx').inner_text())
+    ok('no errors (v67.2 after day 1)', not errs, errs[:3]); ctx.close()
+
+    ctx, pg, errs = page('2026-12-09T12:00:00+09:00')
+    ok('v67.2 all done → 2차고사 종료', '2차고사 종료' in pg.locator('#v67flow').inner_text() and '종료' in pg.locator('.d3bar .v67-nx').inner_text())
+    ok('no errors (v67.2 end)', not errs, errs[:3]); ctx.close()
+
+    for w in (280, 360):
+        ctx, pg, errs = page('2026-12-05T10:00:00+09:00', w=w, h=700, skin='folio')
+        tb = pg.evaluate("Math.round(document.querySelector('.tabbar').getBoundingClientRect().height)")
+        hb = pg.evaluate("Math.round(document.querySelector('.hdr').getBoundingClientRect().height+document.querySelector('.d3bar').getBoundingClientRect().height)")
+        ok(f'FOLIO {w}px: tabbar one row (≤60px, was ~140)', tb <= 60, tb)
+        ok(f'FOLIO {w}px: header+D-day bar ≤ 110px', hb <= 110, hb)
+        ok(f'FOLIO {w}px: tabbar font ≥11px', pg.evaluate("parseFloat(getComputedStyle(document.querySelector('.tabbar a')).fontSize)") >= 11)
+        ctx.close()
+
     # D) desktop screenshots
     if shots:
         ctx, pg, errs = page('2026-12-05T10:00:00+09:00', w=1280, h=860)

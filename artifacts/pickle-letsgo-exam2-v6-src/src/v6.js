@@ -308,13 +308,14 @@
     const days = Object.keys(byDate).length;
     return `${chrome('#/')}
     <main class="wrap">
+      ${v67HomeTop()}
       <section class="brief">
         <div class="brief-hd">
           <div class="brief-title">
-            <h1>태인고 2-2 · 2차고사</h1>
+            <h1>태인고등학교 2학년 2학기 · 2차고사</h1>
             <div class="brief-meta">
               <span class="dtag">${esc(examInfo().label)}</span>
-              <span>12/07 (월) 1교시 독서와작문</span>
+              <span>${esc(v67NextText())}</span>
               <span>응시 ${EXAM_SUBJECTS.length}과목 · ${total}회차</span>
               <span>원본 연동 ${linked}/${total}</span>
               <span>회독 ${roundTotal()}회</span>

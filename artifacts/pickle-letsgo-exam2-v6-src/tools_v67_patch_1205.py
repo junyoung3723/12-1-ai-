@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""v67 (2026-12-05, pickle-letsgo) — main v70(FOLIO 2026 스킨·104회차) 위에 다시 적용. 학습 도구 50(#/study-tools) 메뉴 포함.
+"""v67 (2026-12-05, pickle-letsgo) — v67.2: 홈 시험 흐름·바로가기·제목 표기(이슈 #61)·상단 바 다음 교시.
+ main v70(FOLIO 2026 스킨·104회차) 위에 다시 적용. 학습 도구 50(#/study-tools) 메뉴 포함.
 원래: 시험 이틀 전 다듬기 + 새 기능 10가지 hook 패치 (v66 위에 적용).
 
 src/v6.js · src/v60.js · src/head.html 을 제자리에서 고친다(한 번만 적용, 다시 돌리면 건너뜀).
@@ -124,6 +125,19 @@ V6 = [
   });""",
      """<span class="pt">${markQ(h.t.slice(0, 90), q)}${h.sn ? `<small class="v67-snip">${markQ(h.sn, q)}</small>` : ''}</span><span class="pd">${esc(h.s)}</span></button>`).join('') : '<div class="empty">결과가 없습니다. 다른 단어로 찾아보세요.</div>';
   }"""),
+    # 12) v67.2 홈: 맨 위 '시험 흐름'(내일·오늘 과목 먼저 · 교시별 체크 · 시험 직후 다음 과목) + 바로가기
+    ("""    return `${chrome('#/')}
+    <main class="wrap">
+      <section class="brief">""",
+     """    return `${chrome('#/')}
+    <main class="wrap">
+      ${v67HomeTop()}
+      <section class="brief">"""),
+    # 13) 이슈 #61 6번: 제목 '태인 2-2' 표기 → '태인고등학교 2학년 2학기' · 다음 시험은 고정 문구 대신 계산
+    ("""            <h1>태인고 2-2 · 2차고사</h1>""",
+     """            <h1>태인고등학교 2학년 2학기 · 2차고사</h1>"""),
+    ("""              <span>12/07 (월) 1교시 독서와작문</span>""",
+     """              <span>${esc(v67NextText())}</span>"""),
     # 11) v67 블록 삽입 위치 + 첫 화면 테마 정리
     ("""  /* V60_INSERT */
   /* FOLIO_INSERT */
@@ -147,8 +161,11 @@ V60 = [
     ("""      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
     </div></div>`;""",
      """      ${d3BarExtra()}
-      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
+      <a href="#/d3" class="v67-d3go" aria-label="${esc(I.label)} 집중 모드"><span class="v67-d3l">${esc(I.label)} 집중 모드</span> ${ic('arrowR')}</a>
     </div></div>`;"""),
+    # v67.2 상단 바 '다음 시험': 끝난 교시(종료 시각·'시험 끝')를 건너뛰고 다음 교시를 보여 준다
+    ("""      <span>다음 시험 <b>${esc(nextExamText())}</b></span>""",
+     """      <span class="v67-nx"><span class="v67-nxl">다음 시험 </span><b>${esc(v67NextText())}</b></span>"""),
 ]
 
 HEAD = [

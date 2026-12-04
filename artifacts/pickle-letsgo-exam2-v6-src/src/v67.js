@@ -7,6 +7,7 @@
        7 학습 기록 내보내기·가져오기     8 집중 모드
        9 수면·컨디션 체크·취침 알림     10 시험 끝난 과목 가채점·회고
      + 학습 도구 50 (#/study-tools · jellykit.site 외부 링크 · 분류/과목 필터·검색·즐겨찾기)
+     + v67.2: 홈 맨 위 '시험 흐름'(내일·오늘 시험 과목 먼저 · 교시별 체크리스트 · 시험 직후 다음 과목 전환) · 바로가기 10 · 모바일 D-day 바 한 줄
      모든 기록은 store(v6.v67.*)에 저장된다. localStorage가 막히면 메모리로 대신한다.
      외부 요청·추적 코드는 없다(서비스 워커는 같은 사이트 파일만 캐시).
      이 블록은 v6.js 의 IIFE 안 V67_INSERT 위치에 들어간다.
@@ -430,7 +431,7 @@
       n++;
     });
     if (msg) msg.textContent = `${n}개 항목을 ${repl ? '덮어썼' : '합쳤'}습니다. 화면을 새로 고칩니다…`;
-    window.setTimeout(() => location.reload(), 700);
+    window.setTimeout(() => location.reload(), 1800);   // v67.2: 700ms에서는 Chromium이 저장을 마치기 전에 새로 고쳐 가져온 기록이 빠지는 경우가 있었다
   }
 
   /* ========== 6) 오프라인 저장 ========== */
@@ -646,6 +647,164 @@
     if (!e.target || e.target.id !== 'v67jkq') return;
     jkUI.q = e.target.value; clearTimeout(jkT); jkT = setTimeout(() => jkPaint(false), 120);
   });
+
+  /* ========== v67.2 · 2026-12-05 (pickle-letsgo) — D-1 · 시험 당일 흐름 ==========
+     - 다음 시험 날의 과목을 맨 앞에: D-1이면 '내일 시험', 시험 날이면 '오늘 시험'
+     - 교시별 체크리스트: 범위 확인 · 치트시트 · 함정 · 오답 · 선생님 코멘트 (모두 앱 안 데이터 개수만 씀)
+     - 시험 직후 다음 과목으로: 교시 종료 시각(설정값)이 지나거나 '시험 끝' 버튼을 누르면 다음 교시 · 다음 날로 넘어간다.
+       '시험 끝'은 가채점·회고(v67.post)의 '끝남'과 같은 기록을 쓴다.
+     체크는 store('v67.pchk')에만 저장한다. 새 시험 정보는 만들지 않고 EXAM_DAYS·치트시트·코멘트·간격 반복 기록만 읽는다. */
+  const pchkAll = () => store.get('v67.pchk', {}) || {};
+  const pchkOn = (k) => !!pchkAll()[k];
+  function flowDays() {
+    const P = ptimes();
+    return EXAM_DAYS.map(day => {
+      const slots = day.slots.map(sl => {
+        const start = atTime(day.d, P[sl.p] || PT_DEF[sl.p] || '09:00');
+        const end = new Date(start.getTime() + (+P.dur || 50) * 60000);
+        return { day, slot: sl, start, end, done: sl.subjs.every(examDone) };
+      });
+      return { day, slots, done: slots.every(x => x.done) };
+    });
+  }
+  // mode: exam(오늘 시험 남음) · eve(내일 시험) · before(그 전) · after(전부 끝)
+  function flowState() {
+    const now = new Date(); const t0 = DAY0(now); const tIso = isoOf(now);
+    const D = flowDays();
+    const today = D.find(x => x.day.d === tIso) || null;
+    let target = null, mode = 'after';
+    if (today && !today.done) { target = today; mode = 'exam'; }
+    else {
+      target = D.find(x => parseD(x.day.d) > t0 && !x.done) || null;
+      if (target) mode = Math.round((parseD(target.day.d) - t0) / 86400000) === 1 ? 'eve' : 'before';
+    }
+    const cur = target ? target.slots.find(x => !x.done) : null;
+    const justDone = today ? today.slots.filter(x => x.done && now >= x.start).slice(-1)[0] || null : null;
+    return { now, D, today, target, mode, cur, justDone, todayDone: !!(today && today.done) };
+  }
+  function v67NextText() {
+    const F = flowState();
+    if (!F.cur) return '2차고사 종료';
+    return `${F.cur.day.lab} ${F.cur.slot.p}교시 ${F.cur.slot.subjs.join(' · ')}`;
+  }
+  function slotChecks(x) {
+    const day = x.day.d, p = x.slot.p;
+    const out = [];
+    x.slot.subjs.forEach(subj => {
+      const ch = (V7CHEAT.items || {})[subj] || {};
+      const srs = Object.keys(srsAll()).filter(id => id.split('|')[1] === subj).length;
+      const wrong = (store.get('v7wrong', []) || []).filter(w => w.subj === subj).length;
+      const cm = CM.comments.filter(c => c.subj === subj).length;
+      const k = (n) => `${day}|${p}|${subj}|${n}`;
+      if (ch.scope) out.push({ k: k('scope'), t: '범위 확인', d: ch.scope });
+      if ((ch.secs || []).length) out.push({ k: k('cheat'), t: '치트시트 10분', d: `${ch.secs.length}개 묶음`, go: 'cheat', subj });
+      if ((ch.traps || []).length) out.push({ k: k('trap'), t: `함정 포인트 ${ch.traps.length}개`, d: '틀리기 쉬운 문장만', go: 'cheat', subj });
+      if (srs || wrong) out.push({ k: k('wrong'), t: `오답 다시 보기`, d: `간격 반복 ${srs}문항 · 오답 노트 ${wrong}문항`, go: 'review', subj });
+      else if ((MOCK_BY[subj] || []).length) out.push({ k: k('wrong'), t: `실전 ${(MOCK_BY[subj] || []).length}문항`, d: '오답 기록이 아직 없어요', go: 'mock', subj });
+      if (cm) out.push({ k: k('cm'), t: `선생님 코멘트 ${cm}건`, d: '시험 신호만 훑기', go: 'cm', subj });
+    });
+    return out;
+  }
+  function slotHTML(x, F, open) {
+    const subj = x.slot.subjs.join(' · ');
+    const items = slotChecks(x);
+    const dn = items.filter(it => pchkOn(it.k)).length;
+    const isCur = F.cur === x;
+    const st = x.done ? '끝' : (F.now >= x.start && F.now < x.end) ? '시험 중' : isCur ? '다음' : '';
+    const go = (it) => it.go ? `<button class="btn btn-sm v67b-go" data-v67b-go="${esc(it.go)}" data-subj="${esc(it.subj)}" aria-label="${esc(it.subj + ' ' + it.t + ' 열기')}">열기</button>` : '';
+    const body = x.done
+      ? `<div class="v67b-done small">수고했어요. <button class="btn btn-sm" data-tool="post">가채점·회고 남기기</button>${(postAll()[x.slot.subjs[0]] || {}).done && F.now < x.end ? ` <button class="btn btn-sm btn-ghost" data-v67b-undo="${esc(x.slot.subjs.join('|'))}">끝 표시 취소</button>` : ''}</div>`
+      : `<ul class="v67b-list">${items.map(it => `<li class="${pchkOn(it.k) ? 'on' : ''}"><label class="v67b-chk"><input type="checkbox" data-v67b-chk="${esc(it.k)}" ${pchkOn(it.k) ? 'checked' : ''}><span><b>${esc(it.t)}</b><em>${esc(it.d)}</em></span></label>${go(it)}</li>`).join('')}</ul>
+        ${F.mode === 'exam' && isCur ? `<div class="v67b-end"><button class="btn btn-pri btn-sm" data-v67b-end="${esc(x.slot.subjs.join('|'))}">${esc(subj)} 시험 끝 → 다음 과목</button><span class="small muted">종료 시각(${hm(x.end)}, 설정값)이 지나면 저절로 넘어갑니다.</span></div>` : ''}`;
+    return `<details class="v67b-slot ${x.done ? 'done' : ''} ${isCur ? 'cur' : ''}" style="--g:${G[x.slot.subjs[0]]}" ${open ? 'open' : ''}>
+      <summary><span class="p">${x.slot.p}교시</span><b class="s">${esc(subj)}</b><span class="t">${hm(x.start)}</span>${st ? `<span class="st">${st}</span>` : ''}<span class="n">${x.done ? '✓' : dn + '/' + items.length}</span></summary>
+      ${body}
+    </details>`;
+  }
+  function flowHTML() {
+    const F = flowState();
+    if (!F.target) return `<div class="v67b-hd"><span class="k">2차고사 종료</span><b>모든 시험이 끝났어요. 수고했어요.</b></div><div class="row v67-row"><button class="btn btn-sm" data-tool="post">가채점·회고</button></div>`;
+    const T = F.target; const I = examInfo();
+    const head = F.mode === 'exam' ? '오늘 시험' : F.mode === 'eve' ? '내일 시험' : `다음 시험 · ${esc(I.label)}`;
+    const after = F.todayDone && F.mode !== 'exam' ? `<div class="v67b-note small">오늘 시험이 모두 끝났어요. 이제 ${esc(T.day.lab)} 과목으로 넘어갑니다. <button class="btn btn-sm" data-tool="post">오늘 가채점</button></div>`
+      : F.mode === 'exam' && F.justDone && F.cur ? `<div class="v67b-note small">${F.justDone.slot.p}교시 ${esc(F.justDone.slot.subjs.join('·'))} 끝 — 다음은 <b>${F.cur.slot.p}교시 ${esc(F.cur.slot.subjs.join('·'))}</b>${F.cur.start > F.now ? ` · <span data-v67-cd="${F.cur.start.getTime()}" data-v67-long="1">${durTxt((F.cur.start - F.now) / 1000)}</span> 뒤` : ''}${F.now < F.justDone.end ? ` <button class="btn btn-sm btn-ghost" data-v67b-undo="${esc(F.justDone.slot.subjs.join('|'))}">끝 표시 취소</button>` : ''}</div>` : '';
+    const later = F.D.filter(x => x !== T && !x.done && parseD(x.day.d) > parseD(T.day.d));
+    return `<div class="v67b-hd"><span class="k">${head}</span><b>${esc(T.day.lab)} · ${esc(T.day.note)}</b><span class="small muted">${T.slots.map(x => x.slot.subjs.join('·')).join(' → ')}</span></div>
+      ${after}
+      <div class="v67b-slots">${T.slots.map(x => slotHTML(x, F, F.cur === x || F.mode === 'eve')).join('')}</div>
+      <div class="v67b-foot small muted">
+        <span>교시 시각은 <button class="v67b-link" data-tool="examtime">미확인 기본값</button> · 준비물 <button class="v67b-link" data-tool="checklist">시험 직전 체크</button></span>
+        ${later.length ? `<span>그다음: ${later.map(x => `${esc(x.day.lab.split(' ')[0])} ${esc(x.slots.map(s => s.slot.subjs.join('·')).join('·'))}`).join(' / ')}</span>` : ''}
+      </div>
+      <p class="v67b-src small muted">앱 제작 샘플 · 학교 공식 발행 아님 — 과목·교시는 앱의 시험 시간표, 체크 항목은 치트시트·코멘트·오답 기록에서 셉니다.</p>`;
+  }
+  function flowKey() { const F = flowState(); return (F.target ? F.target.day.d : '-') + (F.cur ? F.cur.slot.p : '-') + F.mode; }
+
+  /* ---------- 홈 바로가기: 오늘 · v67 기능 · 학습 도구 50 ---------- */
+  function shortcutsHTML() {
+    const due = (() => { const S = srsAll(); const now = Date.now(); return Object.keys(S).filter(id => S[id].due <= now && srsItem(id)).length; })();
+    const L = [
+      ['a', '#/today', 'clock', '오늘', '교시 타이머·자동 배정'],
+      ['a', '#/review', 'rounds', '오답 간격 반복', due ? `지금 ${due}문항` : '틀린 문항 재출제'],
+      ['a', '#/progress', 'progress', '준비도', '과목별 대시보드'],
+      ['t', 'scope', 'checklist', '남은 범위', '단원별 체크'],
+      ['a', '#/study-tools', 'layers', '학습 도구 ' + JK_TOOLS.length, '계산기·단위 변환 등'],
+      ['z', 'zen', 'target', '집중 모드', '메뉴 숨기기 (F)'],
+      ['t', 'sleep', 'moon', '수면·컨디션', '취침 시각'],
+      ['t', 'post', 'pen', '가채점·회고', '끝난 과목 기록'],
+      ['t', 'backup', 'archive', '기록 백업', 'JSON 내보내기'],
+      ['t', 'offline', 'layers', '오프라인', '데이터 없이 열기'],
+    ];
+    return `<nav class="v67b-sc" aria-label="바로가기">${L.map(([k, v, i, t, d]) => {
+      const inner = `<span class="ti" aria-hidden="true">${ic(i)}</span><span class="tx"><b>${esc(t)}</b><span>${esc(d)}</span></span>`;
+      return k === 'a' ? `<a href="${v}">${inner}</a>` : k === 'z' ? `<button type="button" data-v67="zen">${inner}</button>` : `<button type="button" data-tool="${v}">${inner}</button>`;
+    }).join('')}</nav>`;
+  }
+  function v67HomeTop() {
+    return `<section class="v67b-top" aria-label="시험 흐름">
+      <div class="pl-card v67b-flow" id="v67flow">${flowHTML()}</div>
+      ${shortcutsHTML()}
+    </section>`;
+  }
+  function examTimeHTML() { return `<div id="v67live">${examLiveHTML()}</div>`; }
+  TOOLS.examtime = ['clock', '시험 교시 시각', '교시 시작 시각 바꾸기'];
+  V67_TOOLS.examtime = examTimeHTML;
+  function flowRepaint() {
+    const h = $('#v67flow'); if (!h) return;
+    const open = $$('details.v67b-slot', h).map(d => d.open);
+    h.innerHTML = flowHTML();
+    $$('details.v67b-slot', h).forEach((d, i) => { if (open[i] != null && open.length === $$('details.v67b-slot', h).length) d.open = open[i]; });
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const g = t.closest('[data-v67b-go]');
+    if (g) {
+      const k = g.getAttribute('data-v67b-go'), subj = g.getAttribute('data-subj');
+      if (k === 'cheat') { cheat.subj = subj; location.hash = '#/cheat'; }
+      else if (k === 'review') { srsSyncWrong(); srsUI.subj = subj; srsUI.cur = null; srsUI.pick = null; location.hash = '#/review'; }
+      else if (k === 'cm') { cmUI.subj = subj; location.hash = '#/comments'; }
+      else if (k === 'mock') location.hash = '#/mock';
+      return;
+    }
+    const en = t.closest('[data-v67b-end]');
+    if (en) {
+      const subs = en.getAttribute('data-v67b-end').split('|'); const all = postAll();
+      subs.forEach(s => { all[s] = Object.assign({}, all[s], { done: true }); }); store.set('v67.post', all);
+      const F = flowState();
+      toast(F.cur ? `${subs.join('·')} 끝! 다음: ${F.cur.day.lab} ${F.cur.slot.p}교시 ${F.cur.slot.subjs.join('·')}` : `${subs.join('·')} 끝! 2차고사가 모두 끝났어요.`);
+      route(); return;
+    }
+    const un = t.closest('[data-v67b-undo]');
+    if (un) { const all = postAll(); un.getAttribute('data-v67b-undo').split('|').forEach(s => { if (all[s]) all[s].done = false; }); store.set('v67.post', all); route(); return; }
+  });
+  document.addEventListener('change', (e) => {
+    const t = e.target; if (!t || !t.matches || !t.matches('[data-v67b-chk]')) return;
+    const all = pchkAll(); const k = t.getAttribute('data-v67b-chk');
+    if (t.checked) all[k] = 1; else delete all[k]; store.set('v67.pchk', all);
+    const li = t.closest('li'); if (li) li.classList.toggle('on', t.checked);
+    const det = t.closest('details'); if (det) { const n = det.querySelectorAll('input[data-v67b-chk]'); const c = det.querySelectorAll('input[data-v67b-chk]:checked'); const sn = det.querySelector('summary .n'); if (sn) sn.textContent = c.length + '/' + n.length; }
+  });
+  setInterval(() => { const k = flowKey(); if (V67.flowKey && V67.flowKey !== k) { flowRepaint(); const nx = $('.d3bar .v67-nx b'); if (nx) nx.textContent = v67NextText(); } V67.flowKey = k; }, 15000);
 
   /* ---------- 화면 hook ---------- */
   function v67View(h) {
