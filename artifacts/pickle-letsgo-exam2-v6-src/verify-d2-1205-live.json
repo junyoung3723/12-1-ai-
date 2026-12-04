@@ -1,0 +1,394 @@
+{
+ "at": "2026-12-05 00:41 KST",
+ "target": "https://exam2-1019-1201.deed.page/",
+ "mobile": {
+  "viewport": "390x844",
+  "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+  "overflow_home": 0,
+  "d3bar": "\n      D-2\n      다음 시험 12/07 (월) 1교시 독서와작문\n      \n      D-2 주말 집중 플랜 0/14\n      \n      회독 0회 · 형광펜 0\n      D-2 집중 모드 →\n    ",
+  "hero_dnum": "D-2첫 시험까지",
+  "home_plan_days": 2,
+  "home_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_overflow": 0,
+  "d3_title": "D-2첫 시험까지",
+  "d3_plan_days": 2,
+  "d3_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_tasks": 14,
+  "exam_rows": [
+   "독서와작문",
+   "물리학Ⅰ",
+   "정치",
+   "영어Ⅱ",
+   "생명과학",
+   "미적분Ⅰ"
+  ],
+  "exam_has_law": false,
+  "plan_checked": "D-2 다음 시험 12/07 (월) 1교시 독서와작문 D-2 주말 집중 플랜 1/14 회독 0회 · 형광펜 0 D-2 집중 모드 →",
+  "hub_overflow": 0,
+  "hub_cards": 30,
+  "hub_title": "공부에 쓰는 30가지 기능을 한 화면에",
+  "mock_overflow": 0,
+  "mock_cards": 7,
+  "mock_total": "실전 모의고사 OMR · 160문항",
+  "mock_omr": 20,
+  "mock_opts": 5,
+  "mock_prog": "1/20",
+  "mock_overflow2": 0,
+  "mock_all_omr": 160,
+  "mock_all_prog": "0/160",
+  "mock_all_overflow": 0,
+  "apps_overflow": 0,
+  "apps_count": 101,
+  "apps_head": "수업 101개 = 학습앱 101개",
+  "cm_overflow": 0,
+  "cm_count": "180",
+  "cm_tiles": 180,
+  "cm_cols_1": 1,
+  "cm_overflow_1": 0,
+  "cm_cols_2": 1,
+  "cm_overflow_2": 0,
+  "cm_cols_3": 1,
+  "cm_overflow_3": 0,
+  "cm_cols_4": 1,
+  "cm_overflow_4": 0,
+  "cm_font_size": "17px / Georgia, \"Nanum Myeo",
+  "cm_sheet": 1,
+  "courses_overflow": 0,
+  "subj_cards": 7,
+  "course_chapters": 3,
+  "player_open": 1,
+  "tabs": [
+   "핵심 요약",
+   "AI 해설",
+   "출제 포인트",
+   "학습앱",
+   "퀴즈",
+   "전사본 원문",
+   "원본 링크",
+   "웹 링크"
+  ],
+  "player_overflow": 0,
+  "skin_buttons": [
+   "studio",
+   "folio",
+   "hix",
+   "sepia",
+   "crisp",
+   "midnight"
+  ],
+  "skin_results": {
+   "studio": {
+    "skin": "studio",
+    "overflow": 0
+   },
+   "folio": {
+    "skin": "folio",
+    "overflow": 0
+   },
+   "hix": {
+    "skin": "hix",
+    "overflow": 0
+   },
+   "sepia": {
+    "skin": "sepia",
+    "overflow": 0
+   },
+   "crisp": {
+    "skin": "crisp",
+    "overflow": 0
+   },
+   "midnight": {
+    "skin": "midnight",
+    "overflow": 0
+   }
+  },
+  "cal_overflow": 0,
+  "cal_cells": 80,
+  "archive_overflow": 0,
+  "feed_days": 32,
+  "article_open": 1,
+  "date_modes": {
+   "12-06": {
+    "label": "D-1첫 시험까지",
+    "days": 1
+   },
+   "12-07": {
+    "label": "D-DAY시험 기간",
+    "days": 1
+   },
+   "12-10": {
+    "label": "D+1시험 종료",
+    "days": 0
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "_label": "mobile"
+ },
+ "desktop": {
+  "viewport": "1280x800",
+  "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+  "overflow_home": 0,
+  "d3bar": "\n      D-2\n      다음 시험 12/07 (월) 1교시 독서와작문\n      \n      D-2 주말 집중 플랜 0/14\n      \n      회독 0회 · 형광펜 0\n      D-2 집중 모드 →\n    ",
+  "hero_dnum": "D-2첫 시험까지",
+  "home_plan_days": 2,
+  "home_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_overflow": 0,
+  "d3_title": "D-2첫 시험까지",
+  "d3_plan_days": 2,
+  "d3_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_tasks": 14,
+  "exam_rows": [
+   "독서와작문",
+   "물리학Ⅰ",
+   "정치",
+   "영어Ⅱ",
+   "생명과학",
+   "미적분Ⅰ"
+  ],
+  "exam_has_law": false,
+  "plan_checked": "D-2 다음 시험 12/07 (월) 1교시 독서와작문 D-2 주말 집중 플랜 1/14 회독 0회 · 형광펜 0 D-2 집중 모드 →",
+  "hub_overflow": 0,
+  "hub_cards": 30,
+  "hub_title": "공부에 쓰는 30가지 기능을 한 화면에",
+  "mock_overflow": 0,
+  "mock_cards": 7,
+  "mock_total": "실전 모의고사 OMR · 160문항",
+  "mock_omr": 20,
+  "mock_opts": 5,
+  "mock_prog": "1/20",
+  "mock_overflow2": 0,
+  "mock_all_omr": 160,
+  "mock_all_prog": "0/160",
+  "mock_all_overflow": 0,
+  "apps_overflow": 0,
+  "apps_count": 101,
+  "apps_head": "수업 101개 = 학습앱 101개",
+  "cm_overflow": 0,
+  "cm_count": "180",
+  "cm_tiles": 180,
+  "cm_cols_1": 1,
+  "cm_overflow_1": 0,
+  "cm_cols_2": 2,
+  "cm_overflow_2": 0,
+  "cm_cols_3": 3,
+  "cm_overflow_3": 0,
+  "cm_cols_4": 4,
+  "cm_overflow_4": 0,
+  "cm_font_size": "17px / Georgia, \"Nanum Myeo",
+  "cm_sheet": 1,
+  "courses_overflow": 0,
+  "subj_cards": 7,
+  "course_chapters": 3,
+  "player_open": 1,
+  "tabs": [
+   "핵심 요약",
+   "AI 해설",
+   "출제 포인트",
+   "학습앱",
+   "퀴즈",
+   "전사본 원문",
+   "원본 링크",
+   "웹 링크"
+  ],
+  "player_overflow": 0,
+  "skin_buttons": [
+   "studio",
+   "folio",
+   "hix",
+   "sepia",
+   "crisp",
+   "midnight"
+  ],
+  "skin_results": {
+   "studio": {
+    "skin": "studio",
+    "overflow": 0
+   },
+   "folio": {
+    "skin": "folio",
+    "overflow": 0
+   },
+   "hix": {
+    "skin": "hix",
+    "overflow": 0
+   },
+   "sepia": {
+    "skin": "sepia",
+    "overflow": 0
+   },
+   "crisp": {
+    "skin": "crisp",
+    "overflow": 0
+   },
+   "midnight": {
+    "skin": "midnight",
+    "overflow": 0
+   }
+  },
+  "cal_overflow": 0,
+  "cal_cells": 80,
+  "archive_overflow": 0,
+  "feed_days": 32,
+  "article_open": 1,
+  "date_modes": {
+   "12-06": {
+    "label": "D-1첫 시험까지",
+    "days": 1
+   },
+   "12-07": {
+    "label": "D-DAY시험 기간",
+    "days": 1
+   },
+   "12-10": {
+    "label": "D+1시험 종료",
+    "days": 0
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "_label": "desktop"
+ },
+ "live": {
+  "viewport": "1280x800",
+  "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+  "overflow_home": 0,
+  "d3bar": "\n      D-2\n      다음 시험 12/07 (월) 1교시 독서와작문\n      \n      D-2 주말 집중 플랜 0/14\n      \n      회독 0회 · 형광펜 0\n      D-2 집중 모드 →\n    ",
+  "hero_dnum": "D-2첫 시험까지",
+  "home_plan_days": 2,
+  "home_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_overflow": 0,
+  "d3_title": "D-2첫 시험까지",
+  "d3_plan_days": 2,
+  "d3_plan_labels": [
+   "D-2 · 12/05 (토)",
+   "D-1 · 12/06 (일)"
+  ],
+  "d3_tasks": 14,
+  "exam_rows": [
+   "독서와작문",
+   "물리학Ⅰ",
+   "정치",
+   "영어Ⅱ",
+   "생명과학",
+   "미적분Ⅰ"
+  ],
+  "exam_has_law": false,
+  "plan_checked": "D-2 다음 시험 12/07 (월) 1교시 독서와작문 D-2 주말 집중 플랜 1/14 회독 0회 · 형광펜 0 D-2 집중 모드 →",
+  "hub_overflow": 0,
+  "hub_cards": 30,
+  "hub_title": "공부에 쓰는 30가지 기능을 한 화면에",
+  "mock_overflow": 0,
+  "mock_cards": 7,
+  "mock_total": "실전 모의고사 OMR · 160문항",
+  "mock_omr": 20,
+  "mock_opts": 5,
+  "mock_prog": "1/20",
+  "mock_overflow2": 0,
+  "mock_all_omr": 160,
+  "mock_all_prog": "0/160",
+  "mock_all_overflow": 0,
+  "apps_overflow": 0,
+  "apps_count": 101,
+  "apps_head": "수업 101개 = 학습앱 101개",
+  "cm_overflow": 0,
+  "cm_count": "180",
+  "cm_tiles": 180,
+  "cm_cols_1": 1,
+  "cm_overflow_1": 0,
+  "cm_cols_2": 2,
+  "cm_overflow_2": 0,
+  "cm_cols_3": 3,
+  "cm_overflow_3": 0,
+  "cm_cols_4": 4,
+  "cm_overflow_4": 0,
+  "cm_font_size": "17px / Georgia, \"Nanum Myeo",
+  "cm_sheet": 1,
+  "courses_overflow": 0,
+  "subj_cards": 7,
+  "course_chapters": 3,
+  "player_open": 1,
+  "tabs": [
+   "핵심 요약",
+   "AI 해설",
+   "출제 포인트",
+   "학습앱",
+   "퀴즈",
+   "전사본 원문",
+   "원본 링크",
+   "웹 링크"
+  ],
+  "player_overflow": 0,
+  "skin_buttons": [
+   "studio",
+   "folio",
+   "hix",
+   "sepia",
+   "crisp",
+   "midnight"
+  ],
+  "skin_results": {
+   "studio": {
+    "skin": "studio",
+    "overflow": 0
+   },
+   "folio": {
+    "skin": "folio",
+    "overflow": 0
+   },
+   "hix": {
+    "skin": "hix",
+    "overflow": 0
+   },
+   "sepia": {
+    "skin": "sepia",
+    "overflow": 0
+   },
+   "crisp": {
+    "skin": "crisp",
+    "overflow": 0
+   },
+   "midnight": {
+    "skin": "midnight",
+    "overflow": 0
+   }
+  },
+  "cal_overflow": 0,
+  "cal_cells": 80,
+  "archive_overflow": 0,
+  "feed_days": 32,
+  "article_open": 1,
+  "date_modes": {
+   "12-06": {
+    "label": "D-1첫 시험까지",
+    "days": 1
+   },
+   "12-07": {
+    "label": "D-DAY시험 기간",
+    "days": 1
+   },
+   "12-10": {
+    "label": "D+1시험 종료",
+    "days": 0
+   }
+  },
+  "console_errors": [],
+  "page_errors": [],
+  "_label": "live"
+ }
+}

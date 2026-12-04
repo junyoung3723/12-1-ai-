@@ -49,3 +49,17 @@ blocking issues 0 (period-mismatch 3 = 통합 회차의 옛 ID 흔적, 의도된
 - 빌드: `artifacts/exam2-full-1019-1201-app.html` = `exports/exam2-6subjects-v6.html` (6,953,400 bytes)
 - 스크립트: `tools_audit_1205.py`, `tools_fix_data_1205.py`, `tools_curriculum_1205.py`, `tools_verify_d2_1205.py`
 - 스크린샷: `downloads/공부앱_오류데이터수정_홈.png`, `downloads/공부앱_기능검증_상세.png`
+
+
+## 5) 배포·라이브 검증 결과
+
+| 항목 | 값 |
+|---|---|
+| PR | **#65** (`ai/pickle-letsgo/2026-12-05-d2-data-audit`) → main merge `14e6336` |
+| 라이브 | https://exam2-1019-1201.deed.page/ = **v65**, 5 files, 6,952,601 bytes |
+| 고정 주소 | https://v65--exam2-1019-1201.deed.page/ |
+| 단일본 | `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` (6,952,458 bytes, sha256 `90f737150975…` = 빌드와 동일) |
+| 라이브 실측 | 1280×800·390×844 **콘솔 0 · 예외 0 · 가로 넘침 0**, D-2·플랜 2일·허브 30·OMR 160·앱 101·코멘트 180·8탭·테마 6종 PASS (`verify-d2-1205-live.json`) |
+| 스크린샷 | `downloads/공부앱_오류데이터수정_홈.png`, `downloads/공부앱_기능검증_상세.png` (라이브 촬영) |
+
+- 열린 PR #53은 사진 OCR 181건·Gmail 4건의 별도 아카이브로, 7과목 수업 전사·오답·해설의 신규 데이터가 없어 병합하지 않음(11/18 생명과학 등은 이미 `t1118p2`로 반영).
