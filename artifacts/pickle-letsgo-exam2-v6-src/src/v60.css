@@ -387,3 +387,11 @@ html[data-skin="crisp"] .seg button.on{color:#000}
 .round-ch{margin-bottom:14px}
 .round-ch-hd{display:flex;align-items:baseline;gap:8px;margin:10px 0 6px;font-size:12px;color:var(--ink3)}
 .round-ch-hd b{font-size:12.6px;color:var(--ink);font-weight:800}
+
+/* 모바일 히어로 — D-3 카드는 한 줄 전체를 쓰고 숫자는 줄바꿈하지 않는다 */
+@media(max-width:860px){
+  .hero-side{display:flex;flex-direction:column;gap:10px}
+  .hero-side .d3-count{order:-1}
+  .d3-count .dnum{font-size:58px;white-space:nowrap}
+  .d3-count .dnum em{font-size:14px}
+}

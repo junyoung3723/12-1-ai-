@@ -86,6 +86,10 @@
   /* ---------------------------------- data ---------------------------------- */
   const T = {};                       // transcriptId -> transcript
   RAW.transcripts.forEach(t => { T[t.id] = t; });
+
+  // 중복 회차 통합으로 사라진 ID의 옛 딥링크·북마크를 살아남은 회차로 잇는다.
+  const ID_ALIAS = { t1126p5: 'h20261126p5bio', t1117p4: 'h20261117p4kor' };
+  Object.keys(ID_ALIAS).forEach(old => { if (!T[old] && T[ID_ALIAS[old]]) T[old] = T[ID_ALIAS[old]]; });
   const PRO_SUB = {};                 // subject -> {cards, quiz}
   PRO.subjects.forEach(s => { PRO_SUB[s.subj] = s; });
 
@@ -234,7 +238,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · 2026-12-04 (v60)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · 2026-12-04 (v64)<br>
       응시 ${ORDER.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -294,7 +298,7 @@
 
       <section class="sec" style="border-top:0;padding-top:26px">
         <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘D-3 모드’에는 당일 규정 리마인더가 있습니다.</p></div>
-          <a class="btn btn-sm" href="#/d3#rules">당일 규정 보기</a></div>
+          <a class="btn btn-sm" href="#/d3">당일 규정 보기</a></div>
         <div class="grid g-3">
           ${EXAM_DAYS.map(day => `<div class="d3day">
             <div class="d3day-hd"><b>${esc(day.lab)}</b><span class="tag">${esc(day.note)}</span></div>
@@ -1519,8 +1523,8 @@
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 20문항 · 40분')}</button>
-           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 20문항 · 30분</button></div>
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
     </div>`;
