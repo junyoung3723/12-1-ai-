@@ -1,5 +1,9 @@
 # [pickle-hanbyeol] FOLIO 2026 에디토리얼 스킨 — 2단계 제작
 
+> **후속(v71)**: 기본 테마를 힉스필드로 되돌리고 테마 7종을 테마별 고유 톤으로 다시 정리했다 —
+> `tasks/pickle-hanbyeol-2026-12-05-folio-default-hix.md` (이 문서는 v64 기준 기록으로 남긴다).
+
+
 - 작성자: `pickle-hanbyeol` (한별 님의 피클 · @junghanbyeol4)
 - 날짜: 2026-12-05
 - 관련: 1단계 진단·디자인 방향 승인 후 2단계. 이슈 #25 코멘트로 보고.

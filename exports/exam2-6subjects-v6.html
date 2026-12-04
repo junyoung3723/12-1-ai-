@@ -1399,6 +1399,222 @@ html[data-theme="dark"] .lecture .tags .badge.ai{color:var(--acc)!important;bord
 .app-bar{backdrop-filter:none!important}
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   THEMES — 테마 5종의 정체성 레이어 (pickle-hanbyeol · 2026-12-05)
+   · v66에서 하나의 팔레트(딥 차콜·잉크 블루)로 합쳐졌던 테마들을 테마별 고유
+     톤·타이포·표면 재질로 되돌린다. FOLIO 2026 두 버전은 folio.css가 담당한다.
+   · 기본값 = 힉스필드(딥 옵시디언 글래스 · 퍼플/시안 글로우).
+   · 원칙: 테마끼리 토큰이 새지 않는다(모든 규칙은 html[data-skin="…"] 아래).
+   · v60.css 뒤에 붙여 같은/한 단계 높은 특이도로 토큰을 덮는다
+     (v60의 html[data-skin][data-theme="…"] (0,2,1)보다 뒤 + 같은 특이도).
+   · 대비: 본문 글자 4.5:1, 큰 글자·버튼 글자 3:1 이상을 만족하도록 고른 값.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── 1. 힉스필드 다크 글래스 (기본) ───────────────────────── */
+html[data-skin="hix"],
+html[data-skin="hix"][data-theme],
+html[data-skin="hix"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#07090E; --paper2:#0A0D15;
+  --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
+  --ink:#EEF1FF; --ink2:#C2C9E4; --ink3:#8E97B8; --ink4:#6A7394;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+
+  --acc:#9471F6; --acc-ink:#0D0719; --acc-soft:rgba(148,113,246,.20); --acc-t:#B49BF9;
+  --ring:rgba(148,113,246,.50);
+  --ok:#2DD4BF; --warn:#FBBF24; --bad:#FB7185;
+
+  --mesh:
+    radial-gradient(760px 420px at 12% -8%,rgba(139,92,246,.34),transparent 62%),
+    radial-gradient(680px 420px at 92% 0%,rgba(34,211,238,.22),transparent 60%),
+    radial-gradient(720px 520px at 50% 110%,rgba(59,130,246,.18),transparent 62%);
+  --shadow-s:0 1px 0 rgba(255,255,255,.06) inset,0 12px 32px -18px rgba(0,0,0,.9);
+  --shadow-m:0 24px 60px -30px rgba(0,0,0,.95);
+  --shadow-l:0 40px 100px -50px rgba(0,0,0,1);
+}
+/* 배경의 퍼플·시안 글로우 — v66의 background-image:none을 테마 안에서만 되돌린다 */
+html[data-skin="hix"] body{
+  background-color:#07090E;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+/* 상단 바·시트는 반투명 유리 */
+html[data-skin="hix"] .hdr{
+  background:rgba(7,9,14,.74); border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
+}
+/* 카드 — 딥 글래스(블러 + 안쪽 1px 하이라이트 + 퍼플 그림자) */
+html[data-skin="hix"] .fcard,
+html[data-skin="hix"] .subj-card,
+html[data-skin="hix"] .tool,
+html[data-skin="hix"] .mock-card,
+html[data-skin="hix"] .cm-tile,
+html[data-skin="hix"] .cm-fc,
+html[data-skin="hix"] .fh-card,
+html[data-skin="hix"] .d3day,
+html[data-skin="hix"] .d3-count,
+html[data-skin="hix"] .pl-card,
+html[data-skin="hix"] .side-card,
+html[data-skin="hix"] .sheet,
+html[data-skin="hix"] .cm-toolbar{
+  backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 18px 50px -30px rgba(88,28,235,.55);
+}
+html[data-skin="hix"] .brand-mark{box-shadow:0 0 22px rgba(148,113,246,.75)}
+/* 유리 테마의 반투명 --surface가 메뉴까지 비쳐 글자가 겹쳐 보이지 않게 메뉴만 불투명하게 */
+html[data-skin="hix"] .skinmenu{
+  background:#0E1119;border-color:rgba(255,255,255,.14);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.05) inset;
+}
+html[data-skin="hix"] .skinmenu button.on{background:rgba(148,113,246,.14)}
+html[data-skin="hix"] .btn-pri{box-shadow:0 10px 26px -12px rgba(148,113,246,.85)}
+html[data-skin="hix"] .skindd>summary i{box-shadow:0 0 12px rgba(148,113,246,.9)}
+html[data-skin="hix"] ::selection{background:rgba(148,113,246,.32)}
+html[data-skin="hix"] :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ───────────────────────── 2. 스튜디오 (라이트·다크) ───────────────────────── */
+/* 라이트 — 흰 종이 + 잉크 블루. 화면 장식 없음. */
+html[data-skin="studio"],
+html[data-skin="studio"][data-theme],
+html[data-skin="studio"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#F7F8FA; --paper2:#F1F3F6; --surface:#FFFFFF; --surface2:#F0F2F5;
+  --ink:#15181D; --ink2:#4B5563; --ink3:#5F6875; --ink4:#6F7683;
+  --line:#E3E6EB; --line2:#CFD4DC;
+  --acc:#1D4ED8; --acc-ink:#FFFFFF; --acc-soft:rgba(37,99,235,.10); --acc-t:#1D4ED8;
+  --ring:rgba(37,99,235,.35);
+  --ok:#15803D; --warn:#B45309; --bad:#DC2626;
+  --mesh:none;
+  --shadow-s:0 1px 2px rgba(16,24,40,.05); --shadow-m:0 1px 3px rgba(16,24,40,.08);
+  --shadow-l:0 24px 64px -40px rgba(16,24,40,.30);
+}
+/* 다크 — 같은 잉크 블루 계열의 어두운 판. 강조색만 밝은 블루로 올린다. */
+html[data-skin="studio"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0D0F12; --paper2:#101318; --surface:#14171C; --surface2:#191D24;
+  --ink:#EAECEF; --ink2:#AEB5C0; --ink3:#8A929E; --ink4:#6A7280;
+  --line:#232830; --line2:#2E343E;
+  --acc:#60A5FA; --acc-ink:#08111F; --acc-soft:rgba(96,165,250,.14); --acc-t:#93C5FD;
+  --ring:rgba(96,165,250,.45);
+  --ok:#4ADE80; --warn:#FBBF24; --bad:#F87171;
+  --mesh:none;
+  --shadow-s:0 1px 2px rgba(0,0,0,.28); --shadow-m:0 1px 3px rgba(0,0,0,.32);
+  --shadow-l:0 24px 64px -40px rgba(0,0,0,.75);
+}
+
+/* ───────────────────── 3. 새벽 집중 웜페이퍼 (라이트 전용) ───────────────────── */
+html[data-skin="sepia"],
+html[data-skin="sepia"][data-theme],
+html[data-skin="sepia"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#F4ECDC; --paper2:#EFE5D2; --surface:#FBF5E8; --surface2:#F6EEDA;
+  --ink:#3A2F22; --ink2:#5A4A36; --ink3:#6E5C44; --ink4:#948269;
+  --line:rgba(90,64,30,.16); --line2:rgba(90,64,30,.28);
+  --acc:#8A4A16; --acc-ink:#FFF8EE; --acc-soft:rgba(163,90,31,.12); --acc-t:#A35A1F;
+  --ring:rgba(163,90,31,.35);
+  --ok:#4F6B3A; --warn:#B57A1E; --bad:#A33A2A;
+  --mesh:
+    radial-gradient(800px 480px at 10% -10%,rgba(196,148,74,.18),transparent 62%),
+    radial-gradient(700px 460px at 92% -6%,rgba(163,90,31,.10),transparent 60%);
+  --shadow-s:0 1px 2px rgba(90,64,30,.08),0 10px 26px -20px rgba(90,64,30,.28);
+  --shadow-m:0 20px 54px -34px rgba(90,64,30,.35);
+  --shadow-l:0 30px 80px -50px rgba(90,64,30,.45);
+}
+html[data-skin="sepia"] body{
+  background-color:#F4ECDC;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+html[data-skin="sepia"] .cm-tile,
+html[data-skin="sepia"] .cm-fc,
+html[data-skin="sepia"] .pl-card,
+html[data-skin="sepia"] .side-card{background-image:linear-gradient(#FDF8EE,#FAF2E2)}
+
+/* ───────────────────── 4. 고대비 시험직전 (라이트·다크) ───────────────────── */
+html[data-skin="crisp"],
+html[data-skin="crisp"][data-theme],
+html[data-skin="crisp"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#FFFFFF; --paper2:#FFFFFF; --surface:#FFFFFF; --surface2:#F2F2F2;
+  --ink:#000000; --ink2:#111111; --ink3:#333333; --ink4:#4A4A4A;
+  --line:#000000; --line2:#000000;
+  --acc:#0B3FD8; --acc-ink:#FFFFFF; --acc-soft:rgba(11,63,216,.10); --acc-t:#0B3FD8;
+  --ring:rgba(11,63,216,.45);
+  --ok:#005C2E; --warn:#7A3B00; --bad:#B00020;
+  --mesh:none;
+  --shadow-s:none; --shadow-m:none; --shadow-l:none;
+}
+html[data-skin="crisp"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#000000; --paper2:#000000; --surface:#000000; --surface2:#141414;
+  --ink:#FFFFFF; --ink2:#F0F0F0; --ink3:#D2D2D2; --ink4:#B4B4B4;
+  --line:#FFFFFF; --line2:#FFFFFF;
+  --acc:#FFD400; --acc-ink:#000000; --acc-soft:rgba(255,212,0,.16); --acc-t:#FFD400;
+  --ring:rgba(255,212,0,.5);
+  --ok:#6EF2A0; --warn:#FFD400; --bad:#FF8A8A;
+  --mesh:none;
+  --shadow-s:none; --shadow-m:none; --shadow-l:none;
+}
+html[data-skin="crisp"] .cm-tile,
+html[data-skin="crisp"] .cm-fc,
+html[data-skin="crisp"] .pl-card,
+html[data-skin="crisp"] .side-card,
+html[data-skin="crisp"] .btn,
+html[data-skin="crisp"] .chip{border-width:1.5px!important}
+
+/* ───────────────────── 5. 미드나잇 오렌지 (다크 전용) ───────────────────── */
+html[data-skin="midnight"],
+html[data-skin="midnight"][data-theme],
+html[data-skin="midnight"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0B1020; --paper2:#0E1428; --surface:#131B33; --surface2:#182142;
+  --ink:#F2F5FF; --ink2:#C6CEE8; --ink3:#93A0C4; --ink4:#6D7A9C;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+  --acc:#FF8A5B; --acc-ink:#1A0A02; --acc-soft:rgba(255,122,69,.16); --acc-t:#FFA57F;
+  --ring:rgba(255,122,69,.45);
+  --ok:#34D399; --warn:#FBBF24; --bad:#FF5C7A;
+  --mesh:
+    radial-gradient(760px 460px at 88% -10%,rgba(255,122,69,.30),transparent 60%),
+    radial-gradient(680px 440px at 6% 0%,rgba(56,132,255,.22),transparent 62%),
+    radial-gradient(600px 420px at 50% 110%,rgba(255,92,122,.14),transparent 62%);
+  --shadow-s:0 8px 26px -18px rgba(0,0,0,.9); --shadow-m:0 26px 60px -34px rgba(0,0,0,.95);
+  --shadow-l:0 40px 100px -50px rgba(0,0,0,1);
+}
+html[data-skin="midnight"] body{
+  background-color:#0B1020;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+html[data-skin="midnight"] .btn-pri{box-shadow:0 10px 26px -12px rgba(255,122,69,.75)}
+
+/* ───────────── 6. 테마 메뉴 — 지금 테마 표시 + 기본 테마 표식 ───────────── */
+/* 좁은 화면에서 테마 단추가 브랜드 옆에 붙지 않도록 항상 오른쪽 끝에 둔다. */
+.hdr-act{margin-left:auto;flex:none}
+.skindd>summary{min-height:44px;white-space:nowrap;flex:none}
+/* 상단 D-3 줄 — .wrap의 좌우 여백이 padding:6px 0에 덮여 글자가 화면 끝에 붙던 문제 */
+.d3bar-in{padding:6px 16px}
+@media(min-width:641px){.d3bar-in{padding:6px 24px}}
+@media(max-width:640px){.d3bar .sp{display:none}}
+/* 'D-2 집중 모드 →' 링크 — 보이는 크기는 그대로, 터치 영역만 44px */
+.d3bar a{position:relative}
+.d3bar a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:46px;transform:translateY(-50%)}
+@media(max-width:860px){
+  .skinmenu{position:fixed;top:64px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);overflow-y:auto;z-index:200}
+}
+/* 강조 버튼 호버 — v60의 고정 파랑(#2f6fd8) 대신 각 테마의 강조색을 쓴다. */
+html[data-skin="hix"] .btn-pri:hover,
+html[data-skin="studio"] .btn-pri:hover,
+html[data-skin="sepia"] .btn-pri:hover,
+html[data-skin="crisp"] .btn-pri:hover,
+html[data-skin="midnight"] .btn-pri:hover{background:var(--acc);filter:brightness(1.08)}
+.skinmenu [data-set-skin] .sp-tag{
+  margin-left:auto; flex:none; font:600 9px/1 var(--mono); letter-spacing:.08em;
+  padding:3px 5px; border:1px solid var(--line2); border-radius:3px; color:var(--ink3);
+}
+.skinmenu [data-set-skin].on .sp-tag{border-color:var(--acc);color:var(--acc)}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    FOLIO 2026 — 에디토리얼 스킨 레이어 (pickle-hanbyeol · 2026-12-05)
    · 2단계: 시각·문구만 개선. 기능·상태관리·데이터는 건드리지 않는다.
    · 대상: html[data-skin="folio"] (다크 오닉스) · html[data-skin="folio-ivory"] (라이트 아이보리)
@@ -1424,29 +1640,41 @@ html[data-skin^="folio"], html[data-skin^="folio"][data-theme="light"]{
   --gold:#8A6A31;           /* 금색 — 극소수 모노 라벨에만 */
   --gold-soft:rgba(138,106,49,.14);
 
-  --ink:#141311; --ink2:#3B362C; --ink3:#6E6759; --ink4:#948C7C;
+  --ink:#141311; --ink2:#3B362C; --ink3:#5A5346; --ink4:#6E6759;
   --paper:#F6F2EA; --paper2:#F1ECE1; --surface:#FBF8F2; --surface2:#F2EDE3;
   --line:rgba(20,19,17,.14); --line2:rgba(20,19,17,.26); --line3:rgba(20,19,17,.08);
   --wash:rgba(20,19,17,.028);
   --mesh:none;
   --shadow-s:none; --shadow-m:none; --shadow-l:none;
 
-  /* 과목 잉크 — 그라데이션 없이 단색 */
-  --g-kor:#B4674A; --g-phy:#4B6A8A; --g-pol:#97764F;
-  --g-eng:#4E7268; --g-bio:#6B7A4E; --g-calc:#8E3B2E; --g-law:#7A6A3A;
+  /* 과목 잉크 — 그라데이션 없이 단색(흰 글자를 얹어도 4.5:1 이상) */
+  --g-kor:#A0573B; --g-phy:#3F5C7A; --g-pol:#7E5F3C;
+  --g-eng:#3F6157; --g-bio:#56643C; --g-calc:#7C2F23; --g-law:#63552B;
   --g-iris:#C2410C;
 
   color-scheme:light;
 }
 html[data-skin^="folio"][data-theme="dark"]{
   color-scheme:dark;
-  --ink:#F2EDE4; --ink2:#CFC7B8; --ink3:#8B8478; --ink4:#615C54;
+  --ink:#F2EDE4; --ink2:#CFC7B8; --ink3:#A29A8B; --ink4:#8B8478;
   --paper:#0A0A0C; --paper2:#0E0E0D; --surface:#0E0E10; --surface2:#141416;
   --line:rgba(242,237,228,.13); --line2:rgba(242,237,228,.24); --line3:rgba(242,237,228,.07);
   --wash:rgba(242,237,228,.035);
   --acc:#C2410C; --acc-t:#E5764A;
   --gold:#C8A96A; --gold-soft:rgba(200,169,106,.15);
 }
+/* 어두운 판에서 강조색을 '글자'로 쓰는 자리만 밝은 톤(acc-t)으로 — 바탕색은 그대로 */
+html[data-skin^="folio"][data-theme="dark"] .dtag,
+html[data-skin^="folio"][data-theme="dark"] .cm-more,
+html[data-skin^="folio"][data-theme="dark"] .badge.ai,
+html[data-skin^="folio"][data-theme="dark"] .d3bar a,
+html[data-skin^="folio"][data-theme="dark"] .cm-count b,
+html[data-skin^="folio"][data-theme="dark"] .kicker{color:var(--acc-t)!important}
+/* 강의 카드의 AI 해설 배지 — v60이 !important로 강조색을 고정해 둔 자리 */
+html[data-skin^="folio"][data-theme="dark"] .lecture .tags .badge.ai,
+html[data-skin^="folio"][data-theme="dark"] .tags .badge.ai{color:var(--acc-t)!important}
+/* 보관함 과목 칩 — 인라인 과목색 글자는 어두운 바탕에서 읽히지 않아 잉크색으로 */
+html[data-skin^="folio"] .fmeta .chip{color:var(--ink2)!important}
 
 /* 다른 스킨에서는 FOLIO 전용 장식이 보이지 않게 */
 .folio-stage,.folio-meta,.folio-prog,.folio-rule{display:none}
@@ -2044,7 +2272,11 @@ html[data-skin^="folio"] .cm-type{
   border-radius:0;background:transparent!important;border:1px solid var(--line2);color:var(--ink2)!important;
   font:500 7.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:3px 5px;
 }
-html[data-skin^="folio"] .cm-subj{font:500 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)!important}
+html[data-skin^="folio"] .cm-subj{
+  font:500 9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink2)!important;background:color-mix(in srgb,var(--c) 22%,transparent);
+  border:1px solid color-mix(in srgb,var(--c) 46%,transparent);padding:2px 4px;
+}
 html[data-skin^="folio"] .cm-when{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:var(--ink4)}
 html[data-skin^="folio"] .cm-topic{font:400 15px/1.42 var(--serif);letter-spacing:-.01em}
 html[data-skin^="folio"] .cm-clean{font-size:11.5px;line-height:1.72;color:var(--ink3);-webkit-line-clamp:4}
@@ -2055,7 +2287,7 @@ html[data-skin^="folio"] .cm-fc-hd b{font:400 16px/1.3 var(--serif)}
 html[data-skin^="folio"] .cm-sum{font-size:12.5px;line-height:1.8;color:var(--ink2)}
 html[data-skin^="folio"] .cm-q-row{border-radius:0;border:1px solid var(--line3);background:transparent}
 html[data-skin^="folio"] .cm-q-row b{font-family:var(--serif);font-weight:400;font-size:13.5px}
-html[data-skin^="folio"] .cm-p{border-radius:0;background:var(--acc)!important;font-family:var(--mono);font-size:9px;font-weight:500}
+html[data-skin^="folio"] .cm-p{border-radius:0;background:var(--acc)!important;color:#fff!important;font-family:var(--mono);font-size:9px;font-weight:500}
 html[data-skin^="folio"] .cm-d-clean{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.75}
 html[data-skin^="folio"] .cm-raw{border-radius:0;border:1px solid var(--line3);background:transparent}
 html[data-skin^="folio"] .cm-raw blockquote{border-left:1px solid var(--line2);font-size:12px;line-height:1.75}
@@ -2288,6 +2520,55 @@ html[data-skin^="folio"] .footer b{font-family:var(--serif);font-size:12.5px;fon
   html[data-skin^="folio"] body{background:#fff;color:#000}
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   v71 — .brief 히어로(v66 이후 홈 구조)용 컴팩트 프리즘 밴드
+   · 세로 470px짜리 스테이지가 들어갈 자리가 없어, 7장 플레이트를 한 줄 스트립으로.
+   · 좁은 화면에서는 가로 스크롤(페이지 가로 넘침 없음). 다른 테마에는 영향 없음.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-skin^="folio"] .folio-band{
+  display:block;position:relative;min-height:0;margin:0;padding:4px 0 0;
+  perspective:none;overflow:visible;
+}
+html[data-skin^="folio"] .folio-band::before{content:none;display:none}
+html[data-skin^="folio"] .folio-band .stage-cap{
+  position:static;text-align:left;margin:0 0 8px;font:500 8px/1.5 var(--mono);
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ink4);
+}
+html[data-skin^="folio"] .band-track{
+  display:flex;gap:6px;min-width:0;padding:0 0 2px;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;
+  perspective:1200px;perspective-origin:50% 60%;
+  scrollbar-width:none;
+}
+html[data-skin^="folio"] .band-track::-webkit-scrollbar{display:none}
+html[data-skin^="folio"] .bcard{
+  position:relative;flex:0 0 clamp(104px,10.2vw,136px);min-height:118px;
+  display:flex;flex-direction:column;gap:6px;padding:12px 11px 11px;
+  border:1px solid color-mix(in srgb,var(--c) 42%,var(--line2));
+  background:linear-gradient(158deg,color-mix(in srgb,var(--c) 15%,var(--paper2)) 0%,var(--paper2) 72%);
+  scroll-snap-align:start;
+  transform:perspective(900px) rotateY(calc((var(--i) - 3) * -1.1deg));
+  transform-origin:50% 100%;
+}
+html[data-skin^="folio"] .bcard::before{content:"";position:absolute;inset:5px;border:1px solid var(--line3);pointer-events:none}
+html[data-skin^="folio"] .bc-n{font:500 8.5px/1 var(--mono);letter-spacing:.2em;color:var(--c)}
+html[data-skin^="folio"] .bc-name{font:400 15px/1.25 var(--serif);letter-spacing:-.02em;color:var(--ink);margin-top:auto}
+html[data-skin^="folio"] .bc-meta{font:500 8px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+@media(max-width:900px){
+  html[data-skin^="folio"] .bcard{transform:none;min-height:104px;flex-basis:112px}
+  html[data-skin^="folio"] .bc-name{font-size:14px}
+}
+
+/* 좁은 화면: 스킨 메뉴를 화면 폭에 맞춘 드로어로 (절대배치 300px가 왼쪽으로 잘리던 문제) */
+@media(max-width:860px){
+  html[data-skin^="folio"] .skinmenu{
+    position:fixed;top:64px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);
+    overflow-y:auto;z-index:200;
+  }
+  html[data-skin^="folio"] .skindd>summary{min-height:44px}
+}
+
 </style>
 </head>
 <body>
@@ -2414,26 +2695,32 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
   };
-  // ── 테마 7종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다) · FOLIO 2026 두 버전은 folio.js가 등록한다.
+  // ── 테마 7종 ── 기본 테마(힉스필드)를 맨 앞에 두고, FOLIO 2026 두 버전은 맨 뒤에 둔다.
+  //    각 테마의 색·재질은 themes.css(기본 5종) · folio.css(FOLIO 2종)가 테마별로 따로 정의한다.
   const SKINS = {
-    studio: { label: '라이트', short: '라이트', desc: '화이트 배경 · 잉크 블루', sw: 'linear-gradient(135deg,#f7f8fa,#3b82f6)', def: 'light' },
+    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플·시안 글로우', sw: 'linear-gradient(135deg,#07090e,#9471f6)', def: 'dark' },
+    studio: { label: '스튜디오', short: '스튜디오', desc: '화이트·차콜 · 잉크 블루 모던', sw: 'linear-gradient(135deg,#f7f8fa,#2563eb)', def: 'light' },
+    sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
+    crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
+    midnight: { label: '미드나잇 오렌지', short: '미드나잇', desc: '미드나잇 네이비 · 코랄 포인트', sw: 'linear-gradient(135deg,#0b1020,#ff7a45)', def: 'dark' },
     // v70(PR #73): FOLIO 2026 두 버전 — folio.js가 같은 정의로 다시 등록한다(초기 상태 판정용으로 여기에도 둔다).
     folio: { label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프', sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark' },
     'folio-ivory': { label: 'FOLIO 2026 · 라이트 아이보리', short: '아이보리', desc: '아이보리 페이퍼 · 잉크 세리프 · 헤어라인', sw: 'linear-gradient(135deg,#f6f2ea 52%,#c2410c 53%)', def: 'light' },
-    hix: { label: '딥 차콜', short: '차콜', desc: '딥 차콜 다크 · 잉크 블루', sw: 'linear-gradient(135deg,#0d0f12,#3b82f6)', def: 'dark' },
-    sepia: { label: '웜 페이퍼', short: '웜', desc: '눈부심 줄인 미색 · 같은 강조색', sw: 'linear-gradient(135deg,#f4ecdc,#3b82f6)', def: 'light' },
-    crisp: { label: '고대비', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
-    midnight: { label: '딥 블랙', short: '딥블랙', desc: '더 어두운 차콜 · 잉크 블루', sw: 'linear-gradient(135deg,#08090b,#3b82f6)', def: 'dark' },
   };
+  // 라이트/다크 두 판이 모두 있는 테마만 ☀/☾ 전환 버튼을 보여 준다(테마 정체성 고정).
+  const SKIN_THEME_TOGGLE = { studio: true, crisp: true };
+  const DEFAULT_SKIN = 'hix';
+  const _skin0 = SKINS[store.get('skin3', DEFAULT_SKIN)] ? store.get('skin3', DEFAULT_SKIN) : DEFAULT_SKIN;
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
-    theme: store.get('theme', 'dark'),
+    // 저장된 theme가 없으면 지금 테마의 고유 밝기로 시작한다(힉스필드 → 다크, 스튜디오 → 라이트).
+    theme: store.get('theme', (SKINS[_skin0] && SKINS[_skin0].def) || 'dark'),
     // v60: 기본 테마를 힉스필드(딥 옵시디언 글래스)로 바꾼다. 키를 skin2로 올려
     //      예전에 'studio'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
     // v70(2026-12-05, PR #73 통합): FOLIO 2026 스킨 두 버전을 선택기에 추가하며 키를 skin3로 올린다.
-    //      단, 기본값은 사용자가 고른 딥 차콜 다크(hix)를 그대로 유지한다(FOLIO로 덮어쓰지 않음).
-    skin: SKINS[store.get('skin3', 'hix')] ? store.get('skin3', 'hix') : 'hix',
+    // v71(2026-12-05, pickle-hanbyeol): 기본 테마는 힉스필드. 저장값이 없거나 모르는 값이면 힉스필드로.
+    skin: _skin0,
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -2445,6 +2732,12 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
   };
   const saveRead = () => store.set('read', Array.from(state.read));
   const saveMark = () => store.set('mark', Array.from(state.mark));
+  // 밝기가 한 가지인 테마(힉스필드·새벽·미드나잇·FOLIO 두 버전)는 저장된 theme 값과 무관하게
+  // 테마 고유 밝기로 고정한다 — 테마 정체성이 다른 테마의 밝기로 새지 않게.
+  if (!SKIN_THEME_TOGGLE[state.skin]) {
+    const d = (SKINS[state.skin] && SKINS[state.skin].def) || 'light';
+    if (state.theme !== d) { state.theme = d; store.set('theme', d); }
+  }
 
   /* ---------------------------------- data ---------------------------------- */
   const T = {};                       // transcriptId -> transcript
@@ -2590,9 +2883,9 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
       </nav>
       <div class="hdr-act">
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
-          <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
+          <div class="skinmenu" role="group" aria-label="테마 7종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
         </details>
-        ${state.skin === 'hix' ? '' : `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>`}
+        ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
       </div>
     </div></header>
     ${d3Bar()}
@@ -5301,13 +5594,13 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
   }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   FOLIO 2026 — 스킨 레이어 JS (pickle-hanbyeol · 2026-12-05)
-   · 기능·상태관리 불변. 화면에 붙는 장식(3D 프리즘 히어로·섹션 번호·진행바)만 담당한다.
-   · 스킨 두 버전: `folio` = 다크 오닉스, `folio-ivory` = 라이트 아이보리.
-     기존 6개 스킨(스튜디오·힉스필드·새벽·고대비·미드나잇)은 손대지 않는다.
+   FOLIO 2026 — 스킨 레이어 JS (pickle-hanbyeol · 2026-12-05, v71 재정리)
+   · 기능·상태관리 불변. 화면에 붙는 장식(플레이트 밴드·섹션 번호·진행바)만 담당한다.
+   · 스킨 두 버전: `folio` = 다크 오닉스, `folio-ivory` = 라이트 아이보리 — 테마 7종의 마지막 두 칸.
+     기본 테마는 힉스필드(맨 앞)이고, 나머지 테마의 색·재질은 themes.css가 맡는다.
    ═══════════════════════════════════════════════════════════════════════════ */
 {
-  /* ---------- 1. 스킨 정의 — FOLIO 두 버전을 선택기 맨 앞에 ---------- */
+  /* ---------- 1. 스킨 정의 — 기본(힉스필드)을 맨 앞, FOLIO 두 버전은 맨 뒤 ---------- */
   const FOLIO_DARK = {
     label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프',
     sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark',
@@ -5318,7 +5611,7 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
   };
   const _all = Object.assign({}, SKINS, { folio: FOLIO_DARK, 'folio-ivory': FOLIO_IVORY });
   Object.keys(SKINS).forEach(k => { delete SKINS[k]; });
-  ['folio', 'folio-ivory', 'studio', 'hix', 'sepia', 'crisp', 'midnight']
+  ['hix', 'studio', 'sepia', 'crisp', 'midnight', 'folio', 'folio-ivory']
     .forEach(k => { if (_all[k]) SKINS[k] = _all[k]; });
 
   /* ---------- 2. 장식 ---------- */
@@ -5358,14 +5651,43 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
     </div>`;
   }
 
+  /* .brief 히어로(v66 이후)용 컴팩트 플레이트 밴드 — 세로 여백을 쓰지 않는
+     7장 플레이트 스트립. 좁은 화면에서는 가로 스크롤. */
+  function bandHTML() {
+    const plates = ORDER.map(s => ({
+      s, c: FOLIO_INK[s] || '#8A6A31',
+      n: (LEC_BY_SUBJ[s] || []).length, slot: slotOf(s),
+    }));
+    const cards = plates.map((p, i) => `<div class="bcard" style="--i:${i};--c:${p.c}">
+        <span class="bc-n">${pad(i + 1)} / ${pad(plates.length)}</span>
+        <span class="bc-name">${esc(p.s)}</span>
+        <span class="bc-meta">${esc(p.slot || '보조 기록')}</span>
+        <span class="bc-meta">${p.n} SESSIONS</span>
+      </div>`).join('');
+    return `<div class="folio-stage folio-band" aria-hidden="true">
+      <div class="stage-cap">FIG. 01 — SEVEN PLATES, ONE ARCHIVE</div>
+      <div class="band-track">${cards}</div>
+    </div>`;
+  }
+
   function injectStage() {
     const hero = document.querySelector('#app .sec.hero, #app .hero');
-    if (!hero || hero.querySelector('.folio-stage')) return;
-    const side = hero.querySelector('.hero-side');
-    if (!side) return;
+    if (hero) {
+      if (hero.querySelector('.folio-stage')) return;
+      const side = hero.querySelector('.hero-side');
+      if (!side) return;
+      const t0 = document.createElement('div');
+      t0.innerHTML = stageHTML();
+      side.insertBefore(t0.firstElementChild, side.firstChild);
+      return;
+    }
+    const brief = document.querySelector('#app .brief');
+    if (!brief || brief.querySelector('.folio-band')) return;
     const t = document.createElement('div');
-    t.innerHTML = stageHTML();
-    side.insertBefore(t.firstElementChild, side.firstChild);
+    t.innerHTML = bandHTML();
+    const hd = brief.querySelector('.brief-hd');
+    if (hd && hd.nextSibling) brief.insertBefore(t.firstElementChild, hd.nextSibling);
+    else brief.insertBefore(t.firstElementChild, brief.firstChild);
   }
 
   function injectMeta() {
@@ -5374,13 +5696,14 @@ const PPLXQ={"meta":{"title":"퍼플렉시티 10/19~12/05 공부 기록 전수 �
     if (!hero || hero.querySelector('.folio-meta')) return;
     const cta = hero.querySelector('.hero-cta') || hero.querySelector('.brief-actions');
     if (!cta || !cta.parentNode) return;
-    const I = (typeof examInfo === 'function') ? examInfo() : { label: '' };
+    const firstDay = (typeof EXAM_DAYS !== 'undefined' && EXAM_DAYS[0]) ? EXAM_DAYS[0] : null;
+    const firstLab = firstDay ? String(firstDay.lab).replace(/\s*\(([^)]*)\)/, ' $1') : '';
     const dl = document.createElement('dl');
     dl.className = 'folio-meta';
     dl.innerHTML = `<div><dt>Subjects</dt><dd>${pad(ORDER.length)}</dd></div>
       <div><dt>Sessions</dt><dd>${ALL_LEC.length}</dd></div>
       <div><dt>AI notes</dt><dd>${Object.keys(typeof AINOTE !== 'undefined' && AINOTE ? AINOTE : {}).length}</dd></div>
-      <div><dt>First paper</dt><dd>${esc(I.label || '')}<em>DEC 07</em></dd></div>`;
+      <div><dt>First paper</dt><dd>${esc(firstLab)}<em>${firstDay && firstDay.slots && firstDay.slots[0] ? firstDay.slots[0].p + '교시' : ''}</em></dd></div>`;
     cta.parentNode.insertBefore(dl, cta.nextSibling);
   }
 
