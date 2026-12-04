@@ -752,6 +752,8 @@ html[data-theme="dark"] .cm-chip.on{color:#0f1512}
 .skinmenu button.on{border-color:var(--acc);background:var(--surface2);color:var(--ink)}
 .skinmenu .sw{flex:0 0 auto;width:24px;height:24px;border-radius:8px;border:1px solid rgba(0,0,0,.12)}
 .skinmenu small{display:block;font-weight:500;color:var(--muted);font-size:10.5px;margin-top:1px}
+/* v70: 좁은 화면에서 276px 메뉴가 헤더 오른쪽 기준으로 왼쪽 밖(-23px)까지 나가 스와치가 잘리던 문제 */
+@media(max-width:520px){.skinmenu{position:fixed;top:64px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);overflow-y:auto;z-index:200}}
 
 /* 테마 6종의 색·서체 토큰은 v60.css(v66 디자인 시스템)에서 정의한다.
    2026-12-05 딥 차콜·잉크 블루 단일 팔레트로 통합 — 예전 퍼플/시안·코랄 토큰 블록은 제거. */
