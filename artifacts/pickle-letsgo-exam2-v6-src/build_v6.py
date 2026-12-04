@@ -111,6 +111,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
     if os.path.exists(css_extra):
         css = css + '\n' + open(css_extra, encoding='utf-8').read()
+    # 테마 정체성 레이어 — v60 뒤에 붙여 테마별 토큰(힉스필드·스튜디오·새벽·고대비·미드나잇)을 되돌린다.
+    themes_css = os.path.join(ROOT, 'src', 'themes.css')
+    if os.path.exists(themes_css):
+        css = css + '\n' + open(themes_css, encoding='utf-8').read()
     # FOLIO 2026 스킨 레이어 — v6·v60 뒤에 덧붙여 html[data-skin^="folio"] 에만 적용한다.
     folio_css = os.path.join(ROOT, 'src', 'folio.css')
     if os.path.exists(folio_css):
