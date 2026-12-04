@@ -1,0 +1,158 @@
+{
+ "target": "file:///workspace/work-12-1-ai/artifacts/exam2-full-1019-1201-app.html",
+ "views": {
+  "desktop": {
+   "console_errors": [],
+   "page_errors": [],
+   "overflow_home": 0,
+   "home_stats": {
+    "line": "101",
+    "apps": "101",
+    "ai": "101"
+   },
+   "lecture_rows": 0,
+   "merged_bio": {
+    "open": true,
+    "tab": "AI 해설",
+    "body": "11/26 6교시는 생물 5계, 원시 대기와 생명의 기원, 식물 진화, 동물 배발생을 한 번에 정리합니다. 5계는 원핵생물계, 원생생물계(아메바 등 주로 단세포), 균계(곰팡이·균사·버섯), 식물계, 동물계입니다. ",
+    "ov": 0
+   },
+   "merged_kor": {
+    "open": true,
+    "tab": "AI 해설",
+    "hasEng": true,
+    "ov": 0
+   },
+   "alias_old_link": {
+    "open": true,
+    "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생"
+   },
+   "new6": {
+    "m1106p4eng": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 596,
+     "ov": 0
+    },
+    "m1123p5phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 630,
+     "ov": 0
+    },
+    "m1130p1phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 380,
+     "ov": 0
+    },
+    "m1130p4phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 589,
+     "ov": 0
+    },
+    "m1130p7kor": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 680,
+     "ov": 0
+    },
+    "m1202p2bio": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 565,
+     "ov": 0
+    }
+   },
+   "apps_page": {
+    "tools": 101,
+    "ov": 0
+   },
+   "ok": true
+  },
+  "mobile": {
+   "console_errors": [],
+   "page_errors": [],
+   "overflow_home": 0,
+   "home_stats": {
+    "line": "101",
+    "apps": "101",
+    "ai": "101"
+   },
+   "lecture_rows": 0,
+   "merged_bio": {
+    "open": true,
+    "tab": "AI 해설",
+    "body": "11/26 6교시는 생물 5계, 원시 대기와 생명의 기원, 식물 진화, 동물 배발생을 한 번에 정리합니다. 5계는 원핵생물계, 원생생물계(아메바 등 주로 단세포), 균계(곰팡이·균사·버섯), 식물계, 동물계입니다. ",
+    "ov": 0
+   },
+   "merged_kor": {
+    "open": true,
+    "tab": "AI 해설",
+    "hasEng": true,
+    "ov": 0
+   },
+   "alias_old_link": {
+    "open": true,
+    "title": "11/26 6교시 생명과학 — 생물 5계·식물 진화·배발생"
+   },
+   "new6": {
+    "m1106p4eng": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 596,
+     "ov": 0
+    },
+    "m1123p5phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 630,
+     "ov": 0
+    },
+    "m1130p1phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 380,
+     "ov": 0
+    },
+    "m1130p4phys": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 589,
+     "ov": 0
+    },
+    "m1130p7kor": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 680,
+     "ov": 0
+    },
+    "m1202p2bio": {
+     "open": true,
+     "tab": "AI 해설",
+     "empty": false,
+     "aiLen": 565,
+     "ov": 0
+    }
+   },
+   "apps_page": {
+    "tools": 101,
+    "ov": 0
+   },
+   "ok": true
+  }
+ },
+ "ok": true
+}

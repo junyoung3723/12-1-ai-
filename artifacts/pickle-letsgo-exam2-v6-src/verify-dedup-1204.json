@@ -1,0 +1,120 @@
+{
+ "ok": true,
+ "checks": {
+  "transcripts=101": {
+   "ok": true,
+   "detail": {
+    "all": 101,
+    "six_subjects": 101
+   }
+  },
+  "unique_ids": {
+   "ok": true,
+   "detail": 101
+  },
+  "apps=101 & 1:1": {
+   "ok": true,
+   "detail": {
+    "apps": 101,
+    "distinct_lectid": 101,
+    "missing_app": [],
+    "orphan_app": []
+   }
+  },
+  "ai_notes=101 & 1:1": {
+   "ok": true,
+   "detail": {
+    "notes": 101,
+    "missing": [],
+    "extra": []
+   }
+  },
+  "ai_notes_filled": {
+   "ok": true,
+   "detail": "all 101 have line/concept(2+문단)/points/traps/memo"
+  },
+  "gone_ids_not_referenced": {
+   "ok": true,
+   "detail": {
+    "raw_meta": [],
+    "comments": [],
+    "origins": [],
+    "questions": [],
+    "courses": [],
+    "apps": []
+   }
+  },
+  "comments_lec_valid": {
+   "ok": true,
+   "detail": 180
+  },
+  "origins_keys_valid": {
+   "ok": true,
+   "detail": {
+    "extra": [],
+    "known_extra": [
+     "m1123p9calc",
+     "m1201p3calc1"
+    ],
+    "sessions": 103
+   }
+  },
+  "questions_keys_valid": {
+   "ok": true,
+   "detail": 48
+  },
+  "courses_lectures_valid": {
+   "ok": true,
+   "detail": "all in transcripts"
+  },
+  "merged_in_curriculum": {
+   "ok": true,
+   "detail": [
+    "h20261117p4kor",
+    "h20261126p5bio"
+   ]
+  },
+  "masking": {
+   "ok": true,
+   "detail": "no full names in transcripts/apps"
+  },
+  "mask_marks": {
+   "ok": true,
+   "detail": 1010
+  },
+  "build_bytes": {
+   "ok": true,
+   "detail": "6,945,475 bytes"
+  },
+  "build_counts": {
+   "ok": true,
+   "detail": [
+    "강의 101개·내장 학습앱 101개·선생님 코멘트 180건, 30가",
+    "강의 21개 · AI 해설로 단원 구조 잡기', min: 80, "
+   ]
+  },
+  "build_ai_full": {
+   "ok": true,
+   "detail": {
+    "ai_mentions": 235,
+    "m1202p2bio": true
+   }
+  },
+  "build_alias": {
+   "ok": true,
+   "detail": "old deep-link alias present"
+  },
+  "build_version": {
+   "ok": true,
+   "detail": "(v64)"
+  },
+  "merged_notes_in_build": {
+   "ok": true,
+   "detail": "merged kor/bi notes embedded"
+  },
+  "no_tapp_only_leak": {
+   "ok": true,
+   "detail": "skip"
+  }
+ }
+}

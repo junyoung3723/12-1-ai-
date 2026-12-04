@@ -233,29 +233,6 @@ be likely to는 ‘~하기 쉽다, ~할 가능성이 있다’로, likely 뒤에
             "활동 보고 표현 3개(decided to / responsible for / in charge of).",
         ],
     },
-    "t1117p4": {
-        "line": "가정법 should 생략과 with 분사구문 — 두 문법을 한 번에.",
-        "concept": """11/17 4교시 전사본은 국어(로봇의 도덕적 지위)와 옆반 영어(가정법·분사구문)가 함께 담긴 혼합 기록입니다. 영어 파트의 두 포인트는 가정법에서의 should 생략과 with 분사구문입니다.
-
-가정법 should 생략은 ‘It is necessary that he (should) submit the report’처럼 당위·요구를 나타내는 절에서 should를 생략하고 동사원형을 쓰는 구조입니다. suggest·demand·require·insist·recommend·order 같은 동사 뒤 that절, 그리고 necessary·important·essential 같은 형용사 뒤 that절이 대표적입니다. 단순한 사실 전달이면 직설법을 씁니다.
-
-with 분사구문은 ‘with + 목적어 + 분사’ 형태로, 목적어가 분사의 동작을 하면 현재분사(-ing), 당하면 과거분사(-ed)를 씁니다. with the door closed(문이 닫힌 채로), with the engine running(엔진이 돌아가는 채로)처럼 ‘~한 상태로’라는 뜻을 만듭니다.
-
-국어 파트(로봇의 도덕적 지위)와 겹치는 지점은 ‘당위’입니다. 로봇에게 도덕적 지위를 부여해야 하는가라는 질문과, 영어의 당위 표현(should)이 같은 층위의 언어라고 이해하면 두 과목이 함께 남습니다.""",
-        "points": [
-            "당위 that절: <b>suggest·demand·require·insist·recommend + (should) + 동사원형</b>",
-            "단순 사실 전달은 <b>직설법</b>",
-            "<b>with + 목적어 + 분사</b> (능동 -ing, 수동 -ed)",
-        ],
-        "traps": [
-            "require 뒤 that절에 should를 넣고 동사도 과거형으로 쓰는 이중 오류.",
-            "with 분사구문에서 목적어와 분사의 능동·수동 관계를 뒤집는 실수.",
-        ],
-        "memo": [
-            "당위 동사 5개 약자( sug·dem·req·ins·rec )로 외운다.",
-            "with 구문은 ‘목적어가 하면 -ing, 당하면 -ed’.",
-        ],
-    },
     "t1118p3": {
         "line": "e-waste 지문 — ‘순환을 끊는 해결책’과 on one’s way to.",
         "concept": """11/18 3교시는 Lesson 4 ‘Create a Greener Tomorrow’의 e-waste(전자 폐기물) 지문입니다. 제목 ‘Solutions to e-waste’는 전자 폐기물 문제의 해결책을 뜻하고, e는 electrical/electricity의 약자입니다. 지문은 ‘선형 소비(쓰고 버리는)’에서 ‘순환’으로 전환하자는 논지를 폅니다.
