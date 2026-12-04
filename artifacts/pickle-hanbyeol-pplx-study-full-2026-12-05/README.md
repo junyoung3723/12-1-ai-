@@ -4,7 +4,7 @@
 - 대상: 태인고 2026 2학기 2차고사 **7과목** — 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ · 법과사회
 - 기간: **2026-10-19 ~ 2026-12-05** (세션 생성·활동일, KST)
 - 결과: 새 공부 세션 **5건**(수업 1 + 개념 Q&A 4)을 앱에 추가, 질문 **10,400자** · AI 답변 **17,827자**
-- PR: `#84` `ai/pickle-hanbyeol/2026-12-05-pplx-study-full` (생성 후 번호 기입)
+- PR: [#84](https://github.com/junyoung3723/12-1-ai-/pull/84) · 브랜치 `ai/pickle-hanbyeol/2026-12-05-pplx-study-full` · 기준 main `d2ba93d`(PR #83 병합 뒤 재적용)
 
 ## 0. 한 줄 요약
 
@@ -88,7 +88,7 @@ cd artifacts/pickle-letsgo-exam2-v6-src && python3 build_v6.py --check && python
 | `build_v6.py` | `pplx_study.json` 로드 → `const PPLXQ` |
 | `src/head.html` | 설명 문구 104→105 |
 
-빌드 결과: `lectures 105 · apps 143(내장 105) · ai 105 · bytes 7,275,289 (6.94MB)`.
+빌드 결과: `lectures 105 · apps 143(내장 105) · ai 105 · bytes 7,278,417 (6.94MB)`.
 검증(390×844·1280×800): 콘솔 오류 0 · 가로 넘침 0 · `#/pplx` 카드 5 · 문답 15 · 과목 필터(물리 3) · 검색(“라마르크” 1) · 새 회차 플레이어·학습앱·전사본 탭 정상.
 
 ## 5. 남은 확인
