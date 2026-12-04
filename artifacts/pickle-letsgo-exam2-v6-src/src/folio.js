@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   FOLIO 2026 — 스킨 레이어 JS (pickle-hanbyeol · 2026-12-05)
-   · 기능·상태관리 불변. 화면에 붙는 장식(3D 프리즘 히어로·섹션 번호·진행바)만 담당한다.
-   · 스킨 두 버전: `folio` = 다크 오닉스, `folio-ivory` = 라이트 아이보리.
-     기존 6개 스킨(스튜디오·힉스필드·새벽·고대비·미드나잇)은 손대지 않는다.
+   FOLIO 2026 — 스킨 레이어 JS (pickle-hanbyeol · 2026-12-05, v71 재정리)
+   · 기능·상태관리 불변. 화면에 붙는 장식(플레이트 밴드·섹션 번호·진행바)만 담당한다.
+   · 스킨 두 버전: `folio` = 다크 오닉스, `folio-ivory` = 라이트 아이보리 — 테마 7종의 마지막 두 칸.
+     기본 테마는 힉스필드(맨 앞)이고, 나머지 테마의 색·재질은 themes.css가 맡는다.
    ═══════════════════════════════════════════════════════════════════════════ */
 {
-  /* ---------- 1. 스킨 정의 — FOLIO 두 버전을 선택기 맨 앞에 ---------- */
+  /* ---------- 1. 스킨 정의 — 기본(힉스필드)을 맨 앞, FOLIO 두 버전은 맨 뒤 ---------- */
   const FOLIO_DARK = {
     label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프',
     sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark',
@@ -16,7 +16,7 @@
   };
   const _all = Object.assign({}, SKINS, { folio: FOLIO_DARK, 'folio-ivory': FOLIO_IVORY });
   Object.keys(SKINS).forEach(k => { delete SKINS[k]; });
-  ['folio', 'folio-ivory', 'studio', 'hix', 'sepia', 'crisp', 'midnight']
+  ['hix', 'studio', 'sepia', 'crisp', 'midnight', 'folio', 'folio-ivory']
     .forEach(k => { if (_all[k]) SKINS[k] = _all[k]; });
 
   /* ---------- 2. 장식 ---------- */
@@ -56,14 +56,43 @@
     </div>`;
   }
 
+  /* .brief 히어로(v66 이후)용 컴팩트 플레이트 밴드 — 세로 여백을 쓰지 않는
+     7장 플레이트 스트립. 좁은 화면에서는 가로 스크롤. */
+  function bandHTML() {
+    const plates = ORDER.map(s => ({
+      s, c: FOLIO_INK[s] || '#8A6A31',
+      n: (LEC_BY_SUBJ[s] || []).length, slot: slotOf(s),
+    }));
+    const cards = plates.map((p, i) => `<div class="bcard" style="--i:${i};--c:${p.c}">
+        <span class="bc-n">${pad(i + 1)} / ${pad(plates.length)}</span>
+        <span class="bc-name">${esc(p.s)}</span>
+        <span class="bc-meta">${esc(p.slot || '보조 기록')}</span>
+        <span class="bc-meta">${p.n} SESSIONS</span>
+      </div>`).join('');
+    return `<div class="folio-stage folio-band" aria-hidden="true">
+      <div class="stage-cap">FIG. 01 — SEVEN PLATES, ONE ARCHIVE</div>
+      <div class="band-track">${cards}</div>
+    </div>`;
+  }
+
   function injectStage() {
     const hero = document.querySelector('#app .sec.hero, #app .hero');
-    if (!hero || hero.querySelector('.folio-stage')) return;
-    const side = hero.querySelector('.hero-side');
-    if (!side) return;
+    if (hero) {
+      if (hero.querySelector('.folio-stage')) return;
+      const side = hero.querySelector('.hero-side');
+      if (!side) return;
+      const t0 = document.createElement('div');
+      t0.innerHTML = stageHTML();
+      side.insertBefore(t0.firstElementChild, side.firstChild);
+      return;
+    }
+    const brief = document.querySelector('#app .brief');
+    if (!brief || brief.querySelector('.folio-band')) return;
     const t = document.createElement('div');
-    t.innerHTML = stageHTML();
-    side.insertBefore(t.firstElementChild, side.firstChild);
+    t.innerHTML = bandHTML();
+    const hd = brief.querySelector('.brief-hd');
+    if (hd && hd.nextSibling) brief.insertBefore(t.firstElementChild, hd.nextSibling);
+    else brief.insertBefore(t.firstElementChild, brief.firstChild);
   }
 
   function injectMeta() {
@@ -72,13 +101,14 @@
     if (!hero || hero.querySelector('.folio-meta')) return;
     const cta = hero.querySelector('.hero-cta') || hero.querySelector('.brief-actions');
     if (!cta || !cta.parentNode) return;
-    const I = (typeof examInfo === 'function') ? examInfo() : { label: '' };
+    const firstDay = (typeof EXAM_DAYS !== 'undefined' && EXAM_DAYS[0]) ? EXAM_DAYS[0] : null;
+    const firstLab = firstDay ? String(firstDay.lab).replace(/\s*\(([^)]*)\)/, ' $1') : '';
     const dl = document.createElement('dl');
     dl.className = 'folio-meta';
     dl.innerHTML = `<div><dt>Subjects</dt><dd>${pad(ORDER.length)}</dd></div>
       <div><dt>Sessions</dt><dd>${ALL_LEC.length}</dd></div>
       <div><dt>AI notes</dt><dd>${Object.keys(typeof AINOTE !== 'undefined' && AINOTE ? AINOTE : {}).length}</dd></div>
-      <div><dt>First paper</dt><dd>${esc(I.label || '')}<em>DEC 07</em></dd></div>`;
+      <div><dt>First paper</dt><dd>${esc(firstLab)}<em>${firstDay && firstDay.slots && firstDay.slots[0] ? firstDay.slots[0].p + '교시' : ''}</em></dd></div>`;
     cta.parentNode.insertBefore(dl, cta.nextSibling);
   }
 

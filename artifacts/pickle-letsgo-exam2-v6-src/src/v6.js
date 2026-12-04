@@ -96,26 +96,32 @@
     get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
   };
-  // ── 테마 7종 ── (html[data-skin] 으로 CSS 변수를 갈아 끼운다) · FOLIO 2026 두 버전은 folio.js가 등록한다.
+  // ── 테마 7종 ── 기본 테마(힉스필드)를 맨 앞에 두고, FOLIO 2026 두 버전은 맨 뒤에 둔다.
+  //    각 테마의 색·재질은 themes.css(기본 5종) · folio.css(FOLIO 2종)가 테마별로 따로 정의한다.
   const SKINS = {
-    studio: { label: '라이트', short: '라이트', desc: '화이트 배경 · 잉크 블루', sw: 'linear-gradient(135deg,#f7f8fa,#3b82f6)', def: 'light' },
+    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플·시안 글로우', sw: 'linear-gradient(135deg,#07090e,#9471f6)', def: 'dark' },
+    studio: { label: '스튜디오', short: '스튜디오', desc: '화이트·차콜 · 잉크 블루 모던', sw: 'linear-gradient(135deg,#f7f8fa,#2563eb)', def: 'light' },
+    sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
+    crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
+    midnight: { label: '미드나잇 오렌지', short: '미드나잇', desc: '미드나잇 네이비 · 코랄 포인트', sw: 'linear-gradient(135deg,#0b1020,#ff7a45)', def: 'dark' },
     // v70(PR #73): FOLIO 2026 두 버전 — folio.js가 같은 정의로 다시 등록한다(초기 상태 판정용으로 여기에도 둔다).
     folio: { label: 'FOLIO 2026 · 다크 오닉스', short: '오닉스', desc: '오닉스 블랙 · 샴페인 헤어라인 · 세리프', sw: 'linear-gradient(135deg,#0a0a0c 52%,#c8a96a 53%)', def: 'dark' },
     'folio-ivory': { label: 'FOLIO 2026 · 라이트 아이보리', short: '아이보리', desc: '아이보리 페이퍼 · 잉크 세리프 · 헤어라인', sw: 'linear-gradient(135deg,#f6f2ea 52%,#c2410c 53%)', def: 'light' },
-    hix: { label: '딥 차콜', short: '차콜', desc: '딥 차콜 다크 · 잉크 블루', sw: 'linear-gradient(135deg,#0d0f12,#3b82f6)', def: 'dark' },
-    sepia: { label: '웜 페이퍼', short: '웜', desc: '눈부심 줄인 미색 · 같은 강조색', sw: 'linear-gradient(135deg,#f4ecdc,#3b82f6)', def: 'light' },
-    crisp: { label: '고대비', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
-    midnight: { label: '딥 블랙', short: '딥블랙', desc: '더 어두운 차콜 · 잉크 블루', sw: 'linear-gradient(135deg,#08090b,#3b82f6)', def: 'dark' },
   };
+  // 라이트/다크 두 판이 모두 있는 테마만 ☀/☾ 전환 버튼을 보여 준다(테마 정체성 고정).
+  const SKIN_THEME_TOGGLE = { studio: true, crisp: true };
+  const DEFAULT_SKIN = 'hix';
+  const _skin0 = SKINS[store.get('skin3', DEFAULT_SKIN)] ? store.get('skin3', DEFAULT_SKIN) : DEFAULT_SKIN;
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
-    theme: store.get('theme', 'dark'),
+    // 저장된 theme가 없으면 지금 테마의 고유 밝기로 시작한다(힉스필드 → 다크, 스튜디오 → 라이트).
+    theme: store.get('theme', (SKINS[_skin0] && SKINS[_skin0].def) || 'dark'),
     // v60: 기본 테마를 힉스필드(딥 옵시디언 글래스)로 바꾼다. 키를 skin2로 올려
     //      예전에 'studio'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
     // v70(2026-12-05, PR #73 통합): FOLIO 2026 스킨 두 버전을 선택기에 추가하며 키를 skin3로 올린다.
-    //      단, 기본값은 사용자가 고른 딥 차콜 다크(hix)를 그대로 유지한다(FOLIO로 덮어쓰지 않음).
-    skin: SKINS[store.get('skin3', 'hix')] ? store.get('skin3', 'hix') : 'hix',
+    // v71(2026-12-05, pickle-hanbyeol): 기본 테마는 힉스필드. 저장값이 없거나 모르는 값이면 힉스필드로.
+    skin: _skin0,
     tab: 'sum',
     sheet: null,
     base: '',          // 강의 플레이어 뒤에 깔린 기본 화면 해시 (홈·과목·아카이브…)
@@ -127,6 +133,12 @@
   };
   const saveRead = () => store.set('read', Array.from(state.read));
   const saveMark = () => store.set('mark', Array.from(state.mark));
+  // 밝기가 한 가지인 테마(힉스필드·새벽·미드나잇·FOLIO 두 버전)는 저장된 theme 값과 무관하게
+  // 테마 고유 밝기로 고정한다 — 테마 정체성이 다른 테마의 밝기로 새지 않게.
+  if (!SKIN_THEME_TOGGLE[state.skin]) {
+    const d = (SKINS[state.skin] && SKINS[state.skin].def) || 'light';
+    if (state.theme !== d) { state.theme = d; store.set('theme', d); }
+  }
 
   /* ---------------------------------- data ---------------------------------- */
   const T = {};                       // transcriptId -> transcript
@@ -272,9 +284,9 @@
       </nav>
       <div class="hdr-act">
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
-          <div class="skinmenu">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span></button>`).join('')}</div>
+          <div class="skinmenu" role="group" aria-label="테마 7종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
         </details>
-        ${state.skin === 'hix' ? '' : `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>`}
+        ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
       </div>
     </div></header>
     ${d3Bar()}

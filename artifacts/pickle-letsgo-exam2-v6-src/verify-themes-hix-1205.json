@@ -1,0 +1,486 @@
+{
+ "what": "테마 7종 정체성·품질 검수 (v71 · pickle-hanbyeol)",
+ "built": "artifacts/exam2-full-1019-1201-app.html",
+ "how": "Playwright chromium · 15 routes × 7 skins × 3 viewports(1440/768/390)",
+ "default": "hix(힉스필드)",
+ "skins_tokens": {
+  "desk/hix": {
+   "skin": "hix",
+   "theme": "dark",
+   "scheme": "dark",
+   "paper": "#07090E",
+   "acc": "#9471F6",
+   "ink": "#EEF1FF",
+   "bodyBg": "rgb(7, 9, 14)",
+   "bodyImg": "radial-gradient(760px 420px at 12% -8%, ",
+   "cardBackdrop": "blur(14px) saturate(1.2)",
+   "headingFont": "\"Pretendard Variable\", Pretend",
+   "toggle": false,
+   "folioVisible": 0,
+   "band": null,
+   "metaText": ""
+  },
+  "desk/studio": {
+   "skin": "studio",
+   "theme": "light",
+   "scheme": "light",
+   "paper": "#F7F8FA",
+   "acc": "#1D4ED8",
+   "ink": "#15181D",
+   "bodyBg": "rgb(247, 248, 250)",
+   "bodyImg": "none",
+   "cardBackdrop": "none",
+   "headingFont": "\"Pretendard Variable\", Pretend",
+   "toggle": true,
+   "folioVisible": 0,
+   "band": null,
+   "metaText": ""
+  },
+  "desk/sepia": {
+   "skin": "sepia",
+   "theme": "light",
+   "scheme": "light",
+   "paper": "#F4ECDC",
+   "acc": "#8A4A16",
+   "ink": "#3A2F22",
+   "bodyBg": "rgb(244, 236, 220)",
+   "bodyImg": "radial-gradient(800px 480px at 10% -10%,",
+   "cardBackdrop": "none",
+   "headingFont": "\"Pretendard Variable\", Pretend",
+   "toggle": false,
+   "folioVisible": 0,
+   "band": null,
+   "metaText": ""
+  },
+  "desk/crisp": {
+   "skin": "crisp",
+   "theme": "light",
+   "scheme": "light",
+   "paper": "#FFFFFF",
+   "acc": "#0B3FD8",
+   "ink": "#000000",
+   "bodyBg": "rgb(255, 255, 255)",
+   "bodyImg": "none",
+   "cardBackdrop": "none",
+   "headingFont": "\"Pretendard Variable\", Pretend",
+   "toggle": true,
+   "folioVisible": 0,
+   "band": null,
+   "metaText": ""
+  },
+  "desk/midnight": {
+   "skin": "midnight",
+   "theme": "dark",
+   "scheme": "dark",
+   "paper": "#0B1020",
+   "acc": "#FF8A5B",
+   "ink": "#F2F5FF",
+   "bodyBg": "rgb(11, 16, 32)",
+   "bodyImg": "radial-gradient(760px 460px at 88% -10%,",
+   "cardBackdrop": "none",
+   "headingFont": "\"Pretendard Variable\", Pretend",
+   "toggle": false,
+   "folioVisible": 0,
+   "band": null,
+   "metaText": ""
+  },
+  "desk/folio": {
+   "skin": "folio",
+   "theme": "dark",
+   "scheme": "dark",
+   "paper": "#0A0A0C",
+   "acc": "#C2410C",
+   "ink": "#F2EDE4",
+   "bodyBg": "rgb(10, 10, 12)",
+   "bodyImg": "none",
+   "cardBackdrop": "none",
+   "headingFont": "Hahmlet, \"Noto Serif KR\", \"Not",
+   "toggle": false,
+   "folioVisible": 3,
+   "band": {
+    "w": 1136,
+    "h": 144,
+    "scroll": false
+   },
+   "metaText": "SUBJECTS | 07 | SESSIONS | 104 | AI NOTES | 104 | FIRST PAPER | 12/07 월1교시"
+  },
+  "desk/folio-ivory": {
+   "skin": "folio-ivory",
+   "theme": "light",
+   "scheme": "light",
+   "paper": "#F6F2EA",
+   "acc": "#C2410C",
+   "ink": "#141311",
+   "bodyBg": "rgb(246, 242, 234)",
+   "bodyImg": "none",
+   "cardBackdrop": "none",
+   "headingFont": "Hahmlet, \"Noto Serif KR\", \"Not",
+   "toggle": false,
+   "folioVisible": 3,
+   "band": {
+    "w": 1136,
+    "h": 144,
+    "scroll": false
+   },
+   "metaText": "SUBJECTS | 07 | SESSIONS | 104 | AI NOTES | 104 | FIRST PAPER | 12/07 월1교시"
+  }
+ },
+ "skin_switch": [
+  {
+   "step": "첫 진입(저장값 없음)",
+   "skin": "hix",
+   "theme": "dark",
+   "label": "힉스필드"
+  },
+  {
+   "step": "FOLIO 다크 오닉스",
+   "before": [
+    "folio",
+    "dark",
+    "#0A0A0C",
+    "오닉스"
+   ],
+   "after_reload": [
+    "folio",
+    "dark",
+    "#0A0A0C",
+    "오닉스"
+   ],
+   "kept": true
+  },
+  {
+   "step": "FOLIO 라이트 아이보리",
+   "before": [
+    "folio-ivory",
+    "light",
+    "#F6F2EA",
+    "아이보리"
+   ],
+   "after_reload": [
+    "folio-ivory",
+    "light",
+    "#F6F2EA",
+    "아이보리"
+   ],
+   "kept": true
+  },
+  {
+   "step": "미드나잇",
+   "before": [
+    "midnight",
+    "dark",
+    "#0B1020",
+    "미드나잇"
+   ],
+   "after_reload": [
+    "midnight",
+    "dark",
+    "#0B1020",
+    "미드나잇"
+   ],
+   "kept": true
+  },
+  {
+   "step": "힉스필드",
+   "before": [
+    "hix",
+    "dark",
+    "#07090E",
+    "힉스필드"
+   ],
+   "after_reload": [
+    "hix",
+    "dark",
+    "#07090E",
+    "힉스필드"
+   ],
+   "kept": true
+  }
+ ],
+ "problems": [],
+ "uniquePapers": 7,
+ "console_errors": {
+  "desk/hix": 0,
+  "desk/studio": 0,
+  "desk/sepia": 0,
+  "desk/crisp": 0,
+  "desk/midnight": 0,
+  "desk/folio": 0,
+  "desk/folio-ivory": 0,
+  "tab/hix": 0,
+  "tab/studio": 0,
+  "tab/sepia": 0,
+  "tab/crisp": 0,
+  "tab/midnight": 0,
+  "tab/folio": 0,
+  "tab/folio-ivory": 0,
+  "mob/hix": 0,
+  "mob/studio": 0,
+  "mob/sepia": 0,
+  "mob/crisp": 0,
+  "mob/midnight": 0,
+  "mob/folio": 0,
+  "mob/folio-ivory": 0
+ },
+ "page_overflow": {
+  "desk/hix": 0,
+  "desk/studio": 0,
+  "desk/sepia": 0,
+  "desk/crisp": 0,
+  "desk/midnight": 0,
+  "desk/folio": 0,
+  "desk/folio-ivory": 0,
+  "tab/hix": 0,
+  "tab/studio": 0,
+  "tab/sepia": 0,
+  "tab/crisp": 0,
+  "tab/midnight": 0,
+  "tab/folio": 0,
+  "tab/folio-ivory": 0,
+  "mob/hix": 0,
+  "mob/studio": 0,
+  "mob/sepia": 0,
+  "mob/crisp": 0,
+  "mob/midnight": 0,
+  "mob/folio": 0,
+  "mob/folio-ivory": 0
+ },
+ "menu_check": {
+  "desk/hix": {
+   "items": 7,
+   "left": 980,
+   "right": 1256,
+   "bottom": 525,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/studio": {
+   "items": 7,
+   "left": 928,
+   "right": 1204,
+   "bottom": 525,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/sepia": {
+   "items": 7,
+   "left": 980,
+   "right": 1256,
+   "bottom": 525,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/crisp": {
+   "items": 7,
+   "left": 928,
+   "right": 1204,
+   "bottom": 525,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/midnight": {
+   "items": 7,
+   "left": 980,
+   "right": 1256,
+   "bottom": 525,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/folio": {
+   "items": 7,
+   "left": 988,
+   "right": 1288,
+   "bottom": 455,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "desk/folio-ivory": {
+   "items": 7,
+   "left": 988,
+   "right": 1288,
+   "bottom": 455,
+   "vw": 1440,
+   "vh": 1000,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/hix": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 491,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/studio": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 491,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/sepia": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 491,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/crisp": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 491,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/midnight": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 491,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/folio": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 455,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "tab/folio-ivory": {
+   "items": 7,
+   "left": 12,
+   "right": 756,
+   "bottom": 455,
+   "vw": 768,
+   "vh": 1024,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/hix": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 491,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/studio": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 491,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/sepia": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 491,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/crisp": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 491,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/midnight": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 491,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/folio": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 455,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  },
+  "mob/folio-ivory": {
+   "items": 7,
+   "left": 12,
+   "right": 378,
+   "bottom": 455,
+   "vw": 390,
+   "vh": 844,
+   "scrolls": false,
+   "outside": false
+  }
+ },
+ "contrast_groups_failing": {
+  "hix": 0,
+  "studio": 0,
+  "sepia": 0,
+  "crisp": 0,
+  "midnight": 0,
+  "folio": 0,
+  "folio-ivory": 0,
+  "mob/hix": 0,
+  "mob/studio": 0,
+  "mob/sepia": 0,
+  "mob/crisp": 0,
+  "mob/midnight": 0,
+  "mob/folio": 0,
+  "mob/folio-ivory": 0
+ },
+ "contrast_routes": [
+  "#/",
+  "#/comments",
+  "#/mock",
+  "#/courses",
+  "#/d3",
+  "#/archive",
+  "#/apps",
+  "#/lecture/t1116p2"
+ ]
+}
