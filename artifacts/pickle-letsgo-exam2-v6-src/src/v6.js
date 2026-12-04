@@ -35,7 +35,7 @@
   const CM_BY_LEC = {};
   CM.comments.forEach(c => { (CM_BY_LEC[c.lec] = CM_BY_LEC[c.lec] || []).push(c); });
   const CM_TYPES = CM.types || {};
-  // 회차별 내장 학습앱 102개 (data/apps97.json → const SAPP)
+  // 회차별 내장 학습앱 104개 (data/apps97.json → const SAPP)
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
@@ -771,7 +771,7 @@
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div>
         <div class="sheet-title">
-          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${l.period}교시</div>
+          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${pl(l.period)}</div>
           <h2>${esc(l.title)}</h2>
           <div class="sub">
             <span class="chip" style="background:${G[l.subject]};border-color:transparent;color:#fff">${SHORT[l.subject]}</span>
@@ -1160,7 +1160,7 @@
     </main>${footer()}`;
   }
 
-  /* --------------------------- 회차별 학습앱 102개 --------------------------- */
+  /* --------------------------- 회차별 학습앱 104개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}

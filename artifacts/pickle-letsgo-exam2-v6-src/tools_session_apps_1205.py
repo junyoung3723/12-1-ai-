@@ -436,7 +436,7 @@ def make(t, note, comments):
         data['tool'] = {k: v for k, v in tl.items() if k in ('name', 'kind', 'html', 'items', 'answer')}
     h = (APP_TMPL.replace('__TITLE__', esc(f"{t['subject']} · {t['title'][:48]}"))
          .replace('__ACC__', COLOR[t['subject']]).replace('__SUBJ__', esc(t['subject']))
-         .replace('__DATE__', t['date']).replace('__P__', str(t['period']))
+         .replace('__DATE__', t['date']).replace('__P__', str(t['period']) if t['period'] else '교시 미상')
          .replace('__CHARS__', f"{len(body):,}").replace('__TITLE__', esc(t['title']))
          .replace('__LABEL__', '전사본·AI 해설 기반 자동 구성'))
     if tool and 'calc' in tool:
@@ -462,7 +462,7 @@ def main():
         for b in BAD:
             if b in h:
                 raise SystemExit(f'개인정보 의심 {b} / {t["id"]}')
-        apps.append({'id': 'sapp_' + t['id'], 'name': f"{t['subject']} · {t['period']}교시 맞춤 학습앱",
+        apps.append({'id': 'sapp_' + t['id'], 'name': (f"{t['subject']} · {t['period']}교시 맞춤 학습앱" if t['period'] else f"{t['subject']} · 교시 미상 맞춤 학습앱"),
                      'subject': t['subject'], 'date': t['date'], 'period': t['period'],
                      'lectid': t['id'], 'kb': round(len(h.encode()) / 1024, 1), 'html': h})
     json.dump(apps, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
