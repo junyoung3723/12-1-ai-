@@ -294,7 +294,7 @@
 
       <section class="sec" style="border-top:0;padding-top:26px">
         <div class="sec-hd"><div><h2>시험 시간표</h2><p>12/07 ~ 12/09 · 3일간 6교시. 교시를 누르면 그 과목 강의실로 가고, ‘D-3 모드’에는 당일 규정 리마인더가 있습니다.</p></div>
-          <a class="btn btn-sm" href="#/d3#rules">당일 규정 보기</a></div>
+          <a class="btn btn-sm" href="#/d3">당일 규정 보기</a></div>
         <div class="grid g-3">
           ${EXAM_DAYS.map(day => `<div class="d3day">
             <div class="d3day-hd"><b>${esc(day.lab)}</b><span class="tag">${esc(day.note)}</span></div>
@@ -1519,8 +1519,8 @@
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 20문항 · 40분')}</button>
-           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 20문항 · 30분</button></div>
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
     </div>`;
