@@ -274,6 +274,60 @@ RECORDS = [
         },
     },
     {
+        "id": "chat-hb-2026-12-02-sci-item17-note",
+        "date": "2026-12-02",
+        "time_kst": "08:04",
+        "subject": "물리학Ⅰ",
+        "subject_confidence": "inferred",
+        "subject_note": "사용자는 '과학 시험'이라고만 했고, 문항이 전동기(전자기)라 물리학Ⅰ로 추정",
+        "type": "오답노트",
+        "topic": "과학 17번 오답노트 — 전동기 코일의 회전 방향 (옳지 않은 것 ④)",
+        "status": "new",
+        "summary": "16번과 같은 시험지 사진에 함께 찍힌 17번(전동기 코일, 4점)을 옮겨 정리했다. 정답은 ④ — 전류의 방향을 바꾸면 힘의 방향이 반대가 되어 코일도 반대 방향으로 회전하므로 '같은 방향'이라는 ④가 거짓이다. 대화에서는 16번만 물어봐 17번은 사진에만 남아 있었다.",
+        "content": {
+            "exam_question": "17. 다음 그림은 전동기의 코일에 전류가 흐르는 모습을 나타낸 것이다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "options": [
+                "① 코일은 A 방향으로 회전한다.",
+                "② 코일의 C 부분은 N극, D 부분은 S극을 띤다.",
+                "③ 코일을 더 빠르게 회전시키려면 더 강한 자석을 사용한다.",
+                "④ 전류의 방향을 바꾸면 코일은 같은 방향으로 회전한다.",
+                "⑤ 코일의 D 부분과 자석의 S극 사이에는 서로 밀어내는 힘이 작용한다.",
+            ],
+            "selected": "④",
+            "answer": "④ — 전류의 방향을 바꾸면 코일은 반대 방향으로 회전한다",
+            "marking": "사진에서 ④에 X(틀린 설명)와 정답 체크가 보인다. ①·②·③·⑤에는 옳다는 표시(○)가 있다.",
+            "why": [
+                "전동기는 자기장 속에서 전류가 흐르는 코일이 받는 힘(전자기력)으로 회전한다 — 힘의 방향은 전류의 방향과 자기장의 방향에 모두 수직(플레밍 왼손 법칙).",
+                "전류의 방향을 바꾸면 힘의 방향이 반대로 바뀌므로 코일도 반대 방향으로 회전한다 → ④가 옳지 않다.",
+                "자석을 더 강하게 하면 자기장 B가 커져 힘 F = BIL이 커지므로 더 빠르게 회전한다 → ③은 옳다.",
+                "코일이 만드는 자기장의 방향에 따라 C 쪽이 N극, D 쪽이 S극이 되고, D와 자석의 S극은 같은 극끼리라 서로 밀어낸다 → ②·⑤는 옳다.",
+                "그림의 전류·자기장 방향으로 힘을 잡으면 코일은 A 방향으로 회전한다 → ①은 옳다.",
+            ],
+            "traps": [
+                "전류의 방향을 바꾸면 '회전 방향도 바뀐다' — 같은 방향으로 회전한다고 적으면 오답.",
+                "전동기(코일이 받는 힘, 전기→운동)와 발전기(전자기 유도, 운동→전기)를 바꿔 쓰지 않기.",
+            ],
+        },
+        "verbatim": [
+            "17. 다음 그림은 전동기의 코일에 전류가 흐르는 모습을 나타낸 것이다. 이에 대한 설명으로 옳지 않은 것은? (4점)",
+            "④ 전류의 방향을 바꾸면 코일은 같은 방향으로 회전한다.",
+        ],
+        "source": {
+            "kind": "pickle_chat_attachment",
+            "day_file": "memory/history/2026-12-02.jsonl",
+            "seq": [13032, 13035],
+            "role": "user",
+            "note": "12-02 08:04 사용자가 보낸 시험지 사진에 16·17번이 한 장으로 찍혀 있다. 대화 텍스트는 16번만 다뤘고 17번은 사진에서 옮겼다.",
+            "evidence_files": ["attachments/2026-12-02/camera-709ad629464342769f57b736ca24b325.jpg (시험지 17번 — 선택지 ①~⑤·④ 표시 확인)"],
+        },
+        "app_use": ["오답노트 카드", "전동기 회전 방향 퀴즈", "함정 포인트(전류 방향 vs 회전 방향)"],
+        "dedup": {
+            "result": "new",
+            "checked_phrases": ["전동기의 코일", "전류의 방향을 바꾸면", "A 방향으로 회전", "C 부분은 N극", "밀어내는 힘"],
+            "note": "전자기 개념 자체는 물리 전사·치트시트에 있으나, 17번 문항·선택지·정답과 '전류 방향을 바꾸면 회전 방향이 반대' 함정은 앱에 없다.",
+        },
+    },
+    {
         "id": "chat-hb-2026-11-26-eng-inquiry-report",
         "date": "2026-11-26",
         "time_kst": "08:11",
@@ -409,6 +463,50 @@ EXCLUDED = [
         "phrases": [],
         "source": {"day_file": "memory/history/2026-11-20.jsonl", "seq": [2346]},
     },
+    {
+        "id": "ex-2026-12-03-item16-correction",
+        "date": "2026-12-03",
+        "time_kst": "23:40",
+        "subject": "물리학Ⅰ",
+        "what": "16번 오답노트의 ㄴ·ㄷ 이름이 12-02 카드에서 뒤바뀌어 나간 것을 시험지 원문 기준으로 정정(ㄴ 전자석 기중기·ㄷ 자기 부상 열차)",
+        "reason": "already_applied",
+        "reason_detail": "이미 채팅 수확 레코드 `chat-hb-2026-12-02-sci-item16-note`의 correction 필드에 정정 내용이 들어 있고(PR #55 머지), 앱 #/tasks에 표시된다",
+        "phrases": ["전자석 기중기", "자기 부상 열차"],
+        "source": {"day_file": "memory/history/2026-12-03.jsonl", "seq": [13949]},
+    },
+    {
+        "id": "ex-2026-12-04-missing-days-transcripts",
+        "date": "2026-12-04",
+        "time_kst": "02:04",
+        "subject": "법과사회·독서와작문",
+        "what": "빠진 날 전수 확인(PR #60)으로 추가된 수업 전사 3회차(10/19 3교시 법과사회 10,011자, 10/20·10/23 독서)와 원음 보강 2건",
+        "reason": "already_applied",
+        "reason_detail": "대화 발이 아니라 퍼플렉시티·BAZE 전사이며, PR #60이 머지되어 main의 raw.json에 이미 수록됨(라이브 v57). 중복 추가 금지",
+        "phrases": ["10/19 3교시 법과사회", "px1019p3law", "bz1023p3kor"],
+        "source": {"day_file": "memory/history/2026-12-04.jsonl", "seq": [14535]},
+    },
+    {
+        "id": "ex-2026-12-04-folio-theme-work",
+        "date": "2026-12-04",
+        "time_kst": "01:50 ~ 12-05 01:40",
+        "subject": "-",
+        "what": "FOLIO 2026 테마 재제작·스킨 레이어·배포 작업과 jellykit 사이트 분석(PR #73 등)",
+        "reason": "out_of_scope",
+        "reason_detail": "시험 대비 공부 데이터가 아니라 앱 디자인·배포·웹사이트 분석 작업",
+        "phrases": ["FOLIO 2026", "jellykit"],
+        "source": {"day_file": "memory/history/2026-12-05.jsonl", "seq": [14885, 14949]},
+    },
+    {
+        "id": "ex-2026-12-05-persona-prompts",
+        "date": "2026-12-05",
+        "time_kst": "01:30",
+        "subject": "-",
+        "what": "다른 AI에게 넘길 개인화 문서 15종과 메모리 저장 요청",
+        "reason": "out_of_scope",
+        "reason_detail": "과목 공부 내용이 아닌 개인 정보·지침 문서",
+        "phrases": [],
+        "source": {"day_file": "memory/history/2026-12-05.jsonl", "seq": [14971, 14974]},
+    },
 ]
 
 
@@ -497,12 +595,16 @@ def build():
             "author": "pickle-hanbyeol (@junghanbyeol4)",
             "generated": generated,
             "source_scope": {
-                "history_days_checked": 19,
-                "history_range": "2026-11-16 ~ 2026-12-04",
-                "history_messages_scanned": {"user_text": 1041, "assistant_text": 3005},
+                "history_days_checked": 20,
+                "history_range": "2026-11-16 ~ 2026-12-05 01:40",
+                "history_messages_scanned": {"user_text": 1078, "assistant_text": 3122},
+                "passes": [
+                    "1차(2026-12-04 01:52, PR #55): 11-16~12-04 01:52 전수 검사 → 7건",
+                    "2차(2026-12-05 01:40): 12-04 01:52 이후(PR #55 이후) 구간 + 전체 재검사 → 17번 1건 추가",
+                ],
                 "episodes_checked": "memory/episodes 155건 중 제목·TLDR상 공부 관련 41건 — 모두 같은 세션의 요약이라 대화 원문(history)과 내용이 겹쳐 별도 수확 없음",
                 "topics_checked": ["school-and-study (본문 확인)", "github-ai-collab (본문 확인)"],
-                "attachments_checked": "attachments/2026-11-17~2026-12-04 — 공부 관련 첨부 중 영어Ⅱ 수행평가 원고(2026-11-26)와 시험지 16번 사진(2026-12-02) 확인",
+                "attachments_checked": "attachments/2026-11-16~2026-12-05 — 공부 관련 첨부 중 영어Ⅱ 수행평가 원고(2026-11-26)와 시험지 사진(2026-12-02, 16·17번) 확인",
             },
             "subjects": SUBJECTS,
             "dedup_basis": [
@@ -560,7 +662,7 @@ def build():
             "법과사회: 대화기록에는 공부 내용이 없다(전사본 3건은 워크스페이스에 있으나 대화 발이 아님). 앱에는 subject_cards_law.json(카드 9·퀴즈 5)과 치트시트가 있음.",
             "생명과학·정치·독서와작문·미적분Ⅰ: 대화 발 신규 데이터 없음 — 개념·문항은 앱과 55세션 보고서가 이미 덮고 있다.",
             "수행평가 제출 상태(실험1·3, 생활 속 물리)는 2026-11-30 이후 확인 기록이 없어 최종 제출 여부는 미확인.",
-            "같은 시험지 사진(attachments/2026-12-02/camera-709ad629464342769f57b736ca24b325.jpg)에 17번 전동기 코일 회전 문항(4점, 옳지 않은 것 = ④)이 함께 찍혀 있으나 대화에서 다루지 않아 레코드로 넣지 않았다 — 후속 수확 후보.",
+            "같은 시험지 사진의 17번 전동기 코일 문항은 2026-12-05 재검사에서 `chat-hb-2026-12-02-sci-item17-note`로 추가했다(대화 텍스트가 아닌 사진 발).",
         ],
     }
     with open(os.path.join(HERE, "dedup-audit.json"), "w", encoding="utf-8") as f:
@@ -577,7 +679,7 @@ def write_md(doc, audit):
     L.append(f"- 작성자: {m['author']}")
     L.append(f"- 생성: {m['generated']}")
     L.append(f"- 검사 범위: memory/history {m['source_scope']['history_days_checked']}일 "
-             f"({m['source_scope']['history_range']}), 사용자 메시지 1,041건 · 응답 3,005건")
+             f"({m['source_scope']['history_range']}), 사용자 메시지 {m['source_scope']['history_messages_scanned']['user_text']:,}건 · 응답 {m['source_scope']['history_messages_scanned']['assistant_text']:,}건")
     L.append(f"- 7과목: {' · '.join(m['subjects'])}")
     L.append("")
     L.append("## 요약\n")
@@ -610,6 +712,16 @@ def write_md(doc, audit):
                 L.append(f"  - {mark} {it['label']} {it['example']}: {it['principle']}")
             L.append(f"- 정답: {content['answer']}")
             L.append(f"- 정정: {content['correction']['fixed']}")
+        if "why" in content:
+            L.append(f"- 정답: {content['answer']}")
+            L.append(f"- 표시: {content.get('marking','')}")
+            L.append("- 풀이:")
+            for it in content["why"]:
+                L.append(f"  - {it}")
+        if "traps" in content:
+            L.append("- 함정 포인트:")
+            for it in content["traps"]:
+                L.append(f"  - {it}")
         if "tasks" in content:
             L.append("- 과제:")
             for t in content["tasks"]:

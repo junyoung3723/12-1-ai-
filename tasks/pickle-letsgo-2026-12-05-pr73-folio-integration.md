@@ -57,3 +57,10 @@
 - 단일본: `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html`
 - 스크린샷: `downloads/공부앱_pr73_folio_확인.png` (기본 딥 차콜 / FOLIO 다크 오닉스 / FOLIO 라이트 아이보리)
 - 페이지별 확인 컷: `downloads/_pr73/`
+
+## 7. [v71] 모바일 스킨 선택 메뉴 보정 (2026-12-05 01:5x)
+
+- 증상: 390px에서 스킨 메뉴가 `right:0;width:276px`로 헤더의 스킨 버튼(오른쪽 253px) 기준이라 **왼쪽 -23px까지 나가 스와치가 잘림**. v60부터 있던 규칙이고, 이번에 7번째 항목이 늘며 더 눈에 띔.
+- 수정: `@media(max-width:520px){.skinmenu{position:fixed;top:64px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);overflow-y:auto}}`
+- 확인(`tools_check_skinmenu.py`): 390·360에서 메뉴 12~378 / 12~348, 옵션 7개 모두 화면 안. 1280은 기존 위치 유지.
+- 재검증: `tools_verify_pr73_folio.py` 102조합 콘솔 0·예외 0·넘침 0, `tools_click_verify.py` PASS → **v71** 재배포.
