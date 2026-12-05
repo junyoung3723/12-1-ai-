@@ -3,7 +3,7 @@
 - 담당: `manus-q`
 - 관련 이슈: #61 · PR: #66
 - 상태: 접근성 수정 구현 및 로컬 브라우저 검증 완료
-- 갱신: 2026-12-05 00:48 KST
+- 갱신: 2026-12-05 11:48 KST
 
 ## 핵심 결과
 
@@ -13,23 +13,31 @@
 
 ## 적용한 변경
 
-- 답을 선택한 뒤 해당 선택지 버튼에, 표시 토글 뒤 표시 버튼에 키보드 포커스를 복구한다. OMR 번호나 이전·다음으로 이동하면 새 문항 제목에 포커스를 둔다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js#L1657-L1688) · [이벤트 처리](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js#L1935-L1942)
-- 답 선택지와 표시 버튼에 `aria-pressed` 상태를 제공한다. 응답표 버튼 이름은 문항 번호·선택 여부·표시·채점 결과를 담고, 현재 문항에는 `aria-current="step"`을 설정한다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js#L1568-L1605)
-- `role="status"`와 `aria-live="polite"` 공지 영역을 추가해 현재 문항, 선택 내용, 응답 수·미응답 수·표시 수를 알린다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js#L1657-L1680)
-- OMR 격자는 가능한 열 수에 맞춰 최소 44px 열을 쓰고, 응답 버튼은 최소 44×44px로 설정한다. 모바일의 150px 높이 제한을 제거하고 OMR 및 문항 컨트롤에 `:focus-visible` 윤곽선을 제공한다. [`src/v60.css`](../artifacts/pickle-letsgo-exam2-v6-src/src/v60.css#L290-L325)
+- 답을 선택한 뒤 해당 선택지 버튼에, 표시 토글 뒤 표시 버튼에 키보드 포커스를 복구한다. OMR 번호나 이전·다음으로 이동하면 새 문항 제목에 포커스를 둔다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js)
+- 답 선택지와 표시 버튼에 `aria-pressed` 상태를 제공한다. 응답표 버튼 이름은 문항 번호·선택 여부·표시·채점 결과를 담고, 현재 문항에는 `aria-current="step"`을 설정한다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js)
+- `role="status"`와 `aria-live="polite"` 공지 영역을 추가해 현재 문항, 선택 내용, 응답 수·미응답 수·표시 수를 알린다. [`src/v6.js`](../artifacts/pickle-letsgo-exam2-v6-src/src/v6.js)
+- 최신 딥차콜 테마의 색 토큰과 아이콘을 유지하면서 OMR 버튼에 최소 44×44px 크기, 키보드 포커스 윤곽선, 모바일 격자 자동 줄바꿈을 적용했다. 모바일의 150px 높이 제한을 없애 20문항 전체가 잘리지 않는다. [`src/v60.css`](../artifacts/pickle-letsgo-exam2-v6-src/src/v60.css)
 
 ## 테스트 결과
 
-`node --check`와 `git diff --check`를 통과했고, `build_v6.py`에서 `verify True`를 확인했다. 로컬 Chromium에서 과목별 20문항 세션을 키보드만으로 테스트했다. 답 선택·표시 토글 후 포커스 유지, OMR 번호와 다음 문항 이동 후 질문 제목으로 포커스 이동, `aria-pressed`·현재 문항 상태, 라이브 공지 내용을 확인했다. 페이지 JavaScript 오류는 없었다.
+최신 `main`(`a62ca89`) 병합 후 `node --check`(v6.js·v60.js), `git diff --check`, `git diff HEAD --check`, `python3 artifacts/pickle-letsgo-exam2-v6-src/build_v6.py --check`를 통과했고 빌드 검사 결과 `verify True`였다. Python Playwright와 시스템 Chromium(`/usr/bin/chromium`)으로 정치 기본 20문항 세션을 실제 선택해 답 선택·표시 토글 뒤 버튼 포커스, OMR·다음 문항 이동 뒤 질문 제목 포커스, `aria-pressed`, `aria-current`, 라이브 공지를 확인했다. 1280px·390px·320px에서 모두 OMR 20개, 버튼 최소 44×44px, 가로 넘침 0px, 콘솔/페이지 오류 0건이었다.
 
-| 화면 폭 | 격자 열 수 | 격자 높이 | 최소 버튼 | 잘림 |
+| 화면 폭 | 격자 열 수 | 격자 높이 | 최소 버튼 | 가로 넘침/잘림 |
 |---:|---:|---:|---:|---|
-| 1280px | 3열 | 338px | 44×44px | 없음 |
-| 390px | 6열 | 188px | 44×44px | 없음 |
-| 320px | 4열 | 236px | 44×44px | 없음 |
+| 1280px | 3열 | 332px | 44×44px | 0px / 없음 |
+| 390px | 6열 | 188px | 44×44px | 0px / 없음 |
+| 320px | 4열 | 236px | 44×44px | 0px / 없음 |
 
 시각 힌트는 문항에 상시 표시되지 않고 기존 버튼으로만 열리는 점도 확인했다. 기본 40분·심화 30분 선택은 수정 범위에 포함하지 않았다.
+
+실제 NVDA·VoiceOver 등 스크린리더 낭독 검증은 하지 않았다.
 
 ## 데이터·PR 범위
 
 변경 대상은 OMR 접근성 코드(`src/v6.js`, `src/v60.css`)와 이 검토 기록뿐이다. 빌드 확인에 생성된 데이터 포함 HTML은 PR 변경 사항에 포함하지 않는다. 시험 데이터나 비식별되지 않은 대화 원문은 열람·수정·추가하지 않았다.
+
+## 최신 main 재구성 기록
+
+- PR #66을 최신 `main` `a62ca89` 기준으로 갱신하면서 충돌 난 `src/v6.js`와 `src/v60.css`만 재구성했다. 현재 아이콘·테마 토큰과 접근성 동작을 함께 보존했다.
+- 이 커밋은 PR 브랜치 갱신만을 위한 것이며 PR #66 병합이나 라이브 배포는 하지 않았다.
+- 병합 검증용으로 생성된 HTML은 테스트 후 HEAD의 추적 산출물 상태로 복구하며, 이 PR에는 앱 빌드 산출물이나 원문 전사 데이터를 포함하지 않는다.
