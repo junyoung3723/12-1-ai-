@@ -7,7 +7,7 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:55:39",
+   "cd": "1일 20:49:23",
    "canvas": true,
    "canvasSize": [
     1280,
@@ -30,8 +30,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   128250,
-   141910
+   128862,
+   141982
   ],
   "todayDetail": {
    "cards": 5,
@@ -43,7 +43,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 55분",
+   "big": "1일 20시간 49분",
    "blocks": 16,
    "sleep": true,
    "post": 7,
@@ -190,7 +190,7 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:55:17",
+   "cd": "1일 20:49:02",
    "canvas": true,
    "canvasSize": [
     390,
@@ -213,8 +213,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   44862,
-   51098
+   45166,
+   50978
   ],
   "todayDetail": {
    "cards": 5,
@@ -226,7 +226,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 55분",
+   "big": "1일 20시간 48분",
    "blocks": 16,
    "sleep": true,
    "post": 7,

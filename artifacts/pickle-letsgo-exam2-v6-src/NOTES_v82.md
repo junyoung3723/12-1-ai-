@@ -7,8 +7,8 @@
 | PR #77 | `ai/pickle-letsgo/2026-12-05-exam2-app-polish`(구 v67 기반)의 **신규 기능만 재이식** — 브랜치를 그대로 머지하지 않았다 |
 | 데이터 | **불변**: 전사 105회차 · AI 해설 105 · 인포4단 105회차×4장=420장 · 코멘트 200 · 모의 160문항 · 치트시트 7과목 · 학습앱 143 |
 | 응시 과목 | **응시 6과목** 유지(지구과학·법과사회 미응시, 법과사회는 참고 1과목) |
-| 빌드 | `artifacts/exam2-full-1019-1201-app.html` **7,832,189 bytes** (7.47MB) — PR #95(학사일정 #/school)·#99·#100·#101 병합 반영 |
-| 배포 | deed **v86** · `https://exam2-1019-1201.deed.page/` · 6파일 7,832,189B · 분할 d1~d5 모두 4MB 미만 |
+| 빌드 | `artifacts/exam2-full-1019-1201-app.html` **7,833,016 bytes** (7.47MB) — PR #95(학사일정 #/school)·#99·#100·#101·#102 병합 반영 |
+| 배포 | deed **v87** · `https://exam2-1019-1201.deed.page/` · 6파일 7,833,016B · 분할 d1~d5 모두 4MB 미만 (d1 1,243,155 · d2 1,287,940 · d3 1,293,124 · d4 2,974,494 · d5 327,375) |
 
 ## 1. PR #77 10기능 이식
 
@@ -63,4 +63,6 @@
 - 저장 키를 `skin4`로 올려 기존 사용자에게도 새 기본 테마가 한 번 적용되게 했다(이후엔 사용자 선택 유지).
 - 폰트는 Google Fonts(오프라인 시 시스템 명조로 폴백). 실측 CDP: 히어로 한글 = `GowunBatang-Bold`, 라틴 = `InstrumentSerif-Regular`, 수치 = JetBrains Mono.
 - 모바일(560px 이하)에서는 히어로의 SVG 타임라인 대신 읽히는 교시 목록(날짜·교시·과목·시각, 다음 시험 강조)을 보여 준다(PR #99).
+- '교시 미상·기타 일정' 목록은 날짜 열 3.9em 고정·한 줄, 제목 산세리프 13px(PR #102).
+- 검증 스크린샷: `downloads/exam2_v82_editorial_desktop.png` · `_editorial_mobile.png` · `_calendar_desktop.png` · `_today_mobile.png` · `_calendar_loose.png` · `_calendar_overlap_sheet.png`
 - 배포 직후 CDN이 옛 index를 잠깐 줄 수 있어 라이브 스크린샷은 `document.fonts.ready` + 2.5~4초 대기 후 촬영했다.
