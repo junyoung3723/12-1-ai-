@@ -21,7 +21,7 @@
       { p: 2, time: '10:30–11:20', subjs: ['미적분Ⅰ'], alt: '', label: '미적분Ⅰ' }] },
   ];
   const EXAM_SUBJECTS = EXAM_DAYS.reduce((a, x) => a.concat(x.slots.reduce((b, s) => b.concat(s.subjs), [])), []);
-  const NON_EXAM = ['법과사회', '지구과학'];   // 앱에는 학습 자료로 있지만 이번 시험 응시 과목은 아님
+  const NON_EXAM = ['법과사회'];   // 앱에 학습 자료가 있지만 이번 시험 응시 과목은 아님 (지구과학은 앱 자료 자체가 없음)
   // 집중플랜·치트시트는 앱에 이미 있는 6과목 학습자료를 기준으로 유지한다.
   const APP_STUDY_SUBJECTS = EXAM_SUBJECTS.slice();
   const OFFICIAL_SCOPE_SUBJECTS = Array.from(new Set(

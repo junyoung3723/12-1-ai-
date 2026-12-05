@@ -1,13 +1,13 @@
 {
- "at": "2026-12-05 01:55 KST",
- "target": "artifacts/exam2-full-1019-1201-app.html (PR #83 병합 + v72 main 재빌드)",
+ "at": "2026-12-05 09:10 KST",
+ "target": "artifacts/exam2-full-1019-1201-app.html (PR #86 머지·v75 재빌드 → 라이브 deed v74 배포본)",
  "consoleErrors": 0,
  "pageErrors": 0,
  "overflow390": 0,
  "overflow1280": 0,
- "lectures": 104,
- "aiNotes": 104,
- "learningApps": 104,
+ "lectures": 105,
+ "aiNotes": 105,
+ "learningApps": 105,
  "comments": 200,
  "harvest": {
   "chat": 8,
@@ -26,7 +26,15 @@
  "defaultSkin": "hix",
  "mockQ": 160,
  "cheatSubjects": 7,
- "sourceChars": 1378800,
+ "sourceChars": 1388416,
  "pass": true,
- "how": "로컬 file:// 390×844·1280×900 Playwright (콘솔 0·페이지오류 0·가로 넘침 0·#/tasks 카드 11) → 배포 후 라이브 동일 항목 재확인"
+ "how": "라이브 https://exam2-1019-1201.deed.page/ 390×844·1280×900 Playwright — 콘솔 0·페이지오류 0·가로 넘침 0(11개 라우트)·#/scope 3일/6슬롯/8과목(응시 6·미응시 2)·#/tasks 카드 11·스킨 7종 전환",
+ "scope": {
+  "days": 3,
+  "slots": 6,
+  "subjects": 8,
+  "taken": 6,
+  "notTaken": 2,
+  "hash": "#/scope"
+ }
 }
