@@ -275,7 +275,7 @@
       document.body.insertBefore(cv, document.body.firstChild);
       ED.cv = cv; ED.ctx = cv.getContext('2d');
       ED.objs = [
-        { p: ED_POLY.ico, x: .86, y: .26, z: 3.6, sx: 1, sy: .5, spin: .11, size: 1.0, a: .30 },
+        { p: ED_POLY.ico, x: .86, y: .26, z: 3.6, sx: 1, sy: .5, spin: .11, size: 1.12, a: .34 },
         { p: ED_POLY.oct, x: .10, y: .74, z: 4.4, sx: -1, sy: .32, spin: -.09, size: .68, a: .22 },
         { p: ED_POLY.ico, x: .66, y: .96, z: 5.2, sx: 1.4, sy: .8, spin: .06, size: .48, a: .14 },
       ];
