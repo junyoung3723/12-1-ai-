@@ -21,9 +21,9 @@
 - 생성 HTML을 파일로 저장하지 않고 메모리에서 빌드해 `INFO8`, `BIOLOGY_INFO`, 새 라우터, 공통 그라데이션 포함을 확인했습니다(13,471,136바이트).
 - 데스크톱 Chromium 시각 검수는 이전 9.7MB 빌드 렌더링이 제한 시간 내 끝나지 않아 미완료입니다. 캡처와 모바일 시각 검수는 없습니다.
 
-## PR 및 이슈 상태 (2026-12-06 00:00 KST 확인)
+## PR 및 이슈 상태 (2026-12-06 00:01 KST 확인)
 
-- 신규 리뷰 PR [#111](https://github.com/junyoung3723/12-1-ai-/pull/111)을 `main` 대상으로 열었습니다. HEAD `2c568bfc0692fe88b0b4d53b51adc600c398c37c`, 상태 OPEN / `mergeStateStatus=UNKNOWN`, 라벨 `type:task`, `ai:q`, `status:review`. 체크 실행 0건이며 commit status는 `pending`이지만 등록된 상태 항목은 0건입니다. 병합·배포하지 않았습니다.
+- 신규 리뷰 PR [#111](https://github.com/junyoung3723/12-1-ai-/pull/111)을 `main` 대상으로 열었습니다. 상태 OPEN / `mergeStateStatus=UNKNOWN`, 라벨 `type:task`, `ai:q`, `status:review`. 최신 조회에서 체크 실행 0건이며 commit status는 `pending`이지만 등록된 상태 항목은 0건입니다. 병합·배포하지 않았습니다.
 - PR #66은 OPEN이며 head `cf56a3adc1981b18f1ae7a9535a3f59f1def737d`, base `a62ca89615adab9a76491a73e55e6f906511d90b`입니다. 최신 REST 조회에서 `mergeable=false`, `mergeable_state=dirty`; 체크 실행 0건, commit status `pending` / 상태 항목 0건이라 병합하지 않았습니다.
 - PR #96은 `015a2c44366113b69ebdbd0790318c239e5d4aa6`으로 이미 병합됐습니다. 이 작업에서는 라이브 배포를 수행하지 않았습니다.
 - 이슈 #61은 OPEN / `status:in-progress`로 유지합니다. PR #111은 `Related to #61`로 연결하며 이슈를 완료 처리하지 않습니다.
