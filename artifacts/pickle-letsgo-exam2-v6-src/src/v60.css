@@ -663,3 +663,12 @@ html[data-theme="dark"] .lecture .tags .badge.ai{color:var(--acc)!important;bord
 .readfull p{font-size:15px!important}
 .fc-face{background:var(--surface)!important;box-shadow:none!important}
 .app-bar{backdrop-filter:none!important}
+
+/* ── v75 · #/tasks 카드 내용 전체 펼치기 ─────────────────────────────── */
+.task-lines{position:relative;overflow:hidden;max-height:11.4em}
+.task-lines[data-open="1"]{max-height:none;overflow:visible}
+.task-lines .task-fade{display:none}
+.task-lines[data-open="0"] .task-fade{display:block;position:absolute;left:0;right:0;bottom:0;height:2.6em;
+  background:linear-gradient(to bottom,rgba(0,0,0,0),var(--surface))}
+.task-more{margin-top:10px}
+.task-more[aria-expanded="true"]{color:var(--acc);border-color:var(--acc)}
