@@ -77,7 +77,18 @@ def load():
     assert sum(len(v) for v in info8['cards'].values()) == 840, '8단 인포그래픽: 카드 840장 확인'
     assert all(len(v) == 8 and [c['card_no'] for c in v] == list(range(1, 9)) for v in info8['cards'].values()), '8단 인포그래픽: 회차당 8장·번호 확인'
     assert all([c['type'] for c in v] == ['concept', 'process', 'matrix', 'trap_check', 'compare', 'keywords', 'solve_flow', 'checklist'] for v in info8['cards'].values()), '8단 인포그래픽: 카드 유형 순서 확인'
-    assert all(c.get('svg', '').startswith('<svg') for v in info8['cards'].values() for c in v), '8단 인포그래픽: SVG 확인'
+    # v94 — 카드마다 3D 구체화 그림 2장(fig1·fig2) + 한국어 캐션. v90의 SVG 키는 없다.
+    assert not any('svg' in c for v in info8['cards'].values() for c in v), '8단 인포그래픽: v94에서 SVG 키를 걸어냈습니다'
+    assert all(c.get('fig1') and c.get('fig2') for v in info8['cards'].values() for c in v), '8단 인포그래픽: 그림 2장(fig1·fig2) 확인'
+    assert all(len((c.get('fig1_caption') or '').strip()) >= 15 and len((c.get('fig2_caption') or '').strip()) >= 15
+               for v in info8['cards'].values() for c in v), '8단 인포그래픽: 그림 케션(국어 한 줄) 확인'
+    img_dir = os.path.join(ROOT, 'data', 'info8_img')
+    assert os.path.isdir(img_dir), '8단 3D 그림 폴더(data/info8_img)가 없습니다'
+    img_files = set(f for f in os.listdir(img_dir) if f.lower().endswith('.jpg'))
+    assert len(img_files) == 1680, '8단 3D 그림 1,680장 확인(현재 %d장)' % len(img_files)
+    fig_missing = [c[k] for v in info8['cards'].values() for c in v for k in ('fig1', 'fig2')
+                   if c[k].split('/', 1)[-1] not in img_files]
+    assert not fig_missing, '8단 3D 그림 파일 없음: %s' % fig_missing[:3]
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
@@ -273,6 +284,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     if os.path.exists(wj) and '  /* WALLPAPER_INSERT */' in js:
         js = js.replace('  /* WALLPAPER_INSERT */', open(wj, encoding='utf-8').read())
     payload = (
+        # v94 — 8단 3D 그림 기본 주소. 단일 HTML·미니앱은 이 주소에서 그림을 받고,
+        # 분할 배포본(tools_split_*.py)은 이 값을 빈 문자열로 바꿔 상대경로(info8_img/…)로 받는다.
+        'window.INFO8_IMG_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/";\n'
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
         + rawjs +
@@ -310,7 +324,8 @@ def main():
     print('v7: 모의고사', sum(x['count'] for x in mkm.get('subjects', [])), '문항 |',
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
-    print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, SVG 840)')
+    print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, 3D 그림 %d장 + 케션 %d개)'
+          % (sum(len(v) for v in info8['cards'].values()) * 2, sum(len(v) for v in info8['cards'].values()) * 2))
     print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')

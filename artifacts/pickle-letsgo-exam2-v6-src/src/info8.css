@@ -31,7 +31,21 @@
 .if8-cap b{font-size:var(--t3);font-weight:var(--w2);letter-spacing:-.02em}
 .if8-cn{margin-left:auto;font-size:var(--t4);color:var(--ink4);font-variant-numeric:tabular-nums}
 
-/* ---------- SVG 도식 ---------- */
+/* ---------- 3D 구체화 그림 2장 (v94) ----------
+   데스크톱 2열 · 모바일 세로. 각 그림 아래에 한국어 캡션 한 줄. */
+.if8-figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.if8-fig{margin:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface2);overflow:hidden}
+.if8-figim{position:relative;aspect-ratio:4/3;background:#0d1017;overflow:hidden}
+.if8-figim img{display:block;width:100%;height:100%;object-fit:cover}
+.if8-figalt{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:10px;font-size:11px;line-height:1.5;color:var(--ink3);background:var(--surface2)}
+.if8-fig.is-miss .if8-figim img{visibility:hidden}
+.if8-fig.is-miss .if8-figalt{display:grid}
+.if8-fig figcaption{padding:8px 10px 10px;font-size:var(--t4);line-height:1.6;color:var(--ink2);word-break:keep-all;border-top:1px solid var(--line)}
+.if8-fig figcaption b{display:inline-block;margin-right:6px;font-size:10px;font-weight:var(--w2);letter-spacing:.08em;color:var(--ink3);border:1px solid var(--line2);border-radius:var(--r);padding:1px 5px;vertical-align:1px}
+.if8-webnote{margin-top:10px;font-size:var(--t4);color:var(--ink3)}
+.if8-webnote a{color:var(--acc);text-decoration:underline}
+
+/* (v90) SVG 도식 — v94에서 3D 그림으로 대체. 옛 마크업이 남은 화면용 규칙만 둔다. */
 .if8-svghint{display:none;font-size:10px;color:var(--ink3);margin:0 0 4px}
 .if8-svgwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2px 0 12px;border-radius:var(--r-lg)}
 .if8-svgwrap .if8-svg{margin:0}
@@ -143,6 +157,8 @@ html[data-theme="dark"] .if8-tr li.is-tip{background:rgba(52,211,153,.09)}
 @media(max-width:720px){
   .if8-svghint{display:block}
   .if8-svgwrap .if8-svg{min-width:560px}
+  .if8-figs{grid-template-columns:1fr;gap:8px}
+  .if8-fig figcaption{font-size:var(--t4);padding:8px 10px}
   .if8-hd{align-items:flex-start;flex-wrap:wrap}
   .if8-count{margin-left:0;order:3}
   .if8-steps{grid-template-columns:1fr}
