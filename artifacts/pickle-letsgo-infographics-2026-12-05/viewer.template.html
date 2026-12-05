@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>태인고등학교 2학년 2학기 · 학습앱 인포그래픽 4카드 뷰어</title>
+<style>
+:root{--bg:#07090e;--panel:#0f1622;--line:#243044;--ink:#eef2f8;--mut:#a9b6c8;--c1:#38bdf8;--c2:#c084fc;--c3:#4ade80;--c4:#fbbf24}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",system-ui,sans-serif}
+a{color:var(--c1)}
+.wrap{max-width:1180px;margin:0 auto;padding:16px 14px 80px}
+header h1{font-size:20px;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:13px;margin:0}
+.note{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#0b0f16;background:var(--c4);border-radius:6px;padding:2px 8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 10px}
+.bar button{font:inherit;font-size:13px;font-weight:700;padding:8px 12px;min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.bar button[aria-pressed="true"]{background:var(--c1);border-color:var(--c1);color:#06101a}
+.bar button:focus-visible,.search input:focus-visible,.toc a:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+.search{margin:6px 0 14px}
+.search label{display:block;font-size:12px;color:var(--mut);margin-bottom:4px}
+.search input{width:100%;max-width:420px;font:inherit;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.exam{font-size:13px;color:var(--mut);margin:0 0 10px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:12px;padding:4px 9px;border-radius:6px;border:1px solid var(--line);color:var(--mut);text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+section.app{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#0d1420,#0a0f18);padding:14px;margin:0 0 18px}
+section.app h2{font-size:16px;margin:0 0 2px;line-height:1.4;overflow-wrap:anywhere}
+.meta{font-size:12px;color:var(--mut);margin:0 0 10px;overflow-wrap:anywhere}
+.meta code{color:var(--ink);background:#162033;border-radius:4px;padding:0 4px}
+.flag{display:inline-block;font-size:11.5px;font-weight:700;border:1px solid var(--c4);color:var(--c4);border-radius:6px;padding:1px 7px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px}
+.card{border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:12px;min-width:0}
+.card h3{font-size:13.5px;margin:0 0 8px;display:flex;gap:6px;align-items:center}
+.no{font-size:11px;font-weight:900;border-radius:5px;padding:1px 6px;color:#06101a}
+.t-concept .no{background:var(--c1)}.t-process .no{background:var(--c2)}.t-matrix .no{background:var(--c3)}.t-trap_check .no{background:var(--c4)}
+.t-concept{border-top:3px solid var(--c1)}.t-process{border-top:3px solid var(--c2)}.t-matrix{border-top:3px solid var(--c3)}.t-trap_check{border-top:3px solid var(--c4)}
+.card p,.card li{font-size:13px;margin:0;overflow-wrap:anywhere}
+dl{margin:0}dt{font-size:11px;font-weight:800;color:var(--mut);margin-top:6px}dd{margin:0;font-size:13px;overflow-wrap:anywhere}
+.diagram{font-size:12.5px;background:#0a111c;border:1px dashed #33445f;border-radius:8px;padding:6px 8px}
+ol.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ol.steps li{background:#151b2b;border-left:3px solid var(--c2);border-radius:6px;padding:6px 8px}
+ol.steps li+li{position:relative}
+.q{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.q div{background:#10201a;border:1px solid #1f3a2c;border-radius:8px;padding:6px 7px;font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+.q b{display:block;font-size:11px;color:var(--c3)}
+ul.traps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+ul.traps li{border-radius:6px;padding:6px 8px;background:#221a0b}
+ul.traps li.tip{background:#0f2016}
+.empty{color:var(--mut)}
+footer{margin-top:24px;font-size:12px;color:var(--mut)}
+@media (max-width:420px){.q{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>학습앱 인포그래픽 4카드</h1>
+<p class="sub">태인고등학교 2학년 2학기 · 2차고사 응시 6과목 · 내장 학습앱마다 개념 → 3단계 → 4분면 → 함정</p>
+<span class="note">앱 제작 샘플 · 학교 공식 발행 아님</span>
+</header>
+<main>
+<div class="bar" role="group" aria-label="과목 선택" id="tabs"></div>
+<div class="search"><label for="q">앱 제목·키워드 검색</label><input id="q" type="search" placeholder="예: 광전효과, 헌법소원, with 분사구문" autocomplete="off"></div>
+<p class="exam" id="exam" aria-live="polite"></p>
+<nav aria-label="이 과목의 앱 목록"><ul class="toc" id="toc"></ul></nav>
+<div id="list"></div>
+</main>
+<footer id="foot"></footer>
+</div>
+<script>
+const DATA = /*__DATA__*/null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const subjects = DATA.meta.exam_order.map(e => e.subject);
+let cur = subjects[0];
+function card(c){
+  let body = '';
+  if (c.type === 'concept') body = `<dl><dt>정의</dt><dd>${esc(c.definition)}</dd><dt>관계도</dt><dd class="diagram">${esc(c.diagram)}</dd><dt>심볼</dt><dd>${esc(c.symbol)}</dd></dl>`;
+  else if (c.type === 'process') body = `<ol class="steps">${c.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>`;
+  else if (c.type === 'matrix') body = `<div class="q">${Object.entries(c.quadrants).map(([k,v]) => `<div><b>${k}</b>${esc(v)}</div>`).join('')}</div>`;
+  else body = `<ul class="traps">${c.traps.map(t => `<li class="${t.startsWith('💡')?'tip':''}">${esc(t)}</li>`).join('')}</ul>`;
+  return `<article class="card t-${c.type}"><h3><span class="no">${c.card_no}</span>${esc(c.title)}</h3>${body}</article>`;
+}
+function render(){
+  const q = $('#q').value.trim().toLowerCase();
+  const e = DATA.meta.exam_order.find(x => x.subject === cur);
+  const sets = DATA.sets.filter(s => s.subject === cur && (!q || JSON.stringify(s).toLowerCase().includes(q)));
+  $('#exam').textContent = `${e.date.slice(5).replace('-','/')}(${e.weekday}) ${e.period}교시 · ${e.scope} · 앱 ${sets.length}개 · 카드 ${sets.length*4}장`;
+  $('#toc').innerHTML = sets.map(s => `<li><a href="#${encodeURIComponent(s.app_id)}">${esc(s.app_id.split('_').slice(1).join(' · '))}</a></li>`).join('');
+  $('#list').innerHTML = sets.length ? sets.map(s => `<section class="app" id="${esc(s.app_id)}" aria-labelledby="h-${esc(s.app_id)}">
+    <h2 id="h-${esc(s.app_id)}">${esc(s.app_title)}</h2>
+    <p class="meta"><code>${esc(s.app_id)}</code> · 원본 앱 <code>${esc(s.source_app_id)}</code> · 수업일 ${esc(s.class_date||'미확인')}</p>
+    ${s.note ? `<p class="flag">${esc(s.note)}</p>` : ''}
+    <div class="grid">${s.cards.map(card).join('')}</div></section>`).join('') : '<p class="empty">검색 결과가 없습니다.</p>';
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.s === cur)));
+}
+$('#tabs').innerHTML = subjects.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="false">${esc(s)}</button>`).join('');
+$('#tabs').addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; cur = b.dataset.s; render(); });
+$('#q').addEventListener('input', render);
+const t = DATA.meta.total;
+$('#foot').innerHTML = `총 ${t.apps}개 앱 · ${t.cards}장 · 제외 ${t.skipped}개(${esc(DATA.meta.skipped.map(x=>x.subject).filter((v,i,a)=>a.indexOf(v)===i).join('·'))} 미응시) · 작성 pickle-letsgo · 근거: 저장소 내장 학습앱·AI 해설 데이터`;
+const h = decodeURIComponent(location.hash.slice(1));
+const hit = DATA.sets.find(s => s.app_id === h);
+if (hit) cur = hit.subject;
+render();
+if (hit) document.getElementById(hit.app_id)?.scrollIntoView();
+</script>
+</body>
+</html>

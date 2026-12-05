@@ -1,0 +1,33 @@
+/* ── 설명 그림 4장 (PR #108 · pickle-letsgo) ─────────────────────────────
+   AI 해설(설명) 탭 맨 위 4장 줄 + 크게 보기(dialog). 테마 토큰만 쓴다.
+   데스크톱: 4열 격자 · 모바일(≤720px): 가로 스와이프 줄(스크롤 스냅). 문서 가로 넘침 없음. */
+.iimg{margin:0 0 16px;min-width:0;max-width:100%}
+.iimg-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.iimg-hd h4{margin:0;font-size:var(--t3,15px);font-weight:var(--w2,600);color:var(--ink)}
+.iimg-sw{display:none}
+.iimg-hint{font-size:var(--t4,13px);color:var(--ink2,#BFC4CE)}
+.iimg-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.iimg-it{min-width:0}
+.iimg-b{display:block;width:100%;padding:0;margin:0;border:1px solid var(--line2,rgba(236,238,242,.22));border-radius:var(--r-sm,4px);
+  background:var(--surface,#111318);color:var(--ink);cursor:zoom-in;overflow:hidden;text-align:left;font:inherit}
+.iimg-b img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#0B0C10}
+.iimg-cap{display:block;padding:6px 8px;font-size:var(--t4,13px);color:var(--ink2,#BFC4CE);border-top:1px solid var(--line,rgba(236,238,242,.11))}
+.iimg-cap b{color:var(--ink);font-variant-numeric:tabular-nums}
+.iimg-b:hover{border-color:var(--ink3,#8D94A1)}
+.iimg-b:focus-visible{outline:2px solid var(--accent,#7C6AF6);outline-offset:2px}
+.iimg-miss .iimg-b img{display:none}
+.iimg-miss .iimg-cap::after{content:' · 그림을 불러오지 못했습니다';color:var(--ink3,#8D94A1)}
+@media (max-width:720px){
+  .iimg-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px;overscroll-behavior-x:contain}
+  .iimg-it{flex:0 0 46%;scroll-snap-align:start}
+  .iimg-sw{display:inline}
+}
+/* 크게 보기 */
+.iimg-lb{padding:0;border:1px solid var(--line2,rgba(236,238,242,.22));border-radius:var(--r-lg,6px);background:var(--paper,#0B0C10);color:var(--ink);
+  width:min(560px,calc(100vw - 16px));max-width:none;max-height:calc(100vh - 16px);overflow:auto}
+.iimg-lb::backdrop{background:rgba(0,0,0,.72)}
+.iimg-lb-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--line,rgba(236,238,242,.11));position:sticky;top:0;background:var(--paper,#0B0C10)}
+.iimg-lb-bar b{flex:1;min-width:0;font-size:var(--t4,13px);font-weight:var(--w2,600);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iimg-lb-n{font-size:var(--t4,13px);color:var(--ink2,#BFC4CE);font-variant-numeric:tabular-nums}
+.iimg-lb-body img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+.iimg-lb-alt{margin:0;padding:8px 12px 12px;font-size:var(--t4,13px);line-height:1.55;color:var(--ink2,#BFC4CE)}
