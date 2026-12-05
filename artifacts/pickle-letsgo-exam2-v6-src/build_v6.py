@@ -188,6 +188,27 @@ def _biox():
     return d
 
 
+IIMG_DIR = os.path.join(REPO, 'artifacts', 'pickle-letsgo-infographics-2026-12-05', 'img')
+
+
+def _infoimg():
+    """설명 그림 400장 — img/manifest.json을 읽어 상대경로 맵으로 낸다(이미지는 base64로 넣지 않는다).
+    base는 단일본(artifacts/exam2-full-1019-1201-app.html) 기준 상대경로, fallback은 exports/ 기준.
+    분할 배포(tools_split_deploy.py)는 base를 'infoimg/'로 바꾸고 img 폴더를 복사한다."""
+    man = json.load(open(os.path.join(IIMG_DIR, 'manifest.json'), encoding='utf-8'))
+    apps = {}
+    for k, a in man['apps'].items():
+        assert len(a['images']) == 4 and [i['card_no'] for i in a['images']] == [1, 2, 3, 4], '설명 그림: 앱당 4장 ' + k
+        for im in a['images']:
+            assert os.path.exists(os.path.join(IIMG_DIR, im['path'])), '설명 그림 없음: ' + im['path']
+            assert im['alt'], '설명 그림 alt 없음: ' + im['path']
+        apps[k] = {'lecture_id': a['lecture_id'], 'app_title': a['app_title'],
+                   'images': [{'card_no': i['card_no'], 'type': i['type'], 'path': i['path'], 'alt': i['alt']} for i in a['images']]}
+    assert len(apps) == 100 and sum(len(a['images']) for a in apps.values()) == 400, '설명 그림: 100앱 × 4 = 400장 확인'
+    return {'base': 'pickle-letsgo-infographics-2026-12-05/img/',
+            'fallback': '../artifacts/pickle-letsgo-infographics-2026-12-05/img/', 'apps': apps}
+
+
 def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
@@ -239,6 +260,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     wp_css = os.path.join(ROOT, 'src', 'wallpapers.css')
     if os.path.exists(wp_css):
         css = css + '\n' + open(wp_css, encoding='utf-8').read()
+    # INFOIMG 레이어 — 설명 그림 4장(학습앱 100개 × 4 = 400장 WebP). 맨 마지막.
+    iimg_css = os.path.join(ROOT, 'src', 'infoimg.css')
+    if os.path.exists(iimg_css):
+        css = css + '\n' + open(iimg_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -294,6 +319,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const STUDYCAL=' + js_json(studycal) + ';\n'
         'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
+        'const INFOIMG=' + js_json(_infoimg()) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
@@ -311,6 +337,7 @@ def main():
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
     print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, SVG 840)')
+    print('설명 그림', len(_infoimg()['apps']), '앱 × 4 = 400장 (WebP 상대경로)')
     print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')

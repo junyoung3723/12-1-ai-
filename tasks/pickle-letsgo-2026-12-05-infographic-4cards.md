@@ -10,3 +10,11 @@
 - 개인정보: v6-src/data/raw.json masking 기록의 급우 실명 목록을 건수 서술로 교체
 - 메인 앱 연결은 후속 PR (PR #77 충돌 회피)
 - 머지·배포 없음
+
+## 후속 커밋 — 400장 이미지 렌더 + 학습앱 설명 연결
+
+- 렌더: `artifacts/pickle-letsgo-infographics-2026-12-05/render_images.py` (HTML/SVG 템플릿 → Playwright Chromium → WebP q80, AI 이미지 생성 없음), 1080×1350(4:5)
+- 산출: `img/{kor,phys,pol,eng,bio,calc}/{source_app_id}_{1-4}.webp` 400장 + `img/manifest.json`(앱 → 4경로·alt) + `render-report.json`(카드별 넘침 검사)
+- 연결: 플레이어 AI 해설(설명) 탭 맨 위 `설명 그림 4장` 줄 — `src/v6.js` `infoImgStrip()` · `src/infoimg.css` · `build_v6.py`의 `const INFOIMG`(상대경로) · `tools_split_deploy.py`가 `infoimg/`로 복사·경로 치환
+- 검증: `tools_verify_infoimg_1205.py --split <site>` → `verify-infoimg-1205.json`
+- 머지·배포 없음

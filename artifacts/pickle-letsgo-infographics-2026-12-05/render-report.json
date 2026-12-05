@@ -1,0 +1,2418 @@
+{
+ "cards": {
+  "sapp_h20261019kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45584,
+   "q": 80
+  },
+  "sapp_h20261019kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45120,
+   "q": 80
+  },
+  "sapp_px1020p3kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49212,
+   "q": 80
+  },
+  "sapp_h20261019kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42062,
+   "q": 80
+  },
+  "sapp_h20261019kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49840,
+   "q": 80
+  },
+  "sapp_px1020p3kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43446,
+   "q": 80
+  },
+  "sapp_px1020p3kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43504,
+   "q": 80
+  },
+  "sapp_px1020p3kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40628,
+   "q": 80
+  },
+  "sapp_h20261021p1phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42954,
+   "q": 80
+  },
+  "sapp_h20261021p1phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49540,
+   "q": 80
+  },
+  "sapp_h20261021p1phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45478,
+   "q": 80
+  },
+  "sapp_h20261021p1phys_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50466,
+   "q": 80
+  },
+  "sapp_h20261021p2kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45908,
+   "q": 80
+  },
+  "sapp_h20261021p2kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37488,
+   "q": 80
+  },
+  "sapp_bz1023p3kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45730,
+   "q": 80
+  },
+  "sapp_h20261021p2kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44140,
+   "q": 80
+  },
+  "sapp_h20261021p2kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40938,
+   "q": 80
+  },
+  "sapp_bz1023p3kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41040,
+   "q": 80
+  },
+  "sapp_bz1023p3kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38454,
+   "q": 80
+  },
+  "sapp_h20261103p3kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34718,
+   "q": 80
+  },
+  "sapp_bz1023p3kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44636,
+   "q": 80
+  },
+  "sapp_h20261103p3kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39998,
+   "q": 80
+  },
+  "sapp_h20261103p3kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43596,
+   "q": 80
+  },
+  "sapp_h20261103p3kor_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52722,
+   "q": 80
+  },
+  "sapp_bz1104kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41700,
+   "q": 80
+  },
+  "sapp_bz1104kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46542,
+   "q": 80
+  },
+  "sapp_bz1104kor_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52978,
+   "q": 80
+  },
+  "sapp_tr1106p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48286,
+   "q": 80
+  },
+  "sapp_tr1106p3_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52100,
+   "q": 80
+  },
+  "sapp_bz1104kor_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52112,
+   "q": 80
+  },
+  "sapp_bz1109kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45078,
+   "q": 80
+  },
+  "sapp_tr1106p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42486,
+   "q": 80
+  },
+  "sapp_bz1109kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 51684,
+   "q": 80
+  },
+  "sapp_bz1109kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43770,
+   "q": 80
+  },
+  "sapp_tr1106p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44034,
+   "q": 80
+  },
+  "sapp_bz1109kor_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48536,
+   "q": 80
+  },
+  "sapp_h20261110p4kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48654,
+   "q": 80
+  },
+  "sapp_h20261110p4kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33040,
+   "q": 80
+  },
+  "sapp_h20261110p4kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42872,
+   "q": 80
+  },
+  "sapp_h20261110p4kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41210,
+   "q": 80
+  },
+  "sapp_tr1111p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34708,
+   "q": 80
+  },
+  "sapp_tr1111p3_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 56546,
+   "q": 80
+  },
+  "sapp_tapp1113a_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43126,
+   "q": 80
+  },
+  "sapp_tr1111p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43290,
+   "q": 80
+  },
+  "sapp_tr1111p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43418,
+   "q": 80
+  },
+  "sapp_tapp1113a_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48290,
+   "q": 80
+  },
+  "sapp_tapp1113a_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 47510,
+   "q": 80
+  },
+  "sapp_tapp1113a_1.webp": {
+   "fit": 1,
+   "overflow": [],
+   "bytes": 50202,
+   "q": 80
+  },
+  "sapp_t1117p3_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 50912,
+   "q": 80
+  },
+  "sapp_t1117p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42138,
+   "q": 80
+  },
+  "sapp_t1117p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46698,
+   "q": 80
+  },
+  "sapp_t1117p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40228,
+   "q": 80
+  },
+  "sapp_h20261117p4kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 47128,
+   "q": 80
+  },
+  "sapp_h20261117p4kor_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 54032,
+   "q": 80
+  },
+  "sapp_h20261118kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38612,
+   "q": 80
+  },
+  "sapp_h20261117p4kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46466,
+   "q": 80
+  },
+  "sapp_h20261118kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36082,
+   "q": 80
+  },
+  "sapp_h20261118kor_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48456,
+   "q": 80
+  },
+  "sapp_h20261117p4kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43194,
+   "q": 80
+  },
+  "sapp_h20261118kor_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37432,
+   "q": 80
+  },
+  "sapp_tr1118p4_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40258,
+   "q": 80
+  },
+  "sapp_tr1118p4_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46292,
+   "q": 80
+  },
+  "sapp_tr1118p4_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 47738,
+   "q": 80
+  },
+  "sapp_tr1118p4_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34880,
+   "q": 80
+  },
+  "sapp_t1120p5_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48680,
+   "q": 80
+  },
+  "sapp_t1120p5_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49662,
+   "q": 80
+  },
+  "sapp_tr1124p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45188,
+   "q": 80
+  },
+  "sapp_t1120p5_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38448,
+   "q": 80
+  },
+  "sapp_t1120p5_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46440,
+   "q": 80
+  },
+  "sapp_tr1124p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36862,
+   "q": 80
+  },
+  "sapp_tr1124p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45310,
+   "q": 80
+  },
+  "sapp_tr1124p3_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53780,
+   "q": 80
+  },
+  "sapp_t1126p4_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41812,
+   "q": 80
+  },
+  "sapp_t1126p4_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42526,
+   "q": 80
+  },
+  "sapp_tr1127p3_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52142,
+   "q": 80
+  },
+  "sapp_tr1127p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48478,
+   "q": 80
+  },
+  "sapp_t1126p4_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48054,
+   "q": 80
+  },
+  "sapp_t1126p4_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36502,
+   "q": 80
+  },
+  "sapp_tr1127p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46920,
+   "q": 80
+  },
+  "sapp_m1130p7kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37848,
+   "q": 80
+  },
+  "sapp_tr1127p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38052,
+   "q": 80
+  },
+  "sapp_m1130p7kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44446,
+   "q": 80
+  },
+  "sapp_m1130p7kor_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53498,
+   "q": 80
+  },
+  "sapp_m1130p7kor_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 45208,
+   "q": 80
+  },
+  "sapp_bz1201kor_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48860,
+   "q": 80
+  },
+  "sapp_bz1201kor_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40382,
+   "q": 80
+  },
+  "sapp_h20261019p1phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38342,
+   "q": 80
+  },
+  "sapp_h20261019p1phys_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48212,
+   "q": 80
+  },
+  "sapp_bz1201kor_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49040,
+   "q": 80
+  },
+  "sapp_bz1201kor_1.webp": {
+   "fit": 1,
+   "overflow": [],
+   "bytes": 52168,
+   "q": 80
+  },
+  "sapp_h20261019p2phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38856,
+   "q": 80
+  },
+  "sapp_h20261019p1phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41230,
+   "q": 80
+  },
+  "sapp_h20261019p2phys_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 48004,
+   "q": 80
+  },
+  "sapp_h20261019p1phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35718,
+   "q": 80
+  },
+  "sapp_h20261019p2phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43886,
+   "q": 80
+  },
+  "sapp_h20261019p2phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40168,
+   "q": 80
+  },
+  "sapp_h20261021phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41572,
+   "q": 80
+  },
+  "sapp_h20261021phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40658,
+   "q": 80
+  },
+  "sapp_h20261021phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40086,
+   "q": 80
+  },
+  "sapp_tr1109p1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43476,
+   "q": 80
+  },
+  "sapp_tr1109p1_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53634,
+   "q": 80
+  },
+  "sapp_h20261021phys_1.webp": {
+   "fit": 1,
+   "overflow": [],
+   "bytes": 51578,
+   "q": 80
+  },
+  "sapp_tr1109p1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37920,
+   "q": 80
+  },
+  "sapp_tr1109p1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40690,
+   "q": 80
+  },
+  "sapp_h20261109p2phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39464,
+   "q": 80
+  },
+  "sapp_h20261109p2phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35120,
+   "q": 80
+  },
+  "sapp_h20261109p2phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44628,
+   "q": 80
+  },
+  "sapp_h20261109p2phys_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 46738,
+   "q": 80
+  },
+  "sapp_h20261109p4phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43594,
+   "q": 80
+  },
+  "sapp_h20261109p4phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33862,
+   "q": 80
+  },
+  "sapp_t1116p1_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 54024,
+   "q": 80
+  },
+  "sapp_h20261109p4phys_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49932,
+   "q": 80
+  },
+  "sapp_t1116p1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43204,
+   "q": 80
+  },
+  "sapp_h20261109p4phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37866,
+   "q": 80
+  },
+  "sapp_t1116p1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37294,
+   "q": 80
+  },
+  "sapp_t1116p2_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 47016,
+   "q": 80
+  },
+  "sapp_t1116p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35626,
+   "q": 80
+  },
+  "sapp_t1116p1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42170,
+   "q": 80
+  },
+  "sapp_t1116p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42062,
+   "q": 80
+  },
+  "sapp_t1116p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42622,
+   "q": 80
+  },
+  "sapp_t1116p4_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37522,
+   "q": 80
+  },
+  "sapp_t1116p4_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42184,
+   "q": 80
+  },
+  "sapp_t1116p4_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40528,
+   "q": 80
+  },
+  "sapp_h20261123p1phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43882,
+   "q": 80
+  },
+  "sapp_h20261123p1phys_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51342,
+   "q": 80
+  },
+  "sapp_t1116p4_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48194,
+   "q": 80
+  },
+  "sapp_h20261123p2phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37106,
+   "q": 80
+  },
+  "sapp_h20261123p1phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40002,
+   "q": 80
+  },
+  "sapp_h20261123p2phys_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 50692,
+   "q": 80
+  },
+  "sapp_h20261123p1phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41468,
+   "q": 80
+  },
+  "sapp_h20261123p2phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36632,
+   "q": 80
+  },
+  "sapp_h20261123p2phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34170,
+   "q": 80
+  },
+  "sapp_m1123p5phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43348,
+   "q": 80
+  },
+  "sapp_m1123p5phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42100,
+   "q": 80
+  },
+  "sapp_m1130p1phys_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46800,
+   "q": 80
+  },
+  "sapp_m1123p5phys_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52542,
+   "q": 80
+  },
+  "sapp_m1123p5phys_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50438,
+   "q": 80
+  },
+  "sapp_m1130p1phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35754,
+   "q": 80
+  },
+  "sapp_m1130p1phys_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36386,
+   "q": 80
+  },
+  "sapp_m1130p1phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 31552,
+   "q": 80
+  },
+  "sapp_tr1130p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34948,
+   "q": 80
+  },
+  "sapp_tr1130p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41256,
+   "q": 80
+  },
+  "sapp_tr1130p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38264,
+   "q": 80
+  },
+  "sapp_tr1130p2_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52476,
+   "q": 80
+  },
+  "sapp_m1130p4phys_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 56604,
+   "q": 80
+  },
+  "sapp_h20261019p3pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36878,
+   "q": 80
+  },
+  "sapp_m1130p4phys_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37698,
+   "q": 80
+  },
+  "sapp_m1130p4phys_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 47138,
+   "q": 80
+  },
+  "sapp_h20261019p3pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49288,
+   "q": 80
+  },
+  "sapp_m1130p4phys_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 44140,
+   "q": 80
+  },
+  "sapp_h20261019p3pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34684,
+   "q": 80
+  },
+  "sapp_h20261022p1pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40674,
+   "q": 80
+  },
+  "sapp_h20261019p3pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39748,
+   "q": 80
+  },
+  "sapp_h20261022p1pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48024,
+   "q": 80
+  },
+  "sapp_h20261022p1pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39084,
+   "q": 80
+  },
+  "sapp_h20261022p1pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 31646,
+   "q": 80
+  },
+  "sapp_bz1103pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42656,
+   "q": 80
+  },
+  "sapp_h20261109p3pol_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 51778,
+   "q": 80
+  },
+  "sapp_bz1103pol_3.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48592,
+   "q": 80
+  },
+  "sapp_bz1103pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52722,
+   "q": 80
+  },
+  "sapp_bz1103pol_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48628,
+   "q": 80
+  },
+  "sapp_h20261109p3pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36548,
+   "q": 80
+  },
+  "sapp_h20261109p3pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43930,
+   "q": 80
+  },
+  "sapp_h20261109p3pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36884,
+   "q": 80
+  },
+  "sapp_h20261110p1pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39542,
+   "q": 80
+  },
+  "sapp_h20261110p1pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36086,
+   "q": 80
+  },
+  "sapp_h20261110p1pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39938,
+   "q": 80
+  },
+  "sapp_h20261110p1pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55518,
+   "q": 80
+  },
+  "sapp_tr1113p0_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 53430,
+   "q": 80
+  },
+  "sapp_bz1112pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42682,
+   "q": 80
+  },
+  "sapp_bz1112pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45972,
+   "q": 80
+  },
+  "sapp_bz1112pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 50590,
+   "q": 80
+  },
+  "sapp_tr1113p0_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40176,
+   "q": 80
+  },
+  "sapp_bz1112pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50504,
+   "q": 80
+  },
+  "sapp_tr1113p0_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35942,
+   "q": 80
+  },
+  "sapp_tr1113p0_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39414,
+   "q": 80
+  },
+  "sapp_t1116p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34614,
+   "q": 80
+  },
+  "sapp_t1116p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38774,
+   "q": 80
+  },
+  "sapp_t1116p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40890,
+   "q": 80
+  },
+  "sapp_t1116p3_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49482,
+   "q": 80
+  },
+  "sapp_t1117p2_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 53234,
+   "q": 80
+  },
+  "sapp_t1117p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39400,
+   "q": 80
+  },
+  "sapp_t1117p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40134,
+   "q": 80
+  },
+  "sapp_t1117p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39794,
+   "q": 80
+  },
+  "sapp_tbaze1123pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38534,
+   "q": 80
+  },
+  "sapp_tbaze1123pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50684,
+   "q": 80
+  },
+  "sapp_t1124p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37342,
+   "q": 80
+  },
+  "sapp_t1124p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39104,
+   "q": 80
+  },
+  "sapp_tbaze1123pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37518,
+   "q": 80
+  },
+  "sapp_t1124p2_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48804,
+   "q": 80
+  },
+  "sapp_tbaze1123pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41620,
+   "q": 80
+  },
+  "sapp_t1124p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45822,
+   "q": 80
+  },
+  "sapp_m1124p2pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44172,
+   "q": 80
+  },
+  "sapp_m1124p2pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41358,
+   "q": 80
+  },
+  "sapp_t1126p1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38142,
+   "q": 80
+  },
+  "sapp_m1124p2pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53912,
+   "q": 80
+  },
+  "sapp_t1126p1_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51394,
+   "q": 80
+  },
+  "sapp_m1124p2pol_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 42280,
+   "q": 80
+  },
+  "sapp_t1126p1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38844,
+   "q": 80
+  },
+  "sapp_t1126p1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35524,
+   "q": 80
+  },
+  "sapp_h20261130p3pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34562,
+   "q": 80
+  },
+  "sapp_h20261130p3pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37258,
+   "q": 80
+  },
+  "sapp_h20261130p3pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51190,
+   "q": 80
+  },
+  "sapp_h20261130p3pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40686,
+   "q": 80
+  },
+  "sapp_bz1201pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38064,
+   "q": 80
+  },
+  "sapp_bz1201pol_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 46734,
+   "q": 80
+  },
+  "sapp_bz1203pol_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40952,
+   "q": 80
+  },
+  "sapp_bz1201pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 57494,
+   "q": 80
+  },
+  "sapp_bz1201pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41536,
+   "q": 80
+  },
+  "sapp_bz1203pol_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 57666,
+   "q": 80
+  },
+  "sapp_h20261019eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37356,
+   "q": 80
+  },
+  "sapp_h20261019eng_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 52134,
+   "q": 80
+  },
+  "sapp_bz1203pol_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44978,
+   "q": 80
+  },
+  "sapp_bz1203pol_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41656,
+   "q": 80
+  },
+  "sapp_h20261019eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36052,
+   "q": 80
+  },
+  "sapp_h20261019eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41472,
+   "q": 80
+  },
+  "sapp_h20261028p3eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38162,
+   "q": 80
+  },
+  "sapp_h20261021p1eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36218,
+   "q": 80
+  },
+  "sapp_h20261021p1eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40470,
+   "q": 80
+  },
+  "sapp_h20261021p1eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37606,
+   "q": 80
+  },
+  "sapp_h20261028p3eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55812,
+   "q": 80
+  },
+  "sapp_h20261021p1eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51766,
+   "q": 80
+  },
+  "sapp_h20261104p3eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37430,
+   "q": 80
+  },
+  "sapp_h20261028p3eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34928,
+   "q": 80
+  },
+  "sapp_h20261104p3eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37876,
+   "q": 80
+  },
+  "sapp_h20261028p3eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37762,
+   "q": 80
+  },
+  "sapp_h20261104p3eng_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 53074,
+   "q": 80
+  },
+  "sapp_h20261104p3eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43576,
+   "q": 80
+  },
+  "sapp_m1106p4eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43372,
+   "q": 80
+  },
+  "sapp_m1106p4eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40864,
+   "q": 80
+  },
+  "sapp_m1106p4eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36656,
+   "q": 80
+  },
+  "sapp_m1106p4eng_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 55344,
+   "q": 80
+  },
+  "sapp_h20261109eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34542,
+   "q": 80
+  },
+  "sapp_h20261109eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49196,
+   "q": 80
+  },
+  "sapp_tr1109p5_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41450,
+   "q": 80
+  },
+  "sapp_h20261109eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33974,
+   "q": 80
+  },
+  "sapp_h20261109eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40050,
+   "q": 80
+  },
+  "sapp_tr1109p5_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41286,
+   "q": 80
+  },
+  "sapp_tr1109p5_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37056,
+   "q": 80
+  },
+  "sapp_tr1109p5_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55474,
+   "q": 80
+  },
+  "sapp_h20261111p3eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 31170,
+   "q": 80
+  },
+  "sapp_h20261111p3eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36102,
+   "q": 80
+  },
+  "sapp_h20261111p3eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37820,
+   "q": 80
+  },
+  "sapp_bzh1112eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53226,
+   "q": 80
+  },
+  "sapp_h20261111p3eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 48774,
+   "q": 80
+  },
+  "sapp_bzh1112eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41692,
+   "q": 80
+  },
+  "sapp_bzh1112eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36668,
+   "q": 80
+  },
+  "sapp_h20261113p2eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32508,
+   "q": 80
+  },
+  "sapp_h20261113p2eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34852,
+   "q": 80
+  },
+  "sapp_h20261113p2eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32440,
+   "q": 80
+  },
+  "sapp_bzh1112eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45982,
+   "q": 80
+  },
+  "sapp_h20261113p2eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 47250,
+   "q": 80
+  },
+  "sapp_tapp1113b_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42016,
+   "q": 80
+  },
+  "sapp_tapp1113b_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34682,
+   "q": 80
+  },
+  "sapp_tapp1113b_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 31380,
+   "q": 80
+  },
+  "sapp_t1116p5_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34918,
+   "q": 80
+  },
+  "sapp_tapp1113b_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 49444,
+   "q": 80
+  },
+  "sapp_t1116p5_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 47572,
+   "q": 80
+  },
+  "sapp_h20261117p4eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36746,
+   "q": 80
+  },
+  "sapp_t1116p5_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33002,
+   "q": 80
+  },
+  "sapp_h20261117p4eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42684,
+   "q": 80
+  },
+  "sapp_t1116p5_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38692,
+   "q": 80
+  },
+  "sapp_h20261117p4eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 57426,
+   "q": 80
+  },
+  "sapp_h20261117p4eng_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 46604,
+   "q": 80
+  },
+  "sapp_t1125p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37452,
+   "q": 80
+  },
+  "sapp_t1118p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40062,
+   "q": 80
+  },
+  "sapp_t1125p3_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 54820,
+   "q": 80
+  },
+  "sapp_t1118p3_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36232,
+   "q": 80
+  },
+  "sapp_t1118p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44150,
+   "q": 80
+  },
+  "sapp_t1118p3_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55106,
+   "q": 80
+  },
+  "sapp_t1127p4_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36814,
+   "q": 80
+  },
+  "sapp_t1125p3_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41668,
+   "q": 80
+  },
+  "sapp_t1127p4_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38392,
+   "q": 80
+  },
+  "sapp_t1125p3_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36096,
+   "q": 80
+  },
+  "sapp_t1127p4_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 54900,
+   "q": 80
+  },
+  "sapp_t1127p4_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39536,
+   "q": 80
+  },
+  "sapp_bz1130eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44034,
+   "q": 80
+  },
+  "sapp_bz1130eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35828,
+   "q": 80
+  },
+  "sapp_bz1130eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37598,
+   "q": 80
+  },
+  "sapp_bz1130eng_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55802,
+   "q": 80
+  },
+  "sapp_bz1201eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 52126,
+   "q": 80
+  },
+  "sapp_bz1201eng_1.webp": {
+   "fit": 2,
+   "overflow": [],
+   "bytes": 56346,
+   "q": 80
+  },
+  "sapp_bz1201eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44908,
+   "q": 80
+  },
+  "sapp_bz1202eng_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 51260,
+   "q": 80
+  },
+  "sapp_bz1202eng_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39030,
+   "q": 80
+  },
+  "sapp_bz1202eng_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43776,
+   "q": 80
+  },
+  "sapp_bz1201eng_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 47166,
+   "q": 80
+  },
+  "sapp_bz1202eng_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44598,
+   "q": 80
+  },
+  "sapp_h20261008p6bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44110,
+   "q": 80
+  },
+  "sapp_h20261008p6bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38576,
+   "q": 80
+  },
+  "sapp_h20261028p2bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40550,
+   "q": 80
+  },
+  "sapp_h20261008p6bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55972,
+   "q": 80
+  },
+  "sapp_h20261028p2bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51006,
+   "q": 80
+  },
+  "sapp_h20261008p6bio_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 45872,
+   "q": 80
+  },
+  "sapp_h20261028p2bio_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40794,
+   "q": 80
+  },
+  "sapp_h20261103bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33716,
+   "q": 80
+  },
+  "sapp_h20261028p2bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37056,
+   "q": 80
+  },
+  "sapp_h20261103bio_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38346,
+   "q": 80
+  },
+  "sapp_h20261103bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37376,
+   "q": 80
+  },
+  "sapp_h20261103bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55338,
+   "q": 80
+  },
+  "sapp_h20261104p2bio_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37328,
+   "q": 80
+  },
+  "sapp_h20261104p2bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32290,
+   "q": 80
+  },
+  "sapp_h20261104p2bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 30774,
+   "q": 80
+  },
+  "sapp_tapp1110b_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39246,
+   "q": 80
+  },
+  "sapp_h20261104p2bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 47596,
+   "q": 80
+  },
+  "sapp_tapp1110b_1.webp": {
+   "fit": 1,
+   "overflow": [],
+   "bytes": 52174,
+   "q": 80
+  },
+  "sapp_tr1111p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34774,
+   "q": 80
+  },
+  "sapp_tapp1110b_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36896,
+   "q": 80
+  },
+  "sapp_tapp1110b_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43244,
+   "q": 80
+  },
+  "sapp_tr1111p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39202,
+   "q": 80
+  },
+  "sapp_tr1111p2_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53410,
+   "q": 80
+  },
+  "sapp_tr1111p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40220,
+   "q": 80
+  },
+  "sapp_tapp1112_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38726,
+   "q": 80
+  },
+  "sapp_tapp1112_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 41474,
+   "q": 80
+  },
+  "sapp_tapp1112_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42516,
+   "q": 80
+  },
+  "sapp_tapp1112_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53854,
+   "q": 80
+  },
+  "sapp_tr1117p5_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42720,
+   "q": 80
+  },
+  "sapp_tr1117p5_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 51244,
+   "q": 80
+  },
+  "sapp_t1117p56_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33902,
+   "q": 80
+  },
+  "sapp_t1117p56_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38216,
+   "q": 80
+  },
+  "sapp_t1117p56_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 54466,
+   "q": 80
+  },
+  "sapp_t1117p56_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37536,
+   "q": 80
+  },
+  "sapp_tr1117p5_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35810,
+   "q": 80
+  },
+  "sapp_tr1117p5_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 44350,
+   "q": 80
+  },
+  "sapp_t1118p2_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37254,
+   "q": 80
+  },
+  "sapp_t1118p2_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40426,
+   "q": 80
+  },
+  "sapp_t1118p2_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36424,
+   "q": 80
+  },
+  "sapp_h20261126p5bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43398,
+   "q": 80
+  },
+  "sapp_t1118p2_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50556,
+   "q": 80
+  },
+  "sapp_h20261126p5bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52764,
+   "q": 80
+  },
+  "sapp_h20261201p6bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36814,
+   "q": 80
+  },
+  "sapp_h20261201p6bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33222,
+   "q": 80
+  },
+  "sapp_h20261126p5bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38174,
+   "q": 80
+  },
+  "sapp_h20261201p6bio_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46960,
+   "q": 80
+  },
+  "sapp_h20261126p5bio_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 44042,
+   "q": 80
+  },
+  "sapp_m1202p2bio_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42240,
+   "q": 80
+  },
+  "sapp_m1202p2bio_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35576,
+   "q": 80
+  },
+  "sapp_h20261201p6bio_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36534,
+   "q": 80
+  },
+  "sapp_m1202p2bio_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46576,
+   "q": 80
+  },
+  "sapp_bzh1103calc_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45680,
+   "q": 80
+  },
+  "sapp_m1202p2bio_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53986,
+   "q": 80
+  },
+  "sapp_bzh1103calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40892,
+   "q": 80
+  },
+  "sapp_bzh1103calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34950,
+   "q": 80
+  },
+  "sapp_bzh1103calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40056,
+   "q": 80
+  },
+  "sapp_bzh1104calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42826,
+   "q": 80
+  },
+  "sapp_bzh1104calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36694,
+   "q": 80
+  },
+  "sapp_bzh1104calc_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 53118,
+   "q": 80
+  },
+  "sapp_h20261104p1calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34958,
+   "q": 80
+  },
+  "sapp_h20261104p1calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 31158,
+   "q": 80
+  },
+  "sapp_h20261104p1calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39156,
+   "q": 80
+  },
+  "sapp_bzh1104calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39864,
+   "q": 80
+  },
+  "sapp_h20261111p1calc_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45720,
+   "q": 80
+  },
+  "sapp_h20261104p1calc_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 52030,
+   "q": 80
+  },
+  "sapp_h20261112p7calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37448,
+   "q": 80
+  },
+  "sapp_h20261111p1calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32416,
+   "q": 80
+  },
+  "sapp_h20261111p1calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36204,
+   "q": 80
+  },
+  "sapp_h20261111p1calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 30778,
+   "q": 80
+  },
+  "sapp_h20261112p7calc_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 45244,
+   "q": 80
+  },
+  "sapp_h20261112p7calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 29400,
+   "q": 80
+  },
+  "sapp_t1117p1_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 50156,
+   "q": 80
+  },
+  "sapp_t1117p1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 29480,
+   "q": 80
+  },
+  "sapp_t1117p1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32580,
+   "q": 80
+  },
+  "sapp_t1117p1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32376,
+   "q": 80
+  },
+  "sapp_h20261112p7calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 38340,
+   "q": 80
+  },
+  "sapp_tr1117p3c_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 52036,
+   "q": 80
+  },
+  "sapp_tr1117p3c_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33726,
+   "q": 80
+  },
+  "sapp_tr1117p3c_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35384,
+   "q": 80
+  },
+  "sapp_t1117p7_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36018,
+   "q": 80
+  },
+  "sapp_tr1117p3c_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 42162,
+   "q": 80
+  },
+  "sapp_t1117p7_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49436,
+   "q": 80
+  },
+  "sapp_t1117p7_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33214,
+   "q": 80
+  },
+  "sapp_t1117p7_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40144,
+   "q": 80
+  },
+  "sapp_h20261117p방과후calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 29298,
+   "q": 80
+  },
+  "sapp_h20261117p방과후calc_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49690,
+   "q": 80
+  },
+  "sapp_h20261117p방과후calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37842,
+   "q": 80
+  },
+  "sapp_h20261117p방과후calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32304,
+   "q": 80
+  },
+  "sapp_t1118p1_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 46608,
+   "q": 80
+  },
+  "sapp_t1118p1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 32272,
+   "q": 80
+  },
+  "sapp_m1123p9calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43002,
+   "q": 80
+  },
+  "sapp_m1123p9calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40484,
+   "q": 80
+  },
+  "sapp_t1118p1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39992,
+   "q": 80
+  },
+  "sapp_t1118p1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 28836,
+   "q": 80
+  },
+  "sapp_m1123p9calc_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 55308,
+   "q": 80
+  },
+  "sapp_m1124p1calc_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37136,
+   "q": 80
+  },
+  "sapp_m1124p1calc_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43492,
+   "q": 80
+  },
+  "sapp_m1124p1calc_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35576,
+   "q": 80
+  },
+  "sapp_m1123p9calc_4.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 47316,
+   "q": 80
+  },
+  "sapp_m1124p1calc_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 51136,
+   "q": 80
+  },
+  "sapp_t1124p7_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 43364,
+   "q": 80
+  },
+  "sapp_tbaze1126mat_1.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 49712,
+   "q": 80
+  },
+  "sapp_t1124p7_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 30798,
+   "q": 80
+  },
+  "sapp_t1124p7_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 37364,
+   "q": 80
+  },
+  "sapp_t1124p7_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 36674,
+   "q": 80
+  },
+  "sapp_tbaze1126mat_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 33654,
+   "q": 80
+  },
+  "sapp_tbaze1126mat_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35344,
+   "q": 80
+  },
+  "sapp_tbaze1126mat_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 39382,
+   "q": 80
+  },
+  "sapp_m1201p3calc1_4.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 40376,
+   "q": 80
+  },
+  "sapp_m1201p3calc1_3.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 34384,
+   "q": 80
+  },
+  "sapp_m1201p3calc1_2.webp": {
+   "fit": -1,
+   "overflow": [],
+   "bytes": 35682,
+   "q": 80
+  },
+  "sapp_m1201p3calc1_1.webp": {
+   "fit": 0,
+   "overflow": [],
+   "bytes": 50762,
+   "q": 80
+  }
+ },
+ "summary": {
+  "rendered_now": 400,
+  "total_files": 400,
+  "overflow_fail": [],
+  "fit_counts": {
+   "-1": 322,
+   "0": 73,
+   "1": 4,
+   "2": 1
+  },
+  "over_60kb": [],
+  "bytes_total": 17059720,
+  "seconds": 74.4
+ }
+}

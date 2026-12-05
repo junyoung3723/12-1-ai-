@@ -75,6 +75,19 @@ def main():
             '/* v78 표지 이미지 105장 — 분할본은 정적 파일 상대경로(총 %.1fMB) */\n' % (n * 0.016)
             + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
         print('covers', n, '장 →', os.path.join(OUT, 'covers'))
+    # 설명 그림 400장(PR #108) — 단일본 기준 상대경로를 분할본 기준 'infoimg/'로 바꾸고 img 폴더를 복사한다.
+    iimg_src = os.path.join(REPO, 'artifacts', 'pickle-letsgo-infographics-2026-12-05', 'img')
+    iimg_dst = os.path.join(OUT, 'infoimg')
+    shutil.rmtree(iimg_dst, ignore_errors=True)
+    nimg = 0
+    if os.path.isdir(iimg_src):
+        shutil.copytree(iimg_src, iimg_dst, ignore=shutil.ignore_patterns('*.json'))
+        nimg = sum(len([f for f in fs if f.endswith('.webp')]) for _, _, fs in os.walk(iimg_dst))
+        assert nimg == 400, '설명 그림 400장 복사 확인(현재 %d)' % nimg
+        parts = [p.replace('"base":"pickle-letsgo-infographics-2026-12-05/img/"', '"base":"infoimg/"')
+                  .replace('"fallback":"../artifacts/pickle-letsgo-infographics-2026-12-05/img/"', '"fallback":"infoimg/"') for p in parts]
+        assert any('"base":"infoimg/"' in p for p in parts), 'INFOIMG base 치환 확인'
+        print('infoimg', nimg, '장 →', iimg_dst)
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(body)

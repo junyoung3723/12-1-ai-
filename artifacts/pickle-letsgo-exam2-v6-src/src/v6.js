@@ -1222,6 +1222,83 @@
       <div class="note">전사본·AI 해설·선생님 코멘트를 재료로 회차마다 다시 쓴 8장입니다. 5~8장은 <b>비교 → 키워드 → 풀이 → 점검</b> 순서로 보고, 시험 전날에는 8장만 넘기세요.</div>
     </div>`;
   }
+  // ── 설명 그림 4장 (PR #108 · pickle-letsgo) ──────────────────────────────
+  // 학습앱 100개 × 4장 = 400장 WebP. INFOIMG(build_v6.py가 manifest.json에서 적재)의
+  // base + path 상대경로로 불러온다. 분할 배포본은 tools_split_deploy.py가 base를 'infoimg/'로 바꾸고
+  // img 폴더를 함께 복사한다. AI 해설 탭(설명) 맨 위에 4장 줄을 붙이고, 누르면 크게 본다.
+  const IIMG_BY_LEC = (() => {
+    const m = {};
+    try { Object.keys((typeof INFOIMG !== 'undefined' && INFOIMG.apps) || {}).forEach(k => { const a = INFOIMG.apps[k]; if (a && a.lecture_id) m[a.lecture_id] = a; }); } catch (e) {}
+    return m;
+  })();
+  const IIMG_TYPE = { concept: '개념', process: '흐름', matrix: '4분면', trap_check: '함정' };
+  function iimgSrc(p) { return (INFOIMG.base || '') + p; }
+  function infoImgStrip(l) {
+    const a = IIMG_BY_LEC[l.id];
+    if (!a || !a.images || !a.images.length) return '';
+    return `<section class="iimg" aria-labelledby="iimgH-${esc(l.id)}">
+      <div class="iimg-hd"><h4 id="iimgH-${esc(l.id)}">설명 그림 ${a.images.length}장</h4><span class="iimg-hint">눌러서 크게 보기<span class="iimg-sw"> · 옆으로 넘기기</span></span></div>
+      <ul class="iimg-row">${a.images.map((im, i) => `<li class="iimg-it"><button type="button" class="iimg-b" data-iimg="${esc(l.id)}" data-iimg-i="${i}">
+        <img src="${esc(iimgSrc(im.path))}" data-fb="${esc((INFOIMG.fallback || '') + im.path)}" loading="lazy" decoding="async" width="1080" height="1350" alt="${esc(im.alt)}">
+        <span class="iimg-cap"><b>${pad(im.card_no)}</b> ${esc(IIMG_TYPE[im.type] || im.type)}</span><span class="sr-only">— 크게 보기</span></button></li>`).join('')}</ul>
+    </section>`;
+  }
+  const iimgLB = { lec: null, i: 0, back: null };
+  function iimgOpen(lec, i, back) {
+    const a = IIMG_BY_LEC[lec];
+    if (!a) return;
+    let d = document.getElementById('iimgLB');
+    if (!d) {
+      d = document.createElement('dialog');
+      d.id = 'iimgLB'; d.className = 'iimg-lb'; d.setAttribute('aria-labelledby', 'iimgLBt');
+      d.innerHTML = `<div class="iimg-lb-bar"><b id="iimgLBt"></b><span id="iimgLBn" class="iimg-lb-n"></span>
+        <button type="button" class="btn btn-sm" data-iimg-nav="-1" aria-label="이전 그림">←</button>
+        <button type="button" class="btn btn-sm" data-iimg-nav="1" aria-label="다음 그림">→</button>
+        <button type="button" class="btn btn-sm" data-iimg-close aria-label="닫기">닫기</button></div>
+        <div class="iimg-lb-body"><img id="iimgLBimg" alt=""></div><p id="iimgLBalt" class="iimg-lb-alt"></p>`;
+      document.body.appendChild(d);
+      d.addEventListener('close', () => { const b = iimgLB.back; iimgLB.back = null; if (b && document.contains(b)) b.focus(); });
+      d.addEventListener('click', (e) => {
+        if (e.target === d || e.target.closest('[data-iimg-close]')) { d.close(); return; }
+        const nv = e.target.closest('[data-iimg-nav]');
+        if (nv) iimgShow(iimgLB.i + Number(nv.getAttribute('data-iimg-nav')));
+      });
+      d.addEventListener('keydown', (e) => {
+        // 크게 보기 안의 키는 문서로 올려 보내지 않는다(Esc가 플레이어까지 닫지 않게, f 집중 모드 등).
+        e.stopPropagation();
+        if (e.key === 'ArrowRight') { e.preventDefault(); iimgShow(iimgLB.i + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); iimgShow(iimgLB.i - 1); }
+      });
+    }
+    iimgLB.lec = lec; iimgLB.back = back || null;
+    iimgShow(i);
+    if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); }
+    const c = d.querySelector('[data-iimg-close]'); if (c) c.focus();
+  }
+  function iimgShow(i) {
+    const a = IIMG_BY_LEC[iimgLB.lec]; if (!a) return;
+    const n = a.images.length; i = ((i % n) + n) % n; iimgLB.i = i;
+    const im = a.images[i], img = document.getElementById('iimgLBimg');
+    img.onerror = () => { const fb = (INFOIMG.fallback || '') + im.path; if (img.getAttribute('src') !== fb) img.src = fb; };
+    img.src = iimgSrc(im.path); img.alt = im.alt;
+    document.getElementById('iimgLBt').textContent = (a.app_title || '').replace(/^[^·]+·\s*/, '');
+    document.getElementById('iimgLBn').textContent = (i + 1) + ' / ' + n;
+    document.getElementById('iimgLBalt').textContent = im.alt;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest && e.target.closest('[data-iimg]');
+    if (!b) return;
+    e.preventDefault();
+    iimgOpen(b.getAttribute('data-iimg'), Number(b.getAttribute('data-iimg-i')) || 0, b);
+  });
+  // 단일본을 다른 폴더(exports/)에서 열면 첫 경로가 없을 수 있다 → 대체 경로 한 번만 시도.
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.closest || !t.closest('.iimg')) return;
+    const fb = t.getAttribute('data-fb');
+    if (fb && t.getAttribute('src') !== fb) { t.removeAttribute('data-fb'); t.src = fb; }
+    else t.closest('.iimg-it').classList.add('iimg-miss');
+  }, true);
   function info8Dock(l) {
     const cs = if8(l.id);
     if (!cs) return '';
@@ -1334,8 +1411,9 @@
     }
     if (tab === 'ai') {
       const n = aiNote(l.id);
-      if (!n) return `<div class="empty">이 회차의 AI 해설은 아직 준비 중입니다. 핵심 요약·전사본 원문으로 복습하세요.</div>`;
+      if (!n) return infoImgStrip(l) + `<div class="empty">이 회차의 AI 해설은 아직 준비 중입니다. 핵심 요약·전사본 원문으로 복습하세요.</div>`;
       return `<div class="ai-lead"><span class="ai-tag">AI 선생님</span><b>${esc(n.line)}</b></div>
+        ${infoImgStrip(l)}
         <div class="pl-card" style="--g:${G[subj]}"><h4>개념을 풀어서</h4>
           <div class="ai-body">${String(n.concept || '').split('\n\n').filter(Boolean).map((p, pi) => `<p class="hlp ${hlHas(l.id, 'ai:' + pi) ? 'hl' : ''}" data-hl="ai:${pi}">${esc(p).replace(/&lt;(\/?)b&gt;/g, '<$1b>')}</p>`).join('')}</div></div>
         <div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
