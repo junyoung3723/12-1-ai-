@@ -1,0 +1,123 @@
+{
+ "mobile": {
+  "console_errors": 0,
+  "search_광전효과_hits": 3,
+  "tabs": [
+   {
+    "tab": "독서와작문",
+    "apps": 22,
+    "cards": 88,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   },
+   {
+    "tab": "물리학Ⅰ",
+    "apps": 15,
+    "cards": 60,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   },
+   {
+    "tab": "정치",
+    "apps": 16,
+    "cards": 64,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   },
+   {
+    "tab": "영어Ⅱ",
+    "apps": 19,
+    "cards": 76,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   },
+   {
+    "tab": "생명과학Ⅰ",
+    "apps": 13,
+    "cards": 52,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   },
+   {
+    "tab": "미적분Ⅰ",
+    "apps": 15,
+    "cards": 60,
+    "overflow_nodes": 0,
+    "scrollWidth": 390,
+    "viewport": 390,
+    "axe_violations": 0
+   }
+  ]
+ },
+ "desktop": {
+  "console_errors": 0,
+  "search_광전효과_hits": 3,
+  "tabs": [
+   {
+    "tab": "독서와작문",
+    "apps": 22,
+    "cards": 88,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   },
+   {
+    "tab": "물리학Ⅰ",
+    "apps": 15,
+    "cards": 60,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   },
+   {
+    "tab": "정치",
+    "apps": 16,
+    "cards": 64,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   },
+   {
+    "tab": "영어Ⅱ",
+    "apps": 19,
+    "cards": 76,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   },
+   {
+    "tab": "생명과학Ⅰ",
+    "apps": 13,
+    "cards": 52,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   },
+   {
+    "tab": "미적분Ⅰ",
+    "apps": 15,
+    "cards": 60,
+    "overflow_nodes": 0,
+    "scrollWidth": 1280,
+    "viewport": 1280,
+    "axe_violations": 0
+   }
+  ]
+ },
+ "tool": "playwright chromium-headless-shell + axe-core 4.10.2 (wcag2a/aa, wcag21a/aa)"
+}
