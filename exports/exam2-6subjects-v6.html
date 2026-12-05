@@ -3989,6 +3989,17 @@ html[data-skin="editorial"] .cal-loose-i{border-bottom:1px dotted var(--line)}
 .ed-sklist li.on b{color:var(--acc)}
 .ed-sklist li.on .p{color:var(--acc)}
 
+/* ── '교시 미상·기타 일정' 목록: 날짜가 글자 단위로 쪼개지지 않게 ── */
+html[data-skin="editorial"] .cal-loose-i{grid-template-columns:4.2em minmax(0,1fr) auto; align-items:center}
+html[data-skin="editorial"] .cal-loose-i .pi{
+  width:3.9em; min-width:3.9em; height:auto; display:block; border-radius:0; background:none;
+  white-space:nowrap; font-family:var(--mono); font-size:10px; letter-spacing:.02em;
+  color:var(--ink4); text-align:left; line-height:1.6;
+}
+html[data-skin="editorial"] .cal-loose-i .pt{font-family:var(--sans); font-size:13px; font-weight:500; line-height:1.5}
+html[data-skin="editorial"] .cal-loose-i .pd{font-family:var(--mono); font-size:9px; letter-spacing:.04em; color:var(--ink4); white-space:nowrap}
+html[data-skin="editorial"] .cal-loose{scroll-margin-top:96px}
+
 /* =========================================================================
    studycal.css — 2학기 학사일정 · 수행 기록 (2026-12-05 · pickle-letsgo)
    모든 규칙은 .scal- 접두사만 쓴다. 스킨 7종 위에서도 테마 토큰만 쓰므로 그대로 어울린다.
