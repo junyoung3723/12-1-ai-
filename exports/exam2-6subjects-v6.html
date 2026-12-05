@@ -4814,7 +4814,7 @@ const EXAM_SCOPE={"title":"2026학년도 2학기 2차시험","grade":"2학년","
         </div>
       </section>
       <section class="sec" style="padding-top:8px">
-        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}은 20문항씩 완성. 나머지 과목은 합류 대기 중입니다.</p></div></div>
+        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}까지 ${MOCK_READY.reduce((n, x) => n + x.count, 0)}문항 완성(법과사회는 참고 40문항). 준비 중인 과목은 없습니다.</p></div></div>
         <div class="grid g-3 mock-cards">${(V7MOCK.subjects || []).map(mockCard).join('')}</div>
       </section>
       ${wrong.length ? `<section class="sec" style="padding-top:0">
