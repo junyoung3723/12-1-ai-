@@ -1904,12 +1904,12 @@
     return `<div class="qcard mock-q">
       <div class="qtag"><span class="badge">${mock.i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span>
         <span class="small muted">${mock.items.length}문항 중 ${mock.i + 1}번${mock.mode === 'hard' ? ' · 심화' : ''}</span></div>
-      <div class="qq">${esc(q.q)}</div>
+      <div class="qq" id="mockQuestionText" role="heading" aria-level="2" tabindex="-1">${esc(q.q)}</div>
       <div class="hint-bar">
         <button class="btn btn-sm" data-mock-hint>${ic('target')}시각 힌트</button>
-        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
+        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged ? 'true' : 'false'}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
       </div>
-      <div class="opts">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="opts" role="group" aria-label="답 선택지">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}" aria-pressed="${pick === oi ? 'true' : 'false'}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="mock-nav">
         <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>${ic('arrowL')}이전</button>
         <span class="small muted">답을 고르면 자동 저장됩니다</span>
@@ -1919,13 +1919,20 @@
 
   function mockOMR() {
     return mock.items.map((q, i) => {
-      const on = mock.answers[i] !== undefined;
+      const picked = mock.answers[i];
+      const on = picked !== undefined;
+      const current = i === mock.i;
+      const flagged = mock.flags && mock.flags.has(i);
       const cls = ['omr-b'];
-      if (mock.done) cls.push(mock.answers[i] === q.a ? 'ok' : 'no');
+      if (mock.done) cls.push(picked === q.a ? 'ok' : 'no');
       else if (on) cls.push('on');
-      if (mock.flags && mock.flags.has(i)) cls.push('flag');
-      if (i === mock.i) cls.push('cur');
-      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" aria-label="${i + 1}번 ${on ? '답함' : '안 함'}">${i + 1}</button>`;
+      if (flagged) cls.push('flag');
+      if (current) cls.push('cur');
+      const states = [on ? `선택지 ${'①②③④⑤'[picked] || picked + 1}` : '미응답'];
+      if (flagged) states.push('표시함');
+      if (mock.done) states.push(on && picked === q.a ? '정답' : '오답');
+      const label = `${i + 1}번, ${states.join(', ')}`;
+      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" ${current ? 'aria-current="step"' : ''} aria-label="${esc(label)}">${i + 1}</button>`;
     }).join('');
   }
 
@@ -1978,16 +1985,38 @@
           <button class="btn btn-sm" data-mock-exit>나가기</button>
           <button class="btn btn-sm btn-pri" data-mock-submit>채점하기</button></div>
       </div>
+      <div class="omr-live" id="mockAnnounce" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="mock-body">
         <div id="mockSideWrap">${mockOMRSide()}</div>
         <div id="mockQHost">${mockQHTML()}</div>
       </div></div>`;
+    mockAnnounceStatus('모의고사 시작');
   }
 
-  function mockPaintQuestion() {
+  function mockAnnounceStatus(prefix = '') {
+    const live = $('#mockAnnounce'); if (!live) return;
+    const total = mock.items.length;
+    const answered = mockAnswered();
+    const flags = mock.flags ? mock.flags.size : 0;
+    const picked = mock.answers[mock.i];
+    const current = picked === undefined ? '미응답' : `선택지 ${'①②③④⑤'[picked] || picked + 1} 선택`;
+    live.textContent = `${prefix ? prefix + '. ' : ''}문항 ${mock.i + 1}번, ${current}. ${total}문항 중 ${answered}개 응답, ${Math.max(0, total - answered)}개 미응답, 표시 ${flags}개.`;
+  }
+
+  function mockPaintQuestion(focusTarget = '') {
     const qh = $('#mockQHost'); if (qh) qh.innerHTML = mockQHTML();
     const wrap = $('#mockSideWrap'); if (wrap) wrap.innerHTML = mockOMRSide();
     const pr = $('#mockProg'); if (pr) pr.textContent = mockAnswered() + '/' + mock.items.length;
+    mockAnnounceStatus();
+    if (focusTarget) requestAnimationFrame(() => {
+      let target = null;
+      if (focusTarget === 'choice') {
+        const picked = mock.answers[mock.i];
+        if (picked !== undefined) target = document.querySelector(`#mockQHost [data-mock-opt="${picked}"]`);
+      } else if (focusTarget === 'flag') target = document.querySelector('#mockQHost [data-mock-flag]');
+      else if (focusTarget === 'question') target = document.querySelector('#mockQuestionText');
+      if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+    });
   }
 
   function mockSubmit() {
@@ -2251,7 +2280,7 @@
     const mFlag = closest('[data-mock-flag]');
     if (mFlag && mock.items.length) {
       if (mock.flags.has(mock.i)) mock.flags.delete(mock.i); else mock.flags.add(mock.i);
-      mockPersist(); mockPaintQuestion(); return;
+      mockPersist(); mockPaintQuestion('flag'); return;
     }
     // v60 — 3일 플랜 체크
     const planBox = closest('input[data-plan]');
@@ -2344,16 +2373,16 @@
     const mOpt = closest('[data-mock-opt]');
     if (mOpt) {
       mock.answers[mock.i] = Number(mOpt.getAttribute('data-mock-opt'));
-      mockPersist(); mockPaintQuestion(); return;
+      mockPersist(); mockPaintQuestion('choice'); return;
     }
     const mGo = closest('[data-mock-goto]');
-    if (mGo) { mock.i = Number(mGo.getAttribute('data-mock-goto')); mockPaintQuestion(); const qh = $('#mockQHost'); if (qh) qh.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (mGo) { mock.i = Number(mGo.getAttribute('data-mock-goto')); mockPaintQuestion('question'); const qh = $('#mockQuestionText'); if (qh) qh.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const mNav = closest('[data-mock-nav]');
     if (mNav) {
       const d = mNav.getAttribute('data-mock-nav');
       if (d === 'prev' && mock.i > 0) mock.i -= 1;
       else if (d === 'next') { if (mock.i < mock.items.length - 1) mock.i += 1; else { mockSubmit(); return; } }
-      mockPaintQuestion(); return;
+      mockPaintQuestion('question'); return;
     }
     if (closest('[data-mock-submit]')) { mockSubmit(); return; }
     if (closest('[data-mock-exit]')) { mock.done = false; if (mock.timer) { clearInterval(mock.timer); mock.timer = null; } route(); return; }
