@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="pickle-letsgo">
+<title>G2A 2026 집회 기록</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1d1b18; --ink2:#55504a; --line:#e2ddd3;
+  --acc:#8a3b12; --acc-bg:#fbeee5; --ok:#1e6b3a; --focus:#1a56db;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:8px 12px;z-index:9}
+.skip:focus{left:8px;top:8px}
+header.hero{background:#1d1b18;color:#fbf7f0;padding:28px 16px 24px}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:#e9c9a8;margin:0 0 6px}
+h1{font-size:clamp(24px,7vw,34px);line-height:1.25;margin:0 0 8px}
+.sub{margin:0;color:#e6ded2;font-size:15px}
+.banner{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:6px;padding:0;list-style:none}
+.banner li{border:1px solid #6b5e52;border-radius:999px;padding:3px 10px;font-size:12px;letter-spacing:.06em;color:#fbf7f0}
+nav.toc{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.96);border-bottom:1px solid var(--line)}
+nav.toc ul{display:flex;gap:4px;overflow-x:auto;margin:0 auto;max-width:720px;padding:8px 12px;list-style:none}
+nav.toc a{display:block;white-space:nowrap;text-decoration:none;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:999px;min-height:32px}
+nav.toc a:hover{background:var(--acc-bg)}
+main{padding:8px 0 40px}
+section{margin:22px 0}
+h2{font-size:20px;margin:0 0 10px;line-height:1.35}
+h3{font-size:17px;margin:0 0 6px;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.muted{color:var(--ink2);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.facts .k{display:block;font-size:13px;color:var(--ink2)}
+.facts .v{display:block;font-weight:700;font-size:16px}
+.facts .n{display:block;font-size:12px;color:var(--ink2);margin-top:2px}
+ol.tl{list-style:none;margin:0;padding:0 0 0 18px;border-left:3px solid var(--line)}
+ol.tl li{position:relative;margin:0 0 14px}
+ol.tl li::before{content:"";position:absolute;left:-26px;top:20px;width:13px;height:13px;border-radius:50%;background:var(--card);border:3px solid var(--line)}
+ol.tl li.clip::before{border-color:var(--acc);background:var(--acc)}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc);font-size:15px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:1px 8px;background:var(--acc-bg);color:var(--acc);margin-left:6px;vertical-align:1px}
+.tag.plain{background:#eeebe4;color:var(--ink2)}
+.lyric{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--acc);background:#faf7f2;font-size:15px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.themes .no{font-size:13px;color:var(--ink2)}
+.themes p{margin:4px 0 0;font-size:15px}
+blockquote.verse{margin:0;font-size:16px;line-height:1.8}
+.vision{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.vision li{flex:1 1 120px;text-align:center;border:1px solid var(--line);border-radius:12px;padding:10px 6px;background:#faf7f2}
+.vision b{display:block}
+.vision span{font-size:12px;color:var(--ink2);letter-spacing:.05em}
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.checks li:last-child{border-bottom:0}
+.checks input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;flex:0 0 auto;accent-color:var(--acc)}
+.checks label{flex:1 1 auto;min-width:0}
+.checks .del{flex:0 0 auto}
+.progress{font-weight:700;color:var(--ok)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row input[type=text],.row input[type=date]{flex:1 1 160px;min-width:0}
+input[type=text],input[type=date],textarea{font:inherit;color:var(--ink);background:#fff;border:1px solid #8f877c;border-radius:10px;padding:10px;width:100%;min-height:44px}
+textarea{min-height:110px;resize:vertical}
+label.blk{display:block;font-weight:600;margin:12px 0 4px}
+button{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--acc);background:var(--acc);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--acc)}
+button.small{min-height:36px;padding:4px 10px;font-size:14px}
+.status{min-height:1.5em;font-size:14px;color:var(--ok);margin:6px 0 0}
+.entries{list-style:none;margin:12px 0 0;padding:0}
+.entries li{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;background:#fdfcfa}
+.entries .d{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.entries p{margin:4px 0 8px;white-space:pre-wrap}
+.prompts{margin:6px 0 0;padding-left:20px}
+.prompts li{margin:2px 0}
+.src{padding-left:20px;margin:0}
+.src li{margin:6px 0}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:13px;color:var(--ink2)}
+.note{font-size:13px;color:var(--ink2);background:#efebe3;border-radius:10px;padding:10px 12px;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">2026 G2A in KINTEX · GO TO ALL</p>
+    <h1>G2A 2026 집회 기록</h1>
+    <p class="sub">2026년 10월 9일(금, 한글날) · 고양 킨텍스 제1전시장 · 그날 저녁의 기록과 그 이후의 다짐</p>
+    <ul class="banner" aria-label="무대 배너 문구">
+      <li lang="en">ALL PEOPLE</li><li lang="en">ALL SPHERES</li><li lang="en">ALL NATIONS</li>
+    </ul>
+  </div>
+</header>
+
+<nav class="toc" aria-label="섹션 바로가기">
+  <ul>
+    <li><a href="#timeline">나의 저녁</a></li>
+    <li><a href="#facts">집회 정보</a></li>
+    <li><a href="#themes">세션 주제</a></li>
+    <li><a href="#verse">마 28:18–20</a></li>
+    <li><a href="#after">After Action</a></li>
+    <li><a href="#mission">단기선교 준비</a></li>
+    <li><a href="#sources">출처</a></li>
+  </ul>
+</nav>
+
+<main id="main" class="wrap">
+
+  <section id="timeline" aria-labelledby="h-timeline">
+    <h2 id="h-timeline">나의 저녁 타임라인</h2>
+    <p class="muted">휴대폰으로 찍은 짧은 영상 3개의 시각을 기준으로 정리했습니다. 영상과 화면 캡처는 다른 참석자 얼굴이 담겨 있어 이 페이지에 넣지 않았습니다.</p>
+    <ol class="tl">
+      <li>
+        <div class="card">
+          <span class="time">12:00</span><span class="tag plain">집회 일정</span>
+          <h3>집회 시작</h3>
+          <p class="muted">정오부터 밤 10시까지 10시간 동안 세션이 이어졌습니다.</p>
+        </div>
+      </li>
+      <li class="clip">
+        <div class="card">
+          <span class="time">20:41:28</span><span class="tag">영상 10.8초</span>
+          <h3>전시장 통로를 걸으며</h3>
+          <p>홀 안 통로를 걸어 들어가며 찍은 장면. 멀리 <span lang="en">ALL PEOPLE · ALL SPHERES · ALL NATIONS</span> 배너가 걸린 무대와, 홀을 가득 채운 사람들.</p>
+        </div>
+      </li>
+      <li class="clip">
+        <div class="card">
+          <span class="time">20:50:16</span><span class="tag">영상 7.0초</span>
+          <h3>찬양 중, 스크린의 가사</h3>
+          <p>무대 위 밴드의 찬양. 스크린에 떠 있던 가사:</p>
+          <p class="lyric">“주의 얼굴 보기 원합니다”</p>
+          <p class="muted">그 직전 슬라이드에는 “…주님만이 내 삶의 도움이시니”라는 가사가 있었습니다.</p>
+        </div>
+      </li>
+      <li>
+        <div class="card">
+          <span class="time">22:00</span><span class="tag plain">집회 일정</span>
+          <h3>집회 마무리</h3>
+          <p class="muted">기사에 따르면 마지막에는 모든 찬양팀이 ‘연합 찬양팀’으로 한 무대에 올라 피날레를 했습니다.</p>
+        </div>
+      </li>
+      <li class="clip">
+        <div class="card">
+          <span class="time">22:10:35</span><span class="tag">영상 5.5초</span>
+          <h3>끝난 뒤의 무대</h3>
+          <p>집회가 끝난 뒤, 무대 위에서 찬양팀이 기타와 드럼 곁에서 정리하며 이야기를 나누는 모습.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="facts" aria-labelledby="h-facts">
+    <h2 id="h-facts">집회 정보</h2>
+    <ul class="facts">
+      <li><span class="k">일시</span><span class="v">2026.10.9(금) 12:00–22:00</span><span class="n">한글날 · 총 10시간</span></li>
+      <li><span class="k">장소</span><span class="v">고양 킨텍스 제1전시장</span><span class="n">경기도 고양시</span></li>
+      <li><span class="k">참석</span><span class="v">약 14,500명</span><span class="n">주최측 추산(크리스천투데이). 국민일보는 약 1만 5,000명, 10~30대 약 85%</span></li>
+      <li><span class="k">참여</span><span class="v">전국 160여 단체</span><span class="n">교회·선교단체</span></li>
+      <li><span class="k">구성</span><span class="v">5개 세션</span><span class="n">부흥·부르심·제자도·열방 + 마지막 세션</span></li>
+      <li><span class="k">찬양팀</span><span class="v">5팀</span><span class="n">제이어스, 팀룩워십, 아이자야씩스티원, 잔치공동체, 예수전도단 화요모임</span></li>
+    </ul>
+    <p class="note">G2A는 ‘GO TO ALL’의 약자로, 마태복음 28장 18–20절 지상대명령을 따르는 선교 운동입니다. 전년도에 이어 두 번째로 열렸습니다.</p>
+  </section>
+
+  <section id="themes" aria-labelledby="h-themes">
+    <h2 id="h-themes">네 가지 세션 주제</h2>
+    <div class="themes">
+      <article class="card">
+        <span class="no">세션 1</span>
+        <h3>부흥</h3>
+        <p>제이어스의 찬양으로 시작. 청소년과 학생들이 직접 무대에 올라 전국 중·고등학교의 부흥을 위해 기도했습니다.</p>
+      </article>
+      <article class="card">
+        <span class="no">세션 2</span>
+        <h3>부르심</h3>
+        <p>팀룩워십의 찬양 뒤, 복음을 전할 ‘미션필드’로 나아가라는 도전이 이어졌습니다.</p>
+      </article>
+      <article class="card">
+        <span class="no">세션 3</span>
+        <h3>제자도</h3>
+        <p>아이자야씩스티원의 찬양. ‘제자로 살 것인가’를 묻는 메시지 뒤, 각 캠퍼스 대표들이 전국 캠퍼스를 위해 기도했습니다.</p>
+      </article>
+      <article class="card">
+        <span class="no">세션 4</span>
+        <h3>열방</h3>
+        <p>잔치공동체가 예배를 인도. 선교사 자녀(MK)들이 각 나라 국기를 들고 열방을 위해 기도했습니다.</p>
+      </article>
+    </div>
+    <p class="note">다섯 번째 마지막 세션은 기사마다 ‘엔딩’(크리스천투데이), ‘연합’(국민일보)으로 표기됩니다. 참석자 전원이 모든 물음에 “예수 그리스도”로 답하는 ‘백문일답’도 진행됐습니다.</p>
+  </section>
+
+  <section id="verse" aria-labelledby="h-verse">
+    <h2 id="h-verse">비전 말씀 · 마태복음 28:18–20</h2>
+    <div class="card">
+      <blockquote class="verse">
+        <p>예수께서 나아와 일러 가라사대 하늘과 땅의 모든 권세를 내게 주셨으니 그러므로 너희는 가서 모든 족속으로 제자를 삼아 아버지와 아들과 성령의 이름으로 세례를 주고 내가 너희에게 분부한 모든 것을 가르쳐 지키게 하라 볼지어다 내가 세상 끝날까지 너희와 항상 있으리라 하시니라</p>
+      </blockquote>
+      <p class="muted">개역한글</p>
+      <ul class="vision" aria-label="G2A 비전">
+        <li><b>모든 사람</b><span lang="en">ALL PEOPLE</span></li>
+        <li><b>모든 영역</b><span lang="en">ALL SPHERES</span></li>
+        <li><b>모든 민족</b><span lang="en">ALL NATIONS</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="after" aria-labelledby="h-after">
+    <h2 id="h-after">After Action · 나의 다짐</h2>
+    <p class="muted">G2A의 핵심은 집회에서 받은 마음을 학교·캠퍼스·일터의 기도 모임으로 잇는 ‘애프터 액션’입니다. 전년도 집회 뒤 전국 109곳에 일터 기도회, 40여 곳에 캠퍼스 기도 모임이 생겼다고 합니다. 아래 기록은 이 기기의 브라우저에만 저장됩니다.</p>
+
+    <div class="card">
+      <h3 id="h-checks">기도 다짐 체크리스트</h3>
+      <p class="progress" id="progress" aria-live="polite">0 / 0 완료</p>
+      <ul class="checks" id="checks" aria-labelledby="h-checks"></ul>
+      <div class="row">
+        <label for="newCheck" class="sr-only">새 다짐 입력</label>
+        <input type="text" id="newCheck" maxlength="80" placeholder="새 다짐 (예: 점심시간 5분 기도)">
+        <button type="button" id="addCheck">다짐 추가</button>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <h3 id="h-journal">짧은 묵상 일기</h3>
+      <form id="journalForm">
+        <label class="blk" for="jDate">날짜</label>
+        <input type="date" id="jDate" required>
+        <label class="blk" for="jText">오늘 기도하며 떠오른 것</label>
+        <textarea id="jText" maxlength="1000" required placeholder="한두 문장이면 충분해요."></textarea>
+        <div class="row"><button type="submit">일기 저장</button></div>
+      </form>
+      <p class="status" id="jStatus" role="status" aria-live="polite"></p>
+      <ul class="entries" id="entries" aria-labelledby="h-journal"></ul>
+    </div>
+  </section>
+
+  <section id="mission" aria-labelledby="h-mission">
+    <h2 id="h-mission">단기선교 준비 묵상</h2>
+    <div class="card">
+      <p>‘열방’ 세션을 떠올리며, 다가오는 단기선교를 위해 마음을 준비해 봅니다.</p>
+      <ul class="prompts">
+        <li>나는 왜 가고 싶은가? 누구를 위해 가는가?</li>
+        <li>가기 전까지 매일 기도할 한 가지는?</li>
+        <li>내 안에서 내려놓아야 할 것은 무엇인가?</li>
+        <li>돌아와서 학교·교회에서 이어갈 작은 실천은?</li>
+      </ul>
+      <label class="blk" for="mText">나의 준비 묵상</label>
+      <textarea id="mText" maxlength="2000" placeholder="떠오르는 대로 적어 보세요."></textarea>
+      <div class="row"><button type="button" id="mSave">묵상 저장</button></div>
+      <p class="status" id="mStatus" role="status" aria-live="polite"></p>
+    </div>
+    <div class="row">
+      <button type="button" class="ghost" id="resetAll">이 기기의 기록 모두 지우기</button>
+    </div>
+  </section>
+
+  <section id="sources" aria-labelledby="h-sources">
+    <h2 id="h-sources">출처</h2>
+    <ol class="src">
+      <li><a href="https://www.christiantoday.co.kr/news/377818" rel="noopener">크리스천투데이 — 전국서 모인 다음 세대 1만 4천여 명의 백문일답 “예수 그리스도!” (2026.10.10)</a></li>
+      <li><a href="https://www.christiandaily.co.kr/news/165173" rel="noopener">기독일보 — 2026 G2A in KINTEX 관련 기사</a></li>
+      <li><a href="https://www.kmib.co.kr/article/20261009500578" rel="noopener">국민일보 — “예배 끝나도 부르심은 계속”···1만5000청년, G2A서 다시 ‘흩어질 결심’ (2026.10.09)</a></li>
+      <li><a href="https://guide.g2a.co.kr/" rel="noopener">G2A 공식 안내 페이지</a></li>
+    </ol>
+    <p class="note">참석 인원·세션 구성·찬양팀은 위 기사 기준입니다. 성경 본문은 개역한글. 이 페이지는 개인 기록용으로 G2A·교회의 공식 자료가 아닙니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">작성: <code>pickle-letsgo</code> · 2026-12-05 · 기록은 브라우저 localStorage에만 저장되며 어디로도 전송되지 않습니다.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "pickle-letsgo-g2a2026-v1";
+  var DEFAULTS = [
+    "매일 10분, 말씀 읽고 기도하기",
+    "학교에서 함께 기도할 모임 찾거나 시작하기",
+    "친구 한 사람을 위해 매일 이름 불러 기도하기",
+    "주중 예배 빠지지 않기",
+    "열방과 선교지를 위해 주 1회 기도하기",
+    "받은 은혜를 누군가에게 한 번 나누기"
+  ];
+  function load(){
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch(e) { s = null; }
+    if (!s || typeof s !== "object") s = {};
+    if (!Array.isArray(s.checks)) s.checks = DEFAULTS.map(function(t,i){ return {id:"d"+i, text:t, done:false, custom:false}; });
+    if (!Array.isArray(s.journal)) s.journal = [];
+    if (typeof s.mission !== "string") s.mission = "";
+    return s;
+  }
+  var state = load();
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); return true; } catch(e) { return false; } }
+  function $(id){ return document.getElementById(id); }
+
+  function renderChecks(){
+    var ul = $("checks"); ul.textContent = "";
+    var done = 0;
+    state.checks.forEach(function(c){
+      if (c.done) done++;
+      var li = document.createElement("li");
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.id = "chk-" + c.id; cb.checked = !!c.done;
+      cb.addEventListener("change", function(){ c.done = cb.checked; save(); renderProgress(); });
+      var lb = document.createElement("label");
+      lb.htmlFor = cb.id; lb.textContent = c.text;
+      li.appendChild(cb); li.appendChild(lb);
+      if (c.custom) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "ghost small del"; b.textContent = "삭제";
+        b.setAttribute("aria-label", "다짐 삭제: " + c.text);
+        b.addEventListener("click", function(){
+          state.checks = state.checks.filter(function(x){ return x.id !== c.id; });
+          save(); renderChecks();
+        });
+        li.appendChild(b);
+      }
+      ul.appendChild(li);
+    });
+    renderProgress();
+  }
+  function renderProgress(){
+    var d = state.checks.filter(function(c){ return c.done; }).length;
+    $("progress").textContent = d + " / " + state.checks.length + " 완료";
+  }
+  $("addCheck").addEventListener("click", function(){
+    var inp = $("newCheck"); var t = inp.value.trim();
+    if (!t) { inp.focus(); return; }
+    state.checks.push({id:"c"+Date.now(), text:t, done:false, custom:true});
+    inp.value = ""; save(); renderChecks(); inp.focus();
+  });
+  $("newCheck").addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); $("addCheck").click(); } });
+
+  function renderEntries(){
+    var ul = $("entries"); ul.textContent = "";
+    state.journal.slice().sort(function(a,b){ return (b.date+b.id).localeCompare(a.date+a.id); }).forEach(function(en){
+      var li = document.createElement("li");
+      var d = document.createElement("div"); d.className = "d"; d.textContent = en.date;
+      var p = document.createElement("p"); p.textContent = en.text;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "ghost small"; b.textContent = "삭제";
+      b.setAttribute("aria-label", en.date + " 일기 삭제");
+      b.addEventListener("click", function(){
+        state.journal = state.journal.filter(function(x){ return x.id !== en.id; });
+        save(); renderEntries(); $("jStatus").textContent = "일기를 삭제했어요.";
+      });
+      li.appendChild(d); li.appendChild(p); li.appendChild(b); ul.appendChild(li);
+    });
+  }
+  function today(){
+    var n = new Date(); var m = String(n.getMonth()+1).padStart(2,"0"); var dd = String(n.getDate()).padStart(2,"0");
+    return n.getFullYear() + "-" + m + "-" + dd;
+  }
+  $("jDate").value = today();
+  $("journalForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var t = $("jText").value.trim(); var d = $("jDate").value || today();
+    if (!t) { $("jText").focus(); return; }
+    state.journal.push({id:String(Date.now()), date:d, text:t});
+    $("jStatus").textContent = save() ? "저장했어요." : "저장하지 못했어요 (브라우저 저장소 사용 불가).";
+    $("jText").value = ""; renderEntries();
+  });
+
+  $("mText").value = state.mission;
+  $("mSave").addEventListener("click", function(){
+    state.mission = $("mText").value;
+    $("mStatus").textContent = save() ? "묵상을 저장했어요." : "저장하지 못했어요 (브라우저 저장소 사용 불가).";
+  });
+
+  $("resetAll").addEventListener("click", function(){
+    if (!window.confirm("이 기기에 저장된 다짐·일기·묵상을 모두 지울까요?")) return;
+    try { localStorage.removeItem(KEY); } catch(e) {}
+    state = load(); $("mText").value = ""; renderChecks(); renderEntries();
+    $("mStatus").textContent = "기록을 모두 지웠어요.";
+  });
+
+  renderChecks(); renderEntries();
+})();
+</script>
+</body>
+</html>
