@@ -17,7 +17,7 @@
     home: 'https://exam2-1019-1201.deed.page/',
   };
   const sessUrl = (id) => SITE.home + '#/lecture/' + encodeURIComponent(id);
-  const TABS = ['sum', 'ai', 'point', 'app', 'quiz', 'raw', 'src', 'web'];
+  const TABS = ['sum', 'ai', 'info4', 'point', 'app', 'quiz', 'raw', 'src', 'web'];
   // 딥링크가 어느 탭으로 열릴지 정한다: #/lecture/<id>/<탭> → ?tab=<탭> → AI 해설(없으면 핵심 요약)
   function tabFor(id, seg) {
     if (seg && TABS.includes(seg)) return seg;
@@ -39,6 +39,13 @@
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
+  // 회차별 4단 인포그래픽 105회차 × 4장 = 420장 (data/infographics4.json → const INFO4)
+  const IF4 = (typeof INFO4 !== 'undefined' && INFO4 && INFO4.cards) ? INFO4.cards : {};
+  const if4 = (id) => IF4[id] || null;
+  const IF4_LECS = Object.keys(IF4).length;
+  const IF4_CARDS = Object.keys(IF4).reduce((n, k) => n + (IF4[k] ? IF4[k].length : 0), 0);
+  const IF4_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
+  const IF4_Q = [['Q1', '기초 · 정의 확인'], ['Q2', '적용 · 사례 판별'], ['Q3', '함정 · 오답 유형'], ['Q4', '서술 · 비교']];
   // 한별 피클 수확물(채팅 7건 + BAZE 3건) — `#/tasks`
   const HARV = (typeof HARVEST !== 'undefined' && HARVEST) ? HARVEST : { chat: [], baze: [] };
   // 퍼플렉시티 학습 질문·답변 — 전수 재조사에서 새로 찾은 공부 세션(data/pplx_study.json → const PPLXQ)
@@ -128,6 +135,13 @@
     upRight: '<path d="M7 17L17 7M9 7h8v8"/>',
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>',
     moon: '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
+    atom: '<circle cx="12" cy="12" r="2.2"/><ellipse cx="12" cy="12" rx="9" ry="4"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="4" transform="rotate(120 12 12)"/>',
+    gov: '<path d="M3.5 9.5L12 4l8.5 5.5"/><path d="M5.5 9.5v8M9.5 9.5v8M14.5 9.5v8M18.5 9.5v8"/><path d="M3.5 20.5h17"/>',
+    chat: '<path d="M4.5 6.5A2.5 2.5 0 0 1 7 4h10a2.5 2.5 0 0 1 2.5 2.5v6A2.5 2.5 0 0 1 17 15h-4l-4.5 4v-4H7a2.5 2.5 0 0 1-2.5-2.5z"/><path d="M8.5 8.5h7M8.5 11.5h4"/>',
+    dna: '<path d="M8 3c0 5 8 5 8 10s-8 5-8 8"/><path d="M16 3c0 5-8 5-8 10s8 5 8 8"/><path d="M9 6.5h6M9 17.5h6M10.5 12h3"/>',
+    curve: '<path d="M4 20V4M4 20h16"/><path d="M6 17c4 0 4-11 8-11 3 0 4 5 6 6"/>',
+    scale: '<path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="M4 8l-2 4h4zM20 8l-2 4h4z"/>',
+    bulb: '<path d="M9.5 18h5M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/>',
   };
   const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IPATH[n] || ''}</svg>`;
 
@@ -309,9 +323,11 @@
     const nav = [
       ['#/', '홈', '홈'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
-      ['#/apps', '학습앱', '앱'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/info4', '인포 4단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
-    const MOB = new Set(['#/', '#/d3', '#/courses', '#/mock', '#/hub', '#/tools', '#/comments', '#/data', '#/pplx']);
+    // 모바일 하단바 순서 — 자주 쓰는 것(홈·강의·시험·학습앱·캘린더·과제·치트·인포)을 앞에 두고 나머지는 좌우 스크롤.
+    const MOB_LIST = ['#/', '#/courses', '#/d3', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info4', '#/mock', '#/hub', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
+    const MOB = new Set(MOB_LIST);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
     <header class="hdr"><div class="wrap hdr-in">
@@ -330,12 +346,12 @@
       </div>
     </div></header>
     ${d3Bar()}
-    <nav class="tabbar" aria-label="모바일 메뉴">${nav.filter(([h]) => MOB.has(h)).map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
+    <nav class="tabbar" aria-label="모바일 메뉴">${MOB_LIST.map(h => nav.find(x => x[0] === h)).filter(Boolean).map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
   }
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v76 · 2026-12-05)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v77 · 2026-12-05)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -864,7 +880,7 @@
         <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
-        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
+        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info4', '4단 인포그래픽'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
@@ -884,6 +900,62 @@
     return `<span style="display:inline-flex;gap:8px">
       ${p ? `<button class="btn btn-sm" data-lect="${p.id}">${ic('arrowL')}이전</button>` : ''}
       ${n ? `<button class="btn btn-sm" data-lect="${n.id}">다음${ic('arrowR')}</button>` : ''}</span>`;
+  }
+
+  /* ---------------- 4단 인포그래픽 (105회차 × 4장 = 420장) ---------------- */
+  function info4Body(l) {
+    const cs = if4(l.id);
+    if (!cs) return `<div class="empty">이 회차의 4단 인포그래픽은 준비 중입니다. AI 해설·전사본으로 복습하세요.</div>`;
+    const subj = l.subject, L = dLabel(l.date);
+    const c1 = cs[0], c2 = cs[1], c3 = cs[2], c4 = cs[3];
+    return `<div class="if4" style="--g:${G[subj]}">
+      <div class="if4-hd">
+        <span class="if4-mark">${ic(IF4_ICON[subj] || 'layers')}</span>
+        <div class="if4-hd-t"><b>4단 인포그래픽</b>
+          <span>${esc(subj)} · ${L.mm}/${L.dd} ${esc(pl(l.period))} · 카드 4장 — 개념 → 메커니즘 → 출제 4분면 → 함정</span></div>
+        <span class="if4-count">${IF4_LECS}회차 × 4장 · 총 ${nf(IF4_CARDS)}장</span>
+      </div>
+      <article class="if4-card if4-c1">
+        <div class="if4-cap"><span class="if4-no">01</span><span class="if4-k">CONCEPT</span><b>${esc(c1.title)}</b></div>
+        <div class="if4-sym"><span class="if4-glyph">${ic(IF4_ICON[subj] || 'layers')}</span><p>${esc(c1.symbol || '')}</p></div>
+        <p class="if4-txt">${esc(c1.content)}</p>
+      </article>
+      <article class="if4-card if4-c2">
+        <div class="if4-cap"><span class="if4-no">02</span><span class="if4-k">MECHANISM</span><b>${esc(c2.title)}</b></div>
+        <ol class="if4-steps">${(c2.steps || []).map((s, i) => `<li><span class="if4-sn">${i + 1}</span><p>${esc(s)}</p></li>`).join('')}</ol>
+      </article>
+      <article class="if4-card if4-c3">
+        <div class="if4-cap"><span class="if4-no">03</span><span class="if4-k">MATRIX</span><b>${esc(c3.title)}</b></div>
+        <div class="if4-mx">${IF4_Q.map(([q, lab]) => `<div class="if4-q if4-${q.toLowerCase()}"><span class="if4-ql"><b>${q}</b> ${lab}</span><p>${esc((c3.quadrants || {})[q] || '')}</p></div>`).join('')}</div>
+      </article>
+      <article class="if4-card if4-c4">
+        <div class="if4-cap"><span class="if4-no">04</span><span class="if4-k">TRAP CHECK</span><b>${esc(c4.title)}</b></div>
+        <ul class="if4-tr">${(c4.traps || []).map(t => {
+      const trap = t.indexOf('⚠️') === 0, tip = t.indexOf('💡') === 0;
+      const body = t.replace(/^⚠️\s*/, '').replace(/^💡\s*/, '');
+      return `<li class="${trap ? 'is-trap' : tip ? 'is-tip' : ''}"><span class="if4-ti">${trap ? ic('alert') : tip ? ic('bulb') : ''}</span><p>${esc(body)}</p></li>`;
+    }).join('')}</ul>
+      </article>
+      <div class="note">전사본·AI 해설을 재료로 다시 쓴 시험 직전용 4장입니다. 카드 3의 4분면은 <b>기초 확인 → 사례 적용 → 오답 함정 → 서술</b> 순서로 보고, 카드 4는 시험 전날 한 번 더 읽으세요.</div>
+    </div>`;
+  }
+
+  function info4IndexView() {
+    const bySubj = {};
+    ALL_LEC.forEach(l => { if (if4(l.id)) (bySubj[l.subject] = bySubj[l.subject] || []).push(l); });
+    return `${chrome('#/info4')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">4단 인포그래픽</span>
+        <h1 class="course-title">회차마다 <em>4장</em> — ${nf(IF4_CARDS)}장</h1>
+        <p class="lead muted" style="margin-top:8px">개념 정의 및 핵심 심볼 · 3단계 인과 메커니즘 · 시험 출제 4분면 매트릭스 · 함정 방지 체크리스트. 수업 전사본과 선생님 코멘트를 재료로 회차마다 다르게 썼습니다.</p></section>
+      ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
+        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 4}장</p></div></div>
+        <div class="grid g-3">${bySubj[s].map(l => {
+      const L = dLabel(l.date);
+      return `<a class="tool if4-tile" href="#/lecture/${encodeURIComponent(l.id)}/info4" style="text-decoration:none"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc(l.title.slice(0, 34))}</b><span>${L.mm}/${L.dd} ${l.period ? l.period + '교시' : '교시 미상'} · 4장</span></a>`;
+    }).join('')}</div>
+      </section>`).join('')}
+    </main>${footer()}`;
   }
 
   function playerBody(l, tab) {
@@ -922,6 +994,7 @@
           <div class="focus-list">${(n.memo || []).map(x => `<div class="fi">${x}</div>`).join('')}</div></div>
         <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하고, 원문은 <b>전사본 원문</b> 탭에 있습니다.</div>`;
     }
+    if (tab === 'info4') return info4Body(l);
     if (tab === 'point') {
       return `<div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
           <div class="focus-list">${FOCUS(subj).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
@@ -937,7 +1010,7 @@
       const own = apps.find(a => a.own);
       return `<div class="app-bar">
           <div class="app-bar-t">${own ? `<b>이 회차 전용 학습앱</b><span class="small muted">전사본 ${nf(l.chars)}자 + AI 해설로 만든 1:1 앱</span>` : '<b>연결된 학습앱</b>'}</div>
-          <div class="row"><button class="btn btn-sm" data-app-full>${ic('expand')}전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
+          <div class="row"><button class="btn btn-sm" data-tab="info4">${ic('layers')}4단 인포그래픽</button><button class="btn btn-sm" data-app-full>${ic('expand')}전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
         </div>
         <div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
         <div class="app-frame" id="appHost">${apps[0] ? appFrame(apps[0].html, apps[0].name) : ''}</div>
@@ -1328,12 +1401,13 @@
       <section class="course-head"><span class="eyebrow">회차별 내장 학습앱</span>
         <h1 class="course-title">수업 ${SAPPS.length}개 = 학습앱 <em>${SAPPS.length}개</em></h1>
         <p class="lead muted" style="margin-top:8px">회차 하나에 앱 하나(1:1)입니다. 앱은 그 수업의 전사본과 AI 해설만으로 만듭니다 — 핵심 카드 회전, 빈칸 입력, 원문 대조(O/X), 문장 재조립, 그리고 그 회차의 선생님 코멘트.</p></section>
+      <section class="sec" style="padding-top:14px"><a class="tool if4-banner" href="#/info4" style="text-decoration:none"><span class="ti" style="background:var(--g-iris);color:#fff">${ic('layers')}</span><b>4단 인포그래픽 ${nf(IF4_CARDS)}장</b><span>${IF4_LECS}회차 × 4장 — 개념 심볼 · 3단 메커니즘 · 출제 4분면 · 함정 체크</span></a></section>
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}개 회차 · 앱 ${bySubj[s].length}개</p></div></div>
         <div class="grid g-3">${bySubj[s].map(a => {
       const l = T[a.lectid] || {};
       const L = dLabel(a.date);
-      return `<button class="tool" data-lect-app="${esc(a.lectid)}"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc((l.title || a.name).slice(0, 34))}</b><span>${L.mm}/${L.dd} ${a.period ? a.period + '교시' : '교시 미상'} · ${a.kb}KB</span></button>`;
+      return `<button class="tool" data-lect-app="${esc(a.lectid)}"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc((l.title || a.name).slice(0, 34))}</b><span>${L.mm}/${L.dd} ${a.period ? a.period + '교시' : '교시 미상'} · ${a.kb}KB${if4(a.lectid) ? ' · 인포 4장' : ''}</span></button>`;
     }).join('')}</div>
       </section>`).join('')}
     </main>${footer()}`;
@@ -1609,6 +1683,11 @@
           <div class="fi">${ALL_LEC.length}개 회차 전부에 개념 풀이 · 출제 포인트 · 함정 · 암기 팁을 넣었습니다(합계 <b>${nf(ALL_LEC.filter(l => aiNote(l.id)).length)}</b>개 회차).</div>
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
+        </div></div>
+
+        <div class="pl-card" style="margin-top:16px"><h4>v77 · 2026-12-05 (PR #89 · 4단 인포그래픽 420장)</h4><div class="focus-list">
+          <div class="fi"><b>4단 인포그래픽 ${nf(IF4_CARDS)}장</b> — 105회차마다 개념 정의·핵심 심볼, 3단계 인과 메커니즘, 시험 출제 4분면 매트릭스, 함정 체크리스트 4장을 새로 썼습니다. 플레이어의 <a href="#/info4">4단 인포그래픽</a> 탭과 <a href="#/apps">학습앱</a> 화면에서 회차별로 열립니다.</div>
+          <div class="fi"><b>모바일 하단바 복구</b> — 캘린더·아카이브·학습앱·치트·과제·링크가 폰 하단바에 다시 나오고, 좌우로 밀어 나머지 탭도 열립니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v76 · 2026-12-05 (응시 6과목 + 참고 1과목 표기 복구)</h4><div class="focus-list">
           <div class="fi"><b>응시 구분 복구</b> — 응시 <b>6과목</b>(독서와 작문·물리학·정치·영어Ⅱ·생명과학·미적분Ⅰ) + 참고 <b>1과목</b>(법과 사회) 표기로 되돌렸습니다. <a href="#/scope">공식 시험범위</a> 과목 카드의 배지도 응시 6 · 미응시 2(지구과학·법과 사회)로 맞췄습니다.</div>
@@ -2096,6 +2175,7 @@
     else if (h === '#/tasks') app.innerHTML = tasksView();
     else if (h === '#/pplx') { app.innerHTML = pplxView(); bindPplx(); }
     else if (h === '#/apps') app.innerHTML = appsIndexView();
+    else if (h === '#/info4') app.innerHTML = info4IndexView();
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -2103,9 +2183,18 @@
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
+  function mobTabSync() {
+    const bar = $('.tabbar'), on = bar && bar.querySelector('a.on');
+    if (!bar || !on || bar.scrollWidth <= bar.clientWidth) return;
+    const r = on.getBoundingClientRect(), b = bar.getBoundingClientRect();
+    if (r.left < b.left + 10 || r.right > b.right - 10) {
+      bar.scrollLeft += (r.left - b.left) - (b.width - r.width) / 2;
+    }
+  }
+
   function route() {
     const h = location.hash || '#/';
-    const lm = h.match(/^#\/lecture\/([^\/?#]+)(?:\/([a-z]+))?$/);
+    const lm = h.match(/^#\/lecture\/([^\/?#]+)(?:\/([a-z0-9]+))?$/);   // info4 탭은 숫자를 포함한다
     if (lm) {
       // 강의 플레이어 해시 — 새로고침·뒤로·앞으로·딥링크에서도 홈으로 튕기지 않고 그 강의를 연다.
       // #/lecture/<id>/<탭>·?tab=<탭>을 지원하고, 탭이 없으면 AI 해설(해설이 없으면 핵심 요약)로 연다.
@@ -2115,12 +2204,14 @@
       if (!state.base) state.base = '#/';
       renderBase(state.base, true);
       if (T[id]) { state.tab = tabFor(id, want); openSheet(playerSheet(id)); }
+      mobTabSync();
       return;
     }
     closeSheet();
     state.base = h;
     const rs = state.restore && state.restore.hash === h ? state.restore : null;
     renderBase(h, !!rs);
+    mobTabSync();
     // 스크롤 복원은 즉시(instant)로 — smooth 애니메이션이 다음 렌더의 맨 위 이동과 겹쳐 위치가 흔들리지 않게.
     const toY = (y) => window.scrollTo({ top: y, left: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     if (rs) { toY(rs.y || 0); window.setTimeout(() => toY(rs.y || 0), 60); }

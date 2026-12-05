@@ -66,6 +66,14 @@ def load():
     pplx = json.load(open(ppath, encoding='utf-8')) if os.path.exists(ppath) else {'meta': {}, 'sessions': []}
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
+    # 4단 인포그래픽 105회차 × 4장 = 420장 (data/infographics4.json → const INFO4)
+    i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
+    assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
+    info4 = json.load(open(i4_path, encoding='utf-8'))
+    assert len(info4['cards']) == 105, '4단 인포그래픽: 회차 105개 확인'
+    assert sum(len(v) for v in info4['cards'].values()) == 420, '4단 인포그래픽: 카드 420장 확인'
+    assert all(len(v) == 4 and [c['card_no'] for c in v] == [1, 2, 3, 4] for v in info4['cards'].values()), '4단 인포그래픽: 회차당 카드 4장·번호 확인'
+    assert all(c['type'] == t for v in info4['cards'].values() for c, t in zip(v, ['concept', 'process', 'matrix', 'trap_check'])), '4단 인포그래픽: 카드 유형 순서 확인'
     scope_path = os.path.join(ROOT, 'data', 'manus-q-exam-scope-2026-12.json')
     scope = json.load(open(scope_path, encoding='utf-8'))
     assert len(scope['days']) == 3, '공식 시험범위: 날짜 3일 확인'
@@ -100,7 +108,7 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4
 
 
 def raw_block(raw, target=1300000):
@@ -129,7 +137,7 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -147,6 +155,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     jelly_css = os.path.join(ROOT, 'src', 'jelly.css')
     if os.path.exists(jelly_css):
         css = css + '\n' + open(jelly_css, encoding='utf-8').read()
+    # INFO4 레이어 — 4단 인포그래픽 카드 + 모바일 하단바 15개. 마지막에 붙여 스킨 위에서도 이긴다.
+    info4_css = os.path.join(ROOT, 'src', 'info4.css')
+    if os.path.exists(info4_css):
+        css = css + '\n' + open(info4_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -178,21 +190,23 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const QUESTIONS=' + js_json(questions) + ';\n'
         'const PPLXQ=' + js_json(pplx) + ';\n'
         'const EXAM_SCOPE=' + js_json(scope) + ';\n'
+        'const INFO4=' + js_json(info4) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4 = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
     print('comments', teach.get('meta', {}).get('count'))
     print('v7: 모의고사', sum(x['count'] for x in mkm.get('subjects', [])), '문항 |',
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
+    print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
     if scripts != 1:
