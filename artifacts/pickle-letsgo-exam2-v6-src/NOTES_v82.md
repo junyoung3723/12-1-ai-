@@ -7,7 +7,8 @@
 | PR #77 | `ai/pickle-letsgo/2026-12-05-exam2-app-polish`(구 v67 기반)의 **신규 기능만 재이식** — 브랜치를 그대로 머지하지 않았다 |
 | 데이터 | **불변**: 전사 105회차 · AI 해설 105 · 인포4단 105회차×4장=420장 · 코멘트 200 · 모의 160문항 · 치트시트 7과목 · 학습앱 143 |
 | 응시 과목 | **응시 6과목** 유지(지구과학·법과사회 미응시, 법과사회는 참고 1과목) |
-| 빌드 | `artifacts/exam2-full-1019-1201-app.html` **7,811,698 bytes** (7.45MB, sha `e667033e2273…`) |
+| 빌드 | `artifacts/exam2-full-1019-1201-app.html` **7,832,189 bytes** (7.47MB) — PR #95(학사일정 #/school)·#99·#100·#101 병합 반영 |
+| 배포 | deed **v86** · `https://exam2-1019-1201.deed.page/` · 6파일 7,832,189B · 분할 d1~d5 모두 4MB 미만 |
 
 ## 1. PR #77 10기능 이식
 
@@ -36,7 +37,8 @@
 
 `src/editorial.css` + `src/editorial.js`를 `/* EDITORIAL_INSERT */`에 넣고 빌드 CSS 맨 끝에 붙였다. **모든 규칙은 `html[data-skin="editorial"]` 아래**에 있어 나머지 7개 스킨은 그대로다(스킨 선택기 8종 확인, 다른 스킨에서 캔버스 자동 제거 확인).
 
-- **타이포**: Instrument Serif + Noto Serif KR(가변 `wght@200..900`) + JetBrains Mono + Pretendard. 히어로 `clamp(2.5rem,7.4vw,5.4rem)`·자간 −.028em, 섹션 제목 세리프 500, 수치·주석 모노.
+- **타이포**: Instrument Serif(라틴) + **Gowun Batang(한글 세리프, 400·700)** + JetBrains Mono + Pretendard. 히어로 `clamp(2.5rem,7.4vw,5.4rem)`·자간 −.028em·굵기 700, 섹션 제목 세리프 500, 수치·주석 모노.
+  - Noto Serif KR은 이 환경에서 굵기 축이 반영되지 않아(200/400/600/900 실측 폭 동일, CDP `NotoSerifKR-ExtraLight`) 히어로가 얇게 보였다. 굵기 변화가 실측 확인된 Gowun Batang으로 교체(PR #101).
 - **스크롤 3D**: `#ed-bg` 캔버스에 정이십면체·팔면체·링·입자 110개를 원근 투영. 회전·이동이 `--scroll-p`(0→0.666 실측)와 시간에 연동되고, 배경은 옵시디언→미드나잇 인디고→웜 차콜로 바뀐다. `prefers-reduced-motion`·탭 숨김에서 정지.
 - **등장**: IntersectionObserver 12개 섹션(`.ed-in`), `animation-timeline: view()` 지원 시 원근 상승. 미지원·인쇄에서는 100% 표시.
 - **인포그래픽 SVG**: 홈 히어로의 시험 타임라인, 캘린더의 주별 회차 막대, `#/progress` 과목 비중 막대, `#/today`·`#/d3` 도넛+과목 행.
@@ -59,4 +61,6 @@
 - PR #77의 `src/v67.js`가 jelly.js의 `jkList`와 이름이 겹쳐 `v67JkList`로 바꿨다(콘솔 `Identifier 'jkList' has already been declared` 30회 → 0).
 - `folio.js`가 스킨을 화이트리스트로 재등록하기 때문에 `editorial`을 목록 **맨 앞**에 추가했다(기본값 유지).
 - 저장 키를 `skin4`로 올려 기존 사용자에게도 새 기본 테마가 한 번 적용되게 했다(이후엔 사용자 선택 유지).
-- 폰트는 Google Fonts(오프라인 시 시스템 명조로 폴백). 실측에서 Instrument Serif·JetBrains Mono·Noto Serif KR ExtraLight(가변) 로드 확인.
+- 폰트는 Google Fonts(오프라인 시 시스템 명조로 폴백). 실측 CDP: 히어로 한글 = `GowunBatang-Bold`, 라틴 = `InstrumentSerif-Regular`, 수치 = JetBrains Mono.
+- 모바일(560px 이하)에서는 히어로의 SVG 타임라인 대신 읽히는 교시 목록(날짜·교시·과목·시각, 다음 시험 강조)을 보여 준다(PR #99).
+- 배포 직후 CDN이 옛 index를 잠깐 줄 수 있어 라이브 스크린샷은 `document.fonts.ready` + 2.5~4초 대기 후 촬영했다.

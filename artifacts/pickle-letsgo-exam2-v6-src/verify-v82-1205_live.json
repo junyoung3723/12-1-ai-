@@ -7,13 +7,13 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:58:43",
+   "cd": "1일 20:55:39",
    "canvas": true,
    "canvasSize": [
     1280,
     900
    ],
-   "serifHead": "\"Instrument Serif\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "serifHead": "\"Instrument Serif\", \"Gowun Batang\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
    "heroFontSize": 86,
    "annos": 9,
    "svgs": 1,
@@ -30,8 +30,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   128922,
-   139166
+   128250,
+   141910
   ],
   "todayDetail": {
    "cards": 5,
@@ -43,7 +43,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 58분",
+   "big": "1일 20시간 55분",
    "blocks": 16,
    "sleep": true,
    "post": 7,
@@ -190,13 +190,13 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:58:22",
+   "cd": "1일 20:55:17",
    "canvas": true,
    "canvasSize": [
     390,
     844
    ],
-   "serifHead": "\"Instrument Serif\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "serifHead": "\"Instrument Serif\", \"Gowun Batang\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
    "heroFontSize": 41,
    "annos": 9,
    "svgs": 1,
@@ -213,8 +213,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   45198,
-   51466
+   44862,
+   51098
   ],
   "todayDetail": {
    "cards": 5,
@@ -226,7 +226,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 58분",
+   "big": "1일 20시간 55분",
    "blocks": 16,
    "sleep": true,
    "post": 7,
