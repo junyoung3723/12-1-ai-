@@ -1,0 +1,274 @@
+{
+ "target": "https://exam2-1019-1201.deed.page/",
+ "lec": "h20261019kor",
+ "desktop": {
+  "cards": {
+   "cards": 4,
+   "nos": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "ks": [
+    "CONCEPT",
+    "MECHANISM",
+    "MATRIX",
+    "TRAP CHECK"
+   ],
+   "titles": [
+    "개념 정의 및 핵심 심볼",
+    "3단계 인과 메커니즘 흐름도",
+    "시험 출제 4분면 매트릭스",
+    "함정 방지 체크리스트 & 꿀팁"
+   ],
+   "symbol": "글 전체를 덮는 큰 우산과, 한 문단만 가리는 작은 우산이 나란히 놓인 아이콘 — 작은 우산에 X 표시.",
+   "conceptLen": 116,
+   "steps": 3,
+   "stepTexts": [
+    "Step 1: 지문을 읽으며 문단마다 키워드를 한 단어씩 옆에 적는다.",
+    "Step 2: 선택지가 그 키워드를 몇 개나 덮는지 세어 본다 — 하나만 덮으면 세부 내용이다.",
+    "Step 3: 본문에 없는 방법·이유를 붙인 선택지를 먼저 지우고, 남은 것 중 대상+관점을 담은 것을 고른다."
+   ],
+   "quads": 4,
+   "quadLabels": [
+    "Q1 기초 · 정의 확인",
+    "Q2 적용 · 사례 판별",
+    "Q3 함정 · 오답 유형",
+    "Q4 서술 · 비교"
+   ],
+   "trapItems": 3,
+   "traps": 2,
+   "tips": 1,
+   "accent": "1px",
+   "overflow": 0,
+   "tabLabels": [
+    "핵심 요약",
+    "AI 해설",
+    "4단 인포그래픽",
+    "출제 포인트",
+    "학습앱",
+    "퀴즈",
+    "전사본 원문",
+    "원본 링크",
+    "웹 링크"
+   ],
+   "hash": "#/lecture/h20261019kor/info4"
+  },
+  "shot": "/workspace/downloads/exam2_infographic4_desktop.png",
+  "index": {
+   "tiles": 105,
+   "title": "회차마다 4장 — 420장",
+   "sections": [
+    "독서와작문",
+    "물리학Ⅰ",
+    "정치",
+    "영어Ⅱ",
+    "생명과학",
+    "미적분Ⅰ",
+    "법과사회"
+   ],
+   "overflow": 0
+  },
+  "home": {
+   "overflow": 0,
+   "info4Link": true
+  }
+ },
+ "mobile": {
+  "cards": {
+   "cards": 4,
+   "nos": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ],
+   "ks": [
+    "CONCEPT",
+    "MECHANISM",
+    "MATRIX",
+    "TRAP CHECK"
+   ],
+   "titles": [
+    "개념 정의 및 핵심 심볼",
+    "3단계 인과 메커니즘 흐름도",
+    "시험 출제 4분면 매트릭스",
+    "함정 방지 체크리스트 & 꿀팁"
+   ],
+   "symbol": "글 전체를 덮는 큰 우산과, 한 문단만 가리는 작은 우산이 나란히 놓인 아이콘 — 작은 우산에 X 표시.",
+   "conceptLen": 116,
+   "steps": 3,
+   "stepTexts": [
+    "Step 1: 지문을 읽으며 문단마다 키워드를 한 단어씩 옆에 적는다.",
+    "Step 2: 선택지가 그 키워드를 몇 개나 덮는지 세어 본다 — 하나만 덮으면 세부 내용이다.",
+    "Step 3: 본문에 없는 방법·이유를 붙인 선택지를 먼저 지우고, 남은 것 중 대상+관점을 담은 것을 고른다."
+   ],
+   "quads": 4,
+   "quadLabels": [
+    "Q1 기초 · 정의 확인",
+    "Q2 적용 · 사례 판별",
+    "Q3 함정 · 오답 유형",
+    "Q4 서술 · 비교"
+   ],
+   "trapItems": 3,
+   "traps": 2,
+   "tips": 1,
+   "accent": "1px",
+   "overflow": 0,
+   "tabLabels": [
+    "핵심 요약",
+    "AI 해설",
+    "4단 인포그래픽",
+    "출제 포인트",
+    "학습앱",
+    "퀴즈",
+    "전사본 원문",
+    "원본 링크",
+    "웹 링크"
+   ],
+   "hash": "#/lecture/h20261019kor/info4"
+  },
+  "shot": "/workspace/downloads/exam2_infographic4_mobile.png",
+  "index": {
+   "tiles": 105,
+   "title": "회차마다 4장 — 420장",
+   "sections": [
+    "독서와작문",
+    "물리학Ⅰ",
+    "정치",
+    "영어Ⅱ",
+    "생명과학",
+    "미적분Ⅰ",
+    "법과사회"
+   ],
+   "overflow": 0
+  },
+  "home": {
+   "overflow": 0,
+   "info4Link": true
+  },
+  "mob": {
+   "bar": 16,
+   "hrefs": [
+    "#/",
+    "#/courses",
+    "#/d3",
+    "#/apps",
+    "#/calendar",
+    "#/tasks",
+    "#/cheat",
+    "#/info4",
+    "#/mock",
+    "#/hub",
+    "#/tools",
+    "#/archive",
+    "#/comments",
+    "#/pplx",
+    "#/links",
+    "#/data"
+   ],
+   "labels": [
+    "홈",
+    "강의",
+    "D-2",
+    "앱",
+    "일정",
+    "과제",
+    "치트",
+    "인포",
+    "실전",
+    "기능",
+    "도구",
+    "기록",
+    "코멘트",
+    "질문",
+    "링크",
+    "데이터"
+   ],
+   "barOverflow": 520,
+   "barHeight": 59,
+   "docOverflow": 0
+  },
+  "mob2": {
+   "bar": 16,
+   "hrefs": [
+    "#/",
+    "#/courses",
+    "#/d3",
+    "#/apps",
+    "#/calendar",
+    "#/tasks",
+    "#/cheat",
+    "#/info4",
+    "#/mock",
+    "#/hub",
+    "#/tools",
+    "#/archive",
+    "#/comments",
+    "#/pplx",
+    "#/links",
+    "#/data"
+   ],
+   "labels": [
+    "홈",
+    "강의",
+    "D-2",
+    "앱",
+    "일정",
+    "과제",
+    "치트",
+    "인포",
+    "실전",
+    "기능",
+    "도구",
+    "기록",
+    "코멘트",
+    "질문",
+    "링크",
+    "데이터"
+   ],
+   "barOverflow": 520,
+   "barHeight": 59,
+   "docOverflow": 0
+  },
+  "calendarClick": {
+   "hash": "#/calendar",
+   "visible": false,
+   "hasTitle": true,
+   "bodyLen": 43576
+  },
+  "missing6": [
+   [
+    "#/calendar",
+    true
+   ],
+   [
+    "#/archive",
+    true
+   ],
+   [
+    "#/apps",
+    true
+   ],
+   [
+    "#/cheat",
+    true
+   ],
+   [
+    "#/tasks",
+    true
+   ],
+   [
+    "#/links",
+    true
+   ]
+  ]
+ },
+ "console": [],
+ "pageerrors": [],
+ "shots": [
+  "/workspace/downloads/exam2_infographic4_desktop.png",
+  "/workspace/downloads/exam2_infographic4_mobile.png"
+ ]
+}
