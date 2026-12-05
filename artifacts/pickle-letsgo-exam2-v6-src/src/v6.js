@@ -1194,7 +1194,7 @@
       <p class="if8-txt">${esc(c.content || '')}</p>`;
     }
     if (c.type === 'keywords') {
-      return `${if8Svg(c)}<div class="if8-kws">${(c.keywords || []).map((k, i) => `<div class="if8-kw"><b>${esc(k.k)}</b><span>${esc(k.d)}</span></div>`).join('')}</div>
+      return `${if8Svg(c)}<div class="if8-kws">${(c.keywords || []).map((k, i) => `<div class="if8-kw"><b>${esc(k.k)}${k.src === 'subj' ? '<span class="if8-kwtag">단원</span>' : ''}</b><span>${esc(k.d)}</span></div>`).join('')}</div>
         <p class="if8-chain">${esc(c.chain || '')}</p>`;
     }
     if (c.type === 'solve_flow') {

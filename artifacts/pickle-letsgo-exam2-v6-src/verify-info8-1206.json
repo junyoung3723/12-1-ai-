@@ -1,10 +1,10 @@
 {
- "target": "https://exam2-1019-1201.deed.page/",
+ "target": "file:///workspace/work/12-1-ai-/artifacts/exam2-full-1019-1201-app.html",
  "data": {
   "lectures": 105,
   "cards": 840,
   "svg": 840,
-  "bytes": 3345255,
+  "bytes": 3333526,
   "errors": []
  },
  "page": {
