@@ -38,9 +38,11 @@
 .if8-figim{position:relative;aspect-ratio:4/3;background:#0d1017;overflow:hidden}
 .if8-figim img{display:block;width:100%;height:100%;object-fit:cover}
 .if8-figalt{display:none;position:absolute;inset:0;place-items:center;text-align:center;padding:10px;font-size:11px;line-height:1.5;color:var(--ink3);background:var(--surface2)}
-.if8-fig.is-miss .if8-figim img{visibility:hidden}
-.if8-fig.is-miss .if8-figalt{display:grid}
+.if8-fig.is-miss .if8-figim img{display:none}
+.if8-fig.is-miss .if8-figim{aspect-ratio:auto;background:transparent}
+.if8-fig.is-miss .if8-figalt{display:block;position:static;inset:auto;padding:8px 10px;text-align:left;border-bottom:1px dashed var(--line2);background:var(--surface)}
 .if8-fig figcaption{padding:8px 10px 10px;font-size:var(--t4);line-height:1.6;color:var(--ink2);word-break:keep-all;border-top:1px solid var(--line)}
+.if8-fig.is-miss figcaption{border-top:0}
 .if8-fig figcaption b{display:inline-block;margin-right:6px;font-size:10px;font-weight:var(--w2);letter-spacing:.08em;color:var(--ink3);border:1px solid var(--line2);border-radius:var(--r);padding:1px 5px;vertical-align:1px}
 .if8-webnote{margin-top:10px;font-size:var(--t4);color:var(--ink3)}
 .if8-webnote a{color:var(--acc);text-decoration:underline}

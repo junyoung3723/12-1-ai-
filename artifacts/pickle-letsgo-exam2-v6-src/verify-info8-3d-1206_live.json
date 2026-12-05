@@ -1,0 +1,440 @@
+{
+ "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/",
+ "data": {
+  "lectures": 105,
+  "cards": 840,
+  "figures": 1680,
+  "files": 1680,
+  "bytes": 943661,
+  "errors": []
+ },
+ "page": {
+  "desktop": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "indexTiles": 105,
+   "indexBadge": "총 840장\n105회차 × 8장\n유형 8종\n3D 그림 1,680장",
+   "cards": 8,
+   "figs": 16,
+   "caps": 16,
+   "capChars": 16,
+   "miss": 0,
+   "imgs": [
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_1_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_1_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_2_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_2_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_3_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_3_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_4_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_4_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_5_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_5_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_6_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_6_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_7_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_7_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_8_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_8_2.jpg"
+    }
+   ],
+   "loaded": 16,
+   "imgSizes": [
+    [
+     480,
+     360
+    ]
+   ],
+   "imgSample": "info8_img/h20261019kor_1_1.jpg",
+   "cardOverflow": 0,
+   "lectureConsole": 0,
+   "lectureException": 0,
+   "dock": 1,
+   "dockItems": 8
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "indexTiles": 105,
+   "indexBadge": "총 840장\n105회차 × 8장\n유형 8종\n3D 그림 1,680장",
+   "cards": 8,
+   "figs": 16,
+   "caps": 16,
+   "capChars": 16,
+   "miss": 0,
+   "imgs": [
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_1_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_1_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_2_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_2_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_3_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_3_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_4_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_4_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_5_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_5_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_6_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_6_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_7_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_7_2.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_8_1.jpg"
+    },
+    {
+     "w": 480,
+     "h": 360,
+     "src": "info8_img/h20261019kor_8_2.jpg"
+    }
+   ],
+   "loaded": 16,
+   "imgSizes": [
+    [
+     480,
+     360
+    ]
+   ],
+   "imgSample": "info8_img/h20261019kor_1_1.jpg",
+   "cardOverflow": 0,
+   "lectureConsole": 0,
+   "lectureException": 0,
+   "dock": 1,
+   "dockItems": 8
+  }
+ },
+ "ok": true
+}
