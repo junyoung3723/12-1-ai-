@@ -67,6 +67,9 @@ def load():
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
     # 4단 인포그래픽 105회차 × 4장 = 420장 (data/infographics4.json → const INFO4)
+    # 2학기 학사일정·수행 기록 — 베이즈 올인원 캘린더 추출본(공부 데이터만) → const STUDYCAL
+    sc_path = os.path.join(ROOT, 'data', 'study_calendar.json')
+    studycal = json.load(open(sc_path, encoding='utf-8')) if os.path.exists(sc_path) else {'meta': {}, 'kinds': {}, 'items': []}
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
@@ -108,7 +111,7 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal
 
 
 def raw_block(raw, target=1300000):
@@ -137,7 +140,7 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -167,6 +170,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     ed_css = os.path.join(ROOT, 'src', 'editorial.css')
     if os.path.exists(ed_css):
         css = css + '\n' + open(ed_css, encoding='utf-8').read()
+    # STUDY CAL 레이어 — 학사일정(.scal-) 전용. 다른 규칙과 겹치지 않게 마지막에 붙인다.
+    scal_css = os.path.join(ROOT, 'src', 'studycal.css')
+    if os.path.exists(scal_css):
+        css = css + '\n' + open(scal_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -180,7 +187,14 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     # JELLYKIT 레이어 — FOLIO 뒤(부팅 직전)에 합친다. 기존 함수·상태는 읽기만 한다.
     jj = os.path.join(ROOT, 'src', 'jelly.js')
     if os.path.exists(jj) and '  /* JELLY_INSERT */' in js:
-        js = js.replace('  /* JELLY_INSERT */', open(jj, encoding='utf-8').read())
+        jelly = open(jj, encoding='utf-8').read()
+        # STUDY CAL 레이어 — jelly 뒤(부팅 직전)에 합친다. route()를 감싸 화면을 덧붙이기만 하고
+        # 기존 뷰 함수는 건드리지 않는다. (V67·EDITORIAL 마커보다 먼저 실행되므로 두 레이어의
+        #  route() 호출은 이 래퍼를 그대로 통과한다.)
+        scal_js = os.path.join(ROOT, 'src', 'studycal.js')
+        if os.path.exists(scal_js):
+            jelly += '\n' + open(scal_js, encoding='utf-8').read()
+        js = js.replace('  /* JELLY_INSERT */', jelly)
     # v67 레이어 — 시험 당일 타이머·자동 배정·간격 반복·진도·백업·집중 모드·학습 도구 50.
     v67 = os.path.join(ROOT, 'src', 'v67.js')
     if os.path.exists(v67) and '  /* V67_INSERT */' in js:
@@ -207,15 +221,16 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const PPLXQ=' + js_json(pplx) + ';\n'
         'const EXAM_SCOPE=' + js_json(scope) + ';\n'
         'const INFO4=' + js_json(info4) + ';\n'
+        'const STUDYCAL=' + js_json(studycal) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4 = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})

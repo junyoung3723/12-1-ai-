@@ -1,0 +1,56 @@
+/* =========================================================================
+   studycal.css — 2학기 학사일정 · 수행 기록 (2026-12-05 · pickle-letsgo)
+   모든 규칙은 .scal- 접두사만 쓴다. 스킨 7종 위에서도 테마 토큰만 쓰므로 그대로 어울린다.
+   ========================================================================= */
+.scal-page{padding-bottom:56px}
+
+.scal-kinds{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.scal-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid var(--line2);border-radius:999px;
+  font:500 12px/1 var(--sans);color:var(--ink2);background:var(--surface)}
+.scal-chip b{font:700 12px/1 var(--mono);color:var(--ink)}
+.scal-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--acc))}
+
+.scal-month{margin-top:26px}
+.scal-month-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--line2)}
+.scal-month-hd h2{margin:0;font:600 15px/1.2 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.scal-count{font:500 11px/1 var(--mono);color:var(--ink3)}
+
+.scal-list{list-style:none;margin:0;padding:0}
+.scal-item{display:grid;grid-template-columns:64px 1fr;gap:14px;padding:14px 2px;border-bottom:1px solid var(--line)}
+.scal-item:last-child{border-bottom:0}
+.scal-date{font:600 13px/1.3 var(--mono);color:var(--ink2);display:flex;flex-direction:column;gap:3px;padding-top:1px;align-self:start}
+.scal-date small{display:block;font:500 11px/1.5 var(--sans);color:var(--ink3);letter-spacing:.02em}
+.scal-body{min-width:0}
+.scal-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.scal-kind{flex:none;font:600 10px/1 var(--mono);letter-spacing:.04em;color:var(--ink2);
+  border:1px solid var(--line2);border-radius:4px;padding:3px 6px;position:relative}
+.scal-kind::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;background:var(--c,var(--acc))}
+.scal-title{font:600 14.5px/1.45 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.scal-note{margin:5px 0 0;font-size:12.8px;line-height:1.6;color:var(--ink3)}
+.scal-ex{display:inline-block;margin-top:7px;font:500 11.5px/1.2 var(--sans);color:var(--acc);
+  text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px}
+.scal-ex:hover{border-bottom-color:var(--acc)}
+.scal-ex-inline{color:var(--acc);font-weight:600}
+
+.scal-src{margin:34px 0 0;padding-top:14px;border-top:1px solid var(--line);line-height:1.75}
+
+/* 홈 요약 카드 */
+.scal-home{padding-top:0;padding-bottom:44px}
+.scal-home-card{border:1px solid var(--line2);border-radius:var(--r);background:var(--surface);
+  box-shadow:var(--shadow-s);padding:16px 18px}
+.scal-home-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.scal-home-more{font:600 12px/1 var(--sans);color:var(--acc);text-decoration:none}
+.scal-home-body{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+.scal-home-next,.scal-home-last{display:flex;flex-direction:column;gap:3px;min-width:0}
+.scal-home-body small{font:500 10.5px/1 var(--mono);letter-spacing:.05em;color:var(--ink4);text-transform:uppercase}
+.scal-home-body b{font:600 14px/1.35 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis}
+.scal-home-body span{font:500 11.5px/1.3 var(--mono);color:var(--ink3)}
+
+@media (max-width:640px){
+  .scal-item{grid-template-columns:52px 1fr;gap:10px;padding:12px 0}
+  .scal-date{font-size:12px}
+  .scal-title{font-size:14px}
+  .scal-home-body{grid-template-columns:1fr;gap:10px}
+  .scal-home-last{border-top:1px solid var(--line);padding-top:10px}
+}
