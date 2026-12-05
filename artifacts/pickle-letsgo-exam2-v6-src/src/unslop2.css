@@ -1,0 +1,279 @@
+/* =========================================================================
+   UNSLOP 2 — 9패스 디자인 정리 (pickle-hanbyeol · 2026-12-05)
+   캐릭터: 차분하고 정확한, 시험 직전 수험생용 에디토리얼 학습 스튜디오
+   ─ 기본 스킨(힉스필드)은 딥 차콜 원장(ledger) 톤으로 정리한다.
+   ─ 사용자가 고르는 다른 스킨(FOLIO 2026 · 스튜디오 · 새벽 · 고대비 ·
+     미드나잇)의 고유 팔레트와 재질은 themes.css / folio.css 그대로 둔다.
+   ─ 이 파일은 빌드에서 가장 마지막에 붙는다(공통 요소를 마지막에 정리).
+
+   패스 1 여백   : --s1..--s8 (4px 배수만)
+   패스 2 색     : #0B0C10 · #ECEEF2 · 강조 1색 #7C6AF6 · 그라데이션/글로우 제거
+   패스 3 아이콘 : 장식 기호 자리에 1.5px 선 아이콘만
+   패스 4 문구   : 짧고 구체적인 기능 설명
+   패스 5 타이포 : --t1 24 / --t2 18 / --t3 15 / --t4 13 · --w1 400 / --w2 600
+   패스 6 레이아웃: 카드 중첩 제거, 1px 실선 원장형 그리드
+   패스 7 디테일 : 테두리 1px · 반경 2/4/6 · 그림자 없음
+   패스 8 비주얼 : 표지 16:9 · 여백 4px 배수 · 표는 헤어라인 행
+   패스 9 모션   : 기능 전환(시트·팔레트)만, 장식 호버 변형 제거
+   ========================================================================= */
+
+/* v60의 `:root, html[data-skin]`(0,1,1)이 :root보다 세므로 같은 선택자를 쓴다. */
+:root, html[data-skin]{
+  /* 패스 1 — 4px 배수 간격 토큰 (v60이 --s1..--s4/--s6/--s8/--s12을 쓴다) */
+  --s5:24px; --s7:48px;
+
+  /* 패스 5 — 4단 타이포 · 2단 굵기 */
+  --t1:24px; --t2:18px; --t3:15px; --t4:13px;
+  --w1:400;  --w2:600;
+
+  /* 패스 7 — 반경 3단 (실선 원장) */
+  --r-xs:2px; --r-sm:4px; --r:4px; --r-lg:6px;
+
+  /* 그림자는 장식이므로 쓰지 않는다(오버레이만 예외). */
+  --shadow-s:none; --shadow-m:none; --shadow-l:none;
+
+  /* 패스 2 — 과목 식별색은 '데이터'다. 색 구분은 남기고 그라데이션만 없앤다.
+     흰 글자를 얹어도 WCAG AA(4.5:1)를 넘도록 어둡게 고른 값. */
+  --g-kor:#A85A2A; --g-phy:#3E5FA8; --g-pol:#6E4FA0; --g-eng:#2C7A85;
+  --g-bio:#39733F; --g-calc:#A0454E; --g-law:#8A6A2A;
+  --g-iris:#7C6AF6;
+}
+
+/* ───────── 기본 스킨: 딥 차콜 원장 (패스 2) ───────── */
+html[data-skin="hix"],
+html[data-skin="hix"][data-theme],
+html[data-skin="hix"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0B0C10; --paper2:#0D0E13;
+  --surface:#111318; --surface2:#15171D;
+  --ink:#ECEEF2; --ink2:#BFC4CE; --ink3:#8D94A1; --ink4:#7B8391;
+  --line:rgba(236,238,242,.11); --line2:rgba(236,238,242,.22);
+  /* 강조색은 딱 한 색 #7C6AF6 — 활성 탭·주요 CTA·포커스에만 쓴다.
+     나머지 '강조' 자리는 잉크색으로 돌려 흑백 원장으로 만든다. */
+  --accent:#7C6AF6;
+  --acc:#ECEEF2; --acc-ink:#0B0C10;
+  --acc-soft:rgba(236,238,242,.07); --acc-t:#ECEEF2;
+  --ring:rgba(124,106,246,.55);
+  --ok:#6FBF97; --warn:#C9A227; --bad:#D9736F;
+  --mesh:none;
+}
+html[data-skin="hix"] body{
+  background-color:#0B0C10;
+  background-image:none!important;
+}
+/* 유리·글로우 제거: 헤더·카드·시트 모두 불투명 실선 */
+html[data-skin="hix"] .hdr{
+  background:#0B0C10; border-bottom:1px solid var(--line);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+html[data-skin="hix"] .fcard,
+html[data-skin="hix"] .subj-card,
+html[data-skin="hix"] .tool,
+html[data-skin="hix"] .mock-card,
+html[data-skin="hix"] .cm-tile,
+html[data-skin="hix"] .cm-fc,
+html[data-skin="hix"] .fh-card,
+html[data-skin="hix"] .d3day,
+html[data-skin="hix"] .d3-count,
+html[data-skin="hix"] .pl-card,
+html[data-skin="hix"] .side-card,
+html[data-skin="hix"] .cm-toolbar{
+  background:var(--surface);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  box-shadow:none;
+}
+html[data-skin="hix"] .brand-mark{box-shadow:none}
+html[data-skin="hix"] .btn-pri{box-shadow:none}
+html[data-skin="hix"] .skinmenu{
+  background:#101218; border:1px solid var(--line2); box-shadow:0 16px 40px -28px rgba(0,0,0,.9);
+}
+html[data-skin="hix"] ::selection{background:rgba(124,106,246,.28)}
+
+/* ───────── 공통: 표면·테두리·반경 (패스 6·7) ───────── */
+.card,
+.fcard,.subj-card,.tool,.mock-card,.side-card,.d3day,.d3-count,.pl-card,
+.chapter,.overview,.sheet-in,.cm-toolbar,.fh-card,.cm-tile{
+  box-shadow:none;
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  background:var(--surface);
+}
+/* 카드 안의 카드는 테두리 대신 헤어라인 한 줄로 — 중첩 제거 */
+.card .card,
+.fcard .card,
+.overview .side-card,
+.sheet .card{
+  border:0; border-top:1px solid var(--line);
+  background:transparent; border-radius:0;
+}
+/* 응시범위: 날짜 → 교시 → 과목 3단 중첩을 원장형 행으로 편다 */
+.scope-day{border:1px solid var(--line);background:transparent}
+.scope-slot{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}
+.scope-subject{border:0;border-left:1px solid var(--line);border-radius:0;background:transparent;padding-left:var(--s3)}
+.scope-subject.is-ref{background:transparent;border-style:solid}
+.scope-slot-label{color:var(--ink2)}
+.sheet-in{background:var(--paper)}
+.sheet-ft,.sheet-hd{background:var(--paper)}
+
+/* 헤더 — 얇은 선 하나 (유리·블러 없음) */
+.hdr{
+  background:var(--paper);
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+  border-bottom:1px solid var(--line);
+}
+.hdr-in{height:60px;gap:var(--s4);flex-wrap:nowrap}
+/* 헤더·D-3 바는 본문(1120px)보다 조금 넓게 써서 메뉴 20개가 한 줄에 들어가게 한다. */
+.hdr .wrap,.d3bar .wrap{max-width:1360px}
+.hdr-in>.brand{flex:0 0 auto;min-width:0;max-width:none}
+.brand-txt{min-width:0;overflow:hidden}
+.brand-name,.brand-kicker{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.brand-kicker{font-size:var(--t4)}
+/* 메뉴는 한 줄 고정, 넘치면 그 줄만 가로 스크롤 (헤더 높이를 밀지 않게) */
+.nav{
+  background:transparent;border:0;padding:0;gap:0;
+  flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;
+  justify-content:flex-start;
+}
+.nav::-webkit-scrollbar{display:none}
+.nav a{border-radius:0;padding:var(--s2) 6px;color:var(--ink3);font-size:var(--t4)}
+/* 활성 탭은 잉크 + 강조 밑줄 하나뿐 (패스 2) */
+.nav a.on{
+  background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent);
+}
+html[data-skin="hix"] .nav a.on{box-shadow:inset 0 -2px 0 var(--accent)}
+.tabbar a.on{background:transparent;color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.tab.on{border-bottom-color:var(--accent)}
+.hdr-act{flex:none;margin-left:var(--s3)}
+.d3bar-in>a{white-space:nowrap;flex:none}
+.d3bar-in{gap:var(--s3)}
+@media(max-width:1340px){ .brand-kicker{display:none} }
+@media(max-width:1180px){ .brand-kicker{display:none} }
+@media(max-width:980px){ .brand-txt{display:none} }
+
+/* 버튼 — 주 CTA 한 곳만 강조색 (패스 2) */
+.btn{
+  border:1px solid var(--line2);border-radius:var(--r);
+  background:transparent;color:var(--ink);font-weight:var(--w2);
+  min-height:40px;padding:var(--s2) var(--s4);
+}
+.btn:hover{transform:none;background:var(--surface2);border-color:var(--line2);box-shadow:none}
+.btn-pri{
+  background:var(--accent);border-color:var(--accent);color:#0B0C10;
+}
+.btn-pri:hover{background:var(--accent);filter:none;box-shadow:none;transform:none}
+.btn-ghost{border-color:transparent}
+.chip,.badge{border-radius:var(--r-xs)}
+
+/* 브랜드 마크 — 장식 그라데이션 대신 잉크 사각형 */
+.brand-mark{
+  width:28px;height:28px;border-radius:var(--r-xs);
+  background:var(--ink);color:var(--paper);
+  box-shadow:none;
+}
+.brand-mark::after{display:none}
+.brand-mark .ic{width:16px;height:16px}
+
+/* ───────── 패스 5: 타이포 정리 ───────── */
+body{font-size:var(--t3);line-height:1.66;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.brand-name{font-weight:var(--w2);letter-spacing:-.01em}
+.eyebrow,.brand-kicker,.chapter-unit{letter-spacing:.12em;font-weight:var(--w2)}
+.sheet-title h2{font-size:var(--t2)}
+.course-title{font-size:var(--t1);letter-spacing:-.02em}
+.dday b,.fday .db .dd{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+/* 읽기 폭 — 한 줄이 너무 길지 않게 (에디토리얼 본문 68자) */
+.read p,.read li,.read blockquote{max-width:70ch}
+/* 수치·코드는 고정폭 */
+.cg-n,.kbd,.mock-clock,.jk-kbd,.d3bar .dd,.dtag,.lf-time,.scope-slot-head h3 span{
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+/* ───────── 패스 6: 정보 위계 (원장형 그리드) ───────── */
+.sec{padding:var(--s6) 0}
+.sec-hd{margin-bottom:var(--s4)}
+.grid{gap:var(--s3)}
+/* 목록은 카드가 아니라 행 + 헤어라인 */
+.lecture{padding:var(--s3) var(--s4)}
+.lecture .play{
+  width:28px;height:28px;border-radius:50%;
+  background:transparent;border:1px solid var(--line2);color:var(--ink3);
+}
+.lecture.flat .play{background:transparent;border-color:var(--line2);color:var(--ink3)}
+.lecture:hover .play,.lecture.flat:hover .play{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subj-card{padding:var(--s4);min-height:150px;gap:var(--s3)}
+.subj-card .bar{width:2px}
+.subj-card:hover{transform:none;box-shadow:none;border-color:var(--line2)}
+.dot-g{
+  width:28px;height:28px;border-radius:var(--r-xs);
+  color:#fff;box-shadow:none;font-weight:var(--w2);
+}
+.mini .track,.meter{background:var(--surface2);border:1px solid var(--line);border-radius:0}
+.meter>i{background:var(--ink3);border-radius:0}
+
+/* 표 — 헤어라인 행, 숫자 정렬 (패스 8) */
+table{border-collapse:collapse}
+th,td{border-bottom:1px solid var(--line)}
+th{font-weight:var(--w2);color:var(--ink3)}
+
+@media(max-width:860px){
+  /* 좁은 화면에서 시간·원문 표기가 줄 밖으로 넘치지 않게 줄을 접는다 */
+  .tt-row .scope-time{white-space:normal;margin-left:0;flex:1 1 100%;text-align:left;line-height:1.5}
+  .tt-sub a{padding:6px 8px;min-height:44px}
+  .jk-search-btn{height:44px!important;min-width:44px!important}
+  .brand{min-width:44px;min-height:44px}
+  .skindd>summary{min-height:44px}
+}
+
+/* 표지 이미지 — 일정한 16:9 여백 (패스 8). covers.css 뒤에서 정렬만 손본다. */
+.cov,.cover,.lec-cov,.cov-img,.card-cov,img[class*="cov"]{
+  border-radius:var(--r-xs);border:1px solid var(--line);
+  background:var(--surface2);
+}
+.cov-wrap,.covbox,.lec-cover{
+  border-radius:var(--r-xs) var(--r-xs) 0 0;
+  border-bottom:1px solid var(--line);
+}
+/* 표지는 카드 안에서 4px 배수 여백을 지킨다 */
+.cov,.cover,img[class*="cov"]{display:block}
+/* 회차 표지(v78 레이어) — 반경·그림자·호버 확대를 원장 규칙으로 맞춘다 */
+.lecture .cv-th{width:88px;border-radius:var(--r-xs)}
+.lecture .cv-th .cv-no{backdrop-filter:none;-webkit-backdrop-filter:none;border-top-right-radius:var(--r-xs);font-weight:var(--w2)}
+.lecture .cv-play{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(11,12,16,.72)}
+.lecture.card{border-radius:var(--r);box-shadow:none}
+.lecture.card:hover{box-shadow:none}
+.lecture.card .cv-top{border-bottom:1px solid var(--line)}
+.fcard .cv-banner{height:192px;border-radius:var(--r-xs)}
+.post .cv-min{border-radius:var(--r-xs)}
+/* 표지 확대·이동은 장식이라 남기지 않는다 (패스 9) */
+.lecture.card:hover .cv-top img,
+.fcard:hover .cv-banner img,
+.post:hover .cv-min img{transform:none}
+
+/* ───────── 패스 3·4: 남은 장식 기호·문구 ───────── */
+.eyebrow::before{width:12px;background:var(--ink4);opacity:.7}
+
+/* ───────── 패스 9: 모션 — 기능 전환만 ───────── */
+.subj-card:hover,.fcard:hover,.btn:hover,.post:hover,.tool:hover,
+.cm-tile:hover,.d3day:hover,.pl-card:hover,.fh-card:hover{
+  transform:none;
+}
+.post:hover{transform:none}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+/* ───────── 접근성: 포커스·터치 44px 유지 ───────── */
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-xs)}
+@media(max-width:860px){
+  .nav a,.tabbar a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .icon-btn{width:44px;height:44px}
+  .skinmenu button{min-height:44px}
+  .btn{min-height:44px}
+}
+@media(min-width:861px){
+  .nav a{min-height:40px;display:inline-flex;align-items:center}
+}
+/* 라이트 스킨에서도 헤더는 종이색 그대로 (블러 제거 후 비침 방지) */
+html[data-skin="studio"] .hdr,
+html[data-skin="sepia"] .hdr,
+html[data-skin="crisp"] .hdr,
+html[data-skin="midnight"] .hdr{background:var(--paper)}
