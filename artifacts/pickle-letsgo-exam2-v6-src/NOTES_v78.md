@@ -14,6 +14,7 @@
 | 단일본 크기 | **10,111,949 bytes (9.64MB)** · md5 `bdaa28addf3a` · sha256 `a6f2f3355d86` (v82 에디토리얼 베이스) |
 | 분할본 | index 731,358(`67e37635d092`) · d1 1,243,155 · d2 1,287,940 · d3 1,293,124 · d4 2,974,494 · d5 327,375 · covers.js · covers/ 105장 — 전부 4MB 미만 |
 | 로컬 검증 | `tools_verify_covers_1205.py` — 1440×900·390×844, 20개 라우트 + 7과목 + **105회차 히어로 전수** + 8종 테마(2026 에디토리얼 포함): 콘솔 오류 0 · 페이지 예외 0 · 가로 넘침 0 · 깨진 이미지 0 · **105/105** (단일본 `verify-covers-1205.json`, 분할본 `verify-covers-1205-split.json`) |
+| 라이브 검증 | `https://junyoung3723.github.io/jarvis-field-notes/exam2/` — 같은 스크립트로 1440×900·390×844: 콘솔 0·예외 0·넘침 0·깨진 이미지 0, **105/105** (`verify-covers-1205-live.json`) |
 | 스크린샷 | `downloads/v78-desktop-courses.png` · `downloads/v78-mobile-courses.png` · `downloads/v78-desktop-lecture.png` (+ 홈·아카이브·테마 7종) |
 
 ## 구현 메모
@@ -24,11 +25,12 @@
 - 강의 행 썸네일은 88px(≤900px 78px, ≤430px 64px). 상태 배지는 `nowrap`으로 줄바꿈을 막아 행 높이가 들쭉날쭉하지 않게 했다.
 - 히어로는 테마와 무관하게 어두운 그라데이션 위 흰 글자라 라이트 테마에서도 대비가 유지된다(검증에서 7종 모두 `rgb(255,255,255)` 확인).
 - FOLIO 테마의 강의 행은 `display:grid(38px·1fr·auto)`라 표지 칸을 넣으면 4번째 열이 줄바꿈된다. `tools_verify_covers_1205.py`의 테마 검증에서 잡지 못해 스크린샷으로 발견했고, FOLIO만 `74px·1fr·auto`(모바일 58px)로 다시 잡았다 — 다음에 행 구조를 바꿀 때 이 grid를 같이 봐야 한다.
-- 미니앱은 이 단일본(9.45MB)을 그대로 올린다. 페이지가 네트워크에서 차단되므로 `data:` 임베딩이어야 표지가 뜬다.
+- 미니앱은 이 단일본(9.64MB)을 그대로 올린다. 페이지가 네트워크에서 차단되므로 `data:` 임베딩이어야 표지가 뜬다.
 
-## 배포
+## 배포 (2026-12-05 완료)
 
-- `junyoung3723/12-1-ai-` PR → `main` 머지(아래 커밋 참고).
-- `junyoung3723/jarvis-field-notes` `exam2/` = 이 분할본(index + covers/) → GitHub Pages `https://junyoung3723.github.io/jarvis-field-notes/exam2/`.
-- 피클 미니앱 `c1c3c600-d1df-469b-8259-0d445997228d` 갱신(제목 v78).
+- `junyoung3723/12-1-ai-` **PR #104** → `main` 머지 **`e1c093e`** (브랜치 커밋 `a3ca6c2`). 이슈 #25 코멘트.
+- `junyoung3723/jarvis-field-notes` `exam2/` 커밋 **`60dc704`** → `https://junyoung3723.github.io/jarvis-field-notes/exam2/` (index 731,358 B · covers.js · covers/<id>.jpg 105장 **HTTP 200**).
+- 피클 미니앱 `c1c3c600-d1df-469b-8259-0d445997228d` → **`2차고사 스튜디오 v78 · 태인고 2-2 · 10/19~12/05`** (9.64MB 단일본, 저장 바이트 검증).
+- 앱 내부 `SITE.home`·`#/links`는 아직 `exam2-1019-1201.deed.page`를 가리킨다 — 그 주소는 이번 표지가 반영되지 않았다(v81/v88).
 - `deed.page`(`https://exam2-1019-1201.deed.page/`)는 정준영 님 측(pickle-letsgo) 환경에서만 업로드할 수 있어 이번에도 직접 올리지 못했다. `main` 머지분으로 재배포하면 v78이 된다.
