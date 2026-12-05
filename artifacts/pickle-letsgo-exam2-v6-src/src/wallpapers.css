@@ -7,10 +7,10 @@
      카드·시트의 표면색은 건드리지 않는다. 밝은 테마는 별도 알파로 더 옅게.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-#wp{position:fixed;inset:0;z-index:0;display:none;pointer-events:none;overflow:hidden;background-color:var(--paper)}
+#wp{position:fixed;inset:0;z-index:-1;display:none;pointer-events:none;overflow:hidden;background-color:var(--paper)}
 html[data-wp] #wp{display:block}
-/* #app 전체를 배경 위로 올린다 — 헤더·탭바·카드가 배경에 가리지 않게. */
-#app{position:relative;z-index:1}
+/* #app 은 건드리지 않는다 — deed 배지·호스트 오버레이가 배경 레이어에 가리지 않게
+   배경만 음수 z-index(-1)로 내린다(html 에 배경이 없어 body 배경은 캔버스로 전파된다). */
 #wp canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* 위·아래 가장자리 페이드 — 헤더 글자와 푸터 글자의 대비를 지킨다. */
 #wp .wp-veil{position:absolute;inset:0;pointer-events:none;opacity:.72;
