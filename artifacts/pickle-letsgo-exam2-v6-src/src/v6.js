@@ -1146,15 +1146,26 @@
   }
 
   /* ================= 8단 인포그래픽 (105회차 × 8장 = 840장) =================
-     1~4장은 기존 4단 카드 문구 그대로 + SVG, 5~8장(비교·키워드·풀이·점검)은 새로 썼다.
-     카드마다 회차 고유 SVG 도식을 함께 보여 준다. */
+     1~4장은 기존 4단 카드 문구 그대로, 5~8장(비교·키워드·풀이·점검)은 새로 썼다.
+     v94 — 카드마다 3D 구체화 그림 2장(fig1·fig2)과 한국어 캡션 한 줄을 함께 보여 준다.
+     그림 경로: 정적 호스팅(deed.page·GitHub Pages)은 상대경로 info8_img/…,
+     단일 HTML·미니앱은 window.INFO8_IMG_BASE(호스팅 주소)를 앞에 붙인다. */
+  const IF8_IMG_BASE = () => (typeof window !== 'undefined' && window.INFO8_IMG_BASE) || '';
+  const IF8_WEB = () => (typeof window !== 'undefined' && window.INFO8_WEB) || '';
   function if8Cap(c) {
     const t = IF8_T.find(x => x[0] === c.type) || IF8_T[0];
     return `<div class="if8-cap"><span class="if8-no" style="background:${t[3]}">${pad(c.card_no)}</span>
       <span class="if8-k">${t[1]}</span><b>${esc(c.title)}</b><span class="if8-cn">${c.card_no} / 8</span></div>`;
   }
-  function if8Svg(c) {
-    return `<span class="if8-svghint">도식이 잘렸으면 옆으로 밀어 보세요</span><div class="if8-svgwrap">${c.svg || ''}</div>`;
+  function if8Fig(c, n) {
+    const p = c['fig' + n];
+    if (!p) return '';
+    return `<figure class="if8-fig"><div class="if8-figim"><img src="${esc(IF8_IMG_BASE() + p)}" alt="3D 그림 ${n} — ${esc(c.title)}" width="480" height="360" loading="lazy" decoding="async"><span class="if8-figalt" aria-hidden="true">3D 그림을 불러오지 못했습니다 — 크롬 웹에서 보기</span></div><figcaption><b>그림 ${n}</b>${esc(c['fig' + n + '_caption'] || '')}</figcaption></figure>`;
+  }
+  function if8Visual(c) {
+    const figs = if8Fig(c, 1) + if8Fig(c, 2);
+    if (!figs) return '';
+    return `<div class="if8-figs">${figs}</div>`;
   }
   function if8Tag(c) {
     if (c.type === 'compare') return `${c.a} vs ${c.b}`;
@@ -1167,25 +1178,25 @@
   }
   function if8BodyOf(c) {
     if (c.type === 'concept') {
-      return `${if8Svg(c)}
+      return `${if8Visual(c)}
         <div class="if8-sym"><span class="if8-sym-t">심볼</span><p>${esc(c.symbol || '')}</p></div>
         <p class="if8-txt">${esc(c.content)}</p>`;
     }
     if (c.type === 'process') {
-      return `${if8Svg(c)}<ol class="if8-steps">${(c.steps || []).map((s, i) => `<li><span>${i + 1}</span><p>${esc(String(s).replace(/^Step\s*\d+:\s*/, ''))}</p></li>`).join('')}</ol>`;
+      return `${if8Visual(c)}<ol class="if8-steps">${(c.steps || []).map((s, i) => `<li><span>${i + 1}</span><p>${esc(String(s).replace(/^Step\s*\d+:\s*/, ''))}</p></li>`).join('')}</ol>`;
     }
     if (c.type === 'matrix') {
-      return `${if8Svg(c)}<div class="if8-mx">${IF4_Q.map(([q, lab]) => `<div class="if8-q if8-${q.toLowerCase()}"><b>${q}</b><i>${lab}</i><p>${esc((c.quadrants || {})[q] || '')}</p></div>`).join('')}</div>`;
+      return `${if8Visual(c)}<div class="if8-mx">${IF4_Q.map(([q, lab]) => `<div class="if8-q if8-${q.toLowerCase()}"><b>${q}</b><i>${lab}</i><p>${esc((c.quadrants || {})[q] || '')}</p></div>`).join('')}</div>`;
     }
     if (c.type === 'trap_check') {
-      return `${if8Svg(c)}<ul class="if8-tr">${(c.traps || []).map(t => {
+      return `${if8Visual(c)}<ul class="if8-tr">${(c.traps || []).map(t => {
         const trap = t.indexOf('⚠') === 0, tip = t.indexOf('💡') === 0;
         const body = t.replace(/^[⚠️💡]\s*/, '').replace(/^(오답 함정|판별 꿀팁)\s*:\s*/, '');
         return `<li class="${trap ? 'is-trap' : tip ? 'is-tip' : ''}"><span>${trap ? ic('alert') : tip ? ic('bulb') : ''}</span><p>${esc(body)}</p></li>`;
       }).join('')}</ul>`;
     }
     if (c.type === 'compare') {
-      return `${if8Svg(c)}<div class="if8-tbwrap"><table class="if8-tb">
+      return `${if8Visual(c)}<div class="if8-tbwrap"><table class="if8-tb">
         <thead><tr><th>기준</th><th>${esc(c.a)}</th><th>${esc(c.b)}</th></tr></thead>
         <tbody>${(c.rows || []).map(r => `<tr><th>${esc(r.k)}</th><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`).join('')}</tbody>
       </table></div>
@@ -1194,14 +1205,14 @@
       <p class="if8-txt">${esc(c.content || '')}</p>`;
     }
     if (c.type === 'keywords') {
-      return `${if8Svg(c)}<div class="if8-kws">${(c.keywords || []).map((k, i) => `<div class="if8-kw"><b>${esc(k.k)}${k.src === 'subj' ? '<span class="if8-kwtag">단원</span>' : ''}</b><span>${esc(k.d)}</span></div>`).join('')}</div>
+      return `${if8Visual(c)}<div class="if8-kws">${(c.keywords || []).map((k, i) => `<div class="if8-kw"><b>${esc(k.k)}${k.src === 'subj' ? '<span class="if8-kwtag">단원</span>' : ''}</b><span>${esc(k.d)}</span></div>`).join('')}</div>
         <p class="if8-chain">${esc(c.chain || '')}</p>`;
     }
     if (c.type === 'solve_flow') {
-      return `${if8Svg(c)}<ol class="if8-flow">${(c.steps || []).map(s => `<li><i>${esc(s.k)}</i><span>${esc(s.t)}</span></li>`).join('')}</ol>
+      return `${if8Visual(c)}<ol class="if8-flow">${(c.steps || []).map(s => `<li><i>${esc(s.k)}</i><span>${esc(s.t)}</span></li>`).join('')}</ol>
         <p class="if8-dec"><b>${esc((c.decision || {}).q || '')}</b> — ${esc((c.decision || {}).yes || '')} / ${esc((c.decision || {}).no || '')}</p>`;
     }
-    return `${if8Svg(c)}<ul class="if8-chk">${(c.items || []).map(it => `<li><span class="if8-box" aria-hidden="true"></span><p>${esc(it.t)}</p><i>${esc(it.src || '')}</i></li>`).join('')}</ul>
+    return `${if8Visual(c)}<ul class="if8-chk">${(c.items || []).map(it => `<li><span class="if8-box" aria-hidden="true"></span><p>${esc(it.t)}</p><i>${esc(it.src || '')}</i></li>`).join('')}</ul>
       <p class="if8-txt">${esc(c.content || '')}</p><p class="if8-note">${esc(c.note || '')}</p>`;
   }
   function info8Body(l) {
@@ -1241,8 +1252,9 @@
     <main class="wrap">
       <section class="course-head"><span class="eyebrow">8단 인포그래픽</span>
         <h1 class="course-title">회차마다 <em>8장</em> — ${nf(IF8_CARDS)}장</h1>
-        <p class="lead muted" style="margin-top:8px">개념 정의·3단 메커니즘·출제 4분면·함정에 이어 <b>비교·키워드 네트워크·1분 풀이 순서도·30초 자가점검</b>까지. 회차마다 다른 SVG 도식 ${nf(IF8_CARDS)}개와 전사본에서 뽑은 문장으로 썼습니다.</p>
-        <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>SVG <b>${nf(IF8_CARDS)}</b>개</span></div>
+        <p class="lead muted" style="margin-top:8px">개념 정의·3단 메커니즘·출제 4분면·함정에 이어 <b>비교·키워드 네트워크·1분 풀이 순서도·30초 자가점검</b>까지. 카드마다 <b>3D 구체화 그림 2장</b>과 그림을 읽는 한국어 설명 한 줄을 붙였습니다.</p>
+        <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장</span></div>
+        ${IF8_WEB() ? `<p class="if8-webnote">이 화면(피클 앱)에서는 3D 그림이 보이지 않을 수 있습니다. <a href="${esc(IF8_WEB())}">크롬 웹에서 1,680장 크게 보기</a></p>` : ''}
       </section>
       ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       <section class="sec if8-filters">
@@ -1258,7 +1270,7 @@
         <p class="small muted" id="if8Count">${nLec}회차 · ${nf(nLec * 8)}장 표시 중</p>
       </section>
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec if8-sec" data-sec="${esc(s)}">
-        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 8}장 · SVG ${bySubj[s].length * 8}개</p></div></div>
+        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 8}장 · 3D 그림 ${bySubj[s].length * 16}장</p></div></div>
         <div class="grid g-3">${bySubj[s].map(l => {
           const L = dLabel(l.date);
           return `<a class="tool if8-tile" href="#/lecture/${encodeURIComponent(l.id)}/info8" data-sub="${esc(s)}" data-title="${esc(l.title)}" style="text-decoration:none">
@@ -2027,6 +2039,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v94 · 2026-12-06 (8단 인포그래픽 3D 그림 1,680장)</h4><div class="focus-list">
+          <div class="fi"><b>카드마다 3D 그림 2장</b> — ${nf(IF8_CARDS)}장 카드 전부에 480×360 3D 구체화 그림을 2장씩, 모두 <b>${nf(IF8_CARDS * 2)}장</b>. 그림 바로 아래에 그림을 읽는 한국어 설명 한 줄(35~70자)을 붙였습니다.</div>
+          <div class="fi"><b>SVG 도식 → 3D 그림</b> — v90의 선 도식 ${nf(IF8_CARDS)}개를 걷어내고 같은 자리에 그림을 놓았습니다. 8단 데이터는 3.3MB에서 0.9MB로 가벼워지고, 그림은 정적 파일(<code>info8_img/</code>)로 따로 내려받습니다.</div>
+          <div class="fi"><b>보는 곳</b> — 회차 플레이어의 <b>인포 8단</b> 탭이나 인덱스 <a href="#/info8">#/info8</a>. 크롬 웹·deed.page는 그림을 상대경로로, 단일 HTML·미니앱은 호스팅 주소(<code>INFO8_IMG_BASE</code>)로 불러옵니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v90 · 2026-12-06 (8단 인포그래픽 840장 + SVG 840개)</h4><div class="focus-list">
           <div class="fi"><b>8단 인포그래픽 ${nf(IF8_CARDS)}장</b> — 105회차마다 ① 개념·심볼 ② 3단 메커니즘 ③ 출제 4분면 ④ 함정에 ⑤ 비교·대비 ⑥ 키워드 네트워크 ⑦ 1분 풀이 순서도 ⑧ 30초 자가점검을 더했습니다. 1~4장은 기존 4단 카드 문구를 그대로 두고, 5~8장은 그 회차 전사본·AI 해설·선생님 코멘트에서 뽑은 문장으로 새로 썼습니다.</div>
           <div class="fi"><b>카드마다 다른 SVG 도식</b> — 개념 방사형, 3단 화살표, 2×2 매트릭스, 오답↔정답 대비, A/B 비교표, 키워드 노드망, 판단 순서도, 점검 게이지까지 8종. 회차·카드마다 배치와 라벨이 달라 <b>${nf(IF8_CARDS)}개</b> 모두 다릅니다.</div>
@@ -3034,6 +3051,14 @@
   // 배경(백드롭) 탭으로 닫기: 백드롭에서 '시작된' 탭만 닫는다(버튼을 누르려다 스친 탭으로 닫히지 않게)
   document.addEventListener('pointerdown', (e) => {
     state.downSheet = !!(e.target && e.target.classList && e.target.classList.contains('sheet'));
+  }, true);
+
+  // v94 — 3D 그림이 로드되지 않으면(오프라인·경로 없음) 그림 자리에 안내를 띄운다.
+  document.addEventListener('error', (e) => {
+    const t = e.target;
+    if (!t || t.tagName !== 'IMG') return;
+    const fig = t.closest && t.closest('.if8-fig');
+    if (fig) fig.classList.add('is-miss');
   }, true);
 
   function findQuiz(id) {

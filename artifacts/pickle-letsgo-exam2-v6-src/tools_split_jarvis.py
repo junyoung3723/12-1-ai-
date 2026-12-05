@@ -49,6 +49,13 @@ def main():
         data = data[:mc.start()] + data[mc.end():]
         assert len(cover_ids) == 105, '표지 이미지 105장 확인(현재 %d)' % len(cover_ids)
 
+    # v94 — 8단 3D 그림 1,680장(info8_img/)을 정적 폴더로 두고, 호스팅 주소 대신 상대경로를 쓰게 한다.
+    mi = re.search(r'window\.INFO8_IMG_BASE="[^"]*";', data)
+    if mi:
+        data = data[:mi.start()] + 'window.INFO8_IMG_BASE="";' + data[mi.end():]
+    else:
+        print('WARN: INFO8_IMG_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+
     parts, cur, pos = [], '', 0
     for m in re.finditer(r'(?m)^const [A-Z0-9_]+=', data):
         start = m.start()
@@ -84,6 +91,14 @@ def main():
             '/* v78 표지 이미지 105장 — 분할본은 정적 파일 상대경로 */\n'
             + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
         print('covers', n, '장 →', cov_dst)
+    # v94 — 8단 3D 그림 1,680장 복사
+    img_src = os.path.join(ROOT, 'data', 'info8_img')
+    img_dst = os.path.join(OUT, 'info8_img')
+    shutil.rmtree(img_dst, ignore_errors=True)
+    shutil.copytree(img_src, img_dst)
+    n_img = len([f for f in os.listdir(img_dst) if f.lower().endswith('.jpg')])
+    assert n_img == 1680, 'info8_img 1,680장 복사 확인(현재 %d장)' % n_img
+    print('info8_img', n_img, '장 →', img_dst)
 
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
