@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "title": "생명과학 핵심 인포그래픽",
+    "source": "artifacts/manus-q-biology-final-infographics-2026-12-05.json",
+    "note": "검증된 익명 교육 요약만 사용. 실제 출제 빈도나 출제 보장을 뜻하지 않음."
+  },
+  "panels": [
+    {
+      "id": "defense-layers",
+      "eyebrow": "IMMUNITY / 01",
+      "title": "감염을 막는 3중 방어선",
+      "summary": "병원체가 침입해도 장벽, 선천 면역, 특이적 면역이 순서대로 방어합니다.",
+      "kind": "flow",
+      "scope_label": "범위 복습",
+      "scope_note": "2026-12-09 생명과학 120–199쪽 복습 요약. 출제 여부·빈도 보장은 아닙니다.",
+      "source_refs": [
+        {"app_id": "sapp_h20261103bio", "card_no": 1},
+        {"app_id": "sapp_h20261103bio", "card_no": 3}
+      ],
+      "nodes": [
+        "병원체 노출",
+        "1차 장벽\n피부 · 점막 · 위산",
+        "2차 선천 면역\n염증 · 식세포 · 인터페론",
+        "3차 특이적 면역\n항체 · T세포",
+        "면역 기억"
+      ]
+    },
+    {
+      "id": "meiosis",
+      "eyebrow": "CELL DIVISION / 02",
+      "title": "체세포 분열과 감수 분열 비교",
+      "summary": "분열 횟수와 결과를 나란히 놓으면 염색체 수와 유전적 다양성의 차이가 보입니다.",
+      "kind": "compare",
+      "scope_label": "범위 복습",
+      "scope_note": "체세포·감수 분열의 결과 비교에 한정했습니다.",
+      "source_refs": [
+        {"app_id": "sapp_t1117p56", "card_no": 1},
+        {"app_id": "sapp_t1117p56", "card_no": 2}
+      ],
+      "columns": [
+        {"label": "체세포 분열", "tone": "calm", "items": ["1회 분열", "딸세포 2개", "염색체 수 유지", "유전적으로 동일"]},
+        {"label": "감수 분열", "tone": "bright", "items": ["2회 연속 분열", "딸세포 4개", "염색체 수 절반", "교차·독립 분리로 다양"]}
+      ]
+    },
+    {
+      "id": "abo",
+      "eyebrow": "GENETICS / 03",
+      "title": "ABO 혈액형 판정 매트릭스",
+      "summary": "항A·항B 혈청의 응집 여부 두 칸을 조합해 혈액형을 판정합니다.",
+      "kind": "matrix",
+      "scope_label": "개념 복습",
+      "scope_note": "항A·항B 응집 판정만 다룹니다. 수혈 안전성 확장 내용은 제외했으며, 세부 범위는 교재와 대조하세요.",
+      "source_refs": [
+        {"app_id": "sapp_tapp1110b", "card_no": 1},
+        {"app_id": "sapp_tapp1110b", "card_no": 2}
+      ],
+      "headers": ["혈액형", "항A 반응", "항B 반응", "적혈구 응집원"],
+      "rows": [
+        ["A형", "응집", "비응집", "A"],
+        ["B형", "비응집", "응집", "B"],
+        ["AB형", "응집", "응집", "A · B"],
+        ["O형", "비응집", "비응집", "없음"]
+      ]
+    },
+    {
+      "id": "genetic-drift",
+      "eyebrow": "EVOLUTION / 04",
+      "title": "유전적 부동: 우연한 표본이 만드는 진화",
+      "summary": "작은 집단에서 우연히 남은 대립유전자 표본이 달라지면, 적응과 무관하게 유전자 빈도가 변할 수 있습니다.",
+      "kind": "flow",
+      "scope_label": "범위 복습",
+      "scope_note": "유전적 부동·병목 효과·창시자 효과를 120–199쪽 복습 요약에 맞춰 정리했습니다.",
+      "source_refs": [
+        {"app_id": "sapp_tapp1112", "card_no": 1},
+        {"app_id": "sapp_tapp1112", "card_no": 2},
+        {"app_id": "sapp_tapp1112", "card_no": 4}
+      ],
+      "nodes": [
+        "원래 집단\n다양한 대립유전자",
+        "작은 표본\n재난 · 새 지역 정착",
+        "우연한 치우침\n표본 비율 변화",
+        "유전적 부동\n적응과 무관한 빈도 변화",
+        "병목 효과\n또는 창시자 효과"
+      ]
+    },
+    {
+      "id": "development",
+      "eyebrow": "DEVELOPMENT / 05",
+      "title": "수정란에서 3배엽까지",
+      "summary": "수정란의 난할 뒤 포배기와 낭배기를 거쳐 3배엽이 형성되고 기관으로 분화합니다.",
+      "kind": "timeline",
+      "scope_label": "범위 복습",
+      "scope_note": "포배기·낭배기·3배엽의 순서에 한정한 120–199쪽 복습 요약입니다.",
+      "source_refs": [
+        {"app_id": "sapp_h20261201p6bio", "card_no": 1},
+        {"app_id": "sapp_h20261201p6bio", "card_no": 2},
+        {"app_id": "sapp_h20261201p6bio", "card_no": 4}
+      ],
+      "steps": [
+        {"label": "수정란", "detail": "난할 → 2·4·8세포기"},
+        {"label": "포배기", "detail": "배아 내부 공간 형성"},
+        {"label": "낭배기", "detail": "외배엽 · 중배엽 · 내배엽"},
+        {"label": "기관 형성", "detail": "배엽이 서로 다른 기관으로 분화"}
+      ]
+    }
+  ]
+}
