@@ -284,9 +284,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     if os.path.exists(wj) and '  /* WALLPAPER_INSERT */' in js:
         js = js.replace('  /* WALLPAPER_INSERT */', open(wj, encoding='utf-8').read())
     payload = (
-        # v94 — 8단 3D 그림 기본 주소. 단일 HTML·미니앱은 이 주소에서 그림을 받고,
-        # 분할 배포본(tools_split_*.py)은 이 값을 빈 문자열로 바꿔 상대경로(info8_img/…)로 받는다.
-        'window.INFO8_IMG_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/";\n'
+        # v94 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
+        # 단일 HTML·미니앱은 이 주소에서 그림을 받고, 분할 배포본(tools_split_*.py)은 이 값을
+        # 빈 문자열로 바꿔 상대경로(info8_img/…)로 받는다.
+        'window.INFO8_IMG_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/";\n'
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
         + rawjs +
