@@ -5,9 +5,9 @@
      이 블록은 v6.js 의 IIFE 안에 그대로 삽입된다(함수 선언은 위쪽에서도 보인다).
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* ---------- 시험 일정 (공식 시간표 12/07~12/09 · 응시 7과목) ---------- */
-  // 응시 7과목: 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ · 법과사회 (2026-12-04 '7로 하자' 지시)
-  // 비응시: 지구과학(옆반 기록·앱 자료 없음) — 시간표에는 공식 표기를 alt 로만 병기한다.
+  /* ---------- 시험 일정 (공식 시간표 12/07~12/09 · 응시 6과목) ---------- */
+  // 응시 6과목: 독서와작문 · 물리학Ⅰ · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ (2026-12-01 본인 확정)
+  // 비응시(옆반 기록·앱 학습자료로만 수록): 지구과학 · 법과사회 — 시간표에는 공식 표기를 alt 로만 병기한다.
   // 교시 기호는 학교 공식 시간표(2026-11-17 공지) 그대로: 1교시 09:10–10:00 · 2교시 10:30–11:20 · 3교시 11:50–12:40
   const EXAM_DAYS = [
     { d: '2026-12-07', wd: '월', lab: '12/07 (월)', note: '1일차', slots: [
@@ -20,11 +20,9 @@
       { p: 1, time: '09:10–10:00', subjs: ['생명과학'], alt: '', label: '생명과학' },
       { p: 2, time: '10:30–11:20', subjs: ['미적분Ⅰ'], alt: '', label: '미적분Ⅰ' }] },
   ];
-  // 응시 7과목(법과사회 포함) — 2026-12-04 사용자 지시('7로 하자')로 6과목 → 7과목 전환.
-  // 시간표 슬롯(EXAM_DAYS)은 학교 공식 원문 표기 그대로 둔다: 12/08 2교시 '정치/법과사회' 선택 슬롯.
-  const EXAM_SUBJECTS = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
-  const NON_EXAM = [];   // 참고(비응시) 과목 없음 — 지구과학은 앱 자료 자체가 없어 표기에만 병기
-  // 집중플랜·치트시트도 7과목 학습자료 기준.
+  const EXAM_SUBJECTS = EXAM_DAYS.reduce((a, x) => a.concat(x.slots.reduce((b, s) => b.concat(s.subjs), [])), []);
+  const NON_EXAM = ['법과사회'];   // 앱에 학습 자료가 있지만 이번 시험 응시 과목은 아님 (지구과학은 앱 자료 자체가 없음)
+  // 집중플랜·치트시트는 앱에 이미 있는 6과목 학습자료를 기준으로 유지한다.
   const APP_STUDY_SUBJECTS = EXAM_SUBJECTS.slice();
   const OFFICIAL_SCOPE_SUBJECTS = Array.from(new Set(
     EXAM_SCOPE.days.flatMap(day => day.slots.flatMap(slot => slot.subjects.map(subject => subject.name)))
@@ -70,16 +68,15 @@
       ],
     },
     {
-      key: 'd1', date: '2026-12-06', tag: '일 · 2·3일차 과목 몰아보기', focus: '정치 · 법과사회 · 영어Ⅱ · 생명과학 · 미적분Ⅰ',
+      key: 'd1', date: '2026-12-06', tag: '일 · 2·3일차 과목 몰아보기', focus: '정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ',
       tasks: [
         { s: '정치 Ⅰ~Ⅲ (NGO 단원 제외)', t: '16강의 · 코멘트 30건', min: 70, go: '#/course/정치' },
-        { s: '법과사회 Ⅱ·Ⅲ + 형사절차·청소년 근로', t: '5강의 · 모의고사 40문항', min: 45, go: '#/course/법과사회' },
         { s: '영어Ⅱ Lesson 3·4 + 10월 모의고사', t: '19강의 · 지문 구조 표시', min: 80, go: '#/course/영어Ⅱ' },
         { s: '생명과학 120~199쪽', t: '13강의 · 그림·표 중심', min: 70, go: '#/course/생명과학' },
         { s: '미적분Ⅰ Ⅱ-03 ~ Ⅲ 적분(87~159쪽)', t: '13강의 · 계산 실수 점검', min: 70, go: '#/course/미적분Ⅰ' },
         { s: '정치·영어Ⅱ·생명과학·미적분Ⅰ 실전 각 20문항', t: '80문항 · 과목별 40분', min: 160, go: '#/mock' },
         { s: '오답 노트 전체 다시 풀기', t: '모의고사 오답만 모아 재시험', min: 40, go: '#/mock' },
-        { s: '치트시트 7과목 10분씩', t: '10분 타이머로 한 과목씩', min: 70, go: '#/cheat' },
+        { s: '치트시트 6과목 10분씩', t: '10분 타이머로 한 과목씩', min: 60, go: '#/cheat' },
         { s: '시험 직전 체크리스트 · 1일차 준비물', t: '준비물·당일 규정 확인', min: 10, tool: 'checklist' },
       ],
     },
@@ -274,7 +271,7 @@
 
       <section class="sec">
         <div class="sec-hd"><div><h2>${esc(planTitle())}</h2>
-          <p>${I.phase === 'before' ? '토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·법과사회·영어·생명·미적분)을 몰아 봅니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.' : '시험 당일에는 그날 과목의 10분 요약만 봅니다.'}</p></div>
+          <p>${I.phase === 'before' ? '토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)을 몰아 봅니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.' : '시험 당일에는 그날 과목의 10분 요약만 봅니다.'}</p></div>
           <span class="chip">${pc.done}/${pc.all} 완료</span></div>
         ${days.length ? `<div class="d3cols">
           ${days.map(d => {
@@ -315,7 +312,7 @@
           </div></div>
         </div>
         <div class="note" style="margin-top:16px">
-          <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 시험 날짜·교시·시간·범위는 학교 공지를 기준으로 정리했습니다. 응시 7과목(법과사회 포함)이고 지구과학만 응시하지 않습니다 — 시간표 원문 표기는 <a href="#/scope">공식 시험범위</a>에 그대로 두었습니다. 입실·준비물은 학교 공지·담임 안내를 우선하세요.
+          <b>앱 제작 샘플 · 학교 공식 발행 아님.</b> 시험 날짜·교시·시간·범위는 학교 공지를 기준으로 정리했습니다. 응시 6과목(물리학·정치)이고 지구과학·법과사회는 응시하지 않습니다 — 시간표 원문 표기는 <a href="#/scope">공식 시험범위</a>에 그대로 두었습니다. 입실·준비물은 학교 공지·담임 안내를 우선하세요.
         </div>
       </section>
     </main>${footer()}`;
@@ -329,10 +326,10 @@
       return `<div class="tt-day">
           <div class="tt-d"><b>${esc(day.lab)}</b><span>${esc(day.note)}</span>${isToday ? '<span class="today">오늘</span>' : ''}</div>
           ${day.slots.map(sl => `<div class="tt-row"><span class="p">${sl.p}교시</span>
-            <span class="tt-sub">${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}<small class="scope-time">${esc(sl.time)}${sl.alt ? ' · 원문 표기 ' + esc(sl.label) : ''}</small></span></div>`).join('')}
+            <span class="tt-sub">${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}" style="--g:${G[sj] || 'var(--acc)'}"><i></i>${esc(sj)}</a>`).join('')}<small class="scope-time">${esc(sl.time)}${sl.alt ? ' · 원문 표기 ' + esc(sl.label) + '(' + esc(sl.alt) + ' 미응시)' : ''}</small></span></div>`).join('')}
         </div>`;
     }).join('')}
-      <div class="small muted">교시·시간은 학교 공식 시간표, 범위는 공식 시험범위 PDF 기준입니다. 응시 7과목(법과사회 포함)이고, 시간표 원문의 ‘물리학/지구과학’·‘정치/법과사회’ 표기는 <a href="#/scope">날짜별 범위와 공식 출처</a>에 그대로 두었습니다.</div>
+      <div class="small muted">교시·시간은 학교 공식 시간표, 범위는 공식 시험범위 PDF 기준입니다. 응시 6과목은 2026-12-01 확정(지구과학·법과사회 미응시)이고, 시간표 원문의 ‘물리학/지구과학’·‘정치/법과사회’ 표기는 <a href="#/scope">날짜별 범위와 공식 출처</a>에 그대로 두었습니다.</div>
     </div>`;
   }
   function toolD3Plan() {
