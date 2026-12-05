@@ -163,6 +163,23 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
+def _biox():
+    """PR #96(manus-q) 생명과학Ⅰ 파이널 13개 앱 인포그래픽 카드 — 회차(lectid)별 4장.
+
+    기존 105회차 4단 인포그래픽(INFO4)은 그대로 두고, 플레이어 '4단 인포그래픽'
+    탭 아래에 '심화 카드'로 덧붙인다(같은 회차 카드를 덮어쓰지 않는다).
+    """
+    p = os.path.join(ROOT, 'data', 'bio_final_cards.json')
+    if not os.path.exists(p):
+        return {'meta': {}, 'cards': {}}
+    d = json.load(open(p, encoding='utf-8'))
+    assert len(d['cards']) == 13, '생명과학Ⅰ 심화 카드: 앱 13개 확인'
+    assert sum(len(v['cards']) for v in d['cards'].values()) == 52, '생명과학Ⅰ 심화 카드: 52장 확인'
+    for k, v in d['cards'].items():
+        assert [c['type'] for c in v['cards']] == ['concept', 'process', 'matrix', 'trap_check'], '심화 카드 유형 순서: ' + k
+    return d
+
+
 def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
@@ -206,6 +223,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     unslop_css = os.path.join(ROOT, 'src', 'unslop2.css')
     if os.path.exists(unslop_css):
         css = css + '\n' + open(unslop_css, encoding='utf-8').read()
+    # WALLPAPER 레이어 — 배경화면 10종(#wp). 테마 위에 낮은 농도로만 깔리도록 항상 마지막.
+    wp_css = os.path.join(ROOT, 'src', 'wallpapers.css')
+    if os.path.exists(wp_css):
+        css = css + '\n' + open(wp_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -235,6 +256,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     edj = os.path.join(ROOT, 'src', 'editorial.js')
     if os.path.exists(edj) and '  /* EDITORIAL_INSERT */' in js:
         js = js.replace('  /* EDITORIAL_INSERT */', open(edj, encoding='utf-8').read())
+    # WALLPAPER 레이어 — 배경화면 10종. 테마·기능 코드는 읽기만 하고 #wp 레이어만 다룬다.
+    wj = os.path.join(ROOT, 'src', 'wallpapers.js')
+    if os.path.exists(wj) and '  /* WALLPAPER_INSERT */' in js:
+        js = js.replace('  /* WALLPAPER_INSERT */', open(wj, encoding='utf-8').read())
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
@@ -254,6 +279,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const EXAM_SCOPE=' + js_json(scope) + ';\n'
         'const INFO4=' + js_json(info4) + ';\n'
         'const STUDYCAL=' + js_json(studycal) + ';\n'
+        'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)

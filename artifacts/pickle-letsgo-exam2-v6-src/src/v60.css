@@ -456,16 +456,20 @@ b, strong, .btn, .badge, .chip, .nav a, .tab, .brand-name, .subj-name, .dnum,
 .mock-body{display:grid;grid-template-columns:168px minmax(0,1fr);gap:16px;align-items:start;margin-top:8px}
 @media(max-width:1000px){.mock-body{grid-template-columns:148px minmax(0,1fr)}}
 @media(max-width:900px){.mock-body{grid-template-columns:1fr}}
-.omr-side{position:sticky;top:76px;border-radius:var(--r-lg);padding:12px;display:flex;flex-direction:column;gap:8px}
-@media(max-width:900px){.omr-side{position:static;order:-1}.omr-grid{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))!important;max-height:150px;overflow:auto}}
+.omr-side{position:sticky;top:76px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:12px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.omr-side{position:static;order:-1}.omr-grid{grid-template-columns:repeat(auto-fill,minmax(44px,1fr))!important;max-height:none;overflow:visible}}
 .omr-side h4{margin:0;color:var(--ink3);font-weight:var(--w2);letter-spacing:.02em}
-.omr-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.omr-b{aspect-ratio:1/1;border:1px solid var(--line2);border-radius:var(--r);background:transparent;color:var(--ink3);display:grid;place-items:center;font-weight:var(--w2);font-variant-numeric:tabular-nums;min-height:34px}
+.omr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:4px;align-items:stretch}
+.omr-b{aspect-ratio:1/1;min-width:44px;min-height:44px;border:1px solid var(--line2);border-radius:var(--r);background:transparent;color:var(--ink3);display:grid;place-items:center;font-weight:var(--w2);font-variant-numeric:tabular-nums}
 .omr-b.on{background:var(--acc-soft);border-color:var(--acc);color:var(--ink)}
 .omr-b.flag{box-shadow:none}
 .omr-b.cur{outline:2px solid var(--acc);outline-offset:1px}
 .omr-b.ok{background:transparent;border-color:var(--ok);color:var(--ink)}
 .omr-b.no{background:transparent;border-color:var(--bad);color:var(--ink)}
+/* PR #66 — 키보드 포커스가 보이게(터치 44px 이상), 상태는 라이브 영역으로도 전달. */
+.omr-side :focus-visible,.mock-q :focus-visible{outline:3px solid var(--acc);outline-offset:3px;box-shadow:0 0 0 2px var(--paper)}
+.mock-q button{min-height:44px}
+.omr-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .omr-legend{display:flex;flex-wrap:wrap;gap:8px;color:var(--ink4);border-top:1px solid var(--line);padding-top:8px}
 .omr-legend i{width:8px;height:8px;border-radius:var(--r-xs);display:inline-block;margin-right:4px;vertical-align:-1px}
 .omr-count{color:var(--ink3);font-variant-numeric:tabular-nums}

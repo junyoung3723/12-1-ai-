@@ -142,6 +142,7 @@
     curve: '<path d="M4 20V4M4 20h16"/><path d="M6 17c4 0 4-11 8-11 3 0 4 5 6 6"/>',
     scale: '<path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="M4 8l-2 4h4zM20 8l-2 4h4z"/>',
     bulb: '<path d="M9.5 18h5M10.2 21h3.6"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/>',
+    wall: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 15.2l4.6-4.6 4 4 2.6-2.6 5.8 5.8"/><circle cx="8.6" cy="9.2" r="1.4"/>',
   };
   const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IPATH[n] || ''}</svg>`;
 
@@ -375,7 +376,9 @@
       </nav>
       <div class="hdr-act">
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
-          <div class="skinmenu" role="group" aria-label="테마 8종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
+          <div class="skinmenu" role="group" aria-label="테마 8종과 배경화면">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}
+            <div class="skinmenu-sep" aria-hidden="true"></div>
+            <button data-act="wp" aria-haspopup="dialog" aria-label="배경화면 10종 고르기"><span class="sw wp-sw"></span><span>배경화면 10종<small>테마와 별도 · 지금: ${document.documentElement.hasAttribute('data-wp') ? '적용 중' : '없음'}</small></span></button></div>
         </details>
         <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
         ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
@@ -387,7 +390,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v82 · 2026-12-05)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v89 · 2026-12-05)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -1064,7 +1067,47 @@
     }).join('')}</ul>
       </article>
       <div class="note">전사본·AI 해설을 재료로 다시 쓴 시험 직전용 4장입니다. 카드 3의 4분면은 <b>기초 확인 → 사례 적용 → 오답 함정 → 서술</b> 순서로 보고, 카드 4는 시험 전날 한 번 더 읽으세요.</div>
-    </div>`;
+    </div>${bioxBody(l)}`;
+  }
+
+  /* ------------- 생명과학Ⅰ 파이널 심화 카드 (PR #96 · manus-q · 13개 앱 × 4장) -------------
+     기존 105회차 4단 인포그래픽은 그대로 두고, 해당 회차에만 아래에 덧붙인다. */
+  const BIOX_CARDS = (typeof BIOX !== 'undefined' && BIOX && BIOX.cards) ? BIOX.cards : {};
+  const BIOX_META = (typeof BIOX !== 'undefined' && BIOX && BIOX.meta) ? BIOX.meta : {};
+  const BIOX_N = Object.keys(BIOX_CARDS).length;
+  function bioxBody(l) {
+    const b = BIOX_CARDS[l.id];
+    if (!b) return '';
+    const cs = b.cards, c1 = cs[0], c2 = cs[1], c3 = cs[2], c4 = cs[3];
+    return `<section class="if4 if4x" style="--g:${G[l.subject]}" aria-label="생명과학Ⅰ 파이널 심화 카드">
+      <div class="if4-hd">
+        <span class="if4-mark">${ic('dna')}</span>
+        <div class="if4-hd-t"><b>생명과학Ⅰ 파이널 심화 카드</b>
+          <span>manus-q PR #96 · ${esc(b.app_title || '')} · 카드 4장</span></div>
+        <span class="if4-count">${BIOX_N}개 앱 × 4장 · 52장</span>
+      </div>
+      <article class="if4-card if4-c1">
+        <div class="if4-cap"><span class="if4-no">01</span><span class="if4-k">CONCEPT</span><b>${esc(c1.title)}</b></div>
+        <p class="if4-txt">${esc(c1.content || '')}</p>
+      </article>
+      <article class="if4-card if4-c2">
+        <div class="if4-cap"><span class="if4-no">02</span><span class="if4-k">MECHANISM</span><b>${esc(c2.title)}</b></div>
+        <ol class="if4-steps">${(c2.steps || []).map((t, i) => `<li><span class="if4-sn">${i + 1}</span><p>${esc(t).replace(/^Step\s*\d+:\s*/i, '')}</p></li>`).join('')}</ol>
+      </article>
+      <article class="if4-card if4-c3">
+        <div class="if4-cap"><span class="if4-no">03</span><span class="if4-k">MATRIX</span><b>${esc(c3.title)}</b></div>
+        <div class="if4-mx">${IF4_Q.map(([q, lab]) => `<div class="if4-q if4-${q.toLowerCase()}"><span class="if4-ql"><b>${q}</b> ${lab}</span><p>${esc((c3.quadrants || {})[q] || '')}</p></div>`).join('')}</div>
+      </article>
+      <article class="if4-card if4-c4">
+        <div class="if4-cap"><span class="if4-no">04</span><span class="if4-k">TRAP CHECK</span><b>${esc(c4.title)}</b></div>
+        <ul class="if4-tr">${(c4.traps || []).map(t => {
+      const trap = t.indexOf('⚠️') === 0, tip = t.indexOf('💡') === 0;
+      const body = t.replace(/^⚠️\s*/, '').replace(/^💡\s*/, '');
+      return `<li class="${trap ? 'is-trap' : tip ? 'is-tip' : ''}"><span class="if4-ti">${trap ? ic('alert') : tip ? ic('bulb') : ''}</span><p>${esc(body)}</p></li>`;
+    }).join('')}</ul>
+      </article>
+      <div class="note">${esc(BIOX_META.note || '')} 공식 범위: ${esc(BIOX_META.scope || '')}</div>
+    </section>`;
   }
 
   function info4IndexView() {
@@ -1075,6 +1118,7 @@
       <section class="course-head"><span class="eyebrow">4단 인포그래픽</span>
         <h1 class="course-title">회차마다 <em>4장</em> — ${nf(IF4_CARDS)}장</h1>
         <p class="lead muted" style="margin-top:8px">개념 정의 및 핵심 심볼 · 3단계 인과 메커니즘 · 시험 출제 4분면 매트릭스 · 함정 방지 체크리스트. 수업 전사본과 선생님 코멘트를 재료로 회차마다 다르게 썼습니다.</p></section>
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info4" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 4단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 4}장</p></div></div>
         <div class="grid g-3">${bySubj[s].map(l => {
@@ -1801,6 +1845,16 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v89 · 2026-12-05 (배경화면 10종 · PR #96 심화 카드 · PR #66 접근성)</h4><div class="focus-list">
+          <div class="fi"><b>배경화면 10종</b> — 테마 8종은 그대로 두고 배경만 바꿉니다. 캔버스 3종(다면체·웨이브·스타필드)은 기기에서 직접 그리고, 선택은 <code>localStorage</code>에 저장됩니다.</div>
+          <div class="fi"><b>생명과학Ⅰ 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
+          <div class="fi"><b>실전 OMR 접근성</b> — PR #66의 키보드 포커스 복구·44×44px·<code>aria-pressed</code>·<code>aria-current</code>·라이브 공지를 반영했습니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>화면 · 배경화면 10종</h4><div class="focus-list">
+          <div class="fi">테마 8종과 별도로 배경만 바꿉니다 — 옵시디언 3D 다면체 · 미드나잇 인디고 메시 · 딥 오션 웨이브 · 에디토리얼 스타필드 · 웜 차콜 텍스처 · 시안 모노 그리드 · 포레스트 앰비언트 · 더스트 로즈 글로우 · 도트 매트릭스 노이즈 · 앰버 호라이즌.</div>
+          <div class="fi">지금 상태: <b>${document.documentElement.hasAttribute('data-wp') ? esc(document.documentElement.getAttribute('data-wp')) : '없음'}</b> · 선택은 이 기기에 저장됩니다.</div>
+          <div class="row" style="margin-top:8px"><button class="btn btn-sm" data-act="wp">${ic('wall')}배경화면 10종 고르기</button></div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>세션별 단일 HTML · 웹 링크</h4><div class="focus-list">
           <div class="fi">회차 하나 = 웹 주소 하나 <b>${ALL_LEC.length}개</b> — <code>${esc(SITE.home)}#/lecture/&lt;회차ID&gt;</code>.</div>
           <div class="fi">주소를 누르면 경고·광고 화면 없이 해당 회차 플레이어가 바로 열립니다. 기본은 <b>AI 해설</b> 탭(해설이 없으면 핵심 요약)입니다.</div>
@@ -2034,12 +2088,12 @@
     return `<div class="qcard mock-q">
       <div class="qtag"><span class="badge">${mock.i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span>
         <span class="small muted">${mock.items.length}문항 중 ${mock.i + 1}번${mock.mode === 'hard' ? ' · 심화' : ''}</span></div>
-      <div class="qq">${esc(q.q)}</div>
+      <div class="qq" id="mockQuestionText" role="heading" aria-level="2" tabindex="-1">${esc(q.q)}</div>
       <div class="hint-bar">
         <button class="btn btn-sm" data-mock-hint>${ic('target')}시각 힌트</button>
-        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
+        <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged ? 'true' : 'false'}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
       </div>
-      <div class="opts">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="opts" role="group" aria-label="답 선택지">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}" aria-pressed="${pick === oi ? 'true' : 'false'}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="mock-nav">
         <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>${ic('arrowL')}이전</button>
         <span class="small muted">답을 고르면 자동 저장됩니다</span>
@@ -2049,13 +2103,21 @@
 
   function mockOMR() {
     return mock.items.map((q, i) => {
-      const on = mock.answers[i] !== undefined;
+      const picked = mock.answers[i];
+      const on = picked !== undefined;
+      const current = i === mock.i;
+      const flagged = mock.flags && mock.flags.has(i);
       const cls = ['omr-b'];
-      if (mock.done) cls.push(mock.answers[i] === q.a ? 'ok' : 'no');
+      if (mock.done) cls.push(picked === q.a ? 'ok' : 'no');
       else if (on) cls.push('on');
-      if (mock.flags && mock.flags.has(i)) cls.push('flag');
-      if (i === mock.i) cls.push('cur');
-      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" aria-label="${i + 1}번 ${on ? '답함' : '안 함'}">${i + 1}</button>`;
+      if (flagged) cls.push('flag');
+      if (current) cls.push('cur');
+      // 스크린리더가 번호만 읽지 않도록 응답·표시·채점 상태를 버튼 이름에 담는다(PR #66).
+      const states = [on ? `선택지 ${'①②③④⑤'[picked] || picked + 1}` : '미응답'];
+      if (flagged) states.push('표시함');
+      if (mock.done) states.push(on && picked === q.a ? '정답' : '오답');
+      const label = `${i + 1}번, ${states.join(', ')}`;
+      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" ${current ? 'aria-current="step"' : ''} aria-label="${esc(label)}">${i + 1}</button>`;
     }).join('');
   }
 
@@ -2108,16 +2170,39 @@
           <button class="btn btn-sm" data-mock-exit>나가기</button>
           <button class="btn btn-sm btn-pri" data-mock-submit>채점하기</button></div>
       </div>
+      <div class="omr-live" id="mockAnnounce" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="mock-body">
         <div id="mockSideWrap">${mockOMRSide()}</div>
         <div id="mockQHost">${mockQHTML()}</div>
       </div></div>`;
+    mockAnnounceStatus('모의고사 시작');
   }
 
-  function mockPaintQuestion() {
+  function mockAnnounceStatus(prefix = '') {
+    const live = $('#mockAnnounce'); if (!live) return;
+    const total = mock.items.length;
+    const answered = mockAnswered();
+    const flags = mock.flags ? mock.flags.size : 0;
+    const picked = mock.answers[mock.i];
+    const current = picked === undefined ? '미응답' : `선택지 ${'①②③④⑤'[picked] || picked + 1} 선택`;
+    live.textContent = `${prefix ? prefix + '. ' : ''}문항 ${mock.i + 1}번, ${current}. ${total}문항 중 ${answered}개 응답, ${Math.max(0, total - answered)}개 미응답, 표시 ${flags}개.`;
+  }
+
+  function mockPaintQuestion(focusTarget = '') {
     const qh = $('#mockQHost'); if (qh) qh.innerHTML = mockQHTML();
     const wrap = $('#mockSideWrap'); if (wrap) wrap.innerHTML = mockOMRSide();
     const pr = $('#mockProg'); if (pr) pr.textContent = mockAnswered() + '/' + mock.items.length;
+    mockAnnounceStatus();
+    // 다시 그리면 포커스가 사라진다 — 누른 자리를 이어받게 되돌린다(PR #66).
+    if (focusTarget) requestAnimationFrame(() => {
+      let target = null;
+      if (focusTarget === 'choice') {
+        const picked = mock.answers[mock.i];
+        if (picked !== undefined) target = document.querySelector(`#mockQHost [data-mock-opt="${picked}"]`);
+      } else if (focusTarget === 'flag') target = document.querySelector('#mockQHost [data-mock-flag]');
+      else if (focusTarget === 'question') target = document.querySelector('#mockQuestionText');
+      if (target && typeof target.focus === 'function') target.focus({ preventScroll: true });
+    });
   }
 
   function mockSubmit() {
@@ -2384,7 +2469,7 @@
     const mFlag = closest('[data-mock-flag]');
     if (mFlag && mock.items.length) {
       if (mock.flags.has(mock.i)) mock.flags.delete(mock.i); else mock.flags.add(mock.i);
-      mockPersist(); mockPaintQuestion(); return;
+      mockPersist(); mockPaintQuestion('flag'); return;
     }
     // v60 — 3일 플랜 체크
     const planBox = closest('input[data-plan]');
@@ -2477,16 +2562,16 @@
     const mOpt = closest('[data-mock-opt]');
     if (mOpt) {
       mock.answers[mock.i] = Number(mOpt.getAttribute('data-mock-opt'));
-      mockPersist(); mockPaintQuestion(); return;
+      mockPersist(); mockPaintQuestion('choice'); return;
     }
     const mGo = closest('[data-mock-goto]');
-    if (mGo) { mock.i = Number(mGo.getAttribute('data-mock-goto')); mockPaintQuestion(); const qh = $('#mockQHost'); if (qh) qh.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    if (mGo) { mock.i = Number(mGo.getAttribute('data-mock-goto')); mockPaintQuestion('question'); const qh = $('#mockQuestionText'); if (qh) qh.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     const mNav = closest('[data-mock-nav]');
     if (mNav) {
       const d = mNav.getAttribute('data-mock-nav');
       if (d === 'prev' && mock.i > 0) mock.i -= 1;
       else if (d === 'next') { if (mock.i < mock.items.length - 1) mock.i += 1; else { mockSubmit(); return; } }
-      mockPaintQuestion(); return;
+      mockPaintQuestion('question'); return;
     }
     if (closest('[data-mock-submit]')) { mockSubmit(); return; }
     if (closest('[data-mock-exit]')) { mock.done = false; if (mock.timer) { clearInterval(mock.timer); mock.timer = null; } route(); return; }
@@ -2769,6 +2854,7 @@
   /* JELLY_INSERT */
   /* V67_INSERT */
   /* EDITORIAL_INSERT */
+  /* WALLPAPER_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
