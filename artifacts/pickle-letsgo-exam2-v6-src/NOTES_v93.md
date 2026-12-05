@@ -6,7 +6,10 @@
 | 베이스 | `origin/main` `29772b3` (PR #109 · 라이브 v92) |
 | 새 파일 | `data/kw_glossary.json`(한 줄 뜻 사전 246개) · `tools_polish_keywords_1206.py` · `NOTES_v93.md` |
 | 변경 | `data/infographics8.json`(카드 6만) · `src/v6.js`(키워드 '단원' 표식) · `src/info8.css`(표식 스타일) · `src/v6.css`(`#/archive` 320px) · `tools_verify_info8_1206.py`(키워드 검사 2종) |
-| 단일본 | `artifacts/exam2-full-1019-1201-app.html` = `exports/exam2-6subjects-v6.html` **13,438,354 bytes** (`sha 047cb06f727a`) |
+| 단일본 | `artifacts/exam2-full-1019-1201-app.html` = `exports/exam2-6subjects-v6.html` **13,438,354 bytes** (`sha 047cb06f727a`, md5 `f27fa5c27a853397cb0d57435c4d3ae0`) |
+| 배포 | PR **#112** 머지(`072c89b`) → `SPLIT_VER=20261206v93 python3 tools_split_deploy.py` → `sh publish.sh site --slug exam2-1019-1201` · deed **v93** · files 113 · 12,875,876 bytes |
+| 분할 | index 807,783 · d1 1,243,155 · d2 1,287,940 · d3 1,293,124 · d4 2,974,494 · d5 3,523,931 · d6 53,516 (모두 4MB 미만) |
+| 단일본 배포 | `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` (빌드와 md5 동일, 이전본 `_pre_v93.html`) |
 
 ## 1. 06 KEYWORDS — 문장 조각을 한 줄 뜻으로
 
@@ -38,9 +41,12 @@ v90 보고서 §5에 남긴 한계("한 줄 뜻이 회차 문장을 잘라 쓴 �
 | 학습앱 8장 도크 | 1개·8장 | 1개·8장 |
 
 - 320×720 추가 확인: `#/archive`·`#/`·`#/info8`·`#/apps`·`#/data`·`#/today`·`#/school`·`#/hub`·`#/scope`·`#/calendar` 넘침 0·콘솔 0.
+- 라이브 검증: `python3 tools_verify_info8_1206.py --live https://exam2-1019-1201.deed.page/` → 데스크톱·모바일 콘솔 0 · 예외 0 · 넘침 0. 응답 헤더 `x-deed-version: v93`.
+- 스크린샷: `downloads/exam2_1206_dawn_desktop.png`(1280×900) · `downloads/exam2_1206_dawn_mobile.png`(390×844) — 06 KEYWORDS 카드의 정리된 한 줄 뜻.
 - 키워드 검사 추가: 카드마다 3~6개, 뜻이 10자 이상·말줄임(`…`) 없음·마침표로 끝남, `src`가 `lec`/`subj` 중 하나.
 
 ## 4. 확인하지 않은 것
 
+- 단일본+라이브 링크를 Gmail(`a37233095@gmail.com`)로 발송: messageId `1a2479f781fc01d7`, 첨부 13,438,354 bytes 확인.
 - 브라우저 실행에 필요한 `libnspr4`가 기본 경로에 없어 `LD_LIBRARY_PATH`로 `/workspace/.local/chromedeps`를 지정해 검증했다(환경 문제, 앱과 무관).
 - `work/_src1205`의 전사 4건(전주·음성·1수학·ㅊ차)은 가족 대화·잡음이 섞인 개인 녹음이라 앱 데이터로 넣지 않았다.
