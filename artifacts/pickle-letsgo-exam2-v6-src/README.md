@@ -31,6 +31,16 @@
 python3 build_ai_notes.py && python3 build_v6.py && python3 build_sessions.py
 ```
 
+## 회차 표지 이미지 105장 (v78)
+
+| 영역 | 내용 |
+|---|---|
+| 원본 | `data/covers/<id>.jpg` — 105장, 480×270(16:9), 총 1.9MB. `lectures_105.json`의 105개 회차 ID와 1:1(빌드 assert) |
+| 단일본 | `build_v6.py`가 base64로 넣어 `const COVERS={id:'data:image/jpeg;base64,…'}` — 외부 요청 0 |
+| 분할본 | `tools_split_deploy.py`가 `const COVERS`를 `covers.js`(상대경로)로 바꾸고 `covers/<id>.jpg`를 정적 복사 |
+| 화면 | 강의 행 썸네일 · 홈 최근 강의 카드 · 아카이브 날짜 배너/글 썸네일 · 플레이어 히어로 (`src/covers.css`) |
+| 검증 | `python3 tools_verify_covers_1205.py [--file <html>] [--live <url>]` — 라우트·7과목·105회차·7테마 |
+
 ## 데이터 스키마 (한별 피클 호환)
 
 앱은 아래 세 가지를 읽습니다. **courses/sessions에 없어도 `raw.json`에 전사본만 있으면 자동으로 "추가 회차" 단원에 편성**되므로, 한별 피클이 87교시를 추가할 때는 `raw.json`만 갱신해도 화면에 나타납니다.
