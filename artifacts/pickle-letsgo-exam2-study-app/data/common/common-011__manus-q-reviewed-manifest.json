@@ -1,0 +1,210 @@
+[
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "0937dbd7d7fe708f472e009989b27713ba8ecfe3aad4f7acaedd48e550f78a03",
+    "session_date_kst": "2026-10-19T10:40:32.450874+09:00",
+    "session_id": "04445fbb-a382-4659-b3b4-4f5dec02302d",
+    "subject": "물리",
+    "summary": "축전기 전기용량과 전하량, 정전식 터치스크린 및 전기 현상 설명"
+  },
+  {
+    "entry_count": 2,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": true,
+    "saved_session_sha256": "57756fdfb8e2196f7ca3a8768bd2f7433fe3d148433f3a79ca2f6b383616febe",
+    "session_date_kst": "2026-10-21T00:33:58.675488+09:00",
+    "session_id": "d97269e5-ba44-4ede-9b31-2ee291e3e1da",
+    "subject": "물리",
+    "summary": "상대성이론·유도 전류와 저장장치 등 물리 개념 설명"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": true,
+    "saved_session_sha256": "cebc088b25ca1be59f8c97b256a1328cd7ac4529c748722b3b4c6b98bb08579a",
+    "session_date_kst": "2026-10-22T14:19:16.499121+09:00",
+    "session_id": "80f73e68-3222-4f5a-b022-d44403ce1336",
+    "subject": "심리",
+    "summary": "형태주의(게슈탈트)와 지각 오류·주의집중 개념 설명"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": true,
+    "saved_session_sha256": "30f329956f21c763c020fe28a3a24c1f367824f862830fa353796aaf4c450227",
+    "session_date_kst": "2026-10-28T11:28:24.833981+09:00",
+    "session_id": "acff300b-906b-41f8-8d28-f2e5d57257de",
+    "subject": "영어",
+    "summary": "교재 지문을 읽고 핵심 표현과 문맥(선택·투표 관련 문장)을 설명"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "97fffcda7ab757861bf4e1880a178a323b69ab5266fbc067d2f0523c06ba61f8",
+    "session_date_kst": "2026-11-10T14:20:02.407696+09:00",
+    "session_id": "057231b2-ede2-4510-8858-54466aa1409f",
+    "subject": "심리",
+    "summary": "체스판·크기/거리 착시 등 지각 심리 개념 설명"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": true,
+    "saved_session_sha256": "27c46c9fd326a54fa89ad0ce4f009a4f9f7cd3f91b8895c46d23fc5d3fc8eebb",
+    "session_date_kst": "2026-11-12T18:51:45.224490+09:00",
+    "session_id": "9453160d-be1e-432e-986a-a5803fcf3c28",
+    "subject": "미적분",
+    "summary": "한계비용 함수의 적분으로 총비용 함수와 초기조건 계산"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "6e1642b90a855644e715e5939444158282fb23995a5cba22c30ff8b177e6c0dd",
+    "session_date_kst": "2026-11-11T11:40:18.299240+09:00",
+    "session_id": "2a4f2484-2ad6-4ef4-8ca5-164377f816ce",
+    "subject": "영어",
+    "summary": "make a decision, be likely to 등 어휘·구문과 독해 활동 설명"
+  },
+  {
+    "entry_count": 4,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "d0781f973878b9bc69e1945504e3ca51cba01b4ecca9057888f82de30fc94030",
+    "session_date_kst": "2026-11-16T09:30:02.424611+09:00",
+    "session_id": "15a8fe03-d6f4-4a48-95d8-828059d8db43",
+    "subject": "물리",
+    "summary": "특수상대성이론의 적용 조건과 등속 직선 운동 설명"
+  },
+  {
+    "entry_count": 2,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "384bdbd2e7eaa08d54bf346a7c9c397fdca18ee7715a99036482292c706281cb",
+    "session_date_kst": "2026-11-16T10:39:04.699549+09:00",
+    "session_id": "eaf4c934-aa47-4e87-98f6-d7b852f6623a",
+    "subject": "물리",
+    "summary": "물리학Ⅰ 기출문제 풀이 및 평가 준비 관련 안내"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "63df94f4e0c1012bf43d99e6aaf94e7f1c67e44d3774fd4d0ac51ce524a26203",
+    "session_date_kst": "2026-11-16T11:41:52.238819+09:00",
+    "session_id": "b0466370-21fb-4025-9de5-08e084ca7108",
+    "subject": "정치",
+    "summary": "NGO와 국회 단원 수업 및 교재 내용 설명"
+  },
+  {
+    "entry_count": 2,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "ed0be839ab25b914b3670e4c5a5083a3675eaa4d8a6993635bac96a590292f45",
+    "session_date_kst": "2026-11-30T10:39:35.018049+09:00",
+    "session_id": "3f3f3660-c611-4092-be78-e7e7c50def35",
+    "subject": "물리",
+    "summary": "광전효과에서 진동수·빛의 세기·광자 수 관계 설명"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "ef4757239f8ee53910837fb06c0725b8665ce5a2115987621b871c2e3a78f945",
+    "session_date_kst": "2026-11-26T14:33:36.829256+09:00",
+    "session_id": "607ed8ce-44b8-4806-8ec8-2da019ec04b4",
+    "subject": "심리",
+    "summary": "사회적 비교·인정 욕구와 외모 판단 편향의 심리 분석 발표"
+  },
+  {
+    "entry_count": 1,
+    "export_zip_sha256": "acbdfa0d25f7837e82de11141aa1e3a2ac4ce0224d0b1e0e69f73eaa8a85fdce",
+    "patterns": {
+      "email": 0,
+      "phone": 0,
+      "token": 0
+    },
+    "period": null,
+    "public_candidate": false,
+    "saved_session_sha256": "467b6773b52d0e8fb1b7400cb5be7a6600898722302386cc5500f78c061b5a6c",
+    "session_date_kst": "2026-11-26T15:20:24.385437+09:00",
+    "session_id": "eddb3d98-d244-4e4e-a093-50188c1e94d5",
+    "subject": "생명과학",
+    "summary": "염색체·표준열/상동 관계 등 생물 분류·유전 관련 용어를 교과서 표현에 맞춰 설명하는 수업 대화."
+  }
+]

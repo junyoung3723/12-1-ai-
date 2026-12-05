@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>로봇 시대, 인간의 일 · 발표 베이스 앱 &amp; 베이즈 시뮬레이터</title>
+<meta name="description" content="『로봇 시대, 인간의 일』 독서 토론회 발표용 단일 HTML 앱. 30장 슬라이드 맵, 베이즈 의사결정 시뮬레이터, 토론·Q&A 준비실.">
+<script>
+  (function(){
+    try{
+      var t = localStorage.getItem('rw-theme');
+      if(!t){ t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'; }
+      document.documentElement.setAttribute('data-theme', t);
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root{
+    --bg:#f2f5f7;
+    --panel:#ffffff;
+    --panel2:#f8fafb;
+    --ink:#10151b;
+    --muted:#5c6674;
+    --faint:#8b95a3;
+    --line:#e2e7ec;
+    --brand:#0c7a6e;
+    --brand-2:#0a5f56;
+    --brand-soft:#e4f3f0;
+    --amber:#b45309;
+    --amber-soft:#fdf1dc;
+    --rose:#c0244c;
+    --rose-soft:#fde8ee;
+    --ok:#15803d;
+    --ok-soft:#e6f6ec;
+    --grid:rgba(16,21,27,.06);
+    --shadow:0 1px 2px rgba(16,24,40,.05), 0 10px 30px rgba(16,24,40,.07);
+    --r:16px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0f14;
+    --panel:#141a21;
+    --panel2:#111720;
+    --ink:#e8eef5;
+    --muted:#9aa6b4;
+    --faint:#6f7c8b;
+    --line:#222b36;
+    --brand:#37d6c0;
+    --brand-2:#5ee8d4;
+    --brand-soft:#15302d;
+    --amber:#f0b45f;
+    --amber-soft:#2e2415;
+    --rose:#ff7d9d;
+    --rose-soft:#331a24;
+    --ok:#6ee7a0;
+    --ok-soft:#12291b;
+    --grid:rgba(232,238,245,.07);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 40px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    font-size:15.5px;
+    line-height:1.62;
+    -webkit-text-size-adjust:100%;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  h1,h2,h3,h4{margin:0;line-height:1.28;letter-spacing:-.02em;font-weight:800}
+  p{margin:0}
+  button{font:inherit;color:inherit;cursor:pointer}
+  ::selection{background:var(--brand);color:#fff}
+  .app{max-width:1180px;margin:0 auto;padding:0 16px 64px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:40;
+    margin:0 -16px 20px;padding:14px 16px 0;
+    background:var(--bg);
+    background:color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter:saturate(1.4) blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .hd{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .logo{
+    flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;font-size:20px;
+    background:linear-gradient(145deg,var(--brand-soft),var(--panel2));
+    border:1px solid var(--line);border-radius:13px;
+  }
+  .brand h1{font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand p{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+  .hdtools{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+  .ghost{
+    background:var(--panel);border:1px solid var(--line);border-radius:11px;
+    padding:8px 12px;font-size:12.5px;font-weight:700;color:var(--muted);
+    transition:.15s;white-space:nowrap;
+  }
+  .ghost:hover{color:var(--ink);border-color:var(--faint)}
+  .tabs{display:flex;gap:4px;max-width:1180px;margin:12px auto 0;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    position:relative;flex:0 0 auto;
+    background:none;border:0;border-bottom:2.5px solid transparent;
+    padding:9px 13px 11px;font-size:13.5px;font-weight:700;color:var(--muted);
+    white-space:nowrap;transition:.15s;
+  }
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+  .tabpane{display:none;animation:fade .25s ease}
+  .tabpane.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- generic ---------- */
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+    box-shadow:var(--shadow);padding:20px;
+  }
+  .card + .card{margin-top:14px}
+  .sec-title{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px;flex-wrap:wrap}
+  .sec-title h2{font-size:17px}
+  .sec-title span{font-size:12px;color:var(--faint);font-weight:600}
+  .lead{font-size:14.5px;color:var(--muted)}
+  .kicker{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--brand);text-transform:uppercase}
+  .tag{
+    display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;
+    padding:3px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand-2);
+    border:1px solid color-mix(in srgb, var(--brand) 24%, transparent);
+  }
+  .tag.amber{background:var(--amber-soft);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 28%, transparent)}
+  .tag.rose{background:var(--rose-soft);color:var(--rose);border-color:color-mix(in srgb,var(--rose) 28%, transparent)}
+  .tag.plain{background:var(--panel2);color:var(--muted);border-color:var(--line)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .mono{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(680px 260px at 88% -10%, color-mix(in srgb,var(--brand) 20%, transparent), transparent 70%),
+      radial-gradient(420px 220px at 0% 110%, color-mix(in srgb,var(--amber) 16%, transparent), transparent 70%),
+      var(--panel);
+    border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
+    padding:26px 22px 22px;
+  }
+  .hero h2{font-size:clamp(20px,3.4vw,27px);letter-spacing:-.035em}
+  .hero .sub{margin-top:8px;color:var(--muted);font-size:14px;max-width:52ch}
+  .hero .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .kpi{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
+    display:flex;flex-direction:column;gap:3px;
+  }
+  .kpi b{font-size:clamp(19px,2.6vw,24px);color:var(--brand-2);letter-spacing:-.03em}
+  .kpi b.rose{color:var(--rose)}
+  .kpi b.amber{color:var(--amber)}
+  .kpi span{font-size:11.5px;color:var(--muted);line-height:1.45}
+
+  /* ---------- parts ---------- */
+  .parts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .part{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:17px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .part::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--brand)}
+  .part.p2::before{background:var(--amber)}
+  .part.p3::before{background:var(--rose)}
+  .part h3{font-size:14.5px;margin:2px 0 6px}
+  .part .no{font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.1em}
+  .part p{font-size:12.8px;color:var(--muted)}
+
+  /* ---------- toolbar / slides ---------- */
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 12px}
+  .search{position:relative;flex:1 1 240px;min-width:200px}
+  .search input{
+    width:100%;padding:10px 12px 10px 34px;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel);color:var(--ink);font:inherit;font-size:13.5px;outline:none;
+  }
+  .search input:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%, transparent)}
+  .search::before{content:"⌕";position:absolute;left:12px;top:50%;transform:translateY(-52%);color:var(--faint);font-size:16px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{
+    background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;font-size:12px;font-weight:700;color:var(--muted);transition:.15s;
+  }
+  .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .slides{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:11px}
+  .slide{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 15px;
+    position:relative;transition:.16s;
+  }
+  .slide:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--brand) 40%, var(--line))}
+  .slide .head{display:flex;gap:8px;align-items:flex-start;margin-bottom:6px}
+  .slide .num{
+    flex:0 0 auto;min-width:26px;height:26px;padding:0 6px;border-radius:8px;display:grid;place-items:center;
+    background:var(--brand-soft);color:var(--brand-2);font-size:11.5px;font-weight:800;
+  }
+  .slide.p2 .num{background:var(--amber-soft);color:var(--amber)}
+  .slide.p3 .num{background:var(--rose-soft);color:var(--rose)}
+  .slide h4{font-size:13.5px;line-height:1.35;flex:1}
+  .slide p{font-size:12.3px;color:var(--muted);line-height:1.55}
+  .slide .foot{margin-top:9px;display:flex;gap:5px;flex-wrap:wrap}
+  .slide mark{background:color-mix(in srgb,var(--amber) 32%, transparent);color:inherit;border-radius:3px;padding:0 1px}
+  .empty{padding:26px;text-align:center;color:var(--faint);font-size:13px;border:1px dashed var(--line);border-radius:14px}
+
+  /* ---------- simulator ---------- */
+  .formula{
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));border-radius:14px;padding:14px 16px;border:1px solid var(--line);
+    font-size:14px;
+  }
+  .formula .eq{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;color:var(--brand-2)}
+  .scen-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 14px}
+  .scen{
+    background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 14px;
+    font-size:13px;font-weight:700;color:var(--muted);transition:.15s;
+  }
+  .scen:hover{color:var(--ink)}
+  .scen.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--brand) 32%, transparent)}
+  html[data-theme="dark"] .scen.on{color:#04211e}
+  .sim{display:none}
+  .sim.on{display:block}
+  .simgrid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(320px,1.15fr);gap:14px;align-items:start}
+  .simgrid > .card + .card{margin-top:0}
+  .ctl{display:flex;flex-direction:column;gap:15px}
+  .slider{display:block}
+  .slider .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}
+  .slider label{font-size:12.8px;font-weight:700;color:var(--ink)}
+  .slider .val{
+    font-size:13px;font-weight:800;color:var(--brand-2);font-variant-numeric:tabular-nums;
+    background:var(--brand-soft);border-radius:7px;padding:1px 7px;white-space:nowrap;
+  }
+  .slider .hint{font-size:11.5px;color:var(--faint);margin-top:3px;line-height:1.45}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:99px;background:var(--line)}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--brand);
+    border:2.5px solid var(--panel);box-shadow:0 1px 5px rgba(0,0,0,.25);margin-top:-6.5px;
+  }
+  input[type=range]::-moz-range-track{height:5px;border-radius:99px;background:var(--line)}
+  input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:var(--brand);border:2.5px solid var(--panel)}
+  input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 25%, transparent)}
+  .switch{display:flex;align-items:center;gap:9px;font-size:12.8px;font-weight:700}
+  .switch input{appearance:none;-webkit-appearance:none;width:38px;height:22px;border-radius:99px;background:var(--line);position:relative;transition:.18s;margin:0;flex:0 0 auto}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--panel);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.18s}
+  .switch input:checked{background:var(--brand)}
+  .switch input:checked::after{left:19px}
+  .switch input:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 25%, transparent)}
+
+  .readout{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .ro{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 11px}
+  .ro b{display:block;font-size:17px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .ro span{font-size:11px;color:var(--muted);line-height:1.4;display:block}
+  .big{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--brand-soft),transparent 70%);border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));
+    border-radius:14px;padding:14px 16px;
+  }
+  .big .num{font-size:clamp(28px,5vw,38px);font-weight:900;letter-spacing:-.04em;color:var(--brand-2);line-height:1;font-variant-numeric:tabular-nums}
+  .big .cap{font-size:12.2px;color:var(--muted);line-height:1.5}
+  .verdict{border-radius:12px;padding:11px 13px;font-size:12.8px;line-height:1.55;border:1px solid}
+  .verdict.good{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent);color:var(--ok)}
+  .verdict.warn{background:var(--amber-soft);border-color:color-mix(in srgb,var(--amber) 30%,transparent);color:var(--amber)}
+  .verdict.bad{background:var(--rose-soft);border-color:color-mix(in srgb,var(--rose) 30%,transparent);color:var(--rose)}
+  .verdict b{font-weight:800}
+  table.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+  table.tbl th,table.tbl td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+  table.tbl th{font-size:11px;color:var(--faint);font-weight:800;letter-spacing:.02em}
+  table.tbl td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+  table.tbl tr:last-child td{border-bottom:0}
+  .chartbox{background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:10px}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:8px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:1px}
+  .note{font-size:11.8px;color:var(--faint);line-height:1.55}
+  .speak{
+    margin-top:12px;background:var(--panel2);border-left:3px solid var(--brand);border-radius:0 10px 10px 0;
+    padding:10px 13px;font-size:12.8px;color:var(--ink);
+  }
+  .speak b{font-size:11px;color:var(--brand);display:block;margin-bottom:2px;letter-spacing:.04em}
+
+  /* ---------- talk ---------- */
+  .flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:11px}
+  details.flip{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;box-shadow:var(--shadow);
+  }
+  details.flip summary{
+    list-style:none;cursor:pointer;padding:14px 15px;display:flex;gap:9px;align-items:center;font-weight:800;font-size:13.5px;
+  }
+  details.flip summary::-webkit-details-marker{display:none}
+  details.flip summary::after{content:"+";margin-left:auto;color:var(--faint);font-weight:800;font-size:17px;line-height:1}
+  details.flip[open] summary::after{content:"−"}
+  .flipbody{padding:0 15px 15px;font-size:12.5px;display:flex;flex-direction:column;gap:9px}
+  .side{border-radius:10px;padding:9px 11px}
+  .side b{display:block;font-size:11px;letter-spacing:.05em;margin-bottom:2px}
+  .side.pro{background:var(--ok-soft);color:var(--ok)}
+  .side.con{background:var(--rose-soft);color:var(--rose)}
+  .side.mid{background:var(--brand-soft);color:var(--brand-2)}
+  .side span{color:var(--ink);font-size:12.3px;line-height:1.55;display:block}
+  .builder{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .field label{display:block;font-size:11.5px;font-weight:800;color:var(--faint);margin-bottom:5px;letter-spacing:.03em}
+  select{
+    width:100%;padding:10px 11px;border-radius:11px;border:1px solid var(--line);background:var(--panel);
+    color:var(--ink);font:inherit;font-size:13px;outline:none;
+  }
+  select:focus{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 18%,transparent)}
+  .out{
+    margin-top:12px;background:var(--panel2);border:1px dashed color-mix(in srgb,var(--brand) 34%,var(--line));
+    border-radius:12px;padding:14px 15px;font-size:13.6px;line-height:1.7;min-height:76px;
+  }
+  .out .ref{display:block;margin-top:8px;font-size:11.5px;color:var(--faint)}
+  .btn{
+    background:var(--brand);color:#fff;border:1px solid var(--brand);border-radius:11px;
+    padding:9px 14px;font-size:12.8px;font-weight:800;transition:.15s;
+  }
+  html[data-theme="dark"] .btn{color:#04211e}
+  .btn:hover{filter:brightness(1.07)}
+  .btn.sec{background:var(--panel);color:var(--muted);border-color:var(--line)}
+  .btn.sec:hover{color:var(--ink)}
+  .quiz{display:flex;flex-direction:column;gap:14px}
+  .q{border:1px solid var(--line);border-radius:13px;padding:14px 15px;background:var(--panel)}
+  .q .qt{font-size:13.3px;font-weight:800;margin-bottom:9px;line-height:1.5}
+  .q .qt em{color:var(--faint);font-style:normal;font-weight:800;margin-right:6px}
+  .opts{display:flex;flex-direction:column;gap:6px}
+  .opt{
+    text-align:left;background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+    padding:8px 11px;font-size:12.6px;transition:.13s;
+  }
+  .opt:hover{border-color:var(--faint)}
+  .opt.ok{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 40%,transparent);color:var(--ok);font-weight:700}
+  .opt.no{background:var(--rose-soft);border-color:color-mix(in srgb,var(--rose) 40%,transparent);color:var(--rose)}
+  .q .exp{margin-top:9px;font-size:11.8px;color:var(--muted);display:none;line-height:1.55}
+  .q.done .exp{display:block}
+  .score{
+    display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:12px;padding:11px 14px;font-size:13px;font-weight:700;
+  }
+  .score b{font-size:19px;color:var(--brand-2);font-variant-numeric:tabular-nums}
+
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.7}
+
+  @media (max-width:920px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .parts{grid-template-columns:1fr}
+    .simgrid{grid-template-columns:1fr}
+    .builder{grid-template-columns:1fr}
+  }
+  @media (max-width:520px){
+    body{font-size:15px}
+    .card{padding:16px}
+    .hero{padding:20px 16px}
+    .readout{grid-template-columns:1fr 1fr}
+    .brand p{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important}
+  }
+  @media print{
+    header,.tabs,.scen-tabs,.toolbar,.hdtools{display:none}
+    .tabpane{display:block !important}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="hd">
+      <div class="brand">
+        <div class="logo">🤖</div>
+        <div>
+          <h1>로봇 시대, 인간의 일</h1>
+          <p>발표 베이스 앱 · 베이즈 의사결정 시뮬레이터</p>
+        </div>
+      </div>
+      <div class="hdtools">
+        <button class="ghost" id="themeBtn" type="button" aria-label="테마 바꾸기">🌙 다크</button>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="메뉴">
+      <button class="tab active" type="button" data-tab="map" role="tab" aria-selected="true">① 슬라이드 맵</button>
+      <button class="tab" type="button" data-tab="sim" role="tab" aria-selected="false">② 베이즈 시뮬레이터</button>
+      <button class="tab" type="button" data-tab="talk" role="tab" aria-selected="false">③ 토론·Q&amp;A 준비실</button>
+    </nav>
+  </header>
+
+  <main>
+<section id="tab-map" class="tabpane active" role="tabpanel" aria-label="슬라이드 맵">
+      <div class="hero">
+        <p class="kicker">Reading Discussion · 2026.11.21</p>
+        <h2>AI 시대, 인간의 일은 무엇인가</h2>
+        <p class="sub">『로봇 시대, 인간의 일』(구본권) 독서 토론회 발표를 위한 베이스 앱입니다. 30장 슬라이드의 논리 흐름을 한눈에 보고, 딜레마를 숫자로 계산하고, 토론과 작가 Q&amp;A까지 이 파일 하나로 준비합니다.</p>
+        <div class="meta">
+          <span class="tag">30장 슬라이드 · 실제 31화면</span>
+          <span class="tag amber">4대 논점</span>
+          <span class="tag rose">베이즈 시뮬레이션 4종</span>
+          <span class="tag plain">오프라인 단일 파일</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><b class="mono">16.1%</b><span>정확도 95% AI가 “양성”이라 해도 실제 병일 확률 (유병률 1%)</span></div>
+          <div class="kpi"><b class="mono">78.5%</b><span>10년 경력 의사의 2차 판독을 더하면 올라가는 확률</span></div>
+          <div class="kpi"><b class="mono amber">52.9%</b><span>맥락을 모르는 AI 장학생 선발의 적중률</span></div>
+          <div class="kpi"><b class="mono rose">0.42</b><span>10억 km · 사고 3건 뒤 추정한 AI 사고율 (인간 = 1.0)</span></div>
+        </div>
+      </div>
+
+      <div class="sec-title"><h2>문명의 대전환기 — 도구가 바꾼 세 번의 문턱</h2><span>Slide 13~14</span></div>
+      <div class="card">
+        <svg viewBox="0 0 1000 230" width="100%" height="auto" role="img" aria-label="불에서 인쇄술, 증기기관, 전기, 인터넷, 생성형 AI로 이어지는 문명 전환 타임라인">
+          <defs>
+            <linearGradient id="tl" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="var(--amber)" stop-opacity=".55"/>
+              <stop offset=".55" stop-color="var(--brand)" stop-opacity=".55"/>
+              <stop offset="1" stop-color="var(--brand)" stop-opacity=".95"/>
+            </linearGradient>
+            <radialGradient id="glow">
+              <stop offset="0" stop-color="var(--brand)" stop-opacity=".35"/>
+              <stop offset="1" stop-color="var(--brand)" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <line x1="48" y1="138" x2="952" y2="138" stroke="url(#tl)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="885" cy="138" r="62" fill="url(#glow)"/>
+          <g font-family="inherit" text-anchor="middle">
+            <g>
+              <circle cx="95" cy="138" r="9" fill="var(--amber)"/>
+              <text x="95" y="80" font-size="16" font-weight="800" fill="var(--ink)">불</text>
+              <text x="95" y="102" font-size="11.5" fill="var(--muted)">생존의 기반</text>
+              <text x="95" y="166" font-size="11" fill="var(--faint)">약 40만 년 전</text>
+            </g>
+            <g>
+              <circle cx="252" cy="138" r="9" fill="var(--amber)"/>
+              <text x="252" y="80" font-size="16" font-weight="800" fill="var(--ink)">인쇄술</text>
+              <text x="252" y="102" font-size="11.5" fill="var(--muted)">지식 독점 타파 · 루터</text>
+              <text x="252" y="166" font-size="11" fill="var(--faint)">1450년경</text>
+            </g>
+            <g>
+              <circle cx="409" cy="138" r="9" fill="var(--amber)"/>
+              <text x="409" y="80" font-size="16" font-weight="800" fill="var(--ink)">증기기관</text>
+              <text x="409" y="102" font-size="11.5" fill="var(--muted)">노동력의 기계화 · 러다이트</text>
+              <text x="409" y="166" font-size="11" fill="var(--faint)">1769년</text>
+            </g>
+            <g>
+              <circle cx="540" cy="138" r="9" fill="var(--brand)"/>
+              <text x="540" y="80" font-size="16" font-weight="800" fill="var(--ink)">전기</text>
+              <text x="540" y="102" font-size="11.5" fill="var(--muted)">공간의 확장</text>
+              <text x="540" y="166" font-size="11" fill="var(--faint)">1879년</text>
+            </g>
+            <g>
+              <circle cx="672" cy="138" r="9" fill="var(--brand)"/>
+              <text x="672" y="80" font-size="16" font-weight="800" fill="var(--ink)">인터넷</text>
+              <text x="672" y="102" font-size="11.5" fill="var(--muted)">정보의 탈중앙화</text>
+              <text x="672" y="166" font-size="11" fill="var(--faint)">1991년</text>
+            </g>
+            <g>
+              <circle cx="885" cy="138" r="16" fill="var(--brand)" stroke="var(--panel)" stroke-width="4"/>
+              <circle cx="885" cy="138" r="26" fill="none" stroke="var(--brand)" stroke-width="1.4" stroke-dasharray="3 5" opacity=".7"/>
+              <text x="885" y="72" font-size="17" font-weight="900" fill="var(--brand-2)">생성형 AI · 지금</text>
+              <text x="885" y="94" font-size="11.5" fill="var(--muted)">판단의 위임 — 이 발표의 질문</text>
+              <text x="885" y="182" font-size="11" fill="var(--brand-2)" font-weight="700">2022년~</text>
+            </g>
+          </g>
+        </svg>
+        <p class="note">불과 인쇄술은 “할 수 있는 일”을 바꿨고, AI는 “판단하는 일”을 바꿉니다. 앞의 두 전환에서는 인간이 도구를 쥐었지만, 이번에는 도구가 판단을 대신 맡습니다. 그래서 이번 전환의 질문은 기술의 성능이 아니라 <b>위임의 범위</b>입니다.</p>
+      </div>
+
+      <div class="sec-title"><h2>발표 구조 — 세 덩어리</h2><span>1~14 · 15~23 · 24~30</span></div>
+      <div class="parts">
+        <div class="part p1">
+          <p class="no">PART 1 · Slide 1~14</p>
+          <h3>문명 대전환기</h3>
+          <p>가정용 로봇과 AGI·ASI 전망, 교육의 대체 가능성. 불 → 인쇄술 → AI로 이어지는 도구의 역사 위에 “왜 지금인가”를 놓습니다.</p>
+        </div>
+        <div class="part p2">
+          <p class="no">PART 2 · Slide 15~23</p>
+          <h3>AI 시대의 딜레마</h3>
+          <p>직관 vs 데이터(의료·진로·선발), 자율주행의 편익과 실업·통제 불능, 그리고 “누가 책임지는가”. 이 앱의 시뮬레이터가 이 구간을 계산합니다.</p>
+        </div>
+        <div class="part p3">
+          <p class="no">PART 3 · Slide 24~30</p>
+          <h3>해결책과 미래 교육</h3>
+          <p>하이브리드 공존, 호기심의 불멸성(일라이자·뇌과학), Stay Hungry Stay Foolish, 태재대식 토론 교육, 그리고 팀 발표와 작가 Q&amp;A.</p>
+        </div>
+      </div>
+
+      <div class="sec-title"><h2>슬라이드 맵 — 30장 전체</h2><span id="slideCount">31개 화면</span></div>
+      <div class="toolbar">
+        <div class="search"><input id="q" type="search" placeholder="키워드로 찾기 — 자율주행, 기본소득, 호기심, 베이즈…" aria-label="슬라이드 검색"></div>
+        <div class="chips" id="chips">
+          <button class="chip on" type="button" data-part="all">전체</button>
+          <button class="chip" type="button" data-part="1">① 전환기</button>
+          <button class="chip" type="button" data-part="2">② 딜레마</button>
+          <button class="chip" type="button" data-part="3">③ 해법</button>
+        </div>
+      </div>
+      <div class="slides" id="slideGrid"></div>
+      <div id="slideEmpty" class="empty" hidden>조건에 맞는 슬라이드가 없습니다. 다른 키워드로 찾아보세요.</div>
+    </section>
+
+    
+<section id="tab-sim" class="tabpane" role="tabpanel" aria-label="베이즈 시뮬레이터">
+      <div class="card">
+        <p class="kicker">Bayes Decision Simulator</p>
+        <h2 style="font-size:19px;margin:4px 0 6px">언제 AI를 믿고, 언제 인간이 개입해야 하는가</h2>
+        <p class="lead">슬라이드 15~23의 딜레마를 슬라이더로 바꿨습니다. 사전확률·정확도·오판 비용을 움직이면 사후확률과 판단이 실시간으로 바뀝니다.</p>
+        <div class="formula" style="margin-top:14px">
+          <span class="eq">P(H|E) = P(E|H) × P(H) ÷ P(E)</span>
+          <span class="muted small">사후확률 = 우도 × 사전확률 ÷ 증거의 확률</span>
+          <span class="tag plain">결정은 사후확률 + 오판 비용</span>
+        </div>
+        <svg viewBox="0 0 720 108" width="100%" height="auto" style="margin-top:12px" role="img" aria-label="사전확률과 우도가 만나 사후확률이 되고, 오판 비용과 함께 결정이 되는 흐름">
+          <defs><marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="var(--faint)"/></marker></defs>
+          <g font-family="inherit" text-anchor="middle">
+            <rect x="6" y="24" width="168" height="60" rx="12" fill="var(--amber-soft)" stroke="var(--amber)" stroke-opacity=".45"/>
+            <text x="90" y="49" font-size="13" font-weight="800" fill="var(--amber)">사전확률 P(H)</text>
+            <text x="90" y="68" font-size="11" fill="var(--muted)">현장·맥락·이력 — 인간의 몫</text>
+            <line x1="180" y1="54" x2="216" y2="54" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#arw)"/>
+            <rect x="222" y="24" width="168" height="60" rx="12" fill="var(--brand-soft)" stroke="var(--brand)" stroke-opacity=".45"/>
+            <text x="306" y="49" font-size="13" font-weight="800" fill="var(--brand-2)">우도 P(E|H)</text>
+            <text x="306" y="68" font-size="11" fill="var(--muted)">정확도·민감도·특이도 — AI의 몫</text>
+            <line x1="396" y1="54" x2="432" y2="54" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#arw)"/>
+            <rect x="438" y="24" width="150" height="60" rx="12" fill="var(--panel2)" stroke="var(--line)"/>
+            <text x="513" y="49" font-size="13" font-weight="800" fill="var(--ink)">사후확률</text>
+            <text x="513" y="68" font-size="11" fill="var(--muted)">P(H|E) — 계산은 AI가</text>
+            <line x1="594" y1="54" x2="630" y2="54" stroke="var(--faint)" stroke-width="1.6" marker-end="url(#arw)"/>
+            <rect x="636" y="24" width="78" height="60" rx="12" fill="var(--rose-soft)" stroke="var(--rose)" stroke-opacity=".45"/>
+            <text x="675" y="49" font-size="13" font-weight="800" fill="var(--rose)">결정</text>
+            <text x="675" y="68" font-size="11" fill="var(--muted)">손실함수</text>
+            <text x="360" y="16" font-size="11" fill="var(--faint)">증거가 바뀌면 믿음이 바뀐다 · 사람이 정하는 것은 사전확률과 손실함수</text>
+            <text x="360" y="100" font-size="11" fill="var(--faint)">애매한 구간은 사람에게 넘긴다 — 조건부 자동화</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="scen-tabs" id="scenTabs" role="tablist" aria-label="시나리오 선택">
+        <button class="scen on" type="button" data-sim="med" role="tab" aria-selected="true">🏥 의료 진단 AI vs 의사</button>
+        <button class="scen" type="button" data-sim="sd" role="tab" aria-selected="false">🚗 자율주행 안전성</button>
+        <button class="scen" type="button" data-sim="sel" role="tab" aria-selected="false">🎓 AI 선발 신뢰도</button>
+        <button class="scen" type="button" data-sim="car" role="tab" aria-selected="false">🧭 진로: 친구 vs AI</button>
+      </div>
+
+      <!-- ===== 의료 ===== -->
+      <div class="sim on" id="sim-med">
+        <div class="simgrid">
+          <div class="card">
+            <p class="kicker">Scenario A</p>
+            <h3 style="font-size:16px;margin:4px 0 12px">10년 경력 의사 vs 진단 AI</h3>
+            <div class="ctl">
+              <div class="slider">
+                <div class="top"><label for="medPrev">유병률 · 사전확률 P(병)</label><span class="val" id="medPrevV">1.0%</span></div>
+                <input id="medPrev" type="range" min="0.1" max="30" step="0.1" value="1">
+                <p class="hint">이 병에 걸린 사람의 비율. 낮을수록 AI의 “양성”은 위양성일 가능성이 커집니다.</p>
+              </div>
+              <div class="slider">
+                <div class="top"><label for="medSens">AI 민감도 · 환자를 양성이라 할 확률</label><span class="val" id="medSensV">95%</span></div>
+                <input id="medSens" type="range" min="50" max="100" step="1" value="95">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="medSpec">AI 특이도 · 건강한 사람을 음성이라 할 확률</label><span class="val" id="medSpecV">95%</span></div>
+                <input id="medSpec" type="range" min="50" max="100" step="1" value="95">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="medCost">놓쳤을 때의 손실 (양성 오판 = 1)</label><span class="val" id="medCostV">100×</span></div>
+                <input id="medCost" type="range" min="1" max="300" step="1" value="100">
+                <p class="hint">병을 놓치는 손실이 위양성 비용의 몇 배인지. 이 값이 결정 문턱을 정합니다.</p>
+              </div>
+              <label class="switch"><input id="medSecond" type="checkbox" checked> 10년 경력 의사의 2차 판독 추가</label>
+            </div>
+            <div class="note" style="margin-top:14px">모형: 검사는 조건부 독립, 2차 판독은 동일 정확도의 독립 검사로 가정.</div>
+          </div>
+
+          <div class="card">
+            <div class="big">
+              <div>
+                <div class="num" id="medP">16.1%</div>
+                <div class="cap">AI가 “양성”이라 했을 때<br>실제로 병일 확률</div>
+              </div>
+              <svg viewBox="0 0 200 118" width="132" height="78" aria-hidden="true" style="margin-left:auto">
+                <path d="M32,100 A68,68 0 1 1 168,100" fill="none" stroke="var(--line)" stroke-width="13" stroke-linecap="round" pathLength="100"/>
+                <path id="medGauge" d="M32,100 A68,68 0 1 1 168,100" fill="none" stroke="var(--brand)" stroke-width="13" stroke-linecap="round" pathLength="100" stroke-dasharray="16 100" style="transition:stroke-dasharray .25s, stroke .25s"/>
+              </svg>
+            </div>
+            <div class="big" style="margin-top:10px;background:linear-gradient(135deg,var(--brand-soft),transparent 70%)" id="medSecondBox" hidden>
+              <div>
+                <div class="num" id="medP2" style="font-size:26px">78.5%</div>
+                <div class="cap">의사의 2차 판독까지 더한 확률<br>(독립 검사 1회 추가)</div>
+              </div>
+            </div>
+            <div class="chartbox" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between;margin-bottom:6px">
+                <b style="font-size:12px">1,000명 중 실제로 어떤 일이 벌어지나</b>
+                <span class="small muted" id="medCounts"></span>
+              </div>
+              <svg id="medDots" viewBox="0 0 252 156" width="100%" height="auto" role="img" aria-label="1000명을 점으로 나타낸 진양성·위양성·위음성·진음성 분포"></svg>
+              <div class="legend">
+                <span><i style="background:var(--brand)"></i>진양성(병 있고 양성)</span>
+                <span><i style="background:var(--amber)"></i>위양성(건강한데 양성)</span>
+                <span><i style="background:var(--rose)"></i>위음성(병 있는데 음성)</span>
+                <span><i style="background:var(--line)"></i>진음성</span>
+              </div>
+            </div>
+            <table class="tbl" style="margin-top:12px">
+              <thead><tr><th>단계</th><th>계산</th><th style="text-align:right">결과</th></tr></thead>
+              <tbody id="medTbl"></tbody>
+            </table>
+            <div id="medVerdict" class="verdict good" style="margin-top:12px"></div>
+            <div class="readout" style="margin-top:10px">
+              <div class="ro"><b id="medThr">1.0%</b><span>결정 문턱 p*</span></div>
+              <div class="ro"><b id="medPPV">16.1%</b><span>양성예측도(PPV)</span></div>
+              <div class="ro"><b id="medNPV">99.9%</b><span>음성예측도(NPV)</span></div>
+            </div>
+            <div class="speak"><b>발표용 한 문장</b>“AI의 정확도는 우도일 뿐입니다. 사전확률과 오판 비용을 넣는 순간 95%가 16%가 되고, 의사가 한 번 더 보면 78%가 됩니다.”</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 자율주행 ===== -->
+      <div class="sim" id="sim-sd">
+        <div class="simgrid">
+          <div class="card">
+            <p class="kicker">Scenario B</p>
+            <h3 style="font-size:16px;margin:4px 0 12px">자율주행 안전성 — 증거는 충분한가</h3>
+            <div class="ctl">
+              <div class="slider">
+                <div class="top"><label for="sdHuman">인간 운전자 사고율 기준</label><span class="val" id="sdHumanV">1.0 /억km</span></div>
+                <input id="sdHuman" type="range" min="0.2" max="3" step="0.1" value="1">
+                <p class="hint">비교 기준. AI가 이보다 낮다는 것을 확률로 보여야 배포를 정당화할 수 있습니다.</p>
+              </div>
+              <div class="slider">
+                <div class="top"><label for="sdDist">AI 시험 주행 거리</label><span class="val" id="sdDistV">10억 km</span></div>
+                <input id="sdDist" type="range" min="0.2" max="50" step="0.2" value="10">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="sdEvents">관측된 사고 건수</label><span class="val" id="sdEventsV">3건</span></div>
+                <input id="sdEvents" type="range" min="0" max="12" step="1" value="3">
+                <p class="hint">0건이면 ‘rule of three’가 적용됩니다: 95% 상한 = 3 ÷ 주행거리.</p>
+              </div>
+            </div>
+            <div class="note" style="margin-top:14px">모형: 사고는 드문 사건이라 Poisson, 사고율의 사전 믿음은 Gamma(평균 = 인간 사고율, 상대 불확실성 70%). 관측이 쌓이면 사후분포가 좁아집니다.</div>
+          </div>
+          <div class="card">
+            <div class="readout">
+              <div class="ro"><b id="sdMean">0.42</b><span>사후 평균 사고율 (/억km)</span></div>
+              <div class="ro"><b id="sdProb">99.2%</b><span>P(AI가 인간보다 안전)</span></div>
+              <div class="ro"><b id="sdUpper">0.76</b><span>95% 상한</span></div>
+            </div>
+            <div class="chartbox" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                <b style="font-size:12px">사고율에 대한 사후분포</b>
+                <span class="small muted">90% 신용구간 <span id="sdCI">0.16–0.76</span></span>
+              </div>
+              <svg id="sdChart" viewBox="0 0 420 200" width="100%" height="auto" role="img" aria-label="AI 사고율의 사후분포와 인간 사고율 기준선"></svg>
+              <div class="legend">
+                <span><i style="background:var(--brand)"></i>AI 사고율의 사후분포</span>
+                <span><i style="background:var(--rose)"></i>인간 운전자 기준선</span>
+                <span><i style="background:color-mix(in srgb,var(--brand) 30%,transparent)"></i>90% 신용구간</span>
+              </div>
+            </div>
+            <div id="sdVerdict" class="verdict good" style="margin-top:12px"></div>
+            <table class="tbl" style="margin-top:10px">
+              <thead><tr><th>배포 판단 기준</th><th style="text-align:right">이번 계산</th><th>충족</th></tr></thead>
+              <tbody id="sdTbl"></tbody>
+            </table>
+            <div class="speak"><b>발표용 한 문장</b>“1억 km 무사고는 안전의 증명이 아닙니다. 통계적으로는 인간보다 3배 위험할 가능성을 지우지 못합니다. 안전은 광고 문구가 아니라 신용구간으로 증명해야 합니다.”</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 선발 ===== -->
+      <div class="sim" id="sim-sel">
+        <div class="simgrid">
+          <div class="card">
+            <p class="kicker">Scenario C</p>
+            <h3 style="font-size:16px;margin:4px 0 12px">AI 장학생 선발 — 맥락이 빠지면</h3>
+            <div class="ctl">
+              <div class="slider">
+                <div class="top"><label for="selPrior">지원자 중 실제 적합자 비율</label><span class="val" id="selPriorV">20%</span></div>
+                <input id="selPrior" type="range" min="5" max="60" step="1" value="20">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="selSens">AI 민감도 · 적합자를 통과시킬 확률</label><span class="val" id="selSensV">90%</span></div>
+                <input id="selSens" type="range" min="50" max="100" step="1" value="90">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="selSpec">AI 특이도 · 부적합자를 걸러낼 확률</label><span class="val" id="selSpecV">80%</span></div>
+                <input id="selSpec" type="range" min="50" max="100" step="1" value="80">
+                <p class="hint">가정 형편·성장 배경 같은 맥락 변수가 빠지면 특이도가 낮아집니다.</p>
+              </div>
+              <div class="slider">
+                <div class="top"><label for="selCut">통과 기준 점수</label><span class="val" id="selCutV">50점</span></div>
+                <input id="selCut" type="range" min="25" max="80" step="1" value="50">
+                <p class="hint">기준을 낮추면 더 많이 뽑지만 적중률이 떨어집니다. 이 맞바꿈이 ‘선발의 정치’입니다.</p>
+              </div>
+              <label class="switch"><input id="selContext" type="checkbox"> 맥락 정보 반영(특이도 +12%p 가정)</label>
+            </div>
+            <div class="note" style="margin-top:14px">점수 모형: 적합자·부적합자 모두 표준편차 15의 정규분포. 개별 학생의 사후확률은 점수에 따라 달라지며, 30~70% 구간은 사람이 면담합니다.</div>
+          </div>
+          <div class="card">
+            <div class="readout">
+              <div class="ro"><b id="selPPV">52.9%</b><span>통과자 중 실제 적합자(PPV)</span></div>
+              <div class="ro"><b id="selPass">340명</b><span>1,000명 중 통과 인원</span></div>
+              <div class="ro"><b id="selFN">20명</b><span>놓친 적합자</span></div>
+            </div>
+            <div class="chartbox" style="margin-top:12px">
+              <div class="row" style="justify-content:space-between;margin-bottom:4px">
+                <b style="font-size:12px">점수별 ‘적합 확률’ 지도</b>
+                <span class="small muted">노랑 = 사람이 검토할 구간</span>
+              </div>
+              <svg id="selMap" viewBox="0 0 420 210" width="100%" height="auto" role="img" aria-label="AI 점수에 따른 적합 확률 곡선과 인간 검토 구간"></svg>
+              <div class="legend">
+                <span><i style="background:var(--brand)"></i>사후확률 P(적합 | 점수)</span>
+                <span><i style="background:var(--amber)"></i>인간 검토 구간(30~70%)</span>
+                <span><i style="background:var(--rose)"></i>현재 통과선</span>
+              </div>
+            </div>
+            <table class="tbl" style="margin-top:10px">
+              <thead><tr><th>구분</th><th>계산</th><th style="text-align:right">인원</th></tr></thead>
+              <tbody id="selTbl"></tbody>
+            </table>
+            <div id="selVerdict" class="verdict warn" style="margin-top:12px"></div>
+            <div class="speak"><b>발표용 한 문장</b>“AI 선발의 적중률은 53%였습니다. 맥락을 넣자 74%가 됐습니다. 남은 26%의 학생에게는 사람이 필요하고, 그 26%가 우리가 지켜야 할 몫입니다.”</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== 진로 ===== -->
+      <div class="sim" id="sim-car">
+        <div class="simgrid">
+          <div class="card">
+            <p class="kicker">Scenario D</p>
+            <h3 style="font-size:16px;margin:4px 0 12px">10년 된 친구 vs 데이터 AI</h3>
+            <div class="ctl">
+              <div class="slider">
+                <div class="top"><label for="carPrior">이 길이 나에게 맞을 사전확률</label><span class="val" id="carPriorV">40%</span></div>
+                <input id="carPrior" type="range" min="5" max="90" step="1" value="40">
+              </div>
+              <div class="slider">
+                <div class="top"><label for="carAI">데이터 AI의 정확도</label><span class="val" id="carAIV">85 / 75</span></div>
+                <input id="carAI" type="range" min="50" max="100" step="1" value="85">
+                <p class="hint">민감도(맞는 길을 추천) — 특이도는 민감도보다 10%p 낮다고 가정.</p>
+              </div>
+              <div class="slider">
+                <div class="top"><label for="carFr">10년 된 친구의 정확도</label><span class="val" id="carFrV">70 / 70</span></div>
+                <input id="carFr" type="range" min="50" max="100" step="1" value="70">
+              </div>
+              <div class="row" style="gap:8px">
+                <div class="field" style="flex:1 1 130px"><label for="carSayAI">AI의 조언</label>
+                  <select id="carSayAI"><option value="1">추천한다</option><option value="0">추천하지 않는다</option></select>
+                </div>
+                <div class="field" style="flex:1 1 130px"><label for="carSayFr">친구의 조언</label>
+                  <select id="carSayFr"><option value="1">추천한다</option><option value="0">추천하지 않는다</option></select>
+                </div>
+              </div>
+              <div class="row" style="gap:8px">
+                <div class="field" style="flex:1 1 130px"><label for="carGain">잘됐을 때 얻는 것</label>
+                  <select id="carGain"><option value="100">100</option><option value="60">60</option><option value="200">200</option></select></div>
+                <div class="field" style="flex:1 1 130px"><label for="carLoss">잘못됐을 때 잃는 것</label>
+                  <select id="carLoss"><option value="80">80</option><option value="40">40</option><option value="150">150</option></select></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="big"><div><div class="num" id="carP">60.9%</div><div class="cap">지금 가진 증거로 본<br>‘이 길이 맞을 확률’</div></div></div>
+            <div class="chartbox" style="margin-top:12px">
+              <b style="font-size:12px;display:block;margin-bottom:6px">증거를 더할수록 확신은 어떻게 움직이나</b>
+              <svg id="carBars" viewBox="0 0 420 176" width="100%" height="auto" role="img" aria-label="사전확률과 각 조언 후 사후확률 막대 비교"></svg>
+            </div>
+            <div class="readout" style="margin-top:10px">
+              <div class="ro"><b id="carThr">44%</b><span>결정 문턱 p* = 손실/(이득+손실)</span></div>
+              <div class="ro"><b id="carAIp">69.4%</b><span>AI만 들었을 때</span></div>
+              <div class="ro"><b id="carFrp">60.9%</b><span>친구만 들었을 때</span></div>
+            </div>
+            <div id="carVerdict" class="verdict warn" style="margin-top:12px"></div>
+            <div class="speak"><b>발표용 한 문장</b>“AI는 확률을 주고, 친구는 사전확률을 줍니다. 둘의 조언이 갈리는 순간이 바로 ‘결정’이 아니라 ‘질문’을 해야 하는 순간입니다.”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+<section id="tab-talk" class="tabpane" role="tabpanel" aria-label="토론과 질문 준비실">
+      <div class="card">
+        <p class="kicker">Debate Kit</p>
+        <h2 style="font-size:19px;margin:4px 0 6px">찬반 논점 카드 — 눌러서 펼치기</h2>
+        <p class="lead">발표 뒤 토론에서 바로 쓸 수 있게, 쟁점마다 <b>찬성 · 반대 · 절충</b>을 한 장에 묶었습니다. 카드를 펼쳐 상대 주장의 약한 곳을 찾으세요.</p>
+      </div>
+      <div class="flips" id="flips" style="margin-top:12px"></div>
+
+      <div class="sec-title"><h2>구본권 작가 Q&amp;A 질문 빌더</h2><span>1인 2문 · 확인형 + 도전형</span></div>
+      <div class="card">
+        <p class="lead" style="margin-bottom:12px">쟁점과 질문 유형을 고르면 질문 문장을 만들어 줍니다. 그대로 읽지 말고 내 말로 한 번 다듬어 보세요. 두 개를 낼 때는 <b>유형을 섞는 것</b>이 중요합니다.</p>
+        <div class="builder">
+          <div class="field">
+            <label for="qbIssue">쟁점 · 책의 장</label>
+            <select id="qbIssue"></select>
+          </div>
+          <div class="field">
+            <label for="qbType">질문 유형</label>
+            <select id="qbType">
+              <option value="check">확인형 — 책의 논지를 더 깊이</option>
+              <option value="challenge">도전형 — 반례·긴장을 정면으로</option>
+              <option value="personal">경험형 — 저자의 삶과 태도</option>
+            </select>
+          </div>
+        </div>
+        <div class="out" id="qbOut" aria-live="polite"></div>
+        <div class="row" style="margin-top:11px">
+          <button class="btn" type="button" id="qbCopy">질문 복사</button>
+          <button class="btn sec" type="button" id="qbRandom">다른 질문 뽑기</button>
+          <span class="small muted" id="qbCount"></span>
+        </div>
+        <div class="speak" style="margin-top:14px"><b>질문 3문장 공식</b>① 책의 어느 장·어느 사례를 읽고 ② 무엇이 걸렸는지(내 경험·반례) ③ 그래서 어떻게 생각하시는지. 이 순서만 지키면 질문이 길어지지 않습니다.</div>
+      </div>
+
+      <div class="sec-title"><h2>키워드 퀴즈</h2><span>Slide 7 · 토론 전 워밍업</span></div>
+      <div class="card">
+        <div class="score" style="margin-bottom:14px">
+          <span>정답</span><b id="quizScore">0</b><span class="muted small">/ <span id="quizTotal">10</span> · 문항을 눌러 바로 확인</span>
+          <button class="btn sec" type="button" id="quizReset" style="margin-left:auto">다시 풀기</button>
+        </div>
+        <div class="quiz" id="quizRoot"></div>
+      </div>
+
+      <div class="sec-title"><h2>마무리 멘트</h2><span>Slide 30</span></div>
+      <div class="card">
+        <p class="lead">AI가 텍스트를 창작하고 판단하는 시대, 우리가 지켜야 할 것을 한 문장으로 남기면 발표가 닫힙니다.</p>
+        <div class="out" style="border-style:solid">“AI는 답을 빠르게 내놓지만, 물음을 만드는 일은 여전히 우리 몫입니다. 로봇 시대에 가장 필요한 것은 더 뛰어난 계산이 아니라, 무엇을 물을지 고르는 호기심이고, 그 호기심을 계속 굶주리게 두는 태도입니다.”</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn" type="button" id="closingCopy">멘트 복사</button>
+          <span class="small muted">발표 마지막 30초에 그대로 읽어도 됩니다.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>『로봇 시대, 인간의 일』(구본권, 어크로스) 독서 토론회 발표용 자료 · 슬라이드 30장(실제 31화면) 판독 정리 · 수치는 교육용 모형이며 실제 임상·정책 판단을 대체하지 않습니다.</p>
+    <p>베이즈 모형 가정: 의료는 검사 조건부 독립, 자율주행은 Poisson-Gamma(사전 신뢰도 고정), 선발은 두 집단 점수 정규분포(σ=15) 가정. 파일 하나로 오프라인 동작하며 외부 라이브러리를 쓰지 않습니다.</p>
+  </footer>
+</div>
+<script>
+'use strict';
+
+/* ============================================================
+   0. 유틸
+   ============================================================ */
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+function clamp(v,a,b){ return Math.min(b, Math.max(a, v)); }
+function pct(v, d){ return (v*100).toFixed(d===undefined?1:d) + '%'; }
+function num(v, d){ return Number(v).toFixed(d===undefined?2:d); }
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function hi(text, q){
+  if(!q) return esc(text);
+  var low = text.toLowerCase(), ql = q.toLowerCase(), i = low.indexOf(ql);
+  if(i < 0) return esc(text);
+  return esc(text.slice(0,i)) + '<mark>' + esc(text.slice(i, i+ql.length)) + '</mark>' + esc(text.slice(i+ql.length));
+}
+function copyText(t, btn){
+  var done = function(){
+    if(!btn) return;
+    var old = btn.textContent;
+    btn.textContent = '복사됨 ✓';
+    setTimeout(function(){ btn.textContent = old; }, 1400);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
+  } else { fallbackCopy(t); done(); }
+}
+function fallbackCopy(t){
+  var ta = document.createElement('textarea');
+  ta.value = t; ta.setAttribute('readonly','');
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ============================================================
+   1. 테마
+   ============================================================ */
+var themeBtn = $('#themeBtn');
+function syncThemeBtn(){
+  var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  themeBtn.textContent = dark ? '☀️ 라이트' : '🌙 다크';
+  themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+}
+themeBtn.addEventListener('click', function(){
+  var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  try{ localStorage.setItem('rw-theme', next); }catch(e){}
+  syncThemeBtn();
+  drawAll();
+});
+syncThemeBtn();
+
+/* ============================================================
+   2. 탭
+   ============================================================ */
+function showTab(name){
+  $$('.tab').forEach(function(b){
+    var on = b.getAttribute('data-tab') === name;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  $$('.tabpane').forEach(function(p){ p.classList.toggle('active', p.id === 'tab-' + name); });
+  if(name === 'sim') drawAll();
+}
+$$('.tab').forEach(function(b){ b.addEventListener('click', function(){ showTab(b.getAttribute('data-tab')); }); });
+
+/* ============================================================
+   3. 슬라이드 데이터 (30장 · 실제 31화면)
+   ============================================================ */
+var SLIDES = [
+  {n:'1',  p:1, t:'AI 시대, 인간의 역할에 대한 질문', d:'표지. 주제 “AI와 자율주행 시대, 인간의 일은 무엇인가?”, 부제 “독서 토론회를 바탕으로”, 발표자·팀명.', g:['표지']},
+  {n:'2',  p:1, t:'가정용 로봇의 일상화 전망', d:'테슬라·엔비디아 등 빅테크의 가정용 로봇 진출. 청소·다림질·요리 등 섬세한 가사 노동. 5년 내 보급 확대와 시장 60% 전망(전망치 인용).', g:['로봇','노동']},
+  {n:'3',  p:1, t:'로봇 산업의 잠재적 위험과 해결 과제', d:'휴머노이드 로봇 통제 불능 영상 논란, 돌발 행동·균형 상실. 가정 내 안전성 확보와 가격 인하라는 과제.', g:['안전','통제']},
+  {n:'4',  p:1, t:'교육 분야에서의 AI 대체 가능성', d:'교사와 학생이 모두 AI 로봇으로 대체되는 미래 상상. 스스로 지식을 전달·토론·업그레이드하는 시스템, 교육의 근본 변화 예고.', g:['교육','대체']},
+  {n:'5',  p:1, t:'뇌과학 기반 AI 발전 예측', d:'뇌과학자 김대식(KAIST) 전망 인용. 현재 AI → 10년 후 AGI(범용) → ASI(초지능)로의 도래.', g:['AGI','ASI','특이점']},
+  {n:'6',  p:1, t:'미래 사회에서의 인간의 역할과 선택', d:'우리가 사회 주역이 될 시기의 사회상 상상, AI 시대 새 법안의 필요성, 어떤 직업·선택·판단을 할 것인가.', g:['제도','법']},
+  {n:'7',  p:1, t:'토론 활성화를 위한 키워드 퀴즈', d:'퀴즈의 목적 안내. 경쟁이 아닌 책 메시지 이해를 위한 과정, 참여와 공유의 성숙한 청소년 토론 문화.', g:['퀴즈','토론']},
+  {n:'8',  p:1, t:'일상화된 인공지능 기술 사례', d:'자율주행 자동차, 자동 번역 시스템, AI 예술·창작, 생성형 AI의 등장.', g:['사례']},
+  {n:'9',  p:1, t:'기계 노동의 도래와 인간의 역할', d:'기계가 1차적 노동(가사·청소)을 대신하는 시대. “기계가 일을 대신하면 인간은 무엇을 하며 살 것인가”라는 새 노동 패러다임 질문.', g:['노동','질문']},
+  {n:'10', p:1, t:'디지털 문해력 — 미래 생존 기술', d:'13장(디지털 문법)의 실천적 결론. 기계 사용을 넘어선 디지털 환경 이해 능력, 미래 세대의 필수 생존 기술.', g:['13장','문해력']},
+  {n:'11', p:1, t:'딥러닝과 ‘갓생’', d:'딥러닝·머신러닝의 원리와 신조어 ‘갓생(God+인생)’. 계획적이고 부지런한 루틴으로 AI 시대의 주체로 성장하기.', g:['딥러닝','갓생']},
+  {n:'12', p:1, t:'인간 고유의 영역: 감정·호기심·공감', d:'AI가 할 수 없는 영역. 호모 파베르(도구의 인간)를 넘어선 존재 규정, 일과 노동이 바뀌는 속에서 지켜야 할 인간의 고유성.', g:['감정','공감','호모 파베르']},
+  {n:'13', p:1, t:'문명의 대전환기 — 오디세이아', d:'3,000년 전 트로이 전쟁을 배경으로 한 오디세이아가 지금 화두인 이유. 청동기에서 철기로 넘어간 위기와 변혁. 현대는 디지털 자본주의로의 전환.', g:['대전환','역사']},
+  {n:'14', p:1, t:'역사를 바꾼 혁명적 도구 — 불·인쇄술·AI', d:'불=인류 생존의 기반, 인쇄술(마르틴 루터)=지식 독점 타파와 권력 분산, AI=챗봇 출시 이후 스마트폰 이후 가장 파괴적인 기술 혁신.', g:['인쇄술','루터','혁명']},
+  {n:'15', p:2, t:'딜레마 — 인간의 직관 vs 기계의 데이터', d:'진로 추천: 10년 된 오랜 친구 vs 완벽한 데이터 분석 AI. 의료 진단: 10년 경력 의사 vs 정확도 높은 진단 AI.', g:['직관','데이터','의료']},
+  {n:'16', p:2, t:'AI 선발의 한계와 윤리적 딜레마', d:'장학생 선발: 교사 vs AI. 가정 형편·성장 배경·발전 가능성 등 ‘맥락’ 파악 불가. AI의 결과에 대해 누가 책임을 질 것인가.', g:['선발','공정','책임']},
+  {n:'17', p:2, t:'자율주행 시대와 알고리즘 윤리', d:'자율주행(1장 핵심)이 의료 진단·채용 심사와 함께 AI에 맡겨진 중대 판단 영역. 단순 기술이 아닌 ‘알고리즘의 윤리학’.', g:['자율주행','윤리','1장']},
+  {n:'18', p:2, t:'자율주행의 편의성과 효율성', d:'운전 피로 감소와 이동 편의 극대화, 어린이·노약자 픽업 문제 해결, 시스템 연동으로 도심 주차 공간 효율화.', g:['편익']},
+  {n:'19', p:2, t:'대량 실업의 경제적 위협', d:'택시·화물차 등 운수업 종사자의 대규모 실업 위기. 인간이 AI를 감시하는 보조 역할로 전락할 위험, 사고율 감소 이면의 경제적 타격.', g:['실업','운수업']},
+  {n:'20', p:2, t:'국가적 대안과 기본소득', d:'대규모 실업자 구제의 예산 한계, 기본소득 제도 도입 논의, “인간은 노동을 해서 먹고산다”는 18~19세기 패러다임의 붕괴.', g:['기본소득','복지']},
+  {n:'21', p:2, t:'산업혁명 사례 — 역사적 관점', d:'증기기관 시대의 러다이트(기계 파괴) 운동, 마차 운전수의 저항과 포드 자동차 상용화. 기존 직업 소멸 대신 새 직업이 창출된다는 반론.', g:['러다이트','산업혁명','반론']},
+  {n:'22', p:2, t:'자율주행 시스템의 취약점과 통제 불능', d:'모든 것이 전기로 움직이는 AI 시스템의 한계, 천재지변 대처, 통신 두절·배터리 방전 시 대규모 혼란과 안전 문제.', g:['통제 불능','취약점']},
+  {n:'23', p:2, t:'자율주행 도입 — 반대 의견 보완 방안', d:'자율주행 토론의 결론. 도입 시 반대 입장의 우려를 어떻게 보완할 것인가.', g:['보완','결론']},
+  {n:'24+', p:2, t:'AI와 인간의 조화로운 공존', d:'번호 없는 삽입 슬라이드. 일자리를 지키면서 기술의 편리함을 누리는 하이브리드 접근, 효율성(AI)과 안전·책임(인간)의 조화.', g:['하이브리드','공존']},
+  {n:'24', p:3, t:'인간 고유의 능력 — 호기심의 불멸성', d:'9장(호기심의 인류학). 1966년 일라이자 사례: 인간의 말을 바탕으로 한 표면적 질문. 기계는 ‘답을 사놓는 존재’, 인간은 ‘질문하는 존재’.', g:['일라이자','호기심','9장']},
+  {n:'25', p:3, t:'뇌과학으로 본 호기심의 근원', d:'두뇌 신경 다발 간 전기 신호의 복잡한 현상. 기계가 뇌를 시뮬레이션할 수는 있어도 의식 현상을 완벽히 모방할 수는 없다. 실패하며 “왜?”를 묻는 것이 역사의 원동력.', g:['뇌과학','의식']},
+  {n:'26', p:3, t:'스티브 잡스 — Stay Hungry, Stay Foolish', d:'“굶주려라”=끝없는 호기심과 새로움에의 도전, “어리석어라”=타인의 손가락질(일반화의 오류)을 두려워하지 않기. 기계의 완벽함에 맞서는 인간의 위대한 어리석음.', g:['잡스','도전']},
+  {n:'27', p:3, t:'미래 사회를 위한 교육 혁신', d:'태재대학교의 혁신적 교육 시스템 사례. 주입식 탈피(교사 발언 비중 축소), 토론 중심·사회 현상 적용·결과물 도출 교육.', g:['태재대','교육']},
+  {n:'28', p:3, t:'팀별 발표 준비 가이드', d:'5명 1개 조 편성, 최대 120분 팀 회의, 주제와 메시지를 담은 PPT 발표 자료 1부 완성, 시각 자료 활용과 질문 유도.', g:['팀','PPT']},
+  {n:'29', p:3, t:'작가와의 만남 — Q&A 준비', d:'오후 4시 발표 종료 후 구본권 작가 강연 참석. 참가자 1인당 2개의 심층 질문 준비, 지식 습득을 넘어선 교감과 생각의 확장.', g:['구본권','Q&A']},
+  {n:'30', p:3, t:'마무리 — AI 시대의 인간다움과 다짐', d:'AI가 텍스트를 창작하고 판단하는 시대에 우리가 지켜야 할 것. 로봇 시대에 가장 필요한 ‘인간다움’에 대한 고민, 성장하는 갓생 청소년이 되기를.', g:['마무리','인간다움']}
+];
+
+var partName = {1:'① 전환기', 2:'② 딜레마', 3:'③ 해법'};
+var curPart = 'all', curQuery = '';
+
+function renderSlides(){
+  var grid = $('#slideGrid'), q = curQuery.trim().toLowerCase();
+  var list = SLIDES.filter(function(s){
+    if(curPart !== 'all' && String(s.p) !== curPart) return false;
+    if(!q) return true;
+    var hay = (s.t + ' ' + s.d + ' ' + s.g.join(' ')).toLowerCase();
+    return hay.indexOf(q) >= 0;
+  });
+  grid.innerHTML = list.map(function(s){
+    var tags = s.g.slice(0,3).map(function(g){ return '<span class="tag plain">' + esc(g) + '</span>'; }).join('');
+    return '<article class="slide p' + s.p + '">' +
+      '<div class="head"><span class="num">' + esc(s.n) + '</span><h4>' + hi(s.t, curQuery) + '</h4></div>' +
+      '<p>' + hi(s.d, curQuery) + '</p>' +
+      '<div class="foot">' + tags + '<span class="tag">' + partName[s.p] + '</span></div>' +
+      '</article>';
+  }).join('');
+  $('#slideEmpty').hidden = list.length > 0;
+  $('#slideCount').textContent = list.length + ' / ' + SLIDES.length + '개 화면';
+}
+$('#q').addEventListener('input', function(e){ curQuery = e.target.value; renderSlides(); });
+$$('#chips .chip').forEach(function(c){
+  c.addEventListener('click', function(){
+    $$('#chips .chip').forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on');
+    curPart = c.getAttribute('data-part');
+    renderSlides();
+  });
+});
+renderSlides();
+
+/* ============================================================
+   4. 찬반 카드
+   ============================================================ */
+var FLIPS = [
+  {t:'의료 진단을 AI에게 맡겨도 되는가', pro:'정확도·속도·비용 우위. 야간·오지에서 사람이 없는 시간에도 1차 판독이 가능하고, 판독 편차가 줄어든다.', con:'환자의 말·맥락·삶의 조건을 모른다. 설명 책임과 최종 판단의 책임은 여전히 사람에게 남는다.', mid:'AI 1차 판독 + 의사 최종 확정(이중 판독). 애매 구간(사후확률 30~70%)은 반드시 사람이 다시 본다.'},
+  {t:'AI 장학생 선발, 공정한가', pro:'교사의 주관·암묵적 편견을 줄이고, 대량 지원자를 일관된 기준으로 처리한다.', con:'가정 형편·성장 배경·발전 가능성 같은 맥락이 빠져 적합자를 놓치고, 과거 편향을 재생산한다.', mid:'AI는 후보 압축만. 결정은 사람이 하고, 탈락자에게 근거 공개와 이의제기 절차를 준다.'},
+  {t:'자율주행을 전면 도입해야 하는가', pro:'인적 오류 제거로 사고율을 낮추고, 어린이·노약자의 이동권을 넓히며, 주차·교통 효율이 오른다.', con:'운수업 대량 실업, 통신 두절·해킹 시 동시다발 마비, 사고 책임 공백.', mid:'한정 구역 단계 도입 + 원격 관제 인력 하한 + 사고 로그 공개 + 책임 배분 법제화를 먼저.'},
+  {t:'기본소득은 답인가', pro:'노동과 소득의 연결이 끊기는 전환기에 최소 생활을 보장하고, 재교육·창업의 시간을 사 준다.', con:'재정 부담이 크고 노동 유인을 낮출 수 있으며, 기존 복지를 대체하면 사각지대가 생긴다.', mid:'전면 기본소득보다 ‘전환기 소득 보전 + 재교육 수당 + 근로시간 단축 실험’의 조합부터.'},
+  {t:'AI는 인간의 일을 없애는가', pro:'반복·정형 업무는 확실히 사라진다. 사무·분석·번역·제작의 초급 영역부터 대체된다.', con:'인지 노동까지 대체되면 ‘새 직업으로 이동’이라는 과거의 안전판이 작동하지 않는다.', mid:'총량은 늘어날 수 있어도 ‘전환 속도’가 문제. 사라지는 사람의 비용을 사회가 나눠 낸다.'}
+];
+$('#flips').innerHTML = FLIPS.map(function(f){
+  return '<details class="flip"><summary>' + esc(f.t) + '</summary><div class="flipbody">' +
+    '<div class="side pro"><b>찬성</b><span>' + esc(f.pro) + '</span></div>' +
+    '<div class="side con"><b>반대</b><span>' + esc(f.con) + '</span></div>' +
+    '<div class="side mid"><b>절충안</b><span>' + esc(f.mid) + '</span></div>' +
+    '</div></details>';
+}).join('');
+
+/* ============================================================
+   5. 질문 빌더
+   ============================================================ */
+var ISSUES = [
+  {id:'ch1', lbl:'1장 · 자율주행과 알고리즘 윤리', ref:'1장 알고리즘 윤리학',
+    check:'1장에서 자율주행 사고의 책임 문제를 다루셨는데, 실제 규제는 ‘안전 증명’과 ‘책임 배분’ 중 무엇을 먼저 정해야 한다고 보십니까?',
+    challenge:'1장은 자율주행의 윤리를 기술 문제로 정리하셨습니다. 그런데 운수업 종사자의 실업은 윤리가 아니라 생계의 문제입니다. 두 문제를 같은 장에서 다룰 수 있다고 보십니까?',
+    personal:'자율주행차를 직접 타 보신 적이 있습니까? 그 경험이 1장의 결론을 바꾸었는지 궁금합니다.'},
+  {id:'ch4', lbl:'4장 · 일자리와 러다이트 반론', ref:'4장 일자리의 경제학',
+    check:'4장의 러다이트 사례는 “결국 새 직업이 생긴다”는 낙관으로 읽힙니다. 그 낙관이 성립하는 조건을 한 가지 꼽는다면 무엇입니까?',
+    challenge:'러다이트도 틀린 예측이 아니라 ‘너무 이른 시점의 정확한 공포’였다고 생각합니다. 전환기에 사라지는 사람들의 비용은 누가 부담해야 합니까?',
+    personal:'기자로 일하시면서 AI 때문에 본인의 업무 방식이 실제로 바뀐 순간이 있었습니까?'},
+  {id:'ch9', lbl:'9장 · 호기심과 질문하는 존재', ref:'9장 호기심의 인류학',
+    check:'9장은 호기심을 인간 고유의 경쟁력으로 놓습니다. 생성형 AI가 꽤 그럴듯한 질문을 만드는 지금도 같은 결론이라고 보십니까?',
+    challenge:'AI가 질문을 잘 만드는 시대에 ‘질문하는 존재’라는 구분은 유지될 수 있을까요? 인간의 질문과 기계의 질문을 가르는 기준이 무엇인지 여쭙고 싶습니다.',
+    personal:'호기심이 꺾였던 순간과 다시 살아난 순간이 있으셨다면, 어떤 계기였는지 듣고 싶습니다.'},
+  {id:'ch12', lbl:'12장 · 생성형 AI와 창의성', ref:'12장 대량 창의성 시대',
+    check:'12장은 창의성의 민주화를 말합니다. 동시에 창작자의 생계 문제도 커졌는데, 두 결론을 어떻게 화해시키십니까?',
+    challenge:'창작물의 가치는 ‘결과물’보다 ‘과정’에 있다는 주장에 동의하십니까? 그렇다면 AI 창작물의 가치는 어떻게 측정되어야 할까요?',
+    personal:'글을 쓰실 때 AI를 어디까지 쓰시고, 어디서 선을 그으시는지 궁금합니다.'},
+  {id:'ch13', lbl:'13장 · 디지털 문법과 문해력', ref:'13장 디지털 문법',
+    check:'13장의 디지털 문법에서 학생들에게 가장 먼저 가르쳐야 할 한 가지를 꼽는다면 무엇입니까?',
+    challenge:'코드 리터러시를 모든 학생에게 요구하는 것은 또 하나의 경쟁을 만드는 일이 아닐까요? 최소선은 어디까지라고 보십니까?',
+    personal:'고등학생이 지금 당장 시작할 수 있는 ‘디지털 문법’ 공부 한 가지를 추천해 주시겠습니까?'},
+  {id:'ch16', lbl:'16세기 인쇄술과 AI의 유비', ref:'14번 슬라이드 · 인쇄술',
+    check:'인쇄술은 지식 독점을 깨뜨렸지만 종교전쟁과 마녀사냥이라는 대가도 낳았습니다. AI도 같은 격변의 대가를 치를까요?',
+    challenge:'인쇄술과 AI를 같은 ‘혁명적 도구’로 묶는 유비에는 한계가 있다고 봅니다. 도구가 스스로 판단하는 경우와 아닌 경우는 다르지 않을까요?',
+    personal:'역사에서 AI 시대의 답을 찾을 수 있다고 보십니까, 아니면 역사에 없는 상황이라고 보십니까?'},
+  {id:'bias', lbl:'데이터 편향과 공정성', ref:'10장 인공지능 판사 · 16번 슬라이드',
+    check:'AI 판사 장에서 설명 가능성 없는 알고리즘의 위험을 지적하셨습니다. 설명 가능성과 정확성 중 어느 쪽을 포기하시겠습니까?',
+    challenge:'AI가 과거 데이터를 학습하면 과거의 편향을 재생산합니다. 이때 문제는 알고리즘이 아니라 데이터의 사전확률이라고 봅니다. 이 구분에 동의하십니까?',
+    personal:'취재 과정에서 알고리즘의 차별을 직접 확인하신 사례가 있습니까?'},
+  {id:'basic', lbl:'기본소득과 노동의 의미', ref:'6장 여가의 인문학 · 20번 슬라이드',
+    check:'기본소득은 이 책의 결론입니까, 아니면 여러 대안 중 하나입니까?',
+    challenge:'노동이 사라진 사회에서 ‘일’의 의미를 무엇으로 대체할 수 있다고 보십니까? 여가를 견디는 훈련도 교육이어야 할까요?',
+    personal:'저자 본인이 일을 하지 않는 하루를 상상하면 어떤 감정이 드십니까?'}
+];
+
+var qbIssue = $('#qbIssue'), qbType = $('#qbType'), qbOut = $('#qbOut');
+qbIssue.innerHTML = ISSUES.map(function(it){ return '<option value="' + it.id + '">' + esc(it.lbl) + '</option>'; }).join('');
+$('#qbCount').textContent = ISSUES.length + '개 쟁점 × 3유형';
+function renderQ(){
+  var it = ISSUES.filter(function(x){ return x.id === qbIssue.value; })[0] || ISSUES[0];
+  var t = qbType.value;
+  var body = t === 'check' ? it.check : (t === 'challenge' ? it.challenge : it.personal);
+  qbOut.innerHTML = esc(body) + '<span class="ref">근거 · ' + esc(it.ref) + '</span>';
+}
+qbIssue.addEventListener('change', renderQ);
+qbType.addEventListener('change', renderQ);
+renderQ();
+$('#qbCopy').addEventListener('click', function(){ copyText(qbOut.textContent, this); });
+$('#qbRandom').addEventListener('click', function(){
+  var types = ['check','challenge','personal'];
+  qbIssue.selectedIndex = Math.floor(Math.random()*ISSUES.length);
+  qbType.value = types[Math.floor(Math.random()*types.length)];
+  renderQ();
+});
+$('#closingCopy').addEventListener('click', function(){
+  copyText('AI는 답을 빠르게 내놓지만, 물음을 만드는 일은 여전히 우리 몫입니다. 로봇 시대에 가장 필요한 것은 더 뛰어난 계산이 아니라, 무엇을 물을지 고르는 호기심이고, 그 호기심을 계속 굶주리게 두는 태도입니다.', this);
+});
+
+/* ============================================================
+   6. 키워드 퀴즈
+   ============================================================ */
+var QUIZ = [
+  {q:'유병률 1%인 병에 대해 정확도 95%인 검사가 “양성”을 냈다. 실제로 병일 확률은?', o:['약 16%','약 95%','약 50%','약 5%'], a:0, e:'정확도는 우도일 뿐. 사전확률(유병률)이 낮으면 위양성이 많아져 사후확률이 크게 떨어집니다.'},
+  {q:'1966년, 사람들이 상담자로 착각했던 대화 프로그램의 이름은?', o:['일라이자(ELIZA)','알파고','왓슨','시리'], a:0, e:'바이츠바움의 일라이자. 기계가 이해한 것이 아니라 인간이 의미를 부여한 사례입니다.'},
+  {q:'1억 km를 무사고로 달린 자율주행차. 95% 신뢰 상한(rule of three)은?', o:['0건/억km','3건/억km','30건/억km','알 수 없음'], a:1, e:'사고 0건일 때 95% 상한 ≈ 3 ÷ 주행거리. 무사고가 안전의 증명이 아닌 이유입니다.'},
+  {q:'러다이트(기계 파괴) 운동이 일어난 시기와 지역은?', o:['18세기 말 프랑스','19세기 초 영국','20세기 초 미국','17세기 네덜란드'], a:1, e:'1811~1816년 영국. 증기기관으로 일자리를 잃은 직조공들의 운동입니다.'},
+  {q:'『로봇 시대, 인간의 일』의 저자는?', o:['김대식','구본권','염재호','마틴 루터'], a:1, e:'구본권. 언론인이자 디지털 인문학자로, 이 책은 개정증보 2판까지 나왔습니다.'},
+  {q:'이 책이 인간 고유의 경쟁력으로 꼽는 것은?', o:['계산 속도','기억력','호기심(질문하는 힘)','정확도'], a:2, e:'9장 호기심의 인류학. 기계는 답을 내놓고, 인간은 질문을 만든다는 구분입니다.'},
+  {q:'슬라이드 16이 AI 선발의 한계로 든 ‘맥락’의 예가 아닌 것은?', o:['가정 형편','성장 배경','발전 가능성','시험 성적'], a:3, e:'성적은 데이터에 잘 남습니다. AI가 놓치는 것은 데이터에 잘 남지 않는 맥락입니다.'},
+  {q:'태재대식 수업의 특징으로 가장 알맞은 것은?', o:['주입식 강의와 필기시험','토론·프로젝트 중심 액티브 러닝','온라인 녹화 강의만 수강','교수가 100분간 설명'], a:1, e:'100분 수업을 토론·프로젝트로 채우고, 교수는 퍼실리테이터 역할을 합니다.'},
+  {q:'슬라이드 5가 인용한 AI 발전 단계의 순서는?', o:['ASI → AGI → AI','AI → ASI → AGI','AI → AGI → ASI','AGI → AI → ASI'], a:2, e:'현재의 인공지능(AI) → 범용 인공지능(AGI) → 초지능(ASI).'},
+  {q:'사후확률을 ‘행동’으로 바꿀 때 반드시 함께 넣어야 하는 것은?', o:['오판 비용(손실함수)','연산 속도','데이터 크기','사용자 수'], a:0, e:'사후확률 16%가 낮아 보여도, 놓쳤을 때의 손실이 크면 16%에서도 행동해야 합니다.'}
+];
+var quizState = [];
+function buildQuiz(){
+  quizState = QUIZ.map(function(){ return -1; });
+  $('#quizRoot').innerHTML = QUIZ.map(function(item, qi){
+    var opts = item.o.map(function(o, oi){
+      return '<button class="opt" type="button" data-q="' + qi + '" data-o="' + oi + '">' + esc(o) + '</button>';
+    }).join('');
+    return '<div class="q" id="q' + qi + '">' +
+      '<div class="qt"><em>Q' + (qi+1) + '.</em>' + esc(item.q) + '</div>' +
+      '<div class="opts">' + opts + '</div>' +
+      '<div class="exp">' + esc(item.e) + '</div></div>';
+  }).join('');
+  $('#quizTotal').textContent = QUIZ.length;
+  updateScore();
+}
+function updateScore(){
+  var s = quizState.filter(function(v, i){ return v === QUIZ[i].a; }).length;
+  $('#quizScore').textContent = s;
+}
+$('#quizRoot').addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.opt') : null;
+  if(!b || b.disabled) return;
+  var qi = +b.getAttribute('data-q'), oi = +b.getAttribute('data-o');
+  var box = $('#q' + qi);
+  var opts = $$('.opt', box);
+  var isRight = (oi === QUIZ[qi].a);
+  opts.forEach(function(o, i){
+    o.disabled = true;
+    if(i === QUIZ[qi].a) o.classList.add('ok');
+  });
+  if(!isRight) b.classList.add('no');
+  quizState[qi] = isRight ? QUIZ[qi].a : -2;
+  box.classList.add('done');
+  updateScore();
+});
+$('#quizReset').addEventListener('click', buildQuiz);
+buildQuiz();
+
+/* ============================================================
+   7. 수학 도구
+   ============================================================ */
+function erf(x){
+  var s = x < 0 ? -1 : 1; x = Math.abs(x);
+  var t = 1 / (1 + 0.3275911 * x);
+  var y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return s * y;
+}
+function Phi(x){ return 0.5 * (1 + erf(x / Math.SQRT2)); }
+function PhiInv(p){
+  p = clamp(p, 1e-6, 1 - 1e-6);
+  var a = [-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00];
+  var b = [-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01];
+  var c = [-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00];
+  var d = [7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00];
+  var q, r;
+  if(p < 0.02425){
+    q = Math.sqrt(-2 * Math.log(p));
+    return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  if(p > 1 - 0.02425){
+    q = Math.sqrt(-2 * Math.log(1 - p));
+    return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5]) / ((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1);
+  }
+  q = p - 0.5; r = q * q;
+  return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q / (((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
+}
+function lgamma(z){
+  var g = 7;
+  var c = [0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313, -176.61502916214059, 12.507343278686905, -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+  if(z < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * z)) - lgamma(1 - z);
+  z -= 1;
+  var x = c[0];
+  for(var i = 1; i < g + 2; i++) x += c[i] / (z + i);
+  var t = z + g + 0.5;
+  return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+}
+function gPdf(x, a, b){ if(x <= 0) return 0; return Math.exp(a * Math.log(b) + (a - 1) * Math.log(x) - b * x - lgamma(a)); }
+function gCdf(x, a, b){
+  if(x <= 0) return 0;
+  var n = 600, h = x / n, s = gPdf(0, a, b) + gPdf(x, a, b);
+  for(var i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * gPdf(i * h, a, b);
+  return clamp(s * h / 3, 0, 1);
+}
+function gQuant(p, a, b){
+  var lo = 0, hi = (a + 10 * Math.sqrt(a)) / b + 1;
+  for(var i = 0; i < 60; i++){
+    var m = (lo + hi) / 2;
+    if(gCdf(m, a, b) < p) lo = m; else hi = m;
+  }
+  return (lo + hi) / 2;
+}
+function update(p, sens, spec, positive){
+  var num = positive ? p * sens : p * (1 - sens);
+  var den = num + (positive ? (1 - p) * (1 - spec) : (1 - p) * spec);
+  return den <= 0 ? p : num / den;
+}
+function post(p, sens, spec){ return update(p, sens, spec, true); }
+
+/* ============================================================
+   8. 의료 시나리오
+   ============================================================ */
+var medEls = {
+  prev: $('#medPrev'), sens: $('#medSens'), spec: $('#medSpec'), cost: $('#medCost'), second: $('#medSecond')
+};
+var medDotsBuilt = false, medDotsArr = [];
+function buildMedDots(){
+  var g = '', r, c;
+  for(r = 0; r < 25; r++){
+    for(c = 0; c < 40; c++){
+      g += '<circle data-i="' + (r * 40 + c) + '" cx="' + (6 + c * 6) + '" cy="' + (6 + r * 6) + '" r="2.15" style="fill:var(--line)"/>';
+    }
+  }
+  $('#medDots').innerHTML = g;
+  medDotsArr = $$('circle', $('#medDots'));
+  medDotsBuilt = true;
+}
+function drawMed(){
+  var p = +medEls.prev.value / 100, sens = +medEls.sens.value / 100, spec = +medEls.spec.value / 100;
+  var cost = +medEls.cost.value, useSecond = medEls.second.checked;
+  $('#medPrevV').textContent = pct(p, 1);
+  $('#medSensV').textContent = pct(sens, 0);
+  $('#medSpecV').textContent = pct(spec, 0);
+  $('#medCostV').textContent = cost + '×';
+
+  var p1 = post(p, sens, spec);
+  var p2 = useSecond ? post(p1, sens, spec) : p1;
+  var finalP = useSecond ? p2 : p1;
+
+  $('#medP').textContent = pct(p1);
+  $('#medP2').textContent = pct(p2);
+  $('#medSecondBox').hidden = !useSecond;
+  $('#medGauge').setAttribute('stroke-dasharray', (p1 * 100).toFixed(2) + ' 100');
+  $('#medGauge').style.stroke = p1 > 0.5 ? 'var(--brand)' : 'var(--amber)';
+
+  var n = 1000;
+  var c = {
+    tp: n * p * sens, fn: n * p * (1 - sens),
+    fp: n * (1 - p) * (1 - spec), tn: n * (1 - p) * spec
+  };
+  $('#medCounts').textContent = '양성 ' + Math.round(c.tp + c.fp) + '명 / 총 ' + n + '명';
+  if(!medDotsBuilt) buildMedDots();
+  // 누적 경계(반올림 오차를 뒤에서 흡수)
+  var order = ['tp', 'fn', 'fp', 'tn'];
+  var colors = {tp:'var(--brand)', fn:'var(--rose)', fp:'var(--amber)', tn:'var(--line)'};
+  var bounds = [], acc = 0;
+  order.forEach(function(k){ acc += c[k]; });
+  var totalRound = 0;
+  order.forEach(function(k, i){
+    var v = (i == order.length - 1) ? n - totalRound : Math.round(n * (c[k] / acc));
+    totalRound += v;
+    bounds.push(totalRound);
+  });
+  for(var i = 0; i < n; i++){
+    var col = colors.tn;
+    if(i < bounds[0]) col = colors.tp;
+    else if(i < bounds[1]) col = colors.fn;
+    else if(i < bounds[2]) col = colors.fp;
+    if(medDotsArr[i]) medDotsArr[i].style.fill = col;
+  }
+
+  var tbody = [
+    ['실제 환자', n + ' × ' + pct(p,1), Math.round(n * p) + '명'],
+    ['진양성(병 있고 양성)', Math.round(n*p) + ' × ' + pct(sens,0), num(c.tp, 1) + '명'],
+    ['위양성(건강한데 양성)', Math.round(n*(1-p)) + ' × ' + pct(1-spec,0), num(c.fp, 1) + '명'],
+    ['양성 판정 총계', num(c.tp,1) + ' + ' + num(c.fp,1), num(c.tp + c.fp, 1) + '명'],
+    ['사후확률 P(병|양성)', num(c.tp,1) + ' ÷ ' + num(c.tp + c.fp,1), pct(p1, 1)]
+  ];
+  $('#medTbl').innerHTML = tbody.map(function(r){
+    return '<tr><td>' + esc(r[0]) + '</td><td class="mono">' + esc(r[1]) + '</td><td class="n">' + esc(r[2]) + '</td></tr>';
+  }).join('');
+
+  var thr = 1 / (1 + cost);
+  $('#medThr').textContent = pct(thr, 1);
+  $('#medPPV').textContent = pct(p1);
+  $('#medNPV').textContent = pct(c.tn / (c.tn + c.fn), 1);
+
+  var v = $('#medVerdict');
+  if(finalP >= thr){
+    v.className = 'verdict good';
+    v.innerHTML = '<b>결정: 검사·치료를 진행한다.</b> 최종 사후확률 ' + pct(finalP) + '가 결정 문턱 ' + pct(thr) + '보다 높습니다. ' +
+      (useSecond ? '의사의 2차 판독이 사전확률을 끌어올렸기 때문입니다.' : '의사가 한 번 더 보면 확률이 ' + pct(p2) + '로 올라갑니다.');
+  } else {
+    v.className = 'verdict warn';
+    v.innerHTML = '<b>결정: 경과 관찰 또는 재검사.</b> 사후확률 ' + pct(finalP) + '가 문턱 ' + pct(thr) + '보다 낮습니다. 놓칠 위험이 작다면 굳이 치료하지 않습니다.';
+  }
+}
+Object.keys(medEls).forEach(function(k){
+  medEls[k].addEventListener('input', drawMed);
+  medEls[k].addEventListener('change', drawMed);
+});
+
+/* ============================================================
+   9. 자율주행 시나리오
+   ============================================================ */
+var sdEls = { human: $('#sdHuman'), dist: $('#sdDist'), events: $('#sdEvents') };
+function drawSD(){
+  var lh = +sdEls.human.value, n = +sdEls.dist.value, k = +sdEls.events.value;
+  $('#sdHumanV').textContent = lh.toFixed(1) + ' /억km';
+  $('#sdDistV').textContent = (n < 1 ? n.toFixed(1) : Math.round(n)) + '억 km';
+  $('#sdEventsV').textContent = k + '건';
+
+  var a = 2 + k, b = 2 / lh + n;
+  var mean = a / b;
+  var q05 = gQuant(0.05, a, b), q95 = gQuant(0.95, a, b);
+  var pLess = gCdf(lh, a, b);
+
+  $('#sdMean').textContent = num(mean, 2);
+  $('#sdProb').textContent = pct(pLess, 1);
+  $('#sdUpper').textContent = num(q95, 2);
+  $('#sdCI').textContent = num(q05, 2) + '–' + num(q95, 2);
+
+  // chart
+  var W = 420, H = 200, padL = 34, padB = 28, padT = 14, padR = 14;
+  var xmax = Math.max(q95 * 1.2, lh * 1.5, mean * 2.4, 0.12);
+  var xs = function(x){ return padL + (x / xmax) * (W - padL - padR); };
+  var ys = function(y){ return H - padB - (y / peak) * (H - padB - padT); };
+  var peak = gPdf(a > 1 ? (a - 1) / b : 0.0001, a, b) * 1.12;
+  if(!isFinite(peak) || peak <= 0) peak = 1;
+  function curve(x0, x1, steps){
+    var pts = [], i, x;
+    for(i = 0; i <= steps; i++){
+      x = x0 + (x1 - x0) * i / steps;
+      pts.push(xs(x).toFixed(1) + ',' + ys(gPdf(x, a, b)).toFixed(1));
+    }
+    return pts;
+  }
+  var all = curve(0, xmax, 120);
+  var ciPts = curve(q05, q95, 60);
+  var chart = '';
+  chart += '<rect x="' + padL + '" y="' + padT + '" width="' + (W - padL - padR) + '" height="' + (H - padB - padT) + '" fill="none"/>';
+  chart += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--line)"/>';
+  chart += '<polygon points="' + xs(0) + ',' + (H - padB) + ' ' + all.join(' ') + ' ' + xs(xmax) + ',' + (H - padB) + '" fill="var(--brand)" opacity=".13"/>';
+  chart += '<polygon points="' + xs(q05) + ',' + (H - padB) + ' ' + ciPts.join(' ') + ' ' + xs(q95) + ',' + (H - padB) + '" fill="var(--brand)" opacity=".22"/>';
+  chart += '<polyline points="' + all.join(' ') + '" fill="none" stroke="var(--brand)" stroke-width="2.4" stroke-linejoin="round"/>';
+  chart += '<line x1="' + xs(lh) + '" y1="' + padT + '" x2="' + xs(lh) + '" y2="' + (H - padB) + '" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4"/>';
+  chart += '<text x="' + (xs(lh) + 6) + '" y="' + (padT + 12) + '" font-size="10.5" fill="var(--rose)" font-weight="700">인간 ' + num(lh,1) + '</text>';
+  chart += '<text x="' + (xs(mean)) + '" y="' + (ys(gPdf(mean, a, b)) - 6) + '" font-size="10.5" fill="var(--brand-2)" font-weight="800" text-anchor="middle">AI ' + num(mean,2) + '</text>';
+  chart += '<text x="' + padL + '" y="' + (H - 8) + '" font-size="10" fill="var(--faint)">0</text>';
+  chart += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" font-size="10" fill="var(--faint)" text-anchor="end">' + num(xmax,1) + ' 건/억km</text>';
+  $('#sdChart').innerHTML = chart;
+
+  var ok1 = pLess >= 0.95, ok2 = q95 < lh;
+  $('#sdTbl').innerHTML = [
+    ['P(AI 사고율 < 인간) ≥ 95%', pct(pLess, 1), ok1],
+    ['95% 상한 < 인간 사고율', num(q95, 2) + ' < ' + num(lh, 2), ok2],
+    ['사후 평균 < 인간 사고율', num(mean, 2) + ' < ' + num(lh, 2), mean < lh]
+  ].map(function(r){
+    return '<tr><td>' + esc(r[0]) + '</td><td class="n">' + esc(r[1]) + '</td><td style="color:' + (r[2] ? 'var(--ok)' : 'var(--rose)') + ';font-weight:800">' + (r[2] ? '충족' : '미충족') + '</td></tr>';
+  }).join('');
+
+  var v = $('#sdVerdict');
+  if(ok1 && ok2){
+    v.className = 'verdict good';
+    v.innerHTML = '<b>판단: 한정 구역 실증을 거쳐 배포를 검토할 수 있다.</b> 주행거리 ' + (n < 1 ? n.toFixed(1) : Math.round(n)) + '억 km, 사고 ' + k + '건이면 “인간보다 안전할 확률”이 ' + pct(pLess,1) + '이고, 최악의 경우(' + num(q95,2) + ')도 인간보다 낮킵니다.';
+  } else if(ok1){
+    v.className = 'verdict warn';
+    v.innerHTML = '<b>판단: 아직은 근거 부족.</b> 평균은 인간보다 낮아 보이나 95% 상한(' + num(q95,2) + ')이 인간 기준(' + num(lh,2) + ')을 넘습니다. “낮다”가 아니라 “낮을 가능성이 높다”까지만 말할 수 있습니다.';
+  } else {
+    v.className = 'verdict bad';
+    v.innerHTML = '<b>판단: 배포 근거가 되지 못한다.</b> P(AI < 인간) = ' + pct(pLess,1) + '. ' + (k === 0 ? '사고 0건이어도 rule of three 상한은 ' + num(3 / n, 2) + '건/억km입니다.' : '주행거리를 늘리거나 사고 원인을 분리해 다시 봐야 합니다.');
+  }
+}
+Object.keys(sdEls).forEach(function(k){ sdEls[k].addEventListener('input', drawSD); });
+
+/* ============================================================
+   10. AI 선발 시나리오
+   ============================================================ */
+var selEls = { prior: $('#selPrior'), sens: $('#selSens'), spec: $('#selSpec'), cut: $('#selCut'), ctx: $('#selContext') };
+function drawSel(){
+  var p = +selEls.prior.value / 100;
+  var sens0 = +selEls.sens.value / 100, spec0 = +selEls.spec.value / 100;
+  var ctx = selEls.ctx.checked;
+  var s = clamp(sens0, 0.5, 0.995);
+  var t = clamp(spec0 + (ctx ? 0.12 : 0), 0.5, 0.995);
+  var cut = +selEls.cut.value;
+  var SIG = 15;
+  $('#selPriorV').textContent = pct(p, 0);
+  $('#selSensV').textContent = pct(sens0, 0);
+  $('#selSpecV').textContent = pct(spec0, 0);
+  $('#selCutV').textContent = cut + '점';
+
+  var mu1 = 50 + SIG * PhiInv(s), mu0 = 50 - SIG * PhiInv(t);
+
+  function tcdf(v, mu){ return Phi((v - mu) / SIG); }
+  function tpdf(v, mu){ var z = (v - mu) / SIG; return Math.exp(-0.5 * z * z) / (SIG * Math.sqrt(2 * Math.PI)); }
+  var sensC = 1 - tcdf(cut, mu1), specC = tcdf(cut, mu0);
+  var N = 1000;
+  var tp = N * p * sensC, fn = N * p * (1 - sensC), fp = N * (1 - p) * (1 - specC);
+  var pass = tp + fp;
+  var ppvC = pass > 0 ? tp / pass : 0;
+
+  $('#selPPV').textContent = pct(ppvC, 1);
+  $('#selPass').textContent = Math.round(pass) + '명';
+  $('#selFN').textContent = Math.round(fn) + '명';
+
+  $('#selTbl').innerHTML = [
+    ['통과자 중 진짜 적합', num(tp,0) + ' ÷ ' + num(pass,0), Math.round(pass) + '명'],
+    ['그중 실제 적합자', '—', Math.round(tp) + '명'],
+    ['위양성(부적합인데 통과)', '—', Math.round(fp) + '명'],
+    ['놓친 적합자(위음성)', '—', Math.round(fn) + '명']
+  ].map(function(r){
+    return '<tr><td>' + esc(r[0]) + '</td><td class="mono">' + esc(r[1]) + '</td><td class="n">' + esc(r[2]) + '</td></tr>';
+  }).join('');
+
+  // 검토 구간(사후확률 30~70%)
+  function postAt(score){
+    var a1 = p * tpdf(score, mu1), a0 = (1 - p) * tpdf(score, mu0);
+    return a1 + a0 > 0 ? a1 / (a1 + a0) : p;
+  }
+  function solve(target){
+    var lo = 0, hi = 100;
+    for(var i = 0; i < 40; i++){
+      var m = (lo + hi) / 2;
+      if(postAt(m) < target) lo = m; else hi = m;
+    }
+    return (lo + hi) / 2;
+  }
+  var c30 = solve(0.30), c70 = solve(0.70);
+  var bandShare = p * (tcdf(c70, mu1) - tcdf(c30, mu1)) + (1 - p) * (tcdf(c70, mu0) - tcdf(c30, mu0));
+
+  var W = 420, H = 210, padL = 34, padB = 28, padT = 14, padR = 14;
+  var xs = function(v){ return padL + (v / 100) * (W - padL - padR); };
+  var ys = function(v){ return H - padB - v * (H - padB - padT); };
+  var ch = '';
+  ch += '<rect x="' + padL + '" y="' + padT + '" width="' + (W - padL - padR) + '" height="' + (H - padB - padT) + '" fill="var(--panel)" stroke="var(--line)"/>';
+  ch += '<rect x="' + padL + '" y="' + ys(0.7) + '" width="' + (W - padL - padR) + '" height="' + (ys(0.3) - ys(0.7)) + '" fill="var(--amber)" opacity=".10"/>';
+  ch += '<rect x="' + xs(c30) + '" y="' + ys(0.7) + '" width="' + Math.max(1, xs(c70) - xs(c30)) + '" height="' + (ys(0.3) - ys(0.7)) + '" fill="var(--amber)" opacity=".22"/>';
+  ch += '<line x1="' + padL + '" y1="' + ys(0.5) + '" x2="' + (W - padR) + '" y2="' + ys(0.5) + '" stroke="var(--line)" stroke-dasharray="2 4"/>';
+  var pts = [];
+  for(var i = 0; i <= 100; i++){ pts.push(xs(i).toFixed(1) + ',' + ys(postAt(i)).toFixed(1)); }
+  ch += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="var(--brand)" stroke-width="2.6" stroke-linejoin="round"/>';
+  ch += '<line x1="' + xs(cut) + '" y1="' + padT + '" x2="' + xs(cut) + '" y2="' + (H - padB) + '" stroke="var(--rose)" stroke-width="2" stroke-dasharray="5 4"/>';
+  ch += '<circle cx="' + xs(cut) + '" cy="' + ys(postAt(cut)) + '" r="4.5" fill="var(--rose)" stroke="var(--panel)" stroke-width="2"/>';
+  ch += '<text x="' + (xs(cut) + (cut > 70 ? -8 : 8)) + '" y="' + (padT + 12) + '" font-size="10.5" fill="var(--rose)" font-weight="800" text-anchor="' + (cut > 70 ? 'end' : 'start') + '">기준 ' + cut + '점</text>';
+  ch += '<text x="' + (padL - 6) + '" y="' + (ys(0.7) + 3) + '" font-size="9.5" fill="var(--amber)" text-anchor="end">70%</text>';
+  ch += '<text x="' + (padL - 6) + '" y="' + (ys(0.3) + 3) + '" font-size="9.5" fill="var(--amber)" text-anchor="end">30%</text>';
+  ch += '<text x="' + (padL - 6) + '" y="' + (ys(0) + 3) + '" font-size="9.5" fill="var(--faint)" text-anchor="end">0</text>';
+  ch += '<text x="' + padL + '" y="' + (H - 8) + '" font-size="10" fill="var(--faint)">0점</text>';
+  ch += '<text x="' + (W - padR) + '" y="' + (H - 8) + '" font-size="10" fill="var(--faint)" text-anchor="end">100점</text>';
+  $('#selMap').innerHTML = ch;
+
+  var v = $('#selVerdict');
+  var bandN = Math.round(bandShare * N);
+  if(ppvC >= 0.7){
+    v.className = 'verdict good';
+    v.innerHTML = '<b>판단: AI 단독 결정이 가능한 구간.</b> 통과자의 ' + pct(ppvC,1) + '가 실제 적합자입니다. 다만 놓친 적합자 ' + Math.round(fn) + '명은 구제 절차가 필요합니다. 검토 구간(' + Math.round(c30) + '~' + Math.round(c70) + '점)은 약 ' + bandN + '명입니다.';
+  } else if(ppvC >= 0.55){
+    v.className = 'verdict warn';
+    v.innerHTML = '<b>판단: 조건부 사용.</b> 통과자의 ' + pct(ppvC,1) + '만 실제 적합자입니다. ' + Math.round(c30) + '~' + Math.round(c70) + '점(' + bandN + '명)은 AI가 결정하지 말고 사람이 면담해야 합니다. 맥락 정보를 넣으면 달라집니다.';
+  } else {
+    v.className = 'verdict bad';
+    v.innerHTML = '<b>판단: AI 단독 선발은 부적절.</b> 통과자의 ' + pct(ppvC,1) + '가 실제 적합자로, 절반 이상이 위양성입니다. 이 상태로 장학생을 고르면 선발은 ‘근거’가 아니라 ‘추측’이 됩니다.';
+  }
+}
+Object.keys(selEls).forEach(function(k){
+  selEls[k].addEventListener('input', drawSel);
+  selEls[k].addEventListener('change', drawSel);
+});
+
+/* ============================================================
+   11. 진로 시나리오
+   ============================================================ */
+var carEls = {
+  prior: $('#carPrior'), ai: $('#carAI'), fr: $('#carFr'),
+  sayAI: $('#carSayAI'), sayFr: $('#carSayFr'), gain: $('#carGain'), loss: $('#carLoss')
+};
+function drawCar(){
+  var p = +carEls.prior.value / 100;
+  var aiAcc = +carEls.ai.value / 100, frAcc = +carEls.fr.value / 100;
+  var sens1 = aiAcc, spec1 = clamp(aiAcc - 0.10, 0.5, 0.99);
+  var sens2 = frAcc, spec2 = frAcc;
+  var sayA = carEls.sayAI.value === '1', sayF = carEls.sayFr.value === '1';
+  var G = +carEls.gain.value, L = +carEls.loss.value;
+
+  $('#carPriorV').textContent = pct(p, 0);
+  $('#carAIV').textContent = Math.round(sens1*100) + ' / ' + Math.round(spec1*100);
+  $('#carFrV').textContent = Math.round(sens2*100) + ' / ' + Math.round(spec2*100);
+
+  var afterAI = update(p, sens1, spec1, sayA);
+  var afterFr = update(p, sens2, spec2, sayF);
+  var step1 = update(p, sens1, spec1, sayA);
+  var both = update(step1, sens2, spec2, sayF);
+
+  $('#carP').textContent = pct(both);
+  $('#carAIp').textContent = pct(afterAI);
+  $('#carFrp').textContent = pct(afterFr);
+  var thr = L / (G + L);
+  $('#carThr').textContent = pct(thr, 0);
+
+  var bars = [
+    ['사전확률', p, 'var(--amber)'],
+    ['AI만', afterAI, 'var(--brand)'],
+    ['친구만', afterFr, 'var(--rose)'],
+    ['둘 다 반영', both, 'var(--brand-2)']
+  ];
+  var W = 420, H = 176, padB = 34, padT = 18;
+  var ch = '';
+  var bw = (W - 40) / bars.length;
+  bars.forEach(function(b, i){
+    var x = 20 + i * bw + 10, w = bw - 20;
+    var h = (H - padB - padT) * b[1];
+    var y = H - padB - h;
+    ch += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + Math.max(2, h) + '" rx="5" fill="' + b[2] + '" opacity=".85"/>';
+    ch += '<text x="' + (x + w/2) + '" y="' + (y - 5) + '" font-size="11" font-weight="800" fill="var(--ink)" text-anchor="middle">' + pct(b[1], 0) + '</text>';
+    ch += '<text x="' + (x + w/2) + '" y="' + (H - 12) + '" font-size="10.5" fill="var(--muted)" text-anchor="middle">' + esc(b[0]) + '</text>';
+  });
+  ch += '<line x1="14" y1="' + (H - padB - (H - padB - padT) * thr) + '" x2="' + (W - 10) + '" y2="' + (H - padB - (H - padB - padT) * thr) + '" stroke="var(--faint)" stroke-dasharray="4 4"/>';
+  ch += '<text x="' + (W - 12) + '" y="' + (H - padB - (H - padB - padT) * thr - 5) + '" font-size="9.5" fill="var(--faint)" text-anchor="end">결정 문턱 ' + pct(thr,0) + '</text>';
+  $('#carBars').innerHTML = ch;
+
+  var v = $('#carVerdict');
+  if(sayA !== sayF){
+    v.className = 'verdict warn';
+    v.innerHTML = '<b>조언이 갈렸습니다.</b> 증거가 충돌하면 확률은 ' + pct(both) + '로 떨어집니다. 이 구간은 결정이 아니라 <b>추가 질문</b>의 구간입니다. 무엇을 더 알면 결정이 바뀔지 먼저 정하세요.';
+  } else if(both >= thr){
+    v.className = 'verdict good';
+    v.innerHTML = '<b>결정해도 좋은 구간.</b> 사후확률 ' + pct(both) + '가 문턱 ' + pct(thr) + '를 넘습니다. 이득 ' + G + '·손실 ' + L + ' 기준에서 ‘지금 결정’이 ‘더 알아보기’보다 낫습니다.';
+  } else {
+    v.className = 'verdict bad';
+    v.innerHTML = '<b>결정을 미루세요.</b> 사후확률 ' + pct(both) + '가 문턱 ' + pct(thr) + '보다 낮습니다. 지금 결정하면 기대값이 마이너스입니다. 대신 ‘무엇을 물어볼지’ 하나를 골라 정보를 더 모으세요.';
+  }
+}
+Object.keys(carEls).forEach(function(k){
+  carEls[k].addEventListener('input', drawCar);
+  carEls[k].addEventListener('change', drawCar);
+});
+
+/* ============================================================
+   12. 시나리오 탭 · 전체 다시 그리기
+   ============================================================ */
+$$('.scen').forEach(function(b){
+  b.addEventListener('click', function(){
+    var id = b.getAttribute('data-sim');
+    $$('.scen').forEach(function(x){
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.sim').forEach(function(s){ s.classList.toggle('on', s.id === 'sim-' + id); });
+    drawAll();
+  });
+});
+function drawAll(){ drawMed(); drawSD(); drawSel(); drawCar(); }
+drawAll();
+
+
+</script>
+</body>
+</html>

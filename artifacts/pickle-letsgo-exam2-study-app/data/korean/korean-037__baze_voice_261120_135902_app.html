@@ -1,0 +1,93 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>녹음 전사 분석 · 261120</title><style>
+:root{color-scheme:light;--bg:#f6f5ef;--ink:#202d28;--card:#fffefa;--line:#dedfd5;--accent:#17634e;--gap:#e8bc76;--muted:#52645b}html.dark{color-scheme:dark;--bg:#151e1a;--ink:#edf4eb;--card:#202e26;--line:#3f5348;--accent:#92dfb8;--gap:#e8bc76;--muted:#b5cabc}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}header,section,.card,figure{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(15px,3vw,28px);margin:0 0 18px}header{border-top:6px solid var(--accent)}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(28px,5vw,55px);line-height:1.15}.eyebrow,small,figcaption p{color:var(--muted)}.eyebrow{letter-spacing:.12em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}.card{padding:14px;margin:0}.card strong{display:block;font-size:clamp(23px,4vw,34px);color:var(--accent)}button,input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 11px}button{cursor:pointer}button:hover,button[aria-pressed=true],.card:hover,figure:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent)}.tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.tools input[type=search]{flex:1 1 210px;min-width:0}svg{width:100%;height:auto;color:var(--accent);display:block}svg text{fill:var(--ink);font:14px system-ui}.chart rect,.chart circle{transition:opacity .2s}.chart:hover rect,.chart:hover circle{opacity:.75}.draw{stroke-dasharray:1;stroke-dashoffset:1}.shown .draw{animation:draw 1s ease forwards}@keyframes draw{to{stroke-dashoffset:0}}.reveal{transition:opacity .55s,transform .55s}.pending{opacity:0;transform:translateY(18px)}.track{height:12px;background:var(--line);border-radius:15px;overflow:hidden;margin:12px 0}.track div{height:100%;background:var(--accent);width:0;transition:width .65s ease}.row{text-align:left;width:100%;display:grid;grid-template-columns:64px 1fr auto;gap:8px;margin:4px 0}.gap{border-left:5px solid var(--gap);padding:7px 12px;margin:5px 0;color:var(--muted)}.detail{border-left:4px solid var(--accent);padding:12px;margin:3px 0 8px;white-space:pre-wrap}.fix{border-top:1px solid var(--line);padding:12px 0}.fix .grid{margin:6px 0}.fix p{overflow-wrap:anywhere}.check{display:block;padding:9px 0}.check input{margin-right:10px}.note{padding:10px 14px;border-left:4px solid var(--gap);background:var(--bg)}@media(max-width:520px){main{padding:12px}.row{grid-template-columns:55px 1fr}.row small:last-child{grid-column:2}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.draw{stroke-dashoffset:0}}@media print{body,html.dark{--card:white;--bg:white;--ink:black;--muted:#333;--accent:#17634e}.tools,.track{display:none}.pending{opacity:1;transform:none}figure,.card,.row,.fix,.check{break-inside:avoid}.draw{stroke-dashoffset:0}main{max-width:none;padding:0}}
+</style><main><header><div class="eyebrow">녹음 분석 / VOICE 261120</div><h1>녹음 전사 분석</h1><p>2026-11-20 13:59:02 · 삼성 자동 전사 · 전사 누락 80.7% · 화자 3명 추정</p><small>대상: voice_261120_135902_utf8.txt · 원본 오디오 미청취 · 전사 텍스트와 파일명만 근거</small><div class="tools"><button id="dark">다크 모드</button><button id="copy">전체 복사</button><button id="print">전체 인쇄</button><span id="status" role="status"></span></div></header>
+<section><h2>요약 대시보드</h2><p>옛날 예능과 일상 대화, 병원 방문 전 일정 확인(추정), 기자 시점 글쓰기 및 요약 조언(추정), 수능 날짜 계산으로 해석되는 단편이 남아 있습니다.</p><div id="kpis" class="grid kpis"></div><p class="note">80.7%는 앞선 보고서가 집계한 시각 간격 451초 ÷ 559초입니다. 발화 종료 시각이 없어 실제 무음·미전사 분량을 뜻하지 않습니다. 09:19는 마지막 타임스탬프이며 녹음 종료 시각은 불명입니다. 교실·화자 역할·수능 날짜 해석은 추정이며 공식 일정 검증은 포함하지 않았습니다.</p></section>
+<div id="figs" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))"></div>
+<section><h2>클릭형 타임라인</h2><p>22개 전사 구간을 클릭하면 맥락과 화자 후보가 펼쳐집니다. 별색 행은 앞선 보고서에 표시된 전사 누락 구간입니다.</p><div class="tools"><input id="q" type="search" aria-label="통합 검색" placeholder="원문·해석·교정 검색"><select id="who" aria-label="화자 필터"><option value="">모든 화자</option><option>A</option><option>B</option><option>C</option><option>불명</option></select><select id="key" aria-label="키워드 필터"><option value="">모든 키워드</option></select></div><div class="track" aria-hidden="true"><div id="progress"></div></div><p id="count" aria-live="polite"></p><div id="timeline"></div></section>
+<section><h2>화자별 카드</h2><p>화자 태그가 없습니다. 어미와 문답의 기능으로 나눈 후보이며, 같은 사람이 말투를 바꿨을 수도 있습니다.</p><div id="speakers" class="grid"></div></section>
+<section><h2>오인식 교정 비교</h2><p>교정은 앞선 보고서의 후보이며 실제 발화 확정이 아닙니다.</p><div class="tools" id="modes"><button data-mode="raw">원문만</button><button data-mode="fix">교정만</button><button data-mode="both">나란히</button></div><div id="fixes"></div></section>
+<section><h2>키워드 · 액션플랜</h2><div class="tools" id="keywords"></div><p id="done" aria-live="polite"></p><div id="checks"></div><small>같은 브라우저의 이 파일에서 체크 상태를 저장합니다. 브라우저가 로컬 저장을 제한하면 이번에 연 화면에서만 유지됩니다.</small></section></main>
+<script>
+const rows=[
+['00:07','A','근데 이런 거 옛날에 예능 프로그램 있었어요. 핑크 야동곡 원래 핑크를 아시는 분이었을','옛날 예능과 핑클(추정) 언급. 문장 미완결.'],
+['00:13','A','오히려 이요일인가요?','이효리인지 되묻는 질문(추정).'],
+['00:15','C','핑크 비염이든 심하지 않냐? 비효율이 높아져도 독수라는데?','핑클·이효리 관련 대화 또는 비염 화제 가능성(추정).'],
+['00:28','C','그 주먹이 있어.','주머니 또는 다른 소재를 언급했을 가능성(추정).'],
+['00:34','C','중국의 이상감의 의미만 다이소구나. 그런 애잖아. 전부 다 뭐든지 다 갖고','뭐든 갖고 있는 인물을 다이소에 비유(추정).'],
+['00:39','불명','그 역할이 재현이','인명인지 상황 재현인지 불명.'],
+['00:44','AC','교장실이 다 이쁘거든요. 진짜 없는 거였어.','교장실 언급. 말투가 달라 복수 화자일 가능성(추정).'],
+['00:59','C','그렇게 큰 게 있다고?','크기에 놀라 되묻는 반응(추정).'],
+['03:49','A','이번 시간 이번 시간인가요? 근데 병원을 가기 전까지 아','병원 방문 전 수업 일정 확인(추정).'],
+['04:00','CA','컨셉을 안 해야겠다.','특정 컨셉을 쓰지 않겠다는 다짐(추정).'],
+['04:06','BA','이거 아니에요. 그건 결론 이쁘게 나와.','결론 구성에 관한 작업 피드백(추정).'],
+['04:11','BA','왜냐하면 없어도 이상한 사람 없어요. 아 그래요?','생략해도 무방하다는 설명과 반응(추정).'],
+['04:51','A','고구려 중용이 없다는 거죠. 아기. 맞아요.','확인과 동의가 섞였을 가능성(추정). 핵심 명사는 불명.'],
+['06:04','B','이 회사 말하신다고 했는데 그때 내가 쓴다고 생각한 거 써야 돼요. 그러니까 기자라고 생각하거든. 그걸 봤다고 생각하고 써야 돼요.','직접 본 기자의 관점으로 글을 쓰라는 조언(추정).'],
+['06:11','C','너도 미래인가?','선택 주제나 진로를 묻는 말일 가능성(추정).'],
+['06:29','CB','정말 요새 수능 363 보니까 365일인데. 아니다. 11월 셋째 주 목요일이에요.','363을 수능 D-day로 보고 날짜를 계산하는 흐름(추정).'],
+['06:45','BC','내년 11월 31일에는 18일이라서 기억났잖아.','2027년 11월 18일을 뜻했을 가능성(추정).'],
+['06:50','A','코로나 19 29일 오는 거 아니에요?','코로나19 수능 연기 사례를 떠올렸을 가능성(추정).'],
+['06:54','BA','2월 18일이야 그래요?','11월 18일 설명과 반응이 합쳐졌을 가능성(추정).'],
+['06:56','불명','이러면서 어 회사에서 의무 기록 의뢰인과 반대이고.','회사·기록·의뢰인 사이의 관계는 불명.'],
+['07:34','BC','무역해. 네가 요약을 하는 거면 너의 능력이지?','직접 요약하는 것을 자신의 능력으로 인정하는 취지(추정).'],
+['09:19','불명','항상 못 배울 수 있는','미완결 발화. 이후 전사 없음; 녹음 종료 여부 불명.']];
+const gaps=[['00:07','00:00–00:06',7],['03:49','01:00–03:48',170],['04:51','04:12–04:50',40],['06:04','04:52–06:03',73],['06:29','06:12–06:28',18],['07:34','06:57–07:33',38],['09:19','07:35–09:18',105]];
+const fixes=[
+['00:07','핑크','핑클','예능 및 이효리 후보와 맥락상 호응.','높음'],
+['00:07','핑크 야동곡','핑클 활동곡 / 핑클의 약속','예능·연예인 화제와의 연결 가능성.','중간'],
+['00:13','오히려 이요일인가요?','오히려 이효리인가요? / 옥주현, 이효리인가요?','이효리의 발음과 핑클 후보를 함께 고려. 옥주현은 부차 후보.','높음'],
+['00:15','핑크 비염이든 심하지 않냐? 비효율이 높아져도 독수라는데?','핑클 팬덤이 좀(또는 때 이효리는) 심하지 않냐? 이효리가 높아져도 독주라는데?','전체 문장 복원은 어려움. 독수→독주만 중간. 실제 비염 화제 가능성도 있음.','낮음'],
+['00:28','그 주먹이 있어.','그 주머니 있어.','뒤의 다이소·무엇이든 갖고 있다는 말과 연결 가능. 원문 유지 가능.','중간'],
+['00:34','중국의 이상감의 의미만 다이소구나.','거의 인간 다이소구나. / (다 있소라는) 의미만 보면 다이소구나.','뒤의 무엇이든 갖고 있다는 문장이 비유 후보를 지지.','낮음'],
+['00:44','진짜 없는 거였어.','진짜 없는 게 없어.','다이소 비유에서 이어진다면 가능한 해석. 원문 유지 가능.','중간'],
+['04:51','고구려 중용이 없다는 거죠. 아기. 맞아요.','거기엔 중요한 게 / 고려할 중요성이; 아, 네. / 아니,','고구려 중용은 복원 근거 부족, 아기는 응답 담화표지 후보.','중간(아기) / 낮음(고구려 중용)'],
+['06:04','이 회사 말하신다고 했는데','이 행사 말하신다고 했는데 / 아까 말씀하신다고 했는데','기자 시점 조언과 연결 가능. 회사가 원문일 수도 있음.','중간'],
+['06:11','너도 미래인가?','너도 미대인가? / 너도 이래(이런 주제)인가?','진로·탐구 대화라고 해석할 경우의 후보. 원문 유지 가능.','낮음'],
+['06:29','정말 요새 수능 363 보니까','정말 어제(또는 요새) 수능 끝나고 D-363(디데이 363) 보니까','파일명 날짜부터 2027-11-18까지 363일. 추가 어절은 추정.','높음'],
+['06:45','내년 11월 31일에는 18일이라서 기억났잖아.','내년 11월 셋째 주는(또는 수능일은) 18일이라서 기억났잖아.','11월 31일은 존재하지 않으며 직전에 셋째 주 목요일 언급.','높음'],
+['06:50','코로나 19 29일 오는 거 아니에요?','코로나19 때(처럼) 29일(또는 12월에) 보는 거 아니에요?','시험을 보는 거라는 문맥 후보. 날짜 복원은 불명.','중간(전체) / 높음(오는 거→보는 거)'],
+['06:54','2월 18일이야 그래요?','11월 18일이야. / 그래요?','앞선 11월과 18일 관련 발화에 근거한 후보.','높음'],
+['06:56','회사에서 의무 기록 의뢰인과 반대이고.','회사에서 업무 기록 ... 의뢰인과 반대이고.','회사 문맥에 맞는 대안이나 의무 기록 원문 유지 가능.','낮음'],
+['07:34','무역해.','요약해. / 뭐 어때.','뒤의 요약 언급과 연결되는 후보.','중간'],
+['09:19','항상 못 배울 수 있는','항상 배울 수 있는... / 항상 못 배울 수도 있는...','미완결이므로 부정과 어미 모두 확정 불가.','낮음']];
+const speakers=[['A','학생·질문자','해요체 질문이나 맞장구: 00:07, 03:49, 04:11 후반, 06:54 후반 등.'],['B','교사 또는 멘토','설명과 지시: 04:06, 06:04, 06:29 후반, 07:34 등.'],['C','동급생·또래','반말과 일상 질문: 00:15, 00:34, 00:59, 06:11 등.'],['불명','역할 특정 불가','단편적이거나 문장이 끊김: 00:39, 06:56, 09:19.']];
+const keys=['예능','핑클','이효리','다이소','교장실','병원','컨셉','기자','요약','수능','코로나','의뢰인'];
+const actions=['글쓰기·요약 방향 확인: 기자 시점과 직접 요약 적용 여부 확인 (04:06–04:11, 06:04, 07:34 · 추정)','병원 방문 전 처리할 수업·출결·과제 확인 (03:49 · 추정)','수능 날짜 해석을 공식 일정과 대조 (06:29–06:54 · 추정)','원본 오디오 확보 시 긴 전사 공백과 의미 단절 구간 대조'];
+const $=id=>document.getElementById(id), sec=t=>Number(t.slice(0,2))*60+Number(t.slice(3)), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const end=sec(rows.at(-1)[0]), gapPct=gaps.reduce((n,g)=>n+g[2],0)/end*100, colors=['#17634e','#7658a5','#3979a1','#78877d'];
+const stats=[[end,'마지막 기록 시각',v=>`${Math.floor(v/60)}분 ${Math.floor(v%60)}초`],[rows.length,'전사 구간',v=>`${Math.round(v)}구간`],[gapPct,'보고서상 전사 누락 지표',v=>`${v.toFixed(1)}%`],[fixes.length,'교정 후보 행',v=>`교정 ${Math.round(v)}건`]];
+$('kpis').innerHTML=stats.map(([v,l,f],i)=>`<div class="card"><strong id="n${i}">${f(v)}</strong><small>${l}</small></div>`).join('');
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(motion){let start=performance.now();function tick(now){const p=Math.min(1,(now-start)/1050);stats.forEach(([v,l,f],i)=>$('n'+i).textContent=f(v*(1-(1-p)**3)));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)}
+function fig(title,desc,svg,h=145){return `<figure class="reveal chart"><figcaption><h3>${title}</h3><p>${desc}</p></figcaption><svg viewBox="0 0 430 ${h}" aria-hidden="true">${svg}</svg></figure>`}
+const bars=(items,max)=>items.map(([name,v,color],i)=>`<text x="12" y="${24+i*26}">${name}</text><path class="draw" pathLength="1" d="M125 ${19+i*26}h${235*v/max}" stroke="${color}" stroke-width="10" stroke-linecap="round"/><text x="382" y="${24+i*26}">${v}</text>`).join('');
+const flow=speakers.map(([s],i)=>`<text x="10" y="${25+i*24}">${s}</text><path class="draw" pathLength="1" d="M55 ${20+i*24}H411" stroke="${colors[i]}" opacity=".5"/>`+rows.filter(r=>r[1].includes(s)).map(r=>`<circle cx="${55+356*sec(r[0])/end}" cy="${20+i*24}" r="4" fill="${colors[i]}"><title>${r[0]} · ${s}</title></circle>`).join('')).join('');
+const conf=['높음','중간','낮음','혼합'].map((l,i)=>[l,fixes.filter(f=>i===3?f[4].includes(' / '):!f[4].includes(' / ')&&f[4].startsWith(l)).length,colors[i]]);
+const hit=(r,k)=>[...r,...fixes.filter(f=>f[0]===r[0]).flat()].join(' ').toLowerCase().includes(k.toLowerCase());
+$('figs').innerHTML=fig('01 · 전체 요약','강조선은 보고서상 시각 간격 지표입니다. 실제 무음 비율이 아닙니다.',`<path d="M20 30H410" stroke="var(--line)" stroke-width="13" stroke-linecap="round"/><path class="draw" pathLength="1" d="M20 30h${390*gapPct/100}" stroke="var(--gap)" stroke-width="13" stroke-linecap="round"/><text x="20" y="68">${gapPct.toFixed(1)}% · ${rows.length}개 전사 · 마지막 ${rows.at(-1)[0]}</text>`,90)+fig('02 · 시간·화자 흐름도','점은 발화 시작 표지, 황색 띠는 보고서상 공백 표시입니다. 후보가 겹치면 복수 열에 표시합니다.',gaps.map(([t,l,v])=>`<rect x="${55+356*(sec(t)-v)/end}" y="8" width="${356*v/end}" height="91" fill="var(--gap)" opacity=".25"/>`).join('')+flow+'<text x="55" y="125">00:00</text><text x="365" y="125">09:19</text>',135)+fig('03 · 오인식 비교 도해','교정표 17행의 판정 분포입니다. 복합 판정은 혼합으로 표시합니다.',bars(conf,Math.max(...conf.map(c=>c[1]))),120)+fig('04 · 키워드·액션플랜','키워드는 원문·해석·교정에서 일치한 구간 수, 후속 조치는 등록 항목 수입니다.',bars([...['기자','요약','수능'].map((k,i)=>[k,rows.filter(r=>hit(r,k)).length,colors[i]]),['후속 조치',actions.length,colors[3]]],Math.max(actions.length,...['기자','요약','수능'].map(k=>rows.filter(r=>hit(r,k)).length))),120);
+document.querySelectorAll('.reveal').forEach(el=>{if(!motion||!('IntersectionObserver'in window)){el.classList.add('shown');return}el.classList.add('pending');new IntersectionObserver((entries,ob)=>{if(entries[0].isIntersecting){el.classList.remove('pending');el.classList.add('shown');ob.disconnect()}},{threshold:.12}).observe(el)});
+const store={get(k){try{return JSON.parse(localStorage.getItem('voice261120:'+k))}catch{return null}},set(k,v){try{localStorage.setItem('voice261120:'+k,JSON.stringify(v))}catch{}}};
+let mode='both',active='',checks=store.get('checks')||{};
+const whoLabel=s=>s==='불명'?s:[...s].join('·')+' (추정)';
+$('key').insertAdjacentHTML('beforeend',keys.map(k=>`<option>${k}</option>`).join(''));
+$('keywords').innerHTML=keys.map(k=>`<button data-key="${k}">${k}</button>`).join('');
+$('speakers').innerHTML=speakers.map(([s,role,d])=>`<div class="card"><h3>${s} · ${role}${s==='불명'?'':' (추정)'}</h3><p>${d}</p><button data-who="${s}">타임라인 필터</button></div>`).join('');
+$('checks').innerHTML=actions.map((a,i)=>`<label class="check"><input type="checkbox" data-check="${i}" ${checks[i]?'checked':''}>${esc(a)}</label>`).join('');
+function updateChecks(){$('done').textContent=`${actions.filter((_,i)=>checks[i]).length} / ${actions.length} 완료`}
+$('checks').onchange=e=>{if(e.target.matches('[data-check]')){checks[e.target.dataset.check]=e.target.checked;store.set('checks',checks);updateChecks()}};updateChecks();
+const gapHtml=(g)=>`<div class="gap"><b>전사 누락</b> · ${g[1]} <small>(${g[2]}초 간격 지표)</small></div>`;
+function fixHtml(f,m){return `<article class="fix"><h3>${f[0]} · 확신도 ${esc(f[4])}</h3><div class="grid">${m!=='fix'?`<div class="card"><small>원문</small><p>${esc(f[1])}</p></div>`:''}${m!=='raw'?`<div class="card"><small>교정 후보 (추정)</small><p>${esc(f[2])}</p></div>`:''}</div><small>근거: ${esc(f[3])}</small></article>`}
+function render(all=false){const q=all?'':$('q').value.trim(),w=all?'':$('who').value,k=all?'':$('key').value;const selected=rows.filter(r=>(!w||r[1].includes(w))&&(!q||hit(r,q))&&(!k||hit(r,k)));const filtered=Boolean(q||w||k);
+$('timeline').innerHTML=selected.map(([t,s,raw,detail])=>{const open=all||active===t;return `${!filtered?gaps.filter(g=>g[0]===t).map(gapHtml).join(''):''}<button class="row" data-time="${t}" aria-expanded="${open}"><b>${t}</b><span>${esc(raw)}</span><small>${whoLabel(s)}</small></button>${open?`<div class="detail">${esc(detail)}</div>`:''}`}).join('')||'<p>일치하는 전사 구간이 없습니다.</p>';
+$('count').textContent=`전사 ${selected.length} / ${rows.length}개${filtered?' · 필터 중에는 누락 표시 숨김':''}`;
+const matching=fixes.filter(f=>selected.some(r=>r[0]===f[0]));$('fixes').innerHTML=matching.map(f=>fixHtml(f,all?'both':mode)).join('')||'<p>해당 구간의 교정 후보가 없습니다.</p>';
+$('progress').style.width=(active?sec(active)/end*100:0)+'%';document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.key===k));}
+$('timeline').onclick=e=>{const b=e.target.closest('[data-time]');if(!b)return;const t=b.dataset.time;active=active===t?'':t;render();document.querySelector(`[data-time="${t}"]`)?.focus({preventScroll:true})};
+$('q').oninput=()=>render();$('who').onchange=$('key').onchange=()=>render();$('modes').onclick=e=>{if(e.target.dataset.mode){mode=e.target.dataset.mode;render()}};
+$('keywords').onclick=e=>{const k=e.target.dataset.key;if(k){$('key').value=$('key').value===k?'':k;render();$('q').scrollIntoView({behavior:motion?'smooth':'auto',block:'center'})}};
+$('speakers').onclick=e=>{const w=e.target.dataset.who;if(w){$('who').value=$('who').value===w?'':w;render();$('who').scrollIntoView({behavior:motion?'smooth':'auto',block:'center'})}};
+function theme(on){document.documentElement.classList.toggle('dark',on);$('dark').textContent=on?'라이트 모드':'다크 모드';$('dark').setAttribute('aria-pressed',on)}theme(Boolean(store.get('dark')));$('dark').onclick=()=>{const on=!document.documentElement.classList.contains('dark');theme(on);store.set('dark',on)};
+function fullText(){return ['녹음 전사 분석','voice_261120_135902_utf8.txt',$('kpis').innerText,document.querySelector('header p').innerText,document.querySelector('header small').innerText,document.querySelector('section > p').innerText,document.querySelector('.note').innerText,'\n타임라인',...rows.flatMap(([t,s,r,d])=>[...gaps.filter(g=>g[0]===t).map(g=>`${g[1]} 전사 누락`),`${t} [${whoLabel(s)}] ${r}\n  ${d}`]),'\n화자별 카드',...speakers.map(s=>s.join(' · ')),'\n교정 비교',...fixes.map(([t,r,f,d,c])=>`${t} | ${r} → ${f} (추정) | ${c} | ${d}`),'\n키워드: '+keys.join(' · '),'\n후속 조치',...actions.map((a,i)=>`${checks[i]?'[x]':'[ ]'} ${a}`)].join('\n')}
+$('copy').onclick=async()=>{const text=fullText();try{await navigator.clipboard.writeText(text);$('status').textContent='전체 분석을 복사했습니다.'}catch{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('aria-label','전체 분석 복사 원문');ta.style.width='100%';$('status').replaceChildren(ta);ta.select();try{if(document.execCommand('copy'))$('status').textContent='전체 분석을 복사했습니다.'}catch{}}};
+$('print').onclick=()=>window.print();window.addEventListener('beforeprint',()=>render(true));window.addEventListener('afterprint',()=>render());render();
+</script><noscript>이 파일을 사용하려면 브라우저에서 JavaScript를 켜 주세요.</noscript></html>
