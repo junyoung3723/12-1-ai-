@@ -22,7 +22,7 @@ html[data-skin="editorial"][data-theme]{
   --shadow-s:0 1px 0 rgba(255,255,255,.04) inset;
   --shadow-m:0 30px 70px -50px rgba(0,0,0,.9);
   --shadow-l:0 60px 120px -70px rgba(0,0,0,1);
-  --serif:"Instrument Serif","Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","SamsungMyeongjo","Nanum Myeongjo","NanumMyeongjo","Iowan Old Style",Georgia,serif;
+  --serif:"Instrument Serif","Gowun Batang","Noto Serif KR","Noto Serif CJK KR","Source Han Serif K","SamsungMyeongjo","Nanum Myeongjo","NanumMyeongjo","Iowan Old Style",Georgia,serif;
   --sans:"Pretendard Variable",Pretendard,Inter,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,"Geist Mono",monospace;
   --ed-indigo:rgba(91,127,185,.20);
@@ -91,8 +91,8 @@ html[data-skin="editorial"] .sec-hd h2{
 }
 html[data-skin="editorial"] .course-title,
 html[data-skin="editorial"] .sec-hd h2{font-size:clamp(1.5rem,2.6vw,2.2rem); font-weight:500}
-html[data-skin="editorial"] .ed-title{font-weight:600}
-html[data-skin="editorial"] .ed-title em{font-weight:600}
+html[data-skin="editorial"] .ed-title{font-weight:700}
+html[data-skin="editorial"] .ed-title em{font-weight:700; font-style:normal}
 html[data-skin="editorial"] .course-title em,
 html[data-skin="editorial"] .sec-hd h2 em{font-style:italic; color:var(--acc)}
 html[data-skin="editorial"] .eyebrow,
@@ -202,7 +202,7 @@ html[data-skin="editorial"] .cal-loose-list{max-height:none}
   font-size:clamp(2.5rem,7.4vw,5.4rem); line-height:.96; letter-spacing:-.028em;
   margin:clamp(14px,2.6vw,26px) 0 0; max-width:17ch;
 }
-.ed-title em{font-style:italic; color:var(--acc)}
+.ed-title em{font-style:normal; color:var(--acc)}
 .ed-title .thin{color:var(--ink3)}
 .ed-hero-grid{
   display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
