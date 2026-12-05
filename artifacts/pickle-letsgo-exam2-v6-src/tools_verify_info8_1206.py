@@ -57,6 +57,15 @@ def data_checks():
                 errs.append('%s/%d: 기존 카드 문구 변경' % (tid, i + 1))
         if len(set(k['k'] for k in cs[5].get('keywords', []))) != len(cs[5].get('keywords', [])):
             errs.append('%s: 키워드 중복' % tid)
+        kws = cs[5].get('keywords', [])
+        if not (3 <= len(kws) <= 6):
+            errs.append('%s: 키워드 %d개' % (tid, len(kws)))
+        for k in kws:
+            d = (k.get('d') or '').strip()
+            if len(d) < 10 or d.endswith('…') or '…' in d or not d.endswith('.'):
+                errs.append('%s: 키워드 뜻 조각 %s' % (tid, k['k']))
+            if k.get('src') not in ('lec', 'subj'):
+                errs.append('%s: 키워드 src %s' % (tid, k['k']))
         if not cs[4].get('rows') or not cs[4].get('exam'):
             errs.append('%s: compare rows/exam' % tid)
         if len(cs[7].get('items', [])) < 5:

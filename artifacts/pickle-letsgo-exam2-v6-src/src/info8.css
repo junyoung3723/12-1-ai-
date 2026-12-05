@@ -93,6 +93,7 @@ html[data-theme="dark"] .if8-tr li.is-tip{background:rgba(52,211,153,.09)}
 .if8-kws{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
 .if8-kw{border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface2);padding:9px 12px}
 .if8-kw b{display:block;font-size:var(--t3);color:var(--ink);letter-spacing:-.01em;margin-bottom:3px}
+.if8-kw b .if8-kwtag{display:inline-block;margin-left:6px;padding:1px 5px;border-radius:999px;border:1px solid var(--line2);background:var(--surface);font-size:9px;font-weight:600;line-height:1.4;color:var(--ink3);vertical-align:2px;letter-spacing:.02em}
 .if8-kw span{font-size:var(--t4);color:var(--ink2);line-height:1.55;word-break:keep-all}
 .if8-chain{font-family:var(--mono);font-size:11px;color:var(--ink3);letter-spacing:.02em;line-height:1.7;word-break:keep-all}
 
