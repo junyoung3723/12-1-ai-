@@ -9,7 +9,7 @@
   const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
   const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  const C = { '독서와작문': '#c2410c', '물리학Ⅰ': '#1d4ed8', '정치': '#6d28d9', '영어Ⅱ': '#0e7490', '생명과학': '#15803d', '미적분Ⅰ': '#b91c1c', '법과사회': '#92400e' };
+  const C = { '독서와작문': '#A85A2A', '물리학Ⅰ': '#3E5FA8', '정치': '#6E4FA0', '영어Ⅱ': '#2C7A85', '생명과학': '#39733F', '미적분Ⅰ': '#A0454E', '법과사회': '#8A6A2A' };
   const LS = 'v6.';
   // 세션별 웹 주소 — 회차 하나 = 이 앱의 플레이어 딥링크 하나.
   // 배포본(deed.page)은 경고·광고 화면 없이 바로 열린다. 예전의 공개 미러·프록시 주소는 더 쓰지 않는다.
@@ -162,7 +162,7 @@
   //    각 테마의 색·재질은 themes.css(기본 5종) · folio.css(FOLIO 2종)가 테마별로 따로 정의한다.
   const SKINS = {
     editorial: { label: '2026 에디토리얼 3D', short: '에디토리얼', desc: '옵시디언 세리프 · 스크롤 3D 씬', sw: 'linear-gradient(135deg,#07090E 46%,#C9A882 47%,#1B2A4A 100%)', def: 'dark' },
-    hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플·시안 글로우', sw: 'linear-gradient(135deg,#07090e,#9471f6)', def: 'dark' },
+    hix: { label: '힉스필드 원장', short: '힉스필드', desc: '딥 차콜 · 실선 원장 · 인디고 1색', sw: 'linear-gradient(135deg,#0B0C10 52%,#7C6AF6 53%)', def: 'dark' },
     studio: { label: '스튜디오', short: '스튜디오', desc: '화이트·차콜 · 잉크 블루 모던', sw: 'linear-gradient(135deg,#f7f8fa,#2563eb)', def: 'light' },
     sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
     crisp: { label: '고대비 시험직전', short: '고대비', desc: '순백·순흑 · 장식 최소', sw: 'linear-gradient(135deg,#fff 45%,#000 46%)', def: 'light' },
@@ -175,9 +175,9 @@
   const SKIN_THEME_TOGGLE = { studio: true, crisp: true };
   // v82(2026-12-05, pickle-letsgo): 기본 테마 = 2026 에디토리얼 3D.
   //   저장 키를 skin4로 올려, 예전에 'hix'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
-  const DEFAULT_SKIN = 'editorial';
-  const _skin4 = store.get('skin4', null);
-  const _skin0 = SKINS[_skin4 || store.get('skin3', DEFAULT_SKIN)] ? (_skin4 || store.get('skin3', DEFAULT_SKIN)) : DEFAULT_SKIN;
+  const DEFAULT_SKIN = 'hix';
+  const _skin5 = store.get('skin5', null);
+  const _skin0 = SKINS[_skin5 || store.get('skin4', store.get('skin3', DEFAULT_SKIN))] ? (_skin5 || store.get('skin4', store.get('skin3', DEFAULT_SKIN))) : DEFAULT_SKIN;
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
@@ -368,14 +368,14 @@
     <header class="hdr"><div class="wrap hdr-in">
       <a class="brand" href="#/" aria-label="홈">
         <span class="brand-mark" aria-hidden="true">${ic('book')}</span>
-        <span class="brand-txt"><span class="brand-kicker">2026 2학기 · 2차고사</span><span class="brand-name">태인고 2학년 2학기</span></span>
+        <span class="brand-txt"><span class="brand-kicker">2026 2학기</span><span class="brand-name">2차고사</span></span>
       </a>
       <nav class="nav" aria-label="주요 메뉴">
         ${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}
       </nav>
       <div class="hdr-act">
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
-          <div class="skinmenu" role="group" aria-label="테마 7종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
+          <div class="skinmenu" role="group" aria-label="테마 8종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
         </details>
         <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
         ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
@@ -854,7 +854,7 @@
               <div class="fp">
                 <div class="fcard${dc ? ' has-cv' : ''}">
                   ${dc ? `<div class="cv-banner"><img src="${dc}" alt="${esc(L.mm + ' ' + L.dd + ' 수업 표지')}" loading="lazy" decoding="async"></div>` : ''}
-                  <div class="fmeta">${subs.map(s => `<span class="chip" style="background:color-mix(in srgb, ${C[s] || '#6366f1'} 11%, transparent);color:${C[s] || '#6366f1'};border-color:color-mix(in srgb, ${C[s] || '#6366f1'} 26%, transparent)">${esc(s)}</span>`).join('')}<span class="badge">${list.length}건</span></div>
+                  <div class="fmeta">${subs.map(s => `<span class="chip" style="background:${C[s] || '#3E5FA8'};border-color:transparent;color:#fff">${esc(s)}</span>`).join('')}<span class="badge">${list.length}건</span></div>
                   <div class="posts">
                     ${list.map(a => { const pc = artCover(a); return `<button class="post" data-art="${a.key}">
                       <span class="pi">${a.p || '·'}</span>
@@ -1765,7 +1765,7 @@
               <span class="lr-d">${L.mm} ${L.dd} · ${pl(l.period)}</span>
               <a class="lr-t" href="${esc(sessUrl(l.id))}" target="_blank" rel="noopener noreferrer">${esc(l.title)}<span>${esc(sessUrl(l.id))}</span></a>
               <span class="lr-a"><button class="btn btn-sm" data-copyurl="${esc(sessUrl(l.id))}">복사</button>
-              <button class="btn btn-sm btn-pri" data-lect="${l.id}">앱에서 열기</button></span>
+              <button class="btn btn-sm" data-lect="${l.id}">앱에서 열기</button></span>
             </div>`; }).join('')}
         </section>`; }).join('')}
       <div class="note">주소는 모두 배포본 <code>${esc(SITE.home)}</code>의 회차 플레이어로 바로 연결됩니다(<code>#/lecture/&lt;회차ID&gt;</code>). 복사해 둔 주소는 시험 전에 폰 브라우저에서 그대로 열립니다.</div>
@@ -1990,7 +1990,7 @@
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm btn-pri" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
            <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}

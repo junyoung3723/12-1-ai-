@@ -113,6 +113,7 @@
 
   /* ---------- 홈 히어로 ---------- */
   function editorialHero() {
+    if (!edOn()) return '';   // 기본(힉스필드) 홈은 원장형 브리핑을 쓴다.
     const I = examInfo();
     const E = (typeof examNow === 'function') ? examNow() : null;
     const tgt = E && E.cur ? E.cur.end : (E && E.next ? E.next.start : null);

@@ -202,6 +202,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     covers_css = os.path.join(ROOT, 'src', 'covers.css')
     if os.path.exists(covers_css):
         css = css + '\n' + open(covers_css, encoding='utf-8').read()
+    # UNSLOP2 레이어 — 9패스 디자인 정리(여백·색·타이포·원장형 그리드·모션). 항상 가장 마지막.
+    unslop_css = os.path.join(ROOT, 'src', 'unslop2.css')
+    if os.path.exists(unslop_css):
+        css = css + '\n' + open(unslop_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
