@@ -336,7 +336,7 @@
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
       <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v75 · 2026-12-05)<br>
-      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 원문 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -357,7 +357,7 @@
             <div class="brief-meta">
               <span class="dtag">${esc(examInfo().label)}</span>
               <span>12/07 (월) 1교시 독서와작문</span>
-              <span>응시 ${EXAM_SUBJECTS.length}과목 · ${total}회차</span>
+              <span>응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) · ${total}회차</span>
               <span>원본 연동 ${linked}/${total}</span>
               <span>회독 ${roundTotal()}회</span>
             </div>
@@ -367,7 +367,7 @@
         <div class="exam-strip" aria-label="시험 시간표 요약">
           ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span><a href="#/scope">${esc(sl.subjs.join(' · '))}</a><small class="scope-time" title="${esc(sl.label)}">${esc(sl.time)}</small></div>`).join('')}</div>`).join('')}
         </div>
-        <p class="small muted" style="margin:10px 2px 0">응시 ${EXAM_SUBJECTS.length}과목 · 지구과학·법과사회는 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 <a href="#/scope">공식 시험범위</a>에 있습니다.</p>
+        <p class="small muted" style="margin:10px 2px 0">응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) · 지구과학은 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 <a href="#/scope">공식 시험범위</a>에 있습니다.</p>
         <div class="subj-progress" aria-label="과목별 진도">
           ${ORDER.map(subj => {
         const lec = LEC_BY_SUBJ[subj] || [];
@@ -676,11 +676,11 @@
       <section class="course-head">
         <span class="eyebrow">학교 공식 공지 · ${esc(EXAM_SCOPE.rangeNoticeDate)} 게시</span>
         <h1 class="course-title">${esc(EXAM_SCOPE.title)}</h1>
-        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(EXAM_SCOPE.grade)} · 12/07 ~ 12/09 · 시간표 ${slotCount}개 슬롯 · 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 중 <b>응시 ${EXAM_SUBJECTS.length}과목</b></p>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(EXAM_SCOPE.grade)} · 12/07 ~ 12/09 · 시간표 ${slotCount}개 슬롯 · 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 중 <b>응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함)</b></p>
         <div class="scope-links">${Object.values(EXAM_SCOPE.sources).map(source => `<a class="btn btn-sm" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a>`).join('')}</div>
       </section>
       <section class="scope-notice" role="note" aria-label="시간표 표기 안내">
-        <b>시간표의 슬래시 표기 · 응시 구분</b><p>${esc(EXAM_SCOPE.slotNote)}</p><p style="margin-top:8px">※ 응시 ${EXAM_SUBJECTS.length}과목은 2026-12-01 본인 확정입니다. 지구과학 · 법과 사회는 응시하지 않습니다.</p>
+        <b>시간표의 슬래시 표기 · 응시 구분</b><p>${esc(EXAM_SCOPE.slotNote)}</p><p style="margin-top:8px">※ 응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함)은 2026-12-04 사용자 지시(‘7로 하자’) 기준입니다. 지구과학만 응시하지 않습니다.</p>
       </section>
       <section class="scope-days" aria-label="날짜와 교시별 시험범위">
         ${EXAM_SCOPE.days.map(day => `<article class="scope-day">
@@ -693,7 +693,7 @@
           </section>`).join('')}</div>
         </article>`).join('')}
       </section>
-      <p class="scope-disclaimer small muted">이 화면은 학교 공식 시험범위 공지와 시간표를 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 응시 여부는 2026-12-01 본인 확정(응시 ${EXAM_SUBJECTS.length}과목 · 지구과학·법과사회 미응시)을 따랐습니다.</p>
+      <p class="scope-disclaimer small muted">이 화면은 학교 공식 시험범위 공지와 시간표를 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 응시 여부는 2026-12-04 사용자 지시(응시 ${EXAM_SUBJECTS.length}과목 · 법과사회 포함 · 지구과학 미응시)를 따랐습니다.</p>
     </main>${footer()}`;
   }
 
@@ -1612,12 +1612,13 @@
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v75 · 2026-12-05 (PR #86 · 날짜·교시별 공식 시험범위)</h4><div class="focus-list">
           <div class="fi"><b>공식 시험범위 화면</b> — 12/07~12/09 3일·6슬롯의 학교 공식 시험범위(8과목)를 날짜·교시 카드로 정리하고 홈·캘린더·D-3 화면에서 <a href="#/scope">#/scope</a>로 연결했습니다. 공식 공지·PDF·시간표 원문 링크를 함께 두었습니다.</div>
-          <div class="fi"><b>응시 구분</b> — 2026-12-01 확정대로 응시 ${EXAM_SUBJECTS.length}과목(독서와 작문·물리학·정치·영어Ⅱ·생명과학·미적분Ⅰ)에 ‘응시’ 표시를 달았습니다. 지구과학·법과 사회는 ‘미응시’로 표시하고, 시간표 원문 표기(‘물리학/지구과학’·‘정치/법과사회’)는 그대로 보존했습니다.</div>
+          <div class="fi"><b>응시 구분</b> — 응시 ${EXAM_SUBJECTS.length}과목(독서와 작문·물리학·정치·영어Ⅱ·생명과학·미적분Ⅰ·법과 사회)에 ‘응시’ 표시를 달았습니다. 지구과학은 ‘미응시’로 표시하고, 시간표 원문 표기(‘물리학/지구과학’·‘정치/법과사회’)는 그대로 보존했습니다.</div>
           <div class="fi"><b>시간 정정</b> — 영어Ⅱ 3교시를 공식 시간표대로 <b>11:50–12:40</b>으로 고정했습니다(초안 11:30 표기 오류).</div>
           <div class="fi"><b>불변</b> — 전사·코멘트·모의고사·치트시트·스킨 7종·D-2 카운터는 그대로입니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v75 · 2026-12-05 (PR #86 통합 · UI 보완)</h4><div class="focus-list">
           <div class="fi"><b>날짜·교시별 공식 시험범위</b> — 학교 공지 PDF·시간표 원문을 <a href="#/scope">공식 시험범위</a> 화면으로 넣었습니다. 3일 · 6슬롯 · 과목별 범위, 홈·캘린더·D-Day 바에서 바로 열립니다.</div>
+          <div class="fi"><b>응시 7과목 표기 통일</b> — 법과사회를 응시 과목에 포함해 상·하단과 각 화면의 과목 수 표기를 <b>응시 7과목</b>으로 정리했습니다(‘미응시·참고’ 표기 삭제). 모의고사 160문항·치트시트 7과목은 그대로입니다.</div>
           <div class="fi"><b>과제 기록 카드</b> — <a href="#/tasks">수행·과제</a> 카드가 8줄에서 잘리던 제한을 없애고 전체 펼치기/접기를 넣었습니다. 영문 키(why·traps)는 <b>출제 이유·함정 포인트</b> 같은 한국어 라벨로 바꿨습니다.</div>
           <div class="fi"><b>미니앱 대응</b> — WebView에서 무반응이던 <code>window.confirm()</code>을 앱 안 확인 창(되돌아가 실행)으로 바꾸고, 클립보드 복사가 막히면 자동 복사 → 복사 상자 순서로 넘어가게 했습니다.</div>
         </div></div>
@@ -1652,12 +1653,12 @@
           <div class="fi"><b>출처 발췌</b> — 대화 원문 발췌·출처 아카이브를 저장소 <code>artifacts/manus-q-conversation-study-sources-2026-12-04/</code>에 보존했습니다(대화 보고값은 확정 자료로 쓰지 않음).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
-          <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
+          <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
           <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목). 공식 시험범위 8과목과 날짜별 시간표는 별도 ‘공식 시험범위’ 화면에서 확인할 수 있습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
-          <div class="fi">응시 ${EXAM_SUBJECTS.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 학습 자료에 추가(응시는 아님).</div>
+          <div class="fi">응시 ${EXAM_SUBJECTS.length}과목 — 2026-12-04 사용자 지시(‘7로 하자’)로 법과사회를 응시 과목에 포함했습니다. 지구과학은 비응시(옆반 기록은 지우지 않고 제외).</div>
           <div class="fi">학교 공식 2차고사 범위·시간표 원문(12/07~12/09): <a href="#/scope">날짜별 시험범위</a>.</div>
           <div class="fi">전사 원문 무손실. 급우 이름·연락처는 AGENTS.md 3조에 따라 ○○ 마스킹.</div>
           <div class="fi">데이터 스키마: raw.json(transcripts·apps) / courses(단원&gt;강의) / sessions(원본 링크) — 한별 피클 회차 추가 호환.</div>
@@ -1796,7 +1797,7 @@
         </div>
       </section>
       <section class="sec" style="padding-top:8px">
-        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}은 20문항씩 완성. 나머지 과목은 합류 대기 중입니다.</p></div></div>
+        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}까지 ${MOCK_READY.length}과목 ${MOCK_READY.reduce((n, x) => n + x.count, 0)}문항 완성(법과사회는 40문항). 준비 중인 과목은 없습니다.</p></div></div>
         <div class="grid g-3 mock-cards">${(V7MOCK.subjects || []).map(mockCard).join('')}</div>
       </section>
       ${wrong.length ? `<section class="sec" style="padding-top:0">
