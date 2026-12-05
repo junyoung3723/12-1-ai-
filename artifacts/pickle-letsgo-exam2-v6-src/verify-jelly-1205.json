@@ -1,0 +1,367 @@
+{
+ "target": "file:///workspace/work/12-1-ai-jellykit/artifacts/exam2-full-1019-1201-app.html",
+ "console": [],
+ "pageerrors": [],
+ "external": [],
+ "checks": {
+  "home_rendered": {
+   "ok": true,
+   "detail": null
+  },
+  "search_button": {
+   "ok": true,
+   "detail": null
+  },
+  "continue_section": {
+   "ok": true,
+   "detail": null
+  },
+  "home_no_overflow_desktop": {
+   "ok": true,
+   "detail": {
+    "docW": 1440,
+    "winW": 1440,
+    "over": 0
+   }
+  },
+  "empty_state_copy": {
+   "ok": true,
+   "detail": "아직 기록이 없습니다 — 이렇게 채웁니다\n회차나 도구를 한 번 열면 마지막으로 본 탭까지 여기에 남습니다. "
+  },
+  "palette_open": {
+   "ok": true,
+   "detail": null
+  },
+  "palette_focus": {
+   "ok": true,
+   "detail": null
+  },
+  "palette_query_rows": {
+   "ok": true,
+   "detail": 8
+  },
+  "palette_grouped": {
+   "ok": true,
+   "detail": [
+    "강의",
+    "AI 해설",
+    "모의고사"
+   ]
+  },
+  "palette_enter_opens_lecture": {
+   "ok": true,
+   "detail": null
+  },
+  "palette_closed_after_enter": {
+   "ok": true,
+   "detail": null
+  },
+  "read_time_chip": {
+   "ok": true,
+   "detail": "약 16분 읽기 · 분당 500자"
+  },
+  "player_pin_button": {
+   "ok": true,
+   "detail": null
+  },
+  "pin_saved": {
+   "ok": true,
+   "detail": [
+    {
+     "k": "lec",
+     "id": "h20261019p1phys",
+     "tab": "raw",
+     "at": 1796404007060
+    }
+   ]
+  },
+  "raw_tab_body": {
+   "ok": true,
+   "detail": null
+  },
+  "back_home": {
+   "ok": true,
+   "detail": null
+  },
+  "recent_saved": {
+   "ok": true,
+   "detail": [
+    {
+     "k": "lec",
+     "id": "h20261019p1phys",
+     "tab": "raw",
+     "at": 1796404007343
+    }
+   ]
+  },
+  "pin_card_on_home": {
+   "ok": true,
+   "detail": null
+  },
+  "continue_cards": {
+   "ok": true,
+   "detail": null
+  },
+  "continue_click_opens": {
+   "ok": true,
+   "detail": null
+  },
+  "tools_local_badge": {
+   "ok": true,
+   "detail": null
+  },
+  "tools_recommended": {
+   "ok": true,
+   "detail": null
+  },
+  "tools_numbered": {
+   "ok": true,
+   "detail": [
+    "01",
+    "02",
+    "03",
+    "04"
+   ]
+  },
+  "tools_tagged": {
+   "ok": true,
+   "detail": [
+    "시간",
+    "암기",
+    "암기",
+    "암기",
+    "요약",
+    "실전"
+   ]
+  },
+  "tools_no_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 1440,
+    "winW": 1440,
+    "over": 0
+   }
+  },
+  "diff_sheet": {
+   "ok": true,
+   "detail": null
+  },
+  "tools_status_bar": {
+   "ok": true,
+   "detail": null
+  },
+  "diff_summary": {
+   "ok": true,
+   "detail": "일치 0줄 내 답만 3줄 모범답안에만 2줄 일치율 0%"
+  },
+  "diff_rows_marks": {
+   "ok": true,
+   "detail": [
+    2,
+    3
+   ]
+  },
+  "diff_keyword_check": {
+   "ok": true,
+   "detail": 4
+  },
+  "diff_ws_toggle": {
+   "ok": true,
+   "detail": null
+  },
+  "calc_preview": {
+   "ok": true,
+   "detail": "= 24.5"
+  },
+  "calc_history": {
+   "ok": true,
+   "detail": 1
+  },
+  "calc_rad": {
+   "ok": true,
+   "detail": "= 1"
+  },
+  "calc_keypad": {
+   "ok": true,
+   "detail": "= 42"
+  },
+  "units_default": {
+   "ok": true,
+   "detail": "0.01 m 복사 1 cm = 0.01 m"
+  },
+  "units_uf_to_f": {
+   "ok": true,
+   "detail": "0.00047 F 복사 1 μF = 1.000000e-6 F"
+  },
+  "units_temp": {
+   "ok": true,
+   "detail": "212 °F 복사 1 °C = 33.8 °F"
+  },
+  "storage_rows": {
+   "ok": true,
+   "detail": null
+  },
+  "storage_total": {
+   "ok": true,
+   "detail": null
+  },
+  "wipe_two_step": {
+   "ok": true,
+   "detail": null
+  },
+  "wipe_not_yet": {
+   "ok": true,
+   "detail": null
+  },
+  "wipe_cancel": {
+   "ok": true,
+   "detail": null
+  },
+  "key_del_two_step": {
+   "ok": true,
+   "detail": null
+  },
+  "key_del_cancel": {
+   "ok": true,
+   "detail": null
+  },
+  "wipe_all_clears": {
+   "ok": true,
+   "detail": 0
+  },
+  "skin_hix": {
+   "ok": true,
+   "detail": [
+    "hix",
+    {
+     "docW": 1440,
+     "winW": 1440,
+     "over": 0
+    }
+   ]
+  },
+  "skin_studio": {
+   "ok": true,
+   "detail": [
+    "studio",
+    {
+     "docW": 1440,
+     "winW": 1440,
+     "over": 0
+    }
+   ]
+  },
+  "skin_folio": {
+   "ok": true,
+   "detail": [
+    "folio",
+    {
+     "docW": 1440,
+     "winW": 1440,
+     "over": 0
+    }
+   ]
+  },
+  "skin_folio-ivory": {
+   "ok": true,
+   "detail": [
+    "folio-ivory",
+    {
+     "docW": 1440,
+     "winW": 1440,
+     "over": 0
+    }
+   ]
+  },
+  "palette_skin_ok": {
+   "ok": true,
+   "detail": {
+    "docW": 1440,
+    "winW": 1440,
+    "over": 0
+   }
+  },
+  "palette_escape": {
+   "ok": true,
+   "detail": null
+  },
+  "mobile_home_no_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 390,
+    "winW": 390,
+    "over": 0
+   }
+  },
+  "mobile_search_button": {
+   "ok": true,
+   "detail": null
+  },
+  "mobile_palette_rows_44": {
+   "ok": true,
+   "detail": {
+    "w": 374,
+    "h": 55.859375
+   }
+  },
+  "mobile_palette_no_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 390,
+    "winW": 390,
+    "over": 0
+   }
+  },
+  "mobile_palette_query": {
+   "ok": true,
+   "detail": null
+  },
+  "mobile_tools_no_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 390,
+    "winW": 390,
+    "over": 0
+   }
+  },
+  "mobile_diff_no_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 390,
+    "winW": 390,
+    "over": 0
+   }
+  },
+  "home_dark_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 1440,
+    "winW": 1440,
+    "over": 0
+   }
+  },
+  "home_light_overflow": {
+   "ok": true,
+   "detail": {
+    "docW": 1440,
+    "winW": 1440,
+    "over": 0
+   }
+  },
+  "console_error_0": {
+   "ok": true,
+   "detail": []
+  },
+  "pageerror_0": {
+   "ok": true,
+   "detail": []
+  },
+  "external_requests_0": {
+   "ok": true,
+   "detail": []
+  }
+ },
+ "errors": [],
+ "data_sig": "{\"cards\":60,\"quiz\":35}|104|38|104|200|7|104",
+ "console_errors": []
+}

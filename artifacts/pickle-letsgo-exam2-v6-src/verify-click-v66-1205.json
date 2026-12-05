@@ -1,0 +1,68 @@
+[
+ {
+  "view": "desktop",
+  "overflow": 0,
+  "root_attrs": {
+   "read": null,
+   "pref": "1"
+  },
+  "d3_hash": "#/d3",
+  "d3_plan_days": 2,
+  "plan_saved": [
+   0,
+   1
+  ],
+  "nav_hash": "#/courses",
+  "courses_cards": 0,
+  "courses_lectures": 22,
+  "courses_chapters": 7,
+  "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+  "lectures": 22,
+  "player_open": true,
+  "player_hash": "#/lecture/tapp1113a",
+  "read_pref_attr": "1",
+  "tab_on": "AI 해설",
+  "ai_body": true,
+  "read_btn_before": "읽음 표시",
+  "read_btn_after": "읽음",
+  "read_saved": 1,
+  "closed": true,
+  "home_hash": "#/",
+  "overflow_end": 0,
+  "console_errors": [],
+  "page_errors": []
+ },
+ {
+  "view": "mobile",
+  "overflow": 0,
+  "root_attrs": {
+   "read": null,
+   "pref": "1"
+  },
+  "d3_hash": "#/d3",
+  "d3_plan_days": 2,
+  "plan_saved": [
+   0,
+   1
+  ],
+  "nav_hash": "#/courses",
+  "courses_cards": 0,
+  "courses_lectures": 22,
+  "courses_chapters": 7,
+  "subj_hash": "#/course/%EB%8F%85%EC%84%9C%EC%99%80%EC%9E%91%EB%AC%B8",
+  "lectures": 22,
+  "player_open": true,
+  "player_hash": "#/lecture/tapp1113a",
+  "read_pref_attr": "1",
+  "tab_on": "AI 해설",
+  "ai_body": true,
+  "read_btn_before": "읽음 표시",
+  "read_btn_after": "읽음",
+  "read_saved": 1,
+  "closed": true,
+  "home_hash": "#/",
+  "overflow_end": 0,
+  "console_errors": [],
+  "page_errors": []
+ }
+]

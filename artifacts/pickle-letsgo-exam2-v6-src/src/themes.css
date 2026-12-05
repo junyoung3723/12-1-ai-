@@ -1,0 +1,215 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   THEMES — 테마 5종의 정체성 레이어 (pickle-hanbyeol · 2026-12-05)
+   · v66에서 하나의 팔레트(딥 차콜·잉크 블루)로 합쳐졌던 테마들을 테마별 고유
+     톤·타이포·표면 재질로 되돌린다. FOLIO 2026 두 버전은 folio.css가 담당한다.
+   · 기본값 = 힉스필드(딥 옵시디언 글래스 · 퍼플/시안 글로우).
+   · 원칙: 테마끼리 토큰이 새지 않는다(모든 규칙은 html[data-skin="…"] 아래).
+   · v60.css 뒤에 붙여 같은/한 단계 높은 특이도로 토큰을 덮는다
+     (v60의 html[data-skin][data-theme="…"] (0,2,1)보다 뒤 + 같은 특이도).
+   · 대비: 본문 글자 4.5:1, 큰 글자·버튼 글자 3:1 이상을 만족하도록 고른 값.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── 1. 힉스필드 다크 글래스 (기본) ───────────────────────── */
+html[data-skin="hix"],
+html[data-skin="hix"][data-theme],
+html[data-skin="hix"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#07090E; --paper2:#0A0D15;
+  --surface:rgba(255,255,255,.045); --surface2:rgba(255,255,255,.075);
+  --ink:#EEF1FF; --ink2:#C2C9E4; --ink3:#8E97B8; --ink4:#6A7394;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+
+  --acc:#9471F6; --acc-ink:#0D0719; --acc-soft:rgba(148,113,246,.20); --acc-t:#B49BF9;
+  --ring:rgba(148,113,246,.50);
+  --ok:#2DD4BF; --warn:#FBBF24; --bad:#FB7185;
+
+  --mesh:
+    radial-gradient(760px 420px at 12% -8%,rgba(139,92,246,.34),transparent 62%),
+    radial-gradient(680px 420px at 92% 0%,rgba(34,211,238,.22),transparent 60%),
+    radial-gradient(720px 520px at 50% 110%,rgba(59,130,246,.18),transparent 62%);
+  --shadow-s:0 1px 0 rgba(255,255,255,.06) inset,0 12px 32px -18px rgba(0,0,0,.9);
+  --shadow-m:0 24px 60px -30px rgba(0,0,0,.95);
+  --shadow-l:0 40px 100px -50px rgba(0,0,0,1);
+}
+/* 배경의 퍼플·시안 글로우 — v66의 background-image:none을 테마 안에서만 되돌린다 */
+html[data-skin="hix"] body{
+  background-color:#07090E;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+/* 상단 바·시트는 반투명 유리 */
+html[data-skin="hix"] .hdr{
+  background:rgba(7,9,14,.74); border-bottom:1px solid rgba(255,255,255,.08);
+  backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
+}
+/* 카드 — 딥 글래스(블러 + 안쪽 1px 하이라이트 + 퍼플 그림자) */
+html[data-skin="hix"] .fcard,
+html[data-skin="hix"] .subj-card,
+html[data-skin="hix"] .tool,
+html[data-skin="hix"] .mock-card,
+html[data-skin="hix"] .cm-tile,
+html[data-skin="hix"] .cm-fc,
+html[data-skin="hix"] .fh-card,
+html[data-skin="hix"] .d3day,
+html[data-skin="hix"] .d3-count,
+html[data-skin="hix"] .pl-card,
+html[data-skin="hix"] .side-card,
+html[data-skin="hix"] .sheet,
+html[data-skin="hix"] .cm-toolbar{
+  backdrop-filter:blur(14px) saturate(1.2); -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.06) inset,
+    0 18px 50px -30px rgba(88,28,235,.55);
+}
+html[data-skin="hix"] .brand-mark{box-shadow:0 0 22px rgba(148,113,246,.75)}
+/* 유리 테마의 반투명 --surface가 메뉴까지 비쳐 글자가 겹쳐 보이지 않게 메뉴만 불투명하게 */
+html[data-skin="hix"] .skinmenu{
+  background:#0E1119;border-color:rgba(255,255,255,.14);
+  box-shadow:0 24px 60px -20px rgba(0,0,0,.92),0 0 0 1px rgba(255,255,255,.05) inset;
+}
+html[data-skin="hix"] .skinmenu button.on{background:rgba(148,113,246,.14)}
+html[data-skin="hix"] .btn-pri{box-shadow:0 10px 26px -12px rgba(148,113,246,.85)}
+html[data-skin="hix"] .skindd>summary i{box-shadow:0 0 12px rgba(148,113,246,.9)}
+html[data-skin="hix"] ::selection{background:rgba(148,113,246,.32)}
+html[data-skin="hix"] :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ───────────────────────── 2. 스튜디오 (라이트·다크) ───────────────────────── */
+/* 라이트 — 흰 종이 + 잉크 블루. 화면 장식 없음. */
+html[data-skin="studio"],
+html[data-skin="studio"][data-theme],
+html[data-skin="studio"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#F7F8FA; --paper2:#F1F3F6; --surface:#FFFFFF; --surface2:#F0F2F5;
+  --ink:#15181D; --ink2:#4B5563; --ink3:#5F6875; --ink4:#6F7683;
+  --line:#E3E6EB; --line2:#CFD4DC;
+  --acc:#1D4ED8; --acc-ink:#FFFFFF; --acc-soft:rgba(37,99,235,.10); --acc-t:#1D4ED8;
+  --ring:rgba(37,99,235,.35);
+  --ok:#15803D; --warn:#B45309; --bad:#DC2626;
+  --mesh:none;
+  --shadow-s:0 1px 2px rgba(16,24,40,.05); --shadow-m:0 1px 3px rgba(16,24,40,.08);
+  --shadow-l:0 24px 64px -40px rgba(16,24,40,.30);
+}
+/* 다크 — 같은 잉크 블루 계열의 어두운 판. 강조색만 밝은 블루로 올린다. */
+html[data-skin="studio"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0D0F12; --paper2:#101318; --surface:#14171C; --surface2:#191D24;
+  --ink:#EAECEF; --ink2:#AEB5C0; --ink3:#8A929E; --ink4:#6A7280;
+  --line:#232830; --line2:#2E343E;
+  --acc:#60A5FA; --acc-ink:#08111F; --acc-soft:rgba(96,165,250,.14); --acc-t:#93C5FD;
+  --ring:rgba(96,165,250,.45);
+  --ok:#4ADE80; --warn:#FBBF24; --bad:#F87171;
+  --mesh:none;
+  --shadow-s:0 1px 2px rgba(0,0,0,.28); --shadow-m:0 1px 3px rgba(0,0,0,.32);
+  --shadow-l:0 24px 64px -40px rgba(0,0,0,.75);
+}
+
+/* ───────────────────── 3. 새벽 집중 웜페이퍼 (라이트 전용) ───────────────────── */
+html[data-skin="sepia"],
+html[data-skin="sepia"][data-theme],
+html[data-skin="sepia"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#F4ECDC; --paper2:#EFE5D2; --surface:#FBF5E8; --surface2:#F6EEDA;
+  --ink:#3A2F22; --ink2:#5A4A36; --ink3:#6E5C44; --ink4:#948269;
+  --line:rgba(90,64,30,.16); --line2:rgba(90,64,30,.28);
+  --acc:#8A4A16; --acc-ink:#FFF8EE; --acc-soft:rgba(163,90,31,.12); --acc-t:#A35A1F;
+  --ring:rgba(163,90,31,.35);
+  --ok:#4F6B3A; --warn:#B57A1E; --bad:#A33A2A;
+  --mesh:
+    radial-gradient(800px 480px at 10% -10%,rgba(196,148,74,.18),transparent 62%),
+    radial-gradient(700px 460px at 92% -6%,rgba(163,90,31,.10),transparent 60%);
+  --shadow-s:0 1px 2px rgba(90,64,30,.08),0 10px 26px -20px rgba(90,64,30,.28);
+  --shadow-m:0 20px 54px -34px rgba(90,64,30,.35);
+  --shadow-l:0 30px 80px -50px rgba(90,64,30,.45);
+}
+html[data-skin="sepia"] body{
+  background-color:#F4ECDC;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+html[data-skin="sepia"] .cm-tile,
+html[data-skin="sepia"] .cm-fc,
+html[data-skin="sepia"] .pl-card,
+html[data-skin="sepia"] .side-card{background-image:linear-gradient(#FDF8EE,#FAF2E2)}
+
+/* ───────────────────── 4. 고대비 시험직전 (라이트·다크) ───────────────────── */
+html[data-skin="crisp"],
+html[data-skin="crisp"][data-theme],
+html[data-skin="crisp"][data-theme="light"]{
+  color-scheme:light;
+  --paper:#FFFFFF; --paper2:#FFFFFF; --surface:#FFFFFF; --surface2:#F2F2F2;
+  --ink:#000000; --ink2:#111111; --ink3:#333333; --ink4:#4A4A4A;
+  --line:#000000; --line2:#000000;
+  --acc:#0B3FD8; --acc-ink:#FFFFFF; --acc-soft:rgba(11,63,216,.10); --acc-t:#0B3FD8;
+  --ring:rgba(11,63,216,.45);
+  --ok:#005C2E; --warn:#7A3B00; --bad:#B00020;
+  --mesh:none;
+  --shadow-s:none; --shadow-m:none; --shadow-l:none;
+}
+html[data-skin="crisp"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#000000; --paper2:#000000; --surface:#000000; --surface2:#141414;
+  --ink:#FFFFFF; --ink2:#F0F0F0; --ink3:#D2D2D2; --ink4:#B4B4B4;
+  --line:#FFFFFF; --line2:#FFFFFF;
+  --acc:#FFD400; --acc-ink:#000000; --acc-soft:rgba(255,212,0,.16); --acc-t:#FFD400;
+  --ring:rgba(255,212,0,.5);
+  --ok:#6EF2A0; --warn:#FFD400; --bad:#FF8A8A;
+  --mesh:none;
+  --shadow-s:none; --shadow-m:none; --shadow-l:none;
+}
+html[data-skin="crisp"] .cm-tile,
+html[data-skin="crisp"] .cm-fc,
+html[data-skin="crisp"] .pl-card,
+html[data-skin="crisp"] .side-card,
+html[data-skin="crisp"] .btn,
+html[data-skin="crisp"] .chip{border-width:1.5px!important}
+
+/* ───────────────────── 5. 미드나잇 오렌지 (다크 전용) ───────────────────── */
+html[data-skin="midnight"],
+html[data-skin="midnight"][data-theme],
+html[data-skin="midnight"][data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#0B1020; --paper2:#0E1428; --surface:#131B33; --surface2:#182142;
+  --ink:#F2F5FF; --ink2:#C6CEE8; --ink3:#93A0C4; --ink4:#6D7A9C;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.18);
+  --acc:#FF8A5B; --acc-ink:#1A0A02; --acc-soft:rgba(255,122,69,.16); --acc-t:#FFA57F;
+  --ring:rgba(255,122,69,.45);
+  --ok:#34D399; --warn:#FBBF24; --bad:#FF5C7A;
+  --mesh:
+    radial-gradient(760px 460px at 88% -10%,rgba(255,122,69,.30),transparent 60%),
+    radial-gradient(680px 440px at 6% 0%,rgba(56,132,255,.22),transparent 62%),
+    radial-gradient(600px 420px at 50% 110%,rgba(255,92,122,.14),transparent 62%);
+  --shadow-s:0 8px 26px -18px rgba(0,0,0,.9); --shadow-m:0 26px 60px -34px rgba(0,0,0,.95);
+  --shadow-l:0 40px 100px -50px rgba(0,0,0,1);
+}
+html[data-skin="midnight"] body{
+  background-color:#0B1020;
+  background-image:var(--mesh)!important;
+  background-attachment:fixed; background-repeat:no-repeat;
+}
+html[data-skin="midnight"] .btn-pri{box-shadow:0 10px 26px -12px rgba(255,122,69,.75)}
+
+/* ───────────── 6. 테마 메뉴 — 지금 테마 표시 + 기본 테마 표식 ───────────── */
+/* 좁은 화면에서 테마 단추가 브랜드 옆에 붙지 않도록 항상 오른쪽 끝에 둔다. */
+.hdr-act{margin-left:auto;flex:none}
+.skindd>summary{min-height:44px;white-space:nowrap;flex:none}
+/* 상단 D-3 줄 — .wrap의 좌우 여백이 padding:6px 0에 덮여 글자가 화면 끝에 붙던 문제 */
+.d3bar-in{padding:6px 16px}
+@media(min-width:641px){.d3bar-in{padding:6px 24px}}
+@media(max-width:640px){.d3bar .sp{display:none}}
+/* 'D-2 집중 모드 →' 링크 — 보이는 크기는 그대로, 터치 영역만 44px */
+.d3bar a{position:relative}
+.d3bar a::after{content:"";position:absolute;left:-10px;right:-10px;top:50%;height:46px;transform:translateY(-50%)}
+@media(max-width:860px){
+  .skinmenu{position:fixed;top:64px;left:12px;right:12px;width:auto;max-height:calc(100vh - 84px);overflow-y:auto;z-index:200}
+}
+/* 강조 버튼 호버 — v60의 고정 파랑(#2f6fd8) 대신 각 테마의 강조색을 쓴다. */
+html[data-skin="hix"] .btn-pri:hover,
+html[data-skin="studio"] .btn-pri:hover,
+html[data-skin="sepia"] .btn-pri:hover,
+html[data-skin="crisp"] .btn-pri:hover,
+html[data-skin="midnight"] .btn-pri:hover{background:var(--acc);filter:brightness(1.08)}
+.skinmenu [data-set-skin] .sp-tag{
+  margin-left:auto; flex:none; font:600 9px/1 var(--mono); letter-spacing:.08em;
+  padding:3px 5px; border:1px solid var(--line2); border-radius:3px; color:var(--ink3);
+}
+.skinmenu [data-set-skin].on .sp-tag{border-color:var(--acc);color:var(--acc)}

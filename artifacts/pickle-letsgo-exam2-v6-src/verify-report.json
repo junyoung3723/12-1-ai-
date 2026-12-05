@@ -1,106 +1,40 @@
 {
- "at": "2026-12-05 00:37 KST",
- "target": "artifacts/exam2-full-1019-1201-app.html",
+ "at": "2026-12-05 09:10 KST",
+ "target": "artifacts/exam2-full-1019-1201-app.html (PR #86 머지·v75 재빌드 → 라이브 deed v74 배포본)",
  "consoleErrors": 0,
  "pageErrors": 0,
  "overflow390": 0,
  "overflow1280": 0,
- "views": {
-  "mobile": {
-   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
-   "d3_plan_labels": [
-    "D-2 · 12/05 (토)",
-    "D-1 · 12/06 (일)"
-   ],
-   "hub_cards": 30,
-   "mock_all_omr": 160,
-   "apps_count": 101,
-   "cm_count": "180",
-   "tabs": [
-    "핵심 요약",
-    "AI 해설",
-    "출제 포인트",
-    "학습앱",
-    "퀴즈",
-    "전사본 원문",
-    "원본 링크",
-    "웹 링크"
-   ],
-   "skin_buttons": [
-    "studio",
-    "folio",
-    "hix",
-    "sepia",
-    "crisp",
-    "midnight"
-   ],
-   "date_modes": {
-    "12-06": {
-     "label": "D-1첫 시험까지",
-     "days": 1
-    },
-    "12-07": {
-     "label": "D-DAY시험 기간",
-     "days": 1
-    },
-    "12-10": {
-     "label": "D+1시험 종료",
-     "days": 0
-    }
-   }
-  },
-  "desktop": {
-   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
-   "d3_plan_labels": [
-    "D-2 · 12/05 (토)",
-    "D-1 · 12/06 (일)"
-   ],
-   "hub_cards": 30,
-   "mock_all_omr": 160,
-   "apps_count": 101,
-   "cm_count": "180",
-   "tabs": [
-    "핵심 요약",
-    "AI 해설",
-    "출제 포인트",
-    "학습앱",
-    "퀴즈",
-    "전사본 원문",
-    "원본 링크",
-    "웹 링크"
-   ],
-   "skin_buttons": [
-    "studio",
-    "folio",
-    "hix",
-    "sepia",
-    "crisp",
-    "midnight"
-   ],
-   "date_modes": {
-    "12-06": {
-     "label": "D-1첫 시험까지",
-     "days": 1
-    },
-    "12-07": {
-     "label": "D-DAY시험 기간",
-     "days": 1
-    },
-    "12-10": {
-     "label": "D+1시험 종료",
-     "days": 0
-    }
-   }
-  }
+ "lectures": 105,
+ "aiNotes": 105,
+ "learningApps": 105,
+ "comments": 200,
+ "harvest": {
+  "chat": 8,
+  "baze": 3,
+  "tasksCards": 11
  },
- "shots": {
-  "home": "downloads/공부앱_오류데이터수정_홈.png",
-  "detail": "downloads/공부앱_기능검증_상세.png"
- },
- "v7": {
-  "mockQ": 160,
-  "cheatCards": null,
-  "consoleErrors": 0
- },
- "pass": true
+ "skins": [
+  "studio",
+  "folio",
+  "folio-ivory",
+  "hix",
+  "sepia",
+  "crisp",
+  "midnight"
+ ],
+ "defaultSkin": "hix",
+ "mockQ": 160,
+ "cheatSubjects": 7,
+ "sourceChars": 1388416,
+ "pass": true,
+ "how": "라이브 https://exam2-1019-1201.deed.page/ 390×844·1280×900 Playwright — 콘솔 0·페이지오류 0·가로 넘침 0(11개 라우트)·#/scope 3일/6슬롯/8과목(응시 6·미응시 2)·#/tasks 카드 11·스킨 7종 전환",
+ "scope": {
+  "days": 3,
+  "slots": 6,
+  "subjects": 8,
+  "taken": 6,
+  "notTaken": 2,
+  "hash": "#/scope"
+ }
 }
