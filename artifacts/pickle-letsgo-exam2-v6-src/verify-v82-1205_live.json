@@ -7,13 +7,13 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:49:23",
+   "cd": "1일 20:46:18",
    "canvas": true,
    "canvasSize": [
     1280,
     900
    ],
-   "serifHead": "\"Instrument Serif\", \"Gowun Batang\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "serifHead": "\"Gowun Hero\", \"Instrument Serif\", \"Gowun Batang\"",
    "heroFontSize": 86,
    "annos": 9,
    "svgs": 1,
@@ -30,8 +30,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   128862,
-   141982
+   128958,
+   142102
   ],
   "todayDetail": {
    "cards": 5,
@@ -43,7 +43,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 49분",
+   "big": "1일 20시간 46분",
    "blocks": 16,
    "sleep": true,
    "post": 7,
@@ -190,13 +190,13 @@
    "hero": true,
    "heroTitle": "마지막 이틀,기록으로 버티기.",
    "dnum": "D-2",
-   "cd": "1일 20:49:02",
+   "cd": "1일 20:45:56",
    "canvas": true,
    "canvasSize": [
     390,
     844
    ],
-   "serifHead": "\"Instrument Serif\", \"Gowun Batang\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "serifHead": "\"Gowun Hero\", \"Instrument Serif\", \"Gowun Batang\"",
    "heroFontSize": 41,
    "annos": 9,
    "svgs": 1,
@@ -213,8 +213,8 @@
    "overflow": 0
   },
   "canvasBeforeAfter": [
-   45166,
-   50978
+   45566,
+   52462
   ],
   "todayDetail": {
    "cards": 5,
@@ -226,7 +226,7 @@
     "가채점 · 회고"
    ],
    "timer": true,
-   "big": "1일 20시간 48분",
+   "big": "1일 20시간 45분",
    "blocks": 16,
    "sleep": true,
    "post": 7,
