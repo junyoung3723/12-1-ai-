@@ -249,6 +249,28 @@
   const LEC_BY_SUBJ = {};
   ORDER.forEach(s => { LEC_BY_SUBJ[s] = ALL_LEC.filter(l => l.subject === s).sort((a, b) => (a.date + pad(a.period)) < (b.date + pad(b.period)) ? -1 : 1); });
 
+  /* ---------- 회차 표지 이미지 105장 (v78) ----------
+     `const COVERS` — 단일본은 data:image/jpeg;base64, 분할본은 covers/<id>.jpg 상대경로.
+     강의 목록·아카이브·홈 카드·플레이어 히어로에 같은 이미지를 쓴다. */
+  const COV = (typeof COVERS !== 'undefined' && COVERS) ? COVERS : {};
+  const coverOf = (id) => (id && COV[id]) || '';
+  const LEC_SLOT = {};
+  ALL_LEC.forEach(l => { LEC_SLOT[l.date + '|' + l.period + '|' + l.subject] = l.id; });
+  function artCover(a) {
+    if (a.tid && coverOf(a.tid)) return coverOf(a.tid);
+    const k = (a.d || '') + '|' + (a.p || 0) + '|' + a.s;
+    if (LEC_SLOT[k] && coverOf(LEC_SLOT[k])) return coverOf(LEC_SLOT[k]);
+    const same = ALL_LEC.find(l => l.date === a.d && l.subject === a.s && coverOf(l.id));
+    if (same) return coverOf(same.id);
+    const day = ALL_LEC.find(l => l.date === a.d && coverOf(l.id));
+    return day ? coverOf(day.id) : '';
+  }
+  function dayCover(list) {
+    for (const a of (list || [])) { const c = artCover(a); if (c) return c; }
+    return '';
+  }
+  const covAlt = (l) => esc(l.subject + ' ' + (Number(String(l.date).slice(5, 7)) + '월 ' + String(l.date).slice(8, 10) + '일') + ' 수업 표지');
+
   const SESSIONS = (SESS && SESS.sessions) || {};
   const sessOf = (id) => SESSIONS[id] || { status: 'missing', perplexity: [], baze: [] };
   const sessCount = (id) => { const s = sessOf(id); return (s.perplexity || []).length + (s.baze || []).length; };
@@ -485,7 +507,9 @@
         <div class="grid g-3">
           ${Object.keys(byDate).sort().reverse().slice(0, 6).map(d => {
       const L = dLabel(d); const list = byDate[d];
-      return `<a class="fcard" href="#/day/${d}">
+      const dc = dayCover(list);
+      return `<a class="fcard${dc ? ' has-cv' : ''}" href="#/day/${d}">
+              ${dc ? `<div class="cv-banner"><img src="${dc}" alt="${esc(L.mm + ' ' + L.dd + ' 수업 표지')}" loading="lazy" decoding="async"></div>` : ''}
               <div class="fmeta"><span class="chip">${L.mm} ${L.dd} · ${L.wd}</span><span class="badge">${list.length}건</span></div>
               <h3>${esc(list[0].t)}</h3>
               <p>${list.slice(1, 3).map(x => esc(x.t)).join(' · ') || esc(list[0].src || '')}</p>
@@ -508,13 +532,25 @@
     const ch = CHAPTER_OF[l.id] || {};
     const st = lecStatus(l);
     const L = dLabel(l.date);
-    return `<button class="lecture${inChapter ? ' flat' : ' card'}" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:${inChapter ? '0' : '12px'}">
-      <span class="play">${inChapter && idx != null ? pad(idx + 1) : ic('play')}</span>
-      <span class="lt"><b>${esc(l.title)}</b><span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span></span>
-      <span class="tags">
+    const cv = coverOf(l.id);
+    const tags = `<span class="tags">
         <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
         ${aiNote(l.id) ? '<span class="badge ai">AI 해설</span>' : ''}
         ${state.read.has(l.id) ? '<span class="badge ok">읽음</span>' : ''}
+      </span>`;
+    const meta = `<span>${L.mm} ${L.dd}(${L.wd}) · ${l.period}교시 · ${nf(l.chars)}자</span>`;
+    if (inChapter) {
+      return `<button class="lecture flat" data-lect="${l.id}" style="--g:${G[l.subject]}">
+      <span class="cv-th${cv ? '' : ' no-cv'}">${cv ? `<img src="${cv}" alt="${covAlt(l)}" loading="lazy" decoding="async">` : ''}${idx != null ? `<span class="cv-no">${pad(idx + 1)}</span>` : ''}<span class="cv-play">${ic('play')}</span></span>
+      <span class="lt"><b>${esc(l.title)}</b>${meta}</span>
+      ${tags}
+    </button>`;
+    }
+    return `<button class="lecture card" data-lect="${l.id}" style="--g:${G[l.subject]};border-radius:12px">
+      <span class="cv-top${cv ? '' : ' no-cv'}">${cv ? `<img src="${cv}" alt="${covAlt(l)}" loading="lazy" decoding="async">` : `<span class="cv-fb">${ic('book')}</span>`}<span class="cv-play">${ic('play')}</span></span>
+      <span class="cv-body">
+        <span class="lt"><b>${esc(l.title)}</b>${meta}</span>
+        ${tags}
       </span>
     </button>`;
   }
@@ -812,17 +848,20 @@
           ${dates.map(d => {
       const L = dLabel(d); const list = byDate[d];
       const subs = Array.from(new Set(list.map(x => x.s)));
+      const dc = dayCover(list);
       return `<div class="fday has">
               <div class="db"><a href="#/day/${d}"><div class="dd">${L.dd}</div><div class="mm">${L.mm}</div><div class="wd">${L.wd}</div></a></div>
               <div class="fp">
-                <div class="fcard">
+                <div class="fcard${dc ? ' has-cv' : ''}">
+                  ${dc ? `<div class="cv-banner"><img src="${dc}" alt="${esc(L.mm + ' ' + L.dd + ' 수업 표지')}" loading="lazy" decoding="async"></div>` : ''}
                   <div class="fmeta">${subs.map(s => `<span class="chip" style="background:color-mix(in srgb, ${C[s] || '#6366f1'} 11%, transparent);color:${C[s] || '#6366f1'};border-color:color-mix(in srgb, ${C[s] || '#6366f1'} 26%, transparent)">${esc(s)}</span>`).join('')}<span class="badge">${list.length}건</span></div>
                   <div class="posts">
-                    ${list.map(a => `<button class="post" data-art="${a.key}">
+                    ${list.map(a => { const pc = artCover(a); return `<button class="post" data-art="${a.key}">
                       <span class="pi">${a.p || '·'}</span>
+                      ${pc ? `<span class="cv-min"><img src="${pc}" alt="" loading="lazy" decoding="async"></span>` : ''}
                       <span class="pt">${esc(a.t)}</span>
                       <span class="pd">${a.kind === 'transcript' ? '원문' : (a.tag || '기록')}</span>
-                    </button>`).join('')}
+                    </button>`; }).join('')}
                   </div>
                 </div>
               </div>
@@ -855,12 +894,12 @@
       </section>
       <section class="sec" style="padding-top:12px">
         <div class="posts" style="gap:12px">
-          ${list.map(a => `<button class="post" data-art="${a.key}" style="padding:16px;border-radius:12px">
-            <span class="pi">${a.p || '·'}</span>
+          ${list.map(a => { const pc = artCover(a); return `<button class="post" data-art="${a.key}" style="padding:16px;border-radius:12px">
+            ${pc ? `<span class="cv-min lg"><img src="${pc}" alt="" loading="lazy" decoding="async"></span>` : `<span class="pi">${a.p || '·'}</span>`}
             <span class="pt" style="white-space:normal"><b style="display:block;font-size:14.5px">${esc(a.t)}</b>
               <span class="small muted">${esc(a.s)} · ${esc(a.kind === 'transcript' ? a.src : (a.src || ''))}</span></span>
             <span class="pd">${sessCount(a.tid || '') ? '원본' : ''}</span>
-          </button>`).join('')}
+          </button>`; }).join('')}
         </div>
       </section>
     </main>${footer()}`;
@@ -950,18 +989,22 @@
     state.tab = state.tab || 'sum';
     const st = lecStatus(l);
     const ch = CHAPTER_OF[l.id] || {};
-    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
-      <div class="sheet-hd"><div class="grab"></div>
-        <div class="sheet-title">
-          <div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${pl(l.period)}</div>
+    const cv = coverOf(l.id);
+    const titleBlock = `<div class="kicker">${esc(l.subject)} · ${dLabel(l.date).full} ${pl(l.period)}</div>
           <h2>${esc(l.title)}</h2>
           <div class="sub">
             <span class="chip" style="background:${G[l.subject]};border-color:transparent;color:#fff">${SHORT[l.subject]}</span>
             <span class="badge ${st === 'ok' ? 'ok' : st === 'part' ? 'part' : 'miss'}">${st === 'ok' ? '원본 연동' : st === 'part' ? '일부 연동' : '원문만'}</span>
             <span class="muted">${nf(l.chars)}자 · ${esc(ch.unit || '')}</span>
-          </div>
-        </div>
-        <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button>
+          </div>`;
+    const hero = cv
+      ? `<div class="pl-hero" style="--g:${G[l.subject]}"><img class="pl-hero-img" src="${cv}" alt="${covAlt(l)}" decoding="async"><span class="pl-hero-sh"></span>
+          <div class="sheet-title pl-hero-txt">${titleBlock}</div></div>`
+      : `<div class="sheet-title pl-hero-none">${titleBlock}</div>`;
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+      <div class="sheet-hd${cv ? ' has-hero' : ''}"><div class="grab"></div>
+        ${hero}
+        <button class="icon-btn${cv ? ' pl-x' : ''}" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
         ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info4', '4단 인포그래픽'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]

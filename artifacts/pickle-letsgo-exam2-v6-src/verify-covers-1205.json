@@ -1,0 +1,1455 @@
+{
+ "file": "/workspace/work/12-1-ai-/artifacts/exam2-full-1019-1201-app.html",
+ "live": null,
+ "bytes": 10111949,
+ "routes": {
+  "desktop #/": {
+   "imgs": 12,
+   "broken": [],
+   "rows": 6,
+   "rowImgs": 6,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/courses": {
+   "imgs": 22,
+   "broken": [],
+   "rows": 22,
+   "rowImgs": 22,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/archive": {
+   "imgs": 141,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/scope": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/tasks": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/mock": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/cheat": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/info4": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/apps": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop #/calendar": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/": {
+   "imgs": 12,
+   "broken": [],
+   "rows": 6,
+   "rowImgs": 6,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/courses": {
+   "imgs": 22,
+   "broken": [],
+   "rows": 22,
+   "rowImgs": 22,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/archive": {
+   "imgs": 141,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/scope": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/tasks": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/mock": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/cheat": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/info4": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/apps": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile #/calendar": {
+   "imgs": 0,
+   "broken": [],
+   "rows": 0,
+   "rowImgs": 0,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  }
+ },
+ "subjects": {
+  "desktop 독서와작문": {
+   "imgs": 22,
+   "broken": [],
+   "rows": 22,
+   "rowImgs": 22,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 물리학Ⅰ": {
+   "imgs": 15,
+   "broken": [],
+   "rows": 15,
+   "rowImgs": 15,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 정치": {
+   "imgs": 16,
+   "broken": [],
+   "rows": 16,
+   "rowImgs": 16,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 영어Ⅱ": {
+   "imgs": 19,
+   "broken": [],
+   "rows": 19,
+   "rowImgs": 19,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 생명과학": {
+   "imgs": 13,
+   "broken": [],
+   "rows": 13,
+   "rowImgs": 13,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 미적분Ⅰ": {
+   "imgs": 15,
+   "broken": [],
+   "rows": 15,
+   "rowImgs": 15,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "desktop 법과사회": {
+   "imgs": 5,
+   "broken": [],
+   "rows": 5,
+   "rowImgs": 5,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 독서와작문": {
+   "imgs": 22,
+   "broken": [],
+   "rows": 22,
+   "rowImgs": 22,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 물리학Ⅰ": {
+   "imgs": 15,
+   "broken": [],
+   "rows": 15,
+   "rowImgs": 15,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 정치": {
+   "imgs": 16,
+   "broken": [],
+   "rows": 16,
+   "rowImgs": 16,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 영어Ⅱ": {
+   "imgs": 19,
+   "broken": [],
+   "rows": 19,
+   "rowImgs": 19,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 생명과학": {
+   "imgs": 13,
+   "broken": [],
+   "rows": 13,
+   "rowImgs": 13,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 미적분Ⅰ": {
+   "imgs": 15,
+   "broken": [],
+   "rows": 15,
+   "rowImgs": 15,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  },
+  "mobile 법과사회": {
+   "imgs": 5,
+   "broken": [],
+   "rows": 5,
+   "rowImgs": 5,
+   "hero": false,
+   "heroOk": false,
+   "heroBox": null,
+   "overflow": 0
+  }
+ },
+ "lectures": {
+  "desktop h20261008p6bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261019eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261019kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261019p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261019p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261019p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop px1019p3law": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop px1020p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261021p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261021phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261021p1eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261021p2kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261022p1pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop law1022p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1023p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261028p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261028p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bzh1103calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261103bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1103pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261103p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bzh1104calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261104p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261104p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261104p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1104kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1106p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1106p4eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261109eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1109p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261109p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261109p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261109p4phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1109p5": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1109kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261110p1pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261110p4kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tapp1110b": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261111p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1111p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261111p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1111p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bzh1112eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1112pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tapp1112": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261112p7calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1113p0": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261113p2eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tapp1113a": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tapp1113b": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1116p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1116p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop law1116p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1116p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1116p4": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1116p5": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261117p방과후calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1117p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop law1117p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1117p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1117p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1117p3c": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261117p4eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261117p4kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1117p5": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1117p56": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1117p7": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261118kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1118p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1118p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1118p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1118p4": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1120p5": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1123p9calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261123p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261123p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tbaze1123pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1123p5phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1124p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop law1124p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1124p2pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1124p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1124p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1124p7": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1125p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1126p1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1126p4": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261126p5bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tbaze1126mat": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1127p3": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop t1127p4": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1130p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop tr1130p2": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261130p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1130p4phys": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1130eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1130p7kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1201pol": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1201kor": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1201p3calc1": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1201eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop h20261201p6bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop m1202p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1202eng": {
+   "hero": true,
+   "ok": true
+  },
+  "desktop bz1203pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261008p6bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261019eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261019kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261019p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261019p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261019p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile px1019p3law": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile px1020p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261021p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261021phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261021p1eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261021p2kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261022p1pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile law1022p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1023p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261028p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261028p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bzh1103calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261103bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1103pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261103p3kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bzh1104calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261104p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261104p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261104p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1104kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1106p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1106p4eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261109eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1109p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261109p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261109p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261109p4phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1109p5": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1109kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261110p1pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261110p4kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tapp1110b": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261111p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1111p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261111p3eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1111p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bzh1112eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1112pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tapp1112": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261112p7calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1113p0": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261113p2eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tapp1113a": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tapp1113b": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1116p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1116p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile law1116p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1116p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1116p4": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1116p5": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261117p방과후calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1117p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile law1117p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1117p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1117p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1117p3c": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261117p4eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261117p4kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1117p5": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1117p56": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1117p7": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261118kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1118p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1118p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1118p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1118p4": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1120p5": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1123p9calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261123p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261123p2phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tbaze1123pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1123p5phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1124p1calc": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile law1124p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1124p2pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1124p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1124p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1124p7": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1125p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1126p1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1126p4": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261126p5bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tbaze1126mat": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1127p3": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile t1127p4": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1130p1phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile tr1130p2": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261130p3pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1130p4phys": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1130eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1130p7kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1201pol": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1201kor": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1201p3calc1": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1201eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile h20261201p6bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile m1202p2bio": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1202eng": {
+   "hero": true,
+   "ok": true
+  },
+  "mobile bz1203pol": {
+   "hero": true,
+   "ok": true
+  }
+ },
+ "skins": {
+  "desktop editorial": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop hix": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop studio": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop sepia": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop crisp": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop midnight": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop folio": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "desktop folio-ivory": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 300
+   }
+  },
+  "mobile editorial": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 217
+   }
+  },
+  "mobile hix": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 218
+   }
+  },
+  "mobile studio": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 218
+   }
+  },
+  "mobile sepia": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 218
+   }
+  },
+  "mobile crisp": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 218
+   }
+  },
+  "mobile midnight": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 218
+   }
+  },
+  "mobile folio": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 200
+   }
+  },
+  "mobile folio-ivory": {
+   "course": {
+    "rows": 22,
+    "imgs": 22,
+    "broken": 0,
+    "overflow": 0
+   },
+   "lecture": {
+    "hero": true,
+    "heroOk": true,
+    "color": "rgb(255, 255, 255)",
+    "overflow": 0,
+    "heroH": 200
+   }
+  }
+ },
+ "console": [],
+ "pageerrors": [],
+ "shots": [
+  "v78-desktop-home.png",
+  "v78-desktop-courses.png",
+  "v78-desktop-archive.png",
+  "v78-theme-editorial-lecture.png",
+  "v78-theme-hix-lecture.png",
+  "v78-theme-studio-lecture.png",
+  "v78-theme-sepia-lecture.png",
+  "v78-theme-crisp-lecture.png",
+  "v78-theme-midnight-lecture.png",
+  "v78-theme-folio-lecture.png",
+  "v78-theme-folio-ivory-lecture.png",
+  "v78-desktop-lecture.png",
+  "v78-desktop-home.png",
+  "v78-mobile-lecture.png",
+  "v78-mobile-home.png"
+ ],
+ "lectureCoverage_desktop": 105,
+ "lectureCoverage_mobile": 105,
+ "fails": []
+}

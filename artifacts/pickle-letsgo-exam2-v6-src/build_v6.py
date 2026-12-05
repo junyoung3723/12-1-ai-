@@ -5,7 +5,7 @@
   python3 build_v6.py            # artifacts/ + exports/ 에 쓰기
   python3 build_v6.py --check    # 검사만
 """
-import json, glob, os, sys, hashlib
+import json, glob, os, sys, hashlib, base64
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
@@ -111,7 +111,30 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal
+    covers = load_covers([t['id'] for t in raw['transcripts']])
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers
+
+
+def load_covers(ids, expect_ids=None):
+    """회차별 표지 이미지 105장 — data/covers/<id>.jpg → data:image/jpeg;base64,...
+
+    단일본은 외부 의존 없이 바로 뜨도록 base64로 넣는다. 분할본은 같은 맵을
+    tools_split_deploy.py가 상대경로(covers/<id>.jpg)로 바꿔 내보낸다.
+    """
+    d = os.path.join(ROOT, 'data', 'covers')
+    assert os.path.isdir(d), '표지 이미지 폴더(data/covers)가 없습니다'
+    files = sorted(f for f in os.listdir(d) if f.lower().endswith('.jpg'))
+    cov = {}
+    for f in files:
+        with open(os.path.join(d, f), 'rb') as fh:
+            cov[f[:-4]] = 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode('ascii')
+    assert len(cov) == 105, '표지 이미지 105장 확인(현재 %d장)' % len(cov)
+    missing = sorted(set(ids) - set(cov))
+    extra = sorted(set(cov) - set(ids))
+    assert not missing and not extra, '표지 이미지-회차 1:1 불일치: 없음=%s 초과=%s' % (missing, extra)
+    if expect_ids is not None:
+        assert set(cov) == set(expect_ids), '표지 이미지가 lectures_105.json의 105개 ID와 다릅니다'
+    return cov
 
 
 def raw_block(raw, target=1300000):
@@ -140,7 +163,7 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -174,6 +197,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     scal_css = os.path.join(ROOT, 'src', 'studycal.css')
     if os.path.exists(scal_css):
         css = css + '\n' + open(scal_css, encoding='utf-8').read()
+    # COVERS 레이어 — 회차 표지 이미지(강의 목록·아카이브·홈 카드·플레이어 히어로).
+    # 새 기본 테마(editorial)까지 포함해 모든 스킨 위에서 같은 규칙이 이기도록 마지막에 붙인다.
+    covers_css = os.path.join(ROOT, 'src', 'covers.css')
+    if os.path.exists(covers_css):
+        css = css + '\n' + open(covers_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -222,15 +250,16 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const EXAM_SCOPE=' + js_json(scope) + ';\n'
         'const INFO4=' + js_json(info4) + ';\n'
         'const STUDYCAL=' + js_json(studycal) + ';\n'
+        'const COVERS=' + js_json(covers) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
@@ -238,6 +267,7 @@ def main():
     print('v7: 모의고사', sum(x['count'] for x in mkm.get('subjects', [])), '문항 |',
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
+    print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
     if scripts != 1:

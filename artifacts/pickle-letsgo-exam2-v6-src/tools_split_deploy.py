@@ -8,12 +8,12 @@ deed.page 는 요청 본문 4MB 상한이라 4.2MB 단일 파일이 413이 된�
 사용: python3 tools_split_deploy.py
 출력: /workspace/deploy/exam2_full/site/{index.html,d1.js,d2.js,d3.js}
 """
-import os, re, sys
+import os, re, sys, json, shutil
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 SRC = os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html')
-OUT = '/workspace/deploy/exam2_full/site'
+OUT = os.environ.get('OUT_DIR') or '/workspace/deploy/exam2_full/site'
 CHARS_PER_PART = int(os.environ.get('CHARS_PER_PART', '600000'))   # 한글 3바이트 기준 약 2.2MB
 # 배포본 파일은 이름이 고정이라 deed.page CDN이 옛 사본을 캐시한다(s-maxage=86400).
 # script 태그에 버전 쿼리를 붙여 매 배포마다 새 URL로 받게 한다.
@@ -32,6 +32,15 @@ def main():
     if app.endswith('</html>'):
         app = app[:-7].rstrip()
 
+    # v78 — 표지 이미지 105장은 base64 대신 정적 파일(covers/<id>.jpg)로 빼서 분할본을 가볍게 한다.
+    # 단일본의 `const COVERS={"id":"data:image/jpeg;base64,..."}`를 상대경로 맵으로 바꿔 covers.js로 내보낸다.
+    mc = re.search(r'(?m)^const COVERS=(\{.*?\});\n', data)
+    cover_ids = []
+    if mc:
+        cover_ids = list(json.loads(mc.group(1)).keys())
+        data = data[:mc.start()] + data[mc.end():]
+        assert len(cover_ids) == 105, '표지 이미지 105장 확인(현재 %d)' % len(cover_ids)
+
     # const 문 경계에서 자른다
     parts, cur, pos = [], '', 0
     for m in re.finditer(r'(?m)^const [A-Z0-9_]+=', data):
@@ -48,10 +57,30 @@ def main():
     parts = [p for p in parts if p.strip()]
 
     os.makedirs(OUT, exist_ok=True)
+    # 표지 이미지 정적 파일 복사 + 상대경로 맵
+    if cover_ids:
+        cov_src = os.path.join(ROOT, 'data', 'covers')
+        cov_dst = os.path.join(OUT, 'covers')
+        shutil.rmtree(cov_dst, ignore_errors=True)
+        os.makedirs(cov_dst, exist_ok=True)
+        n = 0
+        for cid in cover_ids:
+            p = os.path.join(cov_src, cid + '.jpg')
+            assert os.path.exists(p), '표지 이미지 없음: ' + p
+            shutil.copyfile(p, os.path.join(cov_dst, cid + '.jpg'))
+            n += 1
+        assert n == 105, '표지 이미지 복사 105장 확인'
+        cmap = {cid: 'covers/%s.jpg' % cid for cid in cover_ids}
+        open(os.path.join(OUT, 'covers.js'), 'w', encoding='utf-8').write(
+            '/* v78 표지 이미지 105장 — 분할본은 정적 파일 상대경로(총 %.1fMB) */\n' % (n * 0.016)
+            + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
+        print('covers', n, '장 →', os.path.join(OUT, 'covers'))
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(body)
     tags = ''.join('<script src="%s?v=%s"></script>\n' % (n, VER) for n in names)
+    if cover_ids:
+        tags = '<script src="covers.js?v=%s"></script>\n' % VER + tags
     html = head + tags + '<script>\n' + app + '\n</script>\n</body>\n</html>\n'
     open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(html)
 
