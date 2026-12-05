@@ -73,8 +73,8 @@ def load():
     scope_subjects = {subject['name'] for day in scope['days'] for slot in day['slots'] for subject in slot['subjects']}
     assert len(scope_subjects) == 8, '공식 시험범위: 과목 8개 확인'
     scope_taken = {subject['name'] for day in scope['days'] for slot in day['slots'] for subject in slot['subjects'] if subject.get('exam')}
-    assert len(scope_taken) == 7, '공식 시험범위: 응시 7과목 확인(법과사회 포함)'
-    assert {'지구과학'} == scope_subjects - scope_taken, '공식 시험범위: 비응시 1과목 확인(지구과학)'
+    assert len(scope_taken) == 6, '공식 시험범위: 응시 6과목 확인(지구과학·법과사회 비응시)'
+    assert {'지구과학', '법과 사회'} == scope_subjects - scope_taken, '공식 시험범위: 비응시 2과목 확인'
     expected_schedule = [
         ('2026-12-07', 1, '독서와작문', '09:10–10:00'),
         ('2026-12-07', 2, '물리학/지구과학', '10:30–11:20'),
