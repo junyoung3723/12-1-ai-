@@ -70,6 +70,14 @@ def load():
     # 2학기 학사일정·수행 기록 — 베이즈 올인원 캘린더 추출본(공부 데이터만) → const STUDYCAL
     sc_path = os.path.join(ROOT, 'data', 'study_calendar.json')
     studycal = json.load(open(sc_path, encoding='utf-8')) if os.path.exists(sc_path) else {'meta': {}, 'kinds': {}, 'items': []}
+    i8_path = os.path.join(ROOT, 'data', 'infographics8.json')
+    assert os.path.exists(i8_path), '8단 인포그래픽 데이터(data/infographics8.json)가 없습니다'
+    info8 = json.load(open(i8_path, encoding='utf-8'))
+    assert len(info8['cards']) == 105, '8단 인포그래픽: 회차 105개 확인'
+    assert sum(len(v) for v in info8['cards'].values()) == 840, '8단 인포그래픽: 카드 840장 확인'
+    assert all(len(v) == 8 and [c['card_no'] for c in v] == list(range(1, 9)) for v in info8['cards'].values()), '8단 인포그래픽: 회차당 8장·번호 확인'
+    assert all([c['type'] for c in v] == ['concept', 'process', 'matrix', 'trap_check', 'compare', 'keywords', 'solve_flow', 'checklist'] for v in info8['cards'].values()), '8단 인포그래픽: 카드 유형 순서 확인'
+    assert all(c.get('svg', '').startswith('<svg') for v in info8['cards'].values() for c in v), '8단 인포그래픽: SVG 확인'
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
@@ -112,7 +120,7 @@ def load():
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
     covers = load_covers([t['id'] for t in raw['transcripts']])
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8
 
 
 def load_covers(ids, expect_ids=None):
@@ -180,7 +188,7 @@ def _biox():
     return d
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -202,6 +210,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     info4_css = os.path.join(ROOT, 'src', 'info4.css')
     if os.path.exists(info4_css):
         css = css + '\n' + open(info4_css, encoding='utf-8').read()
+    # INFO8 레이어 — 8단 인포그래픽(840장) 카드·인덱스·앱 도크. INFO4 뒤, v67 앞.
+    info8_css = os.path.join(ROOT, 'src', 'info8.css')
+    if os.path.exists(info8_css):
+        css = css + '\n' + open(info8_css, encoding='utf-8').read()
     # v67 레이어 — 새 기능 10가지의 화면 스타일(모든 스킨 공통).
     v67_css = os.path.join(ROOT, 'src', 'v67.css')
     if os.path.exists(v67_css):
@@ -278,6 +290,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const PPLXQ=' + js_json(pplx) + ';\n'
         'const EXAM_SCOPE=' + js_json(scope) + ';\n'
         'const INFO4=' + js_json(info4) + ';\n'
+        'const INFO8=' + js_json(info8) + ';\n'
         'const STUDYCAL=' + js_json(studycal) + ';\n'
         'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
@@ -286,10 +299,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8 = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
@@ -297,6 +310,7 @@ def main():
     print('v7: 모의고사', sum(x['count'] for x in mkm.get('subjects', [])), '문항 |',
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
+    print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, SVG 840)')
     print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')

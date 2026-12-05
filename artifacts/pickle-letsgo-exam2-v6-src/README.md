@@ -26,9 +26,18 @@
 | 주소 | `https://exam2-1019-1201.deed.page/#/lecture/<id>` — 배포본 앱의 플레이어 딥링크, 경고·광고 화면 없이 바로 열림(기본 AI 해설 탭). `#/lecture/<id>/ai`·`?tab=<탭>`도 지원 |
 | 검증 | `tools_verify_deed_links_1203.py` — 로컬·라이브 콘솔/페이지 오류 0, 390·1280 가로 넘침 0, `#/lecture/<id>` 직접 진입 시 플레이어 오픈, `#/links` 76행이 모두 deed.page 딥링크 |
 
+## 8단 인포그래픽 105회차 × 8장 = 840장 (v90, 2026-12-06)
+
+| 영역 | 내용 |
+|---|---|
+| 데이터 | `data/infographics8.json` — 105회차 × 8장(concept·process·matrix·trap_check·compare·keywords·solve_flow·checklist), 카드마다 `svg` 1개. 1~4장은 `infographics4.json` 문구 그대로, 5~8장은 회차별 AI 해설·기존 카드·코멘트에서 새로 씀 |
+| 조립 | `python3 tools_build_info8_1206.py` — 대비쌍 사전(`data/info8_pairs.json`)·수동 지정(`data/info8_compare_override.json`)·도메인 사전으로 05~08을 만들고 840장·SVG 840개·문구 불변을 검증 |
+| 화면 | 플레이어 `인포 8단 (840장)` 탭, 인덱스 `#/info8`(=`#/info4`) 840장 배지·과목/유형 필터·검색, 학습앱 탭의 8장 도크. 스타일은 `src/info8.css` |
+| 검증 | `python3 tools_verify_info8_1206.py --live https://exam2-1019-1201.deed.page/ --shot-dir downloads` — 콘솔·예외 0, 1280/390 가로 넘침 0, 카드 8장·SVG 8개, 인덱스 105타일 |
+
 ## 빌드 순서(추가분 반영)
 ```bash
-python3 build_ai_notes.py && python3 build_v6.py && python3 build_sessions.py
+python3 build_ai_notes.py && python3 tools_build_info8_1206.py && python3 build_v6.py && python3 build_sessions.py
 ```
 
 ## 회차 표지 이미지 105장 (v78)
