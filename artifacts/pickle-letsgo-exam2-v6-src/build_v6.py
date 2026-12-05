@@ -66,6 +66,28 @@ def load():
     pplx = json.load(open(ppath, encoding='utf-8')) if os.path.exists(ppath) else {'meta': {}, 'sessions': []}
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
+    scope_path = os.path.join(ROOT, 'data', 'manus-q-exam-scope-2026-12.json')
+    scope = json.load(open(scope_path, encoding='utf-8'))
+    assert len(scope['days']) == 3, '공식 시험범위: 날짜 3일 확인'
+    assert sum(len(day['slots']) for day in scope['days']) == 6, '공식 시험범위: 시간표 슬롯 6개 확인'
+    scope_subjects = {subject['name'] for day in scope['days'] for slot in day['slots'] for subject in slot['subjects']}
+    assert len(scope_subjects) == 8, '공식 시험범위: 과목 8개 확인'
+    scope_taken = {subject['name'] for day in scope['days'] for slot in day['slots'] for subject in slot['subjects'] if subject.get('exam')}
+    assert len(scope_taken) == 6, '공식 시험범위: 응시 6과목 확인(지구과학·법과사회 비응시)'
+    assert {'지구과학', '법과 사회'} == scope_subjects - scope_taken, '공식 시험범위: 비응시 2과목 확인'
+    expected_schedule = [
+        ('2026-12-07', 1, '독서와작문', '09:10–10:00'),
+        ('2026-12-07', 2, '물리학/지구과학', '10:30–11:20'),
+        ('2026-12-08', 2, '정치/법과사회', '10:30–11:20'),
+        ('2026-12-08', 3, '영어Ⅱ', '11:50–12:40'),
+        ('2026-12-09', 1, '생명과학', '09:10–10:00'),
+        ('2026-12-09', 2, '미적분Ⅰ', '10:30–11:20'),
+    ]
+    actual_schedule = [
+        (day['date'], slot['period'], slot['label'], slot['time'])
+        for day in scope['days'] for slot in day['slots']
+    ]
+    assert actual_schedule == expected_schedule, '공식 시험범위: 학교 시간표 원문 대조'
 
     # 전사본은 6과목만 (지구과학·법과사회 제외)
     raw['transcripts'] = [t for t in raw['transcripts'] if t['subject'] in ORDER]
@@ -77,8 +99,8 @@ def load():
     placed = {i for c in courses['courses'] for ch in c['chapters'] for i in ch['lectures']}
     missing = sorted(known - placed)
     if missing:
-        print('NOTE: courses에 없는 회차는 앱에서 "추가 회차"로 자동 편성:', missing)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx
+        print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope
 
 
 def raw_block(raw, target=1300000):
@@ -107,7 +129,7 @@ def raw_block(raw, target=1300000):
     return out, [len(g) for g in groups]
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -155,15 +177,16 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const HARVEST=' + js_json(harvest) + ';\n'
         'const QUESTIONS=' + js_json(questions) + ';\n'
         'const PPLXQ=' + js_json(pplx) + ';\n'
+        'const EXAM_SCOPE=' + js_json(scope) + ';\n'
     )
     return head.replace('/*DATA*/', payload + js)
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})

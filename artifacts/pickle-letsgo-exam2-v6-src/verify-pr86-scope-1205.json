@@ -1,0 +1,290 @@
+{
+ "target": "file:///workspace/work/pr103-exam2/artifacts/exam2-full-1019-1201-app.html",
+ "views": {
+  "desktop": {
+   "home": {
+    "hash": "",
+    "meta": [
+     "D-2",
+     "12/07 (월) 1교시 독서와작문",
+     "응시 6과목 · 105회차",
+     "원본 연동 83/105",
+     "회독 0회"
+    ],
+    "strip": "12/07 (월) · 1일차1교시독서와작문09:10–10:002교시물리학Ⅰ10:30–11:2012/08 (화) · 2일차2교시정치10:30–11:203교시영어Ⅱ11:50–12:4012/09 (수) · 3일차1교시생명과학09:10–10:002교시미적분Ⅰ10:30–11:20",
+    "stripLinks": [
+     "독서와작문|#/scope",
+     "물리학Ⅰ|#/scope",
+     "정치|#/scope",
+     "영어Ⅱ|#/scope",
+     "생명과학|#/scope",
+     "미적분Ⅰ|#/scope"
+    ],
+    "scopeNote": "응시 6과목 · 지구과학·법과사회는 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 공식 시험범위에 있습니다.",
+    "overflow": 0
+   },
+   "scope": {
+    "days": 3,
+    "dayHeads": [
+     "12/07 (월)",
+     "12/08 (화)",
+     "12/09 (수)"
+    ],
+    "slots": 6,
+    "slotLabels": [
+     "1교시 09:10–10:00독서와작문",
+     "2교시 10:30–11:20물리학/지구과학",
+     "2교시 10:30–11:20정치/법과사회",
+     "3교시 11:50–12:40영어Ⅱ",
+     "1교시 09:10–10:00생명과학",
+     "2교시 10:30–11:20미적분Ⅰ"
+    ],
+    "subjects": 8,
+    "subjectNames": [
+     "독서와 작문 응시",
+     "물리학 응시",
+     "지구과학 미응시",
+     "정치 응시",
+     "법과 사회 미응시",
+     "영어Ⅱ 응시",
+     "생명과학 응시",
+     "미적분Ⅰ 응시"
+    ],
+    "examBadges": 6,
+    "refBadges": 2,
+    "sources": [
+     "학교 공식 시험범위 공지|https://school.jbedu.kr/taein-h/M010301/view/6985490",
+     "공식 시험범위 PDF|https://school.jbedu.kr/_cmm/fileDownload/taein-h/M010301/ecc12f5cb87d5c5f97f4f62e63dc241c",
+     "학교 공식 시간표 공지|https://school.jbedu.kr/taein-h/M010301/view/6985501"
+    ],
+    "notice": "시간표의 슬래시 표기 · 응시 구분학교 시간표는 12월 7일 2교시에 ‘물리학/지구과학’, 12월 8일 2교시에 ‘정치/법과사회’로 표기합니다. 같은 시간대에 두 과목이 편성된 선택 구조이며, 응시 과목은 2026-12-01 본인 확정으로 6과목 — 독서와 작문 · 물리학 · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ — 입니다. 지구과학 · 법과 사회는 응시하지 않습니다(법과 사회는 앱 학습 자료로만 남겨 둠). 인쇄된 2-2 시간표의 12월 8일 2교시 칸은 법과 사회로 적혀 있어, 당일 감독 선생님께 한 번 확인합니다.응시 6과목은 2026-12-01 20:20 본인 확정(‘물리학 · 정치 6과목’)입니다. 나머지 2과목(지구과학 · 법과 사회)은 응시하지 않습니다.",
+    "disclaimer": "이 화면은 학교 공식 시험범위 공지와 시간표를 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 응시 여부는 2026-12-01 본인 확정(응시 6과목 · 지구과학·법과사회 미응시)을 따랐습니다.",
+    "overflow": 0,
+    "hash": "#/scope"
+   },
+   "tasks": {
+    "cards": 11
+   },
+   "skins": {
+    "options": [
+     "hix",
+     "studio",
+     "sepia",
+     "crisp",
+     "midnight",
+     "folio",
+     "folio-ivory"
+    ],
+    "switched": {
+     "hix": {
+      "skin": "hix",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "studio": {
+      "skin": "studio",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "sepia": {
+      "skin": "sepia",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "crisp": {
+      "skin": "crisp",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "midnight": {
+      "skin": "midnight",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "folio": {
+      "skin": "folio",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "folio-ivory": {
+      "skin": "folio-ivory",
+      "scopeDays": 3,
+      "overflow": 0
+     }
+    }
+   },
+   "console": [],
+   "pageerrors": []
+  },
+  "mobile": {
+   "home": {
+    "hash": "",
+    "meta": [
+     "D-2",
+     "12/07 (월) 1교시 독서와작문",
+     "응시 6과목 · 105회차",
+     "원본 연동 83/105",
+     "회독 0회"
+    ],
+    "strip": "12/07 (월) · 1일차1교시독서와작문09:10–10:002교시물리학Ⅰ10:30–11:2012/08 (화) · 2일차2교시정치10:30–11:203교시영어Ⅱ11:50–12:4012/09 (수) · 3일차1교시생명과학09:10–10:002교시미적분Ⅰ10:30–11:20",
+    "stripLinks": [
+     "독서와작문|#/scope",
+     "물리학Ⅰ|#/scope",
+     "정치|#/scope",
+     "영어Ⅱ|#/scope",
+     "생명과학|#/scope",
+     "미적분Ⅰ|#/scope"
+    ],
+    "scopeNote": "응시 6과목 · 지구과학·법과사회는 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 공식 시험범위에 있습니다.",
+    "overflow": 0
+   },
+   "scope": {
+    "days": 3,
+    "dayHeads": [
+     "12/07 (월)",
+     "12/08 (화)",
+     "12/09 (수)"
+    ],
+    "slots": 6,
+    "slotLabels": [
+     "1교시 09:10–10:00독서와작문",
+     "2교시 10:30–11:20물리학/지구과학",
+     "2교시 10:30–11:20정치/법과사회",
+     "3교시 11:50–12:40영어Ⅱ",
+     "1교시 09:10–10:00생명과학",
+     "2교시 10:30–11:20미적분Ⅰ"
+    ],
+    "subjects": 8,
+    "subjectNames": [
+     "독서와 작문 응시",
+     "물리학 응시",
+     "지구과학 미응시",
+     "정치 응시",
+     "법과 사회 미응시",
+     "영어Ⅱ 응시",
+     "생명과학 응시",
+     "미적분Ⅰ 응시"
+    ],
+    "examBadges": 6,
+    "refBadges": 2,
+    "sources": [
+     "학교 공식 시험범위 공지|https://school.jbedu.kr/taein-h/M010301/view/6985490",
+     "공식 시험범위 PDF|https://school.jbedu.kr/_cmm/fileDownload/taein-h/M010301/ecc12f5cb87d5c5f97f4f62e63dc241c",
+     "학교 공식 시간표 공지|https://school.jbedu.kr/taein-h/M010301/view/6985501"
+    ],
+    "notice": "시간표의 슬래시 표기 · 응시 구분학교 시간표는 12월 7일 2교시에 ‘물리학/지구과학’, 12월 8일 2교시에 ‘정치/법과사회’로 표기합니다. 같은 시간대에 두 과목이 편성된 선택 구조이며, 응시 과목은 2026-12-01 본인 확정으로 6과목 — 독서와 작문 · 물리학 · 정치 · 영어Ⅱ · 생명과학 · 미적분Ⅰ — 입니다. 지구과학 · 법과 사회는 응시하지 않습니다(법과 사회는 앱 학습 자료로만 남겨 둠). 인쇄된 2-2 시간표의 12월 8일 2교시 칸은 법과 사회로 적혀 있어, 당일 감독 선생님께 한 번 확인합니다.응시 6과목은 2026-12-01 20:20 본인 확정(‘물리학 · 정치 6과목’)입니다. 나머지 2과목(지구과학 · 법과 사회)은 응시하지 않습니다.",
+    "disclaimer": "이 화면은 학교 공식 시험범위 공지와 시간표를 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 응시 여부는 2026-12-01 본인 확정(응시 6과목 · 지구과학·법과사회 미응시)을 따랐습니다.",
+    "overflow": 0,
+    "hash": "#/scope"
+   },
+   "tasks": {
+    "cards": 11
+   },
+   "skins": {
+    "options": [
+     "hix",
+     "studio",
+     "sepia",
+     "crisp",
+     "midnight",
+     "folio",
+     "folio-ivory"
+    ],
+    "switched": {
+     "hix": {
+      "skin": "hix",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "studio": {
+      "skin": "studio",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "sepia": {
+      "skin": "sepia",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "crisp": {
+      "skin": "crisp",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "midnight": {
+      "skin": "midnight",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "folio": {
+      "skin": "folio",
+      "scopeDays": 3,
+      "overflow": 0
+     },
+     "folio-ivory": {
+      "skin": "folio-ivory",
+      "scopeDays": 3,
+      "overflow": 0
+     }
+    }
+   },
+   "console": [],
+   "pageerrors": []
+  }
+ },
+ "console": [],
+ "pageerrors": [],
+ "routes": {
+  "#/": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/scope": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/d3": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/tasks": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/courses": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/mock": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/cheat": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/comments": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/calendar": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/apps": {
+   "desktop": 0,
+   "mobile": 0
+  },
+  "#/data": {
+   "desktop": 0,
+   "mobile": 0
+  }
+ },
+ "shots": [
+  "/workspace/downloads/exam2_pr86_home_desktop.png",
+  "/workspace/downloads/exam2_pr86_scope_desktop.png",
+  "/workspace/downloads/exam2_pr86_tasks_desktop.png",
+  "/workspace/downloads/exam2_pr86_scope_mobile.png"
+ ],
+ "ok": true
+}

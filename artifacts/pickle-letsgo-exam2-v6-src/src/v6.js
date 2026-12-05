@@ -297,8 +297,8 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v74 · 2026-12-05)<br>
-      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v75 · 2026-12-05)<br>
+      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회·지구과학) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -327,8 +327,9 @@
           <a class="btn btn-pri" href="#/d3">${esc(examInfo().label)} 집중 모드</a>
         </div>
         <div class="exam-strip" aria-label="시험 시간표 요약">
-          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span>${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}">${esc(sj)}</a>`).join('')}</div>`).join('')}</div>`).join('')}
+          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span><a href="#/scope">${esc(sl.subjs.join(' · '))}</a><small class="scope-time" title="${esc(sl.label)}">${esc(sl.time)}</small></div>`).join('')}</div>`).join('')}
         </div>
+        <p class="small muted" style="margin:10px 2px 0">응시 ${EXAM_SUBJECTS.length}과목 · 지구과학·법과사회는 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 <a href="#/scope">공식 시험범위</a>에 있습니다.</p>
         <div class="subj-progress" aria-label="과목별 진도">
           ${ORDER.map(subj => {
         const lec = LEC_BY_SUBJ[subj] || [];
@@ -345,6 +346,7 @@
           <a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a>
           <a class="btn btn-sm" href="#/courses">강의실</a>
           <a class="btn btn-sm" href="#/calendar">주별 캘린더</a>
+          <a class="btn btn-sm" href="#/scope">공식 시험범위</a>
           <a class="btn btn-sm" href="#/archive">날짜별 아카이브</a>
           <a class="btn btn-sm" href="#/links">세션 링크</a>
         </div>
@@ -422,7 +424,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너. 진도와 북마크는 이 브라우저에 저장됩니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
+          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + APP_STUDY_SUBJECTS.length + '과목']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -624,8 +626,36 @@
           ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
         </div>`;
     }).join('')}
-        <p class="small muted" style="margin-top:16px;line-height:1.7">※ ${ORDER.join('·')} 기준입니다. 지구과학·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+        <p class="small muted" style="margin-top:16px;line-height:1.7">※ 이 캘린더는 앱에 기록된 수업만 표시합니다. 학교 공식 시험 시간표·범위는 <a href="#/scope">날짜별 시험범위</a>에서 확인하세요. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
       </section>
+    </main>${footer()}`;
+  }
+
+  function scopeView() {
+    const slotCount = EXAM_SCOPE.days.reduce((n, day) => n + day.slots.length, 0);
+    return `${chrome('#/scope')}
+    <main class="wrap scope-page">
+      <section class="course-head">
+        <span class="eyebrow">학교 공식 공지 · ${esc(EXAM_SCOPE.rangeNoticeDate)} 게시</span>
+        <h1 class="course-title">${esc(EXAM_SCOPE.title)}</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(EXAM_SCOPE.grade)} · 12/07 ~ 12/09 · 시간표 ${slotCount}개 슬롯 · 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 중 <b>응시 ${EXAM_SUBJECTS.length}과목</b></p>
+        <div class="scope-links">${Object.values(EXAM_SCOPE.sources).map(source => `<a class="btn btn-sm" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a>`).join('')}</div>
+      </section>
+      <section class="scope-notice" role="note" aria-label="시간표 표기 안내">
+        <b>시간표의 슬래시 표기 · 응시 구분</b><p>${esc(EXAM_SCOPE.slotNote)}</p><p style="margin-top:8px">※ 응시 ${EXAM_SUBJECTS.length}과목은 2026-12-01 본인 확정입니다. 지구과학 · 법과 사회는 응시하지 않습니다.</p>
+      </section>
+      <section class="scope-days" aria-label="날짜와 교시별 시험범위">
+        ${EXAM_SCOPE.days.map(day => `<article class="scope-day">
+          <header class="scope-day-head"><div><span class="eyebrow">${esc(day.dayNote)}</span><h2>${esc(day.label)}</h2></div><span class="tag">${day.slots.length}개 슬롯</span></header>
+          <div class="scope-slots">${day.slots.map(slot => `<section class="scope-slot">
+            <div class="scope-slot-head"><h3>${slot.period}교시 <span>${esc(slot.time)}</span></h3><b class="scope-slot-label">${esc(slot.label)}</b></div>
+            <div class="scope-subjects">${slot.subjects.map(subject => `<article class="scope-subject${subject.exam ? ' is-exam' : ' is-ref'}">
+              <h4>${esc(subject.name)} <span class="scope-badge ${subject.exam ? 'on' : 'ref'}">${subject.exam ? '응시' : '미응시'}</span></h4><p>${esc(subject.scope)}</p>${subject.pages ? `<small>${esc(subject.pages)}</small>` : ''}${subject.note ? `<small class="scope-refnote">${esc(subject.note)}</small>` : ''}
+            </article>`).join('')}</div>
+          </section>`).join('')}</div>
+        </article>`).join('')}
+      </section>
+      <p class="scope-disclaimer small muted">이 화면은 학교 공식 시험범위 공지와 시간표를 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 응시 여부는 2026-12-01 본인 확정(응시 ${EXAM_SUBJECTS.length}과목 · 지구과학·법과사회 미응시)을 따랐습니다.</p>
     </main>${footer()}`;
   }
 
@@ -1523,6 +1553,12 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v75 · 2026-12-05 (PR #86 · 날짜·교시별 공식 시험범위)</h4><div class="focus-list">
+          <div class="fi"><b>공식 시험범위 화면</b> — 12/07~12/09 3일·6슬롯의 학교 공식 시험범위(8과목)를 날짜·교시 카드로 정리하고 홈·캘린더·D-3 화면에서 <a href="#/scope">#/scope</a>로 연결했습니다. 공식 공지·PDF·시간표 원문 링크를 함께 두었습니다.</div>
+          <div class="fi"><b>응시 구분</b> — 2026-12-01 확정대로 응시 ${EXAM_SUBJECTS.length}과목(독서와 작문·물리학·정치·영어Ⅱ·생명과학·미적분Ⅰ)에 ‘응시’ 표시를 달았습니다. 지구과학·법과 사회는 ‘미응시’로 표시하고, 시간표 원문 표기(‘물리학/지구과학’·‘정치/법과사회’)는 그대로 보존했습니다.</div>
+          <div class="fi"><b>시간 정정</b> — 영어Ⅱ 3교시를 공식 시간표대로 <b>11:50–12:40</b>으로 고정했습니다(초안 11:30 표기 오류).</div>
+          <div class="fi"><b>불변</b> — 전사·코멘트·모의고사·치트시트·스킨 7종·D-2 카운터는 그대로입니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v74 · 2026-12-05 (PR #84·#85·#87 통합)</h4><div class="focus-list">
           <div class="fi"><b>테마 7종 정체성 고정</b> — 첫 진입 기본 테마는 <b>힉스필드</b>(딥 옵시디언 글래스). 스튜디오·새벽·고대비·미드나잇·FOLIO 오닉스·FOLIO 아이보리는 각자의 색·재질을 그대로 유지합니다.</div>
           <div class="fi"><b>퍼플렉시티 10/19~12/05 전수 재조사</b> — 11/17 4교시 영어Ⅱ 회차(<code>h20261117p4eng</code>)를 새로 세워 <b>105회차·105개 학습앱</b>이 됐고, 앱에 없던 질문·AI 답변 5세션은 <a href="#/pplx">질문</a> 탭에 전문을 실었습니다.</div>
@@ -1556,11 +1592,11 @@
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
           <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
-          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목).</div>
+          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목). 공식 시험범위 8과목과 날짜별 시간표는 별도 ‘공식 시험범위’ 화면에서 확인할 수 있습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
-          <div class="fi">응시 ${ORDER.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 추가.</div>
-          <div class="fi">공식 2차고사 범위 유지(12/07~12/09).</div>
+          <div class="fi">응시 ${EXAM_SUBJECTS.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 학습 자료에 추가(응시는 아님).</div>
+          <div class="fi">학교 공식 2차고사 범위·시간표 원문(12/07~12/09): <a href="#/scope">날짜별 시험범위</a>.</div>
           <div class="fi">전사 원문 무손실. 급우 이름·연락처는 AGENTS.md 3조에 따라 ○○ 마스킹.</div>
           <div class="fi">데이터 스키마: raw.json(transcripts·apps) / courses(단원&gt;강의) / sessions(원본 링크) — 한별 피클 회차 추가 호환.</div>
         </div></div>
@@ -1923,6 +1959,7 @@
     let m;
     if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
     else if (h === '#/courses') app.innerHTML = coursesView(null);
+    else if (h === '#/scope') app.innerHTML = scopeView();
     else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
