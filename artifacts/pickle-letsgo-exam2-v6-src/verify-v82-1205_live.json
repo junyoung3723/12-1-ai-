@@ -1,0 +1,379 @@
+{
+ "target": "https://exam2-1019-1201.deed.page/",
+ "desktop": {
+  "home": {
+   "skin": "editorial",
+   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+   "hero": true,
+   "heroTitle": "마지막 이틀,기록으로 버티기.",
+   "dnum": "D-2",
+   "cd": "1일 21:03:14",
+   "canvas": true,
+   "canvasSize": [
+    1280,
+    900
+   ],
+   "serifHead": "\"Instrument Serif\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "heroFontSize": 86,
+   "annos": 9,
+   "svgs": 1,
+   "scrollP": "0.0000",
+   "overflow": 0,
+   "navCount": 20,
+   "skins": 8,
+   "tabbar": 20,
+   "bodyBg": "rgb(7, 9, 14)"
+  },
+  "afterScroll": {
+   "scrollP": "0.6636",
+   "canvas": true,
+   "overflow": 0
+  },
+  "canvasBeforeAfter": [
+   122094,
+   137914
+  ],
+  "todayDetail": {
+   "cards": 5,
+   "h": [
+    "한눈에 · 진도 인포그래픽",
+    "시험 교시 타이머",
+    "자동 배정 포모도로",
+    "수면 · 컨디션",
+    "가채점 · 회고"
+   ],
+   "timer": true,
+   "big": "1일 21시간 3분",
+   "blocks": 16,
+   "sleep": true,
+   "post": 7,
+   "donut": false,
+   "flow": 0,
+   "overflow": 0
+  },
+  "today": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "오늘 할 공부를 자동으로 배정"
+  },
+  "review": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "틀린 문제를 잊을 때쯤 다시"
+  },
+  "reviewDetail": {
+   "chips": 8,
+   "empty": true,
+   "hasAdd": true
+  },
+  "progress": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "과목별 준비도 0%"
+  },
+  "progressDetail": {
+   "rows": 7,
+   "scopeBtns": 43,
+   "bars": 1
+  },
+  "calDetail": {
+   "weeks": 7,
+   "cells": 81,
+   "multi": 9,
+   "looseCard": true,
+   "looseItems": 21,
+   "looseTexts": [
+    "11/30영어Ⅱ · 영어 모의고사 진행교시 미상 · 기록",
+    "11/27영어Ⅱ · 11월27일영어교시 미상 · 기록",
+    "11/23미적분Ⅰ · 11/23 녹음 후반부 미적분Ⅰ — 정적분과 넓이(이차·삼차함수)에서 두 곡선 사이 넓이까지교시 미상 · 요약 · 11.2k자",
+    "11/18독서와작문 · 「카메라와 워커」 수업교시 미상 · 일부 · 9.8k자"
+   ],
+   "has1203": true,
+   "stats": "83 기록된 칸81 강의63 원본 링크7 주",
+   "overflow": 0
+  },
+  "calendar": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "주별 × 날짜 × 교시"
+  },
+  "scope": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "2026학년도 2학기 2차시험"
+  },
+  "scopeDetail": {
+   "slots": 6,
+   "days": 3,
+   "text": "2026학년도 2학기 2차시험"
+  },
+  "info4": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "회차마다 4장 — 420장"
+  },
+  "info4Detail": {
+   "tiles": 105,
+   "cards": 0,
+   "mentions420": true
+  },
+  "tasks": {
+   "overflow": 0,
+   "svg": 7,
+   "h1": "앱에 없던 공부 기록 11건"
+  },
+  "d3": {
+   "overflow": 0,
+   "svg": 6,
+   "h1": null
+  },
+  "multiSheet": {
+   "open": true,
+   "title": "10/22 (목) · 1교시겹친 기록 2건 같은 날·같은 교시에 회차가 겹쳐 첫 회차만 열리지 않도록 목록으로 보여 줍니다. 열고 싶은 회차를 고르세요. 01법과",
+   "items": 2
+  },
+  "backupFlow": {
+   "checkedBefore": {
+    "key": "d2|독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원",
+    "on": true
+   },
+   "afterRestore": {
+    "key": "d2|독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원",
+    "on": true
+   },
+   "restored": true,
+   "hash": "#/"
+  },
+  "backup": {
+   "open": true,
+   "hasExport": true,
+   "hasImport": true,
+   "hasPaste": true,
+   "downloadName": "exam2-study-backup-2026-12-05.json",
+   "bytes": 273,
+   "validJson": true,
+   "keyCount": 2,
+   "hasPlan": true
+  },
+  "studyTools": {
+   "cards": 50,
+   "chips": 19,
+   "overflow": 0
+  },
+  "skinSwitch": {
+   "names": [
+    "editorial",
+    "hix",
+    "studio",
+    "sepia",
+    "crisp",
+    "midnight",
+    "folio",
+    "folio-ivory"
+   ],
+   "count": 8
+  },
+  "skinHix": {
+   "skin": "hix",
+   "canvas": false,
+   "overflow": 0
+  },
+  "skinBack": {
+   "skin": "editorial",
+   "canvas": true
+  }
+ },
+ "mobile": {
+  "home": {
+   "skin": "editorial",
+   "title": "태인고등학교 2학년 2학기 · 2차고사 공부앱 (D-2)",
+   "hero": true,
+   "heroTitle": "마지막 이틀,기록으로 버티기.",
+   "dnum": "D-2",
+   "cd": "1일 21:02:52",
+   "canvas": true,
+   "canvasSize": [
+    390,
+    844
+   ],
+   "serifHead": "\"Instrument Serif\", \"Noto Serif KR\", \"Noto Serif CJK KR\", \"Source Han Serif K\", SamsungMyeongjo, \"Nanum Myeongjo\", NanumMyeongjo, \"Iowan Old Style\", Georgia, serif",
+   "heroFontSize": 41,
+   "annos": 9,
+   "svgs": 1,
+   "scrollP": "0.0000",
+   "overflow": 0,
+   "navCount": 20,
+   "skins": 8,
+   "tabbar": 20,
+   "bodyBg": "rgb(7, 9, 14)"
+  },
+  "afterScroll": {
+   "scrollP": "0.6042",
+   "canvas": true,
+   "overflow": 0
+  },
+  "canvasBeforeAfter": [
+   43166,
+   49758
+  ],
+  "todayDetail": {
+   "cards": 5,
+   "h": [
+    "한눈에 · 진도 인포그래픽",
+    "시험 교시 타이머",
+    "자동 배정 포모도로",
+    "수면 · 컨디션",
+    "가채점 · 회고"
+   ],
+   "timer": true,
+   "big": "1일 21시간 2분",
+   "blocks": 16,
+   "sleep": true,
+   "post": 7,
+   "donut": false,
+   "flow": 0,
+   "overflow": 0
+  },
+  "today": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "오늘 할 공부를 자동으로 배정"
+  },
+  "review": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "틀린 문제를 잊을 때쯤 다시"
+  },
+  "reviewDetail": {
+   "chips": 8,
+   "empty": true,
+   "hasAdd": true
+  },
+  "progress": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "과목별 준비도 0%"
+  },
+  "progressDetail": {
+   "rows": 7,
+   "scopeBtns": 43,
+   "bars": 1
+  },
+  "calDetail": {
+   "weeks": 7,
+   "cells": 81,
+   "multi": 9,
+   "looseCard": true,
+   "looseItems": 21,
+   "looseTexts": [
+    "11/30영어Ⅱ · 영어 모의고사 진행교시 미상 · 기록",
+    "11/27영어Ⅱ · 11월27일영어교시 미상 · 기록",
+    "11/23미적분Ⅰ · 11/23 녹음 후반부 미적분Ⅰ — 정적분과 넓이(이차·삼차함수)에서 두 곡선 사이 넓이까지교시 미상 · 요약 · 11.2k자",
+    "11/18독서와작문 · 「카메라와 워커」 수업교시 미상 · 일부 · 9.8k자"
+   ],
+   "has1203": true,
+   "stats": "83 기록된 칸81 강의63 원본 링크7 주",
+   "overflow": 0
+  },
+  "calendar": {
+   "overflow": 0,
+   "svg": 5,
+   "h1": "주별 × 날짜 × 교시"
+  },
+  "scope": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "2026학년도 2학기 2차시험"
+  },
+  "scopeDetail": {
+   "slots": 6,
+   "days": 3,
+   "text": "2026학년도 2학기 2차시험"
+  },
+  "info4": {
+   "overflow": 0,
+   "svg": 4,
+   "h1": "회차마다 4장 — 420장"
+  },
+  "info4Detail": {
+   "tiles": 105,
+   "cards": 0,
+   "mentions420": true
+  },
+  "tasks": {
+   "overflow": 0,
+   "svg": 7,
+   "h1": "앱에 없던 공부 기록 11건"
+  },
+  "d3": {
+   "overflow": 0,
+   "svg": 6,
+   "h1": null
+  },
+  "multiSheet": {
+   "open": true,
+   "title": "10/22 (목) · 1교시겹친 기록 2건 같은 날·같은 교시에 회차가 겹쳐 첫 회차만 열리지 않도록 목록으로 보여 줍니다. 열고 싶은 회차를 고르세요. 01법과",
+   "items": 2
+  },
+  "backupFlow": {
+   "checkedBefore": {
+    "key": "d2|독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원",
+    "on": true
+   },
+   "afterRestore": {
+    "key": "d2|독서와작문 4·5·6단원(134~221쪽) + 학습지 5단원",
+    "on": true
+   },
+   "restored": true,
+   "hash": "#/"
+  },
+  "backup": {
+   "open": true,
+   "hasExport": true,
+   "hasImport": true,
+   "hasPaste": true,
+   "downloadName": "exam2-study-backup-2026-12-05.json",
+   "bytes": 273,
+   "validJson": true,
+   "keyCount": 2,
+   "hasPlan": true
+  },
+  "studyTools": {
+   "cards": 50,
+   "chips": 19,
+   "overflow": 0
+  },
+  "skinSwitch": {
+   "names": [
+    "editorial",
+    "hix",
+    "studio",
+    "sepia",
+    "crisp",
+    "midnight",
+    "folio",
+    "folio-ivory"
+   ],
+   "count": 8
+  },
+  "skinHix": {
+   "skin": "hix",
+   "canvas": false,
+   "overflow": 0
+  },
+  "skinBack": {
+   "skin": "editorial",
+   "canvas": true
+  }
+ },
+ "console": [],
+ "pageerrors": [],
+ "shots": [
+  "/workspace/downloads/exam2_v82_info4_desktop.png",
+  "/workspace/downloads/exam2_v82_calendar_desktop.png",
+  "/workspace/downloads/exam2_v82_editorial_desktop.png",
+  "/workspace/downloads/exam2_v82_calendar_mobile.png",
+  "/workspace/downloads/exam2_v82_today_mobile.png",
+  "/workspace/downloads/exam2_v82_editorial_mobile.png"
+ ]
+}

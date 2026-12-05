@@ -101,6 +101,16 @@
     </svg><figcaption>주별 기록 · 10/19–12/03 · 1~7교시 회차 수</figcaption></figure>`;
   }
 
+  function edSlotList() {
+    const P = (typeof ptimes === 'function') ? ptimes() : { 1: '09:10', 2: '10:30', 3: '11:50' };
+    const rows = EXAM_DAYS.flatMap(d => d.slots.map(s => ({ d, s })));
+    const E = (typeof examNow === 'function') ? examNow() : null;
+    return `<div class="ed-sklab">시험 시간표 · 12/07–12/09 · 교시 시각은 앱 설정값</div><ul class="ed-sklist">${rows.map(z => {
+      const on = E && E.next && E.next.day.d === z.d.d && E.next.slot.p === z.s.p;
+      return `<li class="${on ? 'on' : ''}" title="${esc(z.d.lab)}"><span class="d">${esc(z.d.d.slice(5).replace('-', '/'))}</span><span class="p">${z.s.p}교시</span><b>${esc(z.s.subjs.join(' · '))}</b><span class="t">${esc(P[z.s.p] || z.s.time.split('–')[0])}</span></li>`;
+    }).join('')}</ul>`;
+  }
+
   /* ---------- 홈 히어로 ---------- */
   function editorialHero() {
     const I = examInfo();
@@ -143,7 +153,8 @@
           </div>
         </div>
       </div>
-      ${edTimeline()}
+      <div class="ed-fig-hide-m">${edTimeline()}</div>
+      <div class="ed-fig-only-m">${edSlotList()}</div>
     </section>`;
   }
 

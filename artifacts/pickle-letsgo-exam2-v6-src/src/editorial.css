@@ -551,3 +551,21 @@ html[data-skin="editorial"] .cal-loose-i{border-bottom:1px dotted var(--line)}
 .ed-d3-right{display:grid; grid-template-columns:92px minmax(0,1fr); gap:14px; align-items:center}
 @media(max-width:480px){ .ed-d3-right{grid-template-columns:78px minmax(0,1fr); gap:10px} }
 .ed-d3-donut{max-width:92px}
+
+/* ── 모바일: 큰 타임라인 도식 대신 읽히는 교시 목록 ── */
+.ed-fig-only-m{display:none}
+@media(max-width:560px){
+  .ed-fig-hide-m{display:none}
+  .ed-fig-only-m{display:block; margin-top:18px; border-top:1px solid var(--line2)}
+  .ed-sklab{font-family:var(--mono); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink4); padding:10px 2px 2px}
+}
+.ed-sklist{list-style:none; margin:0; padding:0}
+.ed-sklist li{display:grid; grid-template-columns:3.4em 3.2em minmax(0,1fr) auto; gap:8px; align-items:center;
+  padding:9px 2px; border-bottom:1px solid var(--line); font-size:11.5px; color:var(--ink2)}
+.ed-sklist .d{font-family:var(--mono); font-size:9px; letter-spacing:.02em; color:var(--ink4); white-space:nowrap}
+.ed-sklist .p{font-family:var(--mono); font-size:9.5px; letter-spacing:.06em; color:var(--ink4)}
+.ed-sklist b{font-family:var(--serif); font-weight:500; font-size:14px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ed-sklist .t{font-family:var(--mono); font-size:10px; color:var(--ink3); font-variant-numeric:tabular-nums}
+.ed-sklist li.on{background:rgba(201,168,130,.06)}
+.ed-sklist li.on b{color:var(--acc)}
+.ed-sklist li.on .p{color:var(--acc)}
