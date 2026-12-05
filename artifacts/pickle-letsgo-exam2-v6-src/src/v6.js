@@ -17,7 +17,7 @@
     home: 'https://exam2-1019-1201.deed.page/',
   };
   const sessUrl = (id) => SITE.home + '#/lecture/' + encodeURIComponent(id);
-  const TABS = ['sum', 'ai', 'info4', 'point', 'app', 'quiz', 'raw', 'src', 'web'];
+  const TABS = ['sum', 'ai', 'info8', 'info4', 'point', 'app', 'quiz', 'raw', 'src', 'web'];
   // 딥링크가 어느 탭으로 열릴지 정한다: #/lecture/<id>/<탭> → ?tab=<탭> → AI 해설(없으면 핵심 요약)
   function tabFor(id, seg) {
     if (seg && TABS.includes(seg)) return seg;
@@ -46,6 +46,22 @@
   const IF4_CARDS = Object.keys(IF4).reduce((n, k) => n + (IF4[k] ? IF4[k].length : 0), 0);
   const IF4_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
   const IF4_Q = [['Q1', '기초 · 정의 확인'], ['Q2', '적용 · 사례 판별'], ['Q3', '함정 · 오답 유형'], ['Q4', '서술 · 비교']];
+  // 8단 인포그래픽 105회차 × 8장 = 840장 (data/infographics8.json → const INFO8)
+  const IF8 = (typeof INFO8 !== 'undefined' && INFO8 && INFO8.cards) ? INFO8.cards : {};
+  const if8 = (id) => IF8[id] || null;
+  const IF8_LECS = Object.keys(IF8).length;
+  const IF8_CARDS = Object.keys(IF8).reduce((n, k) => n + (IF8[k] ? IF8[k].length : 0), 0);
+  const IF8_T = [
+    ['concept', 'CONCEPT', '개념·심볼', '#5b6ee1'],
+    ['process', 'MECHANISM', '메커니즘', '#0e7490'],
+    ['matrix', 'MATRIX', '출제 4분면', '#6d28d9'],
+    ['trap_check', 'TRAPS', '함정', '#be123c'],
+    ['compare', 'COMPARE', '비교·대비', '#b45309'],
+    ['keywords', 'KEYWORDS', '키워드', '#0f766e'],
+    ['solve_flow', 'SOLVE FLOW', '풀이 순서', '#2563eb'],
+    ['checklist', 'CHECKLIST', '최종 점검', '#7c3aed'],
+  ];
+  const IF8_SHORT = IF8_T.reduce((o, t) => (o[t[0]] = t[2], o), {});
   // 한별 피클 수확물(채팅 7건 + BAZE 3건) — `#/tasks`
   const HARV = (typeof HARVEST !== 'undefined' && HARVEST) ? HARVEST : { chat: [], baze: [] };
   // 퍼플렉시티 학습 질문·답변 — 전수 재조사에서 새로 찾은 공부 세션(data/pplx_study.json → const PPLXQ)
@@ -359,10 +375,10 @@
       ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
       ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '도구50'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
-      ['#/apps', '학습앱', '앱'], ['#/info4', '인포 4단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/info8', '인포 8단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
     // 모바일 하단바 순서 — 자주 쓰는 것(홈·강의·시험·학습앱·캘린더·과제·치트·인포)을 앞에 두고 나머지는 좌우 스크롤.
-    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info4', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
+    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info8', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
     const MOB = new Set(MOB_LIST);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -391,7 +407,7 @@
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
       <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v89 · 2026-12-05)<br>
-      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -1010,7 +1026,7 @@
         <button class="icon-btn${cv ? ' pl-x' : ''}" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
-        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info4', '4단 인포그래픽'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
+        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (840장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
@@ -1129,6 +1145,171 @@
     </main>${footer()}`;
   }
 
+  /* ================= 8단 인포그래픽 (105회차 × 8장 = 840장) =================
+     1~4장은 기존 4단 카드 문구 그대로 + SVG, 5~8장(비교·키워드·풀이·점검)은 새로 썼다.
+     카드마다 회차 고유 SVG 도식을 함께 보여 준다. */
+  function if8Cap(c) {
+    const t = IF8_T.find(x => x[0] === c.type) || IF8_T[0];
+    return `<div class="if8-cap"><span class="if8-no" style="background:${t[3]}">${pad(c.card_no)}</span>
+      <span class="if8-k">${t[1]}</span><b>${esc(c.title)}</b><span class="if8-cn">${c.card_no} / 8</span></div>`;
+  }
+  function if8Svg(c) {
+    return `<span class="if8-svghint">도식이 잘렸으면 옆으로 밀어 보세요</span><div class="if8-svgwrap">${c.svg || ''}</div>`;
+  }
+  function if8Tag(c) {
+    if (c.type === 'compare') return `${c.a} vs ${c.b}`;
+    if (c.type === 'keywords') return (c.keywords || []).slice(0, 3).map(k => k.k).join(' · ');
+    if (c.type === 'solve_flow') return (c.steps || []).map(x => x.k).join(' → ');
+    if (c.type === 'checklist') return ((c.items || [])[0] || {}).t || c.title;
+    if (c.type === 'process') return String((c.steps || [])[0] || '').replace(/^Step\s*\d+:\s*/, '');
+    if (c.type === 'matrix') return (c.quadrants || {}).Q1 || c.title;
+    return c.symbol || c.content || c.title;
+  }
+  function if8BodyOf(c) {
+    if (c.type === 'concept') {
+      return `${if8Svg(c)}
+        <div class="if8-sym"><span class="if8-sym-t">심볼</span><p>${esc(c.symbol || '')}</p></div>
+        <p class="if8-txt">${esc(c.content)}</p>`;
+    }
+    if (c.type === 'process') {
+      return `${if8Svg(c)}<ol class="if8-steps">${(c.steps || []).map((s, i) => `<li><span>${i + 1}</span><p>${esc(String(s).replace(/^Step\s*\d+:\s*/, ''))}</p></li>`).join('')}</ol>`;
+    }
+    if (c.type === 'matrix') {
+      return `${if8Svg(c)}<div class="if8-mx">${IF4_Q.map(([q, lab]) => `<div class="if8-q if8-${q.toLowerCase()}"><b>${q}</b><i>${lab}</i><p>${esc((c.quadrants || {})[q] || '')}</p></div>`).join('')}</div>`;
+    }
+    if (c.type === 'trap_check') {
+      return `${if8Svg(c)}<ul class="if8-tr">${(c.traps || []).map(t => {
+        const trap = t.indexOf('⚠') === 0, tip = t.indexOf('💡') === 0;
+        const body = t.replace(/^[⚠️💡]\s*/, '').replace(/^(오답 함정|판별 꿀팁)\s*:\s*/, '');
+        return `<li class="${trap ? 'is-trap' : tip ? 'is-tip' : ''}"><span>${trap ? ic('alert') : tip ? ic('bulb') : ''}</span><p>${esc(body)}</p></li>`;
+      }).join('')}</ul>`;
+    }
+    if (c.type === 'compare') {
+      return `${if8Svg(c)}<div class="if8-tbwrap"><table class="if8-tb">
+        <thead><tr><th>기준</th><th>${esc(c.a)}</th><th>${esc(c.b)}</th></tr></thead>
+        <tbody>${(c.rows || []).map(r => `<tr><th>${esc(r.k)}</th><td>${esc(r.a)}</td><td>${esc(r.b)}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <div class="if8-exam"><b>시험에서는</b><span>${esc(c.exam || '')}</span></div>
+      <p class="if8-verdict">${esc(c.verdict || '')}</p>
+      <p class="if8-txt">${esc(c.content || '')}</p>`;
+    }
+    if (c.type === 'keywords') {
+      return `${if8Svg(c)}<div class="if8-kws">${(c.keywords || []).map((k, i) => `<div class="if8-kw"><b>${esc(k.k)}</b><span>${esc(k.d)}</span></div>`).join('')}</div>
+        <p class="if8-chain">${esc(c.chain || '')}</p>`;
+    }
+    if (c.type === 'solve_flow') {
+      return `${if8Svg(c)}<ol class="if8-flow">${(c.steps || []).map(s => `<li><i>${esc(s.k)}</i><span>${esc(s.t)}</span></li>`).join('')}</ol>
+        <p class="if8-dec"><b>${esc((c.decision || {}).q || '')}</b> — ${esc((c.decision || {}).yes || '')} / ${esc((c.decision || {}).no || '')}</p>`;
+    }
+    return `${if8Svg(c)}<ul class="if8-chk">${(c.items || []).map(it => `<li><span class="if8-box" aria-hidden="true"></span><p>${esc(it.t)}</p><i>${esc(it.src || '')}</i></li>`).join('')}</ul>
+      <p class="if8-txt">${esc(c.content || '')}</p><p class="if8-note">${esc(c.note || '')}</p>`;
+  }
+  function info8Body(l) {
+    const cs = if8(l.id);
+    if (!cs) return `<div class="empty">이 회차의 8단 인포그래픽은 준비 중입니다. AI 해설·전사본으로 복습하세요.</div>`;
+    const subj = l.subject, L = dLabel(l.date);
+    return `<div class="if8" style="--g:${G[subj]}">
+      <div class="if8-hd">
+        <span class="if8-mark">${ic(IF4_ICON[subj] || 'layers')}</span>
+        <div class="if8-hd-t"><b>인포 8단 — 한 회차를 여덟 장으로</b>
+          <span>${esc(subj)} · ${L.mm}/${L.dd} ${esc(pl(l.period))} · 카드 8장 — 개념 → 메커니즘 → 4분면 → 함정 → 비교 → 키워드 → 풀이 → 점검</span></div>
+        <span class="if8-count">${IF8_LECS}회차 × 8장 · 총 ${nf(IF8_CARDS)}장</span>
+      </div>
+      <div class="if8-jump" role="navigation" aria-label="카드 바로 가기">
+        ${cs.map(c => `<button class="if8-jb" data-if8jump="${c.card_no}" style="--tc:${(IF8_T[c.card_no - 1] || [])[3] || 'var(--g)'}">${pad(c.card_no)} <i>${esc(IF8_SHORT[c.type] || '')}</i></button>`).join('')}
+      </div>
+      ${cs.map(c => `<article class="if8-card" id="if8c-${c.card_no}">${if8Cap(c)}${if8BodyOf(c)}</article>`).join('')}
+      <div class="note">전사본·AI 해설·선생님 코멘트를 재료로 회차마다 다시 쓴 8장입니다. 5~8장은 <b>비교 → 키워드 → 풀이 → 점검</b> 순서로 보고, 시험 전날에는 8장만 넘기세요.</div>
+    </div>`;
+  }
+  function info8Dock(l) {
+    const cs = if8(l.id);
+    if (!cs) return '';
+    return `<details class="if8-dock">
+      <summary>${ic('layers')}이 회차 8단 인포그래픽 — 앱 안에서 바로 넘겨보기</summary>
+      <div class="if8-dock-b">
+        ${cs.map(c => `<details class="if8-dk"><summary><span class="if8-no" style="background:${(IF8_T[c.card_no - 1] || [])[3]}">${pad(c.card_no)}</span>${esc(IF8_SHORT[c.type] || c.type)} <i>${esc(String(if8Tag(c)).slice(0, 46))}</i></summary><div class="if8-dk-b">${if8BodyOf(c)}</div></details>`).join('')}
+        <a class="btn btn-sm" href="#/lecture/${encodeURIComponent(l.id)}/info8">전체 화면으로 8장 보기</a>
+      </div>
+    </details>`;
+  }
+  function info8IndexView() {
+    const bySubj = {};
+    ALL_LEC.forEach(l => { if (if8(l.id)) (bySubj[l.subject] = bySubj[l.subject] || []).push(l); });
+    const nLec = Object.keys(bySubj).reduce((n, s) => n + bySubj[s].length, 0);
+    return `${chrome('#/info8')}
+    <main class="wrap">
+      <section class="course-head"><span class="eyebrow">8단 인포그래픽</span>
+        <h1 class="course-title">회차마다 <em>8장</em> — ${nf(IF8_CARDS)}장</h1>
+        <p class="lead muted" style="margin-top:8px">개념 정의·3단 메커니즘·출제 4분면·함정에 이어 <b>비교·키워드 네트워크·1분 풀이 순서도·30초 자가점검</b>까지. 회차마다 다른 SVG 도식 ${nf(IF8_CARDS)}개와 전사본에서 뽑은 문장으로 썼습니다.</p>
+        <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>SVG <b>${nf(IF8_CARDS)}</b>개</span></div>
+      </section>
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
+      <section class="sec if8-filters">
+        <div class="if8-fr"><span class="if8-fl">과목</span><div class="row" id="if8Subs">
+          <button class="btn btn-sm btn-pri" data-if8sub="">전체 ${nLec}</button>
+          ${ORDER.filter(s => bySubj[s]).map(s => `<button class="btn btn-sm" data-if8sub="${esc(s)}">${esc(s)} ${bySubj[s].length}</button>`).join('')}
+        </div></div>
+        <div class="if8-fr"><span class="if8-fl">유형</span><div class="row" id="if8Types">
+          <button class="btn btn-sm btn-pri" data-if8type="">8장 전체</button>
+          ${IF8_T.map(t => `<button class="btn btn-sm" data-if8type="${t[0]}"><span class="if8-dot" style="background:${t[3]}"></span>${esc(t[2])} ${nf(nLec)}</button>`).join('')}
+        </div></div>
+        <div class="if8-fr"><span class="if8-fl">찾기</span><input id="if8q" class="input" type="search" placeholder="회차 제목으로 찾기 (예: 중첩, 사법부, 분사구문)" autocomplete="off"></div>
+        <p class="small muted" id="if8Count">${nLec}회차 · ${nf(nLec * 8)}장 표시 중</p>
+      </section>
+      ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec if8-sec" data-sec="${esc(s)}">
+        <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 8}장 · SVG ${bySubj[s].length * 8}개</p></div></div>
+        <div class="grid g-3">${bySubj[s].map(l => {
+          const L = dLabel(l.date);
+          return `<a class="tool if8-tile" href="#/lecture/${encodeURIComponent(l.id)}/info8" data-sub="${esc(s)}" data-title="${esc(l.title)}" style="text-decoration:none">
+            <span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span>
+            <b>${esc(l.title.slice(0, 38))}</b>
+            <span class="if8-tmeta">${L.mm}/${L.dd} ${l.period ? l.period + '교시' : '교시 미상'} · 8장</span>
+            <span class="if8-dots">${IF8_T.map(t => `<i class="if8-dot" style="background:${t[3]}" title="${esc(t[2])}"></i>`).join('')}</span>
+          </a>`;
+        }).join('')}</div>
+      </section>`).join('')}
+    </main>${footer()}`;
+  }
+  function bindIf8() {
+    const q = $('#if8q');
+    if (!q) return;
+    let sub = '', type = '', text = '';
+    const apply = () => {
+      let n = 0;
+      $$('.if8-tile').forEach(a => {
+        const ok = (!sub || a.dataset.sub === sub) && (!text || (a.dataset.title || '').indexOf(text) >= 0);
+        a.hidden = !ok;
+        if (ok) n++;
+      });
+      $$('.if8-sec').forEach(sec => {
+        const shown = Array.from(sec.querySelectorAll('.if8-tile')).some(a => !a.hidden);
+        sec.hidden = !shown;
+      });
+      $$('.if8-tile .if8-dot').forEach(d => { d.style.opacity = ''; });
+      if (type) {
+        const idx = IF8_T.findIndex(t => t[0] === type);
+        $$('.if8-tile .if8-dots').forEach(row => {
+          Array.from(row.children).forEach((d, i) => { d.style.opacity = i === idx ? '1' : '.18'; d.style.transform = i === idx ? 'scale(1.35)' : ''; });
+        });
+      }
+      const c = $('#if8Count');
+      if (c) c.textContent = type ? `${n}회차 · ${n * 8}장 중 ${IF8_SHORT[type]} ${n}장 표시 중` : `${n}회차 · ${n * 8}장 표시 중`;
+    };
+    q.addEventListener('input', () => { text = q.value.trim(); apply(); });
+    $$('[data-if8sub]').forEach(b => b.addEventListener('click', () => {
+      sub = b.dataset.if8sub || '';
+      $$('[data-if8sub]').forEach(x => x.classList.toggle('btn-pri', x === b));
+      apply();
+    }));
+    $$('[data-if8type]').forEach(b => b.addEventListener('click', () => {
+      type = b.dataset.if8type || '';
+      $$('[data-if8type]').forEach(x => x.classList.toggle('btn-pri', x === b));
+      apply();
+    }));
+    apply();
+  }
+
   function playerBody(l, tab) {
     const subj = l.subject, meta = S[subj] || {}, deep = DEEP(subj);
     if (tab === 'sum') {
@@ -1165,7 +1346,7 @@
           <div class="focus-list">${(n.memo || []).map(x => `<div class="fi">${x}</div>`).join('')}</div></div>
         <div class="note">AI 해설은 수업 전사·범위표를 바탕으로 정리한 학습용 요약입니다. 판서·교재와 함께 확인하고, 원문은 <b>전사본 원문</b> 탭에 있습니다.</div>`;
     }
-    if (tab === 'info4') return info4Body(l);
+    if (tab === 'info8' || tab === 'info4') return info8Body(l);
     if (tab === 'point') {
       return `<div class="pl-card" style="--g:${G[subj]}"><h4>출제 포인트</h4>
           <div class="focus-list">${FOCUS(subj).map(f => `<div class="fi">${f}</div>`).join('')}</div></div>
@@ -1181,8 +1362,9 @@
       const own = apps.find(a => a.own);
       return `<div class="app-bar">
           <div class="app-bar-t">${own ? `<b>이 회차 전용 학습앱</b><span class="small muted">전사본 ${nf(l.chars)}자 + AI 해설로 만든 1:1 앱</span>` : '<b>연결된 학습앱</b>'}</div>
-          <div class="row"><button class="btn btn-sm" data-tab="info4">${ic('layers')}4단 인포그래픽</button><button class="btn btn-sm" data-app-full>${ic('expand')}전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
+          <div class="row"><button class="btn btn-sm" data-tab="info8">${ic('layers')}8단 인포그래픽</button><button class="btn btn-sm" data-app-full>${ic('expand')}전체 화면</button><a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a></div>
         </div>
+        ${info8Dock(l)}
         <div class="app-row">${apps.map((a, i) => `<button class="btn btn-sm ${i === 0 ? 'btn-pri' : ''}" data-app="${a.id}" data-lectid="${l.id}">${esc(a.name)} · ${a.kb}KB</button>`).join('')}</div>
         <div class="app-frame" id="appHost">${apps[0] ? appFrame(apps[0].html, apps[0].name) : ''}</div>
         <div class="note" style="margin-top:12px">카드 뒤집기·빈칸 입력·원문 대조·문장 재조립·시험 신호를 한 화면에서 합니다. <b>전체 화면</b>을 누르면 앱만 크게 볼 수 있습니다.</div>`;
@@ -1572,13 +1754,13 @@
       <section class="course-head"><span class="eyebrow">회차별 내장 학습앱</span>
         <h1 class="course-title">수업 ${SAPPS.length}개 = 학습앱 <em>${SAPPS.length}개</em></h1>
         <p class="lead muted" style="margin-top:8px">회차 하나에 앱 하나(1:1)입니다. 앱은 그 수업의 전사본과 AI 해설만으로 만듭니다 — 핵심 카드 회전, 빈칸 입력, 원문 대조(O/X), 문장 재조립, 그리고 그 회차의 선생님 코멘트.</p></section>
-      <section class="sec" style="padding-top:14px"><a class="tool if4-banner" href="#/info4" style="text-decoration:none"><span class="ti" style="background:var(--g-iris);color:#fff">${ic('layers')}</span><b>4단 인포그래픽 ${nf(IF4_CARDS)}장</b><span>${IF4_LECS}회차 × 4장 — 개념 심볼 · 3단 메커니즘 · 출제 4분면 · 함정 체크</span></a></section>
+      <section class="sec" style="padding-top:14px"><a class="tool if4-banner" href="#/info8" style="text-decoration:none"><span class="ti" style="background:var(--g-iris);color:#fff">${ic('layers')}</span><b>8단 인포그래픽 ${nf(IF8_CARDS)}장</b><span>${IF8_LECS}회차 × 8장 — 개념 · 메커니즘 · 4분면 · 함정 · 비교 · 키워드 · 풀이 · 점검</span></a></section>
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}개 회차 · 앱 ${bySubj[s].length}개</p></div></div>
         <div class="grid g-3">${bySubj[s].map(a => {
       const l = T[a.lectid] || {};
       const L = dLabel(a.date);
-      return `<button class="tool" data-lect-app="${esc(a.lectid)}"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc((l.title || a.name).slice(0, 34))}</b><span>${L.mm}/${L.dd} ${a.period ? a.period + '교시' : '교시 미상'} · ${a.kb}KB${if4(a.lectid) ? ' · 인포 4장' : ''}</span></button>`;
+      return `<button class="tool" data-lect-app="${esc(a.lectid)}"><span class="ti" style="background:${G[s]};color:#fff">${SHORT[s]}</span><b>${esc((l.title || a.name).slice(0, 34))}</b><span>${L.mm}/${L.dd} ${a.period ? a.period + '교시' : '교시 미상'} · ${a.kb}KB${if8(a.lectid) ? ' · 인포 8장' : ''}</span></button>`;
     }).join('')}</div>
       </section>`).join('')}
     </main>${footer()}`;
@@ -1845,6 +2027,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v90 · 2026-12-06 (8단 인포그래픽 840장 + SVG 840개)</h4><div class="focus-list">
+          <div class="fi"><b>8단 인포그래픽 ${nf(IF8_CARDS)}장</b> — 105회차마다 ① 개념·심볼 ② 3단 메커니즘 ③ 출제 4분면 ④ 함정에 ⑤ 비교·대비 ⑥ 키워드 네트워크 ⑦ 1분 풀이 순서도 ⑧ 30초 자가점검을 더했습니다. 1~4장은 기존 4단 카드 문구를 그대로 두고, 5~8장은 그 회차 전사본·AI 해설·선생님 코멘트에서 뽑은 문장으로 새로 썼습니다.</div>
+          <div class="fi"><b>카드마다 다른 SVG 도식</b> — 개념 방사형, 3단 화살표, 2×2 매트릭스, 오답↔정답 대비, A/B 비교표, 키워드 노드망, 판단 순서도, 점검 게이지까지 8종. 회차·카드마다 배치와 라벨이 달라 <b>${nf(IF8_CARDS)}개</b> 모두 다릅니다.</div>
+          <div class="fi"><b>들어가는 길</b> — 플레이어 <b>인포 8단 (840장)</b> 탭, 인덱스 <a href="#/info8">#/info8</a>(기존 <a href="#/info4">#/info4</a> 주소도 같은 화면), 학습앱 화면의 <b>8단 인포그래픽</b> 도크에서 앱을 보면서 카드를 펼쳐 넘길 수 있습니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v89 · 2026-12-05 (배경화면 10종 · PR #96 심화 카드 · PR #66 접근성)</h4><div class="focus-list">
           <div class="fi"><b>배경화면 10종</b> — 테마 8종은 그대로 두고 배경만 바꿉니다. 캔버스 3종(다면체·웨이브·스타필드)은 기기에서 직접 그리고, 선택은 <code>localStorage</code>에 저장됩니다.</div>
           <div class="fi"><b>생명과학Ⅰ 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
@@ -2361,7 +2548,7 @@
     else if (h === '#/tasks') app.innerHTML = tasksView();
     else if (h === '#/pplx') { app.innerHTML = pplxView(); bindPplx(); }
     else if (h === '#/apps') app.innerHTML = appsIndexView();
-    else if (h === '#/info4') app.innerHTML = info4IndexView();
+    else if (h === '#/info4' || h === '#/info8') { app.innerHTML = info8IndexView(); bindIf8(); }
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -2593,6 +2780,12 @@
     if (cmCard) {
       const c = CM.comments.find(x => x.id === cmCard.getAttribute('data-cm-card'));
       if (c) openSheet(cmDetail(c));
+      return;
+    }
+    const if8j = closest('[data-if8jump]');
+    if (if8j) {
+      const el = document.getElementById('if8c-' + if8j.getAttribute('data-if8jump'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       return;
     }
     const appFull = closest('[data-app-full]');
