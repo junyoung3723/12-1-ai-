@@ -159,6 +159,14 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     info4_css = os.path.join(ROOT, 'src', 'info4.css')
     if os.path.exists(info4_css):
         css = css + '\n' + open(info4_css, encoding='utf-8').read()
+    # v67 레이어 — 새 기능 10가지의 화면 스타일(모든 스킨 공통).
+    v67_css = os.path.join(ROOT, 'src', 'v67.css')
+    if os.path.exists(v67_css):
+        css = css + '\n' + open(v67_css, encoding='utf-8').read()
+    # 2026 에디토리얼 3D — 새 기본 테마. 마지막에 붙여 html[data-skin="editorial"]에만 적용한다.
+    ed_css = os.path.join(ROOT, 'src', 'editorial.css')
+    if os.path.exists(ed_css):
+        css = css + '\n' + open(ed_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -173,6 +181,14 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     jj = os.path.join(ROOT, 'src', 'jelly.js')
     if os.path.exists(jj) and '  /* JELLY_INSERT */' in js:
         js = js.replace('  /* JELLY_INSERT */', open(jj, encoding='utf-8').read())
+    # v67 레이어 — 시험 당일 타이머·자동 배정·간격 반복·진도·백업·집중 모드·학습 도구 50.
+    v67 = os.path.join(ROOT, 'src', 'v67.js')
+    if os.path.exists(v67) and '  /* V67_INSERT */' in js:
+        js = js.replace('  /* V67_INSERT */', open(v67, encoding='utf-8').read())
+    # 2026 에디토리얼 3D — 히어로·스크롤 3D 캔버스·인포그래픽 위젯·미니 주석.
+    edj = os.path.join(ROOT, 'src', 'editorial.js')
+    if os.path.exists(edj) and '  /* EDITORIAL_INSERT */' in js:
+        js = js.replace('  /* EDITORIAL_INSERT */', open(edj, encoding='utf-8').read())
     payload = (
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
