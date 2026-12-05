@@ -52,6 +52,44 @@
   const nf = (n) => Number(n || 0).toLocaleString('ko-KR');
   const pad = (n) => String(n).padStart(2, '0');
 
+  /* ---------- 클립보드 (v75) — 미니앱 WebView에는 navigator.clipboard가 없거나 막힌다 ----------
+     writeText 실패 → document.execCommand('copy') → 그것도 실패하면 전문을 선택 박스에 띄워 길게 눌러 복사. */
+  function legacyCopy(txt) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, txt.length);
+      const ok = document.execCommand && document.execCommand('copy');
+      ta.remove();
+      return !!ok;
+    } catch (e) { return false; }
+  }
+  function copySelectBox(txt, label) {
+    openSheet(`<div class="sheet" role="dialog" aria-modal="true" aria-label="복사할 내용">
+      <div class="sheet-hd"><b>${esc(label || '복사할 내용')}</b><button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
+      <div class="sheet-bd">
+        <p class="small muted" style="margin:0 0 8px">${nf(String(txt).length)}자 · 아래 상자를 길게 눌러 전체 선택 → 복사하세요.</p>
+        <textarea class="copy-box" id="copyBox" readonly="readonly" rows="10" aria-label="복사할 텍스트">${esc(txt)}</textarea>
+      </div>
+    </div>`);
+    const box = $('#copyBox');
+    if (box) setTimeout(() => { try { box.focus(); box.select(); box.setSelectionRange(0, box.value.length); } catch (e) { } }, 30);
+  }
+  function copyToClipboard(txt, ok, fail) {
+    const value = String(txt == null ? '' : txt);
+    const legacy = () => {
+      if (legacyCopy(value)) { if (ok) ok(); }
+      else if (fail) fail();
+      else copySelectBox(value, '복사할 내용');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(value).then(() => { if (ok) ok(); }).catch(legacy); }
+      catch (e) { legacy(); }
+    } else legacy();
+  }
+
   /* ---------- 아이콘 (패스 3) — 장식 기호 대신 1.5px 선 SVG ---------- */
   const IPATH = {
     book: '<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/>',
@@ -297,8 +335,8 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v74 · 2026-12-05)<br>
-      응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v75 · 2026-12-05)<br>
+      응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 원문 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
@@ -319,7 +357,7 @@
             <div class="brief-meta">
               <span class="dtag">${esc(examInfo().label)}</span>
               <span>12/07 (월) 1교시 독서와작문</span>
-              <span>응시 ${EXAM_SUBJECTS.length}과목 · ${total}회차</span>
+              <span>앱 학습 ${APP_STUDY_SUBJECTS.length}과목 · ${total}회차</span>
               <span>원본 연동 ${linked}/${total}</span>
               <span>회독 ${roundTotal()}회</span>
             </div>
@@ -327,7 +365,7 @@
           <a class="btn btn-pri" href="#/d3">${esc(examInfo().label)} 집중 모드</a>
         </div>
         <div class="exam-strip" aria-label="시험 시간표 요약">
-          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span>${sl.subjs.map(sj => `<a href="#/course/${encodeURIComponent(sj)}">${esc(sj)}</a>`).join('')}</div>`).join('')}</div>`).join('')}
+          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span><a href="#/scope">${esc(sl.subjs.join(' · '))}</a><small class="scope-time">${esc(sl.time)}</small></div>`).join('')}</div>`).join('')}
         </div>
         <div class="subj-progress" aria-label="과목별 진도">
           ${ORDER.map(subj => {
@@ -345,6 +383,7 @@
           <a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a>
           <a class="btn btn-sm" href="#/courses">강의실</a>
           <a class="btn btn-sm" href="#/calendar">주별 캘린더</a>
+          <a class="btn btn-sm" href="#/scope">공식 시험범위</a>
           <a class="btn btn-sm" href="#/archive">날짜별 아카이브</a>
           <a class="btn btn-sm" href="#/links">세션 링크</a>
         </div>
@@ -422,7 +461,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너. 진도와 북마크는 이 브라우저에 저장됩니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + EXAM_SUBJECTS.length + '과목']]
+          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + APP_STUDY_SUBJECTS.length + '과목']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -624,8 +663,36 @@
           ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
         </div>`;
     }).join('')}
-        <p class="small muted" style="margin-top:16px;line-height:1.7">※ ${ORDER.join('·')} 기준입니다. 지구과학·음악감상과비평·인간과심리·스포츠과학은 응시 과목이 아니어서 칸을 비웠습니다. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+        <p class="small muted" style="margin-top:16px;line-height:1.7">※ 이 캘린더는 앱에 기록된 수업만 표시합니다. 학교 공식 시험 시간표·범위는 <a href="#/scope">날짜별 시험범위</a>에서 확인하세요. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
       </section>
+    </main>${footer()}`;
+  }
+
+  function scopeView() {
+    const slotCount = EXAM_SCOPE.days.reduce((n, day) => n + day.slots.length, 0);
+    return `${chrome('#/scope')}
+    <main class="wrap scope-page">
+      <section class="course-head">
+        <span class="eyebrow">학교 공식 공지 · ${esc(EXAM_SCOPE.rangeNoticeDate)} 게시</span>
+        <h1 class="course-title">${esc(EXAM_SCOPE.title)}</h1>
+        <p class="lead muted" style="margin-top:10px;font-size:14px">${esc(EXAM_SCOPE.grade)} · 12/07 ~ 12/09 · 시간표 ${slotCount}개 슬롯 · 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}개 과목</p>
+        <div class="scope-links">${Object.values(EXAM_SCOPE.sources).map(source => `<a class="btn btn-sm" href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.label)}</a>`).join('')}</div>
+      </section>
+      <section class="scope-notice" role="note" aria-label="시간표 표기 안내">
+        <b>시간표의 슬래시 표기</b><p>${esc(EXAM_SCOPE.slotNote)}</p>
+      </section>
+      <section class="scope-days" aria-label="날짜와 교시별 시험범위">
+        ${EXAM_SCOPE.days.map(day => `<article class="scope-day">
+          <header class="scope-day-head"><div><span class="eyebrow">${esc(day.dayNote)}</span><h2>${esc(day.label)}</h2></div><span class="tag">${day.slots.length}개 슬롯</span></header>
+          <div class="scope-slots">${day.slots.map(slot => `<section class="scope-slot">
+            <div class="scope-slot-head"><h3>${slot.period}교시 <span>${esc(slot.time)}</span></h3><b class="scope-slot-label">${esc(slot.label)}</b></div>
+            <div class="scope-subjects">${slot.subjects.map(subject => `<article class="scope-subject">
+              <h4>${esc(subject.name)}</h4><p>${esc(subject.scope)}</p>${subject.pages ? `<small>${esc(subject.pages)}</small>` : ''}
+            </article>`).join('')}</div>
+          </section>`).join('')}</div>
+        </article>`).join('')}
+      </section>
+      <p class="scope-disclaimer small muted">이 화면은 학교 공식 시험범위 공지와 시간표를 원문 표기 그대로 요약합니다. 원문과 다를 경우 학교 공지를 우선하세요. 슬래시 표기의 선택·병행 여부는 공지에 설명이 없어 추정하지 않았습니다.</p>
     </main>${footer()}`;
   }
 
@@ -1141,15 +1208,34 @@
     const chat = HARV.chat || [], baze = HARV.baze || [];
     const typeOf = (r) => (r.type || '').split('·')[0];
     const bySubj = {}; chat.forEach(r => { bySubj[r.subject] = (bySubj[r.subject] || 0) + 1; });
-    const card = (r) => {
+    // 영문 키는 화면에 그대로 내보내지 않는다(v75) — 수확 데이터의 키를 한국어 라벨로 옮긴다.
+    const KEYLBL = {
+      why: '출제 이유', trap: '함정 포인트', traps: '함정 포인트', tasks: '과제·요건', status_notes: '진행 상태',
+      setup: '준비물', calculation: '계산', structure: '구조', concept_link: '교과 연결', speaker: '발표자',
+      wireless_charging: '무선충전 원리', energy_chain: '에너지 변환', one_line: '한 줄 정리', format: '형식',
+      lessons: '배운 점', deduction_points: '감점 포인트', checked: '확인한 것', repeat_before_test: '시험 전 복습',
+      items: '항목', grouping: '묶음', correction: '첨삭', marking: '채점', conditions: '조건', article_ref: '참고 기사',
+      exam_question: '문항', options: '보기', selected: '고른 답', answer: '정답',
+    };
+    const lbl = (k) => KEYLBL[k] || '내용';
+    const flat = (x) => (Array.isArray(x) ? x.join(' · ') : (x && typeof x === 'object' ? Object.values(x).map(flat).join(' · ') : x));
+    const card = (r, ci) => {
       const c = r.content || {};
       const lines = [];
-      const push = (k, v) => { if (!v) return; if (Array.isArray(v)) v.forEach(x => lines.push(typeof x === 'string' ? `<li>${esc(x)}</li>` : `<li>${esc(Object.values(x).join(' · '))}</li>`)); else if (typeof v === 'object') lines.push(`<li>${esc(Object.values(v).join(' · '))}</li>`); else lines.push(`<li><b>${esc(k)}</b> ${esc(v)}</li>`); };
+      const push = (k, v) => {
+        if (!v) return;
+        if (Array.isArray(v)) v.forEach(x => lines.push(`<li>${esc(flat(x))}</li>`));
+        else if (typeof v === 'object') lines.push(`<li>${esc(flat(v))}</li>`);
+        else lines.push(`<li><b>${esc(lbl(k))}</b> ${esc(v)}</li>`);
+      };
       Object.entries(c).forEach(([k, v]) => push(k, v));
+      const more = lines.length > 8;
+      const bid = 'tasklines-' + ci;
       return `<article class="cm-fc" style="--c:${C[r.subject] || '#6366f1'}">
         <div class="cm-fc-hd"><span class="dot-g" style="background:${G[r.subject] || '#6d28d9'}">${SHORT[r.subject] || '기'}</span><div><b>${esc(r.topic || r.id)}</b><span class="small muted">${esc(r.subject)} · ${esc(r.date)} ${esc(r.time_kst || '')} · ${esc(r.type || '')}</span></div></div>
         <p class="cm-sum">${esc(r.summary || '')}</p>
-        ${lines.length ? `<ul class="li" style="font-size:12.8px;line-height:1.65">${lines.slice(0, 8).join('')}</ul>` : ''}
+        ${lines.length ? `<div class="task-lines" id="${bid}" data-open="${more ? '0' : '1'}" data-lines="${lines.length}"><ul class="li" style="font-size:12.8px;line-height:1.65">${lines.join('')}</ul>${more ? '<span class="task-fade" aria-hidden="true"></span>' : ''}</div>` : ''}
+        ${more ? `<button class="btn btn-sm task-more" type="button" data-taskmore="${bid}" aria-expanded="false" aria-controls="${bid}">전체 보기 ${lines.length}줄</button>` : ''}
         ${(r.verbatim || []).length ? `<details class="cm-raw" style="margin-top:8px"><summary>대화 원문</summary><blockquote>「${esc(r.verbatim[0])}」</blockquote></details>` : ''}
       </article>`;
     };
@@ -1161,7 +1247,7 @@
         <div class="cal-stats"><span><b>${chat.length}</b> 채팅 수확</span><span><b>${baze.length}</b> BAZE 신규</span><span><b>${Object.keys(bySubj).length}</b> 과목</span></div></section>
       <section class="sec" style="padding-top:8px">
         <div class="sec-hd"><div><h2>채팅에서 나온 공부 기록</h2><p>수행평가 과제 조건·실험 계산·오답노트·구술 피드백 — 대화에서만 만들어져 앱에 없던 것.</p></div></div>
-        <div class="grid g-2">${chat.map(card).join('')}</div>
+        <div class="grid g-2">${chat.map((r, i) => card(r, i)).join('')}</div>
       </section>
       <section class="sec">
         <div class="sec-hd"><div><h2>BAZE 회의록에서 새로 찾은 수업</h2><p>전사본은 <a href="#/archive">아카이브</a>와 각 과목 강의실에 ‘추가 회차’로 들어가 있습니다.</p></div></div>
@@ -1523,6 +1609,12 @@
           <div class="fi">플레이어의 <b>AI 해설</b> 탭과 세션 HTML의 02번 섹션에 같은 내용이 들어갑니다.</div>
           <div class="fi">원문이 짧은 요약 회차도 시험 범위·단원 맥락에 맞춰 보강했습니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v75 · 2026-12-05 (PR #86 통합 · 7과목 표기 · UI 보완)</h4><div class="focus-list">
+          <div class="fi"><b>날짜·교시별 공식 시험범위</b> — 학교 공지 PDF·시간표 원문을 <a href="#/scope">공식 시험범위</a> 화면으로 넣었습니다. 3일 · 6슬롯 · 8과목 원문 표기 그대로이고, 홈·캘린더·D-Day 바에서 바로 열립니다.</div>
+          <div class="fi"><b>응시 7과목 표기 통일</b> — 법과사회를 응시 과목으로 포함해 상·하단과 각 화면의 과목 수 표기를 <b>응시 7과목</b>으로 정리했습니다(비응시·참고 표기 삭제). 모의고사 160문항·치트시트 7과목은 그대로입니다.</div>
+          <div class="fi"><b>과제 기록 카드</b> — <a href="#/tasks">수행·과제</a> 카드가 8줄에서 잘리던 제한을 없애고 전체 펼치기/접기를 넣었습니다. 영문 키(why·traps)는 <b>출제 이유·함정 포인트</b> 같은 한국어 라벨로 바꿨습니다.</div>
+          <div class="fi"><b>미니앱 대응</b> — WebView에서 무반응이던 <code>window.confirm()</code>을 앱 안 확인 창(되돌아가 실행)으로 바꾸고, 클립보드 복사가 막히면 자동 선택 복사 → 복사 상자 순서로 넘어가게 했습니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v74 · 2026-12-05 (PR #84·#85·#87 통합)</h4><div class="focus-list">
           <div class="fi"><b>테마 7종 정체성 고정</b> — 첫 진입 기본 테마는 <b>힉스필드</b>(딥 옵시디언 글래스). 스튜디오·새벽·고대비·미드나잇·FOLIO 오닉스·FOLIO 아이보리는 각자의 색·재질을 그대로 유지합니다.</div>
           <div class="fi"><b>퍼플렉시티 10/19~12/05 전수 재조사</b> — 11/17 4교시 영어Ⅱ 회차(<code>h20261117p4eng</code>)를 새로 세워 <b>105회차·105개 학습앱</b>이 됐고, 앱에 없던 질문·AI 답변 5세션은 <a href="#/pplx">질문</a> 탭에 전문을 실었습니다.</div>
@@ -1543,7 +1635,7 @@
         <div class="pl-card" style="margin-top:16px"><h4>v65 · 2026-12-05 (D-2 전환 · 데이터 정정)</h4><div class="focus-list">
           <div class="fi"><b>${esc(examInfo().label)} 자동 계산</b> — 하드코딩된 D-3을 없애고 12/07 첫 시험 기준으로 오늘 날짜에 따라 <b>D-2 / D-1 / D-DAY</b>와 토·일 플랜이 바뀝니다(오늘은 ${esc(examInfo().label)}).</div>
           <div class="fi"><b>주말 플랜</b> — 토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)으로 묶었습니다. 3일 플랜을 2일×주말 기준으로 다시 계산합니다.</div>
-          <div class="fi"><b>시험 시간표 정정</b> — 법과사회는 응시 과목이 아니어서 12/08 2교시를 정치만 남기고, 법과사회·지구과학은 옆반 참고 자료로 표시했습니다.</div>
+          <div class="fi"><b>시험 시간표 정정</b> — 학교 공식 표기인 12/08 2교시 ‘정치/법과사회’를 복구했습니다. 슬래시가 선택인지 병행인지는 공지에 설명이 없어 해석하지 않습니다.</div>
           <div class="fi"><b>데이터 정정</b> — 전사 없는 유령 세션 키 2개 제거, 물리로 잘못 묶인 환경 독서 기록을 독서와작문으로 정정, 과잉 마스킹(지명·드브로이) 복원.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v60 · 2026-12-04 (D-3 전면 업데이트)</h4><div class="focus-list">
@@ -1554,13 +1646,13 @@
           <div class="fi"><b>출처 발췌</b> — 대화 원문 발췌·출처 아카이브를 저장소 <code>artifacts/manus-q-conversation-study-sources-2026-12-04/</code>에 보존했습니다(대화 보고값은 확정 자료로 쓰지 않음).</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v28에 새로 들어온 자료 (2026-12-02)</h4><div class="focus-list">
-          <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 6과목 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
+          <div class="fi"><b>퍼플렉시티 데이터 내보내기</b> — 10/19~12/02 대화 241건 중 수업 전사 8건을 반영(전문 교체 6 · 신규 2). 전사본 ${ALL_LEC.length}회차 · ${nf(ALL_LEC.reduce((n, l) => n + l.chars, 0))}자.</div>
           <div class="fi"><b>통합 아카이브(21:25 메일)</b> — 카드 206건 검토 후 공개 자료 기반 <b>개념 가이드 ${typeof CONCEPTS !== 'undefined' ? Object.values(CONCEPTS.subjects || {}).reduce((n, g) => n + g.concepts.length, 0) : 0}개념</b>을 과목 화면에 추가.</div>
-          <div class="fi">지구과학·인간과심리·보건은 넣지 않았습니다(응시 ${EXAM_SUBJECTS.length}과목).</div>
+          <div class="fi">앱 학습 자료·모의고사·치트시트는 응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) 기준입니다. 공식 시간표에 함께 적힌 8개 과목 원문은 <a href="#/scope">공식 시험범위</a> 화면에서 확인할 수 있습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>원칙</h4><div class="focus-list">
-          <div class="fi">응시 ${ORDER.length}과목 — 지구과학은 비응시(옆반 기록은 지우지 않고 제외). 법과사회는 2026-12-04 사용자 지시로 추가.</div>
-          <div class="fi">공식 2차고사 범위 유지(12/07~12/09).</div>
+          <div class="fi">응시 ${EXAM_SUBJECTS.length}과목(법과사회 포함) 학습 계획으로 봅니다. 학교 공식 시간표·시험범위는 별도 화면에 원문 그대로 두고, 슬래시 표기의 선택·병행 여부는 추정하지 않습니다.</div>
+          <div class="fi">학교 공식 2차고사 범위·시간표 원문(12/07~12/09): <a href="#/scope">날짜별 시험범위</a>.</div>
           <div class="fi">전사 원문 무손실. 급우 이름·연락처는 AGENTS.md 3조에 따라 ○○ 마스킹.</div>
           <div class="fi">데이터 스키마: raw.json(transcripts·apps) / courses(단원&gt;강의) / sessions(원본 링크) — 한별 피클 회차 추가 호환.</div>
         </div></div>
@@ -1571,6 +1663,34 @@
   /* ---------------------------------- sheet control ---------------------------------- */
   // 내장 학습앱: 폼 submit·상위 프레임 이동으로 앱이 처음 화면으로 되돌아가는 것을 막고,
   // 앱 안의 `#앵커` 클릭이 상위 해시 라우터를 건드리지 않게 앱 안에서만 스크롤시킨다(한별 요청 1).
+  // 내장 학습앱의 window.confirm() — 미니앱(WebView)에서는 대화상자가 뜨지 않아 버튼이 무반응이 된다(v75).
+  // 앱 안에 확인 UI를 직접 띄우고, '확인'을 누르면 방금 누른 버튼을 한 번 더 눌러 원래 동작을 이어 간다.
+  const APP_CONFIRM = '<script>(function(){try{'
+    + 'var lastT=null,bypass=false;'
+    + 'document.addEventListener("click",function(e){var t=e.target;lastT=(t&&t.closest)?(t.closest("button,a,input,[role=button]")||t):t;},true);'
+    + 'function ui(msg,cb){'
+    + 'var old=document.getElementById("__cfWrap");if(old&&old.parentNode)old.parentNode.removeChild(old);'
+    + 'var d=document.createElement("div");d.id="__cfWrap";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");'
+    + 'd.style.cssText="position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(6,8,12,.62);padding:18px;font-family:system-ui,-apple-system,sans-serif";'
+    + 'var c=document.createElement("div");c.style.cssText="max-width:320px;width:100%;background:#14171c;color:#eaecef;border:1px solid #2a2f38;border-radius:14px;padding:16px 16px 14px;box-shadow:0 18px 48px rgba(0,0,0,.55)";'
+    + 'var p=document.createElement("div");p.textContent=String(msg||"계속할까요?");p.style.cssText="white-space:pre-wrap;font-size:13.5px;line-height:1.6";'
+    + 'var r=document.createElement("div");r.style.cssText="display:flex;gap:8px;margin-top:14px";'
+    + 'var no=document.createElement("button");no.type="button";no.textContent="취소";no.style.cssText="flex:1;padding:10px;border-radius:9px;border:1px solid #2a2f38;background:#1b1f26;color:#c9ced6;font:inherit;font-weight:600";'
+    + 'var ok=document.createElement("button");ok.type="button";ok.textContent="확인";ok.style.cssText="flex:1;padding:10px;border-radius:9px;border:1px solid #b4232a;background:#b4232a;color:#fff;font:inherit;font-weight:700";'
+    + 'function close(){if(d.parentNode)d.parentNode.removeChild(d);document.removeEventListener("keydown",key,true);}'
+    + 'function key(e){if(e.key==="Escape"){e.preventDefault();close();cb(false);}}'
+    + 'no.onclick=function(){close();cb(false);};'
+    + 'ok.onclick=function(){close();cb(true);};'
+    + 'document.addEventListener("keydown",key,true);'
+    + 'r.appendChild(no);r.appendChild(ok);c.appendChild(p);c.appendChild(r);d.appendChild(c);document.body.appendChild(d);'
+    + 'setTimeout(function(){try{ok.focus();}catch(err){}},20);'
+    + '}'
+    + 'window.confirm=function(msg){'
+    + 'if(bypass){bypass=false;return true;}'
+    + 'var t=lastT;'
+    + 'ui(msg,function(yes){if(!yes)return;if(!t||!t.click)return;bypass=true;try{t.click();}catch(err){}bypass=false;});'
+    + 'return false;};'
+    + '}catch(err){}})();<\/script>';
   const APP_GUARD = '<script>(function(){try{'
     + 'document.addEventListener("submit",function(e){if(e.cancelable!==false){e.preventDefault();}},true);'
     + 'document.addEventListener("click",function(e){'
@@ -1583,8 +1703,8 @@
     + '}catch(err){}})();<\/script>';
   function appFrame(html, title) {
     let h = String(html || '');
-    if (/<head[^>]*>/i.test(h)) h = h.replace(/<head[^>]*>/i, m => m + APP_GUARD);
-    else h = APP_GUARD + h;
+    if (/<head[^>]*>/i.test(h)) h = h.replace(/<head[^>]*>/i, m => m + APP_CONFIRM + APP_GUARD);
+    else h = APP_CONFIRM + APP_GUARD + h;
     return `<iframe title="${esc(title || '학습앱')}" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals" srcdoc="${esc(h)}"></iframe>`;
   }
   // 학습앱 전체 화면(한별 요청 3) — iframe만 화면에 채운다. 브라우저 전체화면이 막히면 CSS로 대체한다.
@@ -1670,7 +1790,7 @@
         </div>
       </section>
       <section class="sec" style="padding-top:8px">
-        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}은 20문항씩 완성. 나머지 과목은 합류 대기 중입니다.</p></div></div>
+        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}까지 ${MOCK_READY.length}과목 ${MOCK_READY.reduce((n, x) => n + x.count, 0)}문항 완성(법과사회는 심화 40문항). 준비 중인 과목은 없습니다.</p></div></div>
         <div class="grid g-3 mock-cards">${(V7MOCK.subjects || []).map(mockCard).join('')}</div>
       </section>
       ${wrong.length ? `<section class="sec" style="padding-top:0">
@@ -1923,6 +2043,7 @@
     let m;
     if (h.startsWith('#/course/')) app.innerHTML = coursesView(decodeURIComponent(h.slice(9)));
     else if (h === '#/courses') app.innerHTML = coursesView(null);
+    else if (h === '#/scope') app.innerHTML = scopeView();
     else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
@@ -2251,9 +2372,7 @@
     if (copyText) {
       const txt = copyText.getAttribute('data-copytext') || '';
       const done = () => { const t = copyText.textContent; copyText.textContent = '복사됨'; setTimeout(() => { copyText.textContent = t; }, 1400); };
-      const fallback = () => { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { } ta.remove(); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(fallback);
-      else fallback();
+      copyToClipboard(txt, done, () => copySelectBox(txt, '복사할 내용'));
       return;
     }
     if (closest('[data-copyurl]')) {
@@ -2264,8 +2383,7 @@
         try { const box = b.closest('.urlbox'); const code = box ? box.querySelector('code') : null; if (code) { const r = document.createRange(); r.selectNodeContents(code); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } } catch (e) { }
         const t = b.textContent; b.textContent = '주소를 길게 눌러 복사'; setTimeout(() => { b.textContent = t; }, 1800);
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(sel);
-      else sel();
+      copyToClipboard(url, done, sel);
       return;
     }
     if (closest('#copyAllLinks')) {
@@ -2276,7 +2394,7 @@
       }));
       const txt = lines.join('\n');
       const done = () => { b.textContent = '복사됨 (' + ALL_LEC.length + '개)'; setTimeout(() => { b.textContent = '전체 주소 복사'; }, 1800); };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => { });
+      copyToClipboard(txt, done, () => copySelectBox(txt, '강의 주소 ' + ALL_LEC.length + '개'));
       return;
     }
     const copy = closest('[data-copy]');
@@ -2287,8 +2405,18 @@
         try { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { }
         copy.textContent = '원문을 길게 눌러 복사'; setTimeout(() => copy.textContent = '전문 복사', 1800);
       };
-      if (el && navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(el.textContent).then(() => { copy.textContent = '복사됨'; setTimeout(() => copy.textContent = '전문 복사', 1500); }).catch(sel);
-      else sel();
+      copyToClipboard(el ? el.textContent : '', () => { copy.textContent = '복사됨'; setTimeout(() => copy.textContent = '전문 복사', 1500); }, sel);
+      return;
+    }
+    const tm = closest('[data-taskmore]');
+    if (tm) {
+      const box = document.getElementById(tm.getAttribute('data-taskmore'));
+      if (box) {
+        const open = box.getAttribute('data-open') === '1';
+        box.setAttribute('data-open', open ? '0' : '1');
+        tm.setAttribute('aria-expanded', open ? 'false' : 'true');
+        tm.textContent = open ? ('전체 보기 ' + box.getAttribute('data-lines') + '줄') : '접기';
+      }
       return;
     }
     const ex = closest('[data-expand]');

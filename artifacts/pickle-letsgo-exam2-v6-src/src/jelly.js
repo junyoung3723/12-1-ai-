@@ -624,8 +624,7 @@
       btn.textContent = ok ? '복사됨' : '길게 눌러 복사';
       setTimeout(() => { btn.textContent = t; }, 1500);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => done(true)).catch(() => done(false));
-    else done(false);
+    copyToClipboard(txt, () => done(true), () => done(false));   // v75: execCommand → 선택 상자 fallback
   }
 
   /* ---------- 8. 도구 — 공학용 계산기 ---------- */
@@ -942,7 +941,7 @@
     const cv = t.closest('[data-jk-copyval]');
     if (cv) {
       const v = cv.getAttribute('data-jk-copyval');
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(() => { cv.textContent = '복사됨'; setTimeout(() => { cv.textContent = '복사'; }, 1300); });
+      copyToClipboard(v, () => { cv.textContent = '복사됨'; setTimeout(() => { cv.textContent = '복사'; }, 1300); }, () => { cv.textContent = '길게 눌러 복사'; setTimeout(() => { cv.textContent = '복사'; }, 1700); });
       return;
     }
 

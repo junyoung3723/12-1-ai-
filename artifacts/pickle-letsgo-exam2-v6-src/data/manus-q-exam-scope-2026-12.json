@@ -1,0 +1,128 @@
+{
+  "title": "2026학년도 2학기 2차시험",
+  "grade": "2학년",
+  "rangeNoticeDate": "2026.11.17",
+  "sources": {
+    "scopeNotice": {
+      "label": "학교 공식 시험범위 공지",
+      "url": "https://school.jbedu.kr/taein-h/M010301/view/6985490"
+    },
+    "scopePdf": {
+      "label": "공식 시험범위 PDF",
+      "url": "https://school.jbedu.kr/_cmm/fileDownload/taein-h/M010301/ecc12f5cb87d5c5f97f4f62e63dc241c"
+    },
+    "timetableNotice": {
+      "label": "학교 공식 시간표 공지",
+      "url": "https://school.jbedu.kr/taein-h/M010301/view/6985501"
+    }
+  },
+  "slotNote": "학교 시간표는 12월 7일 2교시에 ‘물리학/지구과학’, 12월 8일 2교시에 ‘정치/법과사회’로 표기합니다. 공지에는 해당 슬롯에서 두 과목이 함께 응시되는지 또는 선택 과목인지 별도 설명이 없어, 표기를 그대로 보존하고 각 과목 범위를 함께 표시합니다.",
+  "days": [
+    {
+      "date": "2026-12-07",
+      "weekday": "월",
+      "label": "12/07 (월)",
+      "dayNote": "1일차",
+      "slots": [
+        {
+          "period": 1,
+          "time": "09:10–10:00",
+          "label": "독서와작문",
+          "subjects": [
+            {
+              "name": "독서와 작문",
+              "scope": "교과서 4·5·6단원 및 학습지",
+              "pages": "134–221쪽"
+            }
+          ]
+        },
+        {
+          "period": 2,
+          "time": "10:30–11:20",
+          "label": "물리학/지구과학",
+          "subjects": [
+            {
+              "name": "물리학",
+              "scope": "2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축",
+              "pages": "교과서 98–194쪽"
+            },
+            {
+              "name": "지구과학",
+              "scope": "교과서",
+              "pages": "103–219쪽"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "weekday": "화",
+      "label": "12/08 (화)",
+      "dayNote": "2일차",
+      "slots": [
+        {
+          "period": 2,
+          "time": "10:30–11:20",
+          "label": "정치/법과사회",
+          "subjects": [
+            {
+              "name": "정치",
+              "scope": "Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태",
+              "pages": "Ⅰ~Ⅲ"
+            },
+            {
+              "name": "법과 사회",
+              "scope": "2-3 형법과 형사절차 ~ 3-1 청소년의 근로 보호",
+              "pages": "교과서 69–109쪽"
+            }
+          ]
+        },
+        {
+          "period": 3,
+          "time": "11:30–12:40",
+          "label": "영어Ⅱ",
+          "subjects": [
+            {
+              "name": "영어Ⅱ",
+              "scope": "Lesson 3: Life is Sum of Choices · Lesson 4: Create a Greener Tomorrow · 고2 10월 모의고사",
+              "pages": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "weekday": "수",
+      "label": "12/09 (수)",
+      "dayNote": "3일차",
+      "slots": [
+        {
+          "period": 1,
+          "time": "09:10–10:00",
+          "label": "생명과학",
+          "subjects": [
+            {
+              "name": "생명과학",
+              "scope": "교과서",
+              "pages": "120–199쪽"
+            }
+          ]
+        },
+        {
+          "period": 2,
+          "time": "10:30–11:20",
+          "label": "미적분Ⅰ",
+          "subjects": [
+            {
+              "name": "미적분Ⅰ",
+              "scope": "Ⅱ-03 함수의 증가와 감소, 극대와 극소 ~ Ⅲ. 적분",
+              "pages": "교과서 87–159쪽"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
