@@ -146,13 +146,22 @@
   const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IPATH[n] || ''}</svg>`;
 
   /* ---------------------------------- state ---------------------------------- */
+  const STORE_MEM = {};               // localStorage 대신 쓰는 메모리 사본(이번 세션 한정)
+  const STORE_FAIL = { on: false };
   const store = {
-    get(k, d) { try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(LS + k, JSON.stringify(v)); } catch (e) { } },
+    get(k, d) {
+      if (Object.prototype.hasOwnProperty.call(STORE_MEM, LS + k)) { try { return JSON.parse(STORE_MEM[LS + k]); } catch (e) { return d; } }
+      try { const v = localStorage.getItem(LS + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; }
+    },
+    set(k, v) {
+      const str = JSON.stringify(v);
+      try { localStorage.setItem(LS + k, str); delete STORE_MEM[LS + k]; } catch (e) { STORE_MEM[LS + k] = str; STORE_FAIL.on = true; }
+    },
   };
   // ── 테마 7종 ── 기본 테마(힉스필드)를 맨 앞에 두고, FOLIO 2026 두 버전은 맨 뒤에 둔다.
   //    각 테마의 색·재질은 themes.css(기본 5종) · folio.css(FOLIO 2종)가 테마별로 따로 정의한다.
   const SKINS = {
+    editorial: { label: '2026 에디토리얼 3D', short: '에디토리얼', desc: '옵시디언 세리프 · 스크롤 3D 씬', sw: 'linear-gradient(135deg,#07090E 46%,#C9A882 47%,#1B2A4A 100%)', def: 'dark' },
     hix: { label: '힉스필드 다크 글래스', short: '힉스필드', desc: '딥 옵시디언 · 퍼플·시안 글로우', sw: 'linear-gradient(135deg,#07090e,#9471f6)', def: 'dark' },
     studio: { label: '스튜디오', short: '스튜디오', desc: '화이트·차콜 · 잉크 블루 모던', sw: 'linear-gradient(135deg,#f7f8fa,#2563eb)', def: 'light' },
     sepia: { label: '새벽 집중 웜페이퍼', short: '새벽', desc: '눈부심 줄인 미색 · 새벽 회독', sw: 'linear-gradient(135deg,#f4ecdc,#a35a1f)', def: 'light' },
@@ -164,8 +173,11 @@
   };
   // 라이트/다크 두 판이 모두 있는 테마만 ☀/☾ 전환 버튼을 보여 준다(테마 정체성 고정).
   const SKIN_THEME_TOGGLE = { studio: true, crisp: true };
-  const DEFAULT_SKIN = 'hix';
-  const _skin0 = SKINS[store.get('skin3', DEFAULT_SKIN)] ? store.get('skin3', DEFAULT_SKIN) : DEFAULT_SKIN;
+  // v82(2026-12-05, pickle-letsgo): 기본 테마 = 2026 에디토리얼 3D.
+  //   저장 키를 skin4로 올려, 예전에 'hix'가 저장돼 있어도 새 기본값이 한 번 적용되게 한다(이후엔 사용자 선택 유지).
+  const DEFAULT_SKIN = 'editorial';
+  const _skin4 = store.get('skin4', null);
+  const _skin0 = SKINS[_skin4 || store.get('skin3', DEFAULT_SKIN)] ? (_skin4 || store.get('skin3', DEFAULT_SKIN)) : DEFAULT_SKIN;
   const state = {
     read: new Set(store.get('read', [])),
     mark: new Set(store.get('mark', [])),
@@ -321,12 +333,13 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈', '홈'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
-      ['#/hub', '기능 30', '기능'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
+      ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
+      ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
+      ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '도구50'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
       ['#/apps', '학습앱', '앱'], ['#/info4', '인포 4단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
     // 모바일 하단바 순서 — 자주 쓰는 것(홈·강의·시험·학습앱·캘린더·과제·치트·인포)을 앞에 두고 나머지는 좌우 스크롤.
-    const MOB_LIST = ['#/', '#/courses', '#/d3', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info4', '#/mock', '#/hub', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
+    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info4', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
     const MOB = new Set(MOB_LIST);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -342,6 +355,7 @@
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
           <div class="skinmenu" role="group" aria-label="테마 7종">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}</div>
         </details>
+        <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
         ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
       </div>
     </div></header>
@@ -351,7 +365,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v77 · 2026-12-05)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v82 · 2026-12-05)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -366,13 +380,15 @@
     const days = Object.keys(byDate).length;
     return `${chrome('#/')}
     <main class="wrap">
+      ${editorialHero()}
+      ${v67HomeTop()}
       <section class="brief">
         <div class="brief-hd">
           <div class="brief-title">
-            <h1>태인고 2-2 · 2차고사</h1>
+            <h1>태인고등학교 2학년 2학기 · 2차고사</h1>
             <div class="brief-meta">
               <span class="dtag">${esc(examInfo().label)}</span>
-              <span>12/07 (월) 1교시 독서와작문</span>
+              <span>${esc(v67NextText())}</span>
               <span>응시 ${EXAM_SUBJECTS.length}과목 · ${total}회차</span>
               <span>원본 연동 ${linked}/${total}</span>
               <span>회독 ${roundTotal()}회</span>
@@ -393,6 +409,9 @@
       }).join('')}
         </div>
         <div class="brief-actions">
+          <a class="btn btn-sm" href="#/today">오늘 자동 배정·교시 타이머</a>
+          <a class="btn btn-sm" href="#/review">오답 간격 반복</a>
+          <a class="btn btn-sm" href="#/progress">준비도 대시보드</a>
           <a class="btn btn-sm" href="#/mock">실전 ${MOCK_ALL.length}문항</a>
           <a class="btn btn-sm" href="#/hub">기능 ${FEATURES.length}가지</a>
           <a class="btn btn-sm" href="#/cheat">10분 치트시트</a>
@@ -478,7 +497,7 @@
       <section class="sec">
         <div class="sec-hd"><div><h2>오늘의 도구</h2><p>타이머·플래시카드·퀴즈·플래너. 진도와 북마크는 이 브라우저에 저장됩니다.</p></div><a class="btn btn-sm" href="#/tools">도구 전체</a></div>
         <div class="grid g-3">
-          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', '35문항에서 무작위'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + APP_STUDY_SUBJECTS.length + '과목']]
+          ${[['timer', 'timer', '포모도로 타이머', '25분 집중 · 5분 휴식'], ['flash', 'cards', '플래시카드', '과목별 카드 뒤집기'], ['quiz', 'quiz', '랜덤 퀴즈', TOOLS.quiz[2]], ['scope', 'checklist', '남은 범위 체크', '단원별 남음·1회독·완벽'], ['sleep', 'moon', '수면·컨디션', '권장 취침·카페인 컷'], ['plan3', 'plan', planTitle(), planDays().map(p => p.lab.split(' · ')[0]).join('·') + ' 체크'], ['rounds', 'rounds', '회독 카운터', '강의별 읽은 횟수'], ['ox', 'ox', 'OX 퀴즈', '함정 문장 20문항'], ['cheat', 'cards', '10분 치트시트', '시험 직전 ' + APP_STUDY_SUBJECTS.length + '과목']]
         .map(([k, i, t, s]) => `<button class="tool" data-tool="${k}"><span class="ti">${ic(i)}</span><b>${t}</b><span>${s}</span></button>`).join('')}
         </div>
       </section>
@@ -576,7 +595,11 @@
 
   /* ---------------------------------- archive ---------------------------------- */
   /* ------------------------------- calendar ------------------------------- */
-  const CAL_START = '2026-10-19', CAL_END = '2026-12-02';
+  // v82: 12/03 1교시 정치(bz1203pol)까지 캘린더에 들어오도록 끝을 12/03으로 늘린다.
+  //     10/08 6교시 생명과학처럼 창 밖(이전) 기록과 교시 미상(period=0) 13건은
+  //     아래 '교시 미상·기타 일정' 카드에서 따로 모두 보여 준다.
+  const CAL_START = '2026-10-19', CAL_END = '2026-12-03';
+  const CAL_TODAY = '2026-12-05';                   // 앱 기준 오늘(데이터 마감 12/03)
   const CELL = {};                                  // "date|period" -> [{type,data}]
   ALL_LEC.forEach(l => {
     const k = l.date + '|' + l.period;
@@ -616,14 +639,73 @@
     if (p || b) return ['일부', 'part'];
     return ['요약', 'none'];
   }
+  // 같은 날·같은 교시에 회차가 겹친 칸(+N)은 첫 회차만 열지 않고 목록 시트를 띄운다.
+  function calListSheet(dateIso, period) {
+    const list = (CELL[dateIso + '|' + period] || []);
+    const d = dLabel(dateIso);
+    const ds = `${+dateIso.slice(5, 7)}/${dateIso.slice(8, 10)}`;   // '10월/21' 대신 '10/21'
+    const rows = list.map((x, i) => {
+      if (x.type === 'lec') {
+        const l = x.d, [bt] = calBadge(l);
+        return `<button class="post cal-pick" data-lect="${l.id}" data-cal-pick="1"><span class="pi">${String(i + 1).padStart(2, '0')}</span><span class="pt">${esc(l.subject)} · ${esc(l.title)}</span><span class="pd">${esc(pl(l.period))} · ${bt} · ${l.body ? Math.round(l.body.length / 100) / 10 + 'k자' : '요약'}</span></button>`;
+      }
+      const a = x.d;
+      return `<button class="post cal-pick" data-art="${a.key}" data-cal-pick="1"><span class="pi">${String(i + 1).padStart(2, '0')}</span><span class="pt">${esc(a.s)} · ${esc(a.t)}</span><span class="pd">기록</span></button>`;
+    }).join('');
+    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true" aria-label="${esc(ds + ' ' + pl(period) + ' 겹친 기록')}">
+      <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">${esc(ds + ' (' + d.wd + ') · ' + pl(period))}</div><h2>겹친 기록 ${list.length}건</h2></div>
+      <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
+      <div class="sheet-body"><p class="small muted" style="margin:0 0 10px">같은 날·같은 교시에 회차가 겹쳐 첫 회차만 열리지 않도록 목록으로 보여 줍니다. 열고 싶은 회차를 고르세요.</p>
+      <div class="stack">${rows}</div></div></div></div>`;
+  }
+  // 창(10/19~12/03) 밖 기록과 교시 미상(period=0) 기록 — 105회차가 캘린더에서도 빠짐없이 열리게.
+  function calLoose() {
+    const out = [];
+    ALL_LEC.forEach(l => {
+      const p = String(l.period);
+      if (p === '0' || l.date < CAL_START || l.date > CAL_END) out.push({ type: 'lec', d: l });
+    });
+    ARTICLES.forEach(a => {
+      if (a.kind !== 'record') return;
+      if (String(a.p || 0) === '0' || a.d < CAL_START || a.d > CAL_END) out.push({ type: 'art', d: a });
+    });
+    return out.sort((x, y) => (x.d.date || x.d.d) < (y.d.date || y.d.d) ? 1 : -1);
+  }
+  function calLooseHTML() {
+    const L = calLoose();
+    if (!L.length) return '';
+    return `<div class="cal-loose" id="calLoose">
+      <div class="cal-cap"><b>교시 미상 · 기타 일정</b><span>${L.length}건</span><em>창 밖 기록 포함</em></div>
+      <div class="stack cal-loose-list">${L.map(x => {
+      if (x.type === 'lec') {
+        const l = x.d, [bt, bk] = calBadge(l);
+        const why = String(l.period) === '0' ? '교시 미상' : l.date < CAL_START ? '창 이전' : '창 이후';
+        return `<button class="post cal-loose-i" data-lect="${l.id}"><span class="pi">${esc(String(l.date).slice(5).replace('-', '/'))}</span><span class="pt">${esc(l.subject)} · ${esc(l.title)}</span><span class="pd"><span class="anno">${esc(why)}</span>${why === '교시 미상' ? '' : ' · ' + esc(pl(l.period))} · <span class="cc-b ${bk}">${bt}</span> · ${l.body ? Math.round(l.body.length / 100) / 10 + 'k자' : '요약'}</span></button>`;
+        }
+        const a = x.d;
+        return `<button class="post cal-loose-i" data-art="${a.key}"><span class="pi">${esc(String(a.d).slice(5).replace('-', '/'))}</span><span class="pt">${esc(a.s)} · ${esc(a.t)}</span><span class="pd"><span class="anno">${String(a.p || 0) === '0' ? '교시 미상' : '창 밖'}</span> · 기록</span></button>`;
+      }).join('')}</div></div>`;
+  }
   function calCell(dateIso, period) {
     const list = (CELL[dateIso + '|' + period] || []);
     if (!list.length) return `<div class="cal-cell empty" aria-hidden="true"></div>`;
+    // 겹침: 회차가 2건 이상이면 선택 시트로. 회차 1 + 기록 N 은 회차를 바로 열고 +N만 표시.
+    const nLec = list.filter(x => x.type === 'lec').length;
+    if (nLec > 1 || (!nLec && list.length > 1)) {
+      const lec = list.find(x => x.type === 'lec');
+      const subj = lec ? lec.d.subject : list[0].d.s;
+      const title = lec ? lec.d.title : list[0].d.t;
+      const [bt, bk] = lec ? calBadge(lec.d) : ['기록', 'none'];
+      return `<button class="cal-cell has multi" data-cal-list="${dateIso}|${period}" style="--c:${C[subj] || '#6366f1'}" title="${esc(subj + ' · ' + title + ' 외 ' + (list.length - 1) + '건')}">
+        <span class="cc-sub">${esc(SHORT[subj] || '')}<i>·</i>${esc(subj)}</span>
+        <span class="cc-t">${esc(shortT(title))}</span>
+        <span class="cc-b ${bk}">${bt}</span><span class="cc-x">+${list.length - 1}</span></button>`;
+    }
     const lec = list.find(x => x.type === 'lec');
     if (lec) {
       const l = lec.d, [bt, bk] = calBadge(l);
       const extra = list.length > 1 ? `<span class="cc-x">+${list.length - 1}</span>` : '';
-      return `<button class="cal-cell has" data-lect="${l.id}" style="--c:${C[l.subject] || '#6366f1'}" title="${esc(l.subject + ' · ' + l.title)}">
+      return `<button class="cal-cell has" data-lect="${l.id}" style="--c:${C[l.subject] || '#6366f1'}" title="${esc(l.subject + ' · ' + l.title + (list.length > 1 ? ' 외 기록 ' + (list.length - 1) + '건' : ''))}">
         <span class="cc-sub">${esc(SHORT[l.subject] || '')}<i>·</i>${esc(l.subject)}</span>
         <span class="cc-t">${esc(shortT(l.title))}</span>
         <span class="cc-b ${bk}">${bt}</span>${extra}</button>`;
@@ -651,9 +733,10 @@
     return `${chrome('#/calendar')}
     <main class="wrap">
       <section class="course-head">
-        <span class="eyebrow">캘린더 · 10/19 ~ 12/02 · 7주</span>
-        <h1 class="course-title">주별 × 날짜 × 교시 격자</h1>
-        <p class="lead muted" style="margin-top:8px">주 단위 카드 안에 가로는 요일, 세로는 1~7교시입니다. 색이 있는 칸을 누르면 그 수업이 열립니다.</p>
+        <span class="eyebrow">캘린더 · 10/19 ~ 12/03 · 7주</span>
+        <h1 class="course-title">주별 × 날짜 × <em>교시</em></h1>
+        <p class="lead muted" style="margin-top:8px">가로는 요일, 세로는 1~7교시입니다. 색이 있는 칸을 누르면 그 수업이 열리고, <b>+N</b>이 붙은 칸은 겹친 회차 목록에서 골라 엽니다.</p>
+        ${typeof edCalendarStrip === 'function' ? edCalendarStrip() : ''}
         <div class="cal-stats">
           <span><b>${nCell}</b> 기록된 칸</span><span><b>${nLec}</b> 강의</span><span><b>${nLink}</b> 원본 링크</span><span><b>${ws.length}</b> 주</span>
         </div>
@@ -674,13 +757,14 @@
           <div class="cal-cap"><b>${w.no}주차</b><span>${w.label}</span><em>강의 ${wl}칸</em></div>
           <div class="cal-scroll"><div class="cal-grid" style="--cols:${w.days.length}">
             <div class="cal-corner">교시</div>
-            ${w.days.map(d => `<div class="cal-day${d.iso === '2026-12-02' ? ' today' : ''}"><span>${d.wd}</span><b>${d.mm}/${d.dd}</b></div>`).join('')}
+            ${w.days.map(d => `<div class="cal-day${d.iso === CAL_TODAY ? ' today' : ''}"><span>${d.wd}</span><b>${d.mm}/${d.dd}</b></div>`).join('')}
             ${[1, 2, 3, 4, 5, 6, 7].map(p => `<div class="cal-p">${p}</div>${w.days.map(d => calCell(d.iso, p)).join('')}`).join('')}
           </div></div>
           ${wev.length ? `<div class="cal-ev">${wev.map(e => `<span>${esc(e.label)}</span>`).join('')}</div>` : ''}
         </div>`;
     }).join('')}
-        <p class="small muted" style="margin-top:16px;line-height:1.7">※ 이 캘린더는 앱에 기록된 수업만 표시합니다. 학교 공식 시험 시간표·범위는 <a href="#/scope">날짜별 시험범위</a>에서 확인하세요. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
+        ${calLooseHTML()}
+        <p class="small muted" style="margin-top:16px;line-height:1.7">※ 이 캘린더는 앱에 기록된 수업만 표시합니다. 교시가 확인되지 않은 기록과 10/19 이전·12/03 이후 기록은 위 <b>교시 미상 · 기타 일정</b>에서 모두 열 수 있습니다(강의 ${ALL_LEC.length}회차 전부). 학교 공식 시험 시간표·범위는 <a href="#/scope">날짜별 시험범위</a>에서 확인하세요. 원본 링크 ${linked}/${ALL_LEC.length}강의.</p>
       </section>
     </main>${footer()}`;
   }
@@ -1452,6 +1536,7 @@
     else if (k === 'forecast') body = toolForecast(opt && opt.subj);
     else if (k === 'checklist') body = toolChecklist();
     else if (k === 'prefs') body = toolPrefs();
+    else if (typeof V67_TOOLS !== 'undefined' && V67_TOOLS[k]) body = V67_TOOLS[k](opt);
     return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd"><div class="grab"></div><div class="sheet-title"><div class="kicker">도구</div><h2>${esc(title)}</h2></div>
       <button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
@@ -1822,6 +1907,8 @@
     document.body.appendChild(node);
     document.body.classList.add('lock');
     state.sheet = node;
+    try { v67AfterSheet(); } catch (e) { }
+    { const fb = node.querySelector('[data-close]'); if (fb && fb.focus) { try { fb.focus({ preventScroll: true }); } catch (e) { } } }
     timerPaint();
   }
   function closeSheet() {
@@ -2150,8 +2237,11 @@
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
+    else if ((m = v67View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    try { v67After(h); } catch (e) { }
+    try { editorialAfter(h); } catch (e) { }
   }
 
   function mobTabSync() {
@@ -2226,7 +2316,7 @@
       const k = sk.getAttribute('data-set-skin');
       if (SKINS[k]) {
         state.skin = k;
-        store.set('skin3', k);
+        store.set('skin4', k); store.set('skin3', k);
         // 테마별 기본 밝기로 맞춘다(힉스필드·미드나잇은 다크, 나머지는 라이트).
         state.theme = (SKINS[k] && SKINS[k].def) || 'light';
         store.set('theme', state.theme);
@@ -2598,6 +2688,8 @@
   });
 
   document.addEventListener('click', (e) => {
+    const cl = e.target.closest('[data-cal-list]');
+    if (cl) { e.preventDefault(); e.stopPropagation(); const [dd, pp] = cl.getAttribute('data-cal-list').split('|'); openSheet(calListSheet(dd, +pp)); return; }
     const b = e.target.closest('[data-search-go]'); if (!b) return;
     const go = b.getAttribute('data-search-go'), v = b.getAttribute('data-search-v');
     if (go === 'art') { const a = ARTICLES.find(x => x.key === v); if (a) openSheet(articleSheet(a)); }
@@ -2632,6 +2724,8 @@
   /* V60_INSERT */
   /* FOLIO_INSERT */
   /* JELLY_INSERT */
+  /* V67_INSERT */
+  /* EDITORIAL_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }

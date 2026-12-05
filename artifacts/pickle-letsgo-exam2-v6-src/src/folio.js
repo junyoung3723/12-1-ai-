@@ -16,7 +16,7 @@
   };
   const _all = Object.assign({}, SKINS, { folio: FOLIO_DARK, 'folio-ivory': FOLIO_IVORY });
   Object.keys(SKINS).forEach(k => { delete SKINS[k]; });
-  ['hix', 'studio', 'sepia', 'crisp', 'midnight', 'folio', 'folio-ivory']
+  ['editorial', 'hix', 'studio', 'sepia', 'crisp', 'midnight', 'folio', 'folio-ivory']
     .forEach(k => { if (_all[k]) SKINS[k] = _all[k]; });
 
   /* ---------- 2. 장식 ---------- */

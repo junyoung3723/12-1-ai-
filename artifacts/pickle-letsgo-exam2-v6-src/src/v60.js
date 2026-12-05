@@ -226,7 +226,7 @@
       <span class="m-hide">${esc(planTitle())} <b>${pc.done}/${pc.all}</b></span>
       <span class="sp"></span>
       <span class="m-hide">회독 <b>${roundTotal()}</b>회 · 형광펜 <b>${hlCount()}</b></span>
-      <a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
+      ${typeof d3BarExtra === 'function' ? d3BarExtra() : ''}<a href="#/d3">${esc(I.label)} 집중 모드 ${ic('arrowR')}</a>
     </div></div>`;
   }
 
@@ -269,7 +269,7 @@
         </div>
       </section>
 
-      <section class="sec">
+      ${typeof edD3Strip === 'function' ? edD3Strip() : ''}<section class="sec">
         <div class="sec-hd"><div><h2>${esc(planTitle())}</h2>
           <p>${I.phase === 'before' ? '토요일은 1일차 과목(독서·물리), 일요일은 2·3일차 과목(정치·영어·생명·미적분)을 몰아 봅니다. 체크는 이 브라우저에 저장되고, 시간은 권장치입니다.' : '시험 당일에는 그날 과목의 10분 요약만 봅니다.'}</p></div>
           <span class="chip">${pc.done}/${pc.all} 완료</span></div>
