@@ -78,6 +78,9 @@ def load():
     assert all(len(v) == 8 and [c['card_no'] for c in v] == list(range(1, 9)) for v in info8['cards'].values()), '8단 인포그래픽: 회차당 8장·번호 확인'
     assert all([c['type'] for c in v] == ['concept', 'process', 'matrix', 'trap_check', 'compare', 'keywords', 'solve_flow', 'checklist'] for v in info8['cards'].values()), '8단 인포그래픽: 카드 유형 순서 확인'
     assert all(c.get('svg', '').startswith('<svg') for v in info8['cards'].values() for c in v), '8단 인포그래픽: SVG 확인'
+    bio_path = os.path.join(ROOT, 'data', 'biology_infographics.json')
+    biology_info = json.load(open(bio_path, encoding='utf-8')) if os.path.exists(bio_path) else {'meta': {}, 'panels': []}
+    assert len(biology_info.get('panels', [])) >= 5, '생명과학 인포그래픽: 패널 5개 이상 확인'
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
@@ -120,7 +123,7 @@ def load():
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
     covers = load_covers([t['id'] for t in raw['transcripts']])
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, biology_info
 
 
 def load_covers(ids, expect_ids=None):
@@ -188,7 +191,7 @@ def _biox():
     return d
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, biology_info):
     rawjs, raw_parts = raw_block(raw)
     css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -239,6 +242,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     wp_css = os.path.join(ROOT, 'src', 'wallpapers.css')
     if os.path.exists(wp_css):
         css = css + '\n' + open(wp_css, encoding='utf-8').read()
+    # Biology visual review layer — final shared-surface layer, so all skins receive the same accessible treatment.
+    bio_css = os.path.join(ROOT, 'src', 'biology-infographics.css')
+    if os.path.exists(bio_css):
+        css = css + '\n' + open(bio_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -260,6 +267,12 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         if os.path.exists(scal_js):
             jelly += '\n' + open(scal_js, encoding='utf-8').read()
         js = js.replace('  /* JELLY_INSERT */', jelly)
+    bio_js = os.path.join(ROOT, 'src', 'biology-infographics.js')
+    bio_marker = '  /* V67_INSERT */'
+    if os.path.exists(bio_js):
+        if bio_marker not in js:
+            raise AssertionError('Biology infographic JS injection marker not found')
+        js = js.replace(bio_marker, open(bio_js, encoding='utf-8').read() + '\n' + bio_marker, 1)
     # v67 레이어 — 시험 당일 타이머·자동 배정·간격 반복·진도·백업·집중 모드·학습 도구 50.
     v67 = os.path.join(ROOT, 'src', 'v67.js')
     if os.path.exists(v67) and '  /* V67_INSERT */' in js:
@@ -292,6 +305,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const INFO4=' + js_json(info4) + ';\n'
         'const INFO8=' + js_json(info8) + ';\n'
         'const STUDYCAL=' + js_json(studycal) + ';\n'
+        'const BIOLOGY_INFO=' + js_json(biology_info) + ';\n'
         'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
     )
@@ -299,10 +313,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8 = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, biology_info = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, biology_info)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
@@ -311,6 +325,7 @@ def main():
           '치트시트', len(v7.get('cheat', {}).get('items', {})), '과목')
     print('4단 인포그래픽', len(info4['cards']), '회차', sum(len(v) for v in info4['cards'].values()), '장 (1회차 4장)')
     print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, SVG 840)')
+    print('생명과학 인포그래픽', len(biology_info['panels']), '패널')
     print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
