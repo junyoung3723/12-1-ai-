@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="v99 · 2026-12-06">
+<meta name="app-version" content="v100 · 2026-12-06 · 전체 UX 다듬기">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0C10">
 <title>태인고등학교 2학년 2학기 · 2차고사 공부앱</title>
@@ -5284,6 +5284,9 @@ button:active,.btn:active,.tool:active,.chip:active,.subj-card:active,.v99-bn:ac
 .v99-gridbtn[aria-pressed="true"]{border-color:var(--acc);color:var(--ink);background:var(--surface2)}
 .v99-bn-strip{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
   scroll-behavior:smooth;padding:3px 3px 14px;margin:0 -3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+/* v100 — display:flex가 hidden 속성을 덮어 «전체 10개» 그리드를 열어도 스트립이 남던 버그 수정 */
+[hidden]{display:none!important}
+.v99-bn-strip[hidden],.v99-bn-grid[hidden]{display:none!important}
 .v99-bn-strip::-webkit-scrollbar{height:6px}
 .v99-bn-strip::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
 .v99-bn{flex:0 0 340px;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden;
@@ -5523,6 +5526,239 @@ html[data-grad="off"] .v99-grade{color:var(--ink);background-image:none}
   html.v99-printing .v99-feat#v99-f-print{border:0;box-shadow:none;padding:0;margin:0;background:#fff}
   html.v99-printing .v99-print-actions{display:none!important}
   html.v99-printing .v99-print-sheet{border:0;border-radius:0;padding:0}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V100 — 2026-12-06 (pickle-hanbyeol)
+   전체 UX 다듬기 · 마지막 부분(푸터) · 레이아웃/간격/가독성 · 상호작용/접근성
+   · 규칙은 .v100- 접두사와 html[data-v100*] 속성에만 건다(기존 레이어 불변).
+   · [hidden] 은 어떤 display 규칙보다 세게 — v99 배너 스트립/그리드 중복 표시 버그 수정.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. hidden 속성이 display:flex 등에 덮이지 않게 (v99 배너 20장 중복 수정) ── */
+[hidden] { display: none !important; }
+.v99-bn-strip[hidden], .v99-bn-grid[hidden] { display: none !important; }
+
+:root { --v100-safe: env(safe-area-inset-bottom, 0px); }
+
+/* ── 1. 푸터: 원장형 빠른 이동 카드 + 맨 위로 ─────────────────────────── */
+.footer {
+  position: relative;
+  padding: 0 0 calc(46px + var(--v100-safe));
+  margin-top: auto;
+  border-top: 1px solid var(--line2);
+  background: linear-gradient(180deg, transparent 0, var(--paper) 10%, var(--paper) 100%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.footer .wrap { position: relative; z-index: 1; padding-top: 22px; }
+
+.v100-fx {
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+.v100-fx-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: var(--surface2);
+}
+.v100-fx-k {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.v100-fx-k::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: .55; }
+
+.v100-top {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font-size: var(--t4); font-weight: var(--w2); letter-spacing: -.01em;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.v100-top i { font-style: normal; font-family: var(--mono); font-size: 13px; line-height: 1; }
+.v100-top:hover, .v100-top:focus-visible { border-color: var(--acc); color: var(--acc); }
+.v100-top:active { transform: scale(.97); }
+
+.v100-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.v100-chip {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 10px 12px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: var(--t4); font-weight: var(--w2); color: var(--ink2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color .12s, color .12s;
+}
+.v100-chip b {
+  font-family: var(--mono); font-size: 10px; font-weight: var(--w2);
+  color: var(--ink4); letter-spacing: .04em; flex: none;
+}
+.v100-chip:hover { background: var(--surface2); color: var(--ink); }
+.v100-chip.on { color: var(--acc); box-shadow: inset 0 2px 0 var(--acc); }
+.v100-chip.on b { color: var(--acc); }
+.v100-chips .v100-chip:nth-child(6n) { border-right: 0; }
+.v100-chips .v100-chip:nth-child(n + 7) { border-bottom: 0; }
+
+@media (max-width: 760px) {
+  .v100-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v100-chips .v100-chip:nth-child(6n) { border-right: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(3n) { border-right: 0; }
+  .v100-chips .v100-chip:nth-child(n + 7) { border-bottom: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(n + 4) { border-bottom: 0; }
+}
+@media (max-width: 340px) {
+  .v100-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v100-chip { min-height: 46px; padding: 9px 10px; }
+  .v100-chips .v100-chip:nth-child(3n) { border-right: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(2n) { border-right: 0; }
+  .v100-chips .v100-chip:nth-child(n + 4) { border-bottom: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(n + 5) { border-bottom: 0; }
+}
+
+/* 푸터 본문 — 배경화면 위에서도 읽히게 */
+.footer .row { gap: 18px 28px; margin-top: 20px; color: var(--ink2); line-height: 1.7; }
+.footer .row b { color: var(--ink); }
+.footer .row > div { min-width: 0; }
+.footer .row br { line-height: 0; }
+
+/* 모바일: 하단 탭바·플로팅 배지가 푸터 글자/카드를 덮지 않을 만큼 안전 여백 */
+@media (max-width: 860px) {
+  .footer { padding-bottom: calc(112px + var(--v100-safe)); }
+  .footer .wrap { padding-top: 18px; }
+  .footer .row { flex-direction: column; gap: 14px; margin-top: 18px; }
+  .footer .row > div { line-height: 1.66; }
+  .footer .row > div:last-child { padding-bottom: 8px; }
+}
+
+/* ── 2. 우하단 🎬 플로팅 배지: 위치·접기 토글 ─────────────────────────── */
+#v97-badge {
+  right: 18px; bottom: 18px;
+  padding: 5px 6px 5px 11px;
+  border-radius: 999px;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  #v97-badge { right: 12px; bottom: calc(72px + var(--v100-safe)); }
+}
+.v100-bmin {
+  display: grid; place-items: center;
+  width: 26px; height: 26px; flex: none;
+  border: 1px solid var(--line2); border-radius: 50%;
+  background: var(--surface2); color: var(--ink3);
+  font-family: var(--mono); font-size: 12px; line-height: 1;
+  transition: color .12s, border-color .12s, background-color .12s;
+}
+/* 모바일: 배지 자체를 짧게 — 숫자 옆 '/120'과 글자 링크는 ▶ 아이콘으로 */
+@media (max-width: 860px) {
+  #v97-badge { padding: 4px 5px 4px 9px; gap: 5px; }
+  #v97-badge .v97-bnum i { display: none; }
+  #v97-badge .v97-blink {
+    width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    justify-content: center; font-size: 0; line-height: 1;
+  }
+  #v97-badge .v97-blink::before { font-size: 9px; }
+  .v100-bmin { width: 24px; height: 24px; font-size: 11px; }
+}
+.v100-bmin:hover { color: var(--ink); border-color: var(--acc); }
+/* 접힘(수동) 또는 푸터가 보일 때(자동) — 글자·영상 링크를 숨기고 작은 원형만 남긴다 */
+html[data-v100-bmin="1"] #v97-badge .v97-bnum,
+html[data-v100-bmin="1"] #v97-badge .v97-blink,
+html[data-v100-ft="1"] #v97-badge .v97-bnum i,
+html[data-v100-ft="1"] #v97-badge .v97-blink { display: none; }
+html[data-v100-bmin="1"] #v97-badge { padding: 4px; }
+html[data-v100-bmin="1"] #v97-badge .v100-bmin { width: 30px; height: 30px; font-size: 14px; }
+/* 푸터 영역에 들어오면 배지는 조용히 물러난다 — 푸터 글자·빠른 이동 버튼을 절대 가리지 않게 */
+html[data-v100-ft="1"] #v97-badge { opacity: 0; transform: translateY(8px); pointer-events: none; }
+#v97-badge { transition: opacity .2s ease, transform .2s ease, bottom .18s ease, padding .18s ease; }
+html[data-v100-ft="1"] #v97-badge:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+
+/* iOS 홈 인디케이터·안드로이드 제스처 바 위로 */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #v97-badge { bottom: max(18px, calc(10px + env(safe-area-inset-bottom))); }
+  @media (max-width: 860px) {
+    #v97-badge { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+}
+
+/* ── 3. 통일 토스트 (저장·복사·설정 변경 피드백) ─────────────────────── */
+.v67-toast {
+  bottom: calc(78px + var(--v100-safe));
+  width: min(92vw, 460px);
+  gap: 6px;
+  z-index: 320;
+}
+@media (min-width: 861px) { .v67-toast { bottom: 82px; } }
+.v67-toast-i {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--line2); border-radius: 12px;
+  background: var(--surface); color: var(--ink);
+  font-size: var(--t4); font-weight: var(--w2); letter-spacing: -.01em;
+  box-shadow: var(--shadow-m);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: v100ToastIn .18s ease both;
+}
+.v67-toast-i::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--acc); flex: none; box-shadow: 0 0 0 3px var(--ring);
+}
+html[data-skin="editorial"] .v67-toast-i,
+html[data-skin^="folio"] .v67-toast-i { border-radius: 2px; }
+@keyframes v100ToastIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+
+/* ── 4. 빈 상태: 다음 행동 버튼 ───────────────────────────────────────── */
+.v100-empty-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.v100-empty-act .btn { min-height: 40px; }
+
+/* ── 5. 레이아웃·간격·가독성 폴리시 ───────────────────────────────────── */
+/* 버튼 최소 터치 영역 */
+.nav a, .btn, .chip, .tool, .v100-chip, .v100-top, .tabbar a, .skindd > summary { min-height: 40px; }
+.btn, .chip, .tool { display: inline-flex; align-items: center; justify-content: center; }
+.btn { line-height: 1.25; }
+@media (max-width: 860px) {
+  .btn, .chip, .tool, .nav a, .v100-chip { min-height: 44px; }
+}
+/* 긴 제목·표 셀 줄바꿈이 단어 중간에서 깨지지 않게 */
+h1, h2, h3, h4, .t, .pt, .card h3, .v100-chip span { word-break: keep-all; overflow-wrap: anywhere; }
+code, .url, .v99-bn-desc { word-break: break-all; }
+/* 카드 테두리·호버 대비 */
+.card { border-color: var(--line); }
+@media (hover: hover) {
+  .card:hover { border-color: var(--line2); }
+  .post:hover, .row-hover:hover { border-color: var(--line2); }
+}
+/* 섹션 리듬 — 붙어 있는 섹션은 최소 간격을 준다 */
+#app > main > section + section { margin-top: max(14px, var(--sec-gap, 0px)); }
+/* 표·칩 가로 스크롤이 페이지 넘침을 만들지 않게 */
+.v100-scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ── 6. 접근성: 포커스 링 · 스킵 링크 ─────────────────────────────────── */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.skip:focus {
+  position: fixed; left: 12px; top: 12px; z-index: 400;
+  width: auto; height: auto; clip: auto; margin: 0; padding: 10px 14px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--acc);
+  border-radius: 10px; font-size: var(--t4); font-weight: var(--w2);
+}
+/* ESC로 닫힌 메뉴 뒤 포커스가 사라지지 않게 */
+menu:focus, details > summary:focus-visible { outline-offset: 2px; }
+
+/* ── 7. 인쇄에서는 새 UI 제외 ─────────────────────────────────────────── */
+@media print {
+  .v100-fx, .v100-bmin, #v97-badge { display: none !important; }
+}
+
+/* ── 8. 모션 최소화 ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .v67-toast-i { animation: none; }
+  .v100-top:active { transform: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -6237,8 +6473,8 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
-    return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v99 · 2026-12-06 · 배너 10 · 기능 10)<br>
+    return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v100 · 2026-12-06 · 전체 UX 다듬기)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -7899,6 +8135,12 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
           <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v100 · 2026-12-06 (전체 UX 다듬기 · 푸터·배지·토스트·접근성)</h4><div class="focus-list">
+          <div class="fi"><b>푸터 원장형 카드</b> — 모든 화면 맨 아래에 <b>빠른 이동 6</b>(홈·시험범위·기능10·모의고사·인포8단·치트)과 <b>맨 위로 ↑</b>를 한 장의 원장형 카드로 두었습니다. 지금 화면의 칩은 윗선으로 표시되고, 이동할 때는 위로 부드럽게 올라갑니다.</div>
+          <div class="fi"><b>플로팅 배지</b> — 오른쪽 아래 <code>🎬 001/120 · 12초 영상</code>은 기본이 작은 원형(재생 표시)이고, 누르면 숫자와 영상 링크가 펼쳐집니다. 푸터·탭바·버튼과 겹칠 자리에서는 스스로 비커섭니다.</div>
+          <div class="fi"><b>통일 토스트</b> — 테마·글씨 크기·글씨체·그라데이션·가림막·체크·복사·즐겨찾기를 바꾸면 화면 아래 같은 모양의 알림으로 확인해 줍니다(탭바 위 안전 위치).</div>
+          <div class="fi"><b>빈 상태·ESC·포커스</b> — 오답·검색 결과가 없을 때 다음 행동 버튼을 붙이고, <kbd>Esc</kbd>로 열린 메뉴·모달을 닫으며, 키보드 포커스에는 2px 링을 보여 줍니다. 배너 「전체 10개」를 열면 스트립이 확실히 숨습니다(중복 20장 없음).</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v99 · 2026-12-06 (배너 10 · 신규 기능 10 · 그라데이션 · 터치 UX)</h4><div class="focus-list">
           <div class="fi"><b>홈 배너 10개</b> — 첫 화면에 ${v99Dday()} 기준 실데이터 배너 10장을 카루셀로 넣었습니다. 옆으로 넘기거나 화살표·인디케이터로 보고, <b>전체 10개</b>로 한눈에 펼칠 수 있습니다. 각 배너는 해당 화면(시험범위·치트시트·3일 플랜·모의고사·인포그래픽·코멘트·기능 허브·데이터)으로 바로 갑니다.</div>
           <div class="fi"><b>신규 기능 10종</b> — <a href="#/plus10">#/plus10</a> 허브에 ① 플래시카드 ② 5·10·25분 타이머 ③ 백색소음 믹서 ④ 가림막 블러 ⑤ 목표 점수·등급 계산기 ⑥ 준비물 체크 ⑦ 손글씨 스크래치패드 ⑧ 3일 타임라인 ⑨ 오답·별표 복습 큐 ⑩ 1페이지 인쇄를 넣었습니다. 값은 모두 <code>localStorage</code>에 저장되고 외부 음원·서버 없이 동작합니다.</div>
@@ -8443,7 +8685,12 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     else if ((m = v99View(h))) app.innerHTML = m;
     else if ((m = v67View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
-    if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    // v100 — 라우트 이동은 위로 부드럽게. 긴 페이지에서도 빠르도록 직접 감속 애니메이션(v100RouteScroll)을 쓴다.
+    //   스크롤 복원·#rules 앵커·모션 최소화 환경은 위치가 흔들리지 않게 즉시 이동한다.
+    if (!keepY) {
+      if (!/#rules$/.test(h) && typeof v100RouteScroll === 'function') v100RouteScroll();
+      else window.scrollTo({ top: 0, behavior: 'auto' });
+    }
     try { v67After(h); } catch (e) { }
     try { editorialAfter(h); } catch (e) { }
     try { v95After(h); } catch (e) { }
@@ -14561,6 +14808,367 @@ function v99After(h) {
   }
 }
 v99ApplyChrome();
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V100 — 2026-12-06 (pickle-hanbyeol)
+   ① 푸터 원장형 카드(빠른 이동 6 + 맨 위로)  ② 플로팅 배지 접기·자동 축소
+   ③ 통일 토스트(저장·복사·설정)  ④ ESC 닫기·포커스  ⑤ 빈 상태 다음 행동
+   ⑥ 활성 탭/메뉴 하이라이트 정리  ⑦ hidden 배너 버그 방어
+   · 기존 함수는 읽기만 하고, v99After 뒤에 v100After를 덧붙인다.
+   · 새 DOM은 .v100- 접두사, 저장 키는 v6.* (store 헬퍼)만 쓴다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const V100 = { io: null, lastHash: '', ready: false };
+
+/* ───────────────────────── 푸터 카드 ───────────────────────── */
+const V100_CHIPS = [
+  ['#/', '홈', '01'],
+  ['#/scope', '시험범위', '02'],
+  ['#/plus10', '기능10', '03'],
+  ['#/mock', '모의고사', '04'],
+  ['#/info8', '인포8단', '05'],
+  ['#/cheat', '치트', '06'],
+];
+/* 화면마다 하나의 대표 메뉴로 모은다 — 활성 하이라이트가 두 곳에 걸리지 않게. */
+const V100_ALIAS = {
+  '#/practice': '#/mock',
+  '#/plus10': '#/hub',
+  '#/scope': '#/d3',
+  '#/school': '#/today',
+  '#/info4': '#/info8',
+};
+function v100Hash() {
+  const h = (location.hash || '#/').split('?')[0];
+  if (h.indexOf('#/lecture/') === 0) return (state && state.base) || '#/';
+  return h || '#/';
+}
+function v100Canon(h) {
+  const x = h || '#/';
+  if (V100_ALIAS[x]) return V100_ALIAS[x];
+  if (x.indexOf('#/d3') === 0) return '#/d3';
+  if (x.indexOf('#/day/') === 0) return '#/archive';
+  return x;
+}
+function v100Footer() {
+  const cur = v100Canon(v100Hash());
+  const chips = V100_CHIPS.map(([href, label, i]) => {
+    const on = v100Canon(href) === cur;
+    return `<a class="v100-chip${on ? ' on' : ''}" href="${href}" data-v100-chip="${href}"${on ? ' aria-current="page"' : ''}>`
+      + `<b aria-hidden="true">${i}</b><span>${label}</span></a>`;
+  }).join('');
+  return `<div class="v100-fx" id="v100Fx">
+      <div class="v100-fx-hd">
+        <span class="v100-fx-k">빠른 이동 · QUICK NAV</span>
+        <button type="button" class="v100-top" data-v100="top" aria-label="페이지 맨 위로 이동">맨 위로 <i aria-hidden="true">↑</i></button>
+      </div>
+      <nav class="v100-chips" aria-label="빠른 이동">${chips}</nav>
+    </div>`;
+}
+
+/* ───────────────────────── 플로팅 배지 ───────────────────────── */
+function v100BadgeOn() {
+  const v = store.get('v100badge', null);
+  // 첫 방문: 작은 원형으로 시작 — 본문·버튼을 가리지 않는다. 누르면 숫자·12초 영상이 펼쳐진다.
+  if (v === null || typeof v === 'undefined') return true;
+  return v === true;
+}
+function v100BadgeApply() {
+  const min = v100BadgeOn();
+  document.documentElement.setAttribute('data-v100-bmin', min ? '1' : '0');
+  const b = document.querySelector('#v97-badge [data-v100="bmin"]');
+  if (b) {
+    // 접힌 상태: 어느 기기에서나 보이는 재생 삼각형(inline SVG). 펼친 상태: 접기 표시.
+    b.innerHTML = min
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z" fill="currentColor"/></svg>'
+      : '−';
+    b.setAttribute('aria-pressed', min ? 'true' : 'false');
+    b.setAttribute('aria-label', min ? '배경 프레임·12초 영상 배지 펼치기' : '배경 배지 접기');
+    b.title = min ? '배경 프레임·12초 영상 배지 펼치기' : '배지 접기';
+  }
+}
+function v100BadgeInit() {
+  const badge = document.getElementById('v97-badge');
+  if (!badge) return;
+  if (!badge.querySelector('[data-v100="bmin"]')) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'v100-bmin';
+    btn.setAttribute('data-v100', 'bmin');
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const next = !v100BadgeOn();
+      store.set('v100badge', next);
+      v100BadgeApply();
+      if (typeof toast === 'function') toast(next ? '배경 배지를 접었습니다 · 다시 누르면 펼쳐집니다' : '배경 배지를 펼쳤습니다');
+    });
+    badge.appendChild(btn);
+  }
+  v100BadgeApply();
+}
+
+/* 푸터 카드·문구와 실제로 겹치면 배지를 비켜 세운다(사라지듯 숨김) — 글자·버튼을 절대 가리지 않게 */
+function v100BadgeDock() {
+  const bd = document.getElementById('v97-badge');
+  const ft = document.querySelector('#app .footer');
+  if (!bd || !ft) return;
+  const root = document.documentElement;
+  const a = bd.getBoundingClientRect();
+  if (!a.width || !a.height || getComputedStyle(bd).display === 'none') { root.removeAttribute('data-v100-ft'); return; }
+  const hits = (el) => {
+    if (!el) return false;
+    const r = el.getBoundingClientRect();
+    // 푸터 요소에 8px만 접근해도 비켜선다 — 반쯤 걸친 상태가 남지 않게.
+    return a.left < r.right + 8 && a.right > r.left - 8 && a.top < r.bottom + 8 && a.bottom > r.top - 8;
+  };
+  const fx = document.getElementById('v100Fx');
+  const row = ft.querySelector('.row');
+  const clash = hits(fx) || hits(row);
+  if (clash) root.setAttribute('data-v100-ft', '1'); else root.removeAttribute('data-v100-ft');
+}
+function v100WatchFooter() {
+  if (!V100.io) {
+    V100.io = { raf: 0 };
+    const onScroll = () => {
+      if (V100.io.raf) return;
+      V100.io.raf = requestAnimationFrame(() => { V100.io.raf = 0; try { v100BadgeDock(); } catch (e) { } });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+  }
+  v100BadgeDock();
+}
+
+/* ───────────────────────── 활성 탭/메뉴 ───────────────────────── */
+function v100NavSync(h) {
+  const cur = v100Canon(h || v100Hash());
+  const links = document.querySelectorAll('.nav a, .tabbar a');
+  let tabOn = null;
+  links.forEach((a) => {
+    const href = a.getAttribute('href') || '';
+    let on = false;
+    if (href === '#/') on = cur === '#/';
+    else if (cur === href) on = true;
+    else if (cur.indexOf(href + '/') === 0) on = true;
+    a.classList.toggle('on', on);
+    if (on) {
+      a.setAttribute('aria-current', 'page');
+      if (a.closest('.tabbar')) tabOn = a;
+    } else a.removeAttribute('aria-current');
+  });
+  const bar = document.querySelector('.tabbar');
+  if (bar && tabOn && typeof mobTabSync === 'function') {
+    try { mobTabSync(); } catch (e) { }
+  }
+  document.querySelectorAll('.v100-chip').forEach((a) => {
+    const on = v100Canon(a.getAttribute('href')) === cur;
+    a.classList.toggle('on', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
+/* ───────────────────────── 빈 상태 다음 행동 ───────────────────────── */
+function v100EmptyActs(h) {
+  const cur = v100Canon(h || v100Hash());
+  if (cur === '#/mock' || cur === '#/review') return [['#/practice', '모의고사 풀기'], ['#/scope', '시험범위 보기']];
+  if (cur === '#/today' || cur === '#/tasks') return [['#/today', '오늘 할 일'], ['#/scope', '시험범위 보기']];
+  if (cur === '#/courses' || cur === '#/archive') return [['#/courses', '강의 목록'], ['#/', '홈으로']];
+  if (cur === '#/comments') return [['#/scope', '시험범위 보기'], ['#/', '홈으로']];
+  if (cur === '#/apps') return [['#/info8', '인포 8단 보기'], ['#/', '홈으로']];
+  return [['#/', '홈으로'], ['#/scope', '시험범위 보기']];
+}
+function v100EmptyStates(h) {
+  const main = document.querySelector('#app > main');
+  if (!main) return;
+  const acts = v100EmptyActs(h);
+  main.querySelectorAll('.empty').forEach((el) => {
+    if (el.getAttribute('data-v100') === '1') return;
+    if (el.querySelector('a, button')) return;
+    if (!el.textContent.trim()) return;
+    el.setAttribute('data-v100', '1');
+    const box = document.createElement('div');
+    box.className = 'v100-empty-act';
+    box.innerHTML = acts.map(([href, label]) => `<a class="btn btn-sm" href="${href}">${label}</a>`).join('');
+    el.appendChild(box);
+  });
+}
+
+/* ───────────────────────── 라우트 후처리 ───────────────────────── */
+function v100ApplyChrome() {
+  document.documentElement.setAttribute('data-v100', '1');
+  if (!document.documentElement.hasAttribute('data-v100-bmin')) {
+    document.documentElement.setAttribute('data-v100-bmin', v100BadgeOn() ? '1' : '0');
+  }
+}
+function v100After(h) {
+  v100ApplyChrome();
+  try { v100BadgeInit(); } catch (e) { }
+  try { v100WatchFooter(); } catch (e) { }
+  try { v100NavSync(h); } catch (e) { }
+  try { v100EmptyStates(h); } catch (e) { }
+  try { v100WatchEmpty(); } catch (e) { }
+  // v99 배너: 그리드를 열면 스트립을 실제로 숨긴다(속성 + 스타일 이중 방어).
+  try {
+    const grid = document.getElementById('v99BnGrid');
+    const strip = document.getElementById('v99BnStrip');
+    if (grid && strip && !grid.hidden && !strip.hidden) strip.hidden = true;
+  } catch (e) { }
+  V100.lastHash = h || '';
+}
+
+/* 검색·필터로 나중에 생기는 빈 상태에도 다음 행동 버튼을 붙인다 */
+function v100WatchEmpty() {
+  if (!('MutationObserver' in window)) return;
+  const main = document.querySelector('#app > main');
+  if (!main) return;
+  if (V100.mo && V100.moMain === main) return;
+  if (V100.mo) V100.mo.disconnect();
+  V100.moMain = main;
+  let t = 0;
+  V100.mo = new MutationObserver(() => {
+    if (t) return;
+    t = setTimeout(() => { t = 0; try { v100EmptyStates(v100Hash()); } catch (e) { } }, 160);
+  });
+  V100.mo.observe(main, { childList: true, subtree: true });
+}
+
+/* v99After 뒤에 덧붙인다 — v6.js의 route()는 v99After 하나만 부른다. */
+if (typeof v99After === 'function') {
+  const _v100prev = v99After;
+  v99After = function (h) {
+    _v100prev(h);
+    try { v100After(h); } catch (e) { }
+  };
+}
+v100ApplyChrome();
+
+/* ───────────────────────── 맨 위로 / 라우트 스크롤 ───────────────────────── */
+/* html{scroll-behavior:smooth}는 긴 페이지에서 너무 느리다(2만 px에서 10초+).
+   거리와 무관하게 420ms로 끝나는 감속 애니메이션을 직접 돌린다. */
+function v100ScrollTo(top, ms) {
+  const start = window.scrollY || window.pageYOffset || 0;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || Math.abs(start - top) < 3) { window.scrollTo(0, top); return; }
+  if (V100.raf) cancelAnimationFrame(V100.raf);
+  const root = document.documentElement;
+  const prev = root.style.scrollBehavior;
+  root.style.scrollBehavior = 'auto';
+  const t0 = performance.now();
+  const dur = ms || 420;
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / dur);
+    const e = 1 - Math.pow(1 - k, 3);
+    window.scrollTo(0, Math.round(start + (top - start) * e));
+    if (k < 1) V100.raf = requestAnimationFrame(step);
+    else { window.scrollTo(0, top); root.style.scrollBehavior = prev; V100.raf = 0; }
+  };
+  V100.raf = requestAnimationFrame(step);
+}
+function v100RouteScroll() { v100ScrollTo(0, 380); }
+function v100Top() {
+  v100ScrollTo(0, 420);
+  const hd = document.querySelector('.hdr .brand');
+  if (hd) { try { hd.focus({ preventScroll: true }); } catch (e) { } }
+}
+
+/* ───────────────────────── 클릭 → 통일 토스트 ───────────────────────── */
+function v100T(msg) { if (typeof toast === 'function') toast(msg); }
+function v100Txt(el, n) { return (el && (el.textContent || '').trim().replace(/\s+/g, ' ').slice(0, n || 24)) || ''; }
+
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  if (!t || !t.closest) return;
+  const hit = (s) => t.closest(s);
+
+  /* 푸터: 맨 위로 */
+  if (hit('[data-v100="top"]')) { e.preventDefault(); v100Top(); return; }
+
+  /* 설정 변경 */
+  const sk = hit('[data-set-skin]');
+  if (sk) {
+    const k = sk.getAttribute('data-set-skin');
+    const label = (typeof SKINS !== 'undefined' && SKINS[k] && SKINS[k].label) || k;
+    v100T(`테마 · ${label} 적용`);
+    return;
+  }
+  if (hit('[data-act="theme"]')) {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    v100T(`밝기 · ${dark ? '다크' : '라이트'} 모드`);
+    return;
+  }
+  const sz = hit('[data-v95-size]');
+  if (sz) {
+    const ttl = (sz.getAttribute('title') || '').split('·').pop().trim();
+    v100T(`글씨 크기 · ${ttl || '저장했습니다'}`);
+    return;
+  }
+  if (hit('[data-v95-font]')) { v100T('글씨체를 바꿨습니다 · 저장됨'); return; }
+  if (hit('[data-v95-motion-toggle]')) {
+    v100T(`움직이는 배경 · ${document.documentElement.getAttribute('data-motion') === 'off' ? '꺼짐' : '켜짐'}`);
+    return;
+  }
+  if (hit('[data-v95-hdr-toggle]')) {
+    v100T(`상단 바 · ${document.documentElement.getAttribute('data-hdr') === 'static' ? '문서와 함께' : '위에 고정'}`);
+    return;
+  }
+  const gr = hit('[data-v99-grad]');
+  if (gr) {
+    const k = gr.getAttribute('data-v99-grad');
+    const label = (typeof V99_GRADS !== 'undefined' && V99_GRADS[k]) || k;
+    v100T(`그라데이션 UI · ${label}`);
+    return;
+  }
+  if (hit('[data-v99-haptic]')) {
+    const on = store.get('haptic', true) !== false;
+    v100T(`촉각 진동 · ${on ? '켜짐' : '꺼짐'}`);
+    return;
+  }
+  if (hit('[data-v99-mask-toggle]')) {
+    const on = store.get('mask', false) === true;
+    v100T(`암기 가림막 · ${on ? '켜짐 · 문장을 탭하면 살짝 보입니다' : '꺼짐'}`);
+    return;
+  }
+
+  /* 체크·저장 */
+  if (hit('[data-v99-prep]')) { v100T('준비물 체크 · 저장했습니다'); return; }
+  if (hit('[data-v99-flash-mark]')) { v100T('외움 표시 · 저장했습니다'); return; }
+  if (hit('[data-v67-pt]') || hit('[data-v67-scope]')) { v100T('체크 · 저장했습니다'); return; }
+  if (hit('[data-v67-jkfav]')) { v100T('즐겨찾기 · 저장했습니다'); return; }
+  if (hit('[data-v67-mood]') || hit('[data-v67-sleep]')) { v100T('컨디션 기록 · 저장했습니다'); return; }
+
+  /* 복사 — 실제 복사 상자가 뜨면 안내를 바꾼다 */
+  if (hit('[data-copy], [data-copytext], [data-copyurl], #copyAllLinks')) {
+    setTimeout(() => {
+      if (document.getElementById('copyBox')) v100T('복사 상자를 열었습니다 · 길게 눌러 전체 선택');
+      else v100T('클립보드에 복사했습니다');
+    }, 220);
+    return;
+  }
+});
+
+/* ───────────────────────── ESC — 열린 메뉴·모달 닫기 ───────────────────────── */
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || e.defaultPrevented) return;
+  const opened = Array.from(document.querySelectorAll('details[open]'));
+  if (opened.length) {
+    opened.forEach((d) => { d.open = false; });
+    const s = opened[0].querySelector('summary');
+    if (s) { try { s.focus({ preventScroll: true }); } catch (er) { } }
+    return;
+  }
+  const sheet = document.querySelector('.sheet-wrap, .sheet-bd, [role="dialog"]');
+  if (sheet) {
+    // v6의 ESC 처리(closeLecture)가 이미 닫았다면 여기서는 포커스만 되돌린다.
+    const back = document.querySelector('.brand, #app > main h1');
+    if (back) { try { back.focus({ preventScroll: true }); } catch (er) { } }
+  }
+});
+
+/* 키보드로 푸터까지 내려왔을 때 배지가 가리지 않게 — 포커스가 배지 안이면 펼침 */
+document.addEventListener('focusin', (e) => {
+  const t = e.target;
+  if (t && t.closest && t.closest('#v97-badge')) document.documentElement.removeAttribute('data-v100-ft');
+});
 
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);

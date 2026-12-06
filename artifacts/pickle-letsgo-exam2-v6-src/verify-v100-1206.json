@@ -1,0 +1,577 @@
+{
+ "target": "http://127.0.0.1:42011/exam2-full-1019-1201-app.html",
+ "checks": {},
+ "viewports": {
+  "desktop": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "footer": {
+    "fx": true,
+    "chipCount": 6,
+    "hrefs": [
+     "#/",
+     "#/scope",
+     "#/plus10",
+     "#/mock",
+     "#/info8",
+     "#/cheat"
+    ],
+    "labels": [
+     "01홈",
+     "02시험범위",
+     "03기능10",
+     "04모의고사",
+     "05인포8단",
+     "06치트"
+    ],
+    "active": "#/",
+    "topBtn": true,
+    "topH": 40,
+    "footerBottomGap": -9985,
+    "docOverflow": 0,
+    "bottom": {
+     "tabbarTop": null,
+     "textBottom": 854,
+     "gap": null,
+     "fxBottom": 684
+    }
+   },
+   "badge": {
+    "badge": true,
+    "opacity": 1,
+    "display": "flex",
+    "rect": {
+     "x": 1222,
+     "y": 842,
+     "w": 40,
+     "h": 40
+    },
+    "ft": null,
+    "bmin": "1",
+    "overlapFx": 0,
+    "overlapRow": 0,
+    "overlapTab": 0,
+    "tabbarTop": 0,
+    "afterToggle": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 217
+    },
+    "afterReload": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 217
+    }
+   },
+   "bannerFix": {
+    "stripHidden": true,
+    "stripDisplay": "none",
+    "gridHidden": false,
+    "gridDisplay": "grid",
+    "gridCards": 10,
+    "visibleCards": 10,
+    "stripCards": 10,
+    "afterToggleBack": {
+     "stripDisplay": "flex",
+     "visibleCards": 10
+    }
+   },
+   "toast": {
+    "sizeToast": "글씨 크기 · 110%",
+    "pos": {
+     "bottom": 82,
+     "tabbarTop": 0,
+     "text": "글씨 크기 · 110%"
+    },
+    "fsizeBefore": "m",
+    "fsizeAfter": "m",
+    "copyToast": "글씨 크기 · 110% | 글씨 크기 · 100% | 클립보드에 복사했습니다",
+    "themeToast": "테마 · 힉스필드 원장 적용",
+    "skinBack": "hix"
+   },
+   "esc": {
+    "menu": {
+     "opened": true,
+     "after": false,
+     "focus": "SUMMARY."
+    },
+    "sheet": {
+     "opened": true,
+     "after": false,
+     "focus": "BODY"
+    }
+   },
+   "empty": {
+    "review": {
+     "acts": 2,
+     "texts": [
+      "모의고사 풀기",
+      "시험범위 보기"
+     ]
+    },
+    "search": {
+     "text": "이 조건에 맞는 코멘트가 없습니다. 검색어나 필터를 지워 보세요.시험범위",
+     "acts": 2
+    }
+   },
+   "active": {
+    "practice": {
+     "tabOn": [
+      "#/mock"
+     ],
+     "tabCount": 1,
+     "navOn": [
+      "#/mock"
+     ],
+     "aria": 1
+    },
+    "scope": {
+     "navOn": [
+      "#/d3"
+     ],
+     "navCount": 1
+    }
+   },
+   "touch": {
+    "n": 20,
+    "minH": 40,
+    "under40": 0
+   },
+   "smoothTop": {
+    "from": 9131,
+    "mid": 3952,
+    "end": 0
+   },
+   "regression": {
+    "banners": 10,
+    "bannerDom": 20,
+    "dots": 10,
+    "fsize": 5,
+    "fonts": 15,
+    "scopeBoard": true,
+    "frameIdx": "001",
+    "badge": "flex",
+    "grad": "on",
+    "fontFamily": "NanumSquareRound, NanumSquareRoundOTF, \"Arial Rounded MT Bol",
+    "info8": {
+     "tiles": 105,
+     "count": "105회차 · 840장 표시 중",
+     "badges": "총 840장105회차 × 8장유형 8종3D 그림 1,680장",
+     "hiddenGridCards": 0
+    },
+    "info8Lecture": {
+     "caps": 8,
+     "figs": 16
+    },
+    "plus10": 10
+   },
+   "shots": true
+  },
+  "mobile": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "footer": {
+    "fx": true,
+    "chipCount": 6,
+    "hrefs": [
+     "#/",
+     "#/scope",
+     "#/plus10",
+     "#/mock",
+     "#/info8",
+     "#/cheat"
+    ],
+    "labels": [
+     "01홈",
+     "02시험범위",
+     "03기능10",
+     "04모의고사",
+     "05인포8단",
+     "06치트"
+    ],
+    "active": "#/",
+    "topBtn": true,
+    "topH": 40,
+    "footerBottomGap": -20067,
+    "docOverflow": 0,
+    "bottom": {
+     "tabbarTop": 789,
+     "textBottom": 652,
+     "gap": 137,
+     "fxBottom": 396
+    }
+   },
+   "badge": {
+    "badge": true,
+    "opacity": 1,
+    "display": "flex",
+    "rect": {
+     "x": 338,
+     "y": 732,
+     "w": 40,
+     "h": 40
+    },
+    "ft": null,
+    "bmin": "1",
+    "overlapFx": 0,
+    "overlapRow": 0,
+    "overlapTab": 0,
+    "tabbarTop": 789,
+    "afterToggle": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 117
+    },
+    "afterReload": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 117
+    }
+   },
+   "bannerFix": {
+    "stripHidden": true,
+    "stripDisplay": "none",
+    "gridHidden": false,
+    "gridDisplay": "grid",
+    "gridCards": 10,
+    "visibleCards": 10,
+    "stripCards": 10,
+    "afterToggleBack": {
+     "stripDisplay": "flex",
+     "visibleCards": 10
+    }
+   },
+   "toast": {
+    "sizeToast": "글씨 크기 · 110%",
+    "pos": {
+     "bottom": 78,
+     "tabbarTop": 789,
+     "text": "글씨 크기 · 110%"
+    },
+    "fsizeBefore": "m",
+    "fsizeAfter": "m",
+    "copyToast": "글씨 크기 · 110% | 글씨 크기 · 100% | 클립보드에 복사했습니다",
+    "themeToast": "테마 · 힉스필드 원장 적용",
+    "skinBack": "hix"
+   },
+   "esc": {
+    "menu": {
+     "opened": true,
+     "after": false,
+     "focus": "SUMMARY."
+    },
+    "sheet": {
+     "opened": true,
+     "after": false,
+     "focus": "BODY"
+    }
+   },
+   "empty": {
+    "review": {
+     "acts": 2,
+     "texts": [
+      "모의고사 풀기",
+      "시험범위 보기"
+     ]
+    },
+    "search": {
+     "text": "이 조건에 맞는 코멘트가 없습니다. 검색어나 필터를 지워 보세요.시험범위",
+     "acts": 2
+    }
+   },
+   "active": {
+    "practice": {
+     "tabOn": [
+      "#/mock"
+     ],
+     "tabCount": 1,
+     "navOn": [
+      "#/mock"
+     ],
+     "aria": 1
+    },
+    "scope": {
+     "navOn": [
+      "#/d3"
+     ],
+     "navCount": 1
+    }
+   },
+   "touch": {
+    "n": 20,
+    "minH": 40,
+    "under40": 0
+   },
+   "smoothTop": {
+    "from": 20204,
+    "mid": 8597,
+    "end": 0
+   },
+   "regression": {
+    "banners": 10,
+    "bannerDom": 20,
+    "dots": 10,
+    "fsize": 5,
+    "fonts": 15,
+    "scopeBoard": true,
+    "frameIdx": "001",
+    "badge": "flex",
+    "grad": "on",
+    "fontFamily": "NanumSquareRound, NanumSquareRoundOTF, \"Arial Rounded MT Bol",
+    "info8": {
+     "tiles": 105,
+     "count": "105회차 · 840장 표시 중",
+     "badges": "총 840장105회차 × 8장유형 8종3D 그림 1,680장",
+     "hiddenGridCards": 0
+    },
+    "info8Lecture": {
+     "caps": 8,
+     "figs": 16
+    },
+    "plus10": 10
+   },
+   "shots": true
+  },
+  "narrow": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "footer": {
+    "fx": true,
+    "chipCount": 6,
+    "hrefs": [
+     "#/",
+     "#/scope",
+     "#/plus10",
+     "#/mock",
+     "#/info8",
+     "#/cheat"
+    ],
+    "labels": [
+     "01홈",
+     "02시험범위",
+     "03기능10",
+     "04모의고사",
+     "05인포8단",
+     "06치트"
+    ],
+    "active": "#/",
+    "topBtn": true,
+    "topH": 40,
+    "footerBottomGap": -20798,
+    "docOverflow": 0,
+    "bottom": {
+     "tabbarTop": 645,
+     "textBottom": 508,
+     "gap": 137,
+     "fxBottom": 188
+    }
+   },
+   "badge": {
+    "badge": true,
+    "opacity": 1,
+    "display": "flex",
+    "rect": {
+     "x": 268,
+     "y": 588,
+     "w": 40,
+     "h": 40
+    },
+    "ft": null,
+    "bmin": "1",
+    "overlapFx": 0,
+    "overlapRow": 0,
+    "overlapTab": 0,
+    "tabbarTop": 645,
+    "afterToggle": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 117
+    },
+    "afterReload": {
+     "bmin": "0",
+     "stored": "false",
+     "w": 117
+    }
+   },
+   "bannerFix": {
+    "stripHidden": true,
+    "stripDisplay": "none",
+    "gridHidden": false,
+    "gridDisplay": "grid",
+    "gridCards": 10,
+    "visibleCards": 10,
+    "stripCards": 10,
+    "afterToggleBack": {
+     "stripDisplay": "flex",
+     "visibleCards": 10
+    }
+   },
+   "toast": {
+    "sizeToast": "글씨 크기 · 110%",
+    "pos": {
+     "bottom": 78,
+     "tabbarTop": 645,
+     "text": "글씨 크기 · 110%"
+    },
+    "fsizeBefore": "m",
+    "fsizeAfter": "m",
+    "copyToast": "글씨 크기 · 110% | 글씨 크기 · 100% | 클립보드에 복사했습니다",
+    "themeToast": "테마 · 힉스필드 원장 적용",
+    "skinBack": "hix"
+   },
+   "esc": {
+    "menu": {
+     "opened": true,
+     "after": false,
+     "focus": "SUMMARY."
+    },
+    "sheet": {
+     "opened": true,
+     "after": false,
+     "focus": "BODY"
+    }
+   },
+   "empty": {
+    "review": {
+     "acts": 2,
+     "texts": [
+      "모의고사 풀기",
+      "시험범위 보기"
+     ]
+    },
+    "search": {
+     "text": "이 조건에 맞는 코멘트가 없습니다. 검색어나 필터를 지워 보세요.시험범위",
+     "acts": 2
+    }
+   },
+   "active": {
+    "practice": {
+     "tabOn": [
+      "#/mock"
+     ],
+     "tabCount": 1,
+     "navOn": [
+      "#/mock"
+     ],
+     "aria": 1
+    },
+    "scope": {
+     "navOn": [
+      "#/d3"
+     ],
+     "navCount": 1
+    }
+   },
+   "touch": {
+    "n": 20,
+    "minH": 40,
+    "under40": 0
+   },
+   "smoothTop": {
+    "from": 20935,
+    "mid": 7845,
+    "end": 0
+   },
+   "regression": {
+    "banners": 10,
+    "bannerDom": 20,
+    "dots": 10,
+    "fsize": 5,
+    "fonts": 15,
+    "scopeBoard": true,
+    "frameIdx": "001",
+    "badge": "flex",
+    "grad": "on",
+    "fontFamily": "NanumSquareRound, NanumSquareRoundOTF, \"Arial Rounded MT Bol",
+    "info8": {
+     "tiles": 105,
+     "count": "105회차 · 840장 표시 중",
+     "badges": "총 840장105회차 × 8장유형 8종3D 그림 1,680장",
+     "hiddenGridCards": 0
+    },
+    "info8Lecture": {
+     "caps": 8,
+     "figs": 16
+    },
+    "plus10": 10
+   },
+   "shots": true
+  }
+ },
+ "shots": {}
+}

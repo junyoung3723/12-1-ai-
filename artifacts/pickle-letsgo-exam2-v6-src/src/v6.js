@@ -406,8 +406,8 @@
   }
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
-    return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v99 · 2026-12-06 · 배너 10 · 기능 10)<br>
+    return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v100 · 2026-12-06 · 전체 UX 다듬기)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -2068,6 +2068,12 @@
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
           <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v100 · 2026-12-06 (전체 UX 다듬기 · 푸터·배지·토스트·접근성)</h4><div class="focus-list">
+          <div class="fi"><b>푸터 원장형 카드</b> — 모든 화면 맨 아래에 <b>빠른 이동 6</b>(홈·시험범위·기능10·모의고사·인포8단·치트)과 <b>맨 위로 ↑</b>를 한 장의 원장형 카드로 두었습니다. 지금 화면의 칩은 윗선으로 표시되고, 이동할 때는 위로 부드럽게 올라갑니다.</div>
+          <div class="fi"><b>플로팅 배지</b> — 오른쪽 아래 <code>🎬 001/120 · 12초 영상</code>은 기본이 작은 원형(재생 표시)이고, 누르면 숫자와 영상 링크가 펼쳐집니다. 푸터·탭바·버튼과 겹칠 자리에서는 스스로 비커섭니다.</div>
+          <div class="fi"><b>통일 토스트</b> — 테마·글씨 크기·글씨체·그라데이션·가림막·체크·복사·즐겨찾기를 바꾸면 화면 아래 같은 모양의 알림으로 확인해 줍니다(탭바 위 안전 위치).</div>
+          <div class="fi"><b>빈 상태·ESC·포커스</b> — 오답·검색 결과가 없을 때 다음 행동 버튼을 붙이고, <kbd>Esc</kbd>로 열린 메뉴·모달을 닫으며, 키보드 포커스에는 2px 링을 보여 줍니다. 배너 「전체 10개」를 열면 스트립이 확실히 숨습니다(중복 20장 없음).</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v99 · 2026-12-06 (배너 10 · 신규 기능 10 · 그라데이션 · 터치 UX)</h4><div class="focus-list">
           <div class="fi"><b>홈 배너 10개</b> — 첫 화면에 ${v99Dday()} 기준 실데이터 배너 10장을 카루셀로 넣었습니다. 옆으로 넘기거나 화살표·인디케이터로 보고, <b>전체 10개</b>로 한눈에 펼칠 수 있습니다. 각 배너는 해당 화면(시험범위·치트시트·3일 플랜·모의고사·인포그래픽·코멘트·기능 허브·데이터)으로 바로 갑니다.</div>
           <div class="fi"><b>신규 기능 10종</b> — <a href="#/plus10">#/plus10</a> 허브에 ① 플래시카드 ② 5·10·25분 타이머 ③ 백색소음 믹서 ④ 가림막 블러 ⑤ 목표 점수·등급 계산기 ⑥ 준비물 체크 ⑦ 손글씨 스크래치패드 ⑧ 3일 타임라인 ⑨ 오답·별표 복습 큐 ⑩ 1페이지 인쇄를 넣었습니다. 값은 모두 <code>localStorage</code>에 저장되고 외부 음원·서버 없이 동작합니다.</div>
@@ -2612,7 +2618,12 @@
     else if ((m = v99View(h))) app.innerHTML = m;
     else if ((m = v67View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
-    if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+    // v100 — 라우트 이동은 위로 부드럽게. 긴 페이지에서도 빠르도록 직접 감속 애니메이션(v100RouteScroll)을 쓴다.
+    //   스크롤 복원·#rules 앵커·모션 최소화 환경은 위치가 흔들리지 않게 즉시 이동한다.
+    if (!keepY) {
+      if (!/#rules$/.test(h) && typeof v100RouteScroll === 'function') v100RouteScroll();
+      else window.scrollTo({ top: 0, behavior: 'auto' });
+    }
     try { v67After(h); } catch (e) { }
     try { editorialAfter(h); } catch (e) { }
     try { v95After(h); } catch (e) { }
@@ -3120,6 +3131,7 @@
   /* V95_INSERT */
   /* V97_INSERT */
   /* V99_INSERT */
+  /* V100_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
