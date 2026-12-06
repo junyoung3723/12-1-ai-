@@ -407,7 +407,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v98 · 2026-12-06)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v99 · 2026-12-06 · 배너 10 · 기능 10)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -423,6 +423,7 @@
     return `${chrome('#/')}
     <main class="wrap">
       ${editorialHero()}
+      ${v99Banners()}
       ${v95ScopeBoard()}
       ${v67HomeTop()}
       <section class="brief">
@@ -457,6 +458,7 @@
           <a class="btn btn-sm" href="#/progress">준비도 대시보드</a>
           <a class="btn btn-sm" href="#/mock">실전 ${MOCK_ALL.length}문항</a>
           <a class="btn btn-sm" href="#/hub">기능 ${FEATURES.length}가지</a>
+          <a class="btn btn-sm" href="#/plus10">신규 기능 10종</a>
           <a class="btn btn-sm" href="#/cheat">10분 치트시트</a>
           <a class="btn btn-sm" href="#/comments">선생님 코멘트 ${CM.comments.length}건</a>
           <a class="btn btn-sm" href="#/apps">학습앱 ${SAPPS.length}개</a>
@@ -2066,6 +2068,12 @@
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
           <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v99 · 2026-12-06 (배너 10 · 신규 기능 10 · 그라데이션 · 터치 UX)</h4><div class="focus-list">
+          <div class="fi"><b>홈 배너 10개</b> — 첫 화면에 ${v99Dday()} 기준 실데이터 배너 10장을 카루셀로 넣었습니다. 옆으로 넘기거나 화살표·인디케이터로 보고, <b>전체 10개</b>로 한눈에 펼칠 수 있습니다. 각 배너는 해당 화면(시험범위·치트시트·3일 플랜·모의고사·인포그래픽·코멘트·기능 허브·데이터)으로 바로 갑니다.</div>
+          <div class="fi"><b>신규 기능 10종</b> — <a href="#/plus10">#/plus10</a> 허브에 ① 플래시카드 ② 5·10·25분 타이머 ③ 백색소음 믹서 ④ 가림막 블러 ⑤ 목표 점수·등급 계산기 ⑥ 준비물 체크 ⑦ 손글씨 스크래치패드 ⑧ 3일 타임라인 ⑨ 오답·별표 복습 큐 ⑩ 1페이지 인쇄를 넣었습니다. 값은 모두 <code>localStorage</code>에 저장되고 외부 음원·서버 없이 동작합니다.</div>
+          <div class="fi"><b>그라데이션·터치</b> — 「가」 메뉴에서 <b>그라데이션 UI</b>(켜짐·은은·끔)와 <b>촉각 진동</b>, <b>암기 가림막</b>을 바꿉니다. 버튼·카드·배너에는 누를 때 0.965배 탄성과 리플 물결이 붙고, 배너는 가로 스크롤 스냅으로 넘립니다.</div>
+          <div class="fi"><b>기존 기능 보존</b> — v97 120프레임 스크롤 배경·12초 영상, v96 둥근 글씨체, v95 시험범위 보드·표·그래프·스크롤 3D, v94 8단 3D 그림 1,680장은 그대로입니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 120프레임 배경 · 12컷 공부 영상)</h4><div class="focus-list">
           <div class="fi"><b>스크롤하면 배경이 흐릅니다</b> — 공부 장면 12컷(새벽 책상·책장·물리 파동·정치·법·영어·생명과학 DNA·미적분 그래프·포모도로·비 오는 밤·요약 카드·교실 아침·별밤)을 12초·120프레임 영상으로 이어 붙였습니다. 페이지를 내리는 만큼 <code>bg_frames/frame_001.jpg</code> → <code>frame_120.jpg</code>가 따라 흐르고, 프레임 사이는 반투명으로 겹쳐 그립니다.</div>
           <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>스크롤 영상(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 어두운 반투명 막(<code>rgba(11,12,16,.72)</code>)을 덮었습니다.</div>
@@ -2589,7 +2597,7 @@
     else if (h === '#/calendar') app.innerHTML = calendarView();
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
-    else if (h === '#/mock') app.innerHTML = mockView();
+    else if (h === '#/mock' || h === '#/practice') app.innerHTML = mockView();
     else if (h === '#/d3' || h.startsWith('#/d3#')) app.innerHTML = d3View();
     else if (h === '#/hub') app.innerHTML = hubView();
     else if (h === '#/cheat') app.innerHTML = cheatView();
@@ -2601,6 +2609,7 @@
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
+    else if ((m = v99View(h))) app.innerHTML = m;
     else if ((m = v67View(h))) app.innerHTML = m;
     else app.innerHTML = homeView();
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
@@ -2608,6 +2617,7 @@
     try { editorialAfter(h); } catch (e) { }
     try { v95After(h); } catch (e) { }
     try { v97After(h); } catch (e) { }
+    try { v99After(h); } catch (e) { }
   }
 
   function mobTabSync() {
@@ -3109,6 +3119,7 @@
   /* WALLPAPER_INSERT */
   /* V95_INSERT */
   /* V97_INSERT */
+  /* V99_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }

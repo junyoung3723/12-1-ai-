@@ -305,6 +305,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v98_css = os.path.join(ROOT, 'src', 'v98.css')
     if os.path.exists(v98_css):
         css = css + '\n' + open(v98_css, encoding='utf-8').read()
+    # V99 레이어 — 배너 10개·기능 10종 허브·그라데이션 UI·터치 UX (pickle-hanbyeol).
+    #   v95/v97/v98 규칙을 덮지 않도록 v98 뒤에 붙이고, 규칙은 .v99-와 html[data-grad]/[data-mask]에만 건다.
+    v99_css = os.path.join(ROOT, 'src', 'v99.css')
+    if os.path.exists(v99_css):
+        css = css + '\n' + open(v99_css, encoding='utf-8').read()
     # FSIZE — 각 레이어의 px 글자를 calc(px * --fscale)로 다시 쓴 자동 생성 파일(tools_gen_fsize_1206.py).
     #   맨 마지막에 실려야 스킨·레이어의 고정 px보다 세다.
     fsize_css = os.path.join(ROOT, 'src', 'fsize.gen.css')
@@ -353,6 +358,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v97 = os.path.join(ROOT, 'src', 'v97.js')
     if os.path.exists(v97) and '  /* V97_INSERT */' in js:
         js = js.replace('  /* V97_INSERT */', open(v97, encoding='utf-8').read())
+    # V99 레이어 — 2026-12-06(pickle-hanbyeol): 배너 10개·신규 기능 10종·그라데이션·터치 UX.
+    #   v95·v97 뒤(부팅 직전)에 합치고 기존 함수·데이터는 읽기만 한다.
+    v99 = os.path.join(ROOT, 'src', 'v99.js')
+    if os.path.exists(v99) and '  /* V99_INSERT */' in js:
+        js = js.replace('  /* V99_INSERT */', open(v99, encoding='utf-8').read())
     # v97 — 스크롤 배경 120프레임(assets/bg_frames/)·12초 영상 기본 주소.
     #   분할본(tools_split_*.py)은 이 값을 빈 문자열·상대경로로 바꿔 같은 폴더의 정적 파일을 받는다.
     bg_dir = os.path.join(ROOT, 'assets', 'bg_frames')
