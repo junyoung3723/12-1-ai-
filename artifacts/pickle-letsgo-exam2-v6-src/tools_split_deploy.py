@@ -66,6 +66,17 @@ def main():
     else:
         assert 'window.INFO8_IMG_SPLIT=' in data, 'INFO8_IMG_SPLIT 맵이 없습니다 — build_v6.py로 다시 빌드하세요'
         assert 'window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/"' in data, 'INFO8_IMG_BASE가 그림 사이트가 아닙니다'
+    # v97 — 스크롤 배경 120프레임·12초 영상은 두 모드 모두 폴더에 복사하고 상대경로로 받는다.
+    mbg = re.search(r'window\.BG_FRAME_BASE="[^"]*";', data)
+    if mbg:
+        data = data[:mbg.start()] + 'window.BG_FRAME_BASE="bg_frames/";' + data[mbg.end():]
+    else:
+        print('WARN: BG_FRAME_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+    mvd = re.search(r'window\.BG_VIDEO_URL="[^"]*";', data)
+    if mvd:
+        data = data[:mvd.start()] + 'window.BG_VIDEO_URL="study-scroll-video-12cuts.mp4";' + data[mvd.end():]
+    else:
+        print('WARN: BG_VIDEO_URL 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
 
     # const 문 경계에서 자른다
     parts, cur, pos = [], '', 0
@@ -113,6 +124,16 @@ def main():
     else:
         shutil.rmtree(img_dst, ignore_errors=True)   # 이전 local 산출물이 남지 않게
         print('info8_img 분산 모드 — 그림은 deed.page 3사이트에서 받음(복사 안 함)')
+    # v97 — 스크롤 배경 120프레임 + 12초 영상 (두 모드 모두)
+    bg_src = os.path.join(ROOT, 'assets', 'bg_frames')
+    bg_dst = os.path.join(OUT, 'bg_frames')
+    shutil.rmtree(bg_dst, ignore_errors=True)
+    shutil.copytree(bg_src, bg_dst)
+    n_bg = len([f for f in os.listdir(bg_dst) if f.lower().endswith('.jpg')])
+    assert n_bg == 120, 'bg_frames 120장 복사 확인(현재 %d장)' % n_bg
+    shutil.copyfile(os.path.join(ROOT, 'assets', 'study-scroll-video-12cuts.mp4'),
+                    os.path.join(OUT, 'study-scroll-video-12cuts.mp4'))
+    print('bg_frames', n_bg, '장 + 12초 영상 →', bg_dst)
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(body)

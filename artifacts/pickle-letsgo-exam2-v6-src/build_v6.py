@@ -296,6 +296,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v95_css = os.path.join(ROOT, 'src', 'v95.css')
     if os.path.exists(v95_css):
         css = css + '\n' + open(v95_css, encoding='utf-8').read()
+    # V97 레이어 — 스크롤 연동 120프레임 배경(#scroll-bg-canvas)·배경 3모드·프레임 배지.
+    #   v96(둥근 글상체) 규칙을 덮지 않도록 항상 맨 마지막에 붙이고, 규칙은 #v97-/.v97-/html[data-bg]에만 건다.
+    v97_css = os.path.join(ROOT, 'src', 'v97.css')
+    if os.path.exists(v97_css):
+        css = css + '\n' + open(v97_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -334,7 +339,20 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v95 = os.path.join(ROOT, 'src', 'v95.js')
     if os.path.exists(v95) and '  /* V95_INSERT */' in js:
         js = js.replace('  /* V95_INSERT */', open(v95, encoding='utf-8').read())
+    # V97 레이어 — 2026-12-06(pickle-hanbyeol): 스크롤 연동 120프레임 배경(12컷 12초 영상).
+    #   v95·v96 뒤(부팅 직전)에 합치고, 기존 함수는 읽기만 한다.
+    v97 = os.path.join(ROOT, 'src', 'v97.js')
+    if os.path.exists(v97) and '  /* V97_INSERT */' in js:
+        js = js.replace('  /* V97_INSERT */', open(v97, encoding='utf-8').read())
+    # v97 — 스크롤 배경 120프레임(assets/bg_frames/)·12초 영상 기본 주소.
+    #   분할본(tools_split_*.py)은 이 값을 빈 문자열·상대경로로 바꿔 같은 폴더의 정적 파일을 받는다.
+    bg_dir = os.path.join(ROOT, 'assets', 'bg_frames')
+    if os.path.isdir(bg_dir):
+        n_bg = len([f for f in os.listdir(bg_dir) if f.lower().endswith('.jpg')])
+        assert n_bg == 120, '배경 프레임 120장 확인(현재 %d장)' % n_bg
     payload = (
+        'window.BG_FRAME_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/bg_frames/";\n'
+        'window.BG_VIDEO_URL="https://junyoung3723.github.io/jarvis-field-notes/exam2/study-scroll-video-12cuts.mp4";\n'
         # v96 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
         # GitHub Pages 대신 deed.page 그림 사이트 3곳을 쓰고, 회차별 담당 사이트는
         # window.INFO8_IMG_SPLIT이 정한다(v6.js if8ImgUrl). 맵에 없는 회차만 이 기본 주소를 쓴다.

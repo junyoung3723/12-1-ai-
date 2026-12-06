@@ -55,6 +55,17 @@ def main():
         data = data[:mi.start()] + 'window.INFO8_IMG_BASE="";' + data[mi.end():]
     else:
         print('WARN: INFO8_IMG_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+    # v97 — 스크롤 배경 120프레임·12초 영상을 같은 폴더의 정적 파일로 받게 한다.
+    mbg = re.search(r'window\.BG_FRAME_BASE="[^"]*";', data)
+    if mbg:
+        data = data[:mbg.start()] + 'window.BG_FRAME_BASE="bg_frames/";' + data[mbg.end():]
+    else:
+        print('WARN: BG_FRAME_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+    mvd = re.search(r'window\.BG_VIDEO_URL="[^"]*";', data)
+    if mvd:
+        data = data[:mvd.start()] + 'window.BG_VIDEO_URL="study-scroll-video-12cuts.mp4";' + data[mvd.end():]
+    else:
+        print('WARN: BG_VIDEO_URL 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
 
     parts, cur, pos = [], '', 0
     for m in re.finditer(r'(?m)^const [A-Z0-9_]+=', data):
@@ -99,6 +110,16 @@ def main():
     n_img = len([f for f in os.listdir(img_dst) if f.lower().endswith('.jpg')])
     assert n_img == 1680, 'info8_img 1,680장 복사 확인(현재 %d장)' % n_img
     print('info8_img', n_img, '장 →', img_dst)
+    # v97 — 스크롤 배경 120프레임 + 12초 영상
+    bg_src = os.path.join(ROOT, 'assets', 'bg_frames')
+    bg_dst = os.path.join(OUT, 'bg_frames')
+    shutil.rmtree(bg_dst, ignore_errors=True)
+    shutil.copytree(bg_src, bg_dst)
+    n_bg = len([f for f in os.listdir(bg_dst) if f.lower().endswith('.jpg')])
+    assert n_bg == 120, 'bg_frames 120장 복사 확인(현재 %d장)' % n_bg
+    shutil.copyfile(os.path.join(ROOT, 'assets', 'study-scroll-video-12cuts.mp4'),
+                    os.path.join(OUT, 'study-scroll-video-12cuts.mp4'))
+    print('bg_frames', n_bg, '장 →', bg_dst)
 
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):

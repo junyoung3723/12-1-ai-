@@ -1,0 +1,428 @@
+{
+ "target": "http://127.0.0.1:34673/",
+ "page": {
+  "desktop": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "state0": {
+    "bg": "video",
+    "stored": null,
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "idx0": "001",
+   "sig0": {
+    "sig": 1561251355,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "overflowTop": 0,
+   "idxMid": "060",
+   "sigMid": {
+    "sig": 538920269,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "scrollMid": [
+    4264,
+    8529
+   ],
+   "idxEnd": "120",
+   "sigEnd": {
+    "sig": 2109618061,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "overflowMid": 0,
+   "framesLoaded": 200,
+   "modesRendered": [
+    "video",
+    "particles",
+    "off"
+   ],
+   "particles": {
+    "bg": "particles",
+    "stored": "particles",
+    "canvas": false,
+    "particle": true,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "off": {
+    "bg": "off",
+    "stored": "off",
+    "canvas": false,
+    "particle": false,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "video": {
+    "bg": "video",
+    "stored": "video",
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "modeConsole": 0,
+   "modeException": 0,
+   "badgeOk": true
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "state0": {
+    "bg": "video",
+    "stored": null,
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "idx0": "001",
+   "sig0": {
+    "sig": 1340833727,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "overflowTop": 0,
+   "idxMid": "060",
+   "sigMid": {
+    "sig": 1252750534,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "scrollMid": [
+    9648,
+    19296
+   ],
+   "idxEnd": "120",
+   "sigEnd": {
+    "sig": 305951471,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "overflowMid": 0,
+   "framesLoaded": 200,
+   "modesRendered": [
+    "video",
+    "particles",
+    "off"
+   ],
+   "particles": {
+    "bg": "particles",
+    "stored": "particles",
+    "canvas": false,
+    "particle": true,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "off": {
+    "bg": "off",
+    "stored": "off",
+    "canvas": false,
+    "particle": false,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "video": {
+    "bg": "video",
+    "stored": "video",
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "modeConsole": 0,
+   "modeException": 0,
+   "badgeOk": true
+  }
+ },
+ "ok": true
+}
