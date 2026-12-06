@@ -407,9 +407,9 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v101 · 2026-12-06 · 10/13 생명과학 추가)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v102 · 2026-12-06 · 베이즈 136건 대조 — 11/18 미적분 1회차 추가)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
-      <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
+      <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
   }
 
@@ -2026,6 +2026,11 @@
           <span class="chip">${total}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</span>
         </div>
       </section>
+      <section class="pl-card" style="margin-top:16px"><h4>베이즈 136건 지메일 DB 아카이브</h4><div class="focus-list">
+        <div class="fi"><b>baze136.deed.page</b> — 베이즈 A계정 지메일에 1건=1메일로 쌓인 <b>136통</b> 기록(수업 전사·정밀분석·학습앱·위치·교회·생활)을 넘겨 보는 외부 아카이브입니다. 이 앱은 그중 <b>2차고사 6과목 시험범위</b>에 해당하는 내용만 골라 담았습니다.</div>
+        <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학Ⅰ은 기존 회차 해설에 보강했습니다.</div>
+        <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page 열기 ${ic('upRight')}</a></div>
+      </div></section>
       ${ORDER.map(s => {
       const list = LEC_BY_SUBJ[s] || []; if (!list.length) return '';
       return `<section class="chapter card" style="--g:${G[s]}">
@@ -2076,6 +2081,12 @@
           <div class="fi"><b>글씨 크기 5단계</b> — 오른쪽 위 <b>「가」 메뉴 → 글씨 크기</b>에서 <b>88 · 100(기본) · 110 · 120 · 132%</b> 중에 고릅니다. 본문·제목·카드·표·8단 인포그래픽·해설까지 앱 전체 글자가 함께 커지고 작아지며, 고른 값은 이 기기에 저장됩니다(<code>localStorage v6.fsize</code>).</div>
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
           <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v102 · 2026-12-06 (베이즈 136건 대조 — 11/18 미적분 1회차 추가 · 아카이브 링크)</h4><div class="focus-list">
+          <div class="fi"><b>베이즈 136건 시험범위 대조</b> — baze136.deed.page 의 136통을 6과목 시험범위 기준으로 훑어 후보 21건을 골랐고, 6-gram 대조로 중복 5건(11/18 2교시 생명과학·11/23 1교시 물리 전사·11/20 5교시 국어 3건)을 뺐습니다.</div>
+          <div class="fi"><b>새 회차 — 11/18 1교시 미적분Ⅰ</b> — 삼차함수 개형(증감표·극대 (−1,7)·극소 (2,−20)·실근 3개), 위치·속도·가속도(v(t)=3t²−8t, a(t)=6t−8), 정적분 2문항과 기함수 대칭 조건. 전사본 ${nf(RAW.transcripts.find(t => t.id === 'zb1118calc') ? RAW.transcripts.find(t => t.id === 'zb1118calc').chars : 0)}자 · AI 해설 · 선생님 코멘트 5건 · 4단 4장 · 8단 8장 · 내장 학습앱 1개.</div>
+          <div class="fi"><b>11/23 물리학Ⅰ 보강</b> — 베이즈 DB 113·114의 시험 대비 요약(v=fλ·T×f=1·진폭 2A 함정·우주 소리 '매질'·18문항 축소)을 기존 회차 AI 해설에 넣었습니다.</div>
+          <div class="fi"><b>아카이브 링크</b> — 이 화면 위 카드와 모든 화면 푸터에서 <a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page</a>를 바로 열 수 있습니다. 앱 용량은 늘지 않습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v101 · 2026-12-06 (10/13 4교시 생명과학 추가 — 106회차)</h4><div class="focus-list">
           <div class="fi"><b>새 회차 ${ALL_LEC.length === 106 ? '106번째' : ''} — 10/13 4교시 생명과학</b> — 자율신경계 복습(절전·절후 섬유 길이, 신경절 아세틸콜린, 말단 노르에피네프린·아세틸콜린, 길항작용, 연합뉴런 없음·간뇌), 항이뇨호르몬(ADH)의 삼투압·재흡수·오줌량, 뇌하수체 후엽의 옥시토신, 신경계와 호르몬 비교까지 한 회차로 정리했습니다. 전사본 ${nf(RAW.transcripts.find(t => t.id === 'h20261013p4bio') ? RAW.transcripts.find(t => t.id === 'h20261013p4bio').chars : 0)}자 · AI 해설 · 선생님 코멘트 10건 · 4단 카드 4장 · 8단 카드 8장.</div>
