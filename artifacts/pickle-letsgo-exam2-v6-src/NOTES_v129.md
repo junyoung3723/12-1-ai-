@@ -39,7 +39,23 @@
 | v128 기능 회귀 | `#/lectures`·`#/textbooks`·`#/muted`·`#/concept`·`#/handwrite`·폰용/웹용 보기 모두 정상, 28개 라우트 가로 넘침 0 |
 | 빌드 | 단일본 15,139,522 bytes · 분할본 17MB(그림은 3개 그림 사이트에서 로드) |
 
-## 4. 재현
+## 4. 배포 결과 (2026-12-07 05시경)
+
+| 항목 | 값 |
+|---|---|
+| 라이브 | https://exam2-1019-1201.deed.page/ · `x-deed-version: v129` |
+| 고정 주소 | https://v129--exam2-1019-1201.deed.page/ |
+| 파일 / 용량 | 143개 / 16,715,820 bytes (13.3MB → 개념 손노트 20장 2.7MB 포함 15.9MB 업로드 · 25MB 한도 안) |
+| 머지 커밋 | `516e7b4` (PR #156) |
+| HTTP | `/` · `/index.html` · `/d1.js` · `/d6.js` · `/covers.js` · `/concept/kor_01.webp` · `/hw/hw1.webp` · `/covers/*.jpg` 모두 200 |
+| 라이브 재검 | 1280·1440·1920·900·390·320 **겹침 0px · 가로 넘침 0 · HTTP 4xx 0 · 콘솔 오류 0 · 깨진 그림 0** |
+| 그림 로드 | 8단 3D 그림 — 새 7회차는 jarvis-field-notes, 나머지는 exam2-img-1~3 (표본 4장 모두 200) |
+| 상호작용 | 폰용 보기 토글(1280) 후에도 헤더 95px·겹침 0 · `☰ 전체 메뉴` 49항목 · 폰 하단 탭 「전체」 49항목 · 상단 고정+스크롤 겹침 0 |
+
+스크린샷: `downloads/v129live-desktop1280.png` · `v129live-desktop1440.png` · `v129live-desktop1920.png` · `v129live-mobile390.png` · `v129live-mobile320.png`
+수정 전(v128): `downloads/live128-desktop1280.png` · `live128-mobile.png`
+
+## 5. 재현
 
 ```
 cd artifacts/pickle-letsgo-exam2-v6-src
