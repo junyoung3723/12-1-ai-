@@ -290,10 +290,10 @@
   }
  },
  "shots": {
-  "info8": "/workspace/work/v110-live-new-info8.png",
-  "desktop": "/workspace/work/v110-live-home-desktop.png",
-  "info8mobile": "/workspace/work/v110-live-new-info8-mobile.png"
+  "info8": "/workspace/work/v110-new-info8.png",
+  "desktop": "/workspace/work/v110-home-desktop.png",
+  "info8mobile": "/workspace/work/v110-new-info8-mobile.png"
  },
  "ok": true,
- "at": "2026-12-07 04:37 KST"
+ "at": "2026-12-07 04:45 KST"
 }
