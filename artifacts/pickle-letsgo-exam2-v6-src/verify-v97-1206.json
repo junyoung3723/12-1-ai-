@@ -1,269 +1,428 @@
 {
- "target": "file:///workspace/deploy/exam2_full/site/index.html",
- "ok": true,
+ "target": "http://127.0.0.1:34673/",
  "page": {
-  "mobile": {
+  "desktop": {
    "console": 0,
    "exception": 0,
-   "routes": {},
-   "sizes": {
-    "s": {
-     "fscale": ".88",
-     "bodyPx": 13.2,
-     "ov": 0,
-     "routes": {},
+   "routes": {
+    "#/": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "m": {
-     "fscale": "1",
-     "bodyPx": 15,
-     "ov": 0,
-     "routes": {},
+    "#/today": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "l": {
-     "fscale": "1.1",
-     "bodyPx": 16.5,
-     "ov": 0,
-     "routes": {},
+    "#/school": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "xl": {
-     "fscale": "1.2",
-     "bodyPx": 18,
-     "ov": 0,
-     "routes": {},
+    "#/progress": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "xxl": {
-     "fscale": "1.32",
-     "bodyPx": 19.8,
-     "ov": 0,
-     "routes": {},
-     "console": 0,
-     "exception": 0
-    }
-   },
-   "fonts": {
-    "pretendard": {
-     "attr": "pretendard",
-     "fam": "Pretendard Variable",
-     "faces": 92,
-     "loaded": 20,
-     "w": 365,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "dohyeon": {
-     "attr": "dohyeon",
-     "fam": "Do Hyeon",
-     "faces": 94,
-     "loaded": 21,
-     "w": 326,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "blackhansans": {
-     "attr": "blackhansans",
-     "fam": "Black Han Sans",
-     "faces": 89,
-     "loaded": 20,
-     "w": 367,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "jua": {
-     "attr": "jua",
-     "fam": "Jua",
-     "faces": 88,
-     "loaded": 20,
-     "w": 356,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "gaegu": {
-     "attr": "gaegu",
-     "fam": "Gaegu",
-     "faces": 270,
-     "loaded": 36,
-     "w": 353,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "nanumpen": {
-     "attr": "nanumpen",
-     "fam": "Nanum Pen Script",
-     "faces": 94,
-     "loaded": 21,
-     "w": 250,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "nanumbrush": {
-     "attr": "nanumbrush",
-     "fam": "Nanum Brush Script",
-     "faces": 94,
-     "loaded": 21,
-     "w": 263,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "songmyung": {
-     "attr": "songmyung",
-     "fam": "Song Myung",
-     "faces": 90,
-     "loaded": 21,
-     "w": 372,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "yeonsung": {
-     "attr": "yeonsung",
-     "fam": "Yeon Sung",
-     "faces": 94,
-     "loaded": 21,
-     "w": 306,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "sunflower": {
-     "attr": "sunflower",
-     "fam": "Sunflower",
-     "faces": 267,
-     "loaded": 36,
-     "w": 369,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    },
-    "round": {
-     "attr": "round",
-     "fam": "NanumSquareRound",
-     "faces": 3,
-     "loaded": 2,
-     "w": 382,
-     "wRound": 382,
-     "ov": 0,
-     "ok": true
-    }
-   },
-   "base": {
-    "attr": "round",
-    "fsize": "m",
-    "fam": "NanumSquareRound",
-    "faces": 3,
-    "loaded": 2,
-    "w": 382,
-    "wRound": 382,
-    "bodyPx": 15,
-    "fscale": "1",
-    "ov": 0,
-    "stored": [
-     null,
-     null
-    ],
-    "menu": 15,
-    "sizes": 5
-   },
-   "menu": {
-    "fonts": 15,
-    "sizes": 5,
-    "previews": [
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     true,
-     true
-    ]
-   },
-   "fontConsole": 0,
-   "fontException": 0,
-   "themes": {
-    "hix": {
-     "skin": "hix",
-     "ov": 0,
+    "#/review": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "editorial": {
-     "skin": "editorial",
-     "ov": 0,
+    "#/calendar": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "studio": {
-     "skin": "studio",
-     "ov": 0,
+    "#/hub": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "sepia": {
-     "skin": "sepia",
-     "ov": 0,
+    "#/apps": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "crisp": {
-     "skin": "crisp",
-     "ov": 0,
+    "#/info8": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "midnight": {
-     "skin": "midnight",
-     "ov": 0,
+    "#/info4": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "folio": {
-     "skin": "folio",
-     "ov": 0,
+    "#/cheat": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     },
-    "folio-ivory": {
-     "skin": "folio-ivory",
-     "ov": 0,
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
      "console": 0,
      "exception": 0
     }
    },
-   "bg": {
+   "state0": {
+    "bg": "video",
+    "stored": null,
     "canvas": true,
-    "taps": [
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
      "video",
      "particles",
      "off"
-    ],
-    "seq": [
-     "001",
-     "060",
-     "120"
-    ],
-    "mode": "video",
-    "frame120": {
-     "ok": true,
-     "w": 960
+    ]
+   },
+   "idx0": "001",
+   "sig0": {
+    "sig": 1561251355,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "overflowTop": 0,
+   "idxMid": "060",
+   "sigMid": {
+    "sig": 538920269,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "scrollMid": [
+    4264,
+    8529
+   ],
+   "idxEnd": "120",
+   "sigEnd": {
+    "sig": 2109618061,
+    "n": 1125,
+    "w": 1280,
+    "h": 900
+   },
+   "overflowMid": 0,
+   "framesLoaded": 200,
+   "modesRendered": [
+    "video",
+    "particles",
+    "off"
+   ],
+   "particles": {
+    "bg": "particles",
+    "stored": "particles",
+    "canvas": false,
+    "particle": true,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "off": {
+    "bg": "off",
+    "stored": "off",
+    "canvas": false,
+    "particle": false,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "video": {
+    "bg": "video",
+    "stored": "video",
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "modeConsole": 0,
+   "modeException": 0,
+   "badgeOk": true
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
     }
-   }
+   },
+   "state0": {
+    "bg": "video",
+    "stored": null,
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "idx0": "001",
+   "sig0": {
+    "sig": 1340833727,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "overflowTop": 0,
+   "idxMid": "060",
+   "sigMid": {
+    "sig": 1252750534,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "scrollMid": [
+    9648,
+    19296
+   ],
+   "idxEnd": "120",
+   "sigEnd": {
+    "sig": 305951471,
+    "n": 322,
+    "w": 390,
+    "h": 844
+   },
+   "overflowMid": 0,
+   "framesLoaded": 200,
+   "modesRendered": [
+    "video",
+    "particles",
+    "off"
+   ],
+   "particles": {
+    "bg": "particles",
+    "stored": "particles",
+    "canvas": false,
+    "particle": true,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "off": {
+    "bg": "off",
+    "stored": "off",
+    "canvas": false,
+    "particle": false,
+    "badge": {
+     "on": "0",
+     "text": "🎬 001/ 12012초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "video": {
+    "bg": "video",
+    "stored": "video",
+    "canvas": true,
+    "particle": false,
+    "badge": {
+     "on": "1",
+     "text": "🎬 001 / 120 12초 영상"
+    },
+    "mp4": "study-scroll-video-12cuts.mp4",
+    "modes": [
+     "video",
+     "particles",
+     "off"
+    ]
+   },
+   "modeConsole": 0,
+   "modeException": 0,
+   "badgeOk": true
   }
- }
+ },
+ "ok": true
 }
