@@ -1,5 +1,5 @@
 {
- "target": "http://127.0.0.1:37445/exam2-full-1019-1201-app.html",
+ "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/",
  "checks": {},
  "viewports": {
   "desktop": {
@@ -63,13 +63,13 @@
    "if8": {
     "cards": 8,
     "figs": 16,
-    "loaded": 0,
+    "loaded": 16,
     "widths": [
-     0
+     480
     ],
     "srcs": [
-     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_1.jpg",
-     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_2.jpg"
+     "info8_img/uxengdespite_1_1.jpg",
+     "info8_img/uxengdespite_1_2.jpg"
     ],
     "captionLens": [
      66,
@@ -206,13 +206,13 @@
    "if8": {
     "cards": 8,
     "figs": 16,
-    "loaded": 0,
+    "loaded": 16,
     "widths": [
-     0
+     480
     ],
     "srcs": [
-     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_1.jpg",
-     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_2.jpg"
+     "info8_img/uxengdespite_1_1.jpg",
+     "info8_img/uxengdespite_1_2.jpg"
     ],
     "captionLens": [
      66,
@@ -290,10 +290,10 @@
   }
  },
  "shots": {
-  "info8": "/workspace/work/v110-new-info8.png",
-  "desktop": "/workspace/work/v110-home-desktop.png",
-  "info8mobile": "/workspace/work/v110-new-info8-mobile.png"
+  "info8": "/workspace/work/v110-live-new-info8.png",
+  "desktop": "/workspace/work/v110-live-home-desktop.png",
+  "info8mobile": "/workspace/work/v110-live-new-info8-mobile.png"
  },
  "ok": true,
- "at": "2026-12-07 04:29 KST"
+ "at": "2026-12-07 04:37 KST"
 }
