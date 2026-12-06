@@ -187,6 +187,84 @@ html[data-fsize] .if8-flow li i{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .if8-chk i{font-size:calc(10px * var(--fscale))}
 html[data-fsize] .if8-fl{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .scal-note{font-size:calc(12.8px * var(--fscale))}
+html[data-fsize] .v100-fx-k{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .v100-top i{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v100-chip b{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-v100-bmin="1"] #v97-badge .v100-bmin{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .d1x-kicker{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-h1{font-size:clamp(calc(24px * var(--fscale)),3.4vw,calc(38px * var(--fscale)))}
+html[data-fsize] .d1x-h1 em{font-size:clamp(calc(15px * var(--fscale)),1.7vw,calc(19px * var(--fscale)))}
+html[data-fsize] .d1x-lede{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .d1x-big b{font-size:clamp(calc(26px * var(--fscale)),3.6vw,calc(40px * var(--fscale)))}
+html[data-fsize] .d1x-big span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-navb{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-no{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-tt h2{font-size:calc(17px * var(--fscale))}
+html[data-fsize] .d1x-tt p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-hint{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-count{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-empty{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-pack-hd b{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-pack-hd span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-mini b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-mini li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-mini li span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-keys h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-traps h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-keys li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-traps li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cd-num{font-size:clamp(calc(26px * var(--fscale)),4.4vw,calc(38px * var(--fscale)))}
+html[data-fsize] .d1x-cd-lab{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-cd-pri{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-tbl{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl caption{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl th{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-td-day{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-p{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-s b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-td-s small{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-td-l{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-w{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl td small{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tr{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-trsrc{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-mtext{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-mk{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-clock{font-size:clamp(calc(34px * var(--fscale)),7.5vw,calc(54px * var(--fscale)))}
+html[data-fsize] .d1x-counters b{font-size:calc(20px * var(--fscale))}
+html[data-fsize] .d1x-counters span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-swprev span{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-sw-k{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-sw-n{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-sw-t{font-size:clamp(calc(20px * var(--fscale)),3.6vw,calc(34px * var(--fscale)))}
+html[data-fsize] .d1x-sw-tip{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-ctext{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-ctag{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-qn{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-qn i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-qunit{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-qscore{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-qtext{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-fb b{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-fb p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-score b{font-size:calc(42px * var(--fscale))}
+html[data-fsize] .d1x-score b span{font-size:calc(18px * var(--fscale))}
+html[data-fsize] .d1x-score p{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-wrong li b{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-wrong li span{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-wrong li em{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-daycard h3{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-daycard h3 span{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-dslot .p{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-dslot b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-dslot small{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-board h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-routine b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-routine span{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cta-k{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-cta b{font-size:calc(16px * var(--fscale))}
+html[data-fsize] .d1x-cta-m{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cta-go{font-size:calc(12px * var(--fscale))}
 html[data-fsize][data-font="mono"] body{font-size:calc(var(--t3) - calc(.5px * var(--fscale)))}
 html[data-fsize] .v95-aa{font-size:calc(13px * var(--fscale))}
 html[data-fsize] .v95-sl-t{font-size:calc(11.5px * var(--fscale))}
@@ -214,6 +292,14 @@ html[data-fsize] .v95-t .v95-rank{font-size:calc(15px * var(--fscale))}
 html[data-fsize] .v95-t .v95-lnk a{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .v95-tcap{font-size:calc(11.5px * var(--fscale))}
 html[data-fsize] .v95-jump a{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-nav{font-size:calc(16px * var(--fscale))}
+html[data-fsize] .v99-bn .v99-bn-go i{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v99-print-sheet h1{font-size:calc(22px * var(--fscale))}
+html[data-fsize] .v99-print-sheet .sub{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet h2{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet table{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet ul{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet .foot{font-size:calc(10px * var(--fscale))}
 html[data-fsize] .wp-tile .wp-chk{font-size:calc(10px * var(--fscale))}
 @media(max-width:480px){
 html[data-fsize][data-skin="editorial"] .btn{font-size:calc(9.5px * var(--fscale))}
@@ -253,13 +339,18 @@ html[data-fsize][data-skin^="folio"] .bc-name{font-size:calc(14px * var(--fscale
 html[data-fsize] .scal-date{font-size:calc(12px * var(--fscale))}
 html[data-fsize] .scal-title{font-size:calc(14px * var(--fscale))}
 }
-@media(max-width:520px){
-html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
+@media(max-width: 860px){
+html[data-fsize] .v100-bmin{font-size:calc(11px * var(--fscale))}
+html[data-fsize] #v97-badge .v97-blink::before{font-size:calc(9px * var(--fscale))}
 }
 @media(max-width:720px){
+html[data-fsize] .d1x-oxbtn{font-size:calc(22px * var(--fscale))}
 html[data-fsize] .v95-stage-cap{font-size:calc(9.5px * var(--fscale))}
 html[data-fsize] .v95-side-note{font-size:calc(10.5px * var(--fscale))}
 html[data-fsize] .v95-t td::before{font-size:calc(10.5px * var(--fscale))}
+}
+@media(max-width:520px){
+html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
 }
 @media(max-width:620px){
 html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}

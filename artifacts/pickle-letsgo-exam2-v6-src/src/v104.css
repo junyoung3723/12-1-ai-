@@ -1,0 +1,314 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   V104 — 2026-12-06 (pickle-letsgo) · 전체 비주얼 리프레시
+   ─ 힉스필드(기본) 스킨의 '검정 + 보라'를 **미드나잇 슬레이트 · 딥 네이비**로,
+     포인트를 **시안 · 에메랄드 · 웜골드**로 바꾼다.
+   ─ 판(여백·모서리·그림자·타이포)을 새로 잡고, 카드는 '선명한 헤어라인 글래스'로.
+   ─ 다른 스킨(에디토리얼·스튜디오·새벽·고대비·미드나잇·FOLIO)은 각자 색을 지키고,
+     공통 판(모서리·여백·모션)만 함께 다듬는다.
+   ─ 모든 규칙은 html[data-skin] 또는 .v104- 접두사로만 건다. 기능 CSS는 건드리지 않는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── 1. 판(공통) ───────────────────────── */
+:root{
+  --maxw:1200px;
+  --r-xs:10px; --r-sm:14px; --r:20px; --r-lg:26px;
+  --t1:calc(26px * var(--fscale,1)); --t2:calc(19px * var(--fscale,1));
+  --t3:calc(15.5px * var(--fscale,1)); --t4:calc(13px * var(--fscale,1));
+  --w3:700;
+  --v104-hair:rgba(168,196,226,.14);
+  --v104-ease:cubic-bezier(.22,.61,.36,1);
+}
+::selection{background:rgba(45,212,191,.26)}
+html{scrollbar-color:rgba(120,150,180,.34) transparent}
+body{font-feature-settings:"ss01" 1;text-rendering:optimizeLegibility}
+.wrap{padding:0 26px}
+@media(max-width:640px){ .wrap{padding:0 17px} }
+
+/* ───────────────────────── 2. 힉스필드 = 미드나잇 슬레이트 ───────────────────────── */
+html[data-skin="hix"],
+html[data-skin="hix"][data-theme],
+html[data-skin="hix"][data-theme="dark"]{
+  color-scheme:dark;
+
+  --paper:#060A12; --paper2:#0A0F19;
+  --surface:rgba(150,181,214,.055); --surface2:rgba(150,181,214,.10);
+  --ink:#E9F0FA; --ink2:#B7C4D6; --ink3:#8493A9; --ink4:#5C6A7E;
+  --line:rgba(168,196,226,.11); --line2:rgba(168,196,226,.23);
+
+  /* 포인트 3색 — 시안(주) · 에메랄드(보조) · 웜골드(강조) */
+  --acc:#2DD4BF; --acc-ink:#04141A; --acc-soft:rgba(45,212,191,.16); --acc-t:#7FE9DA;
+  --emerald:#34D399; --sky:#7DD3FC; --gold:#E3B25B;
+  --gold-soft:rgba(227,178,91,.14); --gold-t:#F0CB8E;
+  --ring:rgba(45,212,191,.55);
+
+  --ok:#34D399; --warn:#E3B25B; --bad:#FB7185;
+
+  --g-iris:linear-gradient(135deg,#0E7490 0%,#2DD4BF 54%,#34D399 100%);
+  --g1:#2DD4BF; --g2:#34D399; --g3:#7DD3FC; --g4:#E3B25B;
+
+  --mesh:
+    radial-gradient(820px 440px at 10% -10%,rgba(45,212,191,.16),transparent 62%),
+    radial-gradient(700px 420px at 94% -4%,rgba(52,211,153,.11),transparent 60%),
+    radial-gradient(760px 520px at 52% 112%,rgba(30,64,120,.34),transparent 64%),
+    radial-gradient(420px 320px at 82% 88%,rgba(227,178,91,.07),transparent 66%);
+
+  --shadow-s:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px -18px rgba(0,0,0,.9);
+  --shadow-m:inset 0 1px 0 rgba(255,255,255,.06),0 26px 60px -34px rgba(0,0,0,.95);
+  --shadow-l:0 44px 110px -60px rgba(0,0,0,1);
+
+  --r-xs:10px; --r-sm:14px; --r:20px; --r-lg:26px;
+}
+html[data-skin="hix"] body{
+  background-color:#060A12;
+  background-image:var(--mesh)!important;
+  color:var(--ink);
+}
+/* 3D 다크 배경 캔버스가 뒤에 깔리므로 판 자체 그라데이션은 옅게만 남긴다 */
+html[data-skin="hix"][data-bg="aurora"] body{background-image:none!important;background-color:transparent}
+
+/* ───────────────────────── 3. 상단 바 ───────────────────────── */
+html[data-skin="hix"] .hdr{
+  background:linear-gradient(180deg,rgba(6,10,18,.92),rgba(6,10,18,.72));
+  border-bottom:1px solid var(--v104-hair);
+  backdrop-filter:blur(20px) saturate(1.35); -webkit-backdrop-filter:blur(20px) saturate(1.35);
+}
+html .hdr::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(45,212,191,.45) 22%,rgba(227,178,91,.32) 58%,transparent 100%);
+  opacity:.75;
+}
+html[data-skin="hix"] .brand-mark{
+  background:linear-gradient(140deg,#0E7490 0%,#2DD4BF 46%,#E3B25B 120%);
+  box-shadow:0 6px 18px -10px rgba(45,212,191,.9),inset 0 1px 0 rgba(255,255,255,.45);
+}
+html[data-skin="hix"] .brand-mark::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.62));
+}
+html[data-skin="hix"] .brand-kicker{color:var(--gold-t);opacity:.85;letter-spacing:.2em}
+html[data-skin="hix"] .brand-name{font-weight:var(--w2);letter-spacing:-.015em}
+
+/* 내비 — 유리 알약 + 시안 활성 */
+html[data-skin="hix"] .nav{
+  background:rgba(150,181,214,.055);
+  border:1px solid var(--v104-hair);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+html[data-skin="hix"] .nav a{border-radius:calc(var(--r-lg) - 6px);color:var(--ink3)}
+html[data-skin="hix"] .nav a:hover{color:var(--ink);background:rgba(150,181,214,.08)}
+html[data-skin="hix"] .nav a.on{
+  color:#EAFBF7;
+  background:linear-gradient(180deg,rgba(45,212,191,.24),rgba(45,212,191,.08));
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.38),0 6px 18px -14px rgba(45,212,191,.9);
+}
+html[data-skin="hix"] .icon-btn{
+  background:rgba(150,181,214,.06);border-color:var(--v104-hair);color:var(--ink2);
+}
+html[data-skin="hix"] .icon-btn:hover{border-color:rgba(45,212,191,.45);color:var(--acc-t)}
+
+/* ───────────────────────── 4. 카드 = 헤어라인 글래스 ───────────────────────── */
+html[data-skin="hix"] .card,
+html[data-skin="hix"] .fcard,
+html[data-skin="hix"] .subj-card,
+html[data-skin="hix"] .tool,
+html[data-skin="hix"] .mock-card,
+html[data-skin="hix"] .cm-tile,
+html[data-skin="hix"] .cm-fc,
+html[data-skin="hix"] .fh-card,
+html[data-skin="hix"] .d3day,
+html[data-skin="hix"] .d3-count,
+html[data-skin="hix"] .pl-card,
+html[data-skin="hix"] .side-card,
+html[data-skin="hix"] .post,
+html[data-skin="hix"] .sheet,
+html[data-skin="hix"] .if8-card,
+html[data-skin="hix"] .if4-card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.052),rgba(255,255,255,.016));
+  border:1px solid var(--v104-hair);
+  border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 54px -38px rgba(0,0,0,.95);
+}
+html[data-skin="hix"] .post:hover,
+html[data-skin="hix"] .tool:hover,
+html[data-skin="hix"] .subj-card:hover,
+html[data-skin="hix"] .fcard:hover{
+  border-color:rgba(45,212,191,.34);
+  background:linear-gradient(180deg,rgba(45,212,191,.075),rgba(255,255,255,.02));
+}
+html[data-skin="hix"] .sheet{
+  background:linear-gradient(180deg,rgba(12,18,28,.96),rgba(8,13,21,.98));
+  backdrop-filter:blur(22px) saturate(1.2); -webkit-backdrop-filter:blur(22px) saturate(1.2);
+}
+
+/* ───────────────────────── 5. 타이포 · 섹션 리듬 ───────────────────────── */
+html[data-skin="hix"] body{letter-spacing:-.004em}
+html[data-skin="hix"] .sec{padding:56px 0}
+html[data-skin="hix"] .sec-hd{margin-bottom:28px}
+html[data-skin="hix"] .sec-hd h2,
+html[data-skin="hix"] .course-title,
+html[data-skin="hix"] .hero h1{letter-spacing:-.028em;line-height:1.24}
+html[data-skin="hix"] .hero{padding:64px 0 36px}
+html[data-skin="hix"] .hero p.lead{color:var(--ink2);line-height:1.75}
+html[data-skin="hix"] .hero h1 em{
+  background:linear-gradient(100deg,#7FE9DA 0%,#34D399 46%,#F0CB8E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-skin="hix"] .eyebrow,
+html[data-skin="hix"] .kicker{
+  color:var(--gold-t);
+  letter-spacing:.16em;
+  font-family:var(--mono);
+  font-weight:var(--w2);
+}
+html[data-skin="hix"] .dday b{color:var(--acc-t);text-shadow:0 0 26px rgba(45,212,191,.35)}
+html[data-skin="hix"] .lead{color:var(--ink2)}
+html[data-skin="hix"] .muted{color:var(--ink3)}
+html[data-skin="hix"] .hr{background:linear-gradient(90deg,transparent,var(--v104-hair) 18%,var(--v104-hair) 82%,transparent)}
+
+/* ───────────────────────── 6. 버튼 · 칩 · 배지 ───────────────────────── */
+html[data-skin="hix"] .btn{
+  border-radius:calc(var(--r-sm) + 2px);
+  border:1px solid var(--v104-hair);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .16s var(--v104-ease),border-color .16s,background .16s,box-shadow .16s;
+}
+html[data-skin="hix"] .btn:hover{
+  transform:translateY(-1px);
+  border-color:rgba(45,212,191,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px -22px rgba(45,212,191,.9);
+}
+html[data-skin="hix"] .btn-pri{
+  background:linear-gradient(135deg,#2DD4BF 0%,#34D399 62%,#7FE9DA 100%);
+  color:#04141A;border-color:transparent;font-weight:var(--w2);
+  box-shadow:0 12px 30px -18px rgba(45,212,191,.85),inset 0 1px 0 rgba(255,255,255,.4);
+}
+html[data-skin="hix"] .btn-pri:hover{box-shadow:0 18px 38px -18px rgba(45,212,191,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-skin="hix"] .chip{
+  border-radius:calc(var(--r-lg) - 8px);
+  border:1px solid var(--v104-hair);
+  background:rgba(150,181,214,.07);
+  color:var(--ink2);
+}
+html[data-skin="hix"] .chip.on,
+html[data-skin="hix"] .chip[aria-pressed="true"]{
+  color:#EAFBF7;
+  border-color:rgba(45,212,191,.45);
+  background:linear-gradient(180deg,rgba(45,212,191,.22),rgba(45,212,191,.07));
+}
+html[data-skin="hix"] .badge{
+  border-radius:calc(var(--r-sm) - 2px);
+  border:1px solid var(--v104-hair);
+  background:rgba(150,181,214,.07);
+  color:var(--ink2);
+}
+html[data-skin="hix"] .badge.ok{color:var(--emerald);border-color:rgba(52,211,153,.34);background:rgba(52,211,153,.10)}
+html[data-skin="hix"] .badge.part{color:var(--gold-t);border-color:rgba(227,178,91,.34);background:rgba(227,178,91,.10)}
+
+/* ───────────────────────── 7. 표 · 진행 막대 ───────────────────────── */
+html[data-skin="hix"] table.tbl th,
+html[data-skin="hix"] .tbl th{
+  color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--v104-hair);
+}
+html[data-skin="hix"] table.tbl td,
+html[data-skin="hix"] .tbl td{border-top:1px solid rgba(168,196,226,.08)}
+html[data-skin="hix"] .meter{background:rgba(150,181,214,.10);border-color:var(--v104-hair)}
+html[data-skin="hix"] .meter>i{background:linear-gradient(90deg,#2DD4BF,#34D399 62%,#7FE9DA)}
+html[data-skin="hix"] .sp-bar{background:rgba(150,181,214,.10)}
+html[data-skin="hix"] .sp-bar>i{background:linear-gradient(90deg,#2DD4BF,#34D399)}
+
+/* ───────────────────────── 8. 배너 · 푸터 · 탭바 ───────────────────────── */
+html[data-skin="hix"] .v99-bn{
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 60px -42px rgba(0,0,0,1);
+  border:1px solid rgba(255,255,255,.10);
+}
+html[data-skin="hix"] .footer{
+  border-top:1px solid var(--v104-hair);
+  color:var(--ink3);
+  padding:36px 0 64px;
+}
+html[data-skin="hix"] .footer a{color:var(--ink2)}
+html[data-skin="hix"] .footer a:hover{color:var(--acc-t)}
+html[data-skin="hix"] .tabbar{
+  background:linear-gradient(180deg,rgba(10,15,25,.92),rgba(6,10,18,.98));
+  border-top:1px solid var(--v104-hair);
+  backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
+}
+html[data-skin="hix"] .tabbar a.on{
+  color:var(--acc-t);
+  background:linear-gradient(180deg,rgba(45,212,191,.20),rgba(45,212,191,.05));
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.28);
+}
+
+/* ───────────────────────── 9. 포커스 · 모션 ───────────────────────── */
+html[data-skin="hix"] :focus-visible{
+  outline:2px solid var(--acc);
+  outline-offset:2px;
+  border-radius:6px;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-skin="hix"] .btn:hover{transform:none}
+}
+
+/* ───────────────────────── 10. D-1 센터 · v103 조각 맞춤 ───────────────────────── */
+html[data-skin="hix"] .d1x-hero{
+  border-radius:22px;
+  border-color:rgba(45,212,191,.28);
+  background:
+    radial-gradient(120% 160% at 0% 0%,rgba(45,212,191,.16),transparent 58%),
+    radial-gradient(90% 140% at 100% 100%,rgba(227,178,91,.10),transparent 62%),
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -44px rgba(0,0,0,.95);
+}
+html[data-skin="hix"] .d1x-no{
+  background:linear-gradient(140deg,#0E7490,#2DD4BF 58%,#E3B25B);
+  box-shadow:0 8px 18px -10px rgba(45,212,191,.9),inset 0 1px 0 rgba(255,255,255,.4);
+}
+html[data-skin="hix"] .d1x-card{
+  border-color:var(--v104-hair);
+  background:linear-gradient(180deg,rgba(255,255,255,.052),rgba(255,255,255,.016));
+}
+html[data-skin="hix"] .d1x-nav{
+  background:rgba(10,15,25,.82);
+  border-color:var(--v104-hair);
+}
+html[data-skin="hix"] .d1x-tick{color:var(--acc-t)}
+html[data-skin="hix"] .d1x-cta{
+  border-color:rgba(45,212,191,.32);
+  background:
+    radial-gradient(120% 200% at 0% 0%,rgba(45,212,191,.18),transparent 58%),
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+}
+html[data-skin="hix"] .d1x-clock{color:#EAFBF7}
+
+
+/* ───────────────────────── 11. v99 공통 그라데이션 토큰 ───────────────────────── */
+html{
+  --v99-brand:#2DD4BF;
+  --v99-grad-a:linear-gradient(135deg,#0E7490 0%,#2DD4BF 54%,#34D399 100%);
+}
+html[data-grad="soft"]{--v99-grad-a:linear-gradient(135deg,#0E7490 0%,#2DD4BF 100%)}
+html[data-skin="hix"][data-grad="on"] .hdr .nav a.on::after{
+  background:linear-gradient(90deg,#2DD4BF,#E3B25B);
+}
+
+/* 라이트 테마 — 어두운 3D 배경은 쓰지 않는다(밝은 판 위에 검은 캔버스가 비치면 대비가 무너진다) */
+html[data-theme="light"] #scroll-bg-canvas{display:none!important}
+html[data-theme="light"] body{background-color:var(--paper)}
+html[data-theme="light"] #v97-badge{display:none!important}
+
+/* 라이트 테마에서도 판만은 같은 결로 — 색은 각 스킨이 지킨다 */
+html[data-theme="light"] .sec{padding:52px 0}
+html[data-theme="light"] .card,
+html[data-theme="light"] .fcard,
+html[data-theme="light"] .tool,
+html[data-theme="light"] .post{border-radius:var(--r)}
+
+/* 320px — 여백을 줄여 넘침을 막는다 */
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  html[data-skin="hix"] .sec{padding:40px 0}
+}
