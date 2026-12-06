@@ -225,17 +225,72 @@ def load():
         _c['chapters'] = [ch for ch in _c.get('chapters', []) if ch.get('lectures')]
     courses['courses'] = [c for c in courses['courses'] if c.get('chapters')]
     covers = load_covers([t['id'] for t in raw['transcripts']])
+    # v110 — 나노바나나 프로 실사 인포그래픽: 완성된 (회차, 슬롯) 카드에만 표지를 붙인다.
+    #   data/nanobanana.json은 tools_v110_images_1206.py가 manifest.json(읽기 전용)에서 만든다.
+    nb = attach_nanobanana(info8)
+    hw = load_handwrite()
     split_map = info8_split_map(info8)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted, nb, hw
+
+
+def attach_nanobanana(info8):
+    """완성된 나노바나나 프로 이미지가 있는 카드에 c['nb']=경로를 단다(없으면 손대지 않는다).
+
+    그림이 아직 없는 슬롯은 예전 3D 그림 2장(fig1·fig2)을 그대로 쓰고, 화면(if8Visual)이
+    c['nb']가 있으면 실사 인포그래픽을 먼저 보여 주고 로드 실패 시 3D 그림으로 돌아간다.
+    """
+    p = os.path.join(ROOT, 'data', 'nanobanana.json')
+    if not os.path.exists(p):
+        return {'meta': {'images': 0, 'lectures': 0, 'cards': 0}, 'slots': {}, 'base': ''}
+    d = json.load(open(p, encoding='utf-8'))
+    cards = 0
+    lecs = set()
+    for lec, slots in d.get('slots', {}).items():
+        for c in info8['cards'].get(lec, []):
+            if c['card_no'] in slots:
+                c['nb'] = 'nb/%s_%d.webp' % (lec, c['card_no'])
+                cards += 1
+                lecs.add(lec)
+    d['meta']['cards'] = cards
+    d['meta']['lectures_inapp'] = len(lecs)
+    print('나노바나나 인포그래픽: 생성 %d장 · 앱 반영 %d장(%d회차)' % (d['meta'].get('images', 0), cards, len(lecs)))
+    return d
+
+
+def load_handwrite():
+    """v110 — 손필기 6장(내일 1교시 독서와작문 4장 · 2교시 물리학Ⅰ 2장)을 base64로 품는다.
+
+    단일본(내려받은 HTML)은 인터넷 없이도 6장이 바로 떠야 하므로 CSS 글꼴·표지와 같은 방식으로
+    HTML 안에 박는다. 분할 배포본은 tools_split_deploy.py가 정적 파일(hw/*.webp)로 바꾼다.
+    """
+    p = os.path.join(ROOT, 'data', 'handwrite.json')
+    if not os.path.exists(p):
+        return {'meta': {'count': 0}, 'items': []}
+    d = json.load(open(p, encoding='utf-8'))
+    for it in d['items']:
+        fp = os.path.join(ROOT, 'data', it['file'])
+        assert os.path.exists(fp), '손필기 그림 없음: ' + fp
+        with open(fp, 'rb') as fh:
+            it['src'] = 'data:image/webp;base64,' + base64.b64encode(fh.read()).decode('ascii')
+        it['bytes'] = os.path.getsize(fp)
+    print('손필기 %d장 · %.2fMB(base64)' % (len(d['items']), sum(i['bytes'] for i in d['items']) / 1048576))
+    return d
 
 
 def info8_split_map(info8):
-    """v96 — 8단 3D 그림 1,680장을 deed.page 3개 사이트에 35회차씩 나누는 맵.
+    """v96 — 8단 3D 그림 1,680장을 deed.page 3개 사이트에 나누는 맵.
 
-    회차(lecture) id를 정렬해 앞 35 · 가운데 35 · 끝 35로 자른다. 한 회차의 16장이
-    같은 사이트에 모이고, 세 사이트의 합집합이 105회차·1,680장과 정확히 같다.
-    규칙은 배포 스크립트(deploy/exam2_full/tools_build_img_sites.py)와 동일해야 한다.
+    v110 — 회차를 정렬해 35개씩 자르는 계산 대신, **이미 배포된 그림 사이트의 실제 배치**
+    (data/info8_split.json = deploy/exam2_full/img_sites/split_map.json의 앱 회차 부분)를 쓴다.
+    v109까지는 계산식(35·35·나머지)과 앱 회차 목록이 서로 달라져 t1117p1 등 7회차의
+    그림 주소가 404가 났다(다른 사이트를 가리킴). 실제 배치를 읽어 그 어긋남을 없앤다.
     """
+    p = os.path.join(ROOT, 'data', 'info8_split.json')
+    if os.path.exists(p):
+        m = json.load(open(p, encoding='utf-8'))
+        assert set(m) == set(info8['cards']), 'info8_split.json과 회차 목록 불일치: %s' % sorted(set(info8['cards']) - set(m))[:3]
+        assert set(m.values()) <= {1, 2, 3}, 'info8_split.json 사이트 번호 확인'
+        return m
     lecs = sorted(info8['cards'])
     # 회차가 늘어도 사이트 1·2의 구성이 바뀌지 않도록 35회차 고정으로 자른다(나머지는 3번).
     per = 35 if len(lecs) >= 105 else len(lecs) // 3
@@ -337,7 +392,9 @@ def font_css():
     return css
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted=None):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted=None, nb=None, hw=None):
+    nb = nb or {'meta': {}, 'slots': {}, 'base': ''}
+    hw = hw or {'meta': {'count': 0}, 'items': []}
     rawjs, raw_parts = raw_block(raw)
     css = font_css() + '\n' + open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -420,6 +477,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v108_css = os.path.join(ROOT, 'src', 'v108.css')
     if os.path.exists(v108_css):
         css = css + '\n' + open(v108_css, encoding='utf-8').read()
+    # V110 레이어 — 손필기 6장(#/handwrite)·나노바나나 실사 인포그래픽 카드 스타일. 항상 뒤(스킨 위).
+    v110_css = os.path.join(ROOT, 'src', 'v110.css')
+    if os.path.exists(v110_css):
+        css = css + '\n' + open(v110_css, encoding='utf-8').read()
     v107_css = os.path.join(ROOT, 'src', 'v107.css')
     if os.path.exists(v107_css):
         css = css + '\n' + open(v107_css, encoding='utf-8').read()
@@ -489,6 +550,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v108 = os.path.join(ROOT, 'src', 'v108.js')
     if os.path.exists(v108) and '  /* V108_INSERT */' in js:
         js = js.replace('  /* V108_INSERT */', open(v108, encoding='utf-8').read())
+    # V110 레이어 — 손필기 6장 뷰·홈 D-1 손필기 띠·확대 보기. v108 뒤(부팅 직전)에 합친다.
+    v110 = os.path.join(ROOT, 'src', 'v110.js')
+    if os.path.exists(v110) and '  /* V110_INSERT */' in js:
+        js = js.replace('  /* V110_INSERT */', open(v110, encoding='utf-8').read())
     # V107 레이어 — 암기 가림막 7모드·2028 5등급 계산기·정밀 카운트다운·한 페이지 5버전.
     v107 = os.path.join(ROOT, 'src', 'v107.js')
     if os.path.exists(v107) and '  /* V107_INSERT */' in js:
@@ -542,6 +607,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const STUDYCAL=' + js_json(studycal) + ';\n'
         'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
+        # v110 — 나노바나나 프로 실사 인포그래픽(회차·슬롯별 WebP, deed.site 호스팅) + 손필기 6장.
+        'window.NB_IMG_BASE=' + js_json(nb.get('base') or '') + ';\n'
+        'const NBMETA=' + js_json(nb.get('meta', {})) + ';\n'
+        'const HW=' + js_json(hw) + ';\n'
     )
     out = head.replace('/*DATA*/', payload + js)
     # 5단원 「카메라와 워커」 흔적 완전 제거 — 남은 참조는 중립 표기로 바꾼다.
@@ -552,10 +621,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted, nb, hw = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted, nb, hw)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
