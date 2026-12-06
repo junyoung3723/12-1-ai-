@@ -47,7 +47,7 @@ def main():
     if mc:
         cover_ids = list(json.loads(mc.group(1)).keys())
         data = data[:mc.start()] + data[mc.end():]
-        assert len(cover_ids) == 105, '표지 이미지 105장 확인(현재 %d)' % len(cover_ids)
+        assert len(cover_ids) == 106, '표지 이미지 106장 확인(현재 %d)' % len(cover_ids)
 
     # v94 — 8단 3D 그림 1,680장(info8_img/)을 정적 폴더로 두고, 호스팅 주소 대신 상대경로를 쓰게 한다.
     mi = re.search(r'window\.INFO8_IMG_BASE="[^"]*";', data)
@@ -55,6 +55,12 @@ def main():
         data = data[:mi.start()] + 'window.INFO8_IMG_BASE="";' + data[mi.end():]
     else:
         print('WARN: INFO8_IMG_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+    # v101 — 새 회차(r101) 8단 그림은 이 사이트의 같은 폴더(info8_img/)에서 상대경로로 받는다.
+    mo = re.search(r'window\.INFO8_IMG_OVERRIDE=\{[^}]*\};', data)
+    if mo:
+        data = data[:mo.start()] + 'window.INFO8_IMG_OVERRIDE={"h20261013p4bio":""};' + data[mo.end():]
+    else:
+        print('WARN: INFO8_IMG_OVERRIDE 설정을 찾지 못했습니다 (기본 주소로 동작)')
     # v97 — 스크롤 배경 120프레임·12초 영상을 같은 폴더의 정적 파일로 받게 한다.
     mbg = re.search(r'window\.BG_FRAME_BASE="[^"]*";', data)
     if mbg:
@@ -96,10 +102,10 @@ def main():
             assert os.path.exists(p), '표지 이미지 없음: ' + p
             shutil.copyfile(p, os.path.join(cov_dst, cid + '.jpg'))
             n += 1
-        assert n == 105, '표지 이미지 복사 105장 확인'
+        assert n == 106, '표지 이미지 복사 106장 확인'
         cmap = {cid: 'covers/%s.jpg' % cid for cid in cover_ids}
         open(os.path.join(OUT, 'covers.js'), 'w', encoding='utf-8').write(
-            '/* v78 표지 이미지 105장 — 분할본은 정적 파일 상대경로 */\n'
+            '/* v78 표지 이미지 106장 — 분할본은 정적 파일 상대경로 */\n'
             + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
         print('covers', n, '장 →', cov_dst)
     # v94 — 8단 3D 그림 1,680장 복사
@@ -108,7 +114,7 @@ def main():
     shutil.rmtree(img_dst, ignore_errors=True)
     shutil.copytree(img_src, img_dst)
     n_img = len([f for f in os.listdir(img_dst) if f.lower().endswith('.jpg')])
-    assert n_img == 1680, 'info8_img 1,680장 복사 확인(현재 %d장)' % n_img
+    assert n_img == 1696, 'info8_img 1,696장 복사 확인(현재 %d장)' % n_img
     print('info8_img', n_img, '장 →', img_dst)
     # v97 — 스크롤 배경 120프레임 + 12초 영상
     bg_src = os.path.join(ROOT, 'assets', 'bg_frames')

@@ -1,0 +1,216 @@
+{
+ "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/",
+ "at": "2026-12-06 15:35 KST",
+ "checks": {},
+ "viewports": {
+  "desktop": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "counts": {
+    "lectures": 106,
+    "covers": 106,
+    "coverNew": true,
+    "coverBytes": 25,
+    "info4": 424,
+    "info4Lecs": 106,
+    "info8": 848,
+    "info8Lecs": 106,
+    "aiNew": true,
+    "comments": 210,
+    "newLecTitle": "10/13 4교시 생명과학 — 자율신경계·항이뇨호르몬(ADH)·옥시토신·항상성",
+    "newLecChars": 3109
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 16,
+    "widths": [
+     480
+    ],
+    "srcs": [
+     "info8_img/h20261013p4bio_1_1.jpg",
+     "info8_img/h20261013p4bio_1_2.jpg",
+     "info8_img/h20261013p4bio_2_1.jpg",
+     "info8_img/h20261013p4bio_2_2.jpg",
+     "info8_img/h20261013p4bio_3_1.jpg",
+     "info8_img/h20261013p4bio_3_2.jpg",
+     "info8_img/h20261013p4bio_4_1.jpg",
+     "info8_img/h20261013p4bio_4_2.jpg",
+     "info8_img/h20261013p4bio_5_1.jpg",
+     "info8_img/h20261013p4bio_5_2.jpg",
+     "info8_img/h20261013p4bio_6_1.jpg",
+     "info8_img/h20261013p4bio_6_2.jpg",
+     "info8_img/h20261013p4bio_7_1.jpg",
+     "info8_img/h20261013p4bio_7_2.jpg",
+     "info8_img/h20261013p4bio_8_1.jpg",
+     "info8_img/h20261013p4bio_8_2.jpg"
+    ],
+    "captionLens": [
+     64,
+     61,
+     56,
+     56,
+     52,
+     55,
+     48,
+     51,
+     53,
+     56,
+     48,
+     52,
+     55,
+     53,
+     54,
+     50
+    ],
+    "overflow": 0
+   },
+   "regression": {
+    "info8Tiles": 106,
+    "tileNew": true,
+    "banners": 10,
+    "fsize": 1,
+    "fullOverflow": 0
+   },
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "if8new": true,
+    "captions": true,
+    "console0": true
+   }
+  },
+  "mobile": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "counts": {
+    "lectures": 106,
+    "covers": 106,
+    "coverNew": true,
+    "coverBytes": 25,
+    "info4": 424,
+    "info4Lecs": 106,
+    "info8": 848,
+    "info8Lecs": 106,
+    "aiNew": true,
+    "comments": 210,
+    "newLecTitle": "10/13 4교시 생명과학 — 자율신경계·항이뇨호르몬(ADH)·옥시토신·항상성",
+    "newLecChars": 3109
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 16,
+    "widths": [
+     480
+    ],
+    "srcs": [
+     "info8_img/h20261013p4bio_1_1.jpg",
+     "info8_img/h20261013p4bio_1_2.jpg",
+     "info8_img/h20261013p4bio_2_1.jpg",
+     "info8_img/h20261013p4bio_2_2.jpg",
+     "info8_img/h20261013p4bio_3_1.jpg",
+     "info8_img/h20261013p4bio_3_2.jpg",
+     "info8_img/h20261013p4bio_4_1.jpg",
+     "info8_img/h20261013p4bio_4_2.jpg",
+     "info8_img/h20261013p4bio_5_1.jpg",
+     "info8_img/h20261013p4bio_5_2.jpg",
+     "info8_img/h20261013p4bio_6_1.jpg",
+     "info8_img/h20261013p4bio_6_2.jpg",
+     "info8_img/h20261013p4bio_7_1.jpg",
+     "info8_img/h20261013p4bio_7_2.jpg",
+     "info8_img/h20261013p4bio_8_1.jpg",
+     "info8_img/h20261013p4bio_8_2.jpg"
+    ],
+    "captionLens": [
+     64,
+     61,
+     56,
+     56,
+     52,
+     55,
+     48,
+     51,
+     53,
+     56,
+     48,
+     52,
+     55,
+     53,
+     54,
+     50
+    ],
+    "overflow": 0
+   },
+   "regression": {
+    "info8Tiles": 106,
+    "tileNew": true,
+    "banners": 10,
+    "fsize": 1,
+    "fullOverflow": 0
+   },
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "if8new": true,
+    "captions": true,
+    "console0": true
+   }
+  }
+ },
+ "shots": {
+  "info8": "/workspace/work/v101-live-info8.png",
+  "desktop": "/workspace/work/v101-live-desktop.png"
+ },
+ "ok": true
+}

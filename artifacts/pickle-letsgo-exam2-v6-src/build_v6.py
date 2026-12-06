@@ -66,15 +66,15 @@ def load():
     pplx = json.load(open(ppath, encoding='utf-8')) if os.path.exists(ppath) else {'meta': {}, 'sessions': []}
     v7path = os.path.join(ROOT, 'data', 'v7.json')
     v7 = json.load(open(v7path, encoding='utf-8')) if os.path.exists(v7path) else {'mock': {'subjects': [], 'items': {}, 'prep': {}}, 'cheat': {'subjects': [], 'items': {}}, 'meta': {}}
-    # 4단 인포그래픽 105회차 × 4장 = 420장 (data/infographics4.json → const INFO4)
+    # 4단 인포그래픽 106회차 × 4장 = 424장 (data/infographics4.json → const INFO4)
     # 2학기 학사일정·수행 기록 — 베이즈 올인원 캘린더 추출본(공부 데이터만) → const STUDYCAL
     sc_path = os.path.join(ROOT, 'data', 'study_calendar.json')
     studycal = json.load(open(sc_path, encoding='utf-8')) if os.path.exists(sc_path) else {'meta': {}, 'kinds': {}, 'items': []}
     i8_path = os.path.join(ROOT, 'data', 'infographics8.json')
     assert os.path.exists(i8_path), '8단 인포그래픽 데이터(data/infographics8.json)가 없습니다'
     info8 = json.load(open(i8_path, encoding='utf-8'))
-    assert len(info8['cards']) == 105, '8단 인포그래픽: 회차 105개 확인'
-    assert sum(len(v) for v in info8['cards'].values()) == 840, '8단 인포그래픽: 카드 840장 확인'
+    assert len(info8['cards']) == 106, '8단 인포그래픽: 회차 106개 확인'
+    assert sum(len(v) for v in info8['cards'].values()) == 848, '8단 인포그래픽: 카드 848장 확인'
     assert all(len(v) == 8 and [c['card_no'] for c in v] == list(range(1, 9)) for v in info8['cards'].values()), '8단 인포그래픽: 회차당 8장·번호 확인'
     assert all([c['type'] for c in v] == ['concept', 'process', 'matrix', 'trap_check', 'compare', 'keywords', 'solve_flow', 'checklist'] for v in info8['cards'].values()), '8단 인포그래픽: 카드 유형 순서 확인'
     # v94 — 카드마다 3D 구체화 그림 2장(fig1·fig2) + 한국어 캐션. v90의 SVG 키는 없다.
@@ -85,15 +85,15 @@ def load():
     img_dir = os.path.join(ROOT, 'data', 'info8_img')
     assert os.path.isdir(img_dir), '8단 3D 그림 폴더(data/info8_img)가 없습니다'
     img_files = set(f for f in os.listdir(img_dir) if f.lower().endswith('.jpg'))
-    assert len(img_files) == 1680, '8단 3D 그림 1,680장 확인(현재 %d장)' % len(img_files)
+    assert len(img_files) == 1696, '8단 3D 그림 1,696장 확인(현재 %d장)' % len(img_files)
     fig_missing = [c[k] for v in info8['cards'].values() for c in v for k in ('fig1', 'fig2')
                    if c[k].split('/', 1)[-1] not in img_files]
     assert not fig_missing, '8단 3D 그림 파일 없음: %s' % fig_missing[:3]
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
-    assert len(info4['cards']) == 105, '4단 인포그래픽: 회차 105개 확인'
-    assert sum(len(v) for v in info4['cards'].values()) == 420, '4단 인포그래픽: 카드 420장 확인'
+    assert len(info4['cards']) == 106, '4단 인포그래픽: 회차 106개 확인'
+    assert sum(len(v) for v in info4['cards'].values()) == 424, '4단 인포그래픽: 카드 424장 확인'
     assert all(len(v) == 4 and [c['card_no'] for c in v] == [1, 2, 3, 4] for v in info4['cards'].values()), '4단 인포그래픽: 회차당 카드 4장·번호 확인'
     assert all(c['type'] == t for v in info4['cards'].values() for c, t in zip(v, ['concept', 'process', 'matrix', 'trap_check'])), '4단 인포그래픽: 카드 유형 순서 확인'
     scope_path = os.path.join(ROOT, 'data', 'manus-q-exam-scope-2026-12.json')
@@ -143,14 +143,15 @@ def info8_split_map(info8):
     규칙은 배포 스크립트(deploy/exam2_full/tools_build_img_sites.py)와 동일해야 한다.
     """
     lecs = sorted(info8['cards'])
-    assert len(lecs) == 105, '8단 인포그래픽 회차 105개 확인(현재 %d)' % len(lecs)
+    assert len(lecs) == 106, '8단 인포그래픽 회차 106개 확인(현재 %d)' % len(lecs)
     per = len(lecs) // 3
     m = {}
     for i in range(3):
         group = lecs[i * per:(i + 1) * per] if i < 2 else lecs[2 * per:]
         for l in group:
             m[l] = i + 1
-    assert [sum(1 for v in m.values() if v == i) for i in (1, 2, 3)] == [35, 35, 35], '분산 맵 35·35·35 확인'
+    # 106회차 = 35 · 35 · 36 (마지막 사이트에 한 회차가 더 붙는다)
+    assert [sum(1 for v in m.values() if v == i) for i in (1, 2, 3)] == [per, per, len(lecs) - 2 * per], '분산 맵 확인'
     return m
 
 
@@ -167,12 +168,12 @@ def load_covers(ids, expect_ids=None):
     for f in files:
         with open(os.path.join(d, f), 'rb') as fh:
             cov[f[:-4]] = 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode('ascii')
-    assert len(cov) == 105, '표지 이미지 105장 확인(현재 %d장)' % len(cov)
+    assert len(cov) == 106, '표지 이미지 106장 확인(현재 %d장)' % len(cov)
     missing = sorted(set(ids) - set(cov))
     extra = sorted(set(cov) - set(ids))
     assert not missing and not extra, '표지 이미지-회차 1:1 불일치: 없음=%s 초과=%s' % (missing, extra)
     if expect_ids is not None:
-        assert set(cov) == set(expect_ids), '표지 이미지가 lectures_105.json의 105개 ID와 다릅니다'
+        assert set(cov) == set(expect_ids), '표지 이미지가 회차 ID와 다릅니다'
     return cov
 
 
@@ -263,7 +264,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     info4_css = os.path.join(ROOT, 'src', 'info4.css')
     if os.path.exists(info4_css):
         css = css + '\n' + open(info4_css, encoding='utf-8').read()
-    # INFO8 레이어 — 8단 인포그래픽(840장) 카드·인덱스·앱 도크. INFO4 뒤, v67 앞.
+    # INFO8 레이어 — 8단 인포그래픽(848장) 카드·인덱스·앱 도크. INFO4 뒤, v67 앞.
     info8_css = os.path.join(ROOT, 'src', 'info8.css')
     if os.path.exists(info8_css):
         css = css + '\n' + open(info8_css, encoding='utf-8').read()
@@ -388,6 +389,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         # 분할 배포본(tools_split_deploy.py IMG_MODE=local)은 이 값을 빈 문자열로 바꿔 상대경로로 받는다.
         'window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/";\n'
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
+        # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
+        #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.
+        'window.INFO8_IMG_OVERRIDE=' + js_json({'h20261013p4bio': 'https://junyoung3723.github.io/jarvis-field-notes/exam2/'}) + ';\n'
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
         + rawjs +
