@@ -398,6 +398,7 @@
         </details>
         <button class="icon-btn" data-v67="zen" title="집중 모드 (F)" aria-label="집중 모드 켜기·끄기" aria-pressed="${document.documentElement.hasAttribute('data-zen')}">${ic('target')}</button>
         ${SKIN_THEME_TOGGLE[state.skin] ? `<button class="icon-btn" data-act="theme" title="라이트/다크 전환" aria-label="라이트·다크 전환">${ic(state.theme === 'dark' ? 'sun' : 'moon')}</button>` : ''}
+        ${v95ViewMenu()}
       </div>
     </div></header>
     ${d3Bar()}
@@ -422,6 +423,7 @@
     return `${chrome('#/')}
     <main class="wrap">
       ${editorialHero()}
+      ${v95ScopeBoard()}
       ${v67HomeTop()}
       <section class="brief">
         <div class="brief-hd">
@@ -465,6 +467,9 @@
           <a class="btn btn-sm" href="#/links">세션 링크</a>
         </div>
       </section>
+
+      ${v95Graphs()}
+      ${v95Tables()}
 
       <section class="sec" style="border-top:0;padding-top:16px">
         <div class="sec-hd">
@@ -2574,6 +2579,7 @@
     if (!keepY) window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
     try { v67After(h); } catch (e) { }
     try { editorialAfter(h); } catch (e) { }
+    try { v95After(h); } catch (e) { }
   }
 
   function mobTabSync() {
@@ -3073,6 +3079,7 @@
   /* V67_INSERT */
   /* EDITORIAL_INSERT */
   /* WALLPAPER_INSERT */
+  /* V95_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }

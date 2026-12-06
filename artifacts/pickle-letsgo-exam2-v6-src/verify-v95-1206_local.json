@@ -1,0 +1,383 @@
+{
+ "target": "file:///workspace/work/12-1-ai-/artifacts/exam2-full-1019-1201-app.html",
+ "data": {
+  "transcripts": 105,
+  "info8_cards": 840,
+  "figures": 1680,
+  "covers": 105,
+  "scope_days": 3,
+  "scope_slots": 6,
+  "scope_subjects": 8,
+  "scope_taken": 6,
+  "errors": []
+ },
+ "page": {
+  "desktop": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "scopeBoard": 1,
+   "scopeSlots": 8,
+   "scopeBadges": 8,
+   "camWorker": 2,
+   "charts": 3,
+   "chart1Bars": 7,
+   "chart2Dots": 3,
+   "chart3Arcs": 4,
+   "tables": 3,
+   "tableRows": 21,
+   "cube": 1,
+   "bg": true,
+   "motion": "on",
+   "hdrMode": "flow",
+   "hdr0": {
+    "y": 0,
+    "pos": "static"
+   },
+   "cube0": "translateZ(0px) rotateX(-16deg) rotateY(-26deg) scale(1)",
+   "hdr600": {
+    "y": -600
+   },
+   "cube600": "translateZ(-20.5px) rotateX(4.53deg) rotateY(134.74deg) scale(0.874)",
+   "stageP": "0.789",
+   "overflow600": 0,
+   "scroll0Overflow": 0,
+   "fonts": {
+    "batang": {
+     "attr": "batang",
+     "fam": "\"Gowun Batang\", \"Nanum Myeongjo\", Batang, ",
+     "stored": "batang"
+    },
+    "myeongjo": {
+     "attr": "myeongjo",
+     "fam": "\"Iowan Old Style\", \"Palatino Linotype\", Pa",
+     "stored": "myeongjo"
+    },
+    "mono": {
+     "attr": "mono",
+     "fam": "ui-monospace, SFMono-Regular, \"SF Mono\", D",
+     "stored": "mono"
+    },
+    "sans": {
+     "attr": "sans",
+     "fam": "\"Pretendard Variable\", Pretendard, -apple-",
+     "stored": "sans"
+    }
+   },
+   "motionOff": {
+    "attr": "off",
+    "bg": false
+   },
+   "motionOn": {
+    "attr": "on",
+    "bg": true
+   },
+   "hdrSticky": {
+    "attr": "sticky",
+    "pos": "sticky"
+   },
+   "hdrFlow": {
+    "attr": "flow",
+    "pos": "static"
+   },
+   "metricRows": 7,
+   "prioFirst": "1 독서와작문 4·5·6단원 (134~221쪽) + 학습지 12/07 (월) 1교시 09:10 22/22 321,102자 0회 강의 치트 코멘트 실전",
+   "if8Figs": 16,
+   "if8Loaded": 16,
+   "if8Miss": 0,
+   "lectureConsole": 0,
+   "lectureException": 0,
+   "homeConsole": 0
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "scopeBoard": 1,
+   "scopeSlots": 8,
+   "scopeBadges": 8,
+   "camWorker": 2,
+   "charts": 3,
+   "chart1Bars": 7,
+   "chart2Dots": 3,
+   "chart3Arcs": 4,
+   "tables": 3,
+   "tableRows": 21,
+   "cube": 1,
+   "bg": true,
+   "motion": "on",
+   "hdrMode": "flow",
+   "hdr0": {
+    "y": 0,
+    "pos": "static"
+   },
+   "cube0": "translateZ(0px) rotateX(-16deg) rotateY(-26deg) scale(1)",
+   "hdr600": {
+    "y": -600
+   },
+   "cube600": "translateZ(-20.5px) rotateX(4.53deg) rotateY(134.74deg) scale(0.874)",
+   "stageP": "0.789",
+   "overflow600": 0,
+   "scroll0Overflow": 0,
+   "fonts": {
+    "batang": {
+     "attr": "batang",
+     "fam": "\"Gowun Batang\", \"Nanum Myeongjo\", Batang, ",
+     "stored": "batang"
+    },
+    "myeongjo": {
+     "attr": "myeongjo",
+     "fam": "\"Iowan Old Style\", \"Palatino Linotype\", Pa",
+     "stored": "myeongjo"
+    },
+    "mono": {
+     "attr": "mono",
+     "fam": "ui-monospace, SFMono-Regular, \"SF Mono\", D",
+     "stored": "mono"
+    },
+    "sans": {
+     "attr": "sans",
+     "fam": "\"Pretendard Variable\", Pretendard, -apple-",
+     "stored": "sans"
+    }
+   },
+   "motionOff": {
+    "attr": "off",
+    "bg": false
+   },
+   "motionOn": {
+    "attr": "on",
+    "bg": true
+   },
+   "hdrSticky": {
+    "attr": "sticky",
+    "pos": "sticky"
+   },
+   "hdrFlow": {
+    "attr": "flow",
+    "pos": "static"
+   },
+   "metricRows": 7,
+   "prioFirst": "1 독서와작문 4·5·6단원 (134~221쪽) + 학습지 12/07 (월) 1교시 09:10 22/22 321,102자 0회 강의 치트 코멘트 실전",
+   "if8Figs": 16,
+   "if8Loaded": 16,
+   "if8Miss": 0,
+   "lectureConsole": 0,
+   "lectureException": 0,
+   "homeConsole": 0
+  }
+ },
+ "ok": true
+}
