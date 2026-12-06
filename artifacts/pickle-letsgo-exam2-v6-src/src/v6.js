@@ -1577,6 +1577,7 @@
         <div class="sub"><span class="cm-type">${esc(ty.label)}</span>${l ? `<span class="muted">${esc(l.title)}</span>` : ''}</div>
       </div><button class="icon-btn" data-close aria-label="닫기">${ic('close')}</button></div>
       <div class="sheet-bd">
+        ${typeof sigFig === 'function' ? sigFig(c) : ''}
         <div class="cm-d-clean">${esc(c.clean)}</div>
         <div class="pl-card" style="margin-top:16px"><h4>왜 중요한가</h4><p style="margin:0;font-size:15px;line-height:1.72;color:var(--ink2)">${esc(c.note)}</p></div>
         <details class="cm-raw"><summary>수업 전사 원문 보기</summary><blockquote>「${esc(c.quote)}」</blockquote></details>
@@ -2664,6 +2665,7 @@
     try { editorialAfter(h); } catch (e) { }
     try { v95After(h); } catch (e) { }
     try { v97After(h); } catch (e) { }
+    try { v106After(h); } catch (e) { }
     try { v99After(h); } catch (e) { }
     try { v103After(h); } catch (e) { }
   }
@@ -3170,6 +3172,7 @@
   /* V99_INSERT */
   /* V100_INSERT */
   /* V103_INSERT */
+  /* V106_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
