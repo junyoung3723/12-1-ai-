@@ -407,7 +407,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v89 · 2026-12-05)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v97 · 2026-12-06)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -2061,6 +2061,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 120프레임 배경 · 12컷 공부 영상)</h4><div class="focus-list">
+          <div class="fi"><b>스크롤하면 배경이 흐릅니다</b> — 공부 장면 12컷(새벽 책상·책장·물리 파동·정치·법·영어·생명과학 DNA·미적분 그래프·포모도로·비 오는 밤·요약 카드·교실 아침·별밤)을 12초·120프레임 영상으로 이어 붙였습니다. 페이지를 내리는 만큼 <code>bg_frames/frame_001.jpg</code> → <code>frame_120.jpg</code>가 따라 흐르고, 프레임 사이는 반투명으로 겹쳐 그립니다.</div>
+          <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>스크롤 영상(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 어두운 반투명 막(<code>rgba(11,12,16,.72)</code>)을 덮었습니다.</div>
+          <div class="fi"><b>프레임 배지 · 영상 열기</b> — 화면 오른쪽 아래 <code>🎬 001 / 120</code>으로 지금 배경 프레임을 보여 주고, 옆의 <a href="${esc(v97VideoUrl())}" target="_blank" rel="noopener">12초 영상</a> 버튼으로 원본 MP4(1280×720)를 바로 엽니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v94 · 2026-12-06 (8단 인포그래픽 3D 그림 1,680장)</h4><div class="focus-list">
           <div class="fi"><b>카드마다 3D 그림 2장</b> — ${nf(IF8_CARDS)}장 카드 전부에 480×360 3D 구체화 그림을 2장씩, 모두 <b>${nf(IF8_CARDS * 2)}장</b>. 그림 바로 아래에 그림을 읽는 한국어 설명 한 줄(35~70자)을 붙였습니다.</div>
           <div class="fi"><b>SVG 도식 → 3D 그림</b> — v90의 선 도식 ${nf(IF8_CARDS)}개를 걷어내고 같은 자리에 그림을 놓았습니다. 8단 데이터는 3.3MB에서 0.9MB로 가벼워지고, 그림은 정적 파일(<code>info8_img/</code>)로 따로 내려받습니다.</div>
@@ -2597,6 +2602,7 @@
     try { v67After(h); } catch (e) { }
     try { editorialAfter(h); } catch (e) { }
     try { v95After(h); } catch (e) { }
+    try { v97After(h); } catch (e) { }
   }
 
   function mobTabSync() {
@@ -3097,6 +3103,7 @@
   /* EDITORIAL_INSERT */
   /* WALLPAPER_INSERT */
   /* V95_INSERT */
+  /* V97_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
