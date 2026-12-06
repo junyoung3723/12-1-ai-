@@ -1,0 +1,241 @@
+{
+ "target": "http://127.0.0.1:36481/exam2-full-1019-1201-app.html",
+ "at": "2026-12-06 16:46 KST",
+ "checks": {},
+ "viewports": {
+  "desktop": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "counts": {
+    "lectures": 112,
+    "covers": 112,
+    "coverNew": true,
+    "coverBytes": 10423,
+    "info4": 448,
+    "info4Lecs": 112,
+    "info8": 896,
+    "info8Lecs": 112,
+    "aiNew": true,
+    "physBoost": true,
+    "comments": 235,
+    "newLecTitle": "11/18 1교시 미적분Ⅰ — 삼차함수 개형·속도와 가속도·정적분",
+    "newLecChars": 6466,
+    "apps": 112,
+    "appNew": true
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 0,
+    "widths": [
+     0
+    ],
+    "srcs": [
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_2_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_2_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_3_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_3_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_4_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_4_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_5_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_5_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_6_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_6_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_7_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_7_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_8_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_8_2.jpg"
+    ],
+    "captionLens": [
+     57,
+     59,
+     58,
+     60,
+     44,
+     54,
+     56,
+     60,
+     54,
+     38,
+     41,
+     42,
+     42,
+     56,
+     50,
+     59
+    ],
+    "overflow": 0
+   },
+   "links": {
+    "linksPage": true,
+    "linksPageText": "baze136.deed.page 열기 ",
+    "footer": true,
+    "count": 2
+   },
+   "regression": {
+    "info8Tiles": 112,
+    "tileNew": true,
+    "banners": 10,
+    "fsize": 1,
+    "fullOverflow": 0
+   },
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "if8new": true,
+    "captions": true,
+    "bazeLink": true,
+    "console0": true
+   }
+  },
+  "mobile": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "counts": {
+    "lectures": 112,
+    "covers": 112,
+    "coverNew": true,
+    "coverBytes": 10423,
+    "info4": 448,
+    "info4Lecs": 112,
+    "info8": 896,
+    "info8Lecs": 112,
+    "aiNew": true,
+    "physBoost": true,
+    "comments": 235,
+    "newLecTitle": "11/18 1교시 미적분Ⅰ — 삼차함수 개형·속도와 가속도·정적분",
+    "newLecChars": 6466,
+    "apps": 112,
+    "appNew": true
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 0,
+    "widths": [
+     0
+    ],
+    "srcs": [
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_2_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_2_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_3_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_3_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_4_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_4_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_5_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_5_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_6_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_6_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_7_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_7_2.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_8_1.jpg",
+     "https://exam2-img-3.deed.page/info8_img/zb1118calc_8_2.jpg"
+    ],
+    "captionLens": [
+     57,
+     59,
+     58,
+     60,
+     44,
+     54,
+     56,
+     60,
+     54,
+     38,
+     41,
+     42,
+     42,
+     56,
+     50,
+     59
+    ],
+    "overflow": 0
+   },
+   "links": {
+    "linksPage": true,
+    "linksPageText": "baze136.deed.page 열기 ",
+    "footer": true,
+    "count": 2
+   },
+   "regression": {
+    "info8Tiles": 112,
+    "tileNew": true,
+    "banners": 10,
+    "fsize": 1,
+    "fullOverflow": 0
+   },
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "if8new": true,
+    "captions": true,
+    "bazeLink": true,
+    "console0": true
+   }
+  }
+ },
+ "shots": {
+  "lecture-desktop": "/workspace/downloads/exam2_v102_new-lecture-desktop.png",
+  "info8-desktop": "/workspace/downloads/exam2_v102_new-info8-desktop.png",
+  "links-desktop": "/workspace/downloads/exam2_v102_links-desktop.png",
+  "home": "/workspace/downloads/exam2_v102_home.png",
+  "lecture-mobile": "/workspace/downloads/exam2_v102_new-lecture-mobile.png",
+  "info8-mobile": "/workspace/downloads/exam2_v102_new-info8-mobile.png",
+  "links-mobile": "/workspace/downloads/exam2_v102_links-mobile.png"
+ },
+ "ok": true
+}
