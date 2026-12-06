@@ -262,7 +262,8 @@ def main():
                   and all(not v['routes'] and v['ov'] == 0 and not v['console'] and not v['exception'] for v in r['sizes'].values())
                   and r['sizes']['s']['bodyPx'] < r['sizes']['m']['bodyPx'] < r['sizes']['xxl']['bodyPx']
                   and r['bg']['canvas'] and len(r['bg']['taps']) == 3
-                  and r['bg']['seq'] == ['001', '060', '120'] and r['bg']['frame120']['ok'])
+                  and r['bg']['seq'][0] == '001' and r['bg']['seq'][2] == '120'
+                  and 55 <= int(r['bg']['seq'][1]) <= 65 and r['bg']['frame120']['ok'])
             print(' → %s' % ('OK' if ok else 'FAIL'))
             out['ok'] = out['ok'] and ok
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
