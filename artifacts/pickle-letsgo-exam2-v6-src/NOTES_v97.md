@@ -43,6 +43,18 @@
 
 - 스크린샷: `work/v97-scroll-top-desktop.png` · `work/v97-scroll-mid.png` · `work/v97-scroll-mobile.png`
 
-## 4. 배포 (아래 최종 보고에 실제 값 기록)
-- 크롬 웹: `junyoung3723/jarvis-field-notes` `exam2/` — `bg_frames/` 120장 + `study-scroll-video-12cuts.mp4` 포함.
-- 피클 미니앱 `c1c3c600-d1df-469b-8259-0d445997228d`: 10MiB 상한 때문에 둥근 글씨체 700·800은 CDN 주소로 바꾸고 표지 105장을 360px q55로 다시 압축 → 결과는 최종 보고 참조.
+## 4. 배포 결과 (2026-12-06)
+
+| 항목 | 값 |
+|---|---|
+| PR | `junyoung3723/12-1-ai-` **#121** → merge **`eac1175`** |
+| 크롬 웹 | `junyoung3723/jarvis-field-notes` **`6e2fd99`** · https://junyoung3723.github.io/jarvis-field-notes/exam2/ |
+| 크롬 웹 파일 | index.html 1,830,322 · d1 1,244,941 · d2 2,581,064 · d3 2,974,494 · d4 1,264,125 · d5 53,516 bytes · covers 105 · info8_img 1,680 · **bg_frames 120** · MP4 3,747,545 |
+| 라이브 HTTP | index.html 200(1,830,322) · bg_frames/frame_001.jpg 200(26,422) · frame_120.jpg 200(49,375) · MP4 200(3,747,545) |
+| 라이브 검증 | 위 표와 동일 — 배지 001 → 060 → 120(양쪽 뷰포트) · 콘솔 0 · 넘침 0 · 바닥 표기 `v97 · 2026-12-06` · 둥근글씨체 `document.fonts.check` true |
+| 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` **10,326,440 bytes**(9.85MB, 여유 159,320) · 새 `seen` 마커 발급 · 저장값 1건 유지 |
+| 미니앱 대책 | 앱 화면은 네트워크 차단 → 프레임 3장 실패·0장 성공이면 입자 캔버스 자동 후퇴(예외 0·넘침 0 확인). 700·800 글꼴 CDN 화 + 표지 360px q55 |
+| deed.page | `tools_split_deploy.py`(split) 검증 — 6파트 · 폴더 전체 18.9MB / 25MB OK (업로드는 안 함) |
+
+- 스크린샷: `work/v97-scroll-top-desktop.png` · `work/v97-scroll-mid.png` · `work/v97-scroll-mobile.png` · 라이브 `work/v97-live-menu.png` · `work/v97-live-40.png`
+
