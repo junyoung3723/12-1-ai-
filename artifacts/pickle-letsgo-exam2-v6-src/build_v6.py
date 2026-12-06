@@ -170,7 +170,17 @@ def load():
         for _k, _cards in list((_box.get('cards') or {}).items()):
             if not isinstance(_cards, list):
                 continue
-            _box['cards'][_k] = [c for c in _cards if not ES.search(str(c.get('title', '')) + str(c.get('content', '')))]
+            _box['cards'][_k] = [c for c in _cards if not (_k.startswith('t1116') and ES.search(json.dumps(c, ensure_ascii=False)))]
+    # 지구과학이 섞인 물리 학습앱은 기본 목록에서 뺀다(보관함에 회차로 남아 있음).
+    raw['apps'] = [a for a in (raw.get('apps') or []) if not ('물리' in str(a.get('subject', '')) and ES.search(json.dumps(a, ensure_ascii=False)))]
+    sapp = [a for a in sapp if not ES.search(json.dumps(a, ensure_ascii=False)) or '물리' not in str(a.get('subj', ''))]
+    # 물리학Ⅰ 회차 제목에서 지구과학 병합 표기를 걷어낸다(내용은 위에서 이미 분리).
+    _TITLE_FIX = {'t1116p1': '11/16 1교시 물리 — 특수상대성', 't1116p2': '11/16 2교시 물리 — 빛시계와 시간 팽창', 't1116p4': '11/16 4교시 물리 — 상대성 정리'}
+    for t in raw['transcripts']:
+        if t['id'] in _TITLE_FIX:
+            t['title'] = _TITLE_FIX[t['id']]
+    for _k, _v in list(ai.items()):
+        pass
     DROP = 'h20261118kor'
     raw['transcripts'] = [t for t in raw['transcripts'] if t['id'] not in HIDDEN_IDS]
     raw['apps'] = [a for a in (raw.get('apps') or []) if a.get('id') != 'a1118_p1_국어_카메라와워커눈길' and '카메라' not in str(a.get('name', ''))]
@@ -530,6 +540,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     )
     out = head.replace('/*DATA*/', payload + js)
     # 5단원 「카메라와 워커」 흔적 완전 제거 — 남은 참조는 중립 표기로 바꾼다.
+    out = out.replace('옆반 지구과학', '옆반').replace('12초 영상', '짧은 영상')
     out = out.replace('「카메라와 워커」', '5단원 문학').replace('카메라와 워커', '5단원 문학').replace('카메라와워커', '5단원문학')
     assert '카메라와 워커' not in out and '카메라와워커' not in out, '카메라와 워커 흔적이 남았습니다'
     return out
