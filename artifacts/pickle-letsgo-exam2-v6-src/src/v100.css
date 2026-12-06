@@ -1,0 +1,232 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   V100 — 2026-12-06 (pickle-hanbyeol)
+   전체 UX 다듬기 · 마지막 부분(푸터) · 레이아웃/간격/가독성 · 상호작용/접근성
+   · 규칙은 .v100- 접두사와 html[data-v100*] 속성에만 건다(기존 레이어 불변).
+   · [hidden] 은 어떤 display 규칙보다 세게 — v99 배너 스트립/그리드 중복 표시 버그 수정.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. hidden 속성이 display:flex 등에 덮이지 않게 (v99 배너 20장 중복 수정) ── */
+[hidden] { display: none !important; }
+.v99-bn-strip[hidden], .v99-bn-grid[hidden] { display: none !important; }
+
+:root { --v100-safe: env(safe-area-inset-bottom, 0px); }
+
+/* ── 1. 푸터: 원장형 빠른 이동 카드 + 맨 위로 ─────────────────────────── */
+.footer {
+  position: relative;
+  padding: 0 0 calc(46px + var(--v100-safe));
+  margin-top: auto;
+  border-top: 1px solid var(--line2);
+  background: linear-gradient(180deg, transparent 0, var(--paper) 10%, var(--paper) 100%);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+.footer .wrap { position: relative; z-index: 1; padding-top: 22px; }
+
+.v100-fx {
+  border: 1px solid var(--line2);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+.v100-fx-hd {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; border-bottom: 1px solid var(--line);
+  background: var(--surface2);
+}
+.v100-fx-k {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 10px; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--ink3);
+}
+.v100-fx-k::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: .55; }
+
+.v100-top {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line2); border-radius: 999px;
+  background: var(--surface); color: var(--ink);
+  font-size: var(--t4); font-weight: var(--w2); letter-spacing: -.01em;
+  transition: border-color .15s, color .15s, background-color .15s;
+}
+.v100-top i { font-style: normal; font-family: var(--mono); font-size: 13px; line-height: 1; }
+.v100-top:hover, .v100-top:focus-visible { border-color: var(--acc); color: var(--acc); }
+.v100-top:active { transform: scale(.97); }
+
+.v100-chips { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.v100-chip {
+  display: flex; align-items: center; gap: 8px;
+  min-height: 48px; padding: 10px 12px;
+  border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  font-size: var(--t4); font-weight: var(--w2); color: var(--ink2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: background-color .12s, color .12s;
+}
+.v100-chip b {
+  font-family: var(--mono); font-size: 10px; font-weight: var(--w2);
+  color: var(--ink4); letter-spacing: .04em; flex: none;
+}
+.v100-chip:hover { background: var(--surface2); color: var(--ink); }
+.v100-chip.on { color: var(--acc); box-shadow: inset 0 2px 0 var(--acc); }
+.v100-chip.on b { color: var(--acc); }
+.v100-chips .v100-chip:nth-child(6n) { border-right: 0; }
+.v100-chips .v100-chip:nth-child(n + 7) { border-bottom: 0; }
+
+@media (max-width: 760px) {
+  .v100-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v100-chips .v100-chip:nth-child(6n) { border-right: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(3n) { border-right: 0; }
+  .v100-chips .v100-chip:nth-child(n + 7) { border-bottom: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(n + 4) { border-bottom: 0; }
+}
+@media (max-width: 340px) {
+  .v100-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v100-chip { min-height: 46px; padding: 9px 10px; }
+  .v100-chips .v100-chip:nth-child(3n) { border-right: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(2n) { border-right: 0; }
+  .v100-chips .v100-chip:nth-child(n + 4) { border-bottom: 1px solid var(--line); }
+  .v100-chips .v100-chip:nth-child(n + 5) { border-bottom: 0; }
+}
+
+/* 푸터 본문 — 배경화면 위에서도 읽히게 */
+.footer .row { gap: 18px 28px; margin-top: 20px; color: var(--ink2); line-height: 1.7; }
+.footer .row b { color: var(--ink); }
+.footer .row > div { min-width: 0; }
+.footer .row br { line-height: 0; }
+
+/* 모바일: 하단 탭바·플로팅 배지가 푸터 글자/카드를 덮지 않을 만큼 안전 여백 */
+@media (max-width: 860px) {
+  .footer { padding-bottom: calc(112px + var(--v100-safe)); }
+  .footer .wrap { padding-top: 18px; }
+  .footer .row { flex-direction: column; gap: 14px; margin-top: 18px; }
+  .footer .row > div { line-height: 1.66; }
+  .footer .row > div:last-child { padding-bottom: 8px; }
+}
+
+/* ── 2. 우하단 🎬 플로팅 배지: 위치·접기 토글 ─────────────────────────── */
+#v97-badge {
+  right: 18px; bottom: 18px;
+  padding: 5px 6px 5px 11px;
+  border-radius: 999px;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  #v97-badge { right: 12px; bottom: calc(72px + var(--v100-safe)); }
+}
+.v100-bmin {
+  display: grid; place-items: center;
+  width: 26px; height: 26px; flex: none;
+  border: 1px solid var(--line2); border-radius: 50%;
+  background: var(--surface2); color: var(--ink3);
+  font-family: var(--mono); font-size: 12px; line-height: 1;
+  transition: color .12s, border-color .12s, background-color .12s;
+}
+/* 모바일: 배지 자체를 짧게 — 숫자 옆 '/120'과 글자 링크는 ▶ 아이콘으로 */
+@media (max-width: 860px) {
+  #v97-badge { padding: 4px 5px 4px 9px; gap: 5px; }
+  #v97-badge .v97-bnum i { display: none; }
+  #v97-badge .v97-blink {
+    width: 26px; height: 26px; padding: 0; border-radius: 50%;
+    justify-content: center; font-size: 0; line-height: 1;
+  }
+  #v97-badge .v97-blink::before { font-size: 9px; }
+  .v100-bmin { width: 24px; height: 24px; font-size: 11px; }
+}
+.v100-bmin:hover { color: var(--ink); border-color: var(--acc); }
+/* 접힘(수동) 또는 푸터가 보일 때(자동) — 글자·영상 링크를 숨기고 작은 원형만 남긴다 */
+html[data-v100-bmin="1"] #v97-badge .v97-bnum,
+html[data-v100-bmin="1"] #v97-badge .v97-blink,
+html[data-v100-ft="1"] #v97-badge .v97-bnum i,
+html[data-v100-ft="1"] #v97-badge .v97-blink { display: none; }
+html[data-v100-bmin="1"] #v97-badge { padding: 4px; }
+html[data-v100-bmin="1"] #v97-badge .v100-bmin { width: 30px; height: 30px; font-size: 14px; }
+/* 푸터 영역에 들어오면 배지는 조용히 물러난다 — 푸터 글자·빠른 이동 버튼을 절대 가리지 않게 */
+html[data-v100-ft="1"] #v97-badge { opacity: 0; transform: translateY(8px); pointer-events: none; }
+#v97-badge { transition: opacity .2s ease, transform .2s ease, bottom .18s ease, padding .18s ease; }
+html[data-v100-ft="1"] #v97-badge:focus-within { opacity: 1; transform: none; pointer-events: auto; }
+
+/* iOS 홈 인디케이터·안드로이드 제스처 바 위로 */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #v97-badge { bottom: max(18px, calc(10px + env(safe-area-inset-bottom))); }
+  @media (max-width: 860px) {
+    #v97-badge { bottom: calc(72px + env(safe-area-inset-bottom)); }
+  }
+}
+
+/* ── 3. 통일 토스트 (저장·복사·설정 변경 피드백) ─────────────────────── */
+.v67-toast {
+  bottom: calc(78px + var(--v100-safe));
+  width: min(92vw, 460px);
+  gap: 6px;
+  z-index: 320;
+}
+@media (min-width: 861px) { .v67-toast { bottom: 82px; } }
+.v67-toast-i {
+  display: flex; align-items: center; gap: 10px;
+  padding: 11px 14px;
+  border: 1px solid var(--line2); border-radius: 12px;
+  background: var(--surface); color: var(--ink);
+  font-size: var(--t4); font-weight: var(--w2); letter-spacing: -.01em;
+  box-shadow: var(--shadow-m);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  animation: v100ToastIn .18s ease both;
+}
+.v67-toast-i::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--acc); flex: none; box-shadow: 0 0 0 3px var(--ring);
+}
+html[data-skin="editorial"] .v67-toast-i,
+html[data-skin^="folio"] .v67-toast-i { border-radius: 2px; }
+@keyframes v100ToastIn { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: none } }
+
+/* ── 4. 빈 상태: 다음 행동 버튼 ───────────────────────────────────────── */
+.v100-empty-act { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 14px; }
+.v100-empty-act .btn { min-height: 40px; }
+
+/* ── 5. 레이아웃·간격·가독성 폴리시 ───────────────────────────────────── */
+/* 버튼 최소 터치 영역 */
+.nav a, .btn, .chip, .tool, .v100-chip, .v100-top, .tabbar a, .skindd > summary { min-height: 40px; }
+.btn, .chip, .tool { display: inline-flex; align-items: center; justify-content: center; }
+.btn { line-height: 1.25; }
+@media (max-width: 860px) {
+  .btn, .chip, .tool, .nav a, .v100-chip { min-height: 44px; }
+}
+/* 긴 제목·표 셀 줄바꿈이 단어 중간에서 깨지지 않게 */
+h1, h2, h3, h4, .t, .pt, .card h3, .v100-chip span { word-break: keep-all; overflow-wrap: anywhere; }
+code, .url, .v99-bn-desc { word-break: break-all; }
+/* 카드 테두리·호버 대비 */
+.card { border-color: var(--line); }
+@media (hover: hover) {
+  .card:hover { border-color: var(--line2); }
+  .post:hover, .row-hover:hover { border-color: var(--line2); }
+}
+/* 섹션 리듬 — 붙어 있는 섹션은 최소 간격을 준다 */
+#app > main > section + section { margin-top: max(14px, var(--sec-gap, 0px)); }
+/* 표·칩 가로 스크롤이 페이지 넘침을 만들지 않게 */
+.v100-scroll-x { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+/* ── 6. 접근성: 포커스 링 · 스킵 링크 ─────────────────────────────────── */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.skip:focus {
+  position: fixed; left: 12px; top: 12px; z-index: 400;
+  width: auto; height: auto; clip: auto; margin: 0; padding: 10px 14px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--acc);
+  border-radius: 10px; font-size: var(--t4); font-weight: var(--w2);
+}
+/* ESC로 닫힌 메뉴 뒤 포커스가 사라지지 않게 */
+menu:focus, details > summary:focus-visible { outline-offset: 2px; }
+
+/* ── 7. 인쇄에서는 새 UI 제외 ─────────────────────────────────────────── */
+@media print {
+  .v100-fx, .v100-bmin, #v97-badge { display: none !important; }
+}
+
+/* ── 8. 모션 최소화 ──────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .v67-toast-i { animation: none; }
+  .v100-top:active { transform: none; }
+}

@@ -65,6 +65,9 @@ button:active,.btn:active,.tool:active,.chip:active,.subj-card:active,.v99-bn:ac
 .v99-gridbtn[aria-pressed="true"]{border-color:var(--acc);color:var(--ink);background:var(--surface2)}
 .v99-bn-strip{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
   scroll-behavior:smooth;padding:3px 3px 14px;margin:0 -3px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+/* v100 — display:flex가 hidden 속성을 덮어 «전체 10개» 그리드를 열어도 스트립이 남던 버그 수정 */
+[hidden]{display:none!important}
+.v99-bn-strip[hidden],.v99-bn-grid[hidden]{display:none!important}
 .v99-bn-strip::-webkit-scrollbar{height:6px}
 .v99-bn-strip::-webkit-scrollbar-thumb{background:var(--line2);border-radius:999px}
 .v99-bn{flex:0 0 340px;scroll-snap-align:start;position:relative;isolation:isolate;overflow:hidden;

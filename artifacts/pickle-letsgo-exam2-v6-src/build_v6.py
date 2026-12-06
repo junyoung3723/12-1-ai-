@@ -310,6 +310,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v99_css = os.path.join(ROOT, 'src', 'v99.css')
     if os.path.exists(v99_css):
         css = css + '\n' + open(v99_css, encoding='utf-8').read()
+    # V100 레이어 — 전체 UX 다듬기: 푸터 원장형 카드·빠른 이동·맨 위로, 플로팅 배지 접기,
+    #   통일 토스트, 빈 상태 다음 행동, 포커스 링, [hidden] 버그 수정 (pickle-hanbyeol).
+    v100_css = os.path.join(ROOT, 'src', 'v100.css')
+    if os.path.exists(v100_css):
+        css = css + '\n' + open(v100_css, encoding='utf-8').read()
     # FSIZE — 각 레이어의 px 글자를 calc(px * --fscale)로 다시 쓴 자동 생성 파일(tools_gen_fsize_1206.py).
     #   맨 마지막에 실려야 스킨·레이어의 고정 px보다 세다.
     fsize_css = os.path.join(ROOT, 'src', 'fsize.gen.css')
@@ -363,6 +368,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v99 = os.path.join(ROOT, 'src', 'v99.js')
     if os.path.exists(v99) and '  /* V99_INSERT */' in js:
         js = js.replace('  /* V99_INSERT */', open(v99, encoding='utf-8').read())
+    # V100 레이어 — 2026-12-06(pickle-hanbyeol): 푸터·빠른 이동·맨 위로·배지 접기·통일 토스트·빈 상태.
+    #   v99 뒤(부팅 직전)에 합치고, v99After를 감싸 뒤처리만 덧붙인다.
+    v100 = os.path.join(ROOT, 'src', 'v100.js')
+    if os.path.exists(v100) and '  /* V100_INSERT */' in js:
+        js = js.replace('  /* V100_INSERT */', open(v100, encoding='utf-8').read())
     # v97 — 스크롤 배경 120프레임(assets/bg_frames/)·12초 영상 기본 주소.
     #   분할본(tools_split_*.py)은 이 값을 빈 문자열·상대경로로 바꿔 같은 폴더의 정적 파일을 받는다.
     bg_dir = os.path.join(ROOT, 'assets', 'bg_frames')
