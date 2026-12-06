@@ -39,14 +39,14 @@
   const SAPPS = (typeof SAPP !== 'undefined' && Array.isArray(SAPP)) ? SAPP : [];
   const SAPP_BY_LEC = {};
   SAPPS.forEach(a => { if (a && a.lectid) SAPP_BY_LEC[a.lectid] = a; });
-  // 회차별 4단 인포그래픽 105회차 × 4장 = 420장 (data/infographics4.json → const INFO4)
+  // 회차별 4단 인포그래픽 106회차 × 4장 = 424장 (data/infographics4.json → const INFO4)
   const IF4 = (typeof INFO4 !== 'undefined' && INFO4 && INFO4.cards) ? INFO4.cards : {};
   const if4 = (id) => IF4[id] || null;
   const IF4_LECS = Object.keys(IF4).length;
   const IF4_CARDS = Object.keys(IF4).reduce((n, k) => n + (IF4[k] ? IF4[k].length : 0), 0);
   const IF4_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
   const IF4_Q = [['Q1', '기초 · 정의 확인'], ['Q2', '적용 · 사례 판별'], ['Q3', '함정 · 오답 유형'], ['Q4', '서술 · 비교']];
-  // 8단 인포그래픽 105회차 × 8장 = 840장 (data/infographics8.json → const INFO8)
+  // 8단 인포그래픽 106회차 × 8장 = 848장 (data/infographics8.json → const INFO8)
   const IF8 = (typeof INFO8 !== 'undefined' && INFO8 && INFO8.cards) ? INFO8.cards : {};
   const if8 = (id) => IF8[id] || null;
   const IF8_LECS = Object.keys(IF8).length;
@@ -407,7 +407,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v100 · 2026-12-06 · 전체 UX 다듬기)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v101 · 2026-12-06 · 10/13 생명과학 추가)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -1033,7 +1033,7 @@
         <button class="icon-btn${cv ? ' pl-x' : ''}" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
-        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (840장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
+        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (848장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
@@ -1164,9 +1164,18 @@
   const IF8_IMG_HOSTS = ['https://exam2-img-1.deed.page/', 'https://exam2-img-2.deed.page/', 'https://exam2-img-3.deed.page/'];
   const IF8_IMG_BASE = () => (typeof window !== 'undefined' && window.INFO8_IMG_BASE) || '';
   const IF8_IMG_SPLIT = () => (typeof window !== 'undefined' && window.INFO8_IMG_SPLIT) || null;
+  /* v101 — deed.page 그림 사이트 3곳에 아직 없는 회차는 크롬 웹(jarvis-field-notes) 주소에서 받는다.
+     build_v6.py가 window.INFO8_IMG_OVERRIDE = {회차 id: 'https://…/exam2/info8_img/'}로 내보낸다.
+     분할 배포본(tools_split_jarvis.py)은 값을 빈 문자열로 바꿔 같은 폴더의 상대경로를 쓴다. */
+  const IF8_IMG_OVERRIDE = () => (typeof window !== 'undefined' && window.INFO8_IMG_OVERRIDE) || null;
   function if8ImgUrl(p) {
     const s = String(p || '');
     const m = /^info8_img\/([^/]+)\.jpg$/.exec(s);
+    const ov = IF8_IMG_OVERRIDE();
+    if (m && ov) {
+      const lec = m[1].replace(/_\d+_\d+$/, '');
+      if (lec in ov) return (ov[lec] || '') + s;
+    }
     const sp = IF8_IMG_SPLIT();
     if (m && sp) {
       const lec = m[1].replace(/_\d+_\d+$/, '');
@@ -1782,7 +1791,7 @@
     }));
   }
 
-  /* ---------------------- 회차별 학습앱 105개 --------------------------- */
+  /* ---------------------- 회차별 학습앱 106개 --------------------------- */
   function appsIndexView() {
     const bySubj = {}; SAPPS.forEach(a => { (bySubj[a.subject] = bySubj[a.subject] || []).push(a); });
     return `${chrome('#/apps')}
@@ -2068,6 +2077,11 @@
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
           <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
         </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v101 · 2026-12-06 (10/13 4교시 생명과학 추가 — 106회차)</h4><div class="focus-list">
+          <div class="fi"><b>새 회차 ${ALL_LEC.length === 106 ? '106번째' : ''} — 10/13 4교시 생명과학</b> — 자율신경계 복습(절전·절후 섬유 길이, 신경절 아세틸콜린, 말단 노르에피네프린·아세틸콜린, 길항작용, 연합뉴런 없음·간뇌), 항이뇨호르몬(ADH)의 삼투압·재흡수·오줌량, 뇌하수체 후엽의 옥시토신, 신경계와 호르몬 비교까지 한 회차로 정리했습니다. 전사본 ${nf(RAW.transcripts.find(t => t.id === 'h20261013p4bio') ? RAW.transcripts.find(t => t.id === 'h20261013p4bio').chars : 0)}자 · AI 해설 · 선생님 코멘트 10건 · 4단 카드 4장 · 8단 카드 8장.</div>
+          <div class="fi"><b>세는 값이 바뀌었습니다</b> — 강의 <b>${ALL_LEC.length}</b>회차 · 내장 학습앱 <b>${SAPPS.length}</b>개 · AI 해설 <b>${ALL_LEC.filter(l => aiNote(l.id)).length}</b>개 · 표지 <b>${Object.keys(COVERS).length}</b>장 · 4/8단 인포그래픽 <b>${nf(IF4_CARDS)}</b>/${nf(IF8_CARDS)}장 · 3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장.</div>
+          <div class="fi"><b>3D 그림 로드</b> — 새 회차 그림 16장은 크롬 웹(<code>jarvis-field-notes/exam2/info8_img/</code>)에서 불러옵니다. 나머지 회차는 기존처럼 deed.page 그림 사이트 3곳에 나눠 담긴 주소를 씁니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v100 · 2026-12-06 (전체 UX 다듬기 · 푸터·배지·토스트·접근성)</h4><div class="focus-list">
           <div class="fi"><b>푸터 원장형 카드</b> — 모든 화면 맨 아래에 <b>빠른 이동 6</b>(홈·시험범위·기능10·모의고사·인포8단·치트)과 <b>맨 위로 ↑</b>를 한 장의 원장형 카드로 두었습니다. 지금 화면의 칩은 윗선으로 표시되고, 이동할 때는 위로 부드럽게 올라갑니다.</div>
           <div class="fi"><b>플로팅 배지</b> — 오른쪽 아래 <code>🎬 001/120 · 12초 영상</code>은 기본이 작은 원형(재생 표시)이고, 누르면 숫자와 영상 링크가 펼쳐집니다. 푸터·탭바·버튼과 겹칠 자리에서는 스스로 비커섭니다.</div>
@@ -2093,7 +2107,7 @@
         <div class="pl-card" style="margin-top:16px"><h4>v90 · 2026-12-06 (8단 인포그래픽 840장 + SVG 840개)</h4><div class="focus-list">
           <div class="fi"><b>8단 인포그래픽 ${nf(IF8_CARDS)}장</b> — 105회차마다 ① 개념·심볼 ② 3단 메커니즘 ③ 출제 4분면 ④ 함정에 ⑤ 비교·대비 ⑥ 키워드 네트워크 ⑦ 1분 풀이 순서도 ⑧ 30초 자가점검을 더했습니다. 1~4장은 기존 4단 카드 문구를 그대로 두고, 5~8장은 그 회차 전사본·AI 해설·선생님 코멘트에서 뽑은 문장으로 새로 썼습니다.</div>
           <div class="fi"><b>카드마다 다른 SVG 도식</b> — 개념 방사형, 3단 화살표, 2×2 매트릭스, 오답↔정답 대비, A/B 비교표, 키워드 노드망, 판단 순서도, 점검 게이지까지 8종. 회차·카드마다 배치와 라벨이 달라 <b>${nf(IF8_CARDS)}개</b> 모두 다릅니다.</div>
-          <div class="fi"><b>들어가는 길</b> — 플레이어 <b>인포 8단 (840장)</b> 탭, 인덱스 <a href="#/info8">#/info8</a>(기존 <a href="#/info4">#/info4</a> 주소도 같은 화면), 학습앱 화면의 <b>8단 인포그래픽</b> 도크에서 앱을 보면서 카드를 펼쳐 넘길 수 있습니다.</div>
+          <div class="fi"><b>들어가는 길</b> — 플레이어 <b>인포 8단 (${nf(IF8_CARDS)}장)</b> 탭, 인덱스 <a href="#/info8">#/info8</a>(기존 <a href="#/info4">#/info4</a> 주소도 같은 화면), 학습앱 화면의 <b>8단 인포그래픽</b> 도크에서 앱을 보면서 카드를 펼쳐 넘길 수 있습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v89 · 2026-12-05 (배경화면 10종 · PR #96 심화 카드 · PR #66 접근성)</h4><div class="focus-list">
           <div class="fi"><b>배경화면 10종</b> — 테마 8종은 그대로 두고 배경만 바꿉니다. 캔버스 3종(다면체·웨이브·스타필드)은 기기에서 직접 그리고, 선택은 <code>localStorage</code>에 저장됩니다.</div>
