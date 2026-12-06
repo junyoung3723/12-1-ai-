@@ -1,0 +1,30 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { validateBackup, applyBackup, validateOxBank } = require('./backup-tools');
+const bank = JSON.parse(fs.readFileSync(__dirname + '/ox-bank.json', 'utf8'));
+const subjects = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
+const ox = validateOxBank(bank, subjects);
+assert.equal(ox.ok, true, ox.errors.join('\n'));
+assert.equal(ox.count, 11);
+assert.deepEqual(new Set(bank.items.map(x => x.subject)), new Set(subjects));
+assert.equal(validateOxBank({ ...bank, items: [...bank.items, bank.items[0]] }, subjects).ok, false, 'duplicate IDs rejected');
+
+const backup = { app: 'exam2-integrated-pro', version: 2, cards: { a: true }, memo: { '정치': 'x' } };
+assert.equal(validateBackup(backup).ok, true);
+for (const bad of [null, [], {}, { cards: 'oops' }, { done: null }, { app: 'other', cards: {} }, { version: 99, cards: {} }, JSON.parse('{"cards":{"__proto__":{"polluted":true}}}')])
+  assert.equal(validateBackup(bad).ok, false, `expected rejection: ${JSON.stringify(bad)}`);
+const original = { cards: { a: false, keep: 1 }, recall: { b: true }, memo: { old: 'yes' } };
+const snapshot = structuredClone(original);
+const merged = applyBackup(original, backup, 'merge');
+assert.deepEqual(merged.cards, { a: true, keep: 1 });
+assert.deepEqual(merged.memo, { old: 'yes', '정치': 'x' });
+assert.deepEqual(merged.recall, original.recall);
+assert.deepEqual(original, snapshot, 'merge must not mutate current state');
+const overwritten = applyBackup(original, backup, 'overwrite');
+assert.deepEqual(overwritten.cards, { a: true });
+assert.equal(overwritten.recall, original.recall, 'absent keys stay untouched');
+assert.throws(() => applyBackup(original, { cards: 3 }, 'merge'), /must be an object or array/);
+assert.throws(() => applyBackup(original, backup, 'invalid'), /mode/);
+assert.equal({}.polluted, undefined);
+console.log(`PASS: ${ox.count} O/X records across ${subjects.length} subjects; backup validation/merge/overwrite safety cases passed.`);
