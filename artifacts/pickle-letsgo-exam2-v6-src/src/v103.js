@@ -131,7 +131,10 @@
           const q = d1Claim(raw);
           if (q.length < 8) return;
           const fix = d1Fix(raw);
-          bank[t.subject].push({ q: q, ans: false, why: fix || 'AI 해설의 함정 포인트 — 정확한 표현으로 다시 확인하세요.', unit: t.title || '', id: id, i: i });
+          // v130 — 보정 문장(‘ — ’ 뒤)이 없는 함정 항목은 실제로는 올바른 암기·조언 문장이라
+          //   X로 내면 오채점이 된다(독서 16·물리 15건). 보정이 없는 항목은 문제로 쓰지 않는다.
+          if (!fix) return;
+          bank[t.subject].push({ q: q, ans: false, why: fix, unit: t.title || '', id: id, i: i });
         }
       });
     });

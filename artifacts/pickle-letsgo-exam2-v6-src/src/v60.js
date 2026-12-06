@@ -419,9 +419,16 @@
         if (q.type === 'ox') out.push({ subj: s, q: q.q, a: !!q.a, why: q.why || '기존 OX 문항' });
       });
     });
+    // v130 — AI 해설의 ‘함정’ 문장은 대부분 “이렇게 하면 틀린다”는 올바른 조언이라 a:false로 내면
+    //   맞는 문장을 X로 채점한다. 틀린 행동을 지적하는 어미가 분명한 문장만 O로 내고,
+    //   판정 근거가 없는 문장은 문제로 쓰지 않는다.
+    const TRAP_CUE = /안 된다|말 것|틀린다|아니다|오답|감점|위반|넣기|착각|뒤집|혼동|헷갈|확대 해석|단정하면|주의/;
     ORDER.forEach(s => {
       const notes = Object.entries(AINOTE || {}).filter(([id]) => (T[id] || {}).subject === s);
-      notes.forEach(([id, n]) => (n.traps || []).forEach(tr => out.push({ subj: s, q: tr, a: false, why: 'AI 해설 ‘함정’ 문장 — 그대로 믿으면 틀립니다. ' + (n.line || '') })));
+      notes.forEach(([id, n]) => (n.traps || []).forEach(tr => {
+        if (!TRAP_CUE.test(tr)) return;
+        out.push({ subj: s, q: tr, a: true, why: 'AI 해설 ‘함정’ 안내 — 문장 자체는 맞는 지적입니다. ' + (n.line || '') });
+      }));
     });
     ORDER.forEach(s => ((EXTRA.guard || {}).mis || []).forEach(m => { if (m.s === s) out.push({ subj: s, q: m.t, a: false, why: m.why }); }));
     return out;
