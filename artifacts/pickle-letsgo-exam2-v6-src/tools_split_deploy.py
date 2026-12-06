@@ -5,8 +5,17 @@ deed.page 는 요청 본문 4MB 상한이라 4.2MB 단일 파일이 413이 된�
 데이터 const 블록만 외부 스크립트로 옮겨 각 파일을 4MB 아래로 만든다.
 (클래식 스크립트의 최상위 const 는 전역 렉시컬 환경을 공유하므로 뒤 스크립트에서 그대로 보인다.)
 
-사용: python3 tools_split_deploy.py
-출력: /workspace/deploy/exam2_full/site/{index.html,d1.js,d2.js,d3.js}
+v96 — 그림 모드(IMG_MODE):
+  split (기본) 그림 1,680장(53MB)을 복사하지 않는다. v6.js if8ImgUrl()이 회차별로
+               deed.page 그림 사이트 3곳(exam2-img-1~3)에서 받으므로 배포본은 약 11MB.
+               (deed.page 무료 한도 25MB/사이트 안)
+  local        그림을 info8_img/로 복사하고 INFO8_IMG_BASE를 빈 값으로 바꿔 상대경로로 받는다.
+               오프라인 검사·백업용(약 63MB — 무료 한도 초과, 올리지 않는다).
+
+사용
+  SPLIT_VER=20261206v96 OUT_DIR=/workspace/deploy/exam2_full/site python3 tools_split_deploy.py
+  IMG_MODE=local OUT_DIR=/workspace/deploy/exam2_full/site_local python3 tools_split_deploy.py
+출력: {index.html,d1.js...,covers/} 기본 경로 /workspace/deploy/exam2_full/site
 """
 import os, re, sys, json, shutil
 
@@ -14,6 +23,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 SRC = os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html')
 OUT = os.environ.get('OUT_DIR') or '/workspace/deploy/exam2_full/site'
+IMG_MODE = (os.environ.get('IMG_MODE') or 'split').strip().lower()
+assert IMG_MODE in ('split', 'local'), 'IMG_MODE는 split 또는 local'
+DEED_SITE_LIMIT = 25 * 1024 * 1024          # deed.page Free 사이트당 25MB
 CHARS_PER_PART = int(os.environ.get('CHARS_PER_PART', '600000'))   # 한글 3바이트 기준 약 2.2MB
 # 배포본 파일은 이름이 고정이라 deed.page CDN이 옛 사본을 캐시한다(s-maxage=86400).
 # script 태그에 버전 쿼리를 붙여 매 배포마다 새 URL로 받게 한다.
@@ -43,11 +55,17 @@ def main():
 
     # v94 — 8단 3D 그림 1,680장(info8_img/)도 covers처럼 정적 폴더로 빼고,
     # 단일본이 쓰는 호스팅 주소(INFO8_IMG_BASE)를 빈 값으로 바꿔 상대경로로 받게 한다.
-    mi = re.search(r'window\.INFO8_IMG_BASE="[^"]*";', data)
-    if mi:
-        data = data[:mi.start()] + 'window.INFO8_IMG_BASE="";' + data[mi.end():]
+    # v96 — 그림을 복사하는 local 모드에서만 주소를 지운다. split 모드는 빌드본의
+    #        INFO8_IMG_BASE(exam2-img-1) + INFO8_IMG_SPLIT(회차→1|2|3)을 그대로 쓴다.
+    if IMG_MODE == 'local':
+        mi = re.search(r'window\.INFO8_IMG_BASE="[^"]*";', data)
+        if mi:
+            data = data[:mi.start()] + 'window.INFO8_IMG_BASE="";' + data[mi.end():]
+        else:
+            print('WARN: INFO8_IMG_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
     else:
-        print('WARN: INFO8_IMG_BASE 설정을 찾지 못했습니다 (상대경로 기본값으로 동작)')
+        assert 'window.INFO8_IMG_SPLIT=' in data, 'INFO8_IMG_SPLIT 맵이 없습니다 — build_v6.py로 다시 빌드하세요'
+        assert 'window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/"' in data, 'INFO8_IMG_BASE가 그림 사이트가 아닙니다'
 
     # const 문 경계에서 자른다
     parts, cur, pos = [], '', 0
@@ -83,14 +101,18 @@ def main():
             '/* v78 표지 이미지 105장 — 분할본은 정적 파일 상대경로(총 %.1fMB) */\n' % (n * 0.016)
             + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
         print('covers', n, '장 →', os.path.join(OUT, 'covers'))
-    # v94 — 8단 3D 그림 1,680장 복사
-    img_src = os.path.join(ROOT, 'data', 'info8_img')
+    # v94/v96 — 8단 3D 그림 1,680장: local 모드만 복사한다.
     img_dst = os.path.join(OUT, 'info8_img')
-    shutil.rmtree(img_dst, ignore_errors=True)
-    shutil.copytree(img_src, img_dst)
-    n_img = len([f for f in os.listdir(img_dst) if f.lower().endswith('.jpg')])
-    assert n_img == 1680, 'info8_img 1,680장 복사 확인(현재 %d장)' % n_img
-    print('info8_img', n_img, '장 →', img_dst)
+    if IMG_MODE == 'local':
+        img_src = os.path.join(ROOT, 'data', 'info8_img')
+        shutil.rmtree(img_dst, ignore_errors=True)
+        shutil.copytree(img_src, img_dst)
+        n_img = len([f for f in os.listdir(img_dst) if f.lower().endswith('.jpg')])
+        assert n_img == 1680, 'info8_img 1,680장 복사 확인(현재 %d장)' % n_img
+        print('info8_img', n_img, '장 →', img_dst, '(local)')
+    else:
+        shutil.rmtree(img_dst, ignore_errors=True)   # 이전 local 산출물이 남지 않게
+        print('info8_img 분산 모드 — 그림은 deed.page 3사이트에서 받음(복사 안 함)')
     names = ['d%d.js' % (n + 1) for n in range(len(parts))]
     for name, body in zip(names, parts):
         open(os.path.join(OUT, name), 'w', encoding='utf-8').write(body)
@@ -106,7 +128,16 @@ def main():
         b = os.path.getsize(os.path.join(OUT, f))
         tot += b
         print(f, f'{b:,} bytes', 'OK' if b < 4194304 else 'TOO BIG')
-    print('total', f'{tot:,}', 'bytes')
+    # 표지 이미지까지 더한 실제 업로드 용량(폴더 전체)
+    disk = 0
+    for cur, _dirs, fs in os.walk(OUT):
+        disk += sum(os.path.getsize(os.path.join(cur, x)) for x in fs)
+    print('total', f'{tot:,}', 'bytes · 폴더 전체', f'{disk:,}', 'bytes (%.1fMB)' % (disk / 1048576))
+    if IMG_MODE == 'split':
+        assert disk < DEED_SITE_LIMIT, 'deed.page 무료 한도 25MB 초과: %.1fMB' % (disk / 1048576)
+        print('deed.page 25MB 한도 OK — %.1fMB / 25MB' % (disk / 1048576))
+    else:
+        print('local 모드는 25MB를 넘습니다(업로드용 아님) — 검사·백업 전용')
 
 
 if __name__ == '__main__':

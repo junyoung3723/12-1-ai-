@@ -1,0 +1,30 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ROUND — v96 (2026-12-06, pickle-letsgo)
+   둥근 글씨체(NanumSquareRound)를 앱 전체 기본 글꼴로 둔다.
+   ① @font-face 3종(400·700·800) — build_v6.py 가 src/fonts/*.woff2 를 base64 로 넣는다.
+      (오프라인 단일본·deed.page 배포본 모두 외부 CDN 없이 뜬다. 파일이 없으면 네이버 CDN 주소로 대체.)
+   ② --round 토큰 — --sans·--serif 기본값이 이 스택을 가리킨다.
+   ③ html[data-font="round"] — 보기 메뉴에서 '둥근'을 고른 상태(기본값).
+   · 글꼴 파일: NanumSquareRound (NAVER, SIL Open Font License 1.1) — src/fonts/OFL.txt
+   ═══════════════════════════════════════════════════════════════════════════ */
+@font-face{
+  font-family:"NanumSquareRound";font-style:normal;font-weight:400;font-display:swap;
+  src:url(__FONT_ROUND_R__) format("woff2");
+}
+@font-face{
+  font-family:"NanumSquareRound";font-style:normal;font-weight:700;font-display:swap;
+  src:url(__FONT_ROUND_B__) format("woff2");
+}
+@font-face{
+  font-family:"NanumSquareRound";font-style:normal;font-weight:800;font-display:swap;
+  src:url(__FONT_ROUND_EB__) format("woff2");
+}
+
+:root{
+  --round:"NanumSquareRound","NanumSquareRoundOTF","Arial Rounded MT Bold",-apple-system,BlinkMacSystemFont,
+          "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+  /* 기본 글꼴 = 둥근체. 각 스킨이 --sans/--serif를 다시 정의해도 html[data-font]가 마지막에 이긴다(v95.css). */
+  --sans:var(--round);
+  --serif:var(--round);
+  --serif-hero:var(--round);
+}

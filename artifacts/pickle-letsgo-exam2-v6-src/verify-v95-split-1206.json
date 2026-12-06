@@ -1,0 +1,126 @@
+{
+ "target": "file:///workspace/downloads/태인고_1019_1201_교시별_2차고사_정리앱.html",
+ "label": "v95single",
+ "lectures": {
+  "exam2-img-1.deed.page": {
+   "lec": "bz1023p3kor",
+   "figs": 16,
+   "loaded": 16,
+   "miss": 0,
+   "hosts": {
+    "exam2-img-1.deed.page": 16
+   },
+   "console": 0,
+   "errs": []
+  },
+  "exam2-img-2.deed.page": {
+   "lec": "h20261109p4phys",
+   "figs": 16,
+   "loaded": 16,
+   "miss": 0,
+   "hosts": {
+    "exam2-img-2.deed.page": 16
+   },
+   "console": 0,
+   "errs": []
+  },
+  "exam2-img-3.deed.page": {
+   "lec": "tr1130p2",
+   "figs": 16,
+   "loaded": 16,
+   "miss": 0,
+   "hosts": {
+    "exam2-img-3.deed.page": 16
+   },
+   "console": 0,
+   "errs": []
+  }
+ },
+ "routes320": {
+  "#/": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/archive": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/info8": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/data": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/cheat": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/today": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/calendar": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/tasks": {
+   "overflow": 0,
+   "console": 0
+  },
+  "#/scope": {
+   "overflow": 0,
+   "console": 0
+  }
+ },
+ "themes": {
+  "hix": {
+   "applied": "hix",
+   "overflow": 0,
+   "console": 0
+  },
+  "editorial": {
+   "applied": "editorial",
+   "overflow": 0,
+   "console": 0
+  },
+  "studio": {
+   "applied": "studio",
+   "overflow": 0,
+   "console": 0
+  },
+  "sepia": {
+   "applied": "sepia",
+   "overflow": 0,
+   "console": 0
+  },
+  "crisp": {
+   "applied": "crisp",
+   "overflow": 0,
+   "console": 0
+  },
+  "midnight": {
+   "applied": "midnight",
+   "overflow": 0,
+   "console": 0
+  },
+  "folio": {
+   "applied": "folio",
+   "overflow": 0,
+   "console": 0
+  },
+  "folio-ivory": {
+   "applied": "folio-ivory",
+   "overflow": 0,
+   "console": 0
+  }
+ },
+ "errors": [],
+ "covers": {
+  "total": 0,
+  "loaded": 0
+ },
+ "info8Tiles": 108,
+ "ok": true
+}

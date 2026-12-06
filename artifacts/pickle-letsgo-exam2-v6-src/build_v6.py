@@ -131,7 +131,27 @@ def load():
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
     covers = load_covers([t['id'] for t in raw['transcripts']])
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8
+    split_map = info8_split_map(info8)
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map
+
+
+def info8_split_map(info8):
+    """v96 — 8단 3D 그림 1,680장을 deed.page 3개 사이트에 35회차씩 나누는 맵.
+
+    회차(lecture) id를 정렬해 앞 35 · 가운데 35 · 끝 35로 자른다. 한 회차의 16장이
+    같은 사이트에 모이고, 세 사이트의 합집합이 105회차·1,680장과 정확히 같다.
+    규칙은 배포 스크립트(deploy/exam2_full/tools_build_img_sites.py)와 동일해야 한다.
+    """
+    lecs = sorted(info8['cards'])
+    assert len(lecs) == 105, '8단 인포그래픽 회차 105개 확인(현재 %d)' % len(lecs)
+    per = len(lecs) // 3
+    m = {}
+    for i in range(3):
+        group = lecs[i * per:(i + 1) * per] if i < 2 else lecs[2 * per:]
+        for l in group:
+            m[l] = i + 1
+    assert [sum(1 for v in m.values() if v == i) for i in (1, 2, 3)] == [35, 35, 35], '분산 맵 35·35·35 확인'
+    return m
 
 
 def load_covers(ids, expect_ids=None):
@@ -199,9 +219,31 @@ def _biox():
     return d
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8):
+def font_css():
+    """v96 — 둥근 글씨체(NanumSquareRound) woff2 3종을 base64로 CSS에 박는다.
+
+    단일본(다운로드 HTML)·deed.page 분할본 모두 외부 CDN 없이 같은 글꼴로 뜨게 하려면
+    글꼴도 HTML 안에 있어야 한다. 파일이 없으면 네이버 CDN 주소로 떨어진다(폴백).
+    """
+    p = os.path.join(ROOT, 'src', 'round.css')
+    assert os.path.exists(p), 'src/round.css가 없습니다'
+    css = open(p, encoding='utf-8').read()
+    for key, name in (('__FONT_ROUND_R__', 'NanumSquareRoundR.woff2'),
+                      ('__FONT_ROUND_B__', 'NanumSquareRoundB.woff2'),
+                      ('__FONT_ROUND_EB__', 'NanumSquareRoundEB.woff2')):
+        fp = os.path.join(ROOT, 'src', 'fonts', name)
+        if os.path.exists(fp):
+            with open(fp, 'rb') as fh:
+                css = css.replace(key, 'data:font/woff2;base64,' + base64.b64encode(fh.read()).decode('ascii'))
+        else:
+            css = css.replace(key, 'https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/' + name)
+    assert '__FONT_ROUND' not in css, '글꼴 자리표시자가 남았습니다'
+    return css
+
+
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map):
     rawjs, raw_parts = raw_block(raw)
-    css = open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
+    css = font_css() + '\n' + open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
     if os.path.exists(css_extra):
         css = css + '\n' + open(css_extra, encoding='utf-8').read()
@@ -293,10 +335,12 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     if os.path.exists(v95) and '  /* V95_INSERT */' in js:
         js = js.replace('  /* V95_INSERT */', open(v95, encoding='utf-8').read())
     payload = (
-        # v94 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
-        # 단일 HTML·미니앱은 이 주소에서 그림을 받고, 분할 배포본(tools_split_*.py)은 이 값을
-        # 빈 문자열로 바꿔 상대경로(info8_img/…)로 받는다.
-        'window.INFO8_IMG_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/";\n'
+        # v96 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
+        # GitHub Pages 대신 deed.page 그림 사이트 3곳을 쓰고, 회차별 담당 사이트는
+        # window.INFO8_IMG_SPLIT이 정한다(v6.js if8ImgUrl). 맵에 없는 회차만 이 기본 주소를 쓴다.
+        # 분할 배포본(tools_split_deploy.py IMG_MODE=local)은 이 값을 빈 문자열로 바꿔 상대경로로 받는다.
+        'window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/";\n'
+        'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
         + rawjs +
@@ -323,10 +367,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8 = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})
@@ -337,6 +381,7 @@ def main():
     print('8단 인포그래픽', len(info8['cards']), '회차', sum(len(v) for v in info8['cards'].values()), '장 (1회차 8장, 3D 그림 %d장 + 케션 %d개)'
           % (sum(len(v) for v in info8['cards'].values()) * 2, sum(len(v) for v in info8['cards'].values()) * 2))
     print('표지 이미지', len(covers), '장 ·', round(sum(len(v) for v in covers.values()) / 1048576, 2), 'MB(base64)')
+    print('8단 그림 분산 맵', len(split_map), '회차 →', [sum(1 for v in split_map.values() if v == i) for i in (1, 2, 3)], '장씩 3사이트')
     print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), '| verify', bool(verify))
     scripts = html.count('</script')
     if scripts != 1:

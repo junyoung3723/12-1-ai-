@@ -4,7 +4,7 @@
        ② 총 요약 그래프 3종(인터랙티브 SVG)
        ③ 움직이는 배경(#v95-bg · 캔버스 · 상단에서 켜고 끔)
        ④ 스크롤 3D(6과목 큐브 · window.scrollY 연동)
-       ⑤ 글씨체 4종(html[data-font] · localStorage)
+       ⑤ 글씨체 5종(html[data-font] · localStorage · 기본 '둥근')
        ⑥ 상단 바 비고정(기본 = 문서와 함께 올라감)
      · 이 블록은 v6.js의 IIFE 안(WALLPAPER 뒤)에 그대로 삽입된다.
      · 기존 상태(state·store·EXAM_*·ALL_LEC)는 읽기만 하고, 새 상태는 'v95.' 키로만 저장한다.
@@ -12,14 +12,15 @@
 
   /* ---------------------------------- ⑤ 글씨체 ---------------------------------- */
   const V95_FONTS = [
-    { k: 'sans', short: '기본', label: '기본 · 산세리프', desc: '본문·표에 가장 읽기 편한 고딕' },
+    { k: 'round', short: '둥근', label: '둥근 · 나눔스퀘어라운드', desc: '모서리가 둥근 기본 글씨체 — 앱 전체에 적용' },
+    { k: 'sans', short: '고딕', label: '고딕 · 산세리프', desc: '각진 고딕 — 본문·표가 또렷하게' },
     { k: 'batang', short: '바탕', label: '고운바탕 · 세리프', desc: '부드러운 바탕체 — 긴 해설 읽기' },
     { k: 'myeongjo', short: '명조', label: '명조 · 에디토리얼', desc: '책·신문 같은 명조 제목' },
     { k: 'mono', short: '모노', label: '고정폭 · 모노', desc: '숫자·시간표 줄 맞춤' },
   ];
   const v95FontOf = () => {
-    const k = store.get('font', 'sans');
-    return V95_FONTS.some(f => f.k === k) ? k : 'sans';
+    const k = store.get('font', 'round');
+    return V95_FONTS.some(f => f.k === k) ? k : 'round';
   };
   const v95FontShort = () => (V95_FONTS.find(f => f.k === v95FontOf()) || V95_FONTS[0]).short;
   function v95FontApply(k, save) {

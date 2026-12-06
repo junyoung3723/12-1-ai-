@@ -179,8 +179,10 @@
   const isD3 = (k) => !!(store.get('check', {})[k]);
 
   /* ---------- 읽기 설정 ---------- */
-  const PREF = Object.assign({ font: 'sans', size: 15, lh: 1.8, cols: 1 }, store.get('pref', {}) || {});
+  /* v96 — 읽기 설정의 기본 글꼴도 둥근체(NanumSquareRound). 고딕·명조·모노는 선택지로 남긴다. */
+  const PREF = Object.assign({ font: 'round', size: 15, lh: 1.8, cols: 1 }, store.get('pref', {}) || {});
   const PREF_FONT = {
+    round: '"NanumSquareRound","Apple SD Gothic Neo","Malgun Gothic",Pretendard,sans-serif',
     sans: '-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,sans-serif',
     serif: 'Georgia,"Nanum Myeongjo","AppleMyungjo",Batang,serif',
     mono: 'ui-monospace,SFMono-Regular,Consolas,"D2Coding",monospace',
@@ -188,7 +190,7 @@
   function applyPref() {
     const r = document.documentElement.style;
     document.documentElement.setAttribute('data-read-pref', PREF.cols > 1 ? 'cols' : '1');
-    r.setProperty('--read-font', PREF_FONT[PREF.font] || PREF_FONT.sans);
+    r.setProperty('--read-font', PREF_FONT[PREF.font] || PREF_FONT.round);
     r.setProperty('--read-size', PREF.size + 'px');
     r.setProperty('--read-lh', String(PREF.lh));
     r.setProperty('--read-cols', String(PREF.cols));
@@ -517,7 +519,7 @@
 
   /* ---------- 도구: 읽기 설정 ---------- */
   function toolPrefs() {
-    const fonts = [['sans', '고딕'], ['serif', '명조'], ['mono', '모노']];
+    const fonts = [['round', '둥근'], ['sans', '고딕'], ['serif', '명조'], ['mono', '모노']];
     const sizes = [14, 15, 17, 19];
     const lhs = [[1.6, '좁게'], [1.8, '보통'], [2.0, '넓게']];
     return `<div class="pref-grid">
