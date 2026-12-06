@@ -1,0 +1,266 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   FSIZE — 글씨 크기 배율(v97) 자동 생성 · tools_gen_fsize_1206.py
+   src/*.css의 `font-size: Npx`를 같은 선택자 + html[data-fsize]로 다시 쓴다.
+   값을 고칠 때는 원본 레이어를 고치고 이 스크립트를 다시 돌린다. 직접 고치지 않는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-fsize][data-skin="editorial"] .brand-kicker{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .brand-name{font-size:calc(19px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .nav a{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .tabbar a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .eyebrow{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .lead{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .subj-name{font-size:calc(20px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .chip{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .badge{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .anno{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .anno{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-kicker{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-lede{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .ed-dlab{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-cd .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-scrollcue{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-figure figcaption{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-svg text{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-svg .serif{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-h{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-hd b{font-size:calc(19px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .brief-meta span{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .dtag{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .day b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .slot span{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .scope-time{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .sp-hd b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-hd .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-slot > summary .st{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-chk b{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-chk em{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-sc .tx b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-sc .tx span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-foot{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-src{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-live .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-slot .s a{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-ch .v{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-scope-hd b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-table thead th{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-table tbody th a{font-size:calc(14px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-n{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-s{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-note{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-form input{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-form select{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-ta{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-kv b{font-size:calc(20px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-srs-stat{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-srs-stat b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-pill{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-zen{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .tool b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .fh-card b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .sec-hd p{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-stats span{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-stats b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap em{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-legend .lg{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-p{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-corner{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-day span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-day b{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cc-sub{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cc-t{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .ed-row .n{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .ed-row .v{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-mini-cap{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-sklist li{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .ed-sklist .d{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-sklist .p{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-sklist b{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .ed-sklist .t{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pi{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pt{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pd{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] body{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .nav a::before{font-size:calc(8px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .skinmenu button{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3bar-in{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3bar a{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lead{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .small{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .note{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .empty{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .btn-sm{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .kbd{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hero-cta .btn:nth-child(n+3)::before{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-count .dnext{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-count .small{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .side-card .badge{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sec-hd p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .subj-scope{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .subj-foot .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .overview .ov-focus .fi{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-n{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-t span{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-body p{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-src a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-src span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3task span{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3task em{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tt-d .today{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t .no{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t button{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fcard p{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .post .pi{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .post .pt{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tool .ti.num::before{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tool span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fh-card .n{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fh-card span.d{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-card .mc-top .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-clock{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .omr-count{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .omr-legend{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-q .qq{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .qcard .qq{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .opt{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .opt .oi{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .why{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mr-score em{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tbl{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cmp .r{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cmp .r b{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .raw{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .raw.mono{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-stats span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-stats b{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-legend{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-cap span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-cap em{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-corner{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-p{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cc-t{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cc-b{font-size:calc(7.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-ev span{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .kicker{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .sub{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .sub .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tab::before{font-size:calc(7.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .pl-meta .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .focus-list .fi{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .read p{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .readfull p{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .read .lede{font-size:calc(17px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .byline{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .ai-tag{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .ai-body p{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .li{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .lx b{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .lx span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .go{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .urlbox code{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-d{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-t{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-t span{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fc-face .q{font-size:calc(18px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .round-badge{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .kw-chip{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .seg button{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hint-cap{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .footer b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .if8-no{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-k{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-figalt{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-fig figcaption b{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-svghint{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-sym-t{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-steps li>span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-q b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-q i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-tb thead th:first-child{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-tb tbody th{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-exam b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-kw b .if8-kwtag{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .if8-chain{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-flow li i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-chk i{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-fl{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .scal-note{font-size:calc(12.8px * var(--fscale))}
+html[data-fsize][data-font="mono"] body{font-size:calc(var(--t3) - calc(.5px * var(--fscale)))}
+html[data-fsize] .v95-aa{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v95-sl-t{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-sl-scope{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-sl-pg{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-bd{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-fc{font-size:calc(19px * var(--fscale))}
+html[data-fsize] .v95-fl{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .v95-svg text{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-svg text.lb{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-svg text.vl{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text.lb{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text.vl{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .v95-ch-note{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-c3-item{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-c3-gauge .v95-gauge-l{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-c3-gauge .v95-gauge-v{font-size:calc(22px * var(--fscale))}
+html[data-fsize] #v95Tip{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-tblock>.v95-tb-hd p{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-t{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .v95-t thead th{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-t .v95-mini{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-t .v95-rank{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .v95-t .v95-lnk a{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-tcap{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-jump a{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .wp-tile .wp-chk{font-size:calc(10px * var(--fscale))}
+@media(max-width:480px){
+html[data-fsize][data-skin="editorial"] .btn{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-cd .v{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .ed-anchor .anno{font-size:calc(9px * var(--fscale))}
+}
+@media(max-width:560px){
+html[data-fsize] .ed-sklab{font-size:calc(9px * var(--fscale))}
+}
+@media(max-width:860px){
+html[data-fsize][data-skin^="folio"] .hero .lead{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .footer{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hero-cta .btn{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .folio-meta dt{font-size:calc(7px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .stage-cap{font-size:calc(7px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sec[data-roman]::before{font-size:calc(64px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lecture .lt b{font-size:calc(14px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tab{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fday .db .dd{font-size:calc(24px * var(--fscale))}
+}
+@media(max-width:1100px){
+html[data-fsize][data-skin^="folio"] .rail a::before{font-size:calc(8px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .rail a{font-size:calc(10px * var(--fscale))}
+}
+@media(max-width:1280px){
+html[data-fsize][data-skin^="folio"] .nav a{font-size:calc(9.5px * var(--fscale))}
+}
+@media(max-width:430px){
+html[data-fsize][data-skin^="folio"] .hero h1{font-size:calc(27px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .folio-meta dd{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tabbar a{font-size:calc(8px * var(--fscale))}
+}
+@media(max-width:900px){
+html[data-fsize][data-skin^="folio"] .bc-name{font-size:calc(14px * var(--fscale))}
+}
+@media(max-width:640px){
+html[data-fsize] .scal-date{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .scal-title{font-size:calc(14px * var(--fscale))}
+}
+@media(max-width:520px){
+html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
+}
+@media(max-width:720px){
+html[data-fsize] .v95-stage-cap{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .v95-side-note{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-t td::before{font-size:calc(10.5px * var(--fscale))}
+}
+@media(max-width:620px){
+html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
+}

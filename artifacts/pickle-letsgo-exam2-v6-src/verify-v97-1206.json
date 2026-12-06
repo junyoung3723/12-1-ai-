@@ -1,0 +1,251 @@
+{
+ "target": "file:///workspace/work-12-1-ai/artifacts/exam2-full-1019-1201-app.html",
+ "ok": true,
+ "page": {
+  "w320": {
+   "console": 0,
+   "exception": 0,
+   "routes": {},
+   "sizes": {
+    "s": {
+     "fscale": ".88",
+     "bodyPx": 13.2,
+     "ov": 0,
+     "routes": {},
+     "console": 0,
+     "exception": 0
+    },
+    "m": {
+     "fscale": "1",
+     "bodyPx": 15,
+     "ov": 0,
+     "routes": {},
+     "console": 0,
+     "exception": 0
+    },
+    "l": {
+     "fscale": "1.1",
+     "bodyPx": 16.5,
+     "ov": 0,
+     "routes": {},
+     "console": 0,
+     "exception": 0
+    },
+    "xl": {
+     "fscale": "1.2",
+     "bodyPx": 18,
+     "ov": 0,
+     "routes": {},
+     "console": 0,
+     "exception": 0
+    },
+    "xxl": {
+     "fscale": "1.32",
+     "bodyPx": 19.8,
+     "ov": 0,
+     "routes": {},
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "fonts": {
+    "pretendard": {
+     "attr": "pretendard",
+     "fam": "Pretendard Variable",
+     "faces": 92,
+     "loaded": 20,
+     "w": 365,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "dohyeon": {
+     "attr": "dohyeon",
+     "fam": "Do Hyeon",
+     "faces": 94,
+     "loaded": 21,
+     "w": 326,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "blackhansans": {
+     "attr": "blackhansans",
+     "fam": "Black Han Sans",
+     "faces": 89,
+     "loaded": 20,
+     "w": 367,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "jua": {
+     "attr": "jua",
+     "fam": "Jua",
+     "faces": 88,
+     "loaded": 20,
+     "w": 356,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "gaegu": {
+     "attr": "gaegu",
+     "fam": "Gaegu",
+     "faces": 270,
+     "loaded": 36,
+     "w": 353,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "nanumpen": {
+     "attr": "nanumpen",
+     "fam": "Nanum Pen Script",
+     "faces": 94,
+     "loaded": 21,
+     "w": 250,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "nanumbrush": {
+     "attr": "nanumbrush",
+     "fam": "Nanum Brush Script",
+     "faces": 94,
+     "loaded": 21,
+     "w": 263,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "songmyung": {
+     "attr": "songmyung",
+     "fam": "Song Myung",
+     "faces": 90,
+     "loaded": 21,
+     "w": 372,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "yeonsung": {
+     "attr": "yeonsung",
+     "fam": "Yeon Sung",
+     "faces": 94,
+     "loaded": 21,
+     "w": 306,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "sunflower": {
+     "attr": "sunflower",
+     "fam": "Sunflower",
+     "faces": 267,
+     "loaded": 36,
+     "w": 369,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    },
+    "round": {
+     "attr": "round",
+     "fam": "NanumSquareRound",
+     "faces": 3,
+     "loaded": 2,
+     "w": 382,
+     "wRound": 382,
+     "ov": 0,
+     "ok": true
+    }
+   },
+   "base": {
+    "attr": "round",
+    "fsize": "m",
+    "fam": "NanumSquareRound",
+    "faces": 3,
+    "loaded": 2,
+    "w": 382,
+    "wRound": 382,
+    "bodyPx": 15,
+    "fscale": "1",
+    "ov": 0,
+    "stored": [
+     null,
+     null
+    ],
+    "menu": 15,
+    "sizes": 5
+   },
+   "menu": {
+    "fonts": 15,
+    "sizes": 5,
+    "previews": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ]
+   },
+   "fontConsole": 0,
+   "fontException": 0,
+   "themes": {
+    "hix": {
+     "skin": "hix",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "editorial": {
+     "skin": "editorial",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "studio": {
+     "skin": "studio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "sepia": {
+     "skin": "sepia",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "crisp": {
+     "skin": "crisp",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "midnight": {
+     "skin": "midnight",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio": {
+     "skin": "folio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio-ivory": {
+     "skin": "folio-ivory",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    }
+   }
+  }
+ }
+}

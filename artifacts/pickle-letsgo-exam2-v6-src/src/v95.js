@@ -10,26 +10,106 @@
      · 기존 상태(state·store·EXAM_*·ALL_LEC)는 읽기만 하고, 새 상태는 'v95.' 키로만 저장한다.
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* ---------------------------------- ⑤ 글씨체 ---------------------------------- */
+  /* ---------------------------------- ⑤ 글씨체 · 글씨 크기 ---------------------------------- */
+  /* v97(2026-12-06) — 글씨체 15종(기본 5 + 추가 10) · 앱 전체 글씨 크기 5단계.
+     · 기본 5종은 앱 안(둥근체)이나 기기 글꼴이라 내려받지 않는다.
+     · 추가 10종은 **고를 때만** 그 글꼴의 CSS를 붙인다(Google Fonts css2 — 한글은 유니코드 구간별
+       woff2라 실제로 쓰는 글자만 내려온다 · 프리텐다드는 jsDelivr 동적 서브셋).
+       메뉴를 열 때는 '가나다Aa'만 담은 아주 작은 조각을 한 번에 받아 이름을 제 글꼴로 미리 보여 준다.
+     · 글씨 크기는 html[data-fsize] → --fscale → --t1..--t4 + 각 레이어의 px 글자(v97.css·fsize.gen.css). */
   const V95_FONTS = [
-    { k: 'round', short: '둥근', label: '둥근 · 나눔스퀘어라운드', desc: '모서리가 둥근 기본 글씨체 — 앱 전체에 적용' },
-    { k: 'sans', short: '고딕', label: '고딕 · 산세리프', desc: '각진 고딕 — 본문·표가 또렷하게' },
-    { k: 'batang', short: '바탕', label: '고운바탕 · 세리프', desc: '부드러운 바탕체 — 긴 해설 읽기' },
-    { k: 'myeongjo', short: '명조', label: '명조 · 에디토리얼', desc: '책·신문 같은 명조 제목' },
-    { k: 'mono', short: '모노', label: '고정폭 · 모노', desc: '숫자·시간표 줄 맞춤' },
+    { k: 'round', short: '둥근', g: '기본', label: '둥근 · 나눔스퀘어라운드', desc: '모서리가 둥근 기본 글씨체 — 앱 전체에 적용' },
+    { k: 'sans', short: '고딕', g: '기본', label: '고딕 · 산세리프', desc: '각진 고딕 — 본문·표가 또렷하게' },
+    { k: 'batang', short: '바탕', g: '기본', label: '고운바탕 · 세리프', desc: '부드러운 바탕체 — 긴 해설 읽기' },
+    { k: 'myeongjo', short: '명조', g: '기본', label: '명조 · 에디토리얼', desc: '책·신문 같은 명조 제목' },
+    { k: 'mono', short: '모노', g: '기본', label: '고정폭 · 모노', desc: '숫자·시간표 줄 맞춤' },
+    { k: 'pretendard', short: '프리텐다드', g: '추가 10종', fam: 'Pretendard Variable', css: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css', label: '프리텐다드 · Pretendard', desc: '요즘 웹의 기본에 가까운 또렷한 산세리프' },
+    { k: 'dohyeon', short: '도현', g: '추가 10종', fam: 'Do Hyeon', gf: 'Do Hyeon', label: '도현 · 제목용 굵은 고딕', desc: '굵고 각진 제목 — 시험 범위 제목에' },
+    { k: 'blackhansans', short: '블랙한산스', g: '추가 10종', fam: 'Black Han Sans', gf: 'Black Han Sans', label: '블랙한산스 · 아주 굵은 제목', desc: '포스터 같은 굵은 제목 — 큰 글씨에' },
+    { k: 'jua', short: '주아', g: '추가 10종', fam: 'Jua', gf: 'Jua', label: '주아 · 둥글둥글 손맛', desc: '동글동글한 제목 — 딱딱한 표를 부드럽게' },
+    { k: 'gaegu', short: '개구', g: '추가 10종', fam: 'Gaegu', gf: 'Gaegu:wght@300;400;700', label: '개구 · 가벼운 손글씨', desc: '연필로 쓴 듯 가벼운 손글씨' },
+    { k: 'nanumpen', short: '나눔펜', g: '추가 10종', fam: 'Nanum Pen Script', gf: 'Nanum Pen Script', label: '나눔펜 · 손글씨 펜', desc: '펜으로 또박또박 쓴 손글씨' },
+    { k: 'nanumbrush', short: '나눔붓', g: '추가 10종', fam: 'Nanum Brush Script', gf: 'Nanum Brush Script', label: '나눔붓 · 붓글씨', desc: '붓으로 쓴 듯 힘 있는 손글씨' },
+    { k: 'songmyung', short: '송명', g: '추가 10종', fam: 'Song Myung', gf: 'Song Myung', label: '송명 · 단정한 명조', desc: '단정한 명조 — 긴 지문·해설 읽기' },
+    { k: 'yeonsung', short: '연성', g: '추가 10종', fam: 'Yeon Sung', gf: 'Yeon Sung', label: '연성 · 부드러운 세리프', desc: '붓끝이 부드러운 세리프 — 감상용' },
+    { k: 'sunflower', short: '해바라기', g: '추가 10종', fam: 'Sunflower', gf: 'Sunflower:wght@300;500;700', label: '해바라기 · 동글동글 산세리프', desc: '동글동글 읽기 편한 산세리프' },
   ];
   const v95FontOf = () => {
     const k = store.get('font', 'round');
     return V95_FONTS.some(f => f.k === k) ? k : 'round';
   };
   const v95FontShort = () => (V95_FONTS.find(f => f.k === v95FontOf()) || V95_FONTS[0]).short;
+
+  /* 추가 10종 글꼴 내려받기 — 처음 고를 때 한 번만 <link>를 붙인다. */
+  function v97FontUrl(f) {
+    if (!f) return '';
+    if (f.css) return f.css;
+    if (f.gf) return 'https://fonts.googleapis.com/css2?family=' + f.gf.replace(/ /g, '+') + '&display=swap';
+    return '';
+  }
+  function v97FontLoad(k) {
+    const f = V95_FONTS.find(x => x.k === k);
+    const url = v97FontUrl(f);
+    if (!url) return;
+    if (!document.getElementById('v97f-' + f.k)) {
+      const l = document.createElement('link');
+      l.id = 'v97f-' + f.k; l.rel = 'stylesheet'; l.href = url;
+      document.head.appendChild(l);
+    }
+    try { if (document.fonts && document.fonts.load) document.fonts.load('16px "' + f.fam + '"', '가나다'); } catch (e) { }
+  }
+  let v97PrevDone = false;
+  function v97FontPreview() {
+    /* 메뉴를 처음 열 때 — '가나다Aa'만 담은 조각(수 KB)으로 10종 이름을 제 글꼴로 보여 준다. */
+    if (v97PrevDone) return; v97PrevDone = true;
+    const fams = V95_FONTS.filter(f => f.gf).map(f => 'family=' + f.gf.replace(/ /g, '+'));
+    if (!fams.length) return;
+    try {
+      const l = document.createElement('link');
+      l.id = 'v97f-preview'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?' + fams.join('&') + '&text=' + encodeURIComponent('가나다Aa') + '&display=swap';
+      document.head.appendChild(l);
+    } catch (e) { }
+    v97FontLoad('pretendard');
+  }
+  function v97FontPreviewStyle(k) {
+    const f = V95_FONTS.find(x => x.k === k);
+    if (!f || !f.fam) return '';
+    return ' style="font-family:\'' + f.fam + '\',var(--round)"';
+  }
   function v95FontApply(k, save) {
     const f = V95_FONTS.find(x => x.k === k) || V95_FONTS[0];
     document.documentElement.setAttribute('data-font', f.k);
-    if (save) store.set('font', f.k);
+    if (save) { store.set('font', f.k); }
+    v97FontLoad(f.k);
     const cur = $('.v95view .v95-cur'); if (cur) cur.textContent = f.short;
     $$('[data-v95-font]').forEach(b => {
       const on = b.getAttribute('data-v95-font') === f.k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* 글씨 크기 5단계 — html[data-fsize] + localStorage('fsize') */
+  const V95_SIZES = [
+    { k: 's', pct: 88, short: '작게' },
+    { k: 'm', pct: 100, short: '보통' },
+    { k: 'l', pct: 110, short: '크게' },
+    { k: 'xl', pct: 120, short: '아주 크게' },
+    { k: 'xxl', pct: 132, short: '최대' },
+  ];
+  const v95SizeOf = () => {
+    const k = store.get('fsize', 'm');
+    return V95_SIZES.some(s => s.k === k) ? k : 'm';
+  };
+  const v95SizePct = () => (V95_SIZES.find(s => s.k === v95SizeOf()) || V95_SIZES[1]).pct;
+  function v95SizeApply(k, save) {
+    const s = V95_SIZES.find(x => x.k === k) || V95_SIZES[1];
+    document.documentElement.setAttribute('data-fsize', s.k);
+    if (save) { store.set('fsize', s.k); }
+    const note = $('.v97-fs-note'); if (note) note.textContent = '앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ' + s.pct + '%';
+    $$('[data-v95-size]').forEach(b => {
+      const on = b.getAttribute('data-v95-size') === s.k;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -544,11 +624,20 @@
 
   /* ---------------------------------- 상단 '보기' 메뉴 ---------------------------------- */
   function v95ViewMenu() {
-    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn();
-    return `<details class="skindd v95view"><summary aria-label="보기 설정 — 글씨체·배경 움직임·상단 바"><span class="v95-aa" aria-hidden="true">가</span><span class="v95-cur">${esc(v95FontShort())}</span></summary>
+    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn(), sz = v95SizeOf(), pct = v95SizePct();
+    return `<details class="skindd v95view"><summary aria-label="보기 설정 — 글씨 크기·글씨체·배경 움직임·상단 바"><span class="v95-aa" aria-hidden="true">가</span><span class="v95-cur">${esc(v95FontShort())}</span></summary>
       <div class="skinmenu v95vmenu" role="group" aria-label="보기 설정">
-        <div class="v95-vm-h">글씨체</div>
-        ${V95_FONTS.map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa" aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
+        <div class="v95-vm-h">글씨 크기</div>
+        <div class="v97-fs" role="group" aria-label="글씨 크기 5단계">
+          ${V95_SIZES.map(s => `<button data-v95-size="${s.k}" class="${sz === s.k ? 'on' : ''}" aria-pressed="${sz === s.k}" title="${s.short} · ${s.pct}%"><span class="v97-fs-a" style="font-size:${Math.round(10.5 * s.pct / 100)}px" aria-hidden="true">가</span><span class="v97-fs-p">${s.pct}%</span></button>`).join('')}
+        </div>
+        <p class="v97-fs-note">앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ${pct}%</p>
+        <div class="skinmenu-sep" aria-hidden="true"></div>
+        <div class="v95-vm-h">글씨체 · 15종</div>
+        <div class="v97-fs-h">기본</div>
+        ${V95_FONTS.filter(f => f.g === '기본').map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa" aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
+        <div class="v97-fs-h">추가 10종 <i>고를 때만 내려받습니다</i></div>
+        ${V95_FONTS.filter(f => f.g !== '기본').map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa v97-pv"${v97FontPreviewStyle(f.k)} aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
         <div class="skinmenu-sep" aria-hidden="true"></div>
         <button data-v95-motion-toggle aria-pressed="${mo}"><span class="sw v95-sw-m"></span><span>움직이는 배경<small>지금: ${mo ? '켜짐 — 은은한 빛망울·입자' : '꺼짐 — 정지 배경'}</small></span></button>
         <button data-v95-hdr-toggle aria-pressed="${st}"><span class="sw v95-sw-h"></span><span>상단 바 고정<small>지금: ${st ? '위에 고정' : '문서와 함께 올라감'}</small></span></button>
@@ -556,11 +645,17 @@
     </details>`;
   }
   function v95SyncControls() {
-    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn();
+    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn(), sz = v95SizeOf();
     $$('[data-v95-font]').forEach(b => {
       const on = b.getAttribute('data-v95-font') === cur;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $$('[data-v95-size]').forEach(b => {
+      const on = b.getAttribute('data-v95-size') === sz;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const fsNote = $('.v97-fs-note');
+    if (fsNote) fsNote.textContent = '앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ' + v95SizePct() + '%';
     const cs = $('.v95view .v95-cur'); if (cs) cs.textContent = v95FontShort();
     const mb = $('[data-v95-motion-toggle]');
     if (mb) {
@@ -596,8 +691,12 @@
   document.addEventListener('mouseleave', () => { if (v95Tip) v95Tip.classList.remove('on'); }, { passive: true });
   document.addEventListener('click', (e) => {
     const t = e.target; if (!t || !t.closest) return;
+    const sb = t.closest('[data-v95-size]');
+    if (sb) { e.preventDefault(); v95SizeApply(sb.getAttribute('data-v95-size'), true); return; }
     const fb = t.closest('[data-v95-font]');
     if (fb) { e.preventDefault(); v95FontApply(fb.getAttribute('data-v95-font'), true); return; }
+    const vw = t.closest('.v95view > summary');
+    if (vw) { setTimeout(v97FontPreview, 60); return; }
     const mb = t.closest('[data-v95-motion-toggle]');
     if (mb) { e.preventDefault(); v95MotionApply(!v95MotionOn(), true); return; }
     const hb = t.closest('[data-v95-hdr-toggle]');
@@ -635,6 +734,11 @@
   }
 
   /* ---------------------------------- 시작 ---------------------------------- */
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d && d.classList && d.classList.contains('v95view') && d.open) v97FontPreview();
+  }, true);
+  v95SizeApply(v95SizeOf(), false);
   v95FontApply(v95FontOf(), false);
   v95HdrApply(store.get('hdr', 'flow'), false);
   v95MotionApply(v95MotionOn(), false);
