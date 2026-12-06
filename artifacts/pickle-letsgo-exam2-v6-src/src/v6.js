@@ -2687,6 +2687,7 @@
     else if (h === '#/apps') app.innerHTML = appsIndexView();
     else if (h === '#/info4' || h === '#/info8') { app.innerHTML = info8IndexView(); bindIf8(); }
     else if ((m = v110View(h))) app.innerHTML = m;   // v110 — 손필기 6장(#/handwrite)
+    else if ((m = c20View(h))) app.innerHTML = m;   // v112 — 개념 손노트 20장(#/concept)
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -3217,6 +3218,7 @@
   /* V108_INSERT */
   /* V110_INSERT */
   /* V111_INSERT */
+  /* V112_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
