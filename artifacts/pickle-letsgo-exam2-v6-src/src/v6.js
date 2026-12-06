@@ -2707,6 +2707,7 @@
     try { v106After(h); } catch (e) { }
     try { v108After(h); } catch (e) { }
     try { v110After(h); } catch (e) { }
+    try { v113After(h); } catch (e) { }
     try { v99After(h); } catch (e) { }
     try { v103After(h); } catch (e) { }
   }
@@ -3219,6 +3220,7 @@
   /* V110_INSERT */
   /* V111_INSERT */
   /* V112_INSERT */
+  /* V113_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
