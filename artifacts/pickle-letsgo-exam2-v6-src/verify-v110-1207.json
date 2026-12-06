@@ -1,0 +1,299 @@
+{
+ "target": "http://127.0.0.1:37445/exam2-full-1019-1201-app.html",
+ "checks": {},
+ "viewports": {
+  "desktop": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0,
+    "#/lectures": 0,
+    "#/textbooks": 0,
+    "#/muted": 0,
+    "#/d1": 0,
+    "#/concept": 0
+   },
+   "counts": {
+    "lectures": 107,
+    "covers": 107,
+    "coverNew": 7,
+    "info4": 428,
+    "info4Lecs": 107,
+    "info8": 855,
+    "info8Lecs": 107,
+    "aiNew": 7,
+    "comments": 370,
+    "newTitles": [
+     "날짜 미상 — 영어Ⅱ 백일해 백신 지문(",
+     "날짜 미상 — 영어Ⅱ 어휘·콜로케이션(u",
+     "날짜 미상 — 생명과학 물질대사·6대 영",
+     "날짜 미상 — 생명과학 기관계의 통합적 ",
+     "12/06 정리 — 물리학Ⅰ 핵심 12문",
+     "날짜 미상 — 정치 학교·학급 민주주의와",
+     "날짜 미상 — 정치 선거구제(소선거구 v"
+    ],
+    "patchBody": [
+     "히스타민",
+     "기억세포",
+     "2차 면역 반응"
+    ]
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 0,
+    "widths": [
+     0
+    ],
+    "srcs": [
+     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_1.jpg",
+     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_2.jpg"
+    ],
+    "captionLens": [
+     66,
+     72,
+     54,
+     57,
+     53,
+     51,
+     47,
+     46,
+     47,
+     43,
+     42,
+     69,
+     55,
+     37,
+     51,
+     50
+    ],
+    "title": "태인고등학교 2학년 2학기 · 2차고사",
+    "overflow": 0
+   },
+   "regression": {
+    "perNew": {
+     "uxengdespite": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxengcolloc": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxbiosupply": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxbioorgans": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxphys12": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxpolgrass": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxpolelect": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     }
+    },
+    "info8Tiles": 107,
+    "lecRows": 484,
+    "banners": 10,
+    "fullOverflow": 0
+   },
+   "badUrls": [],
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "new7": true,
+    "if8": true,
+    "captions": true,
+    "console0": true
+   }
+  },
+  "mobile": {
+   "console": [],
+   "exceptions": [],
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0,
+    "#/lectures": 0,
+    "#/textbooks": 0,
+    "#/muted": 0,
+    "#/d1": 0,
+    "#/concept": 0
+   },
+   "counts": {
+    "lectures": 107,
+    "covers": 107,
+    "coverNew": 7,
+    "info4": 428,
+    "info4Lecs": 107,
+    "info8": 855,
+    "info8Lecs": 107,
+    "aiNew": 7,
+    "comments": 370,
+    "newTitles": [
+     "날짜 미상 — 영어Ⅱ 백일해 백신 지문(",
+     "날짜 미상 — 영어Ⅱ 어휘·콜로케이션(u",
+     "날짜 미상 — 생명과학 물질대사·6대 영",
+     "날짜 미상 — 생명과학 기관계의 통합적 ",
+     "12/06 정리 — 물리학Ⅰ 핵심 12문",
+     "날짜 미상 — 정치 학교·학급 민주주의와",
+     "날짜 미상 — 정치 선거구제(소선거구 v"
+    ],
+    "patchBody": [
+     "히스타민",
+     "기억세포",
+     "2차 면역 반응"
+    ]
+   },
+   "if8": {
+    "cards": 8,
+    "figs": 16,
+    "loaded": 0,
+    "widths": [
+     0
+    ],
+    "srcs": [
+     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_1.jpg",
+     "https://junyoung3723.github.io/jarvis-field-notes/exam2/info8_img/uxengdespite_1_2.jpg"
+    ],
+    "captionLens": [
+     66,
+     72,
+     54,
+     57,
+     53,
+     51,
+     47,
+     46,
+     47,
+     43,
+     42,
+     69,
+     55,
+     37,
+     51,
+     50
+    ],
+    "title": "태인고등학교 2학년 2학기 · 2차고사",
+    "overflow": 0
+   },
+   "regression": {
+    "perNew": {
+     "uxengdespite": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxengcolloc": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxbiosupply": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxbioorgans": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxphys12": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxpolgrass": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     },
+     "uxpolelect": {
+      "cards": 8,
+      "figs": 16,
+      "overflow": 0
+     }
+    },
+    "info8Tiles": 107,
+    "lecRows": 484,
+    "banners": 20,
+    "fullOverflow": 0
+   },
+   "badUrls": [],
+   "checks": {
+    "counts": true,
+    "routesOverflow0": true,
+    "new7": true,
+    "if8": true,
+    "captions": true,
+    "console0": true
+   }
+  }
+ },
+ "shots": {
+  "info8": "/workspace/work/v110-new-info8.png",
+  "desktop": "/workspace/work/v110-home-desktop.png",
+  "info8mobile": "/workspace/work/v110-new-info8-mobile.png"
+ },
+ "ok": true,
+ "at": "2026-12-07 04:29 KST"
+}
