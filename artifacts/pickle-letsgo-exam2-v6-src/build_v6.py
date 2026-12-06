@@ -250,6 +250,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     wp_css = os.path.join(ROOT, 'src', 'wallpapers.css')
     if os.path.exists(wp_css):
         css = css + '\n' + open(wp_css, encoding='utf-8').read()
+    # V95 레이어 — 시험범위 보드·표 3종·그래프 3종·스크롤 3D·글씨체·비고정 상단 바.
+    v95_css = os.path.join(ROOT, 'src', 'v95.css')
+    if os.path.exists(v95_css):
+        css = css + '\n' + open(v95_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.
@@ -283,6 +287,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     wj = os.path.join(ROOT, 'src', 'wallpapers.js')
     if os.path.exists(wj) and '  /* WALLPAPER_INSERT */' in js:
         js = js.replace('  /* WALLPAPER_INSERT */', open(wj, encoding='utf-8').read())
+    # V95 레이어 — 2026-12-06(pickle-hanbyeol): 시험범위 보드·표 3종·그래프 3종·
+    #   스크롤 3D·글씨체 4종·움직이는 배경·비고정 상단 바. 부팅 직전(마지막)에 합친다.
+    v95 = os.path.join(ROOT, 'src', 'v95.js')
+    if os.path.exists(v95) and '  /* V95_INSERT */' in js:
+        js = js.replace('  /* V95_INSERT */', open(v95, encoding='utf-8').read())
     payload = (
         # v94 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
         # 단일 HTML·미니앱은 이 주소에서 그림을 받고, 분할 배포본(tools_split_*.py)은 이 값을
