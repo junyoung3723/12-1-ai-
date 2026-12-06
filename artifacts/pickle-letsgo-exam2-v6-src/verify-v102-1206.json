@@ -1,6 +1,6 @@
 {
- "target": "http://127.0.0.1:36481/exam2-full-1019-1201-app.html",
- "at": "2026-12-06 16:46 KST",
+ "target": "https://exam2-1019-1201.deed.page/",
+ "at": "2026-12-06 16:51 KST",
  "checks": {},
  "viewports": {
   "desktop": {
@@ -35,7 +35,7 @@
     "lectures": 112,
     "covers": 112,
     "coverNew": true,
-    "coverBytes": 10423,
+    "coverBytes": 21,
     "info4": 448,
     "info4Lecs": 112,
     "info8": 896,
@@ -51,9 +51,9 @@
    "if8": {
     "cards": 8,
     "figs": 16,
-    "loaded": 0,
+    "loaded": 16,
     "widths": [
-     0
+     480
     ],
     "srcs": [
      "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_1.jpg",
@@ -147,7 +147,7 @@
     "lectures": 112,
     "covers": 112,
     "coverNew": true,
-    "coverBytes": 10423,
+    "coverBytes": 21,
     "info4": 448,
     "info4Lecs": 112,
     "info8": 896,
@@ -163,9 +163,9 @@
    "if8": {
     "cards": 8,
     "figs": 16,
-    "loaded": 0,
+    "loaded": 16,
     "widths": [
-     0
+     480
     ],
     "srcs": [
      "https://exam2-img-3.deed.page/info8_img/zb1118calc_1_1.jpg",
@@ -229,13 +229,13 @@
   }
  },
  "shots": {
-  "lecture-desktop": "/workspace/downloads/exam2_v102_new-lecture-desktop.png",
-  "info8-desktop": "/workspace/downloads/exam2_v102_new-info8-desktop.png",
-  "links-desktop": "/workspace/downloads/exam2_v102_links-desktop.png",
-  "home": "/workspace/downloads/exam2_v102_home.png",
-  "lecture-mobile": "/workspace/downloads/exam2_v102_new-lecture-mobile.png",
-  "info8-mobile": "/workspace/downloads/exam2_v102_new-info8-mobile.png",
-  "links-mobile": "/workspace/downloads/exam2_v102_links-mobile.png"
+  "lecture-desktop": "/workspace/downloads/exam2_v102_live_new-lecture-desktop.png",
+  "info8-desktop": "/workspace/downloads/exam2_v102_live_new-info8-desktop.png",
+  "links-desktop": "/workspace/downloads/exam2_v102_live_links-desktop.png",
+  "home": "/workspace/downloads/exam2_v102_live_home.png",
+  "lecture-mobile": "/workspace/downloads/exam2_v102_live_new-lecture-mobile.png",
+  "info8-mobile": "/workspace/downloads/exam2_v102_live_new-info8-mobile.png",
+  "links-mobile": "/workspace/downloads/exam2_v102_live_links-mobile.png"
  },
  "ok": true
 }
