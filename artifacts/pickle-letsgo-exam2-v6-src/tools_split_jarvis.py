@@ -109,7 +109,7 @@ def main():
         assert n == len(cover_ids), '표지 이미지 복사 수 확인(%d/%d)' % (n, len(cover_ids))
         cmap = {cid: 'covers/%s.jpg' % cid for cid in cover_ids}
         open(os.path.join(OUT, 'covers.js'), 'w', encoding='utf-8').write(
-            '/* v110 표지 이미지 119장 — 분할본은 정적 파일 상대경로 */\n'
+            '/* v110 표지 이미지 %d장 — 분할본은 정적 파일 상대경로 */\n' % len(cover_ids)
             + 'const COVERS=' + json.dumps(cmap, ensure_ascii=False, separators=(',', ':')) + ';\n')
         print('covers', n, '장 →', cov_dst)
     # v94 — 8단 3D 그림 1,680장 복사
