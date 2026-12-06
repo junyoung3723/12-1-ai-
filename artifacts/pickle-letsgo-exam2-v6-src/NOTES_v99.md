@@ -66,6 +66,7 @@
 | 인쇄 호출 · 인쇄 표 행 | OK · 25 | OK · 25 |
 | 그라데이션 on→soft→off→on · 리플 DOM | OK · 2 | OK · 2 |
 | 회귀: v97 배지 001→120 · 둥근 글씨체 | OK · true | OK · true |
+| 가림막 전역: 치트 .fi 4.5px · 코멘트 .cm-clean 200장 · 탭 peek(시트 안 열림) | OK | OK |
 | 회귀: v98 크기 5단계(기본 m·--fscale 1) · 글씨체 15종 | OK | OK |
 | 회귀: v94 8단 카드 840/그림 1,680 · v95 보드 | OK | OK |
 
@@ -75,10 +76,10 @@
 
 | 항목 | 값 |
 |---|---|
-| 크롬 웹 | `junyoung3723/jarvis-field-notes` **`8fad500`** · https://junyoung3723.github.io/jarvis-field-notes/exam2/ |
-| 크롬 웹 파일 | index.html 1,945,964 · d1 1,244,941 · d2 2,581,064 · d3 2,974,494 · d4 1,264,125 · d5 53,516 · covers 105 · info8_img 1,680 · bg_frames 120 · MP4 3,747,545 |
+| 크롬 웹 | `junyoung3723/jarvis-field-notes` **`d55b206`** · https://junyoung3723.github.io/jarvis-field-notes/exam2/ |
+| 크롬 웹 파일 | index.html 1,946,455 · d1 1,244,941 · d2 2,581,064 · d3 2,974,494 · d4 1,264,125 · d5 53,516 · covers 105 · info8_img 1,680 · bg_frames 120 · MP4 3,747,545 |
 | 라이브 검증 | 위 표와 동일 — 콘솔 0 · 예외 0 · 넘침 0 · 배너/기능/회귀 전부 통과 |
-| 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` **10,442,082 bytes**(9.96MB, 여유 43,678 / 10MiB) · 새 `seen` `pwcPGANHfRpuCWQ1EWZcijQGjWFUQ2EdgtpVoFe3sbtg` · 저장값 1건 유지 |
+| 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` **10,442,567 bytes**(9.96MB, 여유 43,193 / 10MiB) · 새 `seen` `pwcPGANHfRpuCWQ1EWZcijf_KOxxx_E3ImmVXthD5Cn0` · 저장값 1건 유지 |
 | 미니앱 오프라인 | 네트워크 차단에서 배너 10·기능 10 렌더, 예외 0·넘침 0. 프레임·굵은 글꼴은 기존 v97 폴백(입자 캔버스·합성 굵기) |
-| deed.page 분할 | `tools_split_deploy.py` 6파트 · index 1,946,056 · 폴더 전체 **19.0MB / 25MB OK**(업로드는 안 함) · 분할본 검증 통과 |
+| deed.page 분할 | `tools_split_deploy.py` 6파트 · index 1,946,455 · 폴더 전체 **19.0MB / 25MB OK**(업로드는 안 함) · 분할본 검증 통과 |
 | PR | `junyoung3723/12-1-ai-` **#126** (merge 커밋은 이슈 #25 코멘트 참조) |
