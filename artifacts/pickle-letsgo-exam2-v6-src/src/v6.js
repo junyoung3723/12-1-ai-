@@ -2050,6 +2050,7 @@
         <div class="row" style="margin-top:16px;gap:8px">
           <button class="btn btn-pri btn-sm" id="copyAllLinks">전체 주소 복사</button>
           <a class="btn btn-sm" href="${SITE.home}" target="_blank" rel="noopener noreferrer">웹에서 앱 열기 ${ic('upRight')}</a>
+          <a class="btn btn-sm" href="https://exam2-nb-gallery.deed.page/" target="_blank" rel="noopener noreferrer">나노바나나 갤러리 824장 ${ic('upRight')}</a>
           <span class="chip">${total}개 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개</span>
         </div>
       </section>
@@ -2057,6 +2058,11 @@
         <div class="fi"><b>baze136.deed.page</b> — 베이즈 A계정 지메일에 1건=1메일로 쌓인 <b>136통</b> 기록(수업 전사·정밀분석·학습앱·위치·교회·생활)을 넘겨 보는 외부 아카이브입니다. 이 앱은 그중 <b>2차고사 6과목 시험범위</b>에 해당하는 내용만 골라 담았습니다.</div>
         <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학Ⅰ은 기존 회차 해설에 보강했습니다.</div>
         <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page 열기 ${ic('upRight')}</a></div>
+      </div></section>
+      <section class="pl-card" style="margin-top:16px"><h4>나노바나나 프로 · 시험정리 갤러리 824장</h4><div class="focus-list">
+        <div class="fi"><b>exam2-nb-gallery.deed.page</b> — 2차고사 대비 인포그래픽 <b>824장</b>(회차 103개 × 8종 카드)을 모아 보는 전용 갤러리입니다. 아직 생성 전인 슬롯은 <b>생성 대기</b>로 표시되고, 완성된 카드는 크게 보기·저장이 됩니다.</div>
+        <div class="fi">과목 탭(생명과학·영어Ⅱ·독서와작문·물리학Ⅰ·정치·미적분Ⅰ·법과사회)과 키워드 검색, 회차별 그룹, 라이트박스(←/→ 이동·확대·수업 포인트)를 제공합니다.</div>
+        <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://exam2-nb-gallery.deed.page/" target="_blank" rel="noopener noreferrer">나노바나나 갤러리 열기 ${ic('upRight')}</a></div>
       </div></section>
       ${ORDER.map(s => {
       const list = LEC_BY_SUBJ[s] || []; if (!list.length) return '';
