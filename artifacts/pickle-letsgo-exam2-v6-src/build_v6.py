@@ -609,7 +609,11 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
         #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.
-        'window.INFO8_IMG_OVERRIDE=' + js_json({'h20261013p4bio': 'https://junyoung3723.github.io/jarvis-field-notes/exam2/'}) + ';\n'
+        # v110 — 12/07 신규 7회차(112장)도 같은 방식으로 크롬 웹에서 받는다.
+        'window.INFO8_IMG_OVERRIDE=' + js_json({k: 'https://junyoung3723.github.io/jarvis-field-notes/exam2/'
+                                                for k in ('h20261013p4bio', 'uxengdespite', 'uxengcolloc',
+                                                          'uxbiosupply', 'uxbioorgans', 'uxphys12',
+                                                          'uxpolgrass', 'uxpolelect')}) + ';\n'
         'const BASE=' + js_json(base) + ';\n'
         'const PRO=' + js_json(pro) + ';\n'
         + rawjs +

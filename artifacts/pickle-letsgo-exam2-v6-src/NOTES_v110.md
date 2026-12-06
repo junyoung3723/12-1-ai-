@@ -1,58 +1,52 @@
-# v110 — 나노바나나 프로 실사 인포그래픽 52장 · 손필기 6장 전용 화면 (2026-12-06)
+# v110 — 12/06 업로드분 신규 7회차 + 11/04 생명과학 보완 (2026-12-07, pickle-hanbyeol)
 
 | 항목 | 값 |
 |---|---|
-| 베이스 | `origin/main` `5e1d548` (PR #145 머지 · v113 + 갤러리 · deed v116) |
-| 앱 표기 | **v110** · 라이브 deed **v119** |
-| 라이브 | https://exam2-1019-1201.deed.page/ |
-| 그림 저장소(신규) | https://exam2-nb-img.deed.page/ (deed v3 · 69파일 · 5.4MB) |
-| 단일본 | `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` **14,097,264 bytes** · sha256 `7bed574c115f…` |
-| 직전 단일본 | `…_pre_v110.html` 12,222,653 bytes |
+| 브랜치 | `ai/pickle-hanbyeol/2026-12-07-v110-batch7` |
+| 베이스 | `origin/main` `a7159fa` (v112 · 112회차 · `#/lectures`·`#/textbooks`·`#/muted`·개념 손노트) |
+| 반영 | 신규 **7**회차 + 기존 **1**회차 보완 — 전사 112 → **119**, 앱 표시 100 → **107** |
+| 데이터 | 4단 428장(전체 476) · 8단 855장(전체 952) · 3D 그림 1,710장(전체 1,904) · 표지 107장(전체 119) · 코멘트 370건(전체 409) |
+| 새 도구 | `tools_add_v110_batch7.py` · `tools_verify_v110_1207.py` |
 
-## 1. 나노바나나 프로 실사 인포그래픽 (8단 카드)
-- 원본 `work/baze_nanobanana_800/manifest.json`(읽기 전용) → `tools_v110_images_1206.py`가
-  `data/nanobanana.json` + `deploy/exam2_full/nb_site/nb/{회차}_{카드}.webp`(q85, 장당 60~115KB)를 만든다.
-- 실행 시점 생성분 **68장 / 10회차** → 앱에 있는 회차만 붙여 **52장 / 8회차** 반영:
-  `bz1104kor`·`bz1109kor`·`h20261008p6bio`·`h20261019kor`·`h20261103p3kor`·`tr1106p3`(각 8장 이상) · `h20261019eng`(1장) 등.
-- 생성됐지만 앱에서 못 쓰는 16장: `h20261021p1phys`·`h20261021p2kor` — v109에서 **묵음(비시험범위)** 처리된 회차라 앱 목록에 없다.
-- 화면(`v6.js` `if8Nb`/`if8Visual`): 카드에 `c['nb']`가 있으면 실사 그림 1장을 먼저 크게,
-  `onerror`면 그 그림을 지우고 기존 3D 그림 2장(fig1·fig2)을 그대로 보여 준다(미완성 슬롯 폴백).
-- 호스팅: 단일본·분할본 모두 `window.NB_IMG_BASE = https://exam2-nb-img.deed.page/` + `nb/…webp`.
-  그림이 824장까지 늘면 사이트를 더 나눠야 한다(현재 5.4MB / 25MB).
+## 1. 반영한 8건
 
-## 2. 3D 그림 배분표 버그 수정 (v109까지 404)
-- `info8_split_map()`이 회차 35개씩 계산해 배분했는데, 앱 회차(100)와 그림 사이트(112)의 목록이 달라
-  **t1117p1·t1116p3~p5·h20261109p3pol 등 7회차 × 16장 = 112장이 다른 사이트를 가리켜 404**였다.
-- `data/info8_split.json`(배포된 `img_sites/split_map.json`의 앱 회차 부분)을 정본으로 읽도록 바꿔 해결.
-  v110 분산 = 32 / 28 / 40회차.
+| # | 회차 ID | 과목 | 날짜 표기 | 내용 |
+|---|---|---|---|---|
+| 1 | `uxengdespite` | 영어Ⅱ | 날짜 미상(10/27 자리) | 백일해 백신 지문(Kendrick & Eldering) · Despite 전치사 · farther/further · 제목 추론 |
+| 2 | `uxengcolloc` | 영어Ⅱ | 날짜 미상(11/05 자리) | 콜로케이션 — urgent / run / launch · 빈칸 3문항 |
+| 3 | `uxbiosupply` | 생명과학 | 날짜 미상(09/29 자리) | 물질대사·동화/이화 · 6대 영양소(4·4·9kcal) · 비타민 결핍증 · ATP 7.3kcal/mol·40% |
+| 4 | `uxbioorgans` | 생명과학 | 날짜 미상(10/06 자리) | 기관계 통합 작용 · 수용성(모세혈관·간문맥)/지용성(암죽관) 흡수 · 단백질→암모니아→요소→오줌 |
+| 5 | `uxphys12` | 물리학Ⅰ | 12/06 정리 | 핵심 12문장(운동학·힘·회전·운동량·열역학·전기) 심화 요약 |
+| 6 | `uxpolgrass` | 정치 | 날짜 미상(09/24 자리) | 학교·학급 민주주의 · 학급 헌법 · 자기결정권 · 풀뿌리 민주주의 |
+| 7 | `uxpolelect` | 정치 | 날짜 미상(10/01 자리) | 선거구제(소 vs 중·대) · 사표 · 게리맨더링 · 표의 등가성 |
+| 8 | `h20261104p2bio` | 생명과학 | 11/04 2교시(기존) | **보완만** — 보조 T·세포독성 T·형질세포·기억세포 · 히스타민 염증 반응 · 1·2차 면역 반응 병합 |
 
-## 3. 손필기 6장 (`#/handwrite`)
-- `downloads/baze_handwrite_1~6.png` → `data/handwrite/hw1~6.webp`(q88, 총 1.3MB) → `const HW`(단일본은 base64, 분할본은 `hw/*.webp`).
-- 1~4 독서와작문(타자에 대한 상상력·안테나를 안으로도·로봇 마음과 윤리·아이히만과 악의 평범성), 5~6 물리학Ⅰ(축전기·자성체·전류의 자기작용·전자기 유도 / 에너지 준위·에너지띠·반도체).
-- 화면: 과목별 큰 카드 + 확대 보기(＋/－·맞춤·끌기·←→·더블클릭 2배·ESC·휠) + 인쇄·PDF(장마다 페이지 나눔).
-- 진입점: 상단 메뉴·모바일 하단바 「손필기」, 홈 **D-1 카드 바로 아래 6장 띠**(`#hwHome`), D-1 실전 센터 상단 띠(`#d1xHw`).
+- 날짜를 특정할 수 없는 자료는 사용자 지시(“날짜 특정해도 좋고 못해도 좋으니”)에 따라 **제목 앞에 ‘날짜 미상’**을 붙이고, 시험범위·교과서 단원 순서에 맞는 자리에 배치했다.
+- 11/04 회차는 기존 전사·표지·그림을 그대로 두고 본문 끝에 `■ 교정·보완 정리` 절을 덧붙였으며(8,158 → 9,672자), AI 해설 포인트·함정과 4·8단 카드에 면역 설명을 더했다.
+- 급우 실명·개인 일화는 옮기지 않았다. 공개 저장소·공개 사이트 배포를 고려한 판단.
 
-## 4. 검증 (`tools_verify_v110_1206.py`, 라이브)
-- 1280×900 / 390×844: **콘솔 오류 0 · 예외 0 · 4xx 0 · 27개 라우트 가로 넘침 0px**.
-- 손필기: 카드 6 · 원본 1451px 로드 6/6 · 라이트박스 열림/확대 150%/다음 장 2·6/ESC 닫힘 · 홈 6 · D-1 6.
-- 실사 그림: h20261019kor 카드 8장 모두 실사 모드, 폴백 숨김 / 실사 없는 회차(h20261019p3pol)는 3D 그림 16장 그대로.
-- v109 회귀: 20기능·교과서 7·강의 영상 7(88~102초)·묵음 15·가림막 7모드·5등급 6행·카운트다운 4단위·한 페이지 6보기·마인드맵 5노드·인포 해설·상단 바 static·신호 306 전부 통과.
-- 그림 URL 전수 HEAD 200(반영 시점 68장 중 공개분).
-- 결과 JSON `artifacts/pickle-letsgo-exam2-v6-src/verify-v110-1206.json` · 스크린샷 `downloads/exam2_v110_*`.
+## 2. 이미지
 
-## 5. 재현
-```
-cd work-12-1-ai && git fetch --depth 1 origin main && git reset --hard <이 PR 머지 커밋>
-cd artifacts/pickle-letsgo-exam2-v6-src
-python3 tools_v110_images_1206.py            # nb/hw 이미지·데이터 갱신(원본 폴더는 읽기만)
-python3 build_v6.py
-SPLIT_VER=20261206v110 OUT_DIR=/workspace/deploy/exam2_full/site_v110 python3 tools_split_deploy.py
-python3 tools_publish_large_1206.py /workspace/deploy/exam2_full/nb_site --slug exam2-nb-img --client pickle-letsgo
-python3 tools_publish_large_1206.py /workspace/deploy/exam2_full/site_v110 --slug exam2-1019-1201 --client pickle-letsgo
-LD_LIBRARY_PATH=… python3 tools_verify_v110_1206.py --live https://exam2-1019-1201.deed.page/ --shot-dir /workspace/downloads --shot-name exam2_v110
-```
+- 표지 7장 480×270 JPEG, 8단 3D 그림 **112장** 480×360 JPEG (7회차 × 8카드 × 2), 다색 3D 아이소메트릭·텍스트 없음.
+- 프롬프트·캡션은 `work/b7_*.py`(회차별 콘텐츠 모듈)에서 카드와 함께 작성했고, `work/gen_b7.py`가 6워커로 생성·리사이즈했다. 119장 전부 성공, 평균 30KB.
 
-## 6. 남은 일
-- 배치가 계속 도는 나노바나나 824장: `tools_v110_images_1206.py` 재실행 → `nb_site` 재배포 → `build_v6.py`만 다시 돌리면 새 회차 카드가 자동으로 실사 모드가 된다.
-- 그림이 25MB를 넘으면 `exam2-nb-img-2` 같은 사이트를 추가하고 `NB_IMG_BASE`/회차 맵을 나눠야 한다.
-- 묵음 회차(법과사회·지구과학 병합 등)의 생성분은 앱에 붙지 않는다 — 필요하면 묵음 보관함(#/muted)에도 그림을 붙이는 후속 작업.
+## 3. 그림 로드 경로
+
+- `build_v6.py`의 `window.INFO8_IMG_OVERRIDE`에 **8개 회차**(`h20261013p4bio` + 신규 7)를 등록 → 단일 HTML·미니앱은 `https://junyoung3723.github.io/jarvis-field-notes/exam2/`에서 받는다.
+- `tools_split_jarvis.py`는 같은 맵의 값을 `""`로 바꿔 크롬 웹 배포본에서 같은 폴더 `info8_img/` 상대경로를 쓰게 한다. 표지·그림 복사 수 검사는 고정 숫자 대신 실제 COVERS 수·`info8_img` 1,904장으로 맞췄다.
+- `data/info8_split.json`에 신규 7회차를 등록(override가 먼저라 deed 그림 사이트 번호는 쓰이지 않음).
+
+## 4. 검증 (Playwright, `tools_verify_v110_1207.py` → `verify-v110-1207.json`)
+
+- 1280×900 · 390×844: 콘솔 오류 0, 페이지 예외 0, 28개 라우트 가로 넘침 0px.
+- 회차 **107** · 표지 **107** · 4단 **428** · 8단 **855** · AI 해설 107 · 신규 7회차 **각 8카드·16그림**.
+- 11/04 보완: 본문에 `히스타민`·`기억세포`·`2차 면역 반응` 존재 확인, AI 포인트 8개.
+- `#/lectures`·`#/textbooks`·`#/muted`·`#/d1`·`#/concept` 등 v111~v113 신규 라우트 회귀 없음.
+- 참고: 로컬 단일본에서 v112 개념 손노트 `concept/*.webp`는 배포 사이트에만 있는 파일이라 404가 난다(기존 동작, 이번 작업과 무관). 검증은 이 자원만 제외하고 셌다.
+- 스크린샷: `work/v110-home-desktop.png` · `work/v110-new-info8.png` · `work/v110-new-info8-mobile.png` · `work/v110-patch-1104.png`
+
+## 5. 배포
+
+- `junyoung3723/12-1-ai-` PR → `main` 머지, 이슈 #25 코멘트.
+- 크롬 웹 `https://junyoung3723.github.io/jarvis-field-notes/exam2/` (`tools_split_jarvis.py --ver v110`).
+- 피클 미니앱 `c1c3c600-d1df-469b-8259-0d445997228d` (`tools_build_miniapp_1206.py`, 10MiB 상한).

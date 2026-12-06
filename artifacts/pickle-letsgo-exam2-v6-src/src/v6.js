@@ -2114,6 +2114,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v110 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차)</h4><div class="focus-list">
+          <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학Ⅰ 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
+          <div class="fi"><b>11/04 2교시 생명과학 보완</b> — 기존 회차는 그대로 두고, 빠져 있던 보조 T·세포독성 T·형질세포·기억세포와 1·2차 면역 반응·히스타민 설명을 본문·AI 해설·인포그래픽에 병합했습니다.</div>
+          <div class="fi"><b>세는 값</b> — 강의 <b>${ALL_LEC.length}</b>회차 · 표지 <b>${Object.keys(COVERS).length}</b>장 · 4/8단 <b>${nf(IF4_CARDS)}</b>/${nf(IF8_CARDS)}장 · 3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장. 새 회차 그림 112장은 크롬 웹에서 불러옵니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v98 · 2026-12-06 (글씨 크기 5단계 · 글씨체 15종)</h4><div class="focus-list">
           <div class="fi"><b>글씨 크기 5단계</b> — 오른쪽 위 <b>「가」 메뉴 → 글씨 크기</b>에서 <b>88 · 100(기본) · 110 · 120 · 132%</b> 중에 고릅니다. 본문·제목·카드·표·8단 인포그래픽·해설까지 앱 전체 글자가 함께 커지고 작아지며, 고른 값은 이 기기에 저장됩니다(<code>localStorage v6.fsize</code>).</div>
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>

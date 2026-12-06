@@ -1,14 +1,14 @@
 {
- "at": "2026-12-06 15:40 KST",
- "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/ (v101 — 10/13 4교시 생명과학 추가·106회차)",
+ "at": "2026-12-07 04:40 KST",
+ "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/ (v110 — 신규 7회차·11/04 생명과학 보완·119회차)",
  "consoleErrors": 0,
  "pageErrors": 0,
  "overflow390": 0,
  "overflow1280": 0,
- "lectures": 106,
- "aiNotes": 106,
- "learningApps": 106,
- "comments": 210,
+ "lectures": 107,
+ "aiNotes": 107,
+ "learningApps": 137,
+ "comments": 370,
  "harvest": {
   "chat": 8,
   "baze": 3,
@@ -26,9 +26,9 @@
  "defaultSkin": "hix",
  "mockQ": 160,
  "cheatSubjects": 7,
- "sourceChars": 1348862,
+ "sourceChars": 1429556,
  "pass": true,
- "how": "라이브 https://junyoung3723.github.io/jarvis-field-notes/exam2/ 1280×900·390×844 Playwright — 콘솔 0·페이지오류 0·가로 넘침 0(23개 라우트)·회차 106·표지 106·8단 848장(그림 1,696장, 신규 회차 8카드·16그림 로드 480px)·4단 424장·#/info8 타일 106·배너 10",
+ "how": "라이브 https://junyoung3723.github.io/jarvis-field-notes/exam2/ 1280×900·390×844 Playwright — 콘솔 0·페이지오류 0·가로 넘침 0(28개 라우트)·회차 107·표지 107·8단 855장(그림 1,710장, 신규 7회차 각 8카드·16그림 480px 로드)·4단 428장·#/info8 타일 107·배너 10",
  "scope": {
   "days": 3,
   "slots": 6,
@@ -38,10 +38,19 @@
   "hash": "#/scope"
  },
  "infographics": {
-  "info4": 424,
-  "info8": 848,
-  "info8Figs": 1696,
+  "info4": 428,
+  "info8": 855,
+  "info8Figs": 1710,
   "info8Loaded": 16
  },
- "covers": 106
+ "covers": 107,
+ "dataTotals": {
+  "lecturesAll": 119,
+  "coversAll": 119,
+  "info8FiguresAll": 1904,
+  "newLectures": 7,
+  "patched": [
+   "h20261104p2bio"
+  ]
+ }
 }
