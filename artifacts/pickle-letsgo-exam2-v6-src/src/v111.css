@@ -130,3 +130,18 @@ html[data-view="phone"] .v111-allbtn{font-size:13px}
   .hdr-act .v97-fs{display:none}
   .hdr-act .v111-allbtn,.hdr-act .v111-viewbtn{font-size:12px;padding:7px 10px}
 }
+
+/* ⑤-b 폰용 보기: 글자 최소 15px·표/캘린더 가로 스크롤 */
+html[data-view="phone"] p,html[data-view="phone"] li,html[data-view="phone"] td,html[data-view="phone"] th,
+html[data-view="phone"] .small,html[data-view="phone"] .muted,html[data-view="phone"] .item .t,
+html[data-view="phone"] .item .m,html[data-view="phone"] .mem .rl,html[data-view="phone"] .steps li{
+  font-size:15px!important;line-height:1.7
+}
+html[data-view="phone"] .cal-grid,html[data-view="phone"] .v67-table,html[data-view="phone"] table{
+  display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch
+}
+html[data-view="phone"] .cal-grid>*{min-width:0}
+html[data-view="phone"] .wrap{padding-bottom:96px}
+html[data-view="phone"] .cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important;width:100%!important;max-width:100%!important;overflow:hidden}
+html[data-view="phone"] .cal-corner,html[data-view="phone"] .cal-grid>*{min-width:0!important;max-width:100%!important}
+html[data-view="phone"] .cal-grid .cal-cell,html[data-view="phone"] .cal-grid [class*="cell"]{font-size:12.5px!important;padding:4px 2px}
