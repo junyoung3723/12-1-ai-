@@ -218,7 +218,9 @@ html[data-skin="hix"] .v95-day{background:#080B12}
 .v95-jump a:hover{border-color:var(--acc);color:var(--ink)}
 
 /* 아주 좁은 화면의 상단 보기 메뉴 */
+@media(max-width:520px){
+  .v95vmenu{width:auto;left:12px;right:12px;max-height:calc(100vh - 88px);overflow-y:auto}
+}
 @media(max-width:420px){
   .skindd>summary .v95-cur{display:none}
-  .v95vmenu{max-height:calc(100vh - 84px);overflow-y:auto}
 }
