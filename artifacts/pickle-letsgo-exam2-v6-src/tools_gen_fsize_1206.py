@@ -16,8 +16,8 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, 'src')
 OUT = os.path.join(SRC, 'fsize.gen.css')
-# v97.css(메뉴 자체)와 round.css(@font-face)는 뺀다 — 메뉴는 크기가 바뀌어도 그대로 두는 편이 안정적이다.
-SKIP_FILES = {'round.css', 'v97.css', 'fsize.gen.css'}
+# v97.css(스크롤 배경)·v98.css(「가」 메뉴 자체)와 round.css(@font-face)는 뺀다 — 메뉴는 크기가 바뀌어도 그대로 두는 편이 안정적이다.
+SKIP_FILES = {'round.css', 'v97.css', 'v98.css', 'fsize.gen.css'}
 SKIP_SEL = ('.cm-',)          # 선생님 코멘트는 자체 글씨 크기(--fs) 조절이 있다
 
 

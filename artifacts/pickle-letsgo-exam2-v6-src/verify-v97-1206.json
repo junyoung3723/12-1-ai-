@@ -1,8 +1,8 @@
 {
- "target": "file:///workspace/work-12-1-ai/artifacts/exam2-full-1019-1201-app.html",
+ "target": "file:///workspace/deploy/exam2_full/site/index.html",
  "ok": true,
  "page": {
-  "w320": {
+  "mobile": {
    "console": 0,
    "exception": 0,
    "routes": {},
@@ -244,6 +244,24 @@
      "ov": 0,
      "console": 0,
      "exception": 0
+    }
+   },
+   "bg": {
+    "canvas": true,
+    "taps": [
+     "video",
+     "particles",
+     "off"
+    ],
+    "seq": [
+     "001",
+     "060",
+     "120"
+    ],
+    "mode": "video",
+    "frame120": {
+     "ok": true,
+     "w": 960
     }
    }
   }

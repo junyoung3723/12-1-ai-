@@ -44,25 +44,45 @@ def main():
     if 'window.INFO8_WEB=' not in s:
         s = (s[:base_line.end()] + '\nwindow.INFO8_WEB="%s";' % WEB + s[base_line.end():])
 
-    # 2) 표지 이미지 base64 다시 압축
+    # 1-1) v96 둥근 글씨체 3종 중 굵은 두 벌(700·800)은 base64 대신 네이버 CDN 주소로 바꾼다.
+    #      본문(400)은 앱 안에서도 둥근체로 보이게 남기고, 굵은 제목은 합성 굵기로 떨어진다.
+    #      (10MiB 상한에 맞추기 위한 조치 — 앱 화면은 네트워크가 막혀 CDN 글꼴은 뜨지 않는다.)
+    fonts = list(re.finditer(r'data:font/woff2;base64,[A-Za-z0-9+/=]+', s))
+    assert len(fonts) >= 3, '둥근 글씨체 base64 3종을 찾지 못했습니다(현재 %d)' % len(fonts)
+    cdn = ['https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundB.woff2',
+           'https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRoundEB.woff2']
+    for m, u in zip(reversed(fonts[1:3]), reversed(cdn)):
+        s = s[:m.start()] + u + s[m.end():]
+    print('글꼴: 400 base64 유지 · 700·800 → CDN 주소 (%d bytes 절약)'
+          % (sum(len(m.group(0)) for m in fonts[1:3]) - sum(len(u) for u in cdn)))
+
+    # 2) 표지 이미지 base64 다시 압축 — 10MiB 상한에 맞을 때까지 폭·품질을 낮춘다.
     mc = re.search(r'(?m)^const COVERS=(\{.*?\});\n', s)
     assert mc, 'COVERS 를 찾지 못했습니다'
     covers = json.loads(mc.group(1))
-    new = {}
-    raw_before = raw_after = 0
-    for k, v in covers.items():
-        assert v.startswith('data:image/jpeg;base64,'), k
-        b = base64.b64decode(v.split(',', 1)[1])
-        raw_before += len(b)
-        im = Image.open(io.BytesIO(b)).convert('RGB')
-        if im.width > w:
-            im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
-        buf = io.BytesIO()
-        im.save(buf, format='JPEG', quality=q, optimize=True)
-        nb = buf.getvalue()
-        raw_after += len(nb)
-        new[k] = 'data:image/jpeg;base64,' + base64.b64encode(nb).decode('ascii')
-    s = s[:mc.start()] + 'const COVERS=' + json.dumps(new, ensure_ascii=False, separators=(',', ':')) + ';\n' + s[mc.end():]
+    head, tail = s[:mc.start()], s[mc.end():]
+    raw_before = sum(len(base64.b64decode(v.split(',', 1)[1])) for v in covers.values())
+    raw_after = 0
+    for (cw, cq) in [(w, q), (360, 55), (320, 52), (300, 50), (280, 48)]:
+        new = {}
+        raw_after = 0
+        for k, v in covers.items():
+            assert v.startswith('data:image/jpeg;base64,'), k
+            b = base64.b64decode(v.split(',', 1)[1])
+            im = Image.open(io.BytesIO(b)).convert('RGB')
+            if im.width > cw:
+                im = im.resize((cw, round(im.height * cw / im.width)), Image.LANCZOS)
+            buf = io.BytesIO()
+            im.save(buf, format='JPEG', quality=cq, optimize=True)
+            nb = buf.getvalue()
+            raw_after += len(nb)
+            new[k] = 'data:image/jpeg;base64,' + base64.b64encode(nb).decode('ascii')
+        cand = head + 'const COVERS=' + json.dumps(new, ensure_ascii=False, separators=(',', ':')) + ';\n' + tail
+        if len(cand.encode()) <= LIMIT:
+            s, w, q = cand, cw, cq
+            break
+    else:
+        s = cand
 
     size = len(s.encode())
     os.makedirs(os.path.dirname(out), exist_ok=True)
