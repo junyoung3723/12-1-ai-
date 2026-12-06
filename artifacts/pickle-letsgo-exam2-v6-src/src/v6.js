@@ -1033,7 +1033,7 @@
         <button class="icon-btn${cv ? ' pl-x' : ''}" data-close aria-label="닫기">${ic('close')}</button>
       </div>
       <div class="tabs" role="tablist">
-        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (848장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
+        ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (' + nf(IF8_CARDS) + '장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
       <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
