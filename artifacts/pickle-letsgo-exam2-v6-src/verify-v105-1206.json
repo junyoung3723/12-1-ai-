@@ -1,0 +1,381 @@
+{
+ "target": "http://127.0.0.1:36987/exam2-full-1019-1201-app.html",
+ "ok": false,
+ "viewports": {
+  "desktop": {
+   "console": [],
+   "exceptions": [],
+   "routes": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0,
+    "#/d1": 0,
+    "#/d3": 0
+   },
+   "scenes": {
+    "top": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0.5
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 1,
+     "rs": 4,
+     "paused": false,
+     "t": 2.23,
+     "badge": "01/04서재D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p25": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0.46
+      },
+      {
+       "i": 2,
+       "o": 0.54
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 2,
+     "rs": 4,
+     "paused": false,
+     "t": 0.93,
+     "badge": "26/04프리즘D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p50": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0.42
+      },
+      {
+       "i": 3,
+       "o": 0.58
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 3,
+     "rs": 4,
+     "paused": false,
+     "t": 0.95,
+     "badge": "52/04성운D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p75": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0.4
+      },
+      {
+       "i": 4,
+       "o": 0.6
+      }
+     ],
+     "top": 4,
+     "rs": 4,
+     "paused": false,
+     "t": 0.75,
+     "badge": "78/04빗창D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "end": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0.5
+      }
+     ],
+     "top": 4,
+     "rs": 4,
+     "paused": false,
+     "t": 3.67,
+     "badge": "100/04빗창D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    }
+   },
+   "overflowMax": 0,
+   "sceneSeq": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "playOk": true
+  },
+  "mobile": {
+   "console": [],
+   "exceptions": [],
+   "routes": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0,
+    "#/d1": 0,
+    "#/d3": 0
+   },
+   "scenes": {
+    "top": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0.5
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 1,
+     "rs": 4,
+     "paused": false,
+     "t": 2.14,
+     "badge": "01/04서재D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p25": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0.46
+      },
+      {
+       "i": 2,
+       "o": 0.54
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 2,
+     "rs": 4,
+     "paused": false,
+     "t": 1.28,
+     "badge": "26/04프리즘D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p50": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0.42
+      },
+      {
+       "i": 3,
+       "o": 0.58
+      },
+      {
+       "i": 4,
+       "o": 0
+      }
+     ],
+     "top": 3,
+     "rs": 4,
+     "paused": false,
+     "t": 1.25,
+     "badge": "52/04성운D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "p75": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0.38
+      },
+      {
+       "i": 4,
+       "o": 0.62
+      }
+     ],
+     "top": 4,
+     "rs": 4,
+     "paused": false,
+     "t": 1.33,
+     "badge": "78/04빗창D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    },
+    "end": {
+     "bg": "video",
+     "fb": null,
+     "n": 4,
+     "vis": [
+      {
+       "i": 1,
+       "o": 0
+      },
+      {
+       "i": 2,
+       "o": 0
+      },
+      {
+       "i": 3,
+       "o": 0
+      },
+      {
+       "i": 4,
+       "o": 0.5
+      }
+     ],
+     "top": 4,
+     "rs": 4,
+     "paused": false,
+     "t": 3.8,
+     "badge": "100/04빗창D-1",
+     "veil": "linear-gradient(rgba(5, 8, 16, 0.74) 0%,"
+    }
+   },
+   "overflowMax": 0,
+   "sceneSeq": [
+    1,
+    2,
+    3,
+    4,
+    4
+   ],
+   "playOk": true
+  }
+ },
+ "scenes": {}
+}

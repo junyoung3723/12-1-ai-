@@ -394,6 +394,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         # window.INFO8_IMG_SPLIT이 정한다(v6.js if8ImgUrl). 맵에 없는 회차만 이 기본 주소를 쓴다.
         # 분할 배포본(tools_split_deploy.py IMG_MODE=local)은 이 값을 빈 문자열로 바꿔 상대경로로 받는다.
         'window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/";\n'
+        # v105 — 시네마틱 배경 영상 4편(1080p·8초 루프)은 전용 사이트에서 받는다.
+        #   분할 배포본도 같은 주소를 쓴다(영상 15.8MB는 본 사이트 25MB 한도 밖).
+        'window.BG_VIDEO_BASE="https://exam2-bg-video.deed.page/";\n'
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
         #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.
