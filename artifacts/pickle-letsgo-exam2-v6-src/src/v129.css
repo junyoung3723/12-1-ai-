@@ -1,0 +1,30 @@
+/* ─────────────────────────────────────────────────────────────
+   V129 (2026-12-07, pickle-letsgo)
+   ① 상단 바 높이를 내용에 맞춤 — 메뉴 줄이 둘째 줄로 내려갈 때
+      헤더 높이가 60px 로 고정돼 있어 D-DAY 띠 위로 겹쳐 보이던 현상 수정
+      (1280px 크롬 웹·태블릿·1920px 모두 해당)
+   ② 폰용 보기의 .wrap 하단 여백(96px)이 헤더·D-DAY 띠까지 밀어 넣던 문제
+      → 본문(main)에만 적용
+   ③ 폰(≤860px) 상단 한 줄 — 폰용 보기·전체 메뉴 버튼은 하단 탭 「전체」로 대신하고,
+      웹용 보기 상태일 때만 폰용 보기 버튼을 남긴다
+   ───────────────────────────────────────────────────────────── */
+
+/* ① 헤더 높이 = 내용 높이 (메뉴가 둘째 줄로 내려가면 헤더도 그만큼 늘어난다) */
+.hdr-in{height:auto;min-height:60px}
+@media(max-width:860px){
+  .hdr-in{min-height:56px}
+}
+
+/* ② 폰용 보기 — 하단 여백은 본문에만. 헤더·D-DAY 띠는 제 높이를 지킨다. */
+html[data-view="phone"] .wrap{padding-bottom:0}
+html[data-view="phone"] main.wrap{padding-bottom:96px}
+html[data-view="phone"] .d3bar-in{padding-bottom:6px}
+
+/* ③ 폰 상단 바 — 한 줄 유지 */
+@media(max-width:860px){
+  .hdr-act{flex-wrap:nowrap;gap:6px}
+  .hdr-act .v111-allbtn{display:none}
+  .hdr-act .v111-viewbtn{display:none}
+  /* 웹용 보기 상태(html[data-view="web"])에서만 폰용 보기로 되돌리는 버튼을 보여 준다 */
+  html[data-view="web"] .hdr-act .v111-viewbtn{display:inline-flex}
+}

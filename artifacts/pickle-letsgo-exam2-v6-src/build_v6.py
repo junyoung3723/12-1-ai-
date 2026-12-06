@@ -503,6 +503,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     fsize_css = os.path.join(ROOT, 'src', 'fsize.gen.css')
     if os.path.exists(fsize_css):
         css = css + '\n' + open(fsize_css, encoding='utf-8').read()
+    # v129 — 상단 헤더 높이 자동(메뉴 줄이 D-DAY 띠 위로 겹치던 문제) · 폰 상단 한 줄 (2026-12-07, pickle-letsgo)
+    v129_css = os.path.join(ROOT, 'src', 'v129.css')
+    if os.path.exists(v129_css):
+        css = css + '\n' + open(v129_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.

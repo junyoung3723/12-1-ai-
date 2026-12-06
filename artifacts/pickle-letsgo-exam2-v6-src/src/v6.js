@@ -409,7 +409,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v126 · 2026-12-06 · 나노바나나 실사 인포그래픽 + 손필기 8장 · 시간 팽창·길이 수축 추가)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v129 · 2026-12-07 · 신규 7회차·11/04 생명과학 보완(119회차) · 상단 메뉴 겹침 수정)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -2114,7 +2114,8 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
-        <div class="pl-card" style="margin-top:16px"><h4>v110 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차)</h4><div class="focus-list">
+        <div class="pl-card" style="margin-top:16px"><h4>v129 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차 · 상단 겹침 수정)</h4><div class="focus-list">
+          <div class="fi"><b>상단 겹침 수정</b> — 1280px 크롬 웹에서 메뉴 줄이 D-DAY 띠 위로 살짝 겹쳐 보이던 문제를 고쳤습니다. 메뉴가 둘째 줄로 내려가면 상단 바가 그만큼 늘어나 겹치지 않고, 폰에서는 상단을 한 줄로 유지합니다(폰용 보기·전체 메뉴는 하단 탭 「전체」가 대신합니다).</div>
           <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학Ⅰ 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
           <div class="fi"><b>11/04 2교시 생명과학 보완</b> — 기존 회차는 그대로 두고, 빠져 있던 보조 T·세포독성 T·형질세포·기억세포와 1·2차 면역 반응·히스타민 설명을 본문·AI 해설·인포그래픽에 병합했습니다.</div>
           <div class="fi"><b>세는 값</b> — 강의 <b>${ALL_LEC.length}</b>회차 · 표지 <b>${Object.keys(COVERS).length}</b>장 · 4/8단 <b>${nf(IF4_CARDS)}</b>/${nf(IF8_CARDS)}장 · 3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장. 새 회차 그림 112장은 크롬 웹에서 불러옵니다.</div>
