@@ -81,4 +81,4 @@
 | 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` **10,442,082 bytes**(9.96MB, 여유 43,678 / 10MiB) · 새 `seen` `pwcPGANHfRpuCWQ1EWZcijQGjWFUQ2EdgtpVoFe3sbtg` · 저장값 1건 유지 |
 | 미니앱 오프라인 | 네트워크 차단에서 배너 10·기능 10 렌더, 예외 0·넘침 0. 프레임·굵은 글꼴은 기존 v97 폴백(입자 캔버스·합성 굵기) |
 | deed.page 분할 | `tools_split_deploy.py` 6파트 · index 1,946,056 · 폴더 전체 **19.0MB / 25MB OK**(업로드는 안 함) · 분할본 검증 통과 |
-| PR | `junyoung3723/12-1-ai-` **#TBD** → merge **TBD** |
+| PR | `junyoung3723/12-1-ai-` **#126** (merge 커밋은 이슈 #25 코멘트 참조) |
