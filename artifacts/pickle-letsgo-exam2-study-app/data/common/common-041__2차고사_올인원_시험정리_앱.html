@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2차고사 올인원 시험정리 · 태인고 2-2</title>
+<style>
+:root{
+  --bg:#0b1020; --bg2:#121a33; --card:#161f3d; --card2:#1c2749;
+  --line:#26325a; --txt:#e9eefc; --dim:#9fb0d6; --acc:#5b8cff; --acc2:#39d0a0;
+  --warn:#ffb84d; --bad:#ff6b81; --good:#39d0a0;
+  --r:16px; --sh:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 10% -10%, #1b2a5a 0%, transparent 60%),
+             radial-gradient(900px 500px at 110% 0%, #153a45 0%, transparent 55%),
+             var(--bg);
+  color:var(--txt); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.6; -webkit-text-size-adjust:100%;
+}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 14px 90px}
+header.top{
+  position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);
+  background:rgba(11,16,32,.82);border-bottom:1px solid var(--line);
+}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 14px 8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand small{font-weight:600;color:var(--dim);font-size:12px;margin-left:6px}
+.dday{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pill{background:linear-gradient(135deg,#2a3f7d,#1e2c58);border:1px solid #3a4f8f;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+.pill b{color:#ffd479}
+nav.tabs{max-width:1080px;margin:0 auto;padding:0 8px 10px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{
+  flex:0 0 auto;background:transparent;border:1px solid transparent;color:var(--dim);
+  padding:8px 12px;border-radius:12px;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap
+}
+nav.tabs button.active{background:var(--card2);border-color:var(--line);color:#fff}
+nav.tabs button:hover{color:#fff}
+main{padding-top:16px}
+.hero{background:linear-gradient(160deg,#1a2650,#121a33 60%);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--sh)}
+.hero h1{margin:0 0 6px;font-size:24px;letter-spacing:-.03em}
+.hero p{margin:0;color:var(--dim);font-size:14px}
+.hero .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:16px}
+.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px}
+.stat .k{font-size:12px;color:var(--dim);font-weight:700}
+.stat .v{font-size:22px;font-weight:800;margin-top:2px}
+.bar{height:8px;background:#0e1630;border-radius:999px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:999px}
+h2.sec{font-size:19px;margin:26px 0 10px;letter-spacing:-.02em}
+h3{font-size:16px;margin:18px 0 8px}
+.muted{color:var(--dim);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.subject-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+.subject-head .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:#0f1834;border:1px solid var(--line);flex:0 0 auto}
+.subject-head h2{margin:0;font-size:21px}
+.scope-badge{display:inline-block;margin-top:4px;font-size:12.5px;color:#cfe0ff;background:#1b2a55;border:1px solid #324a8a;border-radius:999px;padding:3px 10px}
+.block{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:12px 0}
+.block h3{margin:0 0 8px;font-size:16px;display:flex;align-items:center;gap:8px}
+.block h3 .tag{font-size:11px;font-weight:800;color:#0b1020;background:var(--acc2);border-radius:999px;padding:2px 8px}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;vertical-align:top}
+th{background:#1a2550;color:#dfe8ff;font-weight:800;text-align:left}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+ul,ol{margin:6px 0 6px 18px;padding:0}
+li{margin:3px 0}
+.formula{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0d1530;border:1px dashed #3a4f8f;border-radius:12px;padding:12px;font-size:14.5px;overflow-x:auto;color:#cfe0ff;margin:8px 0;white-space:pre-wrap}
+.box{border-left:4px solid var(--acc);background:#131d3b;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.box.good{border-color:var(--acc2)}
+.box.warn{border-color:var(--warn)}
+.box.bad{border-color:var(--bad)}
+.k{color:#ffd479;font-weight:800}
+.qa{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#121b38}
+.qa .q{font-weight:700}
+.qa .a{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:#bfe8d8;font-size:13.5px;white-space:pre-wrap}
+.qa.open .a{display:block}
+.qa button{margin-top:8px;background:#1d2b55;border:1px solid #34488a;color:#cfe0ff;border-radius:10px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.scope-table td:first-child{font-weight:800;white-space:nowrap}
+.small{font-size:12.5px;color:var(--dim)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chk{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed #22305a;font-size:14px}
+.chk:last-child{border-bottom:0}
+.chk input{width:19px;height:19px;margin-top:2px;accent-color:var(--acc2)}
+/* cards */
+.card-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.seg{display:flex;gap:4px;flex-wrap:wrap}
+.seg button{background:#121b38;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--acc);border-color:var(--acc);color:#08122c}
+.btn{background:linear-gradient(135deg,#3f6fe0,#5b8cff);border:0;color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.ghost{background:#161f3d;border:1px solid var(--line);color:#cfe0ff}
+.btn.green{background:linear-gradient(135deg,#1f9c78,#39d0a0);color:#04211a}
+.flash{position:relative;perspective:1200px;cursor:pointer;user-select:none;margin:10px 0}
+.flash .inner{position:relative;min-height:220px;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);padding:20px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:var(--sh)}
+.face.front{background:linear-gradient(150deg,#1b2a58,#131c39)}
+.face.back{background:linear-gradient(150deg,#123b34,#0f2a33);transform:rotateY(180deg)}
+.face .lbl{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--dim)}
+.face .txt{font-size:17px;font-weight:800;line-height:1.45;white-space:pre-wrap}
+.face.back .txt{font-size:15px;font-weight:600;color:#d7f7ec}
+.face .hint{font-size:12px;color:var(--dim);margin-top:auto}
+.card-actions{display:flex;gap:8px;margin-top:10px}
+.card-actions .btn{flex:1}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;background:#121b38;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:12px;margin:8px 0;font-size:14.5px;cursor:pointer}
+.opt:hover{border-color:#4a63a5}
+.opt.correct{border-color:var(--acc2);background:#10322b}
+.opt.wrong{border-color:var(--bad);background:#3a1620}
+.inputrow{display:flex;gap:8px;margin-top:8px}
+.inputrow input{flex:1;background:#0d1530;border:1px solid var(--line);border-radius:12px;color:var(--txt);padding:12px;font-size:15px}
+.fb{margin-top:10px;border-radius:12px;padding:11px 12px;font-size:14px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#10322b;border:1px solid #1f7a5f}
+.fb.no{background:#3a1620;border:1px solid #8a2d3f}
+.qmeta{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--dim);margin-bottom:6px}
+.badge{background:#1b2a55;border:1px solid #324a8a;border-radius:999px;padding:2px 9px;font-weight:800;color:#cfe0ff}
+.wrong-item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:#141d3b}
+.wrong-item .q{font-weight:800}
+.wrong-item .my{color:#ffb3bf;font-size:13.5px}
+.wrong-item .co{color:#a9f0d8;font-size:13.5px}
+.empty{color:var(--dim);font-size:14px;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:12px}
+footer{margin-top:34px;padding:0 16px 26px;color:var(--dim);font-size:12px;text-align:center;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:520px){
+  .hero h1{font-size:20px}
+  .face .txt{font-size:15.5px}
+  .face{min-height:0}
+  .flash .inner{min-height:250px}
+}
+@media print{
+  body{background:#fff;color:#000}
+  header.top,nav.tabs,.card-toolbar,.card-actions{display:none}
+  .block,.card,.hero{box-shadow:none;border-color:#ccc;background:#fff;color:#000}
+  .face.back{display:block;position:static;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">📚 2차고사 올인원 <small>태인고 2-2 · 12/7~9</small></div>
+    <div class="dday"><span class="pill" id="dday">D-7</span><span class="pill">외운 카드 <b id="knownTop">0</b>/<span id="cardTotal">0</span></span></div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<footer>
+  근거: 2026-11-10~11-29 수업 녹음 전사본 · 공책 필기 17장 · 베이즈 분석본 · 2026-11-30 공식 시험범위표<br>
+  수업 기록이 없는 부분은 교과서 표준 개념으로 표시했습니다. · 오답·진행률은 이 기기에만 저장됩니다.
+</footer>
+
+<script>
+/* ================= DATA ================= */
+const SUBJECTS = [
+{
+ id:'phy', name:'물리학', emoji:'⚛️', color:'#5b8cff',
+ scope:'98~194쪽 · 2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축',
+ blocks:[
+  {t:'범위 지도', html:`<table><tr><th>순서</th><th>내용</th></tr>
+   <tr><td>2-1 전기</td><td>정전기 유도, 전류·전압·저항, 전류의 3작용, <b>축전기</b></td></tr>
+   <tr><td>2-2 자기</td><td>자기장, 솔레노이드, 전자석, 물질의 자성</td></tr>
+   <tr><td>2-3 전자기 유도</td><td>유도 전류, 렌츠 법칙, 발전기·전동기</td></tr>
+   <tr><td>2-4 반도체</td><td>에너지띠, n형·p형, 다이오드</td></tr>
+   <tr><td>3-1 파동</td><td>입자/파동, 매질, 파동 요소, v=fλ <b>(138쪽~)</b></td></tr>
+   <tr><td>3-2 전자기파</td><td>7종, E=hf, 정보통신</td></tr>
+   <tr><td>3-2-3 상대성</td><td>시간 팽창, 길이 수축 <b>(194쪽 끝)</b></td></tr></table>
+   <div class="box">교사: “상대성이론 부분 <b>꼭 낸다, 항상 냈어요</b>” · “시험 범위가 거기까지” · <b>18문항</b>(24→18)</div>`},
+  {t:'핵심 공식 모음', html:`<div class="formula">V = IR      P = VI = I²R = V²/R
+C = Q/V     T × f = 1
+v = fλ      E = hf
+Δt = γΔτ    L = L₀/γ     γ = 1/√(1 − v²/c²)</div>`},
+  {t:'축전기 (범위 시작점)', html:`<ul>
+   <li><b>구조</b>: 두 도체판 + 유전체 → 전하 저장</li>
+   <li><b>충전</b>: 전지 연결 → +Q/−Q 축적 · <b>방전</b>: 회로 연결 → 전류 흐름</li>
+   <li><b>전기 용량</b> <code>C=Q/V</code> (단위 F) · 면적 클수록↑, 간격 좁을수록↑</li></ul>
+   <table><tr><th>연결</th><th>전기 용량</th><th>특징</th></tr>
+   <tr><td>직렬</td><td>1/C = 1/C₁+1/C₂</td><td>전하량 Q 같음</td></tr>
+   <tr><td>병렬</td><td>C = C₁+C₂</td><td>전압 V 같음</td></tr></table>
+   <div class="box warn">저항과 <b>반대</b>! 저항: 직렬 합·병렬 역수 ↔ 축전기: 직렬 역수·병렬 합</div>
+   <div class="small">활용: 카메라 플래시(순간 방전), 터치스크린(용량 변화), 슈퍼커패시터</div>`},
+  {t:'전류·자기·유도', html:`<table><tr><th>개념</th><th>핵심</th></tr>
+   <tr><td>전류 3작용</td><td>열(전열기)·자기(전동기)·화학(전기분해)</td></tr>
+   <tr><td>솔레노이드</td><td>내부 자기장 <b>균일</b>, 막대자석처럼 N/S극, 내부 S→N</td></tr>
+   <tr><td>강자성체</td><td>철·니켈·코발트, 외부 자기장과 같은 방향</td></tr>
+   <tr><td>전자기 유도</td><td><b>자속이 변할 때</b> 유도 전류</td></tr>
+   <tr><td>렌츠 법칙</td><td>자속 변화를 <b>방해하는 방향</b></td></tr>
+   <tr><td>발전기/전동기</td><td>운동→전기 / 전기→운동</td></tr>
+   <tr><td>스피커/마이크</td><td>전기→소리 / 소리→전기</td></tr></table>`},
+  {t:'반도체·파동·전자기파', html:`<ul>
+   <li><b>에너지띠</b>: 원자가띠 · 전도띠 · 띠간격, 갭보다 큰 에너지 → 전도띠로</li>
+   <li><b>n형</b> = 5족 도핑(전자) / <b>p형</b> = 3족 도핑(양공) / <b>다이오드</b> = 한쪽 방향 정류</li>
+   <li><b>입자</b>는 질량 O·반사·굴절 / <b>파동</b>은 질량 X + <b>간섭·회절</b></li>
+   <li>우주에서 소리 안 들림 = <b>매질이 없어서</b></li>
+   <li><b>진폭 A → 마루~골 2A</b>, 1파장 = 1회 진동 거리</li></ul>
+   <div class="formula">전파 – 마이크로파 – 적외선 – [가시광선] – 자외선 – X선 – 감마선
+파장 김 ←──────────────────────────────→ 짧음
+같은 매질에서 v 일정 → λ와 f 반비례 · E = hf</div>`},
+  {t:'특수상대성이론', html:`<table><tr><th>개념</th><th>내용</th></tr>
+   <tr><td>광속 불변</td><td>진공에서 빛의 속력은 관찰자·광원 운동과 무관하게 c</td></tr>
+   <tr><td>상대 속도</td><td>A가 본 B의 속도 = v<sub>B</sub> − v<sub>A</sub></td></tr>
+   <tr><td>고유 시간 Δτ</td><td>두 사건이 <b>같은 위치</b>인 계의 시간 = <b>가장 짧음</b></td></tr>
+   <tr><td>시간 팽창</td><td>Δt = γΔτ (움직이는 계의 시계가 느림)</td></tr>
+   <tr><td>고유 길이 L₀</td><td>물체에 <b>정지한</b> 관찰자가 잰 길이 = <b>가장 김</b></td></tr>
+   <tr><td>길이 수축</td><td>L = L₀/γ, <b>운동 방향으로만</b></td></tr></table>
+   <div class="box good">v=0.6c → γ=1.25 · v=0.8c → γ=5/3</div>`}
+ ],
+ qs:[
+  {q:'축전기 두 개(C, C)를 직렬 연결하면 합성 전기 용량은?', a:'C/2 (1/C′ = 1/C + 1/C = 2/C)'},
+  {q:'전류의 3가지 작용을 쓰시오.', a:'열작용, 자기작용, 화학작용'},
+  {q:'렌츠 법칙을 한 줄로 쓰시오.', a:'유도 전류는 자속의 변화를 방해하는 방향으로 흐른다.'},
+  {q:'n형과 p형 반도체의 다수 전하 운반자를 각각 쓰시오.', a:'n형 = 전자, p형 = 양공(+) (5족/3족 도핑)'},
+  {q:'진폭 2 m인 파도의 마루와 골 높이 차는?', a:'4 m (2A)'},
+  {q:'v = 0.6c일 때 γ와, 고유 시간 4 s의 관측 시간은?', a:'γ = 1.25, Δt = 5 s'}
+ ]
+},
+{
+ id:'pol', name:'정치', emoji:'🏛️', color:'#c08cff',
+ scope:'Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태 (NGO 제외)',
+ blocks:[
+  {t:'Ⅰ. 시민 생활과 정치', html:`<ul>
+   <li><b>정치</b>: 국가의 운영, 권력의 획득·행사·유지에 관한 활동(좁은 의미)</li>
+   <li><b>민주주의 원리</b>: 국민주권 · 다수결과 소수 존중 · 대화와 타협 · 절차와 결과의 정당성</li>
+   <li><b>이념</b>: 자유 · 평등 · 정의 · 복지</li>
+   <li><b>국가 3요소</b>: 국민 · 영토 · 주권 / 기능: 질서 유지, 공공복지, 경제 조정, 외교·국방</li></ul>
+   <div class="box warn">시민단체(NGO)는 교사가 “이번 시험에 아예 안 낸다”고 명시 → 제외</div>`},
+  {t:'Ⅱ. 민주주의와 헌법', html:`<ul>
+   <li><b>헌법</b> = 국가의 최고 규범, 기본권 보장 + 권력 구성·제한 / <b>경성 헌법</b>(개정 절차 엄격)</li>
+   <li><b>기본 원리 5</b>: 국민주권 · 기본권 존중 · 권력분립 · 법치주의 · 사회국가</li></ul>
+   <table><tr><th>기본권</th><th>내용</th></tr>
+   <tr><td>존엄·행복추구권</td><td>총칙적 권리</td></tr>
+   <tr><td>평등권</td><td>법 앞의 평등</td></tr>
+   <tr><td>자유권</td><td>신체·거주·통신·양심·종교·언론·집회·결사·재산</td></tr>
+   <tr><td>참정권</td><td>선거권(만 18세)·공무담임권·국민투표권</td></tr>
+   <tr><td>사회권</td><td>인간다운 생활·교육권·근로권</td></tr>
+   <tr><td>청구권</td><td>재판청구권·국가배상·범죄피해자구조</td></tr></table>
+   <div class="box">기본권 제한: <b>법률로만</b> · <b>과잉금지</b> · <b>본질적 내용 침해 금지</b></div>
+   <div class="box good">헌법재판소: <b>9명·임기 6년</b>, 위헌법률·탄핵·권한쟁의·헌법소원</div>`},
+  {t:'Ⅲ. 정부 형태', html:`<table><tr><th>구분</th><th>대통령제</th><th>의원내각제</th></tr>
+   <tr><td>구성</td><td>국민이 각각 선거</td><td>의회 다수당이 내각 구성</td></tr>
+   <tr><td>수반</td><td>대통령(국가원수 겸)</td><td>총리</td></tr>
+   <tr><td>불신임/해산</td><td>X / X</td><td>O / O</td></tr>
+   <tr><td>임기</td><td>고정(5년)</td><td>변동</td></tr>
+   <tr><td>단점</td><td>분점정부 교착</td><td>정국 불안·다수당 횡포</td></tr></table>
+   <div class="box">우리나라 = <b>대통령제 + 의원내각제 요소</b>(국무총리, 해임건의)</div>
+   <div class="small">권력분립 핵심 = <b>상호 견제</b> · 몽테스키외 『법의 정신』</div>`},
+  {t:'국회 (숫자)', html:`<table><tr><th>항목</th><th>수치</th></tr>
+   <tr><td>임기</td><td>4년</td></tr>
+   <tr><td>정수</td><td>300명 = 지역구 254 + 비례 46</td></tr>
+   <tr><td>헌법상 최소</td><td>200인 이상</td></tr>
+   <tr><td>의장 / 부의장</td><td>1명 / 2명</td></tr>
+   <tr><td>교섭단체</td><td>20인 이상</td></tr>
+   <tr><td>본회의 의결</td><td>재적 과반 출석 + 출석 과반 찬성 (동수=부결)</td></tr></table>
+   <ul><li><b>상임위</b> 상시 / <b>특별위</b> 특정 안건</li>
+   <li><b>3대 권한</b>: 입법(헌법개정안 제안·의결, 법률, 조약 비준 동의) · 재정 · 일반 국정(국정감사, 해임건의, 탄핵소추)</li></ul>`},
+  {t:'헌법 개정 · 법률 제정', html:`<div class="formula">헌법 개정: 제안(재적 과반 or 대통령) → 공고 20일 이상
+→ 국회 의결 60일 이내 재적 2/3 → 국민투표 30일 이내
+→ (선거권자 과반 투표 + 투표자 과반 찬성) → 즉시 공포</div>
+   <div class="formula">법률: 제출(의원 10인·위원회·정부) → 의장 → 상임위 → 본회의(과반)
+→ 대통령 공포 → (환부 시) 재의결 = 재적 과반 출석 + 출석 2/3</div>
+   <div class="box warn">300명 기준: 일반 151 출석·76 찬성 / 재의결·헌법개정 200 찬성</div>`}
+ ],
+ qs:[
+  {q:'헌법의 기본 원리 5가지를 쓰시오.', a:'국민주권, 기본권 존중, 권력분립, 법치주의, 사회국가'},
+  {q:'헌법재판소의 심판 4가지는?', a:'위헌법률, 탄핵, 권한쟁의, 헌법소원 (재판관 9명·6년)'},
+  {q:'국회의원 정수와 구성은?', a:'300명 = 지역구 254 + 비례대표 46'},
+  {q:'본회의 의결 정족수는?', a:'재적 의원 과반수 출석 + 출석 의원 과반수 찬성, 가부동수는 부결'},
+  {q:'헌법 개정 절차를 숫자와 함께 쓰시오.', a:'과반 제안 – 20일 공고 – 60일 내 2/3 의결 – 30일 내 국민투표 – 즉시 공포'},
+  {q:'우리나라 정부 형태의 특징은?', a:'대통령제를 기본으로 의원내각제 요소(국무총리·해임건의)가 가미'}
+ ]
+},
+{
+ id:'law', name:'법과 사회', emoji:'⚖️', color:'#ffc85b',
+ scope:'69~109쪽 · 2-3 형법과 형사절차 ~ 3-1 청소년의 근로 보호',
+ blocks:[
+  {t:'형법과 죄형법정주의', html:`<div class="box">“법률 없으면 범죄 없고, 법률 없으면 형벌 없다” → <b>형벌권 남용 방지</b></div>
+   <ul><li>파생 원칙: 관습형법 금지 · 명확성 · 유추해석 금지 · 소급효 금지 · 절대적 법정형 금지</li></ul>`},
+  {t:'범죄 성립 3요건', html:`<div class="formula">① 구성요건 해당성 → ② 위법성 → ③ 책임</div>
+   <table><tr><th>단계</th><th>조각 사유</th></tr>
+   <tr><td>위법성</td><td><b>정당방위</b>(현재의 부당한 침해 방어) · <b>긴급피난</b>(현재의 위난) · <b>자구행위</b>(청구권 보전, 법정절차 불가) · <b>정당행위</b>(법령·업무·사회상규)</td></tr>
+   <tr><td>책임</td><td><b>14세 미만</b>(책임 없음) · <b>심신상실</b>(벌하지 않음) · <b>심신미약</b>(감경) · 강요된 행위</td></tr></table>
+   <div class="box warn">도둑을 붙잡아 경찰에 인도 = 정당방위보다 <b>자구행위</b>로 검토</div>`},
+  {t:'형벌과 유예', html:`<div class="small">형벌 9종: 사형 · 징역 · 금고 · 자격상실 · 자격정지 · 벌금 · 구류 · 과료 · 몰수</div>
+   <table><tr><th>구분</th><th>내용</th><th>주체</th></tr>
+   <tr><td>선고유예</td><td>형의 <b>선고</b>를 미룸</td><td>법원</td></tr>
+   <tr><td>집행유예</td><td>형을 선고하되 <b>집행</b>을 미룸</td><td>법원</td></tr>
+   <tr><td>기소유예</td><td><b>기소하지 않고</b> 종결</td><td><b>검사</b></td></tr></table>
+   <div class="box bad">기소유예를 받으면 <b>피고인이 아니다</b> (기소 전이므로)</div>`},
+  {t:'형사절차', html:`<div class="formula">수사 → 체포·구속(법원 영장) → 기소(검사) → 공판 → 선고 → 집행
+                    └ 불기소: 기소유예·혐의없음·공소권없음</div>
+   <table><tr><th>제도</th><th>대상/내용</th></tr>
+   <tr><td>영장실질심사</td><td>구속 <b>전</b>, 구속 필요성 심사</td></tr>
+   <tr><td>구속적부심사</td><td>구속 <b>후</b>, <b>피의자</b>가 청구</td></tr>
+   <tr><td>보석</td><td>구속된 <b>피고인</b>을 조건부 석방</td></tr>
+   <tr><td>국선변호인</td><td>변호인 없으면 국가가 선임</td></tr>
+   <tr><td>형사보상</td><td>무죄 확정 시 구금 보상</td></tr></table>
+   <div class="small">항소 = 1심 판결(7일 이내) / 상고 = 2심 판결(7일 이내) / 항고 = 명령·결정</div>`},
+  {t:'청소년의 근로 보호', html:`<table><tr><th>항목</th><th>내용</th></tr>
+   <tr><td>15세 미만</td><td><b>원칙 고용 금지</b>(중학생 포함, 예술·체육은 인가)</td></tr>
+   <tr><td>18세 미만</td><td>친권자 <b>동의서</b> + 연령 증명</td></tr>
+   <tr><td>근로시간</td><td><b>1일 7시간 · 1주 35시간</b> (합의 시 1일 1시간·1주 5시간 연장)</td></tr>
+   <tr><td>야간·휴일</td><td><b>원칙 금지</b> (야간 22:00~06:00)</td></tr>
+   <tr><td>휴게</td><td>4시간 30분↑ / 8시간 1시간↑ (근로시간 도중)</td></tr>
+   <tr><td>임금</td><td>직접·전액·매월 1회 이상</td></tr>
+   <tr><td>최저임금</td><td>2026년 시간급 <b>10,320원</b></td></tr></table>
+   <div class="box good">근로기준법은 <b>최저 기준</b> → 불리한 계약은 무효, 법정 기준 적용</div>`}
+ ],
+ qs:[
+  {q:'범죄 성립의 3요건을 순서대로 쓰시오.', a:'구성요건 해당성 → 위법성 → 책임'},
+  {q:'위법성 조각 사유 4가지는?', a:'정당방위, 긴급피난, 자구행위, 정당행위'},
+  {q:'기소유예와 집행유예의 주체는?', a:'기소유예 = 검사, 집행유예 = 법원'},
+  {q:'18세 미만 근로자의 근로시간 한도는?', a:'1일 7시간, 1주 35시간 (합의 시 1일 1시간·1주 5시간 연장)'},
+  {q:'구속적부심사와 보석의 대상 차이는?', a:'구속적부심사 = 구속된 피의자, 보석 = 구속된 피고인'},
+  {q:'항소와 상고의 기간은?', a:'모두 판결 선고일부터 7일 이내'}
+ ]
+},
+{
+ id:'bio', name:'생명과학', emoji:'🧬', color:'#54d7a0',
+ scope:'120~199쪽 · 유전 · 진화 · 생물의 분류 · 생명공학',
+ blocks:[
+  {t:'세포 분열', html:`<table><tr><th>구분</th><th>체세포 분열</th><th>감수 분열</th></tr>
+   <tr><td>횟수</td><td>1회</td><td>2회</td></tr>
+   <tr><td>염색체</td><td>2n → 2n</td><td>2n → n</td></tr>
+   <tr><td>분리</td><td>염색분체</td><td>1차 상동염색체 → 2차 염색분체</td></tr>
+   <tr><td>의미</td><td>성장·재생</td><td>생식세포, 유전적 다양성</td></tr></table>
+   <div class="box">공통: <b>간기는 1회</b> · 감수분열 의미 = <b>염색체 수 유지 + 다양성</b></div>`},
+  {t:'유전의 기본', html:`<div class="formula">DNA → 히스톤 단백질 → 뉴클레오솜 → 염색사 → 염색체</div>
+   <ul><li><b>대립유전자</b>: 상동염색체의 같은 자리, 한 형질을 결정하는 서로 다른 유전자</li>
+   <li><b>동형접합</b>(AA, aa) / <b>이형접합</b>(Aa) / 유전자형 vs 표현형</li>
+   <li>염기: <b>A–T, G–C</b></li>
+   <li>멘델: 우열 · 분리 · 독립 / Aa×Aa → 표현형 <b>3:1</b>, 유전자형 1:2:1</li></ul>`},
+  {t:'혈액형', html:`<table><tr><th>형</th><th>응집원</th><th>응집소</th></tr>
+   <tr><td>A</td><td>A</td><td>β</td></tr>
+   <tr><td>B</td><td>B</td><td>α</td></tr>
+   <tr><td>AB</td><td>A, B</td><td>없음</td></tr>
+   <tr><td>O</td><td>없음</td><td>α, β</td></tr></table>
+   <div class="box warn">Rh− 산모 + Rh+ 태아 → <b>신생아 용혈성 질환</b></div>
+   <div class="small">ABO 유전: A·B는 O에 우성, A·B는 공동우성 / 색맹은 X 염색체 열성 → 남자에게 많음</div>`},
+  {t:'진화와 유전자 빈도', html:`<ul><li><b>유전자 풀</b> = 집단의 모든 유전자 총합 / <b>진화</b> = 세대 간 유전자 빈도 변화</li>
+   <li><b>4요인</b>: 돌연변이 · 자연선택 · 유전적 부동(병목·창시자) · 유전자 흐름</li>
+   <li>과정: 변이 → 생존 경쟁 → 자연선택 → 적응</li></ul>
+   <div class="formula">유전자 빈도 = 특정 대립유전자 수 ÷ 전체 대립유전자 수
+전체 = 개체 수 × 2
+예) 7마리(14개) 중 A 8개 → 8/14 = 4/7</div>`},
+  {t:'분류와 학명', html:`<div class="formula">3역: 세균역 · 고균역 · 진핵생물역
+6계: 세균계 · 고균계 · 원생생물계 · 균계 · 식물계 · 동물계
+8단계: 역 – 계 – 문 – 강 – 목 – 과 – 속 – 종
+암기: 종속화목항문계역</div>
+   <ul><li><b>계통수</b>: 유연관계를 나뭇가지 모양으로, 공통 조상</li>
+   <li><b>학명</b>: 속명(대문자) + 종소명(소문자) + (명명자, 생략 가능), 라틴어, 이탤릭</li>
+   <li>사람: <i>Homo sapiens</i> Linnaeus</li></ul>`},
+  {t:'생명공학과 윤리', html:`<ul><li>『가타카』: 유전자 검사로 직업 제한 → <b>유전 정보 차별</b></li>
+   <li>『프랑켄슈타인』: 창조물에 대한 <b>책임</b>, 인간의 도덕성</li>
+   <li>기술: 유전자 재조합 · 세포 융합 · 핵치환 · 유전자 가위</li></ul>
+   <div class="box good">서술형 3문장: 기술적 가능 ≠ 윤리적 정당 / 유전 정보는 차별로 이어짐 / 사회적 합의·법·윤리 기준 필요</div>`}
+ ],
+ qs:[
+  {q:'체세포 분열과 감수 분열의 분열 횟수·염색체 수 변화는?', a:'체세포 1회 2n→2n / 감수 2회 2n→n'},
+  {q:'감수 분열 1차와 2차에서 분리되는 것은?', a:'1차 = 상동염색체, 2차 = 염색분체'},
+  {q:'개체 10마리 집단에서 A가 12개일 때 A의 빈도는?', a:'전체 20개 → 12/20 = 3/5'},
+  {q:'진화의 4요인을 쓰시오.', a:'돌연변이, 자연선택, 유전적 부동(병목·창시자), 유전자 흐름'},
+  {q:'분류 8단계를 넓은 순서로 쓰시오.', a:'역-계-문-강-목-과-속-종'},
+  {q:'사람의 학명과 대소문자 규칙은?', a:'Homo sapiens — 속명 대문자, 종소명 소문자, 명명자 생략 가능'}
+ ]
+},
+{
+ id:'earth', name:'지구과학', emoji:'🌌', color:'#7fb2ff',
+ scope:'102~210쪽 · 별의 물리량 · H-R도 · 별의 진화 · 은하 · 우주 팽창',
+ blocks:[
+  {t:'별의 물리량', html:`<div class="formula">d(pc) = 1 / p(″)          m − M = 5 log d − 5
+L ∝ R² T⁴                  v = H₀ d</div>
+   <table><tr><th>용어</th><th>핵심</th></tr>
+   <tr><td>겉보기 등급 m</td><td>지구에서 본 밝기, 밝을수록 작은 수</td></tr>
+   <tr><td>절대 등급 M</td><td>10 pc에서의 밝기, <b>작을수록 밝다</b></td></tr>
+   <tr><td>연주시차</td><td>가까울수록 <b>크다</b></td></tr></table>
+   <div class="small">예: p=0.1″ → 10 pc / m=6, M=1 → 100 pc</div>`},
+  {t:'분광형과 H-R도', html:`<div class="formula">O – B – A – F – G – K – M   (뜨거움 → 차가움)
+태양 = G2V (G형, V = 주계열)</div>
+   <table><tr><th>영역</th><th>위치</th></tr>
+   <tr><td>주계열</td><td>왼쪽 위 → 오른쪽 아래 대각선</td></tr>
+   <tr><td>거성·초거성</td><td>오른쪽 위 (밝고 차가움)</td></tr>
+   <tr><td>백색왜성</td><td><b>왼쪽 아래</b> (고온·저광도)</td></tr></table>
+   <div class="box warn">H-R도 가로축은 표면온도, <b>왼쪽이 높다</b></div>`},
+  {t:'별의 내부와 에너지원', html:`<ul><li><b>정역학 평형</b>: 중력(안쪽) vs 기체 압력(바깥쪽)</li>
+   <li><b>PP 반응</b>: 비교적 낮은 온도, 태양 같은 별 / <b>CNO 순환</b>: 고온, 무거운 별</li>
+   <li>구조(태양형): 핵 → 복사층 → 대류층</li>
+   <li>태양: 광구 <b>쌀알무늬</b>, <b>흑점</b>(온도 낮아 어두움), 플레어, 약 11년 주기</li></ul>`},
+  {t:'별의 진화', html:`<div class="formula">성간운 → 원시별 → 주계열성
+태양 질량: 주계열성 → 적색거성 → 행성상성운 → 백색왜성
+대질량:   주계열성 → 초거성 → 초신성 → 중성자별 / 블랙홀</div>
+   <div class="box bad"><b>철</b>은 핵융합으로 에너지를 내기 어려움 → 핵융합 중단 → 중심핵 붕괴 → 초신성</div>
+   <div class="small">초신성 폭발에서 철보다 무거운 원소가 만들어져 우주로 퍼진다.</div>`},
+  {t:'은하', html:`<table><tr><th>유형</th><th>특징</th></tr>
+   <tr><td>타원은하 E</td><td>성간물질 적음, 별 탄생 거의 없음, 늙고 붉은 별</td></tr>
+   <tr><td>렌즈형 S0</td><td>나선팔 없음, 중간 성격</td></tr>
+   <tr><td>나선은하 S</td><td>나선팔, 별 탄생 활발, 젊고 푸른 별</td></tr>
+   <tr><td>막대나선 SB</td><td>중심 막대 + 나선팔, <b>우리은하</b></td></tr>
+   <tr><td>불규칙 Irr</td><td>규칙 구조 없음</td></tr></table>
+   <div class="small">활동은하: 전파은하 · 세이퍼트 · 퀘이사 (중심 초대질량 블랙홀)</div>`},
+  {t:'우주 팽창', html:`<div class="formula">적색편이 = 멀어짐 / 청색편이 = 다가옴
+v = H₀ d   (H₀ ≈ 70 km/s/Mpc)</div>
+   <ul><li>멀수록 적색편이가 크다 → 멀수록 빠르게 멀어진다</li>
+   <li>빅뱅 증거: <b>은하의 후퇴</b> + <b>우주 배경 복사(2.7 K)</b></li>
+   <li>우주 나이 약 138억 년</li></ul>`}
+ ],
+ qs:[
+  {q:'연주시차 0.05″인 별까지의 거리는?', a:'1/0.05 = 20 pc'},
+  {q:'절대 등급의 정의와 밝기 관계는?', a:'10 pc 거리에서의 겉보기 등급, 작을수록 밝다'},
+  {q:'태양의 분광형과 광도계급은?', a:'G2V (V = 주계열성)'},
+  {q:'태양 정도 질량 별과 대질량 별의 최후 단계는?', a:'백색왜성 / 중성자별 또는 블랙홀'},
+  {q:'적색편이가 우주 팽창의 증거가 되는 이유는?', a:'은하가 멀어지고 있으며 멀수록 빠르다 → 공간 자체가 팽창'},
+  {q:'우리은하의 형태와 빅뱅의 증거 2가지는?', a:'막대나선은하(SB) / 은하 후퇴(적색편이), 우주 배경 복사'}
+ ]
+},
+{
+ id:'cal', name:'미적분Ⅰ', emoji:'∫', color:'#ff8fb1',
+ scope:'87~159쪽 · Ⅱ-03 증가·감소·극대극소 ~ Ⅲ. 적분',
+ blocks:[
+  {t:'미분 — 증가·감소·극값', html:`<div class="formula">f′(x) &gt; 0 → 증가 / f′(x) &lt; 0 → 감소
+f′(x) = 0 에서 부호 +→− : 극대 / −→+ : 극소</div>
+   <ul><li>접선: <code>y = f′(a)(x − a) + f(a)</code></li>
+   <li><code>f′(a)=0</code>이어도 극값이 아닐 수 있다 (예: y=x³)</li>
+   <li>최대·최소는 <b>극값 + 양 끝점</b> 비교</li></ul>
+   <div class="box">예: f=x³−3x²+2 → f′=3x(x−2) → 극대 f(0)=2, 극소 f(2)=−2</div>`},
+  {t:'방정식·속도·가속도', html:`<ul><li><code>x³−3x=k</code>의 실근: 극값 2, −2 기준 → k&gt;2 또는 k&lt;−2 <b>1개</b> / k=±2 <b>2개</b> / −2&lt;k&lt;2 <b>3개</b></li></ul>
+   <div class="formula">s(t) --미분--> v(t)=s′(t) --미분--> a(t)=v′(t)</div>
+   <div class="small">예: s=t³−6t²+9t → v=3t²−12t+9, a=6t−12</div>`},
+  {t:'정적분 기본정리', html:`<div class="formula">∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)</div>
+   <ul><li>C는 <b>상쇄</b>되어 쓰지 않는다</li>
+   <li>계산: 윗끝 먼저 → 아랫끝은 <b>−(괄호)</b></li></ul>
+   <div class="box good">예: ∫₋₁³(x²−1)dx = (9−3) − (−1/3+1) = <b>16/3</b></div>`},
+  {t:'정적분의 성질', html:`<ul><li>구간 합치기: ∫ₐᶜ + ∫ᶜᵇ = ∫ₐᵇ (같은 함수·연속)</li>
+   <li>방향 반전: ∫ₐᵇ = −∫ᵦᵃ</li>
+   <li>상수배·합차, ∫ₐᵃ = 0, 변수 이름 무관</li></ul>
+   <div class="box warn">∫(x+t)dt 에서 <b>x는 상수</b> — 적분변수만 문자</div>`},
+  {t:'절댓값·대칭', html:`<ul><li>절댓값: <b>영점에서 구간 분리</b> 또는 그래프를 위로 접기</li>
+   <li>넓이 = ∫|f| (정적분은 부호 있음)</li></ul>
+   <table><tr><th>함수</th><th>∫₋ₐᵃ</th></tr>
+   <tr><td>우함수(짝수차)</td><td>2∫₀ᵃ</td></tr>
+   <tr><td>기함수(홀수차)</td><td><b>0</b></td></tr></table>
+   <div class="small">암기 “기원홀” · 대칭구간에서만!</div>`},
+  {t:'정적분 함수·활용', html:`<div class="formula">d/dx ∫ₐˣ f(t) dt = f(x)
+a 구하기: “모든 실수 x” → x=a 대입 (좌변 0)</div>
+   <div class="formula">두 곡선 넓이 = ∫(위 − 아래)      이동거리 = ∫|v|</div>
+   <div class="small">예: y=x, y=x² (0~1) → 1/6 / v=3t²−6t (0~3) 거리 8</div>`}
+ ],
+ qs:[
+  {q:'f(x)=x³−3x²+2의 극댓값과 극솟값은?', a:'극대 f(0)=2, 극소 f(2)=−2'},
+  {q:'미적분의 기본정리를 쓰시오.', a:'∫ₐᵇ f(x)dx = F(b) − F(a) (C는 상쇄)'},
+  {q:'∫₋₂²(x²+1)dx 는?', a:'28/3'},
+  {q:'d/dx∫₀ˣ(t²+1)dt 는?', a:'x²+1'},
+  {q:'y=x와 y=x² 사이의 넓이(0≤x≤1)는?', a:'1/6'},
+  {q:'우함수·기함수를 대칭구간에서 적분하면?', a:'우함수 2∫₀ᵃ, 기함수 0'}
+ ]
+},
+{
+ id:'eng', name:'영어Ⅱ', emoji:'🗣️', color:'#ff9f6b',
+ scope:'Lesson 3 Life is Sum of Choices · Lesson 4 Create a Greener Tomorrow · 10월 모의고사(고2)',
+ blocks:[
+  {t:'Lesson 4 — e-waste 지문', html:`<ul><li>제목 <b>Create a greener tomorrow</b> / 소제목 <b>Solutions to e-waste</b></li>
+   <li>흐름: 리지가 스터디 모임 <b>가는 길</b>에 노트북을 떨어뜨림 → 수리비·시간 부담 → 새로 사는 게 합리적으로 보임 → <b>However</b> 최선은 아님 → 버리면 전자 폐기물 문제에 기여</li></ul>
+   <table><tr><th>표현</th><th>뜻</th></tr>
+   <tr><td>on one's way to</td><td>~에 가는 길에</td></tr>
+   <tr><td>have + 목적어 + p.p.</td><td>~을 …하게 하다(수리 맡기다)</td></tr>
+   <tr><td>on top of it</td><td>게다가</td></tr>
+   <tr><td>at an alarming rate</td><td>놀라운 속도로</td></tr>
+   <tr><td>contribute to</td><td>~에 기여하다</td></tr>
+   <tr><td>the amount of</td><td>~의 양 (단수 취급)</td></tr></table>`},
+  {t:'Lesson 4 — 문법', html:`<ul><li><b>사역</b> have + 목적어 + p.p.</li>
+   <li><b>병렬</b> removing ~ and buying ~</li>
+   <li><b>동명사 주어</b> → 단수 동사</li>
+   <li><b>계속적 which</b> ~, which was a 37% increase</li>
+   <li><b>명사 + p.p.구</b> materials contained in them</li>
+   <li><b>가정법 과거</b> If she threw ~, she would be contributing</li></ul>`},
+  {t:'Lesson 3 — Life is Sum of Choices', html:`<div class="box warn">교과서 원문·수업 전사본이 워크스페이스에 없습니다 → 제목·문법 기준 대비</div>
+   <ul><li>주제: 작은 선택이 쌓여 인생을 만든다 → <b>선택 → 결과 → 습관</b></li>
+   <li>예상 어휘: choice, decision, consequence, habit, regret, opportunity, determine, accumulate, deliberate</li>
+   <li>문법: 가정법(과거완료), 분사구문, 관계대명사, 도치·강조</li></ul>`},
+  {t:'10월 모의고사(고2) 전략', html:`<table><tr><th>유형</th><th>전략</th></tr>
+   <tr><td>주제·제목</td><td>첫·끝 문장 + 반복 어휘, <b>포괄적</b> 보기</td></tr>
+   <tr><td>빈칸</td><td>앞뒤 문장의 논리, 대조·인과 신호어</td></tr>
+   <tr><td>순서</td><td>지시어(this/these/such)·접속부사</td></tr>
+   <tr><td>문장 삽입</td><td>지시어·연결어 연결고리</td></tr>
+   <tr><td>어법</td><td>수일치·시제·태·관계사·분사·가정법</td></tr></table>
+   <div class="small">시간: 1문항 1분 20초, 장문 2분 30초</div>`},
+  {t:'가정법·분사구문 (11/17 수업)', html:`<div class="formula">주·요·명·제·필·권 + that + (should) + 동사원형
+주장 insist / 요구 demand·request / 명령 order·command
+제안 suggest·propose / 필요 require / 권장 recommend</div>
+   <ul><li>수동이면 <b>be + p.p.</b>, 3인칭도 원형</li>
+   <li>insist가 “사실 주장”이면 가정법 아님: He insisted that he <b>was</b> innocent.</li>
+   <li>분사구문: 접속사·주어 삭제, <b>Being 생략</b>, 부대상황</li></ul>`}
+ ],
+ qs:[
+  {q:'“그녀는 노트북을 수리 맡겼다”를 have 사역으로 쓰시오.', a:'She had her laptop repaired.'},
+  {q:'가정법 should 생략 암기법 6글자는?', a:'주·요·명·제·필·권'},
+  {q:'분사구문에서 생략 가능한 것은?', a:'Being (접속사·주어도 생략)'},
+  {q:'“놀라운 속도로 증가하고 있다”의 표현은?', a:'is increasing at an alarming rate'},
+  {q:'e-waste의 뜻은?', a:'electronic waste, 전자 폐기물'},
+  {q:'insist가 사실 주장일 때 예문은?', a:'He insisted that he was innocent. (가정법 아님)'}
+ ]
+},
+{
+ id:'kor', name:'독서와 작문', emoji:'📖', color:'#b9d36b',
+ scope:'4·5·6단원 (134~221쪽) + 학습지',
+ blocks:[
+  {t:'로봇의 도덕적 지위', html:`<table><tr><th>관점</th><th>기준</th><th>한계/의미</th></tr>
+   <tr><td><b>실재론적</b></td><td>특정 속성(감정·고통)의 <b>실제 유무</b>, 과학적</td><td>속성 유무가 결정 기준은 아님</td></tr>
+   <tr><td><b>관계론적</b></td><td>인간과의 <b>관계</b>, 어떻게 보이는가</td><td>지위는 관계 속에서 형성</td></tr></table>
+   <ul><li><b>안토니오</b>: 감정은 합리적 판단의 필수 조건, 이성보다 우선</li>
+   <li><b>폴</b>: 감정은 주체 사이의 <b>관계적 현상</b></li>
+   <li>결론: 유무를 단정하기보다 <b>어떻게 판단할 것인가</b>를 성찰 → 결국 <b>인간 자신에 대한 질문</b></li></ul>
+   <div class="box good">문제: 동물의 고통 → <b>실재론적</b> / 로봇과 사랑 비판 → <b>인간 사이의 대립</b></div>`},
+  {t:'악의 평범성 (11/13)', html:`<ul><li>세 단서: <b>언어 규칙</b> · <b>기계적 발화</b> · <b>사유하지 않음</b></li>
+   <li>전체주의 악의 형식: 자유 압도 → 판단 능력 박탈 → 선악 경계 붕괴 → 체제 순응 → 폭력 동참</li>
+   <li>논점 분리: <b>인물 해석</b> vs <b>개념의 설명력</b></li></ul>
+   <div class="box warn">인물 해석에 대한 비판이 개념의 자동 폐기를 뜻하지 않는다</div>`},
+  {t:'수필 — 정서 표현과 자기 성찰 (182쪽)', html:`<ul><li>목표: 내용 전개 방식·표현 전략 찾기 → <b>경험을 깊이 탐색</b>해 정서·성찰이 드러난 글 쓰기</li>
+   <li>일기 = 나중에 읽으며 <b>자신을 돌아보는</b> 도구</li>
+   <li>흐름: <b>경험 → 정서 → 성찰</b></li></ul>`},
+  {t:'문학 — 「카메라와 워커」·「눈길」', html:`<ul><li><b>「카메라와 워커」</b>: 훈은 고모의 서울행 권유를 거절 → ‘정직·근면 → 보상’ 논리를 <b>직접 확인</b>하려는 것, <b>자기 삶의 주체성</b>. 고모의 ‘연극적 자아’</li>
+   <li><b>「눈길」</b>: ‘나’와 노모 사이에서 <b>아내가 매개자</b></li></ul>
+   <div class="small">문학 답안: 인물의 행동 → 이유 → 주제</div>`},
+  {t:'쓰기 — 논설문·학습지', html:`<div class="formula">주장 → 근거 2 → 예상 반론 → 반박 → 결론</div>
+   <ul><li>논설문의 핵심 = <b>예상 반론 언급과 반박</b></li>
+   <li>11/20 수행평가 피드백: “핵심 발화는 좋으나 <b>자기 생각·설명 부족</b>” → 근거 + 내 해석</li></ul>`}
+ ],
+ qs:[
+  {q:'실재론적 관점과 관계론적 관점을 한 문장씩 정의하시오.', a:'실재론적 = 속성의 실제 유무(과학) / 관계론적 = 인간과의 관계·인식'},
+  {q:'안토니오와 폴의 견해 차이는?', a:'안토니오 = 감정이 이성보다 우선 / 폴 = 감정은 주체 사이의 관계적 현상'},
+  {q:'악의 평범성의 세 단서는?', a:'언어 규칙, 기계적 발화, 사유하지 않음'},
+  {q:'「카메라와 워커」에서 훈이 남는 이유는?', a:'고모의 보상 논리를 확인하고 자기 삶의 주체성을 세우기 위해'},
+  {q:'논설문에서 가장 중요한 요소는?', a:'예상 반론을 언급하고 반박하기'},
+  {q:'수필·일기의 핵심 흐름은?', a:'경험 → 정서 → 성찰'}
+ ]
+}
+];
+
+/* ---------- CARDS ---------- */
+const CARDS = [
+ {s:'phy', q:'축전기 직렬 연결의 합성 전기 용량?', a:'1/C = 1/C₁ + 1/C₂\n(같은 C 두 개면 C/2)'},
+ {s:'phy', q:'저항과 축전기의 연결 공식 차이?', a:'저항: 직렬 합·병렬 역수\n축전기: 직렬 역수·병렬 합'},
+ {s:'phy', q:'전류의 3작용', a:'열작용(전열기) · 자기작용(전동기) · 화학작용(전기분해)'},
+ {s:'phy', q:'솔레노이드 내부 자기장 2가지 특징', a:'균일하다 · 막대자석처럼 N/S극, 내부 방향 S→N'},
+ {s:'phy', q:'렌츠 법칙', a:'유도 전류는 자속 변화를 방해하는 방향으로 흐른다'},
+ {s:'phy', q:'발전기·전동기·스피커 에너지 전환', a:'운동→전기 · 전기→운동 · 전기→소리'},
+ {s:'phy', q:'n형 / p형 반도체', a:'n형 = 5족 도핑, 전자\np형 = 3족 도핑, 양공(+)'},
+ {s:'phy', q:'파동의 요소 공식', a:'T×f=1, v=fλ=λ/T\n진폭 A → 마루~골 2A'},
+ {s:'phy', q:'전자기파 7종 (긴→짧은)', a:'전파–마이크로파–적외선–가시광선–자외선–X선–감마선'},
+ {s:'phy', q:'시간 팽창·길이 수축', a:'Δt=γΔτ, L=L₀/γ\nγ=1/√(1−v²/c²), 수축은 운동 방향만'},
+
+ {s:'pol', q:'헌법의 기본 원리 5', a:'국민주권 · 기본권 존중 · 권력분립 · 법치주의 · 사회국가'},
+ {s:'pol', q:'기본권 6분류', a:'존엄·행복추구 / 평등 / 자유 / 참정 / 사회 / 청구'},
+ {s:'pol', q:'헌법재판소 구성·임기·심판', a:'9명 · 6년 · 위헌법률·탄핵·권한쟁의·헌법소원'},
+ {s:'pol', q:'대통령제 vs 의원내각제', a:'대통령제: 불신임X·해산X·임기 고정\n의원내각제: 불신임O·해산O·총리'},
+ {s:'pol', q:'우리나라 정부 형태', a:'대통령제 + 의원내각제 요소(국무총리·해임건의)'},
+ {s:'pol', q:'국회 숫자 4개', a:'4년 · 300명(254+46) · 최소 200인 · 교섭단체 20인'},
+ {s:'pol', q:'본회의 의결 정족수', a:'재적 과반 출석 + 출석 과반 찬성\n가부동수는 부결'},
+ {s:'pol', q:'헌법 개정 절차', a:'과반 제안 – 20일 공고 – 60일 내 2/3 – 30일 내 국민투표 – 즉시 공포'},
+ {s:'pol', q:'법률안 제출 주체 3', a:'국회의원 10인 이상 · 위원회 · 정부'},
+ {s:'pol', q:'환부 법률안 재의결 요건', a:'재적 과반 출석 + 출석 2/3 찬성 (300명 만출석 시 200명)'},
+
+ {s:'law', q:'죄형법정주의', a:'법률 없으면 범죄 없고, 법률 없으면 형벌 없다'},
+ {s:'law', q:'범죄 성립 3요건', a:'구성요건 해당성 → 위법성 → 책임'},
+ {s:'law', q:'위법성 조각 4', a:'정당방위 · 긴급피난 · 자구행위 · 정당행위'},
+ {s:'law', q:'책임 조각', a:'14세 미만(책임 없음) · 심신상실(벌 X) · 심신미약(감경)'},
+ {s:'law', q:'선고유예 / 집행유예 / 기소유예', a:'선고 미룸 / 집행 미룸 (둘 다 법원) / 기소 안 함 (검사)'},
+ {s:'law', q:'형사절차 순서', a:'수사 → 체포·구속 → 기소 → 공판 → 선고 → 집행'},
+ {s:'law', q:'영장실질심사 / 구속적부심사 / 보석', a:'구속 전 / 구속 후 피의자 / 구속된 피고인'},
+ {s:'law', q:'항소·상고 기간', a:'각각 판결 선고일부터 7일 이내'},
+ {s:'law', q:'연소근로자 보호 3', a:'15세 미만 원칙 금지 · 1일 7시간·1주 35시간 · 야간(22~06) 원칙 금지'},
+ {s:'law', q:'임금 지급 3원칙', a:'직접 지급 · 전액 지급 · 매월 1회 이상'},
+
+ {s:'bio', q:'체세포 분열 vs 감수 분열', a:'1회 2n→2n, 염색분체, 성장\n2회 2n→n, 상동→염색분체, 생식·다양성'},
+ {s:'bio', q:'감수 분열의 의미 2', a:'염색체 수 일정 유지 + 유전적 다양성'},
+ {s:'bio', q:'DNA → 염색체', a:'DNA → 히스톤 → 뉴클레오솜 → 염색사 → 염색체'},
+ {s:'bio', q:'ABO 혈액형 응집원·응집소', a:'A(A, β) B(B, α) AB(A·B, 없음) O(없음, α·β)'},
+ {s:'bio', q:'Rh− 산모 + Rh+ 태아', a:'신생아 용혈성 질환(적아세포증)'},
+ {s:'bio', q:'진화 4요인', a:'돌연변이 · 자연선택 · 유전적 부동(병목·창시자) · 유전자 흐름'},
+ {s:'bio', q:'유전자 빈도 공식', a:'특정 대립유전자 수 ÷ 전체 대립유전자 수\n전체 = 개체 수 × 2'},
+ {s:'bio', q:'3역 6계', a:'세균역·고균역·진핵생물역 / 세균·고균·원생생물·균·식물·동물계'},
+ {s:'bio', q:'분류 8단계', a:'역-계-문-강-목-과-속-종 (종속화목항문계역)'},
+ {s:'bio', q:'학명 표기법', a:'속명 대문자 + 종소명 소문자 + (명명자 생략 가능), 라틴어'},
+
+ {s:'earth', q:'연주시차와 거리', a:'d(pc) = 1 / p(″)\n가까울수록 시차가 크다'},
+ {s:'earth', q:'겉보기 등급 vs 절대 등급', a:'겉보기 = 지구에서 본 밝기 / 절대 = 10 pc에서의 밝기\n절대 등급은 작을수록 밝다'},
+ {s:'earth', q:'분광형 순서와 태양', a:'O B A F G K M (뜨거움→차가움), 태양 = G2V'},
+ {s:'earth', q:'H-R도 세 영역', a:'주계열(대각선) · 거성·초거성(오른쪽 위) · 백색왜성(왼쪽 아래)'},
+ {s:'earth', q:'정역학 평형', a:'중력(안쪽) vs 기체 압력(바깥쪽)'},
+ {s:'earth', q:'태양형 별의 진화', a:'주계열성 → 적색거성 → 행성상성운 → 백색왜성'},
+ {s:'earth', q:'대질량 별의 진화', a:'주계열성 → 초거성 → 초신성 → 중성자별/블랙홀 (철에서 핵융합 중단)'},
+ {s:'earth', q:'타원은하 vs 나선은하', a:'타원: 늙고 붉음, 별 탄생 적음 / 나선: 젊고 푸름, 별 탄생 활발'},
+ {s:'earth', q:'우리은하와 허블 법칙', a:'막대나선은하(SB) / v = H₀d'},
+ {s:'earth', q:'빅뱅의 증거 2', a:'은하의 후퇴(적색편이) + 우주 배경 복사(2.7 K)'},
+
+ {s:'cal', q:'증가·감소 판정', a:'f′>0 증가 / f′<0 감소\nf′=0에서 부호 +→− 극대, −→+ 극소'},
+ {s:'cal', q:'접선의 방정식', a:'y = f′(a)(x − a) + f(a)'},
+ {s:'cal', q:'x³−3x=k의 실근 개수', a:'k>2 또는 k<−2: 1개 / k=±2: 2개 / −2<k<2: 3개'},
+ {s:'cal', q:'속도·가속도', a:'s′(t)=v(t), v′(t)=a(t)'},
+ {s:'cal', q:'미적분의 기본정리', a:'∫ₐᵇ f = F(b) − F(a), C는 상쇄'},
+ {s:'cal', q:'정적분 계산 순서', a:'부정적분 → 윗끝 먼저 → 아랫끝은 −(괄호)'},
+ {s:'cal', q:'우함수·기함수 대칭구간', a:'우함수 2∫₀ᵃ, 기함수 0 (“기원홀”)'},
+ {s:'cal', q:'정적분으로 정의된 함수', a:'d/dx∫ₐˣf(t)dt=f(x)\na는 x=a 대입, f는 양변 미분'},
+ {s:'cal', q:'두 곡선 사이 넓이 / 이동거리', a:'∫(위−아래) / ∫|v|'},
+ {s:'cal', q:'∫₋₁³(x²−1)dx', a:'16/3'},
+
+ {s:'eng', q:'on one\'s way to', a:'~에 가는 길에\nShe was on her way to the meeting.'},
+ {s:'eng', q:'have + 목적어 + p.p.', a:'~을 …하게 하다(수리 맡기다)\nhave it repaired'},
+ {s:'eng', q:'on top of it / at an alarming rate', a:'게다가 / 놀라운 속도로'},
+ {s:'eng', q:'가정법 should 생략 6동사', a:'주(insist)·요(demand, request)·명(order)·제(suggest)·필(require)·권(recommend)'},
+ {s:'eng', q:'분사구문 핵심', a:'접속사·주어 생략, Being 생략, 부대상황'},
+ {s:'eng', q:'e-waste 지문 주제', a:'전자 폐기물 문제와 올바른 폐기·재활용'},
+ {s:'eng', q:'계속적 which', a:'앞 문장/명사구 전체를 받음 (~, which was a 37% increase)'},
+ {s:'eng', q:'the amount of 수일치', a:'단수 취급 → the amount of e-waste is'},
+ {s:'eng', q:'모의고사 빈칸 전략', a:'빈칸 앞뒤 문장의 논리 + 대조·인과 신호어'},
+ {s:'eng', q:'Lesson 3 주제', a:'작은 선택이 쌓여 인생을 만든다 (choice → consequence → habit)'},
+
+ {s:'kor', q:'실재론적 관점', a:'로봇이 특정 속성(감정·고통)을 실제로 지니는지 — 과학적 접근'},
+ {s:'kor', q:'관계론적 관점', a:'로봇과 인간이 맺는 관계·인식 속에서 도덕적 지위가 형성'},
+ {s:'kor', q:'안토니오 / 폴', a:'감정이 이성보다 우선 / 감정은 주체 사이의 관계적 현상'},
+ {s:'kor', q:'악의 평범성 3단서', a:'언어 규칙 · 기계적 발화 · 사유하지 않음'},
+ {s:'kor', q:'전체주의 악의 형식 5단계', a:'자유 압도 → 판단 능력 박탈 → 선악 경계 붕괴 → 체제 순응 → 폭력 동참'},
+ {s:'kor', q:'인물 해석 vs 개념 설명력', a:'아이히만은 어떤 사람인가 / 개념이 체제 순응을 설명하는가 — 별개'},
+ {s:'kor', q:'「카메라와 워커」 훈', a:'고모의 보상 논리를 확인하려 남음 → 자기 삶의 주체성'},
+ {s:'kor', q:'「눈길」의 아내', a:'화자와 노모 사이의 정보·정서 매개자'},
+ {s:'kor', q:'수필·일기의 효능', a:'나중에 읽으며 자신을 돌아보는 시간 (경험→정서→성찰)'},
+ {s:'kor', q:'논설문 핵심', a:'예상 반론을 언급하고 반박하기'}
+];
+
+/* ---------- QUIZ ---------- */
+const QUIZ = [
+ {s:'phy', type:'ox', q:'축전기 두 개를 직렬 연결하면 합성 전기 용량은 두 용량의 합이다.', a:'X', exp:'직렬은 역수의 합(1/C=1/C₁+1/C₂) → 같은 C면 C/2. 병렬이 합이다.'},
+ {s:'phy', type:'mc', q:'전자기 유도가 일어나는 조건은?', choices:['자기장이 일정할 때','코일을 지나는 자속이 변할 때','전류가 흐르지 않을 때','코일을 정지시켰을 때'], a:1, exp:'자속(자기장)의 변화가 유도 전류를 만든다.'},
+ {s:'phy', type:'short', q:'n형 반도체의 다수 전하 운반자는? (한 단어)', a:'전자', exp:'5족 원소 도핑 → 전자가 다수 운반자. p형은 양공.'},
+ {s:'phy', type:'mc', q:'진폭이 3 m인 파도에서 마루와 골의 높이 차는?', choices:['1.5 m','3 m','6 m','9 m'], a:2, exp:'마루~골 = 2A = 6 m.'},
+ {s:'phy', type:'short', q:'우주에서 소리가 전달되지 않는 까닭은? (두 글자+조사)', a:'매질이 없어서', exp:'공기가 없어서가 아니라 매질이 없어서.'},
+ {s:'phy', type:'mc', q:'v=0.8c일 때 γ는?', choices:['1.25','5/3','2','1/2'], a:1, exp:'γ=1/√(1−0.64)=1/0.6=5/3≈1.67.'},
+ {s:'phy', type:'ox', q:'길이 수축은 운동 방향과 수직인 방향에서도 일어난다.', a:'X', exp:'운동 방향으로만 수축한다.'},
+ {s:'phy', type:'short', q:'전류의 3작용 중 전동기와 관련된 작용은?', a:'자기작용', exp:'전류의 자기작용 → 전기→운동.'},
+
+ {s:'pol', type:'short', q:'권력분립을 주장한 사상가의 저서는?', a:'법의 정신', exp:'몽테스키외 『법의 정신』.'},
+ {s:'pol', type:'mc', q:'국회의원 정수 구성으로 맞는 것은?', choices:['지역구 246 + 비례 54','지역구 253 + 비례 47','지역구 254 + 비례 46','지역구 250 + 비례 50'], a:2, exp:'2024년 총선 기준 254+46=300.'},
+ {s:'pol', type:'ox', q:'본회의에서 찬성과 반대가 같으면 부결된다.', a:'O', exp:'가부동수는 부결.'},
+ {s:'pol', type:'short', q:'헌법 개정안의 국회 의결 요건은? (재적 기준)', a:'재적 3분의 2 이상', exp:'300명 기준 200명 이상, 60일 이내.'},
+ {s:'pol', type:'mc', q:'우리나라 정부 형태에 해당하는 것은?', choices:['순수 대통령제','순수 의원내각제','대통령제 + 의원내각제 요소','이원정부제'], a:2, exp:'국무총리제·해임건의권 등 의원내각제 요소가 가미.'},
+ {s:'pol', type:'short', q:'국회의원 임기는?', a:'4년', exp:'대통령은 5년.'},
+ {s:'pol', type:'ox', q:'NGO(시민단체) 단원은 이번 시험 범위에 포함된다.', a:'X', exp:'교사가 “아예 안 낸다”고 명시 → 제외.'},
+ {s:'pol', type:'mc', q:'대통령이 환부한 법률안의 재의결에 필요한 것은?', choices:['재적 과반 출석+출석 과반','재적 2/3 출석','재적 과반 출석+출석 2/3','출석 3/4'], a:2, exp:'재적 과반 출석 + 출석 2/3 이상 찬성.'},
+
+ {s:'law', type:'short', q:'범죄 성립의 3요건을 순서대로 쓰시오.', a:'구성요건해당성 위법성 책임', exp:'구성요건 → 위법성 → 책임.'},
+ {s:'law', type:'mc', q:'다음 중 위법성 조각 사유가 아닌 것은?', choices:['정당방위','긴급피난','자구행위','심신미약'], a:3, exp:'심신미약은 책임 조각(감경) 사유.'},
+ {s:'law', type:'ox', q:'기소유예를 받은 사람은 피고인이 된다.', a:'X', exp:'기소되지 않았으므로 피고인이 아니다.'},
+ {s:'law', type:'short', q:'18세 미만 근로자의 1일 근로시간 한도는?', a:'7시간', exp:'1일 7시간·1주 35시간, 합의 시 1일 1시간 연장.'},
+ {s:'law', type:'mc', q:'구속적부심사를 청구할 수 있는 사람은?', choices:['구속된 피의자','구속된 피고인','기소유예자','피해자'], a:0, exp:'구속된 피의자. 보석은 구속된 피고인.'},
+ {s:'law', type:'short', q:'항소는 판결 선고일부터 며칠 이내인가?', a:'7일', exp:'항소·상고 모두 7일.'},
+ {s:'law', type:'ox', q:'15세 미만은 부모의 동의가 있으면 모든 업종에 고용될 수 있다.', a:'X', exp:'원칙적으로 고용 금지(예술·체육 등 인가 예외).'},
+ {s:'law', type:'short', q:'심신상실 상태의 행위에 대한 형법의 효과는?', a:'벌하지 않는다', exp:'심신미약은 감경, 심신상실은 불벌.'},
+
+ {s:'bio', type:'mc', q:'감수 분열 1차에서 분리되는 것은?', choices:['염색분체','상동염색체','핵막','리보솜'], a:1, exp:'1차 상동염색체, 2차 염색분체.'},
+ {s:'bio', type:'short', q:'개체 10마리 집단에서 A가 12개일 때 A의 유전자 빈도는?', a:'3/5', exp:'전체 20개 → 12/20=3/5.'},
+ {s:'bio', type:'ox', q:'체세포 분열과 감수 분열 모두 간기는 1회 일어난다.', a:'O', exp:'둘 다 간기 1회.'},
+ {s:'bio', type:'mc', q:'3역에 해당하지 않는 것은?', choices:['세균역','고균역','진핵생물역','원생생물역'], a:3, exp:'원생생물은 계(界) 단위. 3역은 세균·고균·진핵생물.'},
+ {s:'bio', type:'short', q:'분류 8단계를 넓은 순서로 쓰시오.', a:'역계문강목과속종', exp:'역-계-문-강-목-과-속-종.'},
+ {s:'bio', type:'ox', q:'유전적 부동은 큰 집단에서 더 두드러진다.', a:'X', exp:'작은 집단에서 우연의 영향이 커진다.'},
+ {s:'bio', type:'short', q:'사람의 학명을 쓰시오.', a:'Homo sapiens', exp:'속명 대문자, 종소명 소문자.'},
+ {s:'bio', type:'mc', q:'Rh− 산모가 Rh+ 태아를 임신할 때 생길 수 있는 것은?', choices:['혈우병','신생아 용혈성 질환','적록색맹','다운증후군'], a:1, exp:'모체의 항-Rh 항체가 태아 적혈구를 파괴.'},
+
+ {s:'earth', type:'short', q:'연주시차가 0.1″인 별까지의 거리는?', a:'10pc', exp:'d=1/p=10 pc.'},
+ {s:'earth', type:'ox', q:'절대 등급은 값이 클수록 밝다.', a:'X', exp:'작을수록 밝다. 태양 M≈4.8.'},
+ {s:'earth', type:'mc', q:'태양의 분광형과 광도계급은?', choices:['G2V','K2III','O5V','M1Ia'], a:0, exp:'G2V — G형, V는 주계열.'},
+ {s:'earth', type:'short', q:'태양 같은 질량의 별이 최후에 남는 천체는?', a:'백색왜성', exp:'적색거성 → 행성상성운 → 백색왜성.'},
+ {s:'earth', type:'mc', q:'H-R도에서 백색왜성이 위치하는 곳은?', choices:['오른쪽 위','왼쪽 위','왼쪽 아래','오른쪽 아래'], a:2, exp:'고온·저광도 → 왼쪽 아래.'},
+ {s:'earth', type:'ox', q:'대질량 별은 초신성 폭발 후 중성자별이나 블랙홀이 될 수 있다.', a:'O', exp:'철 이후 핵융합 중단 → 붕괴 → 초신성.'},
+ {s:'earth', type:'short', q:'우리은하의 형태는?', a:'막대나선은하', exp:'SB형.'},
+ {s:'earth', type:'mc', q:'적색편이가 의미하는 것은?', choices:['다가옴','멀어짐','정지','회전'], a:1, exp:'파장이 길어짐 = 멀어짐 → 우주 팽창.'},
+
+ {s:'cal', type:'short', q:'∫₀²(3x²+2x)dx 는?', a:'12', exp:'[x³+x²]₀²=8+4=12.'},
+ {s:'cal', type:'mc', q:'f′(a)=0일 때 항상 극값인가?', choices:['항상 그렇다','아니다 (y=x³)','우함수만','기함수만'], a:1, exp:'부호 변화가 있어야 극값.'},
+ {s:'cal', type:'short', q:'d/dx∫₀ˣ(t²+1)dt 는?', a:'x²+1', exp:'적분 후 미분 → 피적분함수에 x 대입.'},
+ {s:'cal', type:'ox', q:'우함수를 [−a,a]에서 적분하면 0이다.', a:'X', exp:'우함수는 2∫₀ᵃ, 기함수가 0.'},
+ {s:'cal', type:'short', q:'∫₋₂¹(x³+x²)dx 는?', a:'-3/4', exp:'[x⁴/4+x³/3]₋₂¹ = 7/12−4/3 = −3/4.'},
+ {s:'cal', type:'mc', q:'x³−3x=k가 서로 다른 세 실근을 가지는 k의 범위는?', choices:['k>2','k<−2','−2<k<2','k=±2'], a:2, exp:'극값 2와 −2 사이.'},
+ {s:'cal', type:'short', q:'y=x와 y=x² 사이의 넓이(0≤x≤1)는?', a:'1/6', exp:'∫₀¹(x−x²)=1/2−1/3=1/6.'},
+ {s:'cal', type:'ox', q:'정적분에서 적분상수 C는 결과에 영향을 준다.', a:'X', exp:'F(b)+C − (F(a)+C)로 상쇄.'},
+
+ {s:'eng', type:'short', q:'“그녀는 노트북을 수리 맡겼다”를 have 사역으로 쓰시오.', a:'She had her laptop repaired', exp:'have + 목적어 + p.p.'},
+ {s:'eng', type:'mc', q:'가정법 should 생략에 해당하지 않는 동사는?', choices:['insist','demand','recommend','explain'], a:3, exp:'주·요·명·제·필·권. explain은 아님.'},
+ {s:'eng', type:'ox', q:'분사구문에서는 Being을 생략할 수 있다.', a:'O', exp:'접속사·주어와 함께 Being 생략.'},
+ {s:'eng', type:'short', q:'e-waste의 원래 영어 표현은?', a:'electronic waste', exp:'전자 폐기물.'},
+ {s:'eng', type:'mc', q:'“at an alarming rate”의 뜻은?', choices:['느린 속도로','놀라운 속도로','일정한 속도로','무료로'], a:1, exp:'놀라울 정도의 속도로.'},
+ {s:'eng', type:'ox', q:'the amount of 뒤의 동사는 단수로 받는다.', a:'O', exp:'the amount of e-waste is ~.'},
+
+ {s:'kor', type:'short', q:'악의 평범성의 세 단서 중 “자기 행동이 타인에게 미칠 영향을 생각하지 않음”은?', a:'사유하지 않음', exp:'언어 규칙·기계적 발화·사유하지 않음.'},
+ {s:'kor', type:'mc', q:'“동물은 고통을 느끼므로 도덕적으로 대해야 한다”는 관점은?', choices:['관계론적','실재론적','계약론적','공리주의적'], a:1, exp:'고통이라는 속성의 실제 유무 → 실재론적.'},
+ {s:'kor', type:'ox', q:'실재론적 관점은 대상과의 관계를 기준으로 도덕적 지위를 판단한다.', a:'X', exp:'관계론적 관점의 설명.'},
+ {s:'kor', type:'short', q:'「카메라와 워커」에서 훈이 현장에 남는 이유는?', a:'고모의 보상 논리를 확인하기 위해', exp:'자기 삶의 주체성 확립.'},
+ {s:'kor', type:'mc', q:'논설문에서 가장 중요한 것은?', choices:['감정적 표현','예상 반론과 반박','길게 쓰기','한자 사용'], a:1, exp:'11/10 수업 메모.'},
+ {s:'kor', type:'ox', q:'수필은 사건 자체보다 그 경험에서 드러난 정서와 성찰이 중요하다.', a:'O', exp:'경험 → 정서 → 성찰.'}
+];
+
+/* ================= STATE ================= */
+const KEY='exam2_2026_v1';
+let ST = {known:{}, wrong:[], check:{}, seen:{}};
+try{ const raw=localStorage.getItem(KEY); if(raw) ST=Object.assign(ST,JSON.parse(raw)); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(ST)); }catch(e){} }
+const SNAME = {}; SUBJECTS.forEach(s=>SNAME[s.id]=s.name);
+
+/* ================= HELPERS ================= */
+function el(html){ const d=document.createElement('div'); d.innerHTML=html.trim(); return d.firstElementChild; }
+function $(sel,root){ return (root||document).querySelector(sel); }
+function $$(sel,root){ return Array.from((root||document).querySelectorAll(sel)); }
+function kstYmd(d){ return new Date(d.getTime()+9*3600*1000).toISOString().slice(0,10); }
+function ddayText(){
+  const [y,m,dd]=kstYmd(new Date()).split('-').map(Number);
+  const diff=Math.round((Date.UTC(2026,11,7)-Date.UTC(y,m-1,dd))/86400000);
+  if(diff>0) return 'D-'+diff;
+  if(diff===0) return 'D-DAY';
+  return 'D+'+Math.abs(diff);
+}
+function normalize(s){ return (s||'').replace(/\s+/g,'').replace(/[()（）\[\]{}.,·'"~!?]/g,'').toLowerCase(); }
+function shuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]];} return x; }
+
+/* ================= TABS ================= */
+const TABS=[
+ {id:'home', label:'🏠 홈'},
+ ...SUBJECTS.map(s=>({id:s.id,label:s.emoji+' '+s.name})),
+ {id:'cards',label:'🃏 암기카드'},
+ {id:'quiz',label:'❓ 퀴즈'},
+ {id:'wrong',label:'📕 오답노트'},
+ {id:'scope',label:'📋 범위 체크'}
+];
+let current='home';
+function buildTabs(){
+  const nav=$('#tabs'); nav.innerHTML='';
+  TABS.forEach(t=>{
+    const b=document.createElement('button');
+    b.textContent=t.label; b.dataset.id=t.id;
+    if(t.id===current){ b.classList.add('active'); requestAnimationFrame(()=>{ nav.scrollLeft=Math.max(0,b.offsetLeft-60); }); }
+    b.onclick=()=>{ current=t.id; buildTabs(); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+    nav.appendChild(b);
+  });
+}
+
+/* ================= RENDER ================= */
+function render(){
+  const app=$('#app'); app.innerHTML='';
+  $('#dday').textContent=ddayText();
+  if(current==='home') app.appendChild(viewHome());
+  else if(current==='cards') app.appendChild(viewCards());
+  else if(current==='quiz') app.appendChild(viewQuiz());
+  else if(current==='wrong') app.appendChild(viewWrong());
+  else if(current==='scope') app.appendChild(viewScope());
+  else {
+    const s=SUBJECTS.find(x=>x.id===current);
+    if(s) app.appendChild(viewSubject(s));
+  }
+  updateTop();
+}
+function updateTop(){
+  const known=Object.keys(ST.known).length;
+  $('#knownTop').textContent=known;
+  $('#cardTotal').textContent=CARDS.length;
+}
+function viewHome(){
+  const known=Object.keys(ST.known).length;
+  const pct=Math.round(known/CARDS.length*100);
+  const wrongN=ST.wrong.length;
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<section class="hero">
+    <h1>2차고사 올인원 시험정리</h1>
+    <p>태인고 2-2 · 2026-12-07(월)~09(수) · 공식 시험범위 8과목</p>
+    <div class="grid">
+      <div class="stat"><div class="k">남은 날</div><div class="v">${ddayText()}</div></div>
+      <div class="stat"><div class="k">외운 카드</div><div class="v">${known} / ${CARDS.length}</div><div class="bar"><i style="width:${pct}%"></i></div></div>
+      <div class="stat"><div class="k">오답노트</div><div class="v">${wrongN}개</div></div>
+      <div class="stat"><div class="k">범위 체크</div><div class="v">${Object.keys(ST.check).length} / ${SCOPE_ITEMS.length}</div></div>
+    </div>
+  </section>`));
+  wrap.appendChild(el(`<h2 class="sec">📋 공식 시험범위 (11/30 사진 확인)</h2>`));
+  const t=el('<div class="card"><table class="scope-table"><tr><th>과목</th><th>범위</th><th>페이지</th></tr></table></div>');
+  const rows=[
+   ['독서와 작문','4·5·6단원 + 학습지','134~221'],
+   ['미적분Ⅰ','Ⅱ-03 증가·감소·극대극소 ~ Ⅲ. 적분','87~159'],
+   ['영어Ⅱ','Lesson 3 · Lesson 4 · 10월 모의고사(고2)','—'],
+   ['정치','Ⅰ. 시민 생활과 정치 ~ Ⅲ. 민주 국가의 정부 형태','—'],
+   ['법과 사회','2-3 형법과 형사절차 ~ 3-1 청소년의 근로 보호','69~109'],
+   ['생명과학','교과서','120~199'],
+   ['물리학','2-1-3 축전기의 활용 ~ 3-2-3 시간 팽창과 길이 수축','98~194'],
+   ['지구과학','교과서','102~210']
+  ];
+  const tb=$('table',t);
+  rows.forEach(r=>{ const tr=document.createElement('tr'); tr.innerHTML=`<td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td>`; tb.appendChild(tr); });
+  wrap.appendChild(t);
+  wrap.appendChild(el(`<div class="box warn" style="margin-top:12px">인간과 심리 · 음악 · 스포츠과학은 범위표에 없음 → 지필 대상 아님(참고용).</div>`));
+  wrap.appendChild(el(`<h2 class="sec">🎯 오늘의 추천</h2>`));
+  const g=el('<div class="grid2"></div>');
+  g.appendChild(el(`<div class="card"><h3 style="margin-top:0">D-7 · 물리부터</h3><p class="muted">범위가 가장 넓습니다(96쪽). 축전기 → 자기 → 유도 → 반도체 → 파동 → 상대성 순서로.</p><button class="btn" onclick="go('phy')">물리 정리 열기</button></div>`));
+  g.appendChild(el(`<div class="card"><h3 style="margin-top:0">10분 암기카드</h3><p class="muted">과목별 카드 80장. 뒤집어 답 확인 → 외움/다시.</p><button class="btn ghost" onclick="go('cards')">암기카드 시작</button></div>`));
+  g.appendChild(el(`<div class="card"><h3 style="margin-top:0">실전 점검</h3><p class="muted">O/X·객관식·단답 60문항. 틀린 문제는 오답노트에 자동 저장.</p><button class="btn green" onclick="go('quiz')">퀴즈 풀기</button></div>`));
+  wrap.appendChild(g);
+  return wrap;
+}
+function go(id){ current=id; buildTabs(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+window.go=go;
+
+function viewSubject(s){
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<div class="subject-head"><div class="ic">${s.emoji}</div><div><h2>${s.name}</h2><div class="scope-badge">${s.scope}</div></div></div>`));
+  s.blocks.forEach((b,i)=>{
+    const d=el(`<div class="block"><h3><span class="tag">${String(i+1).padStart(2,'0')}</span>${b.t}</h3><div class="bd">${b.html}</div></div>`);
+    wrap.appendChild(d);
+  });
+  const qbox=el(`<div class="block"><h3><span class="tag">Q</span>예상문제 ${s.qs.length}</h3></div>`);
+  s.qs.forEach((q,i)=>{
+    const item=el(`<div class="qa"><div class="q">Q${i+1}. ${q.q}</div><div class="a">${q.a}</div><button>정답 보기</button></div>`);
+    $('button',item).onclick=()=>{ item.classList.toggle('open'); $('button',item).textContent=item.classList.contains('open')?'정답 숨기기':'정답 보기'; };
+    qbox.appendChild(item);
+  });
+  wrap.appendChild(qbox);
+  return wrap;
+}
+
+/* ---------- cards ---------- */
+let cardFilter='all', cardDeck=null, cardIdx=0;
+function viewCards(){
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<h2 class="sec">🃏 암기카드 <span class="small">(뒤집어 정답 확인 · 외움/다시)</span></h2>`));
+  const tb=el('<div class="card-toolbar"><div class="seg" id="cf"></div><button class="btn ghost" id="shuf">🔀 섞기</button><button class="btn ghost" id="reset">진행 초기화</button></div>');
+  wrap.appendChild(tb);
+  const seg=$('#cf',tb);
+  const opts=[{id:'all',label:'전체'}].concat(SUBJECTS.map(x=>({id:x.id,label:x.emoji+' '+x.name})));
+  opts.forEach(o=>{
+    const b=el(`<button class="${cardFilter===o.id?'on':''}">${o.label}</button>`);
+    b.onclick=()=>{ cardFilter=o.id; cardDeck=null; render(); };
+    seg.appendChild(b);
+  });
+  const pool=CARDS.filter(c=>cardFilter==='all'||c.s===cardFilter);
+  if(!cardDeck) cardDeck=pool.slice();
+  if(cardIdx>=cardDeck.length) cardIdx=0;
+  const c=cardDeck[cardIdx];
+  const knownN=pool.filter(x=>ST.known[CARDS.indexOf(x)]).length;
+  wrap.appendChild(el(`<div class="small">${cardFilter==='all'?'전체':SNAME[cardFilter]} · ${cardIdx+1} / ${cardDeck.length} · 외움 ${knownN}</div>`));
+  const fl=el(`<div class="flash" id="fl"><div class="inner">
+      <div class="face front"><div class="lbl">${SNAME[c.s]} · QUESTION</div><div class="txt">${c.q}</div><div class="hint">눌러서 정답 보기</div></div>
+      <div class="face back"><div class="lbl">ANSWER</div><div class="txt">${c.a.replace(/\n/g,'<br>')}</div><div class="hint">외웠으면 아래 “외움”</div></div>
+    </div></div>`);
+  wrap.appendChild(fl);
+  fl.onclick=()=>fl.classList.toggle('flip');
+  const act=el(`<div class="card-actions">
+     <button class="btn green" id="kb">✅ 외움</button>
+     <button class="btn ghost" id="nb">🔁 다시</button>
+     <button class="btn ghost" id="pb">◀ 이전</button>
+     <button class="btn ghost" id="nx">다음 ▶</button></div>`);
+  wrap.appendChild(act);
+  $('#kb',act).onclick=()=>{ ST.known[CARDS.indexOf(c)]=1; save(); cardIdx=(cardIdx+1)%cardDeck.length; render(); };
+  $('#nb',act).onclick=()=>{ delete ST.known[CARDS.indexOf(c)]; save(); cardIdx=(cardIdx+1)%cardDeck.length; render(); };
+  $('#pb',act).onclick=()=>{ cardIdx=(cardIdx-1+cardDeck.length)%cardDeck.length; render(); };
+  $('#nx',act).onclick=()=>{ cardIdx=(cardIdx+1)%cardDeck.length; render(); };
+  $('#shuf',tb).onclick=()=>{ cardDeck=shuffle(pool); cardIdx=0; render(); };
+  $('#reset',tb).onclick=()=>{ if(confirm('외움 표시를 모두 지울까요?')){ ST.known={}; save(); render(); } };
+  return wrap;
+}
+
+/* ---------- quiz ---------- */
+let quizSet=null, quizIdx=0, quizScore=0, quizFilter='all', quizAnswered=false;
+function viewQuiz(){
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<h2 class="sec">❓ 실전 퀴즈 <span class="small">(O/X · 객관식 · 단답)</span></h2>`));
+  if(!quizSet){
+    const tb=el('<div class="card-toolbar"><div class="seg" id="qf"></div></div>');
+    wrap.appendChild(tb);
+    const opts=[{id:'all',label:'전체'}].concat(SUBJECTS.map(x=>({id:x.id,label:x.emoji+' '+x.name})));
+    opts.forEach(o=>{
+      const b=el(`<button class="${quizFilter===o.id?'on':''}">${o.label}</button>`);
+      b.onclick=()=>{ quizFilter=o.id; render(); };
+      $('#qf',tb).appendChild(b);
+    });
+    const n=QUIZ.filter(q=>quizFilter==='all'||q.s===quizFilter).length;
+    wrap.appendChild(el(`<div class="card"><p>${quizFilter==='all'?'전체':SNAME[quizFilter]} <b>${n}문항</b>이 준비되어 있습니다. 틀린 문제는 오답노트에 저장됩니다.</p>
+      <button class="btn green" id="start">시작하기</button></div>`));
+    $('#start',wrap).onclick=()=>{
+      quizSet=shuffle(QUIZ.filter(q=>quizFilter==='all'||q.s===quizFilter));
+      quizIdx=0; quizScore=0; quizAnswered=false; render();
+    };
+    return wrap;
+  }
+  if(quizIdx>=quizSet.length){
+    wrap.appendChild(el(`<div class="card"><h3 style="margin-top:0">결과</h3>
+      <p style="font-size:22px;font-weight:800">${quizScore} / ${quizSet.length}</p>
+      <p class="muted">정답률 ${Math.round(quizScore/quizSet.length*100)}%</p>
+      <button class="btn" id="again">다시 풀기</button> <button class="btn ghost" id="toWrong">오답노트 보기</button></div>`));
+    $('#again',wrap).onclick=()=>{ quizSet=null; render(); };
+    $('#toWrong',wrap).onclick=()=>go('wrong');
+    return wrap;
+  }
+  const q=quizSet[quizIdx];
+  const correctText = q.type==='mc' ? q.choices[q.a] : q.a;
+  const box=el(`<div class="card">
+    <div class="qmeta"><span class="badge">${SNAME[q.s]}</span><span>${quizIdx+1} / ${quizSet.length}</span><span>점수 ${quizScore}</span></div>
+    <h3 style="margin-top:4px">${q.q}</h3>
+    <div id="opts"></div>
+    <div class="fb" id="fb"></div>
+    <div style="margin-top:10px"><button class="btn" id="next" style="display:none">다음 ▶</button></div>
+  </div>`);
+  wrap.appendChild(box);
+  const opts=$('#opts',box), fb=$('#fb',box), next=$('#next',box);
+  function finish(ok, myAns){
+    quizAnswered=true; if(ok) quizScore++;
+    fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'✅ 정답! ':'❌ 오답. ')+'<b>정답: '+correctText+'</b><br><span class="small">'+q.exp+'</span>';
+    if(!ok){ ST.wrong.push({s:q.s,q:q.q,my:myAns,a:correctText,exp:q.exp,ts:Date.now()}); if(ST.wrong.length>200) ST.wrong.shift(); save(); }
+    next.style.display='inline-block';
+  }
+  if(q.type==='ox'){
+    ['O','X'].forEach(v=>{
+      const b=el(`<button class="opt">${v}</button>`);
+      b.onclick=()=>{ if(quizAnswered) return; const ok=(v===q.a); b.classList.add(ok?'correct':'wrong'); if(!ok){ $$('.opt',opts).forEach(o=>{ if(o.textContent===q.a) o.classList.add('correct'); }); } finish(ok, v); };
+      opts.appendChild(b);
+    });
+  } else if(q.type==='mc'){
+    q.choices.forEach((c,i)=>{
+      const b=el(`<button class="opt">${i+1}. ${c}</button>`);
+      b.onclick=()=>{ if(quizAnswered) return; const ok=(i===q.a); b.classList.add(ok?'correct':'wrong'); if(!ok){ $$('.opt',opts)[q.a].classList.add('correct'); } finish(ok, c); };
+      opts.appendChild(b);
+    });
+  } else {
+    const row=el(`<div class="inputrow"><input id="ans" placeholder="정답 입력 (예: 12, 3/5, 전자)" autocomplete="off"><button class="btn" id="sub">확인</button></div>`);
+    opts.appendChild(row);
+    const check=()=>{
+      if(quizAnswered) return;
+      const v=$('#ans',row).value;
+      const ok = normalize(v)===normalize(q.a) || normalize(q.a).includes(normalize(v)) && normalize(v).length>=2;
+      finish(ok, v||'(빈칸)');
+      $('#sub',row).disabled=true; $('#ans',row).disabled=true;
+    };
+    $('#sub',row).onclick=check;
+    $('#ans',row).addEventListener('keydown',e=>{ if(e.key==='Enter') check(); });
+  }
+  next.onclick=()=>{ quizIdx++; quizAnswered=false; render(); };
+  return wrap;
+}
+
+/* ---------- wrong ---------- */
+function viewWrong(){
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<h2 class="sec">📕 오답노트 <span class="small">(${ST.wrong.length}개)</span></h2>`));
+  if(!ST.wrong.length){ wrap.appendChild(el('<div class="empty">아직 오답이 없습니다. 퀴즈를 풀면 틀린 문제가 여기에 쌓입니다.</div>')); return wrap; }
+  const tb=el('<div class="card-toolbar"><button class="btn ghost" id="clear">전체 지우기</button></div>');
+  wrap.appendChild(tb);
+  $('#clear',tb).onclick=()=>{ if(confirm('오답노트를 모두 지울까요?')){ ST.wrong=[]; save(); render(); } };
+  ST.wrong.slice().reverse().forEach((w,i)=>{
+    const d=el(`<div class="wrong-item"><div class="small">${SNAME[w.s]||''}</div><div class="q">${w.q}</div>
+      <div class="my">내 답: ${w.my||'(빈칸)'}</div><div class="co">정답: ${w.a}</div>
+      <div class="small" style="margin-top:6px">${w.exp||''}</div>
+      <button class="btn ghost" style="margin-top:8px;padding:6px 10px">삭제</button></div>`);
+    $('button',d).onclick=()=>{ const idx=ST.wrong.length-1-i; ST.wrong.splice(idx,1); save(); render(); };
+    wrap.appendChild(d);
+  });
+  return wrap;
+}
+
+/* ---------- scope checklist ---------- */
+const SCOPE_ITEMS=[
+ ['phy','물리 · 정전기 유도·전류·저항·축전기'],
+ ['phy','물리 · 자기장·솔레노이드·물질의 자성'],
+ ['phy','물리 · 전자기 유도·발전기·전동기'],
+ ['phy','물리 · 에너지띠·반도체·다이오드'],
+ ['phy','물리 · 파동 요소·v=fλ (138쪽~)'],
+ ['phy','물리 · 전자기파·정보통신·상대성 (194쪽 끝)'],
+ ['pol','정치 Ⅰ · 민주주의·국가·시민 참여'],
+ ['pol','정치 Ⅱ · 헌법 기본 원리·기본권·헌재'],
+ ['pol','정치 Ⅲ · 정부형태·국회·행정부·사법부'],
+ ['law','법과 · 형법·범죄 성립·위법성·책임'],
+ ['law','법과 · 형벌·형사절차·상소'],
+ ['law','법과 · 근로기준법·연소근로자 보호'],
+ ['bio','생명 · 유전·혈액형·멘델 법칙'],
+ ['bio','생명 · 진화·유전자 빈도'],
+ ['bio','생명 · 분류·학명·생명공학'],
+ ['earth','지구 · 별의 물리량·분광형'],
+ ['earth','지구 · H-R도·별의 진화'],
+ ['earth','지구 · 은하·우주 팽창'],
+ ['cal','미적 · 함수의 증가·감소·극대극소'],
+ ['cal','미적 · 그래프·방정식·속도와 가속도'],
+ ['cal','미적 · 부정적분·정적분·활용'],
+ ['eng','영어 Lesson 3 Life is Sum of Choices'],
+ ['eng','영어 Lesson 4 Create a Greener Tomorrow'],
+ ['eng','영어 10월 모의고사(고2)'],
+ ['kor','독작 4단원 · 인문·예술 글(로봇·악의 평범성)'],
+ ['kor','독작 5단원 · 정서 표현과 자기 성찰(수필)'],
+ ['kor','독작 6단원 · 문학(카메라와 워커·눈길)'],
+ ['kor','독작 학습지 전체']
+];
+function viewScope(){
+  const wrap=el('<div></div>');
+  wrap.appendChild(el(`<h2 class="sec">📋 범위 체크리스트</h2>`));
+  wrap.appendChild(el(`<div class="card"><p class="muted">끝낸 구간을 체크하세요. 진행률은 이 기기에 저장됩니다.</p><div class="bar"><i id="scbar" style="width:0%"></i></div><div class="small" id="sctxt"></div></div>`));
+  const g=el('<div class="grid2" style="margin-top:12px"></div>');
+  SUBJECTS.forEach(s=>{
+    const items=SCOPE_ITEMS.filter(x=>x[0]===s.id);
+    if(!items.length) return;
+    const c=el(`<div class="card"><h3 style="margin-top:0">${s.emoji} ${s.name}</h3></div>`);
+    items.forEach((it,i)=>{
+      const key=it[0]+'_'+i;
+      const row=el(`<label class="chk"><input type="checkbox" ${ST.check[key]?'checked':''}><span>${it[1]}</span></label>`);
+      $('input',row).onchange=e=>{ if(e.target.checked) ST.check[key]=1; else delete ST.check[key]; save(); paint(); };
+      c.appendChild(row);
+    });
+    g.appendChild(c);
+  });
+  wrap.appendChild(g);
+  function paint(){
+    const total=SCOPE_ITEMS.length, done=Object.keys(ST.check).length;
+    const p=total?Math.round(done/total*100):0;
+    $('#scbar',wrap).style.width=p+'%';
+    $('#sctxt',wrap).textContent=done+' / '+total+' ('+p+'%)';
+  }
+  paint();
+  return wrap;
+}
+
+/* ================= BOOT ================= */
+buildTabs();
+render();
+</script>
+</body>
+</html>

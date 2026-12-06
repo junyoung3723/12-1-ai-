@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f5f1">
+<title>고2 기말 준비 플래너 · 11.21–12.07</title>
+<style>
+:root{--ink:#202923;--muted:#717a72;--paper:#f5f5f1;--card:#fffefa;--line:#e7e8df;--green:#315d4b;--lime:#d8edb8;--orange:#f4b57d;--blue:#dce9eb;--shadow:0 12px 35px rgba(31,45,36,.07);--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.48}button,input{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:0 auto;padding:26px 24px 50px}.topline{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.brand{display:flex;align-items:center;gap:9px}.brand-mark{width:26px;height:26px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px;letter-spacing:0}.topline .range{letter-spacing:.05em}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:22px;margin:24px 0}.hero-main{position:relative;overflow:hidden;background:var(--green);color:#fff;padding:31px 34px;border-radius:28px;min-height:222px;box-shadow:var(--shadow)}.hero-main:after{content:"";position:absolute;width:255px;height:255px;border:1px solid rgba(255,255,255,.14);border-radius:50%;right:-45px;top:-62px;box-shadow:0 0 0 24px rgba(255,255,255,.035),0 0 0 52px rgba(255,255,255,.025)}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;opacity:.75}.hero h1{font-size:clamp(29px,4vw,43px);line-height:1.14;letter-spacing:-.055em;margin:13px 0 10px;max-width:520px}.hero-main p{max-width:520px;font-size:14px;color:rgba(255,255,255,.79);margin:0}.hero-aside{display:flex;flex-direction:column;justify-content:space-between;gap:14px}.count-card,.exam-chip{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 22px;box-shadow:var(--shadow)}.count-label{font-size:12px;color:var(--muted);font-weight:700}.count-row{display:flex;align-items:baseline;gap:8px;margin:5px 0 10px}.count-number{font-size:42px;letter-spacing:-.07em;font-weight:850;color:var(--green)}.count-unit{font-size:13px;color:var(--muted)}.progress{height:8px;background:#e9ece4;border-radius:20px;overflow:hidden}.progress>i{display:block;width:0;height:100%;background:#7da887;border-radius:20px;transition:width .25s}.exam-chip{display:flex;align-items:center;justify-content:space-between;padding:15px 19px}.exam-chip small{display:block;color:var(--muted);font-size:11px;font-weight:700}.exam-chip strong{font-size:15px}.exam-icon{width:34px;height:34px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--green);font-weight:900}.quick-note{display:flex;gap:9px;align-items:flex-start;color:#58645a;font-size:12px;margin:0 2px}.quick-note b{color:var(--green)}
+.settings{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:0 21px;margin:0 0 24px;box-shadow:var(--shadow)}.settings summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:17px 0;font-weight:800;font-size:14px}.settings summary::-webkit-details-marker{display:none}.settings summary:after{content:"＋";color:var(--green);font-size:18px}.settings[open] summary:after{content:"−"}.settings-intro{color:var(--muted);font-size:12px;margin:-5px 0 14px}.subject-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding-bottom:18px}.subject-setting{background:#f8f8f4;border:1px solid var(--line);border-radius:15px;padding:12px}.subject-setting label{font-size:11px;color:var(--muted);font-weight:800;display:block;margin-bottom:6px}.subject-setting input{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-weight:750;font-size:14px;padding:2px 0}.subject-setting input.scope{font-size:12px;font-weight:500;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}.subject-setting input::placeholder{color:#a4aaa1}.section-head{display:flex;align-items:flex-end;justify-content:space-between;margin:24px 2px 12px;gap:12px}.section-head h2{font-size:20px;letter-spacing:-.04em;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.filter-row{display:flex;gap:7px;overflow:auto;padding:2px 1px 6px;scrollbar-width:none}.filter-row::-webkit-scrollbar{display:none}.filter{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 13px;color:var(--muted);font-size:12px;font-weight:750}.filter.active{background:var(--ink);border-color:var(--ink);color:#fff}.planner{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:start;margin-top:15px}.day-panel,.detail-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.day-panel{padding:18px}.day-panel-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.day-panel-head strong{font-size:13px}.day-panel-head span{font-size:11px;color:var(--muted)}.day-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.day-btn{min-height:76px;border:1px solid var(--line);background:#fff;border-radius:15px;padding:9px 8px;text-align:left;color:var(--ink);transition:.15s;position:relative}.day-btn:hover{transform:translateY(-1px);border-color:#a8bca8}.day-btn.selected{background:#eaf1e8;border-color:#6e9374;box-shadow:inset 0 0 0 1px #6e9374}.day-btn .dow{font-size:10px;color:var(--muted);font-weight:700}.day-btn .date{font-weight:850;font-size:17px;letter-spacing:-.04em;display:block;margin:2px 0}.day-btn .mini-progress{height:3px;background:#e8e9e2;border-radius:5px;overflow:hidden}.day-btn .mini-progress i{display:block;height:100%;background:#79a185}.day-btn.done .date:after{content:" ✓";font-size:10px;color:var(--green)}.day-btn.light{background:#fff8ef}.day-btn.exam{background:#eef4f4}.detail-panel{padding:23px 25px;min-height:480px}.detail-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.date-overline{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.1em}.detail-title{font-size:26px;letter-spacing:-.055em;margin:3px 0 4px}.goal{font-size:13px;color:#59635c;margin:0;max-width:500px}.phase{background:#edf3e9;color:var(--green);font-size:10px;font-weight:850;padding:7px 10px;border-radius:99px;white-space:nowrap}.day-meta{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 17px}.meta-pill{border:1px solid var(--line);border-radius:99px;padding:6px 9px;font-size:11px;color:var(--muted);font-weight:700}.meta-pill strong{color:var(--ink)}.task-list{display:flex;flex-direction:column;gap:8px}.task{display:grid;grid-template-columns:24px 1fr auto;gap:11px;align-items:start;border:1px solid var(--line);border-radius:15px;padding:12px 13px;background:#fff;transition:.15s}.task.checked{background:#f3f7f0;border-color:#dce8d9}.task-check{appearance:none;width:19px;height:19px;border:1.5px solid #aeb7ad;border-radius:6px;margin:1px 0 0;display:grid;place-items:center;cursor:pointer}.task-check:checked{background:var(--green);border-color:var(--green)}.task-check:checked:after{content:"✓";color:white;font-size:13px;font-weight:900}.task-name{font-weight:750;font-size:13px;line-height:1.42}.task-scope{font-size:11px;color:var(--muted);margin-top:4px}.task-foot{display:flex;align-items:center;gap:6px;margin-top:6px}.subject-tag{font-size:10px;font-weight:800;color:var(--green);background:#edf3e9;border-radius:99px;padding:3px 7px}.task-min{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:2px}.task.checked .task-name{text-decoration:line-through;color:#798179}.day-note{margin-top:14px;border-radius:14px;background:#f5f5ef;padding:12px 14px;color:#586259;font-size:12px}.day-note b{color:var(--green)}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}.footer{margin-top:20px;padding:0 4px;color:var(--muted);font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.reset{border:0;background:transparent;text-decoration:underline;color:#7a827a;font-size:11px;padding:0}.reset:hover{color:var(--ink)}
+@media(max-width:800px){.shell{padding:18px 15px 36px}.hero{grid-template-columns:1fr;gap:12px;margin:18px 0}.hero-main{min-height:190px;padding:25px 24px}.hero-aside{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.count-card,.exam-chip{padding:15px}.count-number{font-size:35px}.quick-note{grid-column:1/-1}.subject-grid{grid-template-columns:repeat(2,1fr)}.planner{grid-template-columns:1fr}.day-panel{padding:15px}.day-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.day-btn{min-height:68px;padding:7px}.detail-panel{min-height:0;padding:20px}.detail-title{font-size:23px}}
+@media(max-width:430px){.topline{font-size:10px}.hero-main p{font-size:13px}.exam-chip strong{font-size:13px}.day-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.task{padding:11px 10px;grid-template-columns:22px 1fr auto;gap:8px}.task-name{font-size:12px}.task-min{font-size:10px}.detail-top{gap:7px}.phase{font-size:9px;padding:6px 8px}}
+@media print{body{background:#fff}.shell{max-width:none;padding:0}.topline,.settings,.filter-row,.day-panel,.footer,.exam-chip{display:none!important}.hero{display:block;margin:0 0 15px}.hero-main{background:#fff;color:#111;border:1px solid #ccc;box-shadow:none;padding:15px}.hero-main p{color:#444}.hero-main:after{display:none}.planner{display:block}.detail-panel{box-shadow:none;border:0;padding:0}.task{break-inside:avoid}.detail-panel:not(.print-selected){display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><div class="brand"><span class="brand-mark">✓</span><span>STUDY / ROUTINE</span></div><div class="range">2026.11.21 — 12.07</div></div>
+  <header class="hero">
+    <div class="hero-main"><div class="eyebrow">고2 기말 준비 플래너</div><h1>오늘 할 만큼만,<br>시험 전까지 차근차근.</h1><p>범위 정리부터 실전 회상까지 17일 플랜. 체크한 내용은 이 기기에 저장돼요.</p></div>
+    <div class="hero-aside">
+      <div class="count-card"><div class="count-label">전체 공부 체크</div><div class="count-row"><span class="count-number" id="doneCount">0</span><span class="count-unit">/ <b id="totalCount">0</b>개 완료</span></div><div class="progress"><i id="overallBar"></i></div></div>
+      <div class="exam-chip"><div><small>시험 기간</small><strong>12월 7일–9일</strong></div><span class="exam-icon">D</span></div>
+      <p class="quick-note"><b>기억해요</b><span>11/24는 일정이 있어 25분 가벼운 복습만 배정했어요.</span></p>
+    </div>
+  </header>
+
+  <details class="settings" id="settings">
+    <summary>내 과목과 시험 범위 설정 <span style="font-weight:500;color:#7b837a;font-size:11px;margin-left:8px">원하는 이름·범위를 입력하면 일정에 반영돼요</span></summary>
+    <p class="settings-intro">과목별로 시험 범위를 적어두면 각 체크리스트에 참고 표시됩니다. 입력한 내용은 이 기기에만 저장돼요.</p>
+    <div class="subject-grid" id="subjectSettings"></div>
+  </details>
+
+  <div class="section-head"><div><h2>날짜별 플랜</h2><p>날짜를 눌러 오늘의 할 일을 확인하고 완료 표시하세요.</p></div></div>
+  <div class="filter-row" id="filters">
+    <button class="filter active" data-filter="all">전체 17일</button>
+    <button class="filter" data-filter="foundation">범위·기초</button>
+    <button class="filter" data-filter="practice">적용·실전</button>
+    <button class="filter" data-filter="exam">시험 직전</button>
+  </div>
+  <main class="planner">
+    <section class="day-panel" aria-label="날짜 선택"><div class="day-panel-head"><strong>11월 · 12월</strong><span>체크 현황</span></div><div class="day-grid" id="dayGrid"></div></section>
+    <section class="detail-panel" id="detailPanel" aria-live="polite"></section>
+  </main>
+  <footer class="footer"><span>기본 가정: 평일 약 2시간, 주말 2.5–3시간 · 40–50분 공부 후 10분 휴식</span><button class="reset" id="resetBtn">체크 기록 초기화</button></footer>
+</div>
+<script>
+const subjects=[
+ {id:'kor',defaultName:'국어',name:'국어',scope:''},
+ {id:'math',defaultName:'수학',name:'수학',scope:''},
+ {id:'eng',defaultName:'영어',name:'영어',scope:''},
+ {id:'memo',defaultName:'탐구/암기',name:'탐구/암기',scope:''}
+];
+const plan=[
+ {date:'2026-11-21',phase:'범위·진단',group:'foundation',goal:'시험 범위를 눈에 보이게 쪼개고 현재 실력을 확인해요.',tasks:[
+  {s:'all',m:20,t:'교과서·프린트·수업 자료를 모아 시험 범위를 과목별로 적기'},
+  {s:'all',m:20,t:'각 과목 범위를 A/B/C 소단원으로 나누고 자신감 빨강·노랑·초록 표시'},
+  {s:'math',m:35,t:'범위 대표 문제 8개를 해설 없이 풀어 취약 유형 표시'},
+  {s:'eng',m:25,t:'범위 단어 20개 셀프 테스트, 틀린 단어만 오답장에 기록'},
+  {s:'kor',m:30,t:'독서 또는 문학 지문 1개를 시간 재고 풀고 선지 근거 표시'}]},
+ {date:'2026-11-22',phase:'개념 1회독',group:'foundation',goal:'가장 약한 단원부터 이해하고, 외운 내용을 책 없이 꺼내봐요.',tasks:[
+  {s:'math',m:45,t:'A파트 개념을 백지에 써본 뒤 교과서 예제 5개 풀이'},
+  {s:'kor',m:40,t:'A파트 작품·지문 1개 핵심 내용과 근거 문장 정리'},
+  {s:'eng',m:35,t:'범위 지문 1개 문장 구조 표시 + 핵심 문장 3개 해석'},
+  {s:'memo',m:40,t:'A파트를 10분 읽고 책 덮어 핵심 키워드·흐름을 백지 복습'}]},
+ {date:'2026-11-23',phase:'개념 1회독',group:'foundation',goal:'수업에서 배운 내용을 문제와 회상으로 연결해요.',tasks:[
+  {s:'math',m:40,t:'A파트 대표 유형 10문제 풀이, 틀린 이유를 한 줄로 기록'},
+  {s:'eng',m:35,t:'범위 지문 1개 문장 구조 표시 + 핵심 문장 3개 설명하기'},
+  {s:'kor',m:35,t:'작품·지문 1개 주제와 선지별 근거를 노트에 정리'},
+  {s:'memo',m:25,t:'A파트 백지 복습 10분 후 교재로 빠진 내용 보충'}]},
+ {date:'2026-11-24',phase:'라이트 데이',group:'foundation',goal:'종일 일정이 있는 날이에요. 흐름만 이어가고 충분히 쉬어요.',note:'오늘은 공부량을 늘리지 않아요. 이 25분을 완료하면 오늘 목표 달성!',tasks:[
+  {s:'all',m:25,t:'영단어 10분 + 수학 공식·정의 10분 + 오답 표시 5분만 가볍게 보기'}]},
+ {date:'2026-11-25',phase:'개념 1회독',group:'foundation',goal:'A파트를 마무리하고 B파트로 넘어가요.',tasks:[
+  {s:'math',m:45,t:'B파트 개념 1회독 후 대표 유형 8문제 풀기'},
+  {s:'kor',m:35,t:'B파트 작품·지문을 요약하고 헷갈리는 선지 5개 표시'},
+  {s:'eng',m:30,t:'단어 20개 누적 테스트 + B파트 지문 핵심 문장 해석'},
+  {s:'memo',m:30,t:'B파트 핵심 개념을 질문-답 형식으로 10개 만들기'}]},
+ {date:'2026-11-26',phase:'개념 1회독',group:'foundation',goal:'단원별 빈틈을 찾고, 혼자 설명할 수 있는지 확인해요.',tasks:[
+  {s:'math',m:40,t:'B파트 예제·유형 10문제 풀이, 오답은 풀이 첫 단계를 다시 쓰기'},
+  {s:'eng',m:35,t:'B파트 지문 1개 해석 후 문장별 핵심어 가리고 말해보기'},
+  {s:'kor',m:30,t:'B파트 문제 1세트 풀이, 틀린 선지의 오류 이유 표시'},
+  {s:'memo',m:30,t:'A·B파트 섞어 백지 회상, 빠진 개념만 교재에서 확인'}]},
+ {date:'2026-11-27',phase:'개념 마감',group:'foundation',goal:'1회독을 끝내고 주말 실전 연습을 위한 오답 목록을 만들어요.',tasks:[
+  {s:'kor',m:35,t:'아직 안 본 범위 지문·작품 1개 정리하고 핵심 질문 5개 만들기'},
+  {s:'math',m:35,t:'A·B파트 오답만 다시 풀고 같은 실수 유형에 이름 붙이기'},
+  {s:'eng',m:30,t:'누적 단어 테스트 30개 + 자주 틀리는 문법 1개 복습'},
+  {s:'memo',m:30,t:'A·B파트 핵심 키워드 빈칸 테스트, 모르는 항목 별표'}]},
+ {date:'2026-11-28',phase:'문제 적용',group:'practice',goal:'주말 집중 학습: 단원별 문제를 풀고 오답을 당일에 고쳐요.',tasks:[
+  {s:'math',m:50,t:'A·B파트 혼합 문제 15개를 시간 재고 풀고 오답 재풀이'},
+  {s:'kor',m:45,t:'독서·문학 지문 각 1개씩 풀고 선지 근거를 모두 확인'},
+  {s:'eng',m:40,t:'범위 지문 2개 문제 풀이 + 단어·구문 오답 정리'},
+  {s:'memo',m:45,t:'기출·프린트 문제 1세트 풀이 후 틀린 개념을 백지 복습'}]},
+ {date:'2026-11-29',phase:'문제 적용',group:'practice',goal:'어제 틀린 문제를 다시 풀어보고 남은 범위 C파트를 정리해요.',tasks:[
+  {s:'kor',m:45,t:'전날 오답 재풀이 + 헷갈린 작품·지문 비교표 만들기'},
+  {s:'math',m:45,t:'오답 5개를 해설 없이 재도전, 막힌 문제는 풀이를 한 줄씩 설명'},
+  {s:'eng',m:35,t:'누적 단어 30개 테스트 + 미완료 지문 1개 해석'},
+  {s:'memo',m:35,t:'C파트 개념 정리 후 책을 덮고 핵심 흐름 5분 설명'}]},
+ {date:'2026-11-30',phase:'약점 보완',group:'practice',goal:'빨강으로 표시한 부분 하나씩만 골라 확실히 보완해요.',tasks:[
+  {s:'math',m:40,t:'가장 약한 유형 1개 개념 재확인 후 유사 문제 8개 풀기'},
+  {s:'kor',m:35,t:'취약 지문 1개 다시 읽고 근거를 표시하며 문제 재풀이'},
+  {s:'eng',m:30,t:'오답 지문 1개를 해석 없이 구조부터 분석해보기'},
+  {s:'memo',m:25,t:'빨강 표시 개념만 모아 질문 카드 10개로 셀프 테스트'}]},
+ {date:'2026-12-01',phase:'약점 보완',group:'practice',goal:'속도를 조금씩 올리고, 틀리는 이유를 과목별로 구분해요.',tasks:[
+  {s:'math',m:45,t:'단원 혼합 12문제 시간 제한 풀이 + 계산·개념·조건 실수 분류'},
+  {s:'eng',m:35,t:'범위 지문 2개 핵심어 가리고 요약 + 누적 단어 20개'},
+  {s:'kor',m:35,t:'문제 1세트 시간 재고 풀이, 오답 근거를 본문에서 찾기'},
+  {s:'memo',m:35,t:'범위 전체 키워드 빈칸 테스트 후 틀린 것만 다시 암기'}]},
+ {date:'2026-12-02',phase:'약점 보완',group:'practice',goal:'전 범위를 한 번에 떠올려보고, 빈 곳을 마지막으로 찾아요.',tasks:[
+  {s:'kor',m:40,t:'전 범위 작품·지문 제목만 보고 주제·근거를 말해보기'},
+  {s:'math',m:40,t:'약점 유형 2개씩 총 10문제, 오답은 해설 덮고 다시 풀이'},
+  {s:'eng',m:35,t:'전 범위 단어 테스트 30개 + 대표 지문 1개 구두 요약'},
+  {s:'memo',m:35,t:'단원 제목만 보고 핵심 개념을 백지에 모두 적고 채점'}]},
+ {date:'2026-12-03',phase:'시간 재고 풀기',group:'practice',goal:'실전 시간 안에 풀고, 점수보다 오답 패턴을 찾는 날이에요.',tasks:[
+  {s:'math',m:45,t:'실전형 문제 1세트를 시간 재고 풀고 오답 3개 재풀이'},
+  {s:'kor',m:40,t:'실전형 지문 세트 1개 풀이, 시간 배분과 근거 표시 점검'},
+  {s:'eng',m:35,t:'실전형 지문·문제 1세트 시간 재고 풀고 오답 문장 분석'},
+  {s:'memo',m:30,t:'전 범위 핵심 질문 15개를 빠르게 답하고 모르는 것 별표'}]},
+ {date:'2026-12-04',phase:'오답 압축',group:'practice',goal:'새로운 문제를 늘리기보다 반복 오답을 줄여요.',tasks:[
+  {s:'math',m:45,t:'최근 오답만 다시 풀기; 맞힌 문제도 풀이 이유를 말해보기'},
+  {s:'kor',m:40,t:'별표 지문·작품 복습 후 오답 선지의 틀린 부분 한 단어로 고치기'},
+  {s:'eng',m:35,t:'오답 문장 5개 구문 분석 + 누적 단어 틀린 것만 재시험'},
+  {s:'memo',m:35,t:'별표 개념을 질문 카드로 다시 테스트하고 틀린 카드만 반복'}]},
+ {date:'2026-12-05',phase:'최종 실전',group:'exam',goal:'짧은 모의 세트로 실전 감각을 확인하고, 정리 노트를 압축해요.',tasks:[
+  {s:'math',m:45,t:'실전 미니세트 1회 풀이 + 틀린 3문제만 풀이 복기'},
+  {s:'kor',m:40,t:'실전 미니세트 1회 풀이 + 작품·지문 핵심 근거 최종 확인'},
+  {s:'eng',m:40,t:'실전 미니세트 1회 풀이 + 단어·구문 오답만 다시 테스트'},
+  {s:'memo',m:40,t:'핵심 질문 20개 셀프 테스트 + 틀린 항목만 1장 요약'}]},
+ {date:'2026-12-06',phase:'전날 가벼운 회상',group:'exam',goal:'새 내용은 시작하지 않고, 준비물과 핵심만 확인한 뒤 일찍 자요.',note:'잠을 줄여 공부 시간을 늘리지 않아요. 다음 날 첫 시험 과목의 요약만 보고 마무리하세요.',tasks:[
+  {s:'math',m:35,t:'공식·대표 오답만 1회 회상, 새로운 고난도 문제는 풀지 않기'},
+  {s:'kor',m:30,t:'작품·지문 핵심 키워드와 자주 틀린 선지 확인'},
+  {s:'eng',m:25,t:'헷갈리는 단어·문법만 빠르게 회상'},
+  {s:'memo',m:25,t:'핵심 개념을 책 덮고 말해본 뒤 틀린 것만 훑기'},
+  {s:'all',m:10,t:'시험 준비물·알람 확인, 평소보다 일찍 취침'}]},
+ {date:'2026-12-07',phase:'첫 시험일',group:'exam',goal:'시험 직전엔 익숙한 요약만 보고, 시험 후 다음 과목으로 전환해요.',note:'첫 교시 과목·시험 순서는 아직 미정이라, 등교 전 복습은 실제 오늘 보는 과목으로 바꿔 쓰세요. 12/8·9 시험이 남아 있다면 귀가 후 다음 시험 과목을 우선합니다.',tasks:[
+  {s:'all',m:15,t:'등교 전: 오늘 보는 과목의 요약·오답 표시만 확인 (새 문제 금지)'},
+  {s:'all',m:20,t:'시험 후: 헷갈린 문제를 짧게 기록하고, 답 맞추기에 오래 매달리지 않기'},
+  {s:'all',m:40,t:'귀가 후: 다음 시험 과목의 핵심 요약 1회 회상 + 오답 3개만 복습'}]}
+];
+const storeKey='studyPlan20261121_v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){saved={}};
+let done=saved.done||{};let customSubjects=saved.subjects||{};
+subjects.forEach(s=>{if(customSubjects[s.id]){s.name=customSubjects[s.id].name||s.defaultName;s.scope=customSubjects[s.id].scope||''}});
+let selected=localStorage.getItem(storeKey+'_selected')||'2026-11-21';let activeFilter='all';
+const fmtDate=(iso)=>{const [y,m,d]=iso.split('-').map(Number);return new Date(y,m-1,d)};
+const weekday=(iso)=>['일','월','화','수','목','금','토'][fmtDate(iso).getDay()];
+const dateLabel=(iso)=>{const d=fmtDate(iso);return `${d.getMonth()+1}월 ${d.getDate()}일 (${weekday(iso)})`};
+const pretty=(iso)=>{const d=fmtDate(iso);return `${d.getMonth()+1}.${String(d.getDate()).padStart(2,'0')}`};
+const totalMin=(day)=>day.tasks.reduce((n,t)=>n+t.m,0);
+const taskId=(day,i)=>`${day.date}_${i}`;
+const subjectsById=Object.fromEntries(subjects.map(s=>[s.id,s]));
+function save(){localStorage.setItem(storeKey,JSON.stringify({done,subjects:Object.fromEntries(subjects.map(s=>[s.id,{name:s.name,scope:s.scope}]))}));localStorage.setItem(storeKey+'_selected',selected)}
+function renderSettings(){const box=document.getElementById('subjectSettings');box.innerHTML='';subjects.forEach(s=>{const el=document.createElement('div');el.className='subject-setting';el.innerHTML=`<label for="name-${s.id}">과목 이름</label><input id="name-${s.id}" value="${escapeHTML(s.name)}" aria-label="${escapeHTML(s.defaultName)} 과목 이름"><input class="scope" id="scope-${s.id}" value="${escapeHTML(s.scope)}" placeholder="예: 교과서 2–4단원" aria-label="${escapeHTML(s.name)} 시험 범위">`;box.appendChild(el);el.querySelector(`#name-${s.id}`).addEventListener('input',e=>{s.name=e.target.value||s.defaultName;save();renderGrid();renderDetail()});el.querySelector(`#scope-${s.id}`).addEventListener('input',e=>{s.scope=e.target.value;save();renderDetail()})})}
+function escapeHTML(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function filteredDays(){return plan.filter(d=>activeFilter==='all'||d.group===activeFilter||activeFilter==='foundation'&&d.group==='foundation'||activeFilter==='practice'&&d.group==='practice'||activeFilter==='exam'&&d.group==='exam')}
+function getDoneCount(day){return day.tasks.reduce((n,t,i)=>n+(done[taskId(day,i)]?1:0),0)}
+function renderGrid(){const grid=document.getElementById('dayGrid');grid.innerHTML='';filteredDays().forEach(day=>{const count=getDoneCount(day);const pct=Math.round(count/day.tasks.length*100);const b=document.createElement('button');b.className='day-btn'+(selected===day.date?' selected':'')+(day.date==='2026-11-24'?' light':'')+(day.date==='2026-12-07'?' exam':'')+(count===day.tasks.length?' done':'');b.setAttribute('aria-label',`${dateLabel(day.date)}, ${count} / ${day.tasks.length} 완료`);b.innerHTML=`<span class="dow">${weekday(day.date)}요일</span><span class="date">${pretty(day.date)}</span><div class="mini-progress"><i style="width:${pct}%"></i></div>`;b.addEventListener('click',()=>{selected=day.date;save();renderGrid();renderDetail();if(innerWidth<800)document.getElementById('detailPanel').scrollIntoView({behavior:'smooth',block:'start'})});grid.appendChild(b)});if(!filteredDays().some(d=>d.date===selected)){selected=filteredDays()[0].date;save();renderDetail()}}
+function renderStats(){const total=plan.reduce((n,d)=>n+d.tasks.length,0),doneN=Object.values(done).filter(Boolean).length;document.getElementById('totalCount').textContent=total;document.getElementById('doneCount').textContent=doneN;document.getElementById('overallBar').style.width=`${total?doneN/total*100:0}%`}
+function renderDetail(){const day=plan.find(d=>d.date===selected)||plan[0];const panel=document.getElementById('detailPanel');const checked=getDoneCount(day);const mins=totalMin(day);let tasks=day.tasks.map((t,i)=>{const subject=subjectsById[t.s];const subName=t.s==='all'?'전체':subject?.name||'과목';const scope=subject&&subject.scope?`<div class="task-scope">설정한 범위: ${escapeHTML(subject.scope)}</div>`:'';const isDone=!!done[taskId(day,i)];return `<label class="task ${isDone?'checked':''}"><input class="task-check" type="checkbox" data-index="${i}" ${isDone?'checked':''} aria-label="${escapeHTML(t.t)} 완료"><span><span class="task-name">${escapeHTML(t.t)}</span>${scope}<span class="task-foot"><span class="subject-tag">${escapeHTML(subName)}</span></span></span><span class="task-min">${t.m}분</span></label>`}).join('');
+const note=day.note?`<div class="day-note"><b>오늘의 메모</b> · ${escapeHTML(day.note)}</div>`:'';
+panel.innerHTML=`<div class="detail-top"><div><div class="date-overline">${day.date.slice(0,4)} / ${day.date.slice(5,7)} / ${day.date.slice(8,10)} · ${weekday(day.date)}요일</div><h2 class="detail-title">${dateLabel(day.date)}</h2><p class="goal">${escapeHTML(day.goal)}</p></div><span class="phase">${escapeHTML(day.phase)}</span></div><div class="day-meta"><span class="meta-pill">공부 <strong>${Math.floor(mins/60)}시간${mins%60?` ${mins%60}분`:''}</strong></span><span class="meta-pill">완료 <strong>${checked}/${day.tasks.length}</strong></span>${day.date==='2026-11-24'?'<span class="meta-pill">가벼운 일정</span>':''}</div><div class="task-list">${tasks}</div>${note}`;
+panel.querySelectorAll('.task-check').forEach(input=>input.addEventListener('change',e=>{const id=taskId(day,Number(e.target.dataset.index));done[id]=e.target.checked;save();renderStats();renderGrid();renderDetail()}));
+}
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{activeFilter=btn.dataset.filter;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));renderGrid()}));
+document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('완료 체크와 저장된 과목 설정을 모두 초기화할까요?')){localStorage.removeItem(storeKey);localStorage.removeItem(storeKey+'_selected');location.reload()}});
+renderSettings();renderGrid();renderDetail();renderStats();
+</script>
+</body>
+</html>

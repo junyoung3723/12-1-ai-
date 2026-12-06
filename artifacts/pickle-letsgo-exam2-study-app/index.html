@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16324f">
+<title>2차고사 공부 앱 · 태인고 고2 2026-2</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-row">
+    <h1>2차고사 공부 앱</h1>
+    <span class="sub">태인고 고2 · 2026 2학기</span>
+  </div>
+  <div id="dday" class="dday" aria-live="polite"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-view="schedule" class="on">일정</button>
+    <button role="tab" data-view="materials">자료</button>
+    <button role="tab" data-view="search">검색</button>
+    <button role="tab" data-view="check">체크</button>
+    <button role="tab" data-view="cram">직전 30분</button>
+  </nav>
+</header>
+
+<main>
+  <section id="v-schedule" class="view on"></section>
+
+  <section id="v-materials" class="view">
+    <div class="chips" id="subjChips"></div>
+    <div class="filters">
+      <select id="typeFilter" aria-label="자료 종류">
+        <option value="">모든 종류</option>
+        <option value="image">사진</option>
+        <option value="study_app_html">학습앱(HTML)</option>
+        <option value="notes_text">필기·정리 텍스트</option>
+        <option value="analysis">분석</option>
+        <option value="document">문서(PDF·DOCX·PPTX)</option>
+        <option value="metadata">메타데이터</option>
+      </select>
+      <label class="tog"><input type="checkbox" id="hideDone"> 체크한 것 숨기기</label>
+    </div>
+    <ul id="matList" class="list"></ul>
+  </section>
+
+  <section id="v-search" class="view">
+    <input id="q" type="search" placeholder="제목·본문 검색 (예: 정적분, e-waste, 사미인곡)" autocomplete="off">
+    <p id="qInfo" class="muted"></p>
+    <ul id="qList" class="list"></ul>
+  </section>
+
+  <section id="v-check" class="view">
+    <p class="muted" id="storeInfo"></p>
+    <div id="checkSummary"></div>
+    <h3>오답 표시한 자료</h3>
+    <ul id="wrongList" class="list"></ul>
+    <button id="resetMarks" class="ghost">체크·오답 모두 지우기</button>
+  </section>
+
+  <section id="v-cram" class="view"></section>
+</main>
+
+<div id="viewer" class="viewer" hidden>
+  <div class="vbar">
+    <button id="vClose" aria-label="닫기">← 닫기</button>
+    <span id="vTitle"></span>
+    <a id="vOpen" target="_blank" rel="noopener">새 탭</a>
+  </div>
+  <div id="vBody" class="vbody"></div>
+</div>
+
+<footer class="foot">
+  작성: <code>pickle-letsgo</code> · 자료 <span id="cnt"></span> · 급우·교사 실명과 연락처는 ○○ 처리됨.
+</footer>
+
+<script src="data/index.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
