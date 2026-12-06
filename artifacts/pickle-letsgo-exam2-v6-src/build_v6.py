@@ -73,8 +73,9 @@ def load():
     i8_path = os.path.join(ROOT, 'data', 'infographics8.json')
     assert os.path.exists(i8_path), '8단 인포그래픽 데이터(data/infographics8.json)가 없습니다'
     info8 = json.load(open(i8_path, encoding='utf-8'))
-    assert len(info8['cards']) == 106, '8단 인포그래픽: 회차 106개 확인'
-    assert sum(len(v) for v in info8['cards'].values()) == 848, '8단 인포그래픽: 카드 848장 확인'
+    n_lec = len([t for t in raw['transcripts'] if t['subject'] in ORDER])
+    assert len(info8['cards']) == n_lec, '8단 인포그래픽: 회차 %d개 확인(현재 %d)' % (n_lec, len(info8['cards']))
+    assert sum(len(v) for v in info8['cards'].values()) == n_lec * 8, '8단 인포그래픽: 카드 %d장 확인' % (n_lec * 8)
     assert all(len(v) == 8 and [c['card_no'] for c in v] == list(range(1, 9)) for v in info8['cards'].values()), '8단 인포그래픽: 회차당 8장·번호 확인'
     assert all([c['type'] for c in v] == ['concept', 'process', 'matrix', 'trap_check', 'compare', 'keywords', 'solve_flow', 'checklist'] for v in info8['cards'].values()), '8단 인포그래픽: 카드 유형 순서 확인'
     # v94 — 카드마다 3D 구체화 그림 2장(fig1·fig2) + 한국어 캐션. v90의 SVG 키는 없다.
@@ -85,15 +86,15 @@ def load():
     img_dir = os.path.join(ROOT, 'data', 'info8_img')
     assert os.path.isdir(img_dir), '8단 3D 그림 폴더(data/info8_img)가 없습니다'
     img_files = set(f for f in os.listdir(img_dir) if f.lower().endswith('.jpg'))
-    assert len(img_files) == 1696, '8단 3D 그림 1,696장 확인(현재 %d장)' % len(img_files)
+    assert len(img_files) == n_lec * 16, '8단 카드 그림 %d장 확인(현재 %d장)' % (n_lec * 16, len(img_files))
     fig_missing = [c[k] for v in info8['cards'].values() for c in v for k in ('fig1', 'fig2')
                    if c[k].split('/', 1)[-1] not in img_files]
     assert not fig_missing, '8단 3D 그림 파일 없음: %s' % fig_missing[:3]
     i4_path = os.path.join(ROOT, 'data', 'infographics4.json')
     assert os.path.exists(i4_path), '4단 인포그래픽 데이터(data/infographics4.json)가 없습니다'
     info4 = json.load(open(i4_path, encoding='utf-8'))
-    assert len(info4['cards']) == 106, '4단 인포그래픽: 회차 106개 확인'
-    assert sum(len(v) for v in info4['cards'].values()) == 424, '4단 인포그래픽: 카드 424장 확인'
+    assert len(info4['cards']) == n_lec, '4단 인포그래픽: 회차 %d개 확인' % n_lec
+    assert sum(len(v) for v in info4['cards'].values()) == n_lec * 4, '4단 인포그래픽: 카드 %d장 확인' % (n_lec * 4)
     assert all(len(v) == 4 and [c['card_no'] for c in v] == [1, 2, 3, 4] for v in info4['cards'].values()), '4단 인포그래픽: 회차당 카드 4장·번호 확인'
     assert all(c['type'] == t for v in info4['cards'].values() for c, t in zip(v, ['concept', 'process', 'matrix', 'trap_check'])), '4단 인포그래픽: 카드 유형 순서 확인'
     scope_path = os.path.join(ROOT, 'data', 'manus-q-exam-scope-2026-12.json')
@@ -143,14 +144,13 @@ def info8_split_map(info8):
     규칙은 배포 스크립트(deploy/exam2_full/tools_build_img_sites.py)와 동일해야 한다.
     """
     lecs = sorted(info8['cards'])
-    assert len(lecs) == 106, '8단 인포그래픽 회차 106개 확인(현재 %d)' % len(lecs)
-    per = len(lecs) // 3
+    # 회차가 늘어도 사이트 1·2의 구성이 바뀌지 않도록 35회차 고정으로 자른다(나머지는 3번).
+    per = 35 if len(lecs) >= 105 else len(lecs) // 3
     m = {}
     for i in range(3):
         group = lecs[i * per:(i + 1) * per] if i < 2 else lecs[2 * per:]
         for l in group:
             m[l] = i + 1
-    # 106회차 = 35 · 35 · 36 (마지막 사이트에 한 회차가 더 붙는다)
     assert [sum(1 for v in m.values() if v == i) for i in (1, 2, 3)] == [per, per, len(lecs) - 2 * per], '분산 맵 확인'
     return m
 
@@ -168,7 +168,7 @@ def load_covers(ids, expect_ids=None):
     for f in files:
         with open(os.path.join(d, f), 'rb') as fh:
             cov[f[:-4]] = 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode('ascii')
-    assert len(cov) == 106, '표지 이미지 106장 확인(현재 %d장)' % len(cov)
+    assert len(cov) == len(ids), '표지 이미지 %d장 확인(현재 %d장)' % (len(ids), len(cov))
     missing = sorted(set(ids) - set(cov))
     extra = sorted(set(cov) - set(ids))
     assert not missing and not extra, '표지 이미지-회차 1:1 불일치: 없음=%s 초과=%s' % (missing, extra)
