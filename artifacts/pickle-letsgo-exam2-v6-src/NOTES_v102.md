@@ -58,19 +58,19 @@
 ## 5. 검증
 
 - 로컬 Playwright(`tools_verify_v102_1206.py`, 1280×900·390×844) — 콘솔 0·예외 0·23개 라우트 넘침 0, 회차 112·표지 112·4단 448·8단 896·신규 학습앱·AI 해설·물리 보강·`baze136` 링크 2곳 확인. 결과 `verify-v102-1206.json`(최종본은 라이브 결과로 덮어씀).
-- 라이브(https://exam2-1019-1201.deed.page/, deed **v106**) — 위 항목 전부 통과 + 신규 회차 그림 **16/16 로드 · naturalWidth 480**(exam2-img-3). `OK`.
+- 라이브(https://exam2-1019-1201.deed.page/, deed **v107**) — 위 항목 전부 통과 + 신규 회차 그림 **16/16 로드 · naturalWidth 480**(exam2-img-3). `OK`.
 - 스크린샷(`downloads/`): `exam2_v102_live_new-lecture-desktop.png` · `exam2_v102_live_new-info8-desktop.png` · `exam2_v102_live_links-desktop.png` · `exam2_v102_live_home.png` (+ mobile 3장) · 로컬본 `exam2_v102_*-desktop/mobile.png`.
 
 ## 6. 배포 (2026-12-06 16:50 KST)
 
 | 항목 | 값 |
 |---|---|
-| 라이브 | https://exam2-1019-1201.deed.page/ · **deed v106**(앱 표기 v102) · 241 files · 20,488,694 bytes(19.5MB/25MB) |
-| 고정 주소 | https://v106--exam2-1019-1201.deed.page/ (200) |
+| 라이브 | https://exam2-1019-1201.deed.page/ · **deed v107**(앱 표기 v102) · 241 files · 20,488,701 bytes(19.5MB/25MB) — v106 배포 뒤 메타 설명 수치(111→112회차·230→235건)만 고쳐 한 번 더 올림 |
+| 고정 주소 | https://v107--exam2-1019-1201.deed.page/ (200) |
 | 메타 | `<meta name="app-version" content="v102 · 2026-12-06 · 베이즈 136건 대조 — 11/18 미적분 1회차 추가">` |
 | 분할본 | `/workspace/deploy/exam2_full/site_v102` — index 1,981,844 · d1 1,245,655 · d2 2,536,524 · d3 1,263,663 · d4 2,104,031 · d5 1,342,634 · d6 53,516 · covers 112 · bg_frames 120 |
 | 그림 | **site3만 재발행** — `exam2-img-3` **v4** 673 files 19,397,183 bytes · 672장 = 기존 40회차 640장 + `zb1118calc` 16장 (+index). site1 16.0MB·site2 16.3MB는 구성 그대로(35/35 고정) |
-| 단일본 | `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` 12,904,252 bytes · sha256 `387580d5048b…` (직전본 `…_pre_v102.html`, 12,838,456) |
+| 단일본 | `downloads/태인고_1019_1201_교시별_2차고사_정리앱.html` 12,904,252 bytes · sha256 `431c5520edf4…` (직전본 `…_pre_v102.html`, 12,838,456) |
 | 백업 | `/workspace/work-12-1-ai` 이전 main `1cd49d6`은 저장소 커밋으로 남아 있음 · 직전 단일본 `_pre_v102` |
 
 ## 7. 한별 피클 전달용 요약
