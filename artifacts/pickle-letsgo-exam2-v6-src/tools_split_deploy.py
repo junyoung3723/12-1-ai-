@@ -17,7 +17,7 @@ v96 — 그림 모드(IMG_MODE):
   IMG_MODE=local OUT_DIR=/workspace/deploy/exam2_full/site_local python3 tools_split_deploy.py
 출력: {index.html,d1.js...,covers/} 기본 경로 /workspace/deploy/exam2_full/site
 """
-import os, re, sys, json, shutil
+import os, re, sys, json, shutil, base64
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
@@ -52,6 +52,39 @@ def main():
         cover_ids = list(json.loads(mc.group(1)).keys())
         data = data[:mc.start()] + data[mc.end():]
         assert len(cover_ids) >= 100, '표지 이미지 %d장 확인' % len(cover_ids)
+
+    # v110 — 손필기 6장(단일본은 base64 data URI)도 정적 파일(hw/<id>.webp)로 빼서
+    #   index/d*.js를 가볍게 한다. 단일본은 그대로 base64(오프라인에서도 보임)를 유지한다.
+    mh = re.search(r'(?m)^const HW=(\{.*?\});\n', data)
+    hw_items = []
+    if mh:
+        try:
+            _hw = json.loads(mh.group(1))
+        except Exception:
+            _hw = {}
+        hw_items = [_hw] if _hw.get('items') else []
+        items = _hw.get('items') or []
+        hw_dst = os.path.join(OUT, 'hw')
+        os.makedirs(hw_dst, exist_ok=True)
+        n_hw = 0
+        for it in items:
+            src = it.get('src') or ''
+            m = re.match(r'data:image/(\w+);base64,(.+)$', src, re.S)
+            if not m:
+                continue
+            ext = 'webp' if m.group(1) == 'webp' else m.group(1)
+            rel = 'hw/%s.%s' % (it['id'], ext)
+            with open(os.path.join(OUT, rel), 'wb') as fh:
+                fh.write(base64.b64decode(m.group(2)))
+            n_hw += 1
+            it.pop('src', None)
+            it['src'] = rel
+            it['file'] = rel
+        data = data[:mh.start()] + 'const HW=' + json.dumps(_hw, ensure_ascii=False, separators=(',', ':')) + ';\n' + data[mh.end():]
+        print('hw', n_hw, '장 →', hw_dst)
+    # v110 — 나노바나나 실사 그림 주소는 split 모드에서도 그대로 둔다(별도 사이트).
+    if 'window.NB_IMG_BASE=' in data:
+        assert 'exam2-nb-img' in data or 'window.NB_IMG_BASE=""' in data, 'NB_IMG_BASE 주소 확인'
 
     # v94 — 8단 3D 그림 1,680장(info8_img/)도 covers처럼 정적 폴더로 빼고,
     # 단일본이 쓰는 호스팅 주소(INFO8_IMG_BASE)를 빈 값으로 바꿔 상대경로로 받게 한다.

@@ -372,13 +372,13 @@
   /* ---------------------------------- shell ---------------------------------- */
   function chrome(route) {
     const nav = [
-      ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
+      ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/handwrite', '손필기', '손필기'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
       ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '도구50'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
       ['#/apps', '학습앱', '앱'], ['#/lectures', '강의 영상', '영상'], ['#/textbooks', '교과서', '교과서'], ['#/info8', '인포 8단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
     // 모바일 하단바 순서 — 자주 쓰는 것(홈·강의·시험·학습앱·캘린더·과제·치트·인포)을 앞에 두고 나머지는 좌우 스크롤.
-    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/lectures', '#/textbooks', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info8', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
+    const MOB_LIST = ['#/', '#/today', '#/handwrite', '#/courses', '#/d3', '#/lectures', '#/textbooks', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info8', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
     const MOB = new Set(MOB_LIST);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -407,7 +407,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v102 · 2026-12-06 · 베이즈 136건 대조 — 11/18 미적분 1회차 추가)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v110 · 2026-12-06 · 나노바나나 실사 인포그래픽 + 손필기 6장)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -423,9 +423,10 @@
     return `${chrome('#/')}
     <main class="wrap">
       ${editorialHero()}
+      ${v110HomeHandwrite()}
+      ${v67HomeTop()}
       ${v99Banners()}
       ${v95ScopeBoard()}
-      ${v67HomeTop()}
       <section class="brief">
         <div class="brief-hd">
           <div class="brief-title">
@@ -1195,10 +1196,28 @@
     if (!p) return '';
     return `<figure class="if8-fig"><div class="if8-figim"><img src="${esc(if8ImgUrl(p))}" alt="3D 그림 ${n} — ${esc(c.title)}" width="480" height="360" loading="lazy" decoding="async"><span class="if8-figalt" aria-hidden="true">3D 그림을 불러오지 못했습니다 — 크롬 웹에서 보기</span></div><figcaption><b>그림 ${n}</b>${esc(c['fig' + n + '_caption'] || '')}</figcaption></figure>`;
   }
+  /* v110 — 나노바나나 프로 실사 인포그래픽. c['nb']가 있으면 그 한 장을 먼저 보여 주고,
+     로드에 실패하면(호스팅 없음·오프라인) 예전 3D 그림 2장으로 조용히 돌아간다.
+     그림이 아직 없는 슬롯은 c['nb']가 없어 아래 figs 경로 그대로다. */
+  const NB_IMG_BASE = () => (typeof window !== 'undefined' && window.NB_IMG_BASE) || '';
+  function nbImgUrl(p) {
+    const s = String(p || '');
+    if (!s) return '';
+    if (/^https?:/.test(s) || s.indexOf('data:') === 0) return s;
+    return NB_IMG_BASE() + s;
+  }
+  function if8Nb(c) {
+    if (!c || !c.nb) return '';
+    const alt = '나노바나나 프로 인포그래픽 — ' + String(c.title || '');
+    return `<figure class="if8-fig if8-nb"><div class="if8-figim"><img src="${esc(nbImgUrl(c.nb))}" alt="${esc(alt)}" width="1376" height="768" loading="lazy" decoding="async" onerror="var w=this.closest('.if8-nbwrap'),g=this.closest('.if8-nb');if(w){var f=w.querySelector('.if8-fb');if(f)f.hidden=false;}if(g)g.remove();"><span class="if8-figalt" aria-hidden="true">실사 인포그래픽을 불러오지 못했습니다 — 3D 그림으로 보기</span></div>
+      <figcaption><b>실사 인포그래픽</b>나노바나나 프로가 이 카드의 개념을 한 장으로 그렸습니다 · ${esc(c.title || '')}</figcaption></figure>`;
+  }
   function if8Visual(c) {
     const figs = if8Fig(c, 1) + if8Fig(c, 2);
-    if (!figs) return '';
-    return `<div class="if8-figs">${figs}</div>`;
+    const nb = if8Nb(c);
+    if (!figs && !nb) return '';
+    if (!nb) return `<div class="if8-figs">${figs}</div>`;
+    return `<div class="if8-figs if8-nbwrap">${nb}${figs ? `<div class="if8-fb" hidden>${figs}</div>` : ''}</div>`;
   }
   function if8Tag(c) {
     if (c.type === 'compare') return `${c.a} vs ${c.b}`;
@@ -1287,7 +1306,7 @@
       <section class="course-head"><span class="eyebrow">8단 인포그래픽</span>
         <h1 class="course-title">회차마다 <em>8장</em> — ${nf(IF8_CARDS)}장</h1>
         <p class="lead muted" style="margin-top:8px">개념 정의·3단 메커니즘·출제 4분면·함정에 이어 <b>비교·키워드 네트워크·1분 풀이 순서도·30초 자가점검</b>까지. 카드마다 <b>3D 구체화 그림 2장</b>과 그림을 읽는 한국어 설명 한 줄을 붙였습니다.</p>
-        <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장</span></div>
+        <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장</span>${(typeof NBMETA !== 'undefined' && NBMETA.cards) ? `<span>실사 인포그래픽 <b>${nf(NBMETA.cards)}</b>장</span>` : ''}</div>
         ${IF8_WEB() ? `<p class="if8-webnote">이 화면(피클 앱)에서는 3D 그림이 보이지 않을 수 있습니다. <a href="${esc(IF8_WEB())}">크롬 웹에서 1,680장 크게 보기</a></p>` : ''}
       </section>
       ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
@@ -2657,6 +2676,7 @@
     else if (h === '#/pplx') { app.innerHTML = pplxView(); bindPplx(); }
     else if (h === '#/apps') app.innerHTML = appsIndexView();
     else if (h === '#/info4' || h === '#/info8') { app.innerHTML = info8IndexView(); bindIf8(); }
+    else if ((m = v110View(h))) app.innerHTML = m;   // v110 — 손필기 6장(#/handwrite)
     else if (h === '#/links') app.innerHTML = linksView();
     else if (h === '#/tools') app.innerHTML = toolsView();
     else if (h === '#/data') app.innerHTML = dataView();
@@ -2675,6 +2695,7 @@
     try { v97After(h); } catch (e) { }
     try { v106After(h); } catch (e) { }
     try { v108After(h); } catch (e) { }
+    try { v110After(h); } catch (e) { }
     try { v99After(h); } catch (e) { }
     try { v103After(h); } catch (e) { }
   }
@@ -3184,6 +3205,7 @@
   /* V106_INSERT */
   /* V107_INSERT */
   /* V108_INSERT */
+  /* V110_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }

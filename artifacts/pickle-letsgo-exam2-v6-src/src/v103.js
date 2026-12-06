@@ -520,6 +520,7 @@
         </div>
       </section>
       <nav class="d1x-nav" aria-label="D-1 기능 10종 바로가기">${nav}</nav>
+      ${typeof v110D1Card === 'function' ? v110D1Card() : ''}
       ${d1F1()}${d1F2()}${d1F3()}${d1F4()}${d1F5()}${d1F6()}${d1F7()}${d1F8()}${d1F9()}${d1F10()}
       ${footer()}
     </main>`;
