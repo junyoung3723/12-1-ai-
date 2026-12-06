@@ -391,6 +391,8 @@
         ${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}
       </nav>
       <div class="hdr-act">
+        <button class="btn btn-sm v111-viewbtn" data-v111-view aria-pressed="false" title="폰용·웹용 보기 전환"><span class="vv-t">폰용</span> 보기</button>
+        <button class="btn btn-sm v111-allbtn" data-v111-all aria-haspopup="dialog" title="앱의 모든 메뉴 (전체 보기)">☰ 전체 메뉴</button>
         <details class="skindd"><summary aria-label="테마 선택"><i></i>${esc(SKINS[state.skin].short)}</summary>
           <div class="skinmenu" role="group" aria-label="테마 8종과 배경화면">${Object.entries(SKINS).map(([k, s]) => `<button data-set-skin="${k}" class="${state.skin === k ? 'on' : ''}" aria-pressed="${state.skin === k}"><span class="sw" style="background:${s.sw}"></span><span>${esc(s.label)}<small>${esc(s.desc)}</small></span>${k === DEFAULT_SKIN ? '<span class="sp-tag">기본</span>' : ''}</button>`).join('')}
             <div class="skinmenu-sep" aria-hidden="true"></div>
@@ -402,7 +404,7 @@
       </div>
     </div></header>
     ${d3Bar()}
-    <nav class="tabbar" aria-label="모바일 메뉴">${MOB_LIST.map(h => nav.find(x => x[0] === h)).filter(Boolean).map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
+    <nav class="tabbar" aria-label="모바일 메뉴"><a href="#/" class="v111-all" data-v111-all aria-haspopup="dialog">전체</a>${MOB_LIST.map(h => nav.find(x => x[0] === h)).filter(Boolean).map(([h, t, sh]) => `<a href="${h}"${on(h)}>${sh || t}</a>`).join('')}</nav>`;
   }
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
@@ -1028,7 +1030,7 @@
       ? `<div class="pl-hero" style="--g:${G[l.subject]}"><img class="pl-hero-img" src="${cv}" alt="${covAlt(l)}" decoding="async"><span class="pl-hero-sh"></span>
           <div class="sheet-title pl-hero-txt">${titleBlock}</div></div>`
       : `<div class="sheet-title pl-hero-none">${titleBlock}</div>`;
-    return `<div class="sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
+    return `<div class="sheet pl-sheet" data-sheet><div class="sheet-in" role="dialog" aria-modal="true">
       <div class="sheet-hd${cv ? ' has-hero' : ''}"><div class="grab"></div>
         ${hero}
         <button class="icon-btn${cv ? ' pl-x' : ''}" data-close aria-label="닫기">${ic('close')}</button>
@@ -1037,7 +1039,9 @@
         ${[['sum', '핵심 요약'], ['ai', 'AI 해설'], ['info8', '인포 8단 (' + nf(IF8_CARDS) + '장)'], ['point', '출제 포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본 원문'], ['src', '원본 링크'], ['web', '웹 링크']]
         .map(([k, t]) => `<button class="tab ${state.tab === k ? 'on' : ''}" data-tab="${k}">${t}</button>`).join('')}
       </div>
-      <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}</div>
+      <nav class="pl-toc" aria-label="이 회차 목차">${[['sum', '요약'], ['ai', '해설'], ['info8', '인포8'], ['point', '포인트'], ['app', '학습앱'], ['quiz', '퀴즈'], ['raw', '전사본'], ['src', '원문'], ['web', '웹']]
+        .map(([k, t]) => `<button type="button" data-tab="${k}" class="pl-toc-a${state.tab === k ? ' on' : ''}">${t}</button>`).join('')}<button type="button" class="pl-toc-top" data-v111-top>↑ 위로</button></nav>
+      <div class="sheet-bd" id="plBody">${playerBody(l, state.tab)}<button class="btn btn-sm v111-top-end" data-v111-top>↑ 맨 위로</button></div>
       <div class="sheet-ft">
         <button class="btn btn-sm ${state.read.has(l.id) ? 'btn-pri' : ''}" data-read="${l.id}" aria-pressed="${state.read.has(l.id)}">${ic('check')}${state.read.has(l.id) ? '읽음' : '읽음 표시'}</button>
         <button class="btn btn-sm" data-bookmark="${l.id}" aria-pressed="${state.mark.has(l.id)}">${ic('star', state.mark.has(l.id) ? 'fill' : '')}${state.mark.has(l.id) ? '저장됨' : '북마크'}</button>
@@ -3212,6 +3216,7 @@
   /* V107_INSERT */
   /* V108_INSERT */
   /* V110_INSERT */
+  /* V111_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }

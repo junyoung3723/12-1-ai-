@@ -481,6 +481,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v110_css = os.path.join(ROOT, 'src', 'v110.css')
     if os.path.exists(v110_css):
         css = css + '\n' + open(v110_css, encoding='utf-8').read()
+    # v111 — 상단 넘침·전체 메뉴·플레이어 스크롤·좁은 칸 글자 겹침 방지 (2026-12-06, pickle-letsgo)
+    v111_css = os.path.join(ROOT, 'src', 'v111.css')
+    if os.path.exists(v111_css):
+        css = css + '\n' + open(v111_css, encoding='utf-8').read()
     v107_css = os.path.join(ROOT, 'src', 'v107.css')
     if os.path.exists(v107_css):
         css = css + '\n' + open(v107_css, encoding='utf-8').read()
@@ -554,6 +558,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v110 = os.path.join(ROOT, 'src', 'v110.js')
     if os.path.exists(v110) and '  /* V110_INSERT */' in js:
         js = js.replace('  /* V110_INSERT */', open(v110, encoding='utf-8').read())
+    # V111 레이어 — 전체 메뉴(모든 라우트·기능 검색·이동). v110 뒤(부팅 직전)에 합친다.
+    v111 = os.path.join(ROOT, 'src', 'v111.js')
+    if os.path.exists(v111) and '  /* V111_INSERT */' in js:
+        js = js.replace('  /* V111_INSERT */', open(v111, encoding='utf-8').read())
     # V107 레이어 — 암기 가림막 7모드·2028 5등급 계산기·정밀 카운트다운·한 페이지 5버전.
     v107 = os.path.join(ROOT, 'src', 'v107.js')
     if os.path.exists(v107) and '  /* V107_INSERT */' in js:

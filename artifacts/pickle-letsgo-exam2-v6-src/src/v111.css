@@ -1,0 +1,132 @@
+/* ─────────────────────────────────────────────────────────────
+   V111 (2026-12-06, pickle-letsgo)
+   ① 상단 메뉴 가로 넘침 수정 — 줄바꿈 + 필요하면 가로 스크롤
+   ② 전체 메뉴(☰) 패널
+   ③ 회차 상세(플레이어) 상단 16:9 이미지가 스크롤과 함께 올라가게
+   ───────────────────────────────────────────────────────────── */
+
+/* ① 헤더: 넘치면 다음 줄로 내려가고, 그래도 좁으면 가로 스크롤 */
+.hdr-in{flex-wrap:wrap;row-gap:8px}
+.hdr-in .nav{
+  flex:1 1 100%;order:3;margin-left:0;justify-content:flex-start;
+  flex-wrap:wrap;row-gap:4px;max-width:100%;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:thin;
+}
+.hdr-in .nav a{flex:0 0 auto}
+.hdr-in .hdr-act{margin-left:auto;flex:0 0 auto}
+@media(min-width:1180px){
+  .hdr-in .nav{flex:0 1 auto;order:2;margin-left:auto;justify-content:flex-end;flex-wrap:nowrap}
+}
+/* 모바일 하단바: 23개 항목이 눌려 찌그러지지 않게 가로 스크롤 + 최소 터치 폭 */
+.tabbar{overflow-x:auto;overflow-y:hidden;justify-content:flex-start;gap:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar a{flex:0 0 auto;min-width:52px;white-space:nowrap}
+.tabbar a.v111-all{font-weight:800}
+
+/* ② 전체 메뉴 버튼 */
+.v111-allbtn{white-space:nowrap}
+.v111-allbtn b{font-variant-numeric:tabular-nums}
+
+/* ② 전체 메뉴 패널 */
+.v111-sheet{position:fixed;inset:0;z-index:130;display:flex;justify-content:center;align-items:flex-end;background:rgba(9,12,20,.5)}
+.v111-in{
+  width:min(920px,100%);max-height:92vh;display:flex;flex-direction:column;
+  background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 0 0;overflow:hidden;
+}
+.v111-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid var(--line);flex:none}
+.v111-hd h2{margin:0;font-size:16px;letter-spacing:-.02em}
+.v111-hd .cnt{font-size:11.5px;color:var(--ink3);font-weight:700;background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.v111-hd .icon-btn{margin-left:auto;flex:none}
+.v111-q{padding:10px 18px;flex:none;border-bottom:1px solid var(--line);background:var(--paper)}
+.v111-q input{
+  width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--line2);
+  background:var(--surface);color:var(--ink);font:inherit;font-size:14px;
+}
+.v111-q input:focus{outline:2px solid color-mix(in srgb,var(--ink) 22%,transparent);outline-offset:1px}
+.v111-bd{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 18px 26px;flex:1 1 auto;min-height:0}
+.v111-g{margin:0 0 16px}
+.v111-g h3{margin:2px 0 8px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.v111-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.v111-mi{
+  display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;
+  padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
+  color:var(--ink);font:inherit;cursor:pointer;min-height:48px;
+}
+.v111-mi:hover{border-color:var(--line2);background:var(--surface2)}
+.v111-mi b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+.v111-mi span{font-size:11.5px;color:var(--ink3);line-height:1.35}
+.v111-empty{padding:26px 8px;text-align:center;color:var(--ink3);font-size:13px}
+
+/* ③ 플레이어: 상단 이미지가 고정되지 않고 내용과 함께 스크롤된다 */
+.sheet.pl-sheet .sheet-in{overflow-y:auto;overflow-x:hidden}
+.sheet.pl-sheet .sheet-hd{flex:none}
+.sheet.pl-sheet .sheet-bd{overflow:visible;flex:0 0 auto;min-height:0}
+.sheet.pl-sheet .tabs{position:sticky;top:0;z-index:6;background:var(--paper)}
+.sheet.pl-sheet .sheet-ft{position:sticky;bottom:0;z-index:7}
+.sheet.pl-sheet .pl-hero{max-height:42vh}
+@media(max-width:640px){
+  .sheet.pl-sheet .pl-hero{max-height:38vh}
+  .v111-list{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.v111-in{scroll-behavior:auto}}
+
+/* ④ 시트 안 좁은 칸 글자 겹침·깨짐 방지 — 코멘트·요약·포인트·시험 신호 전부 */
+.sheet .op-grid2,.sheet .if8-grid,.sheet .pl-cols{grid-template-columns:1fr}
+.sheet .op-card,.sheet .pl-card,.sheet .post,.sheet .sapp-card,.sheet .if8-b-sec{
+  min-width:0;word-break:keep-all;overflow-wrap:anywhere;overflow-wrap:break-word;line-height:1.72
+}
+.sheet .op-card ul,.sheet .op-card li,.sheet .op-quotes li,.sheet .op-quotes span,.sheet .pl-card p{
+  word-break:keep-all;overflow-wrap:anywhere;line-height:1.72;min-width:0
+}
+.sheet .op-nums{columns:1}
+.sheet .op-quotes li{display:block;padding:6px 0}
+.sheet .op-quotes li small{display:block;margin-top:2px;white-space:normal}
+.sheet table{word-break:keep-all;table-layout:auto}
+.sheet td,.sheet th{overflow-wrap:anywhere;vertical-align:top;line-height:1.6}
+.sheet h2,.sheet h3,.sheet h4{word-break:keep-all;overflow-wrap:anywhere;line-height:1.4}
+
+/* 회차 목차 칩 */
+.pl-toc{display:flex;gap:6px;overflow-x:auto;padding:8px 14px;border-bottom:1px solid var(--line);
+  background:var(--paper);scrollbar-width:none;flex:none}
+.pl-toc::-webkit-scrollbar{display:none}
+.pl-toc-a,.pl-toc-top{flex:0 0 auto;padding:6px 11px;border-radius:999px;border:1px solid var(--line2);
+  background:none;color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.pl-toc-a.on{background:var(--surface2);color:var(--ink);border-color:var(--line2)}
+.pl-toc-top{margin-left:auto;font-weight:700}
+.v111-top-end{margin:18px 0 4px}
+
+/* ⑤ 폰용 보기 / 웹용 보기 — html[data-view] */
+.hdr-act .v111-viewbtn{white-space:nowrap;gap:6px}
+.v111-viewbtn .vv-t{font-weight:800}
+html[data-view="phone"]{font-size:17px}
+html[data-view="phone"] body{line-height:1.68}
+html[data-view="phone"] .wrap{max-width:620px;padding-left:14px;padding-right:14px}
+html[data-view="phone"] .cols,
+html[data-view="phone"] .grid2,html[data-view="phone"] .grid3,html[data-view="phone"] .grid4,
+html[data-view="phone"] .op-grid2,html[data-view="phone"] .if8-grid,html[data-view="phone"] .pl-cols,
+html[data-view="phone"] .cards,html[data-view="phone"] [class$="-grid"],
+html[data-view="phone"] [class*="-grid2"],html[data-view="phone"] [class*="-grid3"]{
+  grid-template-columns:1fr!important;display:grid!important
+}
+html[data-view="phone"] .btn{min-height:44px;font-size:15px;padding:10px 14px}
+html[data-view="phone"] .icon-btn{width:44px;height:44px}
+html[data-view="phone"] .tab{padding:10px 13px;font-size:14px}
+html[data-view="phone"] .v111-mi{min-height:54px;padding:13px 14px}
+html[data-view="phone"] .v111-mi b{font-size:15px}
+html[data-view="phone"] .v111-mi span{font-size:12.5px}
+html[data-view="phone"] table{display:block;width:100%;overflow-x:auto}
+html[data-view="phone"] .pl-hero,html[data-view="phone"] img.cv-banner img{max-height:none}
+html[data-view="phone"] .sheet-in{width:100%}
+html[data-view="phone"] .sheet-bd{padding:16px 14px 22px}
+html[data-view="phone"] .sheet-hd{padding:14px 14px 12px}
+html[data-view="phone"] .op-card,html[data-view="phone"] .pl-card{padding:16px 15px}
+html[data-view="phone"] .small,html[data-view="phone"] .muted{font-size:13px}
+html[data-view="phone"] .stat .n{font-size:30px}
+html[data-view="phone"] .v111-allbtn{font-size:13px}
+.hdr-act{flex-wrap:wrap;justify-content:flex-end;min-width:0}
+.hdr-act>*{flex:0 0 auto;min-width:0}
+@media(max-width:820px){
+  .hdr-act{max-width:100%}
+  .hdr-act .v97-fs{display:none}
+  .hdr-act .v111-allbtn,.hdr-act .v111-viewbtn{font-size:12px;padding:7px 10px}
+}
