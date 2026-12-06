@@ -1,0 +1,37 @@
+/* V112 — #/concept 개념 손노트 20장 */
+.c20{padding-top:8px}
+.c20-hd{margin-bottom:18px}
+.c20-kicker{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:700}
+.c20-hd h1{margin:6px 0 8px;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em}
+.c20-hd h1 em{font-style:normal;color:var(--ink);border-bottom:3px solid #f5d34a;padding-bottom:1px}
+.c20-lead{margin:0 0 14px;font-size:14.5px;line-height:1.75;color:var(--ink2);max-width:62ch}
+.c20-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.c20-tab{padding:9px 15px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink2);font:inherit;font-size:13.5px;cursor:pointer;min-height:44px}
+.c20-tab.on{background:#f5d34a;color:#1b1b1b;border-color:#d9b62c;font-weight:800}
+.c20-tab b{font-variant-numeric:tabular-nums}
+.c20-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.c20-card{display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:14px;border:1px solid var(--line);
+  background:var(--surface);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .12s}
+.c20-card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.c20-th{display:block;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--line);aspect-ratio:1240/1860}
+.c20-th img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.c20-cap{display:flex;flex-direction:column;gap:2px}
+.c20-cap b{font-size:13.5px;line-height:1.4}
+.c20-cap span{font-size:11.5px;color:var(--ink3)}
+.c20-foot{margin:20px 0 0;font-size:12px;color:var(--ink3)}
+.c20-lb{position:fixed;inset:0;z-index:140;background:rgba(8,10,16,.82);display:flex;align-items:center;justify-content:center;padding:12px}
+.c20-lb-in{width:min(920px,100%);max-height:96vh;display:flex;flex-direction:column;background:var(--paper);border-radius:14px;overflow:hidden;border:1px solid var(--line2)}
+.c20-lb-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);flex:none}
+.c20-lb-hd b{font-size:13px;white-space:nowrap}
+.c20-lb-hd span{font-size:12.5px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c20-lb-hd .icon-btn{margin-left:auto;flex:none}
+.c20-lb-bd{overflow:auto;background:#fff;flex:1 1 auto;min-height:0}
+.c20-lb-bd img{display:block;width:100%;height:auto}
+.c20-lb-ft{display:flex;align-items:center;justify-content:center;gap:14px;padding:9px 12px;border-top:1px solid var(--line);flex:none}
+@media(max-width:640px){
+  .c20-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .c20-cap b{font-size:12px}
+  .c20-lb{padding:0}
+  .c20-lb-in{max-height:100vh;border-radius:0}
+}
+html[data-view="phone"] .c20-grid{grid-template-columns:1fr!important}

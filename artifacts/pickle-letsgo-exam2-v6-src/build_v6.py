@@ -485,6 +485,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v111_css = os.path.join(ROOT, 'src', 'v111.css')
     if os.path.exists(v111_css):
         css = css + '\n' + open(v111_css, encoding='utf-8').read()
+    v112_css = os.path.join(ROOT, 'src', 'v112.css')
+    if os.path.exists(v112_css):
+        css = css + '\n' + open(v112_css, encoding='utf-8').read()
     v107_css = os.path.join(ROOT, 'src', 'v107.css')
     if os.path.exists(v107_css):
         css = css + '\n' + open(v107_css, encoding='utf-8').read()
@@ -562,6 +565,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v111 = os.path.join(ROOT, 'src', 'v111.js')
     if os.path.exists(v111) and '  /* V111_INSERT */' in js:
         js = js.replace('  /* V111_INSERT */', open(v111, encoding='utf-8').read())
+    # V112 레이어 — #/concept 개념 손노트 20장(독서와작문 10 · 물리학Ⅰ 10).
+    v112 = os.path.join(ROOT, 'src', 'v112.js')
+    if os.path.exists(v112) and '  /* V112_INSERT */' in js:
+        js = js.replace('  /* V112_INSERT */', open(v112, encoding='utf-8').read())
     # V107 레이어 — 암기 가림막 7모드·2028 5등급 계산기·정밀 카운트다운·한 페이지 5버전.
     v107 = os.path.join(ROOT, 'src', 'v107.js')
     if os.path.exists(v107) and '  /* V107_INSERT */' in js:
@@ -590,6 +597,8 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'window.SIG_IMG_BASE="https://exam2-sig-img.deed.page/sig/";\n'
         # v109 — 비시험범위 보관함(묵음). 기본 화면에는 나오지 않고 #/muted에서만 펼쳐 본다.
         'const MUTED=' + js_json(muted) + ';\n'
+        # v112 — 개념 손노트 20장 목록(이미지는 사이트의 concept/*.webp)
+        'const CONCEPT20=' + js_json(json.load(open(os.path.join(ROOT, 'data', 'concept20.json'), encoding='utf-8'))) + ';\n'
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
         #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.
