@@ -205,11 +205,11 @@ html[data-grad="off"] .v99-vhead h1 em{color:var(--ink);background-image:none}
 html[data-mask="on"] .v99-blur{filter:blur(5.5px);cursor:pointer;transition:filter .2s ease}
 html[data-mask="on"] .v99-blur.peek{filter:blur(1.4px)}
 html[data-mask="on"] .v99-maskable .focus-list .fi,
-html[data-mask="on"] .v99-maskable .cm-quote{filter:blur(4.5px);transition:filter .2s ease;cursor:pointer}
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean{filter:blur(4.5px);transition:filter .2s ease;cursor:pointer}
 html[data-mask="on"] .v99-maskable .focus-list .fi:hover,
 html[data-mask="on"] .v99-maskable .focus-list .fi.peek,
-html[data-mask="on"] .v99-maskable .cm-quote:hover,
-html[data-mask="on"] .v99-maskable .cm-quote.peek{filter:blur(0)}
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean:hover,
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean.peek{filter:blur(0)}
 .v99-blur{border-bottom:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding:0 1px}
 .v99-maskdemo{display:flex;flex-direction:column;gap:8px}
 .v99-maskdemo .v99-qr{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:calc(12.5px*var(--fscale,1))}

@@ -237,6 +237,12 @@ def run(target, shot_dir=None, shot_name='v99'):
             pg.goto(base + '#/cheat')
             pg.wait_for_timeout(900)
             vp['features']['cheatMask'] = pg.evaluate("({cls:document.querySelector('#app>main').className, filter:getComputedStyle(document.querySelector('.v99-maskable .focus-list .fi')).filter})")
+            pg.goto(base + '#/comments')
+            pg.wait_for_timeout(1000)
+            vp['features']['commentMask'] = pg.evaluate("({n:document.querySelectorAll('.v99-maskable .cm-clean').length, filter:getComputedStyle(document.querySelector('.v99-maskable .cm-clean')).filter, sheet:!!document.querySelector('[data-sheet]')})")
+            pg.locator('.v99-maskable .cm-clean').first.click()
+            pg.wait_for_timeout(250)
+            vp['features']['commentPeek'] = pg.evaluate("({peek:!!document.querySelector('.v99-maskable .cm-clean.peek'), sheet:!!document.querySelector('[data-sheet]')})")
             pg.evaluate("localStorage.removeItem('v6.mask')")
             pg.goto(base + '#/practice')
             pg.wait_for_timeout(900)
@@ -298,6 +304,10 @@ def run(target, shot_dir=None, shot_name='v99'):
                     and vp['features'].get('printCalled') is True
                     and vp['features'].get('printRows', 0) > 3
                     and vp['features'].get('noiseOn', '').startswith('재생 중')
+                    and vp['features'].get('commentMask', {}).get('n', 0) >= 1
+                    and vp['features'].get('commentMask', {}).get('sheet') is False
+                    and vp['features'].get('commentPeek', {}).get('peek') is True
+                    and vp['features'].get('commentPeek', {}).get('sheet') is False
                     and vp['features'].get('practice', {}).get('cards', 0) >= 1
                     and vp['regression'].get('badgeTop') == '001'
                     and vp['regression'].get('scrollEnd') == '120'
@@ -315,7 +325,7 @@ def run(target, shot_dir=None, shot_name='v99'):
     for tag, vp in res['viewports'].items():
         print(tag, 'console', vp['console'], 'exc', vp['exception'], 'overflowMax', vp['overflowMax'])
         print('  banners', {k: vp['banners'].get(k) for k in ('count', 'gridCount', 'dots', 'arrowDelta', 'gridToggle')})
-        print('  features', {k: vp['features'].get(k) for k in ('count', 'flashFlip', 'timer', 'mask', 'score', 'padInk', 'tl', 'queue', 'printCalled', 'practice')})
+        print('  features', {k: vp['features'].get(k) for k in ('count', 'flashFlip', 'timer', 'mask', 'score', 'padInk', 'tl', 'queue', 'printCalled', 'practice', 'commentMask', 'commentPeek')})
         print('  gradient', vp['gradient'].get('initial'), vp['gradient'].get('cycle'), vp['gradient'].get('ripples'))
         print('  regression', vp['regression'].get('badgeTop'), vp['regression'].get('scrollEnd'), vp['regression'].get('fonts'), vp['regression'].get('info8Cards'), vp['regression'].get('fsize'), vp['regression'].get('fontMenu'))
         bads = {r: v for r, v in vp['overflow'].items() if v}

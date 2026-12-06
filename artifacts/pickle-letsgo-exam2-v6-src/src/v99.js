@@ -915,12 +915,19 @@ document.addEventListener('input', (e) => {
   }
 });
 
+/* 가림막 — 댓글 카드는 탭하면 상세 시트가 열리므로 캡처 단계에서 먼저 받아 peek만 한다 */
+document.addEventListener('click', (e) => {
+  if (!v99MaskOn()) return;
+  const t = e.target; if (!t || !t.closest) return;
+  const el = t.closest('.v99-maskable .cm-tile .cm-clean');
+  if (el) { e.stopPropagation(); e.preventDefault(); el.classList.toggle('peek'); }
+}, true);
 /* 가림막: 치트시트·코멘트 화면에서 문장 탭 → 살짝 보기 */
 document.addEventListener('click', (e) => {
   if (!v99MaskOn()) return;
   const t = e.target; if (!t || !t.closest) return;
-  const el = t.closest('.v99-maskable .focus-list .fi, .v99-maskable .cm-quote');
-  if (el) el.classList.toggle('peek');
+  const el = t.closest('.v99-maskable .focus-list .fi, .v99-maskable .cm-tile .cm-clean');
+  if (el) { e.stopPropagation(); e.preventDefault(); el.classList.toggle('peek'); }
 });
 
 /* ───────────────────────────── 라우트 후처리 ───────────────────────────── */

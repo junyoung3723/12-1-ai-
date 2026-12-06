@@ -78,7 +78,7 @@
     "prep": "1 / 12 확인",
     "padInk": 515,
     "tl": {
-     "cd": "21시간 33분",
+     "cd": "21시간 23분",
      "rows": 6
     },
     "queue": {
@@ -90,6 +90,15 @@
     "cheatMask": {
      "cls": "wrap v99-maskable",
      "filter": "blur(4.5px)"
+    },
+    "commentMask": {
+     "n": 200,
+     "filter": "blur(4.5px)",
+     "sheet": false
+    },
+    "commentPeek": {
+     "peek": true,
+     "sheet": false
     },
     "practice": {
      "cards": 7,
@@ -206,7 +215,7 @@
     "prep": "1 / 12 확인",
     "padInk": 515,
     "tl": {
-     "cd": "21시간 33분",
+     "cd": "21시간 23분",
      "rows": 6
     },
     "queue": {
@@ -218,6 +227,15 @@
     "cheatMask": {
      "cls": "wrap v99-maskable",
      "filter": "blur(4.5px)"
+    },
+    "commentMask": {
+     "n": 200,
+     "filter": "blur(4.5px)",
+     "sheet": false
+    },
+    "commentPeek": {
+     "peek": true,
+     "sheet": false
     },
     "practice": {
      "cards": 7,
@@ -248,7 +266,7 @@
      "on"
     ],
     "menuButtons": 1,
-    "ripples": 2,
+    "ripples": 3,
     "stored": "\"on\"",
     "dotGradient": "linear-gradient(135deg, rgb(79, 70, 229) 0%, rgb(124, 58, 237) 52%, rgb(14, 165, 233) 100%)",
     "haptic": "false"

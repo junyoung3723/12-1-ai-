@@ -5424,11 +5424,11 @@ html[data-grad="off"] .v99-vhead h1 em{color:var(--ink);background-image:none}
 html[data-mask="on"] .v99-blur{filter:blur(5.5px);cursor:pointer;transition:filter .2s ease}
 html[data-mask="on"] .v99-blur.peek{filter:blur(1.4px)}
 html[data-mask="on"] .v99-maskable .focus-list .fi,
-html[data-mask="on"] .v99-maskable .cm-quote{filter:blur(4.5px);transition:filter .2s ease;cursor:pointer}
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean{filter:blur(4.5px);transition:filter .2s ease;cursor:pointer}
 html[data-mask="on"] .v99-maskable .focus-list .fi:hover,
 html[data-mask="on"] .v99-maskable .focus-list .fi.peek,
-html[data-mask="on"] .v99-maskable .cm-quote:hover,
-html[data-mask="on"] .v99-maskable .cm-quote.peek{filter:blur(0)}
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean:hover,
+html[data-mask="on"] .v99-maskable .cm-tile .cm-clean.peek{filter:blur(0)}
 .v99-blur{border-bottom:1px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding:0 1px}
 .v99-maskdemo{display:flex;flex-direction:column;gap:8px}
 .v99-maskdemo .v99-qr{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;font-size:calc(12.5px*var(--fscale,1))}
@@ -14510,12 +14510,19 @@ document.addEventListener('input', (e) => {
   }
 });
 
+/* 가림막 — 댓글 카드는 탭하면 상세 시트가 열리므로 캡처 단계에서 먼저 받아 peek만 한다 */
+document.addEventListener('click', (e) => {
+  if (!v99MaskOn()) return;
+  const t = e.target; if (!t || !t.closest) return;
+  const el = t.closest('.v99-maskable .cm-tile .cm-clean');
+  if (el) { e.stopPropagation(); e.preventDefault(); el.classList.toggle('peek'); }
+}, true);
 /* 가림막: 치트시트·코멘트 화면에서 문장 탭 → 살짝 보기 */
 document.addEventListener('click', (e) => {
   if (!v99MaskOn()) return;
   const t = e.target; if (!t || !t.closest) return;
-  const el = t.closest('.v99-maskable .focus-list .fi, .v99-maskable .cm-quote');
-  if (el) el.classList.toggle('peek');
+  const el = t.closest('.v99-maskable .focus-list .fi, .v99-maskable .cm-tile .cm-clean');
+  if (el) { e.stopPropagation(); e.preventDefault(); el.classList.toggle('peek'); }
 });
 
 /* ───────────────────────────── 라우트 후처리 ───────────────────────────── */
