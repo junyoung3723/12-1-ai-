@@ -412,6 +412,7 @@ function v99GradeOf(v) {
   return 9;
 }
 function v99ScoreRows() {
+  if (typeof v107ScoreHTML === 'function') return v107ScoreHTML();
   const subs = ORDER.filter(s => EXAM_SUBJECTS.includes(s));
   const vals = subs.map(s => Number(V99_SCORE.v[s]));
   const valid = vals.filter(v => !Number.isNaN(v));
@@ -620,7 +621,7 @@ function v99PrintHost() {
   if (host) host.innerHTML = v99PrintSheet(V99_PRINT.subj);
 }
 
-function v99View(h) { return (h && h.indexOf('#/plus10') === 0) ? v99HubView(h) : ''; }
+function v99View(h) { if (h && h.indexOf('#/plus10') === 0 && typeof v108Hub === 'function') return v108Hub(); return (h && h.indexOf('#/plus10') === 0) ? v99HubView(h) : ''; }
 
 function v99HubView(h) {
   const deck = v99Deck();

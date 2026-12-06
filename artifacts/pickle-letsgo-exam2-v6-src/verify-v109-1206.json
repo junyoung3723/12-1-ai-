@@ -1,0 +1,244 @@
+{
+ "target": "https://exam2-1019-1201.deed.page/",
+ "ok": true,
+ "viewports": {
+  "desktop": {
+   "routes": {
+    "#/": 0,
+    "#/today": 0,
+    "#/d1": 0,
+    "#/d3": 0,
+    "#/courses": 0,
+    "#/review": 0,
+    "#/progress": 0,
+    "#/apps": 0,
+    "#/lectures": 0,
+    "#/textbooks": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/mock": 0,
+    "#/tools": 0,
+    "#/plus10": 0,
+    "#/data": 0,
+    "#/archive": 0,
+    "#/muted": 0,
+    "#/links": 0,
+    "#/scope": 0,
+    "#/practice": 0,
+    "#/hub": 0
+   },
+   "f20": 20,
+   "f20nos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "tbTabs": 7,
+   "tbUnits": 5,
+   "tbAfter": 4,
+   "lv": 7,
+   "lvMeta": [
+    {
+     "rs": 4,
+     "d": 100.4,
+     "src": "age/lec1.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 102.1,
+     "src": "age/lec2.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 102,
+     "src": "age/lec3.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 96.3,
+     "src": "age/lec4.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 96.5,
+     "src": "age/lec5.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 93.8,
+     "src": "age/lec6.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 93.2,
+     "src": "age/lec7.mp4"
+    }
+   ],
+   "scrollhdr": true,
+   "muted": 15,
+   "camera": false,
+   "maskModes": 7,
+   "maskCell": "blur(3px)",
+   "maskOpen": true,
+   "maskRevealFilter": "none",
+   "g5rows": 6,
+   "g5badge": "1등급",
+   "g5nine": "2",
+   "cd": 4,
+   "cdState": "시험 전",
+   "cdGlow": "cd-wrap calm",
+   "opVers": 6,
+   "opSubj": "영어Ⅱ 한 페이지 시험",
+   "mmNodes": 5,
+   "if8blog": 1,
+   "hdrPos": "static",
+   "cmCards": 306,
+   "sheetBlog": 0,
+   "modalBlog": 1,
+   "modalImg": true,
+   "overflowMax": 0,
+   "console": [],
+   "exceptions": [],
+   "http4xx": []
+  },
+  "mobile": {
+   "routes": {
+    "#/": 0,
+    "#/today": 0,
+    "#/d1": 0,
+    "#/d3": 0,
+    "#/courses": 0,
+    "#/review": 0,
+    "#/progress": 0,
+    "#/apps": 0,
+    "#/lectures": 0,
+    "#/textbooks": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/mock": 0,
+    "#/tools": 0,
+    "#/plus10": 0,
+    "#/data": 0,
+    "#/archive": 0,
+    "#/muted": 0,
+    "#/links": 0,
+    "#/scope": 0,
+    "#/practice": 0,
+    "#/hub": 0
+   },
+   "f20": 20,
+   "f20nos": [
+    "01",
+    "02",
+    "03",
+    "04",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20"
+   ],
+   "tbTabs": 7,
+   "tbUnits": 5,
+   "tbAfter": 4,
+   "lv": 7,
+   "lvMeta": [
+    {
+     "rs": 4,
+     "d": 100.4,
+     "src": "age/lec1.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 102.1,
+     "src": "age/lec2.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 102,
+     "src": "age/lec3.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 96.3,
+     "src": "age/lec4.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 96.5,
+     "src": "age/lec5.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 93.8,
+     "src": "age/lec6.mp4"
+    },
+    {
+     "rs": 4,
+     "d": 93.2,
+     "src": "age/lec7.mp4"
+    }
+   ],
+   "scrollhdr": true,
+   "muted": 15,
+   "camera": false,
+   "maskModes": 7,
+   "maskCell": "blur(3px)",
+   "maskOpen": true,
+   "maskRevealFilter": "none",
+   "g5rows": 6,
+   "g5badge": "1등급",
+   "g5nine": "2",
+   "cd": 4,
+   "cdState": "시험 전",
+   "cdGlow": "cd-wrap calm",
+   "opVers": 6,
+   "opSubj": "영어Ⅱ 한 페이지 시험",
+   "mmNodes": 5,
+   "if8blog": 1,
+   "hdrPos": "static",
+   "cmCards": 306,
+   "sheetBlog": 0,
+   "modalBlog": 1,
+   "modalImg": true,
+   "overflowMax": 0,
+   "console": [],
+   "exceptions": [],
+   "http4xx": []
+  }
+ }
+}
