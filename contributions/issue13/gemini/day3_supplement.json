@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "gemini-day3-supplement",
+  "scope": {
+    "subjects": ["생명과학Ⅰ", "미적분Ⅰ"],
+    "requested_textbook_ranges": {"생명과학Ⅰ": "120~199쪽", "미적분Ⅰ": "87~159쪽"},
+    "range_status": "Assignment-provided only; no physical textbook or page images were present in the inspected workspace. No item below is claimed to be a verbatim textbook example or page-specific fact.",
+    "provenance_policy": "Existing app's bio.json, calc.json, extras.json were inspected. This file adds original AI-authored practice and a generic planner algorithm; textbook-attributed items are intentionally absent. Verify curriculum details against the actual edition before using as a textbook-aligned answer key."
+  },
+  "items": [
+    {
+      "id": "gem-bio-hw-01",
+      "subject": "생명과학Ⅰ",
+      "topic": "집단 유전 계산 연습 (하디-바인베르크 모형)",
+      "kind": "original_practice",
+      "source_label": "AI 자작 연습 — 교재 문항 아님",
+      "prompt": "이상적인 집단에서 열성 표현형 빈도가 9%라고 가정한다. 대립유전자 빈도 p(A), q(a), 이형접합체 빈도 2pq와 우성 표현형 빈도를 계산하라.",
+      "answer": {"q": 0.3, "p": 0.7, "heterozygote_2pq": 0.42, "dominant_phenotype": 0.91},
+      "working": ["열성 동형접합체 빈도 q²=0.09이므로 q=√0.09=0.3 (빈도는 음수가 아님).", "p+q=1에서 p=0.7.", "2pq=2×0.7×0.3=0.42.", "우성 표현형 빈도=p²+2pq=1−q²=0.91."],
+      "assumptions": ["단일 유전자 좌위·두 대립유전자", "유전자형 빈도가 p²:2pq:q²인 평형 가정", "표현형 판정이 완전하고 생존·표본 편향이 없다고 가정"],
+      "caution": "이 계산은 조건을 둔 모델 연습이며, 실제 생물 집단이 평형이라는 주장이 아니다."
+    },
+    {
+      "id": "gem-bio-hw-02",
+      "subject": "생명과학Ⅰ",
+      "topic": "표본 집단의 대립유전자 빈도",
+      "kind": "original_practice",
+      "source_label": "AI 자작 연습 — 교재 문항 아님",
+      "prompt": "2배체 개체군에 AA 18마리, Aa 24마리, aa 8마리가 있다. 대립유전자 A와 a의 빈도를 계산하라.",
+      "answer": {"individuals": 50, "allele_copies": 100, "A_count": 60, "a_count": 40, "p_A": 0.6, "q_a": 0.4},
+      "working": ["전체 대립유전자 사본 수=2×50=100.", "A 사본 수=2×18+24=60, a 사본 수=24+2×8=40.", "p=60/100=0.6, q=40/100=0.4; p+q=1 확인."],
+      "caution": "관측 유전자형 빈도로부터 계산한 대립유전자 빈도이며, 다음 세대의 빈도를 예측하려면 별도의 교배·평형 가정이 필요하다."
+    },
+    {
+      "id": "gem-calc-int-01",
+      "subject": "미적분Ⅰ",
+      "topic": "정적분 값과 넓이 구별",
+      "kind": "original_practice",
+      "source_label": "AI 자작 연습 — 교재 문항 아님",
+      "prompt": "f(x)=x−1, 0≤x≤2에 대해 정적분 값과 x축 사이의 기하학적 넓이를 각각 구하라.",
+      "answer": {"signed_integral": 0, "geometric_area": 1},
+      "working": ["∫₀²(x−1)dx=[x²/2−x]₀²=0.", "영점 x=1에서 나눈다. 넓이=∫₀¹(1−x)dx+∫₁²(x−1)dx=1/2+1/2=1."],
+      "caution": "정적분은 부호 있는 누적량이고 넓이는 음수 부분을 양수로 센다."
+    },
+    {
+      "id": "gem-calc-int-02",
+      "subject": "미적분Ⅰ",
+      "topic": "속도 적분으로 변위·이동거리 구분",
+      "kind": "original_practice",
+      "source_label": "AI 자작 연습 — 교재 문항 아님",
+      "prompt": "0≤t≤3에서 v(t)=t−1이다. 변위와 총 이동거리를 구하라.",
+      "answer": {"displacement": 1.5, "distance": 2.5},
+      "working": ["변위=∫₀³(t−1)dt=[t²/2−t]₀³=3/2.", "방향이 바뀌는 t=1에서 분할.", "이동거리=∫₀¹(1−t)dt+∫₁³(t−1)dt=1/2+2=5/2."],
+      "caution": "속도 부호가 바뀌지 않는다고 가정하지 말고 구간 내 영점을 확인한다."
+    },
+    {
+      "id": "gem-calc-opt-01",
+      "subject": "미적분Ⅰ",
+      "topic": "닫힌구간 절대 최댓값·최솟값",
+      "kind": "original_practice",
+      "source_label": "AI 자작 연습 — 교재 문항 아님",
+      "prompt": "f(x)=x³−3x를 [-2,2]에서 분석하여 증가·감소 구간과 절대 최댓값·최솟값을 구하라.",
+      "answer": {"critical_points": [-1, 1], "increasing": [[-2, -1], [1, 2]], "decreasing": [[-1, 1]], "maximum": {"x": 2, "value": 2}, "minimum": {"x": -2, "value": -2}},
+      "working": ["f′(x)=3(x²−1); 임계점은 x=−1,1.", "부호는 +,−,+이므로 증가, 감소, 증가 순.", "후보 f(−2)=−2, f(−1)=2, f(1)=−2, f(2)=2를 모두 비교한다."],
+      "caution": "이 함수에서는 내부 극값과 끝점 값이 같은 절댓값으로 나타난다. 절대 최댓값/최솟값의 위치가 유일하다고 쓰지 않는다."
+    }
+  ],
+  "planner": {
+    "id": "generic-backward-planner-v1",
+    "source_label": "AI 생성 계획 템플릿/알고리즘 — 실제 교사 일정이나 교재 구성 아님",
+    "purpose": "시험일을 기준으로 과목별 작업을 역산 배치하고, 남은 분량에 따라 하루 목표를 조정한다.",
+    "algorithm": "deadline-first, earliest-available-day scheduling; each task has an estimated minute cost and optional prerequisite IDs. Place prerequisite tasks before dependent tasks, and prefer the latest feasible day before the deadline; if capacity is exceeded, return an explicit unscheduled list rather than silently dropping work.",
+    "input_schema": {"exam_date": "YYYY-MM-DD", "available_days": "ISO date strings", "daily_capacity_minutes": "positive integer", "tasks": [{"id": "string", "subject": "string", "label": "string", "minutes": "positive integer", "prerequisites": "optional array of task IDs"}]},
+    "output_schema": {"schedule": [{"date": "YYYY-MM-DD", "tasks": "task objects", "minutes": "integer"}], "unscheduled": "array of task objects", "warnings": "array of strings"},
+    "planning_guidance": ["Use spaced recall: first learn, then retrieve without notes, then correct errors.", "Reserve the final available study block for mixed retrieval and error review rather than introducing large new sections.", "Use actual assigned scope and available time as inputs; do not infer textbook page allocation from this template.", "These are general study-planning heuristics, not verified claims about this class's schedule or teacher's priorities."]
+  }
+}
