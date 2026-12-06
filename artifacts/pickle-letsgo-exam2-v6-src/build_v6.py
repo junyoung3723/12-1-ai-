@@ -322,6 +322,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v103_css = os.path.join(ROOT, 'src', 'v103.css')
     if os.path.exists(v103_css):
         css = css + '\n' + open(v103_css, encoding='utf-8').read()
+    v106_css = os.path.join(ROOT, 'src', 'v106.css')
+    if os.path.exists(v106_css):
+        css = css + '\n' + open(v106_css, encoding='utf-8').read()
     v104_css = os.path.join(ROOT, 'src', 'v104.css')
     if os.path.exists(v104_css):
         css = css + '\n' + open(v104_css, encoding='utf-8').read()
@@ -381,6 +384,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v100 = os.path.join(ROOT, 'src', 'v100.js')
     if os.path.exists(v100) and '  /* V100_INSERT */' in js:
         js = js.replace('  /* V100_INSERT */', open(v100, encoding='utf-8').read())
+    # V106 레이어 — 시험 신호 316건·과목별 AI 블로그·인포 모달.
+    v106 = os.path.join(ROOT, 'src', 'v106.js')
+    if os.path.exists(v106) and '  /* V106_INSERT */' in js:
+        js = js.replace('  /* V106_INSERT */', open(v106, encoding='utf-8').read())
     # V103 레이어 — 2026-12-06(pickle-letsgo): D-1 실전 센터 10가지(#/d1).
     #   v100 뒤(부팅 직전)에 합치고, 기존 함수·데이터는 읽기만 한다.
     v103 = os.path.join(ROOT, 'src', 'v103.js')
@@ -397,6 +404,8 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         # v105 — 시네마틱 배경 영상 4편(1080p·8초 루프)은 전용 사이트에서 받는다.
         #   분할 배포본도 같은 주소를 쓴다(영상 15.8MB는 본 사이트 25MB 한도 밖).
         'window.BG_VIDEO_BASE="https://exam2-bg-video.deed.page/";\n'
+        # v106 — 시험 신호 인포그래픽 316장은 전용 사이트에서 받는다.
+        'window.SIG_IMG_BASE="https://exam2-sig-img.deed.page/sig/";\n'
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
         #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.

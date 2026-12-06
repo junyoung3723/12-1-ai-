@@ -1,0 +1,76 @@
+{
+ "target": "https://exam2-1019-1201.deed.page/",
+ "ok": true,
+ "viewports": {
+  "desktop": {
+   "tabs": [
+    "카드 보기 316",
+    "과목별 AI 블로그 6"
+   ],
+   "cards": 316,
+   "total": 316,
+   "posts": 6,
+   "blogH2": [
+    "독서와작문 — 제목·주제 = 글 전체 포괄를 축으로",
+    "물리학Ⅰ — C = εS/d를 축으로",
+    "정치 — 치자와 피치자의 일치를 축으로",
+    "영어Ⅱ — has to + be p.p.를 축으로",
+    "생명과학 — 분류 8단계를 축으로",
+    "미적분Ⅰ — 정적분과 넓이를 축으로"
+   ],
+   "neon": 48,
+   "neonStyle": {
+    "img": "linear-gradient(90deg, rgb(244, 114, 182), rgb(167, 139, 250",
+    "shadow": "rgba(244, 114, 182, 0.5) 0px 0px 10px, r"
+   },
+   "quoteBtns": 48,
+   "modalOpen": "1",
+   "modalSrc": "https://exam2-sig-img.deed.page/sig/c030.webp",
+   "modalLoaded": true,
+   "sheet": true,
+   "sheetImg": {
+    "src": "https://exam2-sig-img.deed.page/sig/c112.webp",
+    "ok": true
+   },
+   "overflow": 0,
+   "console": [],
+   "exceptions": [],
+   "http4xx": []
+  },
+  "mobile": {
+   "tabs": [
+    "카드 보기 316",
+    "과목별 AI 블로그 6"
+   ],
+   "cards": 316,
+   "total": 316,
+   "posts": 6,
+   "blogH2": [
+    "독서와작문 — 제목·주제 = 글 전체 포괄를 축으로",
+    "물리학Ⅰ — C = εS/d를 축으로",
+    "정치 — 치자와 피치자의 일치를 축으로",
+    "영어Ⅱ — has to + be p.p.를 축으로",
+    "생명과학 — 분류 8단계를 축으로",
+    "미적분Ⅰ — 정적분과 넓이를 축으로"
+   ],
+   "neon": 48,
+   "neonStyle": {
+    "img": "linear-gradient(90deg, rgb(244, 114, 182), rgb(167, 139, 250",
+    "shadow": "rgba(244, 114, 182, 0.5) 0px 0px 10px, r"
+   },
+   "quoteBtns": 48,
+   "modalOpen": "1",
+   "modalSrc": "https://exam2-sig-img.deed.page/sig/c030.webp",
+   "modalLoaded": true,
+   "sheet": true,
+   "sheetImg": {
+    "src": "https://exam2-sig-img.deed.page/sig/c112.webp",
+    "ok": true
+   },
+   "overflow": 0,
+   "console": [],
+   "exceptions": [],
+   "http4xx": []
+  }
+ }
+}
