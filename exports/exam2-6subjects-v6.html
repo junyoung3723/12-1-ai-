@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="v102 · 2026-12-06 · 베이즈 136건 대조 — 11/18 미적분 1회차 추가">
+<meta name="app-version" content="v104 · 2026-12-06 · 미드나잇 슬레이트 리프레시 + 고화질 3D 배경 + D-1 실전 센터 10가지">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0C10">
 <title>태인고등학교 2학년 2학기 · 2차고사 공부앱</title>
-<meta name="description" content="태인고등학교 2학년 2학기 2차고사(12/07~12/09) 공부앱 — 오늘 날짜로 자동 계산되는 D-2·D-DAY 집중 모드와 주말 플랜, 실전 OMR 160문항, 7과목 강의 112개·내장 학습앱 112개·선생님 코멘트 235건, 30가지 학습 기능.">
+<meta name="description" content="태인고등학교 2학년 2학기 2차고사(12/07~12/09) 공부앱 — 미드나잇 슬레이트 테마와 고해상도 3D 배경, D-1 실전 센터 10가지(15분 압축팩·실시간 카운트다운·함정·암기 소거·스프린트 타이머·30초 훑기·O/X 퀴즈·밤/아침 분배), 실전 OMR 160문항, 7과목 강의 112개·내장 학습앱 112개·선생님 코멘트 235건.">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    ROUND — v96 (2026-12-06, pickle-letsgo)
@@ -5093,20 +5093,23 @@ html[data-skin="hix"] .v95-day{background:#080B12}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   V97 — 2026-12-06 (pickle-hanbyeol)
-   스크롤 연동 120프레임 배경(#scroll-bg-canvas) · 「가」 메뉴 배경 3모드 · 프레임 배지
-   · v96(둥근 글씨체 기본) 위에 얹는 레이어 — 글꼴·테마 규칙은 건드리지 않는다.
-   · 규칙은 #v97- / .v97- 접두사와 html[data-bg]에만 건다(다른 레이어를 건드리지 않는다).
+   V97 — 2026-12-06 (pickle-letsgo) · v103 다시 씀
+   고해상도 3D 다크 배경(#scroll-bg-canvas) · 「가」 메뉴 배경 3모드 · 깊이 배지
+   · 사진 120프레임을 없애고 실시간 렌더(오로라·원근 그리드·별밭)로 바꿨다.
+     캔버스는 DPR에 맞춰 픽셀을 잡으므로 확대·고밀도 화면에서도 흐려지지 않는다.
+   · 규칙은 #scroll-bg-canvas / #v97- / .v97- 접두사와 html[data-bg]에만 건다.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ───────────── 배경 캔버스 — 페이지 뒤 고정 ───────────── */
 #scroll-bg-canvas{
   position:fixed;inset:0;z-index:-1;display:block;pointer-events:none;
-  opacity:0;transition:opacity .45s ease;
-  background:#0B0C10;
+  opacity:0;transition:opacity .5s ease;
+  background:#07080d;
+  contain:strict;
 }
-html[data-bg="video"] #scroll-bg-canvas{opacity:1}
-html[data-bg="off"] #scroll-bg-canvas,html[data-bg="particles"] #scroll-bg-canvas{opacity:0}
+html[data-bg="aurora"] #scroll-bg-canvas{opacity:1}
+html[data-bg="off"] #scroll-bg-canvas,
+html[data-bg="particles"] #scroll-bg-canvas{opacity:0}
 /* 배경화면(#wp)을 고른 기기에서는 그 배경이 위에 오므로 캔버스를 숨긴다 */
 html[data-wp] #scroll-bg-canvas{display:none}
 
@@ -5123,25 +5126,31 @@ html[data-wp] #scroll-bg-canvas{display:none}
 /* v95의 '움직이는 배경' 토글은 이 3모드가 대신한다(입자 캔버스 = 켜짐) */
 .v95vmenu [data-v95-motion-toggle]{display:none}
 
-/* ───────────── 프레임 배지 🎬 001 / 120 ───────────── */
+/* ───────────── 깊이 배지 — 스크롤 진행도 % ───────────── */
 #v97-badge{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;gap:6px;
   padding:5px 6px 5px 10px;border-radius:999px;border:1px solid var(--line2);
   background:color-mix(in srgb,var(--paper) 88%,transparent);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:var(--t4);color:var(--ink2);white-space:nowrap}
 #v97-badge[data-on="1"]{display:inline-flex}
-#v97-badge .v97-bnum{font-family:var(--mono);letter-spacing:.02em;display:inline-flex;align-items:baseline;gap:3px}
-#v97-badge .v97-bnum b{font-weight:var(--w2);color:var(--ink)}
+#v97-badge .v97-bnum{font-family:var(--mono);letter-spacing:.02em;display:inline-flex;align-items:baseline;gap:2px}
+#v97-badge .v97-bnum b{font-weight:var(--w2);color:var(--ink);font-variant-numeric:tabular-nums}
 #v97-badge .v97-bnum i{font-style:normal;color:var(--ink3)}
 #v97-badge .v97-blink{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;
-  border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:var(--t4)}
+  border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:var(--t4);
+  font-family:var(--mono);letter-spacing:.02em}
 #v97-badge .v97-blink:hover{border-color:var(--acc);color:var(--acc)}
-#v97-badge .v97-blink::before{content:"▶";font-size:8px;line-height:1}
+#v97-badge .v97-blink::before{content:""}
+
 @media(max-width:860px){
   #v97-badge{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:4px 5px 4px 9px}
 }
 @media(prefers-reduced-motion:reduce){
   #scroll-bg-canvas{transition:none}
+}
+/* 인쇄 — 배경은 잉크를 잡아먹기만 한다 */
+@media print{
+  #scroll-bg-canvas{display:none}
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -5762,6 +5771,614 @@ menu:focus, details > summary:focus-visible { outline-offset: 2px; }
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
+   V103 — 2026-12-06 (pickle-letsgo)
+   D-1 실전 센터(#/d1) · 10가지 실전 기능 · 홈/집중 모드 입구 카드
+   · 규칙은 .d1x- 접두사와 #d1x / #d1xSwift 에만 건다(다른 레이어를 건드리지 않는다).
+   · 딥 다크 배경(V97) 위에 얹히는 글래스 카드 — 본문 대비를 해치지 않게 한다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.d1x{padding-bottom:40px}
+.d1x em{font-style:normal;color:var(--acc)}
+
+/* ───────────── 히어로 ───────────── */
+.d1x-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;
+  margin:14px 0 18px;padding:24px 26px;border-radius:20px;
+  border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));
+  background:
+    radial-gradient(120% 160% at 0% 0%,color-mix(in srgb,var(--acc) 18%,transparent) 0%,transparent 58%),
+    color-mix(in srgb,var(--paper) 74%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(125%);backdrop-filter:blur(16px) saturate(125%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 26px 60px -38px rgba(0,0,0,.85);
+}
+.d1x-kicker{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--acc) 80%,var(--ink3));margin-bottom:8px}
+.d1x-h1{margin:0;font-size:clamp(24px,3.4vw,38px);line-height:1.16;letter-spacing:-.02em;font-weight:var(--w2);color:var(--ink)}
+.d1x-h1 em{display:block;font-size:clamp(15px,1.7vw,19px);font-weight:var(--w1);margin-top:6px;color:var(--ink2);letter-spacing:0}
+.d1x-lede{margin:12px 0 0;max-width:56ch;font-size:14px;line-height:1.65;color:var(--ink2)}
+.d1x-hero-r{display:flex;flex-direction:column;align-items:flex-end;gap:10px;text-align:right}
+.d1x-big{display:flex;flex-direction:column;align-items:flex-end}
+.d1x-big b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(26px,3.6vw,40px);
+  line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.d1x-big span{font-size:11px;color:var(--ink3);margin-top:6px;letter-spacing:.06em}
+
+/* ───────────── 바로가기 내비 ───────────── */
+.d1x-nav{
+  position:sticky;top:6px;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:7px 8px;margin:0 0 16px;
+  border-radius:14px;border:1px solid var(--line2);
+  background:color-mix(in srgb,var(--paper) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 10px 26px -22px rgba(0,0,0,.8);
+  scrollbar-width:none;
+}
+.d1x-nav::-webkit-scrollbar{display:none}
+.d1x-navb{
+  flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;cursor:pointer;
+  border:1px solid transparent;background:none;color:var(--ink2);font-size:12px;font-family:var(--mono);
+  white-space:nowrap;letter-spacing:.01em;
+}
+.d1x-navb span{font-family:var(--sans,inherit);letter-spacing:0;color:var(--ink2)}
+.d1x-navb:hover{border-color:var(--line2);color:var(--ink);background:color-mix(in srgb,var(--acc) 9%,transparent)}
+
+/* ───────────── 카드 ───────────── */
+.d1x-card{
+  margin:0 0 16px;border-radius:18px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--line2) 82%,transparent);
+  background:
+    linear-gradient(180deg,color-mix(in srgb,var(--paper) 74%,transparent),color-mix(in srgb,var(--paper) 64%,transparent));
+  -webkit-backdrop-filter:blur(15px) saturate(120%);backdrop-filter:blur(15px) saturate(120%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 22px 48px -34px rgba(0,0,0,.8);
+  scroll-margin-top:64px;
+}
+.d1x-hd{display:flex;gap:12px;align-items:flex-start;padding:18px 20px 0}
+.d1x-no{
+  flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;
+  font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:#fff;
+  background:linear-gradient(140deg,#0E7490,#2DD4BF 58%,#E3B25B);
+  box-shadow:0 8px 18px -10px rgba(45,212,191,.85),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.d1x-tt{min-width:0}
+.d1x-tt h2{margin:2px 0 0;font-size:17px;line-height:1.3;letter-spacing:-.01em;font-weight:var(--w2);color:var(--ink)}
+.d1x-tt p{margin:5px 0 0;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+.d1x-bd{padding:14px 20px 20px}
+
+/* 공통 조각 */
+.d1x-hint{font-size:12px;color:var(--ink3);line-height:1.55}
+.d1x-count{margin:0 0 10px;font-size:12.5px;color:var(--ink3)}
+.d1x-count b{color:var(--ink);font-family:var(--mono)}
+.d1x-empty{padding:14px;border-radius:10px;border:1px dashed var(--line2);color:var(--ink3);font-size:12.5px}
+.d1x-link{border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer;font:inherit}
+.d1x-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+
+/* ───────────── 01 압축팩 ───────────── */
+.d1x-packbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.d1x-packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.d1x-pack{border-radius:14px;border:1px solid var(--line2);padding:14px;background:color-mix(in srgb,var(--paper) 46%,transparent)}
+.d1x-pack-hd{display:flex;flex-direction:column;gap:3px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid var(--line2)}
+.d1x-pack-hd b{font-size:15px;color:var(--ink);letter-spacing:-.01em}
+.d1x-pack-hd span{font-size:11.5px;color:var(--ink3);line-height:1.5}
+.d1x-mini{margin-bottom:10px}
+.d1x-mini b{display:block;font-size:12.5px;color:color-mix(in srgb,var(--acc) 70%,var(--ink));margin-bottom:5px}
+.d1x-mini ul{margin:0;padding:0;list-style:none}
+.d1x-mini li{display:grid;grid-template-columns:82px 1fr;gap:8px;font-size:12px;line-height:1.55;color:var(--ink2);padding:3px 0;border-top:1px dotted color-mix(in srgb,var(--line2) 70%,transparent)}
+.d1x-mini li:first-child{border-top:0}
+.d1x-mini li span{color:var(--ink3);font-size:11.5px}
+.d1x-keys,.d1x-traps{margin-top:10px}
+.d1x-keys h4,.d1x-traps h4{margin:0 0 5px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-family:var(--mono)}
+.d1x-keys ul,.d1x-traps ul{margin:0;padding-left:16px}
+.d1x-keys li{font-size:12px;line-height:1.6;color:var(--ink2)}
+.d1x-traps li{font-size:12px;line-height:1.6;color:color-mix(in srgb,#f59e0b 42%,var(--ink2))}
+
+/* ───────────── 02 카운트다운 ───────────── */
+.d1x-cd{display:flex;flex-wrap:wrap;align-items:baseline;gap:14px;margin:0 0 14px;padding:14px 16px;border-radius:14px;
+  border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line2));
+  background:radial-gradient(120% 180% at 0% 0%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 62%)}
+.d1x-cd-num{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(26px,4.4vw,38px);line-height:1;color:var(--ink);letter-spacing:-.01em}
+.d1x-cd-lab{font-size:13px;color:var(--ink2);line-height:1.5}
+.d1x-cd-lab b{color:var(--ink)}
+.d1x-cd-pri{margin-left:auto;font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:color-mix(in srgb,var(--acc) 75%,var(--ink));white-space:nowrap}
+
+.d1x-tblwrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line2)}
+.d1x-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.d1x-tbl caption{caption-side:top;text-align:left;padding:8px 10px;font-size:11.5px;color:var(--ink3)}
+.d1x-tbl th{text-align:left;padding:8px 10px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);
+  font-weight:var(--w1);border-bottom:1px solid var(--line2);background:color-mix(in srgb,var(--paper) 40%,transparent);white-space:nowrap}
+.d1x-tbl td{padding:9px 10px;border-top:1px solid color-mix(in srgb,var(--line2) 60%,transparent);color:var(--ink2);vertical-align:top}
+.d1x-tbl tr.on td{background:color-mix(in srgb,var(--acc) 13%,transparent);color:var(--ink)}
+.d1x-tbl tr.past td{opacity:.45}
+.d1x-td-day{font-family:var(--mono);font-size:11.5px;color:var(--ink3);white-space:nowrap;line-height:1.4}
+.d1x-td-p{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+.d1x-td-s b{display:block;color:var(--ink);font-weight:var(--w2);font-size:12.5px}
+.d1x-td-s small{color:var(--ink3);font-family:var(--mono);font-size:11px}
+.d1x-td-l{font-family:var(--mono);white-space:nowrap;font-size:11.5px}
+.d1x-td-w{font-family:var(--mono);font-size:11.5px;white-space:nowrap;color:var(--ink)}
+.d1x-td-m{font-family:var(--mono);white-space:nowrap;text-align:right}
+.d1x-tbl td small{display:block;color:var(--ink3);font-size:11.5px;margin-top:2px;line-height:1.5}
+
+/* ───────────── 03 함정 ───────────── */
+.d1x-traplist{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.d1x-traplist li{padding:10px 12px;border-radius:11px;border:1px solid color-mix(in srgb,#f59e0b 22%,var(--line2));
+  background:color-mix(in srgb,#f59e0b 7%,transparent)}
+.d1x-tr{display:block;font-size:13px;line-height:1.65;color:var(--ink)}
+.d1x-tr b{color:var(--ink)}
+.d1x-trsrc{display:block;margin-top:5px;font-size:11px;color:var(--ink3);font-family:var(--mono);letter-spacing:.01em}
+
+/* ───────────── 04 소거 토글 ───────────── */
+.d1x-memobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.d1x-filters{display:flex;flex-wrap:wrap;gap:6px}
+.d1x-memolist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.d1x-memo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;
+  padding:9px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--line2) 75%,transparent);
+  background:color-mix(in srgb,var(--paper) 40%,transparent)}
+.d1x-memo.on{opacity:.5;background:transparent}
+.d1x-memo.on .d1x-mtext{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink3) 70%,transparent)}
+.d1x-tick{flex:none;width:22px;height:22px;border-radius:7px;border:1px solid var(--line2);background:none;cursor:pointer;
+  display:grid;place-items:center;color:var(--acc);margin-top:1px;padding:0}
+.d1x-tick .ic{width:14px;height:14px}
+.d1x-memo.on .d1x-tick,.d1x-chk.on .d1x-tick{background:color-mix(in srgb,var(--acc) 20%,transparent);border-color:var(--acc)}
+.d1x-mtext{font-size:13px;line-height:1.6;color:var(--ink)}
+.d1x-mtext b{color:var(--ink)}
+.d1x-mk{font-family:var(--mono);font-size:10px;letter-spacing:.04em;color:var(--ink3);white-space:nowrap;padding-top:3px}
+
+/* ───────────── 05 타이머 ───────────── */
+.d1x-timer{display:grid;gap:12px;justify-items:center;padding:6px 0 0}
+.d1x-clock{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:clamp(34px,7.5vw,54px);line-height:1;
+  letter-spacing:-.02em;color:var(--ink);text-shadow:0 0 26px color-mix(in srgb,var(--acc) 34%,transparent)}
+.d1x-tbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.d1x-counters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin-top:4px}
+.d1x-counters>div{text-align:center;padding:10px 6px;border-radius:12px;border:1px solid var(--line2);
+  background:color-mix(in srgb,var(--paper) 42%,transparent)}
+.d1x-counters b{display:block;font-family:var(--mono);font-size:20px;color:var(--ink);line-height:1.2}
+.d1x-counters span{font-size:11px;color:var(--ink3)}
+
+/* ───────────── 06 30초 훑기 ───────────── */
+.d1x-swatch{display:grid;gap:12px;justify-items:start}
+.d1x-swprev{display:grid;gap:6px;width:100%}
+.d1x-swprev span{display:block;font-size:12.5px;color:var(--ink3);line-height:1.5;padding:8px 10px;border-radius:9px;
+  border:1px solid color-mix(in srgb,var(--line2) 55%,transparent);background:color-mix(in srgb,var(--paper) 28%,transparent);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.d1x-swift{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;padding:18px;
+  background:radial-gradient(120% 120% at 50% 0%,rgba(8,26,34,.94),rgba(4,7,12,.97));
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.d1x-sw-in{width:min(760px,100%);display:grid;gap:16px;padding:20px 22px 22px;border-radius:20px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(16,18,28,.72);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.08)}
+.d1x-sw-top{display:flex;align-items:center;gap:10px}
+.d1x-sw-k{flex:1;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8FE6DA}
+.d1x-sw-n{font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.6)}
+.d1x-sw-top .icon-btn{color:rgba(255,255,255,.72)}
+.d1x-sw-body{min-height:34vh;display:grid;place-items:center;padding:8px 2px}
+.d1x-sw-t{margin:0;text-align:center;font-size:clamp(20px,3.6vw,34px);line-height:1.42;letter-spacing:-.01em;
+  color:#f4f5ff;font-weight:var(--w2);text-wrap:balance}
+.d1x-sw-t b{color:#8FE6DA}
+.d1x-sw-bar{height:4px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+.d1x-sw-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#0E7490,#2DD4BF 60%,#E3B25B);transition:width .35s ease}
+.d1x-sw-foot{display:flex;align-items:center;gap:8px}
+.d1x-sw-foot .btn{color:#e7e8ff;border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.06)}
+.d1x-sw-foot .btn-pri{color:#0b0c10;background:#e7e8ff;border-color:#e7e8ff}
+.d1x-sw-tip{margin-left:auto;font-size:11px;color:rgba(255,255,255,.45)}
+html[data-d1-swift] body{overflow:hidden}
+
+/* ───────────── 07·09 체크리스트 ───────────── */
+.d1x-chklist{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.d1x-chklist.tight{gap:5px}
+.d1x-chk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--line2) 70%,transparent);background:color-mix(in srgb,var(--paper) 38%,transparent)}
+.d1x-chk.on{opacity:.55}
+.d1x-chk.on .d1x-ctext{text-decoration:line-through}
+.d1x-ctext{font-size:12.5px;line-height:1.6;color:var(--ink)}
+.d1x-ctag{font-family:var(--mono);font-size:10px;letter-spacing:.03em;color:var(--ink3);white-space:nowrap;padding-top:3px}
+
+/* ───────────── 08 퀴즈 ───────────── */
+.d1x-qhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.d1x-qn{font-family:var(--mono);font-size:15px;color:var(--ink)}
+.d1x-qn i{font-style:normal;font-size:11px;color:var(--ink3)}
+.d1x-qunit{flex:1;font-size:11.5px;color:var(--ink3);line-height:1.45}
+.d1x-qscore{font-family:var(--mono);font-size:11.5px;color:color-mix(in srgb,var(--acc) 70%,var(--ink))}
+.d1x-qtext{margin:0 0 14px;font-size:15px;line-height:1.7;color:var(--ink);font-weight:var(--w1);letter-spacing:-.005em}
+.d1x-ox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.d1x-oxbtn{
+  padding:22px 10px;border-radius:14px;cursor:pointer;font-family:var(--mono);font-size:26px;line-height:1;
+  border:1px solid var(--line2);background:color-mix(in srgb,var(--paper) 46%,transparent);color:var(--ink);
+  transition:transform .12s ease,border-color .16s ease,background .16s ease;
+}
+.d1x-oxbtn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--acc)}
+.d1x-oxbtn:disabled{cursor:default}
+.d1x-oxbtn.right{border-color:#10b981;background:color-mix(in srgb,#10b981 22%,transparent);color:#0b1220}
+.d1x-oxbtn.wrong{border-color:#ef4444;background:color-mix(in srgb,#ef4444 20%,transparent)}
+.d1x-fb{margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);
+  background:color-mix(in srgb,var(--paper) 44%,transparent)}
+.d1x-fb.ok{border-color:color-mix(in srgb,#10b981 45%,var(--line2))}
+.d1x-fb.no{border-color:color-mix(in srgb,#ef4444 45%,var(--line2))}
+.d1x-fb b{display:block;font-size:13px;margin-bottom:6px;color:var(--ink)}
+.d1x-fb p{margin:0 0 10px;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.d1x-score{text-align:center;padding:8px 0 4px}
+.d1x-score b{font-family:var(--mono);font-size:42px;color:var(--ink);line-height:1}
+.d1x-score b span{font-size:18px;color:var(--ink3)}
+.d1x-score p{margin:10px 0 12px;font-size:13px;color:var(--ink2)}
+.d1x-sbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.d1x-wrong{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.d1x-wrong li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:10px 12px;border-radius:10px;
+  border:1px solid color-mix(in srgb,#ef4444 25%,var(--line2));background:color-mix(in srgb,#ef4444 6%,transparent)}
+.d1x-wrong li b{font-family:var(--mono);color:#ef4444;font-size:13px}
+.d1x-wrong li span{font-size:12.5px;line-height:1.55;color:var(--ink)}
+.d1x-wrong li em{grid-column:2;font-style:normal;font-size:11.5px;line-height:1.55;color:var(--ink3)}
+
+/* ───────────── 09 보드 ───────────── */
+.d1x-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
+.d1x-daycard{border-radius:13px;border:1px solid var(--line2);padding:12px;background:color-mix(in srgb,var(--paper) 42%,transparent)}
+.d1x-daycard h3{margin:0 0 9px;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.d1x-daycard h3 span{font-family:var(--mono);font-size:10px;color:var(--ink3);letter-spacing:.05em}
+.d1x-dslot{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;padding:6px 0;border-top:1px dotted color-mix(in srgb,var(--line2) 70%,transparent)}
+.d1x-dslot .p{font-family:var(--mono);font-size:10.5px;color:var(--ink3);min-width:44px}
+.d1x-dslot b{font-size:12.5px;color:var(--ink);flex:1}
+.d1x-dslot small{font-family:var(--mono);font-size:10.5px;color:var(--ink3)}
+.d1x-board{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.d1x-board h4{margin:0 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);font-family:var(--mono)}
+.d1x-routine{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.d1x-routine li{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:7px 0;border-top:1px dotted color-mix(in srgb,var(--line2) 65%,transparent)}
+.d1x-routine li:first-child{border-top:0}
+.d1x-routine b{font-family:var(--mono);font-size:11px;color:color-mix(in srgb,var(--acc) 68%,var(--ink))}
+.d1x-routine span{font-size:12px;line-height:1.55;color:var(--ink2)}
+
+/* ───────────── 홈·집중 모드 입구 ───────────── */
+.d1x-cta{
+  display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;text-decoration:none;
+  margin:0 0 16px;padding:15px 18px;border-radius:16px;
+  border:1px solid color-mix(in srgb,var(--acc) 34%,var(--line2));
+  background:
+    radial-gradient(120% 200% at 0% 0%,color-mix(in srgb,var(--acc) 24%,transparent),transparent 60%),
+    color-mix(in srgb,var(--paper) 70%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(125%);backdrop-filter:blur(14px) saturate(125%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 44px -32px rgba(0,0,0,.85);
+  transition:transform .14s ease,border-color .16s ease;
+}
+.d1x-cta:hover{transform:translateY(-1px);border-color:var(--acc)}
+.d1x-cta-k{grid-column:1;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:color-mix(in srgb,var(--acc) 55%,var(--ink2));margin-bottom:1px}
+.d1x-cta b{grid-column:1;font-size:16px;color:var(--ink);letter-spacing:-.01em;line-height:1.3}
+.d1x-cta-m{grid-column:1;font-size:12px;color:var(--ink3);line-height:1.55}
+.d1x-cta-go{grid-column:2;grid-row:1 / span 3;font-family:var(--mono);font-size:12px;color:var(--ink);
+  padding:8px 12px;border-radius:10px;border:1px solid var(--line2);white-space:nowrap}
+
+@media(max-width:720px){
+  .d1x-hero{grid-template-columns:1fr;padding:20px 18px;align-items:start}
+  .d1x-hero-r{align-items:flex-start;text-align:left}
+  .d1x-big{align-items:flex-start}
+  .d1x-hd{padding:16px 15px 0}
+  .d1x-bd{padding:12px 15px 17px}
+  .d1x-cd-pri{margin-left:0}
+  .d1x-oxbtn{padding:18px 8px;font-size:22px}
+  .d1x-cta{grid-template-columns:1fr}
+  .d1x-cta-go{grid-column:1;grid-row:auto;justify-self:start;margin-top:6px}
+  .d1x-sw-body{min-height:40vh}
+}
+@media(prefers-reduced-motion:reduce){
+  .d1x-cta,.d1x-oxbtn{transition:none}
+  .d1x-cta:hover{transform:none}
+}
+@media print{
+  .d1x-nav,.d1x-cta{display:none}
+  .d1x-card{break-inside:avoid;box-shadow:none}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   V104 — 2026-12-06 (pickle-letsgo) · 전체 비주얼 리프레시
+   ─ 힉스필드(기본) 스킨의 '검정 + 보라'를 **미드나잇 슬레이트 · 딥 네이비**로,
+     포인트를 **시안 · 에메랄드 · 웜골드**로 바꾼다.
+   ─ 판(여백·모서리·그림자·타이포)을 새로 잡고, 카드는 '선명한 헤어라인 글래스'로.
+   ─ 다른 스킨(에디토리얼·스튜디오·새벽·고대비·미드나잇·FOLIO)은 각자 색을 지키고,
+     공통 판(모서리·여백·모션)만 함께 다듬는다.
+   ─ 모든 규칙은 html[data-skin] 또는 .v104- 접두사로만 건다. 기능 CSS는 건드리지 않는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── 1. 판(공통) ───────────────────────── */
+:root{
+  --maxw:1200px;
+  --r-xs:10px; --r-sm:14px; --r:20px; --r-lg:26px;
+  --t1:calc(26px * var(--fscale,1)); --t2:calc(19px * var(--fscale,1));
+  --t3:calc(15.5px * var(--fscale,1)); --t4:calc(13px * var(--fscale,1));
+  --w3:700;
+  --v104-hair:rgba(168,196,226,.14);
+  --v104-ease:cubic-bezier(.22,.61,.36,1);
+}
+::selection{background:rgba(45,212,191,.26)}
+html{scrollbar-color:rgba(120,150,180,.34) transparent}
+body{font-feature-settings:"ss01" 1;text-rendering:optimizeLegibility}
+.wrap{padding:0 26px}
+@media(max-width:640px){ .wrap{padding:0 17px} }
+
+/* ───────────────────────── 2. 힉스필드 = 미드나잇 슬레이트 ───────────────────────── */
+html[data-skin="hix"],
+html[data-skin="hix"][data-theme],
+html[data-skin="hix"][data-theme="dark"]{
+  color-scheme:dark;
+
+  --paper:#060A12; --paper2:#0A0F19;
+  --surface:rgba(150,181,214,.055); --surface2:rgba(150,181,214,.10);
+  --ink:#E9F0FA; --ink2:#B7C4D6; --ink3:#8493A9; --ink4:#5C6A7E;
+  --line:rgba(168,196,226,.11); --line2:rgba(168,196,226,.23);
+
+  /* 포인트 3색 — 시안(주) · 에메랄드(보조) · 웜골드(강조) */
+  --acc:#2DD4BF; --acc-ink:#04141A; --acc-soft:rgba(45,212,191,.16); --acc-t:#7FE9DA;
+  --emerald:#34D399; --sky:#7DD3FC; --gold:#E3B25B;
+  --gold-soft:rgba(227,178,91,.14); --gold-t:#F0CB8E;
+  --ring:rgba(45,212,191,.55);
+
+  --ok:#34D399; --warn:#E3B25B; --bad:#FB7185;
+
+  --g-iris:linear-gradient(135deg,#0E7490 0%,#2DD4BF 54%,#34D399 100%);
+  --g1:#2DD4BF; --g2:#34D399; --g3:#7DD3FC; --g4:#E3B25B;
+
+  --mesh:
+    radial-gradient(820px 440px at 10% -10%,rgba(45,212,191,.16),transparent 62%),
+    radial-gradient(700px 420px at 94% -4%,rgba(52,211,153,.11),transparent 60%),
+    radial-gradient(760px 520px at 52% 112%,rgba(30,64,120,.34),transparent 64%),
+    radial-gradient(420px 320px at 82% 88%,rgba(227,178,91,.07),transparent 66%);
+
+  --shadow-s:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px -18px rgba(0,0,0,.9);
+  --shadow-m:inset 0 1px 0 rgba(255,255,255,.06),0 26px 60px -34px rgba(0,0,0,.95);
+  --shadow-l:0 44px 110px -60px rgba(0,0,0,1);
+
+  --r-xs:10px; --r-sm:14px; --r:20px; --r-lg:26px;
+}
+html[data-skin="hix"] body{
+  background-color:#060A12;
+  background-image:var(--mesh)!important;
+  color:var(--ink);
+}
+/* 3D 다크 배경 캔버스가 뒤에 깔리므로 판 자체 그라데이션은 옅게만 남긴다 */
+html[data-skin="hix"][data-bg="aurora"] body{background-image:none!important;background-color:transparent}
+
+/* ───────────────────────── 3. 상단 바 ───────────────────────── */
+html[data-skin="hix"] .hdr{
+  background:linear-gradient(180deg,rgba(6,10,18,.92),rgba(6,10,18,.72));
+  border-bottom:1px solid var(--v104-hair);
+  backdrop-filter:blur(20px) saturate(1.35); -webkit-backdrop-filter:blur(20px) saturate(1.35);
+}
+html .hdr::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent 0%,rgba(45,212,191,.45) 22%,rgba(227,178,91,.32) 58%,transparent 100%);
+  opacity:.75;
+}
+html[data-skin="hix"] .brand-mark{
+  background:linear-gradient(140deg,#0E7490 0%,#2DD4BF 46%,#E3B25B 120%);
+  box-shadow:0 6px 18px -10px rgba(45,212,191,.9),inset 0 1px 0 rgba(255,255,255,.45);
+}
+html[data-skin="hix"] .brand-mark::after{
+  background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(255,255,255,.62));
+}
+html[data-skin="hix"] .brand-kicker{color:var(--gold-t);opacity:.85;letter-spacing:.2em}
+html[data-skin="hix"] .brand-name{font-weight:var(--w2);letter-spacing:-.015em}
+
+/* 내비 — 유리 알약 + 시안 활성 */
+html[data-skin="hix"] .nav{
+  background:rgba(150,181,214,.055);
+  border:1px solid var(--v104-hair);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+}
+html[data-skin="hix"] .nav a{border-radius:calc(var(--r-lg) - 6px);color:var(--ink3)}
+html[data-skin="hix"] .nav a:hover{color:var(--ink);background:rgba(150,181,214,.08)}
+html[data-skin="hix"] .nav a.on{
+  color:#EAFBF7;
+  background:linear-gradient(180deg,rgba(45,212,191,.24),rgba(45,212,191,.08));
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.38),0 6px 18px -14px rgba(45,212,191,.9);
+}
+html[data-skin="hix"] .icon-btn{
+  background:rgba(150,181,214,.06);border-color:var(--v104-hair);color:var(--ink2);
+}
+html[data-skin="hix"] .icon-btn:hover{border-color:rgba(45,212,191,.45);color:var(--acc-t)}
+
+/* ───────────────────────── 4. 카드 = 헤어라인 글래스 ───────────────────────── */
+html[data-skin="hix"] .card,
+html[data-skin="hix"] .fcard,
+html[data-skin="hix"] .subj-card,
+html[data-skin="hix"] .tool,
+html[data-skin="hix"] .mock-card,
+html[data-skin="hix"] .cm-tile,
+html[data-skin="hix"] .cm-fc,
+html[data-skin="hix"] .fh-card,
+html[data-skin="hix"] .d3day,
+html[data-skin="hix"] .d3-count,
+html[data-skin="hix"] .pl-card,
+html[data-skin="hix"] .side-card,
+html[data-skin="hix"] .post,
+html[data-skin="hix"] .sheet,
+html[data-skin="hix"] .if8-card,
+html[data-skin="hix"] .if4-card{
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.052),rgba(255,255,255,.016));
+  border:1px solid var(--v104-hair);
+  border-radius:var(--r);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 54px -38px rgba(0,0,0,.95);
+}
+html[data-skin="hix"] .post:hover,
+html[data-skin="hix"] .tool:hover,
+html[data-skin="hix"] .subj-card:hover,
+html[data-skin="hix"] .fcard:hover{
+  border-color:rgba(45,212,191,.34);
+  background:linear-gradient(180deg,rgba(45,212,191,.075),rgba(255,255,255,.02));
+}
+html[data-skin="hix"] .sheet{
+  background:linear-gradient(180deg,rgba(12,18,28,.96),rgba(8,13,21,.98));
+  backdrop-filter:blur(22px) saturate(1.2); -webkit-backdrop-filter:blur(22px) saturate(1.2);
+}
+
+/* ───────────────────────── 5. 타이포 · 섹션 리듬 ───────────────────────── */
+html[data-skin="hix"] body{letter-spacing:-.004em}
+html[data-skin="hix"] .sec{padding:56px 0}
+html[data-skin="hix"] .sec-hd{margin-bottom:28px}
+html[data-skin="hix"] .sec-hd h2,
+html[data-skin="hix"] .course-title,
+html[data-skin="hix"] .hero h1{letter-spacing:-.028em;line-height:1.24}
+html[data-skin="hix"] .hero{padding:64px 0 36px}
+html[data-skin="hix"] .hero p.lead{color:var(--ink2);line-height:1.75}
+html[data-skin="hix"] .hero h1 em{
+  background:linear-gradient(100deg,#7FE9DA 0%,#34D399 46%,#F0CB8E 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+html[data-skin="hix"] .eyebrow,
+html[data-skin="hix"] .kicker{
+  color:var(--gold-t);
+  letter-spacing:.16em;
+  font-family:var(--mono);
+  font-weight:var(--w2);
+}
+html[data-skin="hix"] .dday b{color:var(--acc-t);text-shadow:0 0 26px rgba(45,212,191,.35)}
+html[data-skin="hix"] .lead{color:var(--ink2)}
+html[data-skin="hix"] .muted{color:var(--ink3)}
+html[data-skin="hix"] .hr{background:linear-gradient(90deg,transparent,var(--v104-hair) 18%,var(--v104-hair) 82%,transparent)}
+
+/* ───────────────────────── 6. 버튼 · 칩 · 배지 ───────────────────────── */
+html[data-skin="hix"] .btn{
+  border-radius:calc(var(--r-sm) + 2px);
+  border:1px solid var(--v104-hair);
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));
+  color:var(--ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:transform .16s var(--v104-ease),border-color .16s,background .16s,box-shadow .16s;
+}
+html[data-skin="hix"] .btn:hover{
+  transform:translateY(-1px);
+  border-color:rgba(45,212,191,.42);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 14px 30px -22px rgba(45,212,191,.9);
+}
+html[data-skin="hix"] .btn-pri{
+  background:linear-gradient(135deg,#2DD4BF 0%,#34D399 62%,#7FE9DA 100%);
+  color:#04141A;border-color:transparent;font-weight:var(--w2);
+  box-shadow:0 12px 30px -18px rgba(45,212,191,.85),inset 0 1px 0 rgba(255,255,255,.4);
+}
+html[data-skin="hix"] .btn-pri:hover{box-shadow:0 18px 38px -18px rgba(45,212,191,.95),inset 0 1px 0 rgba(255,255,255,.5)}
+html[data-skin="hix"] .chip{
+  border-radius:calc(var(--r-lg) - 8px);
+  border:1px solid var(--v104-hair);
+  background:rgba(150,181,214,.07);
+  color:var(--ink2);
+}
+html[data-skin="hix"] .chip.on,
+html[data-skin="hix"] .chip[aria-pressed="true"]{
+  color:#EAFBF7;
+  border-color:rgba(45,212,191,.45);
+  background:linear-gradient(180deg,rgba(45,212,191,.22),rgba(45,212,191,.07));
+}
+html[data-skin="hix"] .badge{
+  border-radius:calc(var(--r-sm) - 2px);
+  border:1px solid var(--v104-hair);
+  background:rgba(150,181,214,.07);
+  color:var(--ink2);
+}
+html[data-skin="hix"] .badge.ok{color:var(--emerald);border-color:rgba(52,211,153,.34);background:rgba(52,211,153,.10)}
+html[data-skin="hix"] .badge.part{color:var(--gold-t);border-color:rgba(227,178,91,.34);background:rgba(227,178,91,.10)}
+
+/* ───────────────────────── 7. 표 · 진행 막대 ───────────────────────── */
+html[data-skin="hix"] table.tbl th,
+html[data-skin="hix"] .tbl th{
+  color:var(--ink3);letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--v104-hair);
+}
+html[data-skin="hix"] table.tbl td,
+html[data-skin="hix"] .tbl td{border-top:1px solid rgba(168,196,226,.08)}
+html[data-skin="hix"] .meter{background:rgba(150,181,214,.10);border-color:var(--v104-hair)}
+html[data-skin="hix"] .meter>i{background:linear-gradient(90deg,#2DD4BF,#34D399 62%,#7FE9DA)}
+html[data-skin="hix"] .sp-bar{background:rgba(150,181,214,.10)}
+html[data-skin="hix"] .sp-bar>i{background:linear-gradient(90deg,#2DD4BF,#34D399)}
+
+/* ───────────────────────── 8. 배너 · 푸터 · 탭바 ───────────────────────── */
+html[data-skin="hix"] .v99-bn{
+  border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 60px -42px rgba(0,0,0,1);
+  border:1px solid rgba(255,255,255,.10);
+}
+html[data-skin="hix"] .footer{
+  border-top:1px solid var(--v104-hair);
+  color:var(--ink3);
+  padding:36px 0 64px;
+}
+html[data-skin="hix"] .footer a{color:var(--ink2)}
+html[data-skin="hix"] .footer a:hover{color:var(--acc-t)}
+html[data-skin="hix"] .tabbar{
+  background:linear-gradient(180deg,rgba(10,15,25,.92),rgba(6,10,18,.98));
+  border-top:1px solid var(--v104-hair);
+  backdrop-filter:blur(18px) saturate(1.3); -webkit-backdrop-filter:blur(18px) saturate(1.3);
+}
+html[data-skin="hix"] .tabbar a.on{
+  color:var(--acc-t);
+  background:linear-gradient(180deg,rgba(45,212,191,.20),rgba(45,212,191,.05));
+  box-shadow:inset 0 0 0 1px rgba(45,212,191,.28);
+}
+
+/* ───────────────────────── 9. 포커스 · 모션 ───────────────────────── */
+html[data-skin="hix"] :focus-visible{
+  outline:2px solid var(--acc);
+  outline-offset:2px;
+  border-radius:6px;
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-skin="hix"] .btn:hover{transform:none}
+}
+
+/* ───────────────────────── 10. D-1 센터 · v103 조각 맞춤 ───────────────────────── */
+html[data-skin="hix"] .d1x-hero{
+  border-radius:22px;
+  border-color:rgba(45,212,191,.28);
+  background:
+    radial-gradient(120% 160% at 0% 0%,rgba(45,212,191,.16),transparent 58%),
+    radial-gradient(90% 140% at 100% 100%,rgba(227,178,91,.10),transparent 62%),
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 30px 70px -44px rgba(0,0,0,.95);
+}
+html[data-skin="hix"] .d1x-no{
+  background:linear-gradient(140deg,#0E7490,#2DD4BF 58%,#E3B25B);
+  box-shadow:0 8px 18px -10px rgba(45,212,191,.9),inset 0 1px 0 rgba(255,255,255,.4);
+}
+html[data-skin="hix"] .d1x-card{
+  border-color:var(--v104-hair);
+  background:linear-gradient(180deg,rgba(255,255,255,.052),rgba(255,255,255,.016));
+}
+html[data-skin="hix"] .d1x-nav{
+  background:rgba(10,15,25,.82);
+  border-color:var(--v104-hair);
+}
+html[data-skin="hix"] .d1x-tick{color:var(--acc-t)}
+html[data-skin="hix"] .d1x-cta{
+  border-color:rgba(45,212,191,.32);
+  background:
+    radial-gradient(120% 200% at 0% 0%,rgba(45,212,191,.18),transparent 58%),
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+}
+html[data-skin="hix"] .d1x-clock{color:#EAFBF7}
+
+
+/* ───────────────────────── 11. v99 공통 그라데이션 토큰 ───────────────────────── */
+html{
+  --v99-brand:#2DD4BF;
+  --v99-grad-a:linear-gradient(135deg,#0E7490 0%,#2DD4BF 54%,#34D399 100%);
+}
+html[data-grad="soft"]{--v99-grad-a:linear-gradient(135deg,#0E7490 0%,#2DD4BF 100%)}
+html[data-skin="hix"][data-grad="on"] .hdr .nav a.on::after{
+  background:linear-gradient(90deg,#2DD4BF,#E3B25B);
+}
+
+/* 라이트 테마 — 어두운 3D 배경은 쓰지 않는다(밝은 판 위에 검은 캔버스가 비치면 대비가 무너진다) */
+html[data-theme="light"] #scroll-bg-canvas{display:none!important}
+html[data-theme="light"] body{background-color:var(--paper)}
+html[data-theme="light"] #v97-badge{display:none!important}
+
+/* 라이트 테마에서도 판만은 같은 결로 — 색은 각 스킨이 지킨다 */
+html[data-theme="light"] .sec{padding:52px 0}
+html[data-theme="light"] .card,
+html[data-theme="light"] .fcard,
+html[data-theme="light"] .tool,
+html[data-theme="light"] .post{border-radius:var(--r)}
+
+/* 320px — 여백을 줄여 넘침을 막는다 */
+@media(max-width:400px){
+  .wrap{padding:0 14px}
+  html[data-skin="hix"] .sec{padding:40px 0}
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
    FSIZE — 글씨 크기 배율(v97) 자동 생성 · tools_gen_fsize_1206.py
    src/*.css의 `font-size: Npx`를 같은 선택자 + html[data-fsize]로 다시 쓴다.
    값을 고칠 때는 원본 레이어를 고치고 이 스크립트를 다시 돌린다. 직접 고치지 않는다.
@@ -5950,6 +6567,84 @@ html[data-fsize] .if8-flow li i{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .if8-chk i{font-size:calc(10px * var(--fscale))}
 html[data-fsize] .if8-fl{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .scal-note{font-size:calc(12.8px * var(--fscale))}
+html[data-fsize] .v100-fx-k{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .v100-top i{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v100-chip b{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-v100-bmin="1"] #v97-badge .v100-bmin{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .d1x-kicker{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-h1{font-size:clamp(calc(24px * var(--fscale)),3.4vw,calc(38px * var(--fscale)))}
+html[data-fsize] .d1x-h1 em{font-size:clamp(calc(15px * var(--fscale)),1.7vw,calc(19px * var(--fscale)))}
+html[data-fsize] .d1x-lede{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .d1x-big b{font-size:clamp(calc(26px * var(--fscale)),3.6vw,calc(40px * var(--fscale)))}
+html[data-fsize] .d1x-big span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-navb{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-no{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-tt h2{font-size:calc(17px * var(--fscale))}
+html[data-fsize] .d1x-tt p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-hint{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-count{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-empty{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-pack-hd b{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-pack-hd span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-mini b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-mini li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-mini li span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-keys h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-traps h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-keys li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-traps li{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cd-num{font-size:clamp(calc(26px * var(--fscale)),4.4vw,calc(38px * var(--fscale)))}
+html[data-fsize] .d1x-cd-lab{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-cd-pri{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-tbl{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl caption{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl th{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-td-day{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-p{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-s b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-td-s small{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-td-l{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-td-w{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tbl td small{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-tr{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-trsrc{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-mtext{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-mk{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-clock{font-size:clamp(calc(34px * var(--fscale)),7.5vw,calc(54px * var(--fscale)))}
+html[data-fsize] .d1x-counters b{font-size:calc(20px * var(--fscale))}
+html[data-fsize] .d1x-counters span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-swprev span{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-sw-k{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-sw-n{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-sw-t{font-size:clamp(calc(20px * var(--fscale)),3.6vw,calc(34px * var(--fscale)))}
+html[data-fsize] .d1x-sw-tip{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-ctext{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-ctag{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-qn{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-qn i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-qunit{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-qscore{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-qtext{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .d1x-fb b{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-fb p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-score b{font-size:calc(42px * var(--fscale))}
+html[data-fsize] .d1x-score b span{font-size:calc(18px * var(--fscale))}
+html[data-fsize] .d1x-score p{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-wrong li b{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-wrong li span{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-wrong li em{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .d1x-daycard h3{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .d1x-daycard h3 span{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .d1x-dslot .p{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-dslot b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .d1x-dslot small{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-board h4{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-routine b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .d1x-routine span{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cta-k{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .d1x-cta b{font-size:calc(16px * var(--fscale))}
+html[data-fsize] .d1x-cta-m{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .d1x-cta-go{font-size:calc(12px * var(--fscale))}
 html[data-fsize][data-font="mono"] body{font-size:calc(var(--t3) - calc(.5px * var(--fscale)))}
 html[data-fsize] .v95-aa{font-size:calc(13px * var(--fscale))}
 html[data-fsize] .v95-sl-t{font-size:calc(11.5px * var(--fscale))}
@@ -5977,6 +6672,14 @@ html[data-fsize] .v95-t .v95-rank{font-size:calc(15px * var(--fscale))}
 html[data-fsize] .v95-t .v95-lnk a{font-size:calc(11px * var(--fscale))}
 html[data-fsize] .v95-tcap{font-size:calc(11.5px * var(--fscale))}
 html[data-fsize] .v95-jump a{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-nav{font-size:calc(16px * var(--fscale))}
+html[data-fsize] .v99-bn .v99-bn-go i{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v99-print-sheet h1{font-size:calc(22px * var(--fscale))}
+html[data-fsize] .v99-print-sheet .sub{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet h2{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet table{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet ul{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v99-print-sheet .foot{font-size:calc(10px * var(--fscale))}
 html[data-fsize] .wp-tile .wp-chk{font-size:calc(10px * var(--fscale))}
 @media(max-width:480px){
 html[data-fsize][data-skin="editorial"] .btn{font-size:calc(9.5px * var(--fscale))}
@@ -6016,13 +6719,18 @@ html[data-fsize][data-skin^="folio"] .bc-name{font-size:calc(14px * var(--fscale
 html[data-fsize] .scal-date{font-size:calc(12px * var(--fscale))}
 html[data-fsize] .scal-title{font-size:calc(14px * var(--fscale))}
 }
-@media(max-width:520px){
-html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
+@media(max-width: 860px){
+html[data-fsize] .v100-bmin{font-size:calc(11px * var(--fscale))}
+html[data-fsize] #v97-badge .v97-blink::before{font-size:calc(9px * var(--fscale))}
 }
 @media(max-width:720px){
+html[data-fsize] .d1x-oxbtn{font-size:calc(22px * var(--fscale))}
 html[data-fsize] .v95-stage-cap{font-size:calc(9.5px * var(--fscale))}
 html[data-fsize] .v95-side-note{font-size:calc(10.5px * var(--fscale))}
 html[data-fsize] .v95-t td::before{font-size:calc(10.5px * var(--fscale))}
+}
+@media(max-width:520px){
+html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
 }
 @media(max-width:620px){
 html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
@@ -6036,8 +6744,6 @@ html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
 <div id="app"></div>
 <noscript><div style="padding:40px;text-align:center;font-family:sans-serif">이 앱은 JavaScript가 필요합니다.</div></noscript>
 <script>
-window.BG_FRAME_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/bg_frames/";
-window.BG_VIDEO_URL="https://junyoung3723.github.io/jarvis-field-notes/exam2/study-scroll-video-12cuts.mp4";
 window.INFO8_IMG_BASE="https://exam2-img-1.deed.page/";
 window.INFO8_IMG_SPLIT={"bz1023p3kor":1,"bz1103pol":1,"bz1104kor":1,"bz1109kor":1,"bz1112pol":1,"bz1130eng":1,"bz1201eng":1,"bz1201kor":1,"bz1201pol":1,"bz1202eng":1,"bz1203pol":1,"bzh1103calc":1,"bzh1104calc":1,"bzh1112eng":1,"h20261008p6bio":1,"h20261013p4bio":1,"h20261019eng":1,"h20261019kor":1,"h20261019p1phys":1,"h20261019p2phys":1,"h20261019p3pol":1,"h20261021p1eng":1,"h20261021p1phys":1,"h20261021p2kor":1,"h20261021phys":1,"h20261022p1pol":1,"h20261028p2bio":1,"h20261028p3eng":1,"h20261103bio":1,"h20261103p3kor":1,"h20261104p1calc":1,"h20261104p2bio":1,"h20261104p3eng":1,"h20261109eng":1,"h20261109p2phys":1,"h20261109p3pol":2,"h20261109p4phys":2,"h20261110p1pol":2,"h20261110p4kor":2,"h20261111p1calc":2,"h20261111p3eng":2,"h20261112p7calc":2,"h20261113p2eng":2,"h20261117p4eng":2,"h20261117p4kor":2,"h20261117p방과후calc":2,"h20261118kor":2,"h20261123p1phys":2,"h20261123p2phys":2,"h20261126p5bio":2,"h20261130p3pol":2,"h20261201p6bio":2,"law1022p1":2,"law1116p3":2,"law1117p2":2,"law1124p2":2,"m1106p4eng":2,"m1123p5phys":2,"m1123p9calc":2,"m1124p1calc":2,"m1124p2pol":2,"m1130p1phys":2,"m1130p4phys":2,"m1130p7kor":2,"m1201p3calc1":2,"m1202p2bio":2,"px1019p3law":2,"px1020p3kor":2,"t1116p1":2,"t1116p2":2,"t1116p3":3,"t1116p4":3,"t1116p5":3,"t1117p1":3,"t1117p2":3,"t1117p3":3,"t1117p56":3,"t1117p7":3,"t1118p1":3,"t1118p2":3,"t1118p3":3,"t1120p5":3,"t1124p2":3,"t1124p7":3,"t1125p3":3,"t1126p1":3,"t1126p4":3,"t1127p4":3,"tapp1110b":3,"tapp1112":3,"tapp1113a":3,"tapp1113b":3,"tbaze1123pol":3,"tbaze1126mat":3,"tr1106p3":3,"tr1109p1":3,"tr1109p5":3,"tr1111p2":3,"tr1111p3":3,"tr1113p0":3,"tr1117p3c":3,"tr1117p5":3,"tr1118p4":3,"tr1124p3":3,"tr1127p3":3,"tr1130p2":3,"u1026bio":3,"u1123p1qphys":3,"u1123p5eng":3,"u1123p7kor":3,"ux1124calc":3,"zb1118calc":3};
 window.INFO8_IMG_OVERRIDE={"h20261013p4bio":"https://junyoung3723.github.io/jarvis-field-notes/exam2/"};
@@ -8148,7 +8854,17 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         <div class="pl-card" style="margin-top:16px"><h4>v98 · 2026-12-06 (글씨 크기 5단계 · 글씨체 15종)</h4><div class="focus-list">
           <div class="fi"><b>글씨 크기 5단계</b> — 오른쪽 위 <b>「가」 메뉴 → 글씨 크기</b>에서 <b>88 · 100(기본) · 110 · 120 · 132%</b> 중에 고릅니다. 본문·제목·카드·표·8단 인포그래픽·해설까지 앱 전체 글자가 함께 커지고 작아지며, 고른 값은 이 기기에 저장됩니다(<code>localStorage v6.fsize</code>).</div>
           <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
-          <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
+          <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(다크 3D 오로라·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v104 · 2026-12-06 (미드나잇 슬레이트 리프레시 — 전체 비주얼)</h4><div class="focus-list">
+          <div class="fi"><b>색을 바꿨습니다</b> — 기본 스킨의 '검정 + 보라'를 <b>미드나잇 슬레이트 · 딥 네이비</b>로 내리고, 포인트를 <b>시안 · 에메랄드 · 웜골드</b>로 옮겼습니다. 배경 3D 오로라와 홈 배너 10장도 같은 색으로 다시 칠했습니다.</div>
+          <div class="fi"><b>판을 다시 잡았습니다</b> — 모서리를 크게(20px)·섹션 간격을 넓히고, 카드는 <b>선명한 헤어라인 글래스</b>(안쪽 1px 하이라이트 + 시안 호버)로. 상단 바·탭바는 블러 유리, 상단 경계에는 시안→골드 머리선을 넣었습니다.</div>
+          <div class="fi"><b>그대로 둔 것</b> — 다른 테마 7종(에디토리얼·스튜디오·새벽·고대비·미드나잇·FOLIO 2종)의 색, 글씨체 15종, 글씨 크기 5단계, 112회차 데이터·8단 인포그래픽 896장·3사이트 그림 로드·<code>baze136</code> 링크·D-1 센터 10가지 기능입니다.</div>
+        </div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v103 · 2026-12-06 (고화질 3D 다크 배경 · D-1 실전 센터 10가지)</h4><div class="focus-list">
+          <div class="fi"><b>배경을 사진에서 실시간 렌더로</b> — 저화질 사진 120장(4.6MB)과 12초 영상을 걷어내고, 기기에서 직접 그리는 <b>고해상도 3D 다크 배경</b>으로 바꿨습니다. 딥 다크(<code>#07080d~#0c0f1a</code>) 위에 인디고·바이올렛·시안 오로라, 원근 그리드, 별밭이 스크롤에 따라 흐릅니다. DPR에 맞춰 픽셀을 잡으므로 확대·고밀도 화면에서도 흐려지지 않고, 배포 용량도 가벼워졌습니다.</div>
+          <div class="fi"><b>D-1 실전 센터</b> — <a href="#/d1">#/d1</a>에 시험 하루 전용 기능 <b>10가지</b>를 넣었습니다. ① 내일 1·2교시 15분 압축팩 ② 실시간 카운트다운·우선순위 ③ 과목별 함정 ④ 암기 소거 토글 ⑤ 10·25분 스프린트·회독 ⑥ 30초 초고속 훑기 ⑦ 실수 방지 체크 ⑧ O/X 스피드 퀴즈 ⑨ 3일 시간표·준비물·컨디션 ⑩ 밤/아침 분배기.</div>
+          <div class="fi"><b>그대로인 것</b> — 테마 8종·배경화면 10종 선택, 글씨 크기·글씨체, 8단 인포그래픽 896장, <code>baze136</code> 링크, 112회차 데이터는 손대지 않았습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v102 · 2026-12-06 (베이즈 136건 대조 — 11/18 미적분 1회차 추가 · 아카이브 링크)</h4><div class="focus-list">
           <div class="fi"><b>베이즈 136건 시험범위 대조</b> — baze136.deed.page 의 136통을 6과목 시험범위 기준으로 훑어 후보 21건을 골랐고, 6-gram 대조로 중복 5건(11/18 2교시 생명과학·11/23 1교시 물리 전사·11/20 5교시 국어 3건)을 뺐습니다.</div>
@@ -8163,7 +8879,7 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v100 · 2026-12-06 (전체 UX 다듬기 · 푸터·배지·토스트·접근성)</h4><div class="focus-list">
           <div class="fi"><b>푸터 원장형 카드</b> — 모든 화면 맨 아래에 <b>빠른 이동 6</b>(홈·시험범위·기능10·모의고사·인포8단·치트)과 <b>맨 위로 ↑</b>를 한 장의 원장형 카드로 두었습니다. 지금 화면의 칩은 윗선으로 표시되고, 이동할 때는 위로 부드럽게 올라갑니다.</div>
-          <div class="fi"><b>플로팅 배지</b> — 오른쪽 아래 <code>🎬 001/120 · 12초 영상</code>은 기본이 작은 원형(재생 표시)이고, 누르면 숫자와 영상 링크가 펼쳐집니다. 푸터·탭바·버튼과 겹칠 자리에서는 스스로 비커섭니다.</div>
+          <div class="fi"><b>플로팅 배지</b> — 오른쪽 아래 <code>깊이 %</code> 배지는 기본이 작은 원형이고, 누르면 스크롤 깊이 숫자와 <b>D-1</b> 바로가기가 펼쳐집니다. 푸터·탭바·버튼과 겹칠 자리에서는 스스로 비켜섭니다.</div>
           <div class="fi"><b>통일 토스트</b> — 테마·글씨 크기·글씨체·그라데이션·가림막·체크·복사·즐겨찾기를 바꾸면 화면 아래 같은 모양의 알림으로 확인해 줍니다(탭바 위 안전 위치).</div>
           <div class="fi"><b>빈 상태·ESC·포커스</b> — 오답·검색 결과가 없을 때 다음 행동 버튼을 붙이고, <kbd>Esc</kbd>로 열린 메뉴·모달을 닫으며, 키보드 포커스에는 2px 링을 보여 줍니다. 배너 「전체 10개」를 열면 스트립이 확실히 숨습니다(중복 20장 없음).</div>
         </div></div>
@@ -8171,12 +8887,12 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           <div class="fi"><b>홈 배너 10개</b> — 첫 화면에 ${v99Dday()} 기준 실데이터 배너 10장을 카루셀로 넣었습니다. 옆으로 넘기거나 화살표·인디케이터로 보고, <b>전체 10개</b>로 한눈에 펼칠 수 있습니다. 각 배너는 해당 화면(시험범위·치트시트·3일 플랜·모의고사·인포그래픽·코멘트·기능 허브·데이터)으로 바로 갑니다.</div>
           <div class="fi"><b>신규 기능 10종</b> — <a href="#/plus10">#/plus10</a> 허브에 ① 플래시카드 ② 5·10·25분 타이머 ③ 백색소음 믹서 ④ 가림막 블러 ⑤ 목표 점수·등급 계산기 ⑥ 준비물 체크 ⑦ 손글씨 스크래치패드 ⑧ 3일 타임라인 ⑨ 오답·별표 복습 큐 ⑩ 1페이지 인쇄를 넣었습니다. 값은 모두 <code>localStorage</code>에 저장되고 외부 음원·서버 없이 동작합니다.</div>
           <div class="fi"><b>그라데이션·터치</b> — 「가」 메뉴에서 <b>그라데이션 UI</b>(켜짐·은은·끔)와 <b>촉각 진동</b>, <b>암기 가림막</b>을 바꿉니다. 버튼·카드·배너에는 누를 때 0.965배 탄성과 리플 물결이 붙고, 배너는 가로 스크롤 스냅으로 넘립니다.</div>
-          <div class="fi"><b>기존 기능 보존</b> — v97 120프레임 스크롤 배경·12초 영상, v96 둥근 글씨체, v95 시험범위 보드·표·그래프·스크롤 3D, v94 8단 3D 그림 1,680장은 그대로입니다.</div>
+          <div class="fi"><b>기존 기능 보존</b> — v97 배경 3모드(다크 3D 오로라·입자 캔버스·끄기), v96 둥근 글씨체, v95 시험범위 보드·표·그래프·스크롤 3D, v94 8단 3D 그림 1,792장은 그대로입니다.</div>
         </div></div>
-        <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 120프레임 배경 · 12컷 공부 영상)</h4><div class="focus-list">
-          <div class="fi"><b>스크롤하면 배경이 흐릅니다</b> — 공부 장면 12컷(새벽 책상·책장·물리 파동·정치·법·영어·생명과학 DNA·미적분 그래프·포모도로·비 오는 밤·요약 카드·교실 아침·별밤)을 12초·120프레임 영상으로 이어 붙였습니다. 페이지를 내리는 만큼 <code>bg_frames/frame_001.jpg</code> → <code>frame_120.jpg</code>가 따라 흐르고, 프레임 사이는 반투명으로 겹쳐 그립니다.</div>
-          <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>스크롤 영상(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 어두운 반투명 막(<code>rgba(11,12,16,.72)</code>)을 덮었습니다.</div>
-          <div class="fi"><b>프레임 배지 · 영상 열기</b> — 화면 오른쪽 아래 <code>🎬 001 / 120</code>으로 지금 배경 프레임을 보여 주고, 옆의 <a href="${esc(v97VideoUrl())}" target="_blank" rel="noopener">12초 영상</a> 버튼으로 원본 MP4(1280×720)를 바로 엽니다.</div>
+        <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 배경 · v103에서 고해상도 3D 렌더로 교체)</h4><div class="focus-list">
+          <div class="fi"><b>스크롤하면 빛이 흐릅니다</b> — 페이지를 내리는 만큼 오로라 덩어리·원근 그리드·별밭이 위로 흐릅니다(진행도 0~100%). 사진을 쓰지 않고 매 프레임 직접 그리므로 어떤 화면 배율에서도 뭉개지지 않습니다.</div>
+          <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>다크 3D 오로라(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 빛은 낮은 알파로만 얹고 위에 얇은 베일·비네트를 덮었습니다.</div>
+          <div class="fi"><b>깊이 배지</b> — 화면 오른쪽 아래 <code>00%</code>로 지금 스크롤 깊이를 보여 주고, 옆의 <b>D-1</b> 버튼으로 실전 센터를 바로 엽니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v94 · 2026-12-06 (8단 인포그래픽 3D 그림 1,680장)</h4><div class="focus-list">
           <div class="fi"><b>카드마다 3D 그림 2장</b> — ${nf(IF8_CARDS)}장 카드 전부에 480×360 3D 구체화 그림을 2장씩, 모두 <b>${nf(IF8_CARDS * 2)}장</b>. 그림 바로 아래에 그림을 읽는 한국어 설명 한 줄(35~70자)을 붙였습니다.</div>
@@ -8697,6 +9413,7 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     else if (h === '#/archive') app.innerHTML = archiveView();
     else if ((m = h.match(/^#\/day\/(\d{4}-\d{2}-\d{2})$/))) app.innerHTML = dayView(m[1]);
     else if (h === '#/mock' || h === '#/practice') app.innerHTML = mockView();
+    else if (h === '#/d1' || h.startsWith('#/d1#')) app.innerHTML = v103View();
     else if (h === '#/d3' || h.startsWith('#/d3#')) app.innerHTML = d3View();
     else if (h === '#/hub') app.innerHTML = hubView();
     else if (h === '#/cheat') app.innerHTML = cheatView();
@@ -8722,6 +9439,7 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try { v95After(h); } catch (e) { }
     try { v97After(h); } catch (e) { }
     try { v99After(h); } catch (e) { }
+    try { v103After(h); } catch (e) { }
   }
 
   function mobTabSync() {
@@ -13586,45 +14304,50 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   /* V95_END */
 
   /* ══════════════════════════════════════════════════════════════════════
-     V97 — 2026-12-06 (pickle-hanbyeol)
-       스크롤 연동 120프레임 배경 (공부용 12컷 영상 · 12초/10fps)
-       · v96(둥근 글씨체·그림 3사이트) 위에 얹는 레이어. v95·v96 코드는 읽기만 한다.
-       · <canvas id="scroll-bg-canvas"> 고정 배경. window.scrollY/maxScroll(0~1)에 따라
-         frame_001 ~ frame_120 을 이어 그린다(프레임 사이는 반투명 보간).
-       · 프리로더 — 앞 12장 → 10장 간격 → 나머지 순서로 6장씩 백그라운드 캐싱.
-       · 어두운 반투명 베일(rgba(11,12,16,.72))을 위에 덮어 글이 읽히게 한다.
-       · 「가」 메뉴에서 배경 모드 3종: 스크롤 영상(기본) / 입자 캔버스 / 끄기(localStorage v6.bgMode).
-       · 우하단 배지 🎬 001 / 120 + 12초 영상 바로 열기 버튼.
+     V97 — 2026-12-06 (pickle-letsgo) · v103 다시 씀
+       고해상도 3D 다크 배경 (저화질 120프레임 사진 시퀀스 → 실시간 렌더)
+       · v97(v100)의 책상 스탠드 사진 120프레임은 25MB 배포 한도에 맞추느라
+         강하게 압축돼 흐렸고 다크 글래스 UI와도 어울리지 않았다.
+         이제 사진 대신 기기에서 직접 그린다 — 해상도가 깨질 일이 없다.
+       · <canvas id="scroll-bg-canvas"> 고정 배경. DPR(최대 2배, 면적 상한)에 맞춰
+         픽셀을 잡고, 딥 다크(#07080d~#0c0f1a) 위에 인디고·바이올렛·시안 오로라,
+         원근 그리드, 별밭을 스크롤 진행도(0~1)에 따라 움직인다.
+       · 글래스 카드·본문 대비를 해치지 않도록 빛은 낮은 알파로만 얹고
+         위에 얇은 베일·비네트를 덮는다.
+       · 「가」 메뉴에서 배경 3모드: 다크 3D 오로라(기본) / 입자 캔버스 / 끄기.
+         저장 키 v6.bgMode — 예전 값 'video'는 'aurora'로 옮긴다.
+       · 감속 모션(prefers-reduced-motion)이면 한 장면만 그리고 스크롤에만 반응한다.
      · 이 블록은 v6.js의 IIFE 안(V95 뒤)에 그대로 삽입된다. v95 함수는 읽기만 한다.
      ══════════════════════════════════════════════════════════════════════ */
 
-  const V97_N = 120;
-  const V97_XF = 0.25;                     // 12컷 크로스디졸브(초) — 영상과 같은 값
-  const V97_FALLBACK_BASE = 'https://junyoung3723.github.io/jarvis-field-notes/exam2/bg_frames/';
-  const V97_FALLBACK_VIDEO = 'https://junyoung3723.github.io/jarvis-field-notes/exam2/study-scroll-video-12cuts.mp4';
-  const V97_S = {
-    cv: null, ctx: null, raf: 0, mode: 'video', frames: [], loaded: 0, err: 0,
-    idx: 0, dpr: 1, w: 0, h: 0, badge: null, started: false, fallback: false,
-  };
   const V97_MODES = [
-    { k: 'video', label: '스크롤 영상 (120프레임)', desc: '스크롤에 따라 12컷이 흐릅니다', sw: 'conic-gradient(from 200deg,#9471F6,#22D3EE 55%,#E3B25B)' },
+    { k: 'aurora', label: '다크 3D 오로라', desc: '고해상도 실시간 — 스크롤에 따라 빛이 흐릅니다', sw: 'conic-gradient(from 200deg,#0E7490,#2DD4BF 48%,#E3B25B)' },
     { k: 'particles', label: '입자 캔버스', desc: '은은한 빛망울·입자만', sw: 'radial-gradient(circle at 30% 30%,#9471F6 0 22%,transparent 23%),radial-gradient(circle at 70% 65%,#22D3EE 0 18%,transparent 19%),#0B0C10' },
     { k: 'off', label: '끄기', desc: '정지 배경(테마 색만)', sw: 'linear-gradient(180deg,#3a3f52,#0B0C10)' },
   ];
-  const v97Base = () => {
-    const b = (typeof window.BG_FRAME_BASE === 'string') ? window.BG_FRAME_BASE : V97_FALLBACK_BASE;
-    if (!b) return '';
-    return b.endsWith('/') ? b : b + '/';
+  const V97_S = {
+    cv: null, ctx: null, raf: 0, mode: 'aurora', started: false,
+    dpr: 1, w: 0, h: 0, p: 0, pT: 0, last: 0, t0: 0, badge: null,
+    stars: [], reduced: false, hero: null,
   };
-  const v97VideoUrl = () => (typeof window.BG_VIDEO_URL === 'string' && window.BG_VIDEO_URL) ? window.BG_VIDEO_URL : V97_FALLBACK_VIDEO;
-  const v97FrameUrl = (i) => v97Base() + 'frame_' + String(i).padStart(3, '0') + '.jpg';
-  const v97ModeOf = () => {
-    const m = store.get('bgMode', 'video');
-    return V97_MODES.some(x => x.k === m) ? m : 'video';
-  };
-  const v97Pad = (n) => String(n).padStart(3, '0');
+  try { V97_S.reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { }
 
-  /* ---------------------------------- 스크롤 → 프레임 ---------------------------------- */
+  /* 오로라 덩어리 — 색·자리·크기·흔들림. scroll 진행도 p에 따라 위로 흐른다. */
+  const V97_BLOBS = [
+    { c: [13, 148, 136], x: 0.18, y: 0.14, r: 0.64, a: 0.44, sx: 0.075, sy: 0.055, sp: 0.9, ph: 0.0 },
+    { c: [45, 212, 191], x: 0.78, y: 0.26, r: 0.50, a: 0.30, sx: 0.060, sy: 0.070, sp: 1.3, ph: 1.7 },
+    { c: [30, 64, 120], x: 0.52, y: 0.72, r: 0.66, a: 0.46, sx: 0.085, sy: 0.045, sp: 0.7, ph: 3.1 },
+    { c: [52, 211, 153], x: 0.10, y: 0.86, r: 0.54, a: 0.26, sx: 0.050, sy: 0.040, sp: 0.5, ph: 4.4 },
+    { c: [227, 178, 91], x: 0.90, y: 0.90, r: 0.40, a: 0.16, sx: 0.045, sy: 0.060, sp: 1.1, ph: 2.2 },
+  ];
+
+  const v97ModeOf = () => {
+    const m = store.get('bgMode', 'aurora');
+    const k = m === 'video' ? 'aurora' : m;          // v100까지의 'video' → 'aurora'
+    return V97_MODES.some(x => x.k === k) ? k : 'aurora';
+  };
+
+  /* ---------------------------------- 스크롤 → 진행도 ---------------------------------- */
   function v97MaxScroll() {
     const d = document.documentElement;
     const h = Math.max(d.scrollHeight, document.body ? document.body.scrollHeight : 0);
@@ -13634,137 +14357,205 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const y = window.scrollY != null ? window.scrollY : (window.pageYOffset || 0);
     return Math.max(0, Math.min(1, y / v97MaxScroll()));
   }
-  // p=0 → 001, p=0.5 → 060, p=1 → 120 (ceil 매핑이라 120칸이 정확히 나뉜다)
-  const v97IndexAt = (p) => Math.max(1, Math.min(V97_N, Math.ceil((p || 0) * V97_N)));
 
-  /* ---------------------------------- 캔버스 ---------------------------------- */
+  /* ---------------------------------- 캔버스 준비 ---------------------------------- */
+  function v97MakeStars(w, h) {
+    const n = Math.max(54, Math.min(190, Math.round(w * h / 10500)));
+    const out = [];
+    for (let i = 0; i < n; i++) {
+      out.push({
+        x: Math.random(), y: Math.random(),
+        r: 0.45 + Math.random() * 1.15,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.35 + Math.random() * 1.1,
+        big: Math.random() < 0.08,
+      });
+    }
+    return out;
+  }
   function v97Resize() {
     const cv = V97_S.cv; if (!cv) return;
     const w = window.innerWidth || 1280, h = window.innerHeight || 720;
-    V97_S.dpr = Math.min(1.6, window.devicePixelRatio || 1);
-    V97_S.w = w; V97_S.h = h;
-    cv.width = Math.round(w * V97_S.dpr);
-    cv.height = Math.round(h * V97_S.dpr);
+    // DPR 정합 — CSS 픽셀당 2배까지(면적 상한 5.2M 픽셀)로 잡아 확대해도 뭉개지지 않게.
+    let dpr = Math.min(2, window.devicePixelRatio || 1);
+    if (dpr < 1) dpr = 1;
+    while (w * dpr * h * dpr > 5.2e6 && dpr > 1) dpr = Math.round(dpr * 0.9 * 100) / 100;
+    V97_S.dpr = dpr; V97_S.w = w; V97_S.h = h;
+    cv.width = Math.max(1, Math.round(w * dpr));
+    cv.height = Math.max(1, Math.round(h * dpr));
     cv.style.width = w + 'px'; cv.style.height = h + 'px';
-  }
-  function v97Pick(i) {
-    const k = i - 1;
-    if (V97_S.frames[k]) return V97_S.frames[k];
-    for (let d = 1; d < V97_N; d++) {
-      if (k - d >= 0 && V97_S.frames[k - d]) return V97_S.frames[k - d];
-      if (k + d < V97_N && V97_S.frames[k + d]) return V97_S.frames[k + d];
-    }
-    return null;
-  }
-  function v97Cover(ctx, img, alpha, w, h) {
-    const iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
-    if (!iw || !ih) return;
-    const s = Math.max(w / iw, h / ih);
-    const dw = iw * s, dh = ih * s;
-    ctx.globalAlpha = alpha;
-    ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    ctx.globalAlpha = 1;
-  }
-  function v97Draw() {
-    const cv = V97_S.cv, ctx = V97_S.ctx;
-    if (!cv || !ctx) return;
-    if (document.hidden) return;
-    const w = V97_S.w || window.innerWidth, h = V97_S.h || window.innerHeight;
-    const p = v97P();
-    const f = p * V97_N;                                     // 0 ~ 120
-    const i0 = Math.max(0, Math.min(V97_N - 1, Math.floor(f)));
-    const frac = Math.max(0, Math.min(1, f - i0));
-    ctx.setTransform(V97_S.dpr, 0, 0, V97_S.dpr, 0, 0);
-    ctx.clearRect(0, 0, w, h);
-    ctx.fillStyle = '#0B0C10';
-    ctx.fillRect(0, 0, w, h);
-    const a = v97Pick(i0 + 1);
-    if (a) v97Cover(ctx, a, 1, w, h);
-    if (frac > 0.02) {
-      const b = V97_S.frames[Math.min(V97_N - 1, i0 + 1)];
-      if (b && b !== a) v97Cover(ctx, b, frac, w, h);
-    }
-    // 글 읽히게 — 어두운 반투명 베일
-    ctx.fillStyle = 'rgba(11,12,16,0.72)';
-    ctx.fillRect(0, 0, w, h);
-    const idx = v97IndexAt(p);
-    if (idx !== V97_S.idx) { V97_S.idx = idx; v97BadgeNum(); }
-  }
-  function v97Kick() {
-    if (!V97_S.cv) return;
-    if (V97_S.raf) return;
-    V97_S.raf = requestAnimationFrame(() => { V97_S.raf = 0; try { v97Draw(); } catch (e) { } });
+    if (V97_S.ctx) V97_S.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    V97_S.stars = v97MakeStars(w, h);
+    V97_S.hero = h * 0.66;                            // 지평선
   }
 
-  /* ---------------------------------- 프리로드 ---------------------------------- */
-  const V97Q = { q: [], busy: 0, max: 6 };
-  function v97LoadOrder() {
-    const seen = new Set(), out = [];
-    const push = (i) => { if (i >= 1 && i <= V97_N && !seen.has(i)) { seen.add(i); out.push(i); } };
-    for (let i = 1; i <= 12; i++) push(i);                       // 첫 화면 — 1컷
-    for (let i = 1; i <= V97_N; i += 10) push(i);                // 10장 간격
-    for (let i = 1; i <= V97_N; i++) push(i);                    // 나머지
-    return out;
+  /* ---------------------------------- 그리기 ---------------------------------- */
+  function v97Glow(ctx, cx, cy, r, rgb, a) {
+    // 원 바깥은 투명으로 떨어지는 방사형 — 큰 원일수록 부드러운 빛덩어리.
+    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
+    g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')');
+    g.addColorStop(0.42, 'rgba(' + rgb + ',' + (a * 0.52).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(' + rgb + ',0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
   }
-  function v97Load(i) {
-    return new Promise((res) => {
-      const im = new Image();
-      im.decoding = 'async';
-      im.onload = () => { V97_S.frames[i - 1] = im; V97_S.loaded++; res(true); };
-      im.onerror = () => { V97_S.err++; res(false); };
-      im.src = v97FrameUrl(i);
-    });
+
+  function v97Grid(ctx, w, h, p, t) {
+    // 지평선 아래로 퍼지는 원근 그리드 — 스크롤하면 바닥이 다가오는 느낌(깊이감).
+    const hy = V97_S.hero || h * 0.66;
+    const span = Math.max(1, h - hy + 24);
+    ctx.save();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(110,220,210,0.26)';
+    const drift = (p * 300 + t * 0.0045) % 1;
+    for (let i = 1; i <= 22; i++) {
+      const k = (i + drift);
+      const y = hy + Math.pow(k, 2.05) * (span / 520);
+      if (y > h + 2) break;
+      const fade = 1 - (y - hy) / span;
+      ctx.globalAlpha = Math.max(0, fade) * 0.52;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+    }
+    // 소실점으로 모이는 세로선
+    const vx = w * 0.5;
+    ctx.strokeStyle = 'rgba(45,190,180,0.22)';
+    for (let i = -9; i <= 9; i++) {
+      const xb = vx + i * (w / 7.2);
+      ctx.globalAlpha = 0.30 * (1 - Math.min(0.6, Math.abs(i) / 12));
+      ctx.beginPath(); ctx.moveTo(xb, h + 30); ctx.lineTo(vx + i * (w / 26), hy + 4); ctx.stroke();
+    }
+    ctx.restore();
   }
-  function v97Pump() {
-    while (V97Q.busy < V97Q.max && V97Q.q.length) {
-      const i = V97Q.q.shift();
-      if (V97_S.frames[i - 1]) continue;
-      V97Q.busy++;
-      v97Load(i).then((ok) => {
-        V97Q.busy--;
-        if (ok) v97Kick();
-        // 네트워크가 막힌 화면(피클 앱 내부 등) — 3장 실패 & 0장 성공이면 입자 배경으로 물러난다
-        if (!V97_S.fallback && V97_S.err >= 3 && V97_S.loaded === 0) {
-          V97_S.fallback = true;
-          if (V97_S.mode === 'video') {
-            v97Apply('particles', false);
-            document.documentElement.setAttribute('data-bg-fallback', 'particles');
-          }
-        }
-        v97Pump();
-      });
+
+  function v97Stars(ctx, w, h, p, t) {
+    const arr = V97_S.stars;
+    for (let i = 0; i < arr.length; i++) {
+      const s = arr[i];
+      const tw = 0.5 + 0.5 * Math.sin(t * 0.0009 * s.sp + s.ph);
+      const a = 0.10 + 0.34 * tw;
+      let y = s.y - p * 0.18;                        // 스크롤하면 별이 천천히 떠오른다
+      y = ((y % 1) + 1) % 1;
+      ctx.beginPath();
+      ctx.arc(s.x * w, y * h, s.r * (s.big ? 1.55 : 1), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(214,236,244,' + (s.big ? a : a * 0.8).toFixed(3) + ')';
+      ctx.fill();
     }
   }
+
+  function v97Draw(t) {
+    const cv = V97_S.cv, ctx = V97_S.ctx;
+    if (!cv || !ctx) return;
+    const w = V97_S.w || window.innerWidth || 1280;
+    const h = V97_S.h || window.innerHeight || 720;
+    const now = t || 0;
+    const pT = v97P();
+    // 스크롤은 즉시, 빛은 살짝 늦게 — 손가락을 따라오는 잔상 같은 부드러움
+    V97_S.p += (pT - V97_S.p) * (V97_S.reduced ? 1 : 0.16);
+    const p = V97_S.p;
+
+    ctx.setTransform(V97_S.dpr, 0, 0, V97_S.dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    // 1) 딥 다크 베이스 — 위는 더 어둡고 아래로 갈수록 남색이 짙어진다.
+    const base = ctx.createLinearGradient(0, 0, 0, h);
+    base.addColorStop(0, '#05080F');
+    base.addColorStop(0.42, '#070C15');
+    base.addColorStop(0.78, '#08111C');
+    base.addColorStop(1, '#06090F');
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2) 별 — 빛덩어리 아래 깔아 깊이를 만든다
+    v97Stars(ctx, w, h, p, now);
+
+    // 3) 오로라 — 더하기 합성으로 겹치면 가운데가 밝아진다
+    ctx.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < V97_BLOBS.length; i++) {
+      const b = V97_BLOBS[i];
+      const tt = now * 0.00006 * b.sp + b.ph;
+      const x = (b.x + Math.sin(tt) * b.sx) * w;
+      const y = (b.y + Math.cos(tt * 0.83) * b.sy - p * 0.20) * h;
+      const r = b.r * Math.max(w, h) * (0.92 + 0.08 * Math.sin(tt * 1.4));
+      v97Glow(ctx, x, y, r, b.c.join(','), b.a);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+
+    // 4) 원근 그리드 — 글래스 카드 뒤에서만 은은하게
+    v97Grid(ctx, w, h, p, now);
+
+    // 5) 위·아래 어둡게 — 헤더·탭바 글자가 배경에 묻히지 않게
+    const top = ctx.createLinearGradient(0, 0, 0, Math.min(240, h * 0.34));
+    top.addColorStop(0, 'rgba(5,6,10,0.86)');
+    top.addColorStop(1, 'rgba(5,6,10,0)');
+    ctx.fillStyle = top; ctx.fillRect(0, 0, w, Math.min(240, h * 0.34));
+    const bot = ctx.createLinearGradient(0, h * 0.78, 0, h);
+    bot.addColorStop(0, 'rgba(5,6,10,0)');
+    bot.addColorStop(1, 'rgba(5,6,10,0.9)');
+    ctx.fillStyle = bot; ctx.fillRect(0, h * 0.78, w, h * 0.22);
+
+    // 6) 비네트 — 가장자리를 눌러 화면 가운데로 시선을 모은다
+    const vig = ctx.createRadialGradient(w * 0.5, h * 0.46, Math.min(w, h) * 0.34, w * 0.5, h * 0.46, Math.max(w, h) * 0.90);
+    vig.addColorStop(0, 'rgba(4,5,9,0)');
+    vig.addColorStop(1, 'rgba(4,5,9,0.66)');
+    ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+
+    // 7) 본문 보호 베일 — 빛을 낮추고 글자 대비를 지킨다
+    ctx.fillStyle = 'rgba(7,8,13,0.16)';
+    ctx.fillRect(0, 0, w, h);
+
+    const pct = Math.round(p * 100);
+    if (V97_S.badge && pct !== V97_S.pct) { V97_S.pct = pct; v97BadgeNum(pct); }
+  }
+
+  function v97Kick() {
+    if (!V97_S.cv || V97_S.raf) return;
+    V97_S.raf = requestAnimationFrame((now) => v97Loop(now));
+  }
+  function v97Loop(now) {
+    V97_S.raf = 0;
+    if (!V97_S.cv) return;
+    if (document.hidden) return;
+    // 30fps 상한 — 방사형 그라데이션을 60번 그릴 필요는 없다(발열·배터리).
+    if (!V97_S.reduced && now - V97_S.last < 32) { V97_S.raf = requestAnimationFrame(v97Loop); return; }
+    V97_S.last = now;
+    try { v97Draw(now); } catch (e) { }
+    if (!V97_S.reduced && V97_S.mode === 'aurora') V97_S.raf = requestAnimationFrame(v97Loop);
+  }
+
+  /* ---------------------------------- 시작·정지 ---------------------------------- */
   function v97Start() {
     if (V97_S.started) return;
-    const cv = document.createElement('canvas');
-    cv.id = 'scroll-bg-canvas';
-    cv.setAttribute('aria-hidden', 'true');
-    document.body.insertBefore(cv, document.body.firstChild);
+    let cv = document.getElementById('scroll-bg-canvas');
+    if (!cv) {
+      cv = document.createElement('canvas');
+      cv.id = 'scroll-bg-canvas';
+      cv.setAttribute('aria-hidden', 'true');
+      document.body.insertBefore(cv, document.body.firstChild);
+    }
     V97_S.cv = cv;
-    V97_S.ctx = cv.getContext('2d');
-    v97Resize();
+    V97_S.ctx = cv.getContext('2d', { alpha: false });
+    if (!V97_S.ctx) V97_S.ctx = cv.getContext('2d');
     V97_S.started = true;
+    V97_S.p = v97P();
+    v97Resize();
     v97Kick();
-    V97Q.q = v97LoadOrder();
-    v97Pump();
   }
   function v97Stop() {
     if (V97_S.raf) { cancelAnimationFrame(V97_S.raf); V97_S.raf = 0; }
-    if (V97_S.cv) { V97_S.cv.remove(); V97_S.cv = null; V97_S.ctx = null; }
-    V97_S.started = false;
-    V97Q.q = [];
+    if (V97_S.cv && V97_S.cv.parentNode) V97_S.cv.parentNode.removeChild(V97_S.cv);
+    V97_S.cv = null; V97_S.ctx = null; V97_S.started = false;
   }
 
   /* ---------------------------------- 모드 ---------------------------------- */
   function v97Apply(mode, save) {
-    const m = V97_MODES.some(x => x.k === mode) ? mode : 'video';
+    const m = V97_MODES.some(x => x.k === mode) ? mode : 'aurora';
     V97_S.mode = m;
     document.documentElement.setAttribute('data-bg', m);
     if (save) store.set('bgMode', m);
-    if (m === 'video') {
+    if (m === 'aurora') {
       try { v95MotionApply(false, false); } catch (e) { }     // 입자 캔버스는 쉰다
       v97Start();
+      v97Kick();
     } else {
       v97Stop();
       try { v95MotionApply(m === 'particles', false); } catch (e) { }
@@ -13773,25 +14564,26 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     v97SyncControls();
   }
 
-  /* ---------------------------------- 배지 ---------------------------------- */
+  /* ---------------------------------- 배지 (깊이 %) ---------------------------------- */
   function v97BadgeSync() {
-    if (!V97_S.badge) {
-      const d = document.createElement('div');
-      d.id = 'v97-badge';
-      d.setAttribute('aria-live', 'off');
-      d.innerHTML = '<span class="v97-bnum" aria-hidden="true">🎬 <b id="v97-bidx">001</b><i>/ 120</i></span>' +
-        '<a class="v97-blink" id="v97-blink" target="_blank" rel="noopener">12초 영상</a>';
-      document.body.appendChild(d);
+    if (!V97_S.badge || !document.body.contains(V97_S.badge)) {
+      let d = document.getElementById('v97-badge');
+      if (!d) {
+        d = document.createElement('div');
+        d.id = 'v97-badge';
+        d.setAttribute('aria-live', 'off');
+        d.innerHTML = '<span class="v97-bnum"><b id="v97-bidx">000</b><i>%</i></span>' +
+          '<a class="v97-blink" id="v97-blink" href="#/d1" title="D-1 실전 센터 열기">D-1</a>';
+        document.body.appendChild(d);
+      }
       V97_S.badge = d;
     }
-    const a = V97_S.badge.querySelector('#v97-blink');
-    if (a) a.setAttribute('href', v97VideoUrl());
-    V97_S.badge.setAttribute('data-on', V97_S.mode === 'video' ? '1' : '0');
-    v97BadgeNum();
+    V97_S.badge.setAttribute('data-on', V97_S.mode === 'aurora' ? '1' : '0');
+    v97BadgeNum(Math.round(V97_S.p * 100));
   }
-  function v97BadgeNum() {
+  function v97BadgeNum(pct) {
     const b = V97_S.badge && V97_S.badge.querySelector('#v97-bidx');
-    if (b) b.textContent = v97Pad(v97IndexAt(v97P()));
+    if (b) b.textContent = String(pct == null ? 0 : pct).padStart(2, '0');
   }
 
   /* ---------------------------------- 「가」 메뉴 3모드 ---------------------------------- */
@@ -13833,8 +14625,9 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     try {
       v97MenuInject();
       v97BadgeSync();
-      if (V97_S.cv) { v97Resize(); v97Kick(); }
-      else if (V97_S.mode === 'video') v97Start();
+      if (V97_S.mode === 'aurora') {
+        if (!V97_S.cv) v97Start(); else { v97Resize(); v97Kick(); }
+      }
     } catch (e) { }
   }
 
@@ -13843,15 +14636,15 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   window.addEventListener('scroll', () => {
     if (v97ScrollQ) return;
     v97ScrollQ = true;
-    requestAnimationFrame(() => { v97ScrollQ = false; v97Kick(); });
+    requestAnimationFrame(() => { v97ScrollQ = false; if (V97_S.mode === 'aurora') v97Kick(); });
   }, { passive: true });
   let v97RT = 0;
   window.addEventListener('resize', () => {
     clearTimeout(v97RT);
-    v97RT = setTimeout(() => { v97Resize(); v97Kick(); }, 120);
+    v97RT = setTimeout(() => { if (!V97_S.cv) return; v97Resize(); v97Kick(); }, 140);
   }, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && V97_S.cv) v97Kick();
+    if (!document.hidden && V97_S.cv) { V97_S.last = 0; v97Kick(); }
   });
   document.addEventListener('click', (e) => {
     const t = e.target; if (!t || !t.closest) return;
@@ -13863,7 +14656,7 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   v97Apply(v97ModeOf(), false);
   v97MenuInject();
   v97BadgeSync();
-  requestAnimationFrame(() => { try { v97Draw(); v97MenuInject(); } catch (e) { } });
+  requestAnimationFrame(() => { try { v97Draw(0); v97MenuInject(); } catch (e) { } });
   /* V97_END */
 
 /* ═══════════════════════════════════════════════════════════════════════════
@@ -13912,61 +14705,61 @@ function v99BannerData() {
   const themes = Object.keys(SKINS).length;
   return [
     {
-      id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#4338ca', '#7c3aed', '#a855f7'],
+      id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#0B3B46', '#0E7490', '#2DD4BF'],
       title: `${v99Dday()} 1교시 ${first.subjs[0]}`,
       desc: `${d1.lab} ${first.time} · ${esc((S[first.subjs[0]] || {}).scope || '시험범위 보드에서 범위·쪽수를 확인하세요.')}`,
       go: '시험범위 보드 →', href: '#/scope', i: '01'
     },
     {
-      id: 'phy', badge: '2교시 · 물리학Ⅰ', b: ['#1d4ed8', '#0891b2', '#06b6d4'],
+      id: 'phy', badge: '2교시 · 물리학Ⅰ', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
       title: '축전기 · 특수상대성 치트시트',
       desc: `${V7CHEAT.subjects.includes('물리학Ⅰ') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
       go: '10분 치트시트 →', href: '#/cheat', i: '02'
     },
     {
-      id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#6d28d9', '#a21caf', '#db2777'],
+      id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
       title: '정치 · 영어Ⅱ 2일차 전략',
       desc: '10:30 정치(법과사회 대체) → 11:50 영어Ⅱ. 두 과목 사이 30분으로 정치 키워드를 마지막 점검.',
       go: '3일 플랜 →', href: '#/d3', i: '03'
     },
     {
-      id: 'day3', badge: '3일차 · 12/09 (수)', b: ['#047857', '#0f766e', '#b45309'],
+      id: 'day3', badge: '3일차 · 12/09 (수)', b: ['#0F3A34', '#0E7490', '#E3B25B'],
       title: '생명과학 · 미적분Ⅰ 마무리',
       desc: '09:10 생명과학 → 10:30 미적분Ⅰ. 남은 회차와 준비도를 보고 마지막 순서를 정합니다.',
       go: '준비도 대시보드 →', href: '#/progress', i: '04'
     },
     {
-      id: 'mock', badge: '실전 · OMR 자동 채점', b: ['#b45309', '#c2410c', '#be123c'],
+      id: 'mock', badge: '실전 · OMR 자동 채점', b: ['#1F2A44', '#334155', '#E3B25B'],
       title: `실전 모의고사 ${MOCK_ALL.length}문항 타임어택`,
       desc: `6과목 × 20문항 + 법과사회 40문항. OMR로 풀고 제출하면 문항별 해설과 오답이 남습니다.`,
       go: '모의고사 시작 →', href: '#/practice', i: '05'
     },
     {
-      id: 'info8', badge: '시각 복습 · 3D 그림 2장/카드', b: ['#0e7490', '#2563eb', '#4f46e5'],
+      id: 'info8', badge: '시각 복습 · 3D 그림 2장/카드', b: ['#0B2E44', '#0E7490', '#38BDF8'],
       title: `8단 인포그래픽 ${v99Num(IF8_CARDS)}장`,
       desc: `${IF8_LECS}회차 × 8유형(개념·메커니즘·출제 4분면·함정·비교·키워드·풀이·점검). 카드마다 3D 그림이 붙습니다.`,
       go: '8단 인포그래픽 →', href: '#/info8', i: '06'
     },
     {
-      id: 'cm', badge: '출제 힌트 · 전사본 전수', b: ['#9f1239', '#c2410c', '#ea580c'],
+      id: 'cm', badge: '출제 힌트 · 전사본 전수', b: ['#2A2416', '#4A3A1A', '#E3B25B'],
       title: `선생님 코멘트 ${CM.comments.length}건`,
       desc: '“이거 시험에 낸다”·“안 낸다”·밑줄·별표·감점 신호만 골라 정제문과 원문을 함께 담았습니다.',
       go: '시험 신호 보기 →', href: '#/comments', i: '07'
     },
     {
-      id: 'bg', badge: '공부 장면 12컷 · 12초', b: ['#334155', '#3730a3', '#4338ca'],
-      title: '120프레임 스크롤 배경 & 12초 영상',
-      desc: '새벽 책상부터 은하수까지 12컷을 이어 붙였습니다. 스크롤하면 배경이 001→120으로 따라 흐릅니다.',
-      go: '12초 영상 열기 ↗', href: (typeof v97VideoUrl === 'function' ? v97VideoUrl() : (window.BG_VIDEO_URL || '#')), ext: true, i: '08'
+      id: 'd1x', badge: 'D-1 · 내일 09:10 첫 교시', b: ['#0A3A3F', '#0E7490', '#34D399'],
+      title: 'D-1 실전 센터 — 10가지',
+      desc: '15분 압축팩 · 실시간 카운트다운 · 함정 모아보기 · 암기 소거 토글 · 스프린트 타이머 · 30초 훑기 · O/X 퀴즈 · 밤/아침 분배.',
+      go: '실전 센터 열기 →', href: '#/d1', i: '08'
     },
     {
-      id: 'hub', badge: 'NEW · 기능 10종', b: ['#0f766e', '#6d28d9', '#7c3aed'],
+      id: 'hub', badge: 'NEW · 기능 10종', b: ['#12203A', '#1E3A8A', '#22D3EE'],
       title: '신규 기능 10종 허브',
       desc: '플래시카드 · 5분 타이머 · 백색소음 · 가림막 · 점수 계산기 · 준비물 · 스크래치패드 · 타임라인 · 오답 큐 · 인쇄.',
       go: '허브 열기 →', href: '#/plus10', i: '09'
     },
     {
-      id: 'backup', badge: '내 기기에 저장', b: ['#111827', '#374151', '#b45309'],
+      id: 'backup', badge: '내 기기에 저장', b: ['#0E1726', '#2B3A4A', '#94A3B8'],
       title: `백업 · 오프라인 · 테마 ${themes}종`,
       desc: '진도·체크·모의 답안은 이 브라우저에 남습니다. 「가」 메뉴에서 글씨·배경·테마를 바꾸고 백업으로 옮기세요.',
       go: '데이터 · 백업 →', href: '#/data', i: '10'
@@ -14894,7 +15687,7 @@ function v100Footer() {
 /* ───────────────────────── 플로팅 배지 ───────────────────────── */
 function v100BadgeOn() {
   const v = store.get('v100badge', null);
-  // 첫 방문: 작은 원형으로 시작 — 본문·버튼을 가리지 않는다. 누르면 숫자·12초 영상이 펼쳐진다.
+  // 첫 방문: 작은 원형으로 시작 — 본문·버튼을 가리지 않는다. 누르면 깊이 숫자·D-1 바로가기가 펼쳐진다.
   if (v === null || typeof v === 'undefined') return true;
   return v === true;
 }
@@ -14908,8 +15701,8 @@ function v100BadgeApply() {
       ? '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z" fill="currentColor"/></svg>'
       : '−';
     b.setAttribute('aria-pressed', min ? 'true' : 'false');
-    b.setAttribute('aria-label', min ? '배경 프레임·12초 영상 배지 펼치기' : '배경 배지 접기');
-    b.title = min ? '배경 프레임·12초 영상 배지 펼치기' : '배지 접기';
+    b.setAttribute('aria-label', min ? '배경 깊이 배지 펼치기' : '배경 배지 접기');
+    b.title = min ? '배경 깊이 배지 펼치기' : '배지 접기';
   }
 }
 function v100BadgeInit() {
@@ -15195,6 +15988,768 @@ document.addEventListener('focusin', (e) => {
   const t = e.target;
   if (t && t.closest && t.closest('#v97-badge')) document.documentElement.removeAttribute('data-v100-ft');
 });
+
+  /* ══════════════════════════════════════════════════════════════════════
+     V103 — 2026-12-06 (pickle-letsgo)
+       D-1 실전 센터 — 시험 D-1 위주 기능 10종 (#/d1)
+       · 기존 D-3 집중 모드(#/d3·v60)와 겹치지 않게 새 화면으로 얹는다.
+         v60·v67·v95·v99의 데이터와 함수는 읽기만 한다.
+       · 01 15분 압축팩(내일 1·2교시)        02 실시간 카운트다운·우선순위
+         03 과목별 함정·오답 포인트          04 암기 소거 토글(외움/아직)
+         05 10·25분 스프린트 + 회독 카운터    06 30초 초고속 훑기 모드
+         07 실전 실수 방지 체크리스트         08 O/X · 1줄 스피드 퀴즈
+         09 3일 시간표·준비물·컨디션 보드      10 오늘 밤 vs 내일 아침 분배기
+       · 모든 상태는 이 기기에 저장(v6.d1*) — 오프라인 단일본에서도 그대로 동작한다.
+     ══════════════════════════════════════════════════════════════════════ */
+
+  const D1X = {
+    tick: null,                 // 카운트다운 인터벌
+    subj: '독서와작문',          // 03·04 탭에서 보고 있는 과목
+    traps: null,                // 과목별 함정 캐시
+    q: null,                    // 08 퀴즈 상태
+    sp: { min: 0, left: 0, on: false, iv: null },   // 05 타이머
+    sw: { i: 0, list: null, iv: null, left: 30 },   // 06 훑기 오버레이
+    memoFilter: 'todo',         // 04 필터
+  };
+
+  /* ---------------------------------- 시간 계산 ---------------------------------- */
+  const d1Pad = (n) => String(n).padStart(2, '0');
+  const d1Key = (d) => d.getFullYear() + '-' + d1Pad(d.getMonth() + 1) + '-' + d1Pad(d.getDate());
+  const d1HM = (t) => d1Pad(t.getHours()) + ':' + d1Pad(t.getMinutes());
+  const d1R = (n) => Math.round(n * 10) / 10;
+
+  function d1Slots() {
+    const out = [];
+    EXAM_DAYS.forEach((day) => {
+      (day.slots || []).forEach((sl) => {
+        const parts = String(sl.time).split(/[–~-]/);
+        const a = (parts[0] || '09:10').trim(), b = (parts[1] || '10:00').trim();
+        const st = new Date(day.d + 'T' + a + ':00');
+        const en = new Date(day.d + 'T' + b + ':00');
+        out.push({ day: day, d: day.d, lab: day.lab, note: day.note, p: sl.p, time: sl.time, st: st, en: en, subjs: sl.subjs, label: sl.label, alt: sl.alt });
+      });
+    });
+    out.sort((x, y) => x.st - y.st);
+    return out;
+  }
+  function d1Next(now) {
+    const ns = now ? now.getTime() : Date.now();
+    const all = d1Slots();
+    for (let i = 0; i < all.length; i++) {
+      const s = all[i];
+      if (ns < s.st.getTime()) return { slot: s, state: 'before', ms: s.st.getTime() - ns };
+      if (ns >= s.st.getTime() && ns < s.en.getTime()) return { slot: s, state: 'now', ms: s.en.getTime() - ns };
+    }
+    return { slot: null, state: 'done', ms: 0 };
+  }
+  function d1Span(ms) {
+    if (ms <= 0) return '0분';
+    const m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (d > 0) return d + '일 ' + (h % 24) + '시간';
+    if (h > 0) return h + '시간 ' + (m % 60) + '분';
+    const s = Math.floor((ms % 60000) / 1000);
+    return m + '분 ' + d1Pad(s) + '초';
+  }
+  function d1Clock(ms) {
+    const t = Math.max(0, Math.floor(ms / 1000));
+    return d1Pad(Math.floor(t / 3600)) + ':' + d1Pad(Math.floor((t % 3600) / 60)) + ':' + d1Pad(t % 60);
+  }
+  function d1TomorrowSubjects() {
+    const n = d1Next();
+    if (!n.slot) return (EXAM_DAYS[0] && EXAM_DAYS[0].slots[0] ? EXAM_DAYS[0].slots[0].subjs : []).slice();
+    return (n.slot.subjs || []).slice();
+  }
+  // 첫 시험일(12/07) 1·2교시 — 압축팩은 이 두 과목을 기준으로 한다.
+  function d1FirstDaySubjects() {
+    const d0 = EXAM_DAYS[0] || { slots: [] };
+    const out = [];
+    (d0.slots || []).slice(0, 2).forEach((s) => (s.subjs || []).forEach((x) => out.push(x)));
+    return out.length ? out : ['독서와작문', '물리학Ⅰ'];
+  }
+
+  /* ---------------------------------- 데이터: 함정 ---------------------------------- */
+  function d1TrapBank() {
+    if (D1X.traps) return D1X.traps;
+    const bank = {};
+    ORDER.forEach((s) => { bank[s] = []; });
+    Object.keys(AINOTE || {}).forEach((id) => {
+      const t = T[id]; if (!t || !bank[t.subject]) return;
+      const tr = (AINOTE[id] || {}).traps || [];
+      tr.forEach((x, i) => bank[t.subject].push({ x: x, lec: t.title || '', date: t.date || '', p: t.period || '', id: id, i: i }));
+    });
+    ORDER.forEach((s) => {
+      const c = (V7CHEAT.items || {})[s] || {};
+      (c.traps || []).forEach((x, i) => bank[s].push({ x: x, lec: '치트시트 · ' + s, date: '', p: '', id: 'cheat-' + s, i: i }));
+    });
+    D1X.traps = bank;
+    return bank;
+  }
+
+  /* ---------------------------------- 데이터: O/X 은행 ---------------------------------- */
+  const d1Claim = (t) => {
+    let s = String(t || '').replace(/^확인\s*[:·]\s*/, '');
+    s = s.split(' — ')[0].split('…')[0].trim();
+    s = s.replace(/(쓰기|계산|넘겨짚기|외우기|생각하기|고르기|답하기|적기|보기)$/, (m) => ({
+      '쓰기': '쓴다', '계산': '계산한다', '넘겨짚기': '넘겨짚는다', '외우기': '외운다',
+      '생각하기': '생각한다', '고르기': '고른다', '답하기': '답한다', '적기': '적는다', '보기': '본다',
+    })[m] || m);
+    return s.replace(/[.。]$/, '');
+  };
+  const d1Fix = (t) => {
+    const parts = String(t || '').split(' — ');
+    return parts.length > 1 ? parts.slice(1).join(' — ').trim() : '';
+  };
+  let D1_QBANK = null;
+  function d1QuizBank() {
+    if (D1_QBANK) return D1_QBANK;
+    const bank = {};
+    ORDER.forEach((s) => { bank[s] = []; });
+    Object.keys(INFO8.cards).forEach((id) => {
+      const t = T[id]; if (!t || !bank[t.subject]) return;
+      const cards = INFO8.cards[id] || [];
+      const c8 = cards.find((c) => c.card_no === 8);
+      if (!c8 || !c8.items) return;
+      c8.items.forEach((it, i) => {
+        const raw = String(it.t || '').trim();
+        if (!raw || raw.length > 96) return;
+        if (/\(좁\/넓\)|\(쉽게\/어렵게\)|\/아니면\//.test(raw)) return;   // 빈칸 템플릿은 문제로 쓰지 않는다
+        const src = it.src || '';
+        if (src === '암기' || src === '포인트') {
+          const q = raw.replace(/^확인\s*[:·]\s*/, '').replace(/…+$/, '').trim();
+          if (q.length < 8) return;
+          bank[t.subject].push({ q: q, ans: true, why: 'AI 해설·최종점검 암기 항목 — 그대로 맞습니다.', unit: t.title || '', id: id, i: i });
+        } else if (src === '함정') {
+          const q = d1Claim(raw);
+          if (q.length < 8) return;
+          const fix = d1Fix(raw);
+          bank[t.subject].push({ q: q, ans: false, why: fix || 'AI 해설의 함정 포인트 — 정확한 표현으로 다시 확인하세요.', unit: t.title || '', id: id, i: i });
+        }
+      });
+    });
+    D1_QBANK = bank;
+    return bank;
+  }
+  function d1QuizSet(subj, salt) {
+    const bank = (d1QuizBank()[subj] || []);
+    const T1 = bank.filter((x) => x.ans), F1 = bank.filter((x) => !x.ans);
+    const seed = (Number(d1Key(new Date()).replace(/-/g, '')) + (salt || 0) * 17) % 97;
+    const pick = (arr, n) => {
+      const out = [], step = Math.max(1, Math.floor(arr.length / Math.max(1, n)));
+      for (let k = 0; k < n && arr.length; k++) out.push(arr[(seed * 7 + k * step) % arr.length]);
+      return out;
+    };
+    const list = pick(T1, 5).concat(pick(F1, 5));
+    for (let i = list.length - 1; i > 0; i--) {                       // 섞기(고정 시드)
+      const j = (seed * 13 + i * 31) % (i + 1);
+      const t = list[i]; list[i] = list[j]; list[j] = t;
+    }
+    return list;
+  }
+
+  /* ---------------------------------- 데이터: 30초 훑기 ---------------------------------- */
+  function d1SwiftItems() {
+    const subs = d1TomorrowSubjects();
+    const out = [];
+    ORDER.forEach((s) => {
+      if (subs.indexOf(s) < 0) return;
+      const c = (V7CHEAT.items || {})[s] || {};
+      (c.numbers || []).slice(0, 4).forEach((n) => out.push({ s: s, t: n, k: '공식·수치' }));
+    });
+    Object.keys(INFO8.cards).forEach((id) => {
+      const t = T[id]; if (!t || subs.indexOf(t.subject) < 0) return;
+      const cards = INFO8.cards[id] || [];
+      const c8 = cards.find((c) => c.card_no === 8);
+      if (c8 && c8.items) {
+        c8.items.forEach((it) => {
+          const src = it.src || '', raw = String(it.t || '').trim();
+          if (!raw || raw.length > 110) return;
+          if (src === '함정') {
+            const fix = d1Fix(raw);
+            if (fix && fix.length > 10) out.push({ s: t.subject, t: fix, k: '함정 → 정답' });
+          } else if (src === '암기' || src === '포인트' || src === '선생님') {
+            out.push({ s: t.subject, t: raw.replace(/^확인\s*[:·]\s*/, ''), k: src === '선생님' ? '선생님 코멘트' : '암기' });
+          }
+        });
+      }
+    });
+    // 과목이 번갈아 나오게 정렬하고 24개로 자른다 — 3초에 하나씩 30초 동안.
+    const by = {};
+    out.forEach((x) => { (by[x.s] = by[x.s] || []).push(x); });
+    const keys = Object.keys(by), mixed = [];
+    let go = true, n = 0;
+    while (go && mixed.length < 40) scanRound(by, keys, mixed);
+    function scanRound(map, ks, dst) {
+      let added = false;
+      ks.forEach((k) => { if (map[k][n]) { dst.push(map[k][n]); added = true; } });
+      n++;
+      if (!added) go = false;
+    }
+    return mixed.slice(0, 24);
+  }
+
+  /* ---------------------------------- 공용 조각 ---------------------------------- */
+  function d1Card(no, title, sub, body, cls) {
+    return `<section class="d1x-card ${cls || ''}" id="d1f${no}" aria-labelledby="d1h${no}">
+      <header class="d1x-hd"><span class="d1x-no" aria-hidden="true">${d1Pad(no)}</span>
+        <div class="d1x-tt"><h2 id="d1h${no}">${title}</h2>${sub ? `<p>${sub}</p>` : ''}</div></header>
+      <div class="d1x-bd">${body}</div></section>`;
+  }
+  function d1SubjChips(cur, act) {
+    return `<div class="d1x-chips" role="group" aria-label="과목 선택">${EXAM_SUBJECTS.map((s) =>
+      `<button class="chip ${s === cur ? 'on' : ''}" data-d1-subj="${esc(s)}" aria-pressed="${s === cur}">${esc(s)}</button>`).join('')}</div>`;
+  }
+
+  /* ============================ 01 · 15분 압축팩 ============================ */
+  function d1F1() {
+    const subs = d1FirstDaySubjects();
+    const d0 = EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const cols = subs.map((s) => {
+      const c = (V7CHEAT.items || {})[s] || {};
+      const rows = (c.secs || []).slice(0, 3).map((sec) => `<div class="d1x-mini">
+        <b>${esc(sec.t || '')}</b>
+        <ul>${(sec.rows || []).slice(0, 3).map((r) => `<li><span>${esc(r[0])}</span>${esc(r[1])}</li>`).join('')}</ul></div>`).join('');
+      const nums = (c.numbers || []).slice(0, 4).map((n) => `<li>${esc(n)}</li>`).join('');
+      const traps = (c.traps || []).slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('');
+      return `<article class="d1x-pack">
+        <div class="d1x-pack-hd"><b>${esc(s)}</b><span>${esc(c.exam || '')} · ${esc(c.scope || '')}</span></div>
+        ${rows}
+        ${nums ? `<div class="d1x-keys"><h4>공식·수치</h4><ul>${nums}</ul></div>` : ''}
+        ${traps ? `<div class="d1x-traps"><h4>함정</h4><ul>${traps}</ul></div>` : ''}
+      </article>`;
+    }).join('');
+    return d1Card(1, '내일 1·2교시 <em>15분 압축팩</em>',
+      `<b>${esc(d0.lab)}</b> ${esc((d0.slots || []).map((s) => s.p + '교시 ' + (s.subjs || []).join('·')).join(' / '))} — 시험 직전 15분에 볼 것만 모았습니다.`,
+      `<div class="d1x-packbar">
+        <button class="btn btn-pri btn-sm" data-d1-timer="15">15분 압축 시작</button>
+        <a class="btn btn-sm" href="#/cheat">치트시트 전체</a>
+        <span class="d1x-hint">버튼을 누르면 아래 05 타이머가 15분으로 켜집니다.</span>
+      </div>
+      <div class="d1x-packs">${cols}</div>`);
+  }
+
+  /* ============================ 02 · 카운트다운 ============================ */
+  function d1F2() {
+    const n = d1Next();
+    const all = d1Slots();
+    const rows = all.map((s) => {
+      const on = n.slot && s.st.getTime() === n.slot.st.getTime();
+      const past = s.en.getTime() <= Date.now();
+      return `<tr class="${on ? 'on' : ''}${past ? ' past' : ''}">
+        <td class="d1x-td-day">${esc(s.lab).replace(' (', '<br>(')}</td>
+        <td class="d1x-td-p">${s.p}교시</td>
+        <td class="d1x-td-s"><b>${esc(s.subjs.join(' · '))}</b><small>${esc(s.time)}</small></td>
+        <td class="d1x-td-l" data-d1-left="${s.d}T${String(s.time).split(/[–~-]/)[0].trim()}">${past ? '지남' : (on ? '진행 중' : d1Span(s.st.getTime() - Date.now()))}</td>
+      </tr>`;
+    }).join('');
+    const big = n.state === 'done'
+      ? '<b class="d1x-cd-num">종료</b><span class="d1x-cd-lab">2차고사가 끝났습니다</span>'
+      : n.state === 'now'
+        ? `<b class="d1x-cd-num" id="d1xCd">${d1Clock(n.ms)}</b><span class="d1x-cd-lab">${esc(n.slot.subjs.join(' · '))} 시험 <b>진행 중</b> · 종료까지</span>`
+        : `<b class="d1x-cd-num" id="d1xCd">${d1Clock(n.ms)}</b><span class="d1x-cd-lab">${esc(n.slot.lab)} ${n.slot.p}교시 <b>${esc(n.slot.subjs.join(' · '))}</b> 시작까지</span>`;
+    return d1Card(2, '실시간 카운트다운 · <em>우선순위</em>',
+      '지금 시각 기준 가장 가까운 시험이 맨 위에 옵니다. 화면은 1초마다 갱신됩니다.',
+      `<div class="d1x-cd">${big}<span class="d1x-cd-pri">우선순위 1순위 · ${esc((n.slot ? n.slot.subjs : d1FirstDaySubjects()).join(' · '))}</span></div>
+      <div class="d1x-tblwrap"><table class="d1x-tbl">
+        <caption class="d1x-cap">3일 6교시 전체 — 지난 교시는 흐리게</caption>
+        <thead><tr><th>날짜</th><th>교시</th><th>과목</th><th>남은 시간</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>`);
+  }
+
+  /* ============================ 03 · 함정 모아보기 ============================ */
+  function d1F3() {
+    const bank = d1TrapBank();
+    const s = EXAM_SUBJECTS.indexOf(D1X.subj) >= 0 ? D1X.subj : EXAM_SUBJECTS[0];
+    const list = bank[s] || [];
+    const items = list.slice(0, 24).map((x) => `<li>
+      <span class="d1x-tr">${x.x}</span>
+      <span class="d1x-trsrc">${esc(x.lec)}${x.date ? ' · ' + esc(x.date) : ''}${x.p ? ' · ' + esc(x.p) + '교시' : ''}</span></li>`).join('');
+    return d1Card(3, '과목별 <em>함정 · 오답 포인트</em>',
+      '112회차 AI 해설의 함정(traps)과 치트시트 함정을 과목별로 모았습니다.',
+      `${d1SubjChips(s)}
+      <p class="d1x-count">${esc(s)} · 함정 <b>${list.length}</b>개 중 ${Math.min(24, list.length)}개 표시</p>
+      <ul class="d1x-traplist">${items || '<li class="d1x-empty">이 과목에 정리된 함정이 없습니다.</li>'}</ul>`);
+  }
+
+  /* ============================ 04 · 암기 소거 토글 ============================ */
+  function d1MemoItems(s) {
+    const c = (V7CHEAT.items || {})[s] || {};
+    const items = [];
+    (c.numbers || []).forEach((n, i) => items.push({ id: s + '|n' + i, t: n, k: '공식·수치', html: false }));
+    (d1TrapBank()[s] || []).slice(0, 16).forEach((x, i) => items.push({ id: s + '|t' + i, t: x.x, k: '함정', html: true }));
+    return items;
+  }
+  function d1F4() {
+    const s = EXAM_SUBJECTS.indexOf(D1X.subj) >= 0 ? D1X.subj : EXAM_SUBJECTS[0];
+    const memo = store.get('d1memo', {}) || {};
+    const items = d1MemoItems(s);
+    const done = items.filter((x) => memo[x.id]).length;
+    const f = D1X.memoFilter;
+    const shown = items.filter((x) => f === 'all' ? true : f === 'done' ? !!memo[x.id] : !memo[x.id]);
+    const rows = shown.map((x) => {
+      const on = !!memo[x.id];
+      return `<li class="d1x-memo${on ? ' on' : ''}">
+        <button class="d1x-tick" data-d1-memo="${esc(x.id)}" aria-pressed="${on}" aria-label="${on ? '아직' : '외움'}으로 바꾸기">${on ? ic('check') : ''}</button>
+        <span class="d1x-mtext">${x.html ? x.t : esc(x.t)}</span>
+        <span class="d1x-mk">${esc(x.k)}</span></li>`;
+    }).join('');
+    return d1Card(4, '암기 <em>소거 토글</em>',
+      '외운 항목은 접어 두고, 아직인 것만 모아 회독합니다. 선택은 이 기기에 저장됩니다.',
+      `${d1SubjChips(s)}
+      <div class="d1x-memobar">
+        <div class="d1x-filters" role="group" aria-label="암기 필터">
+          <button class="chip ${f === 'todo' ? 'on' : ''}" data-d1-mfilter="todo" aria-pressed="${f === 'todo'}">아직 ${items.length - done}</button>
+          <button class="chip ${f === 'done' ? 'on' : ''}" data-d1-mfilter="done" aria-pressed="${f === 'done'}">외움 ${done}</button>
+          <button class="chip ${f === 'all' ? 'on' : ''}" data-d1-mfilter="all" aria-pressed="${f === 'all'}">전체 ${items.length}</button>
+        </div>
+        <button class="btn btn-sm" data-d1-mreset>이 과목 초기화</button>
+      </div>
+      <ul class="d1x-memolist">${rows || '<li class="d1x-empty">표시할 항목이 없습니다 — <button class="d1x-link" data-d1-mfilter="all">전체 보기</button></li>'}</ul>`);
+  }
+
+  /* ============================ 05 · 스프린트 타이머 ============================ */
+  function d1SpToday() {
+    const st = store.get('d1sprint', null) || {};
+    const k = d1Key(new Date());
+    if (st.d !== k) return { d: k, n: 0, min: 0 };
+    return { d: k, n: st.n || 0, min: st.min || 0 };
+  }
+  function d1F5() {
+    const st = d1SpToday();
+    const left = D1X.sp.left;
+    const leftSlots = d1Slots().filter((x) => x.en.getTime() > Date.now()).length;
+    return d1Card(5, '스프린트 타이머 · <em>오늘 회독</em>',
+      '쉬는 시간·야자 직전처럼 짧게 몰아칠 때 씁니다. 끝나면 오늘 회독이 1 올라갑니다.',
+      `<div class="d1x-timer">
+        <div class="d1x-clock" id="d1xClock">${d1Clock(left * 60000)}</div>
+        <div class="d1x-tbtns" role="group" aria-label="타이머">
+          <button class="btn btn-sm" data-d1-timer="10">10분</button>
+          <button class="btn btn-pri btn-sm" data-d1-timer="25">25분</button>
+          <button class="btn btn-sm" data-d1-timer="15">15분</button>
+          <button class="btn btn-sm" data-d1-tstart="${D1X.sp.on ? '0' : '1'}">${D1X.sp.on ? '멈춤' : '시작'}</button>
+          <button class="btn btn-sm" data-d1-treset>리셋</button>
+        </div>
+        <div class="d1x-counters">
+          <div><b>${st.n}</b><span>오늘 회독</span></div>
+          <div><b>${st.min}</b><span>오늘 집중(분)</span></div>
+          <div><b>${leftSlots}</b><span>남은 교시</span></div>
+        </div>
+      </div>`);
+  }
+
+  /* ============================ 06 · 30초 훑기 ============================ */
+  function d1F6() {
+    const list = d1SwiftItems();
+    return d1Card(6, '30초 <em>초고속 훑기</em>',
+      '최종점검·공식·키워드만 큰 글씨로 넘깁니다. 3초에 하나씩, 30초면 한 바퀴.',
+      `<div class="d1x-swatch">
+        <div class="d1x-swprev" aria-hidden="true">${list.slice(0, 3).map((x) => `<span>${esc(String(x.t).replace(/<[^>]+>/g, ''))}</span>`).join('')}</div>
+        <button class="btn btn-pri" data-d1-swift="1">30초 훑기 시작 (${list.length}장)</button>
+        <p class="d1x-hint">${esc(d1TomorrowSubjects().join(' · '))} 기준 · 좌우로 넘기거나 화면을 눌러 다음 장으로.</p>
+      </div>`);
+  }
+
+  /* ============================ 07 · 실수 방지 체크 ============================ */
+  const D1_CHECK = [
+    { t: 'OMR 마킹은 문항 번호를 소리 없이 짚고 한 칸씩 — 밀림이 가장 흔한 감점', g: '공통' },
+    { t: '답안지 옮겨 적기: 마지막 5분은 새 문제 대신 옮긴 답 검산', g: '공통' },
+    { t: '모르는 문항은 표시만 하고 넘기기 — 1문항에 3분 이상 쓰지 않기', g: '공통' },
+    { t: 'v = fλ 는 f·λ가 반비례 — 파장이 길면 진동수가 작다', g: '물리학Ⅰ' },
+    { t: '진폭은 2A로 쓰는 자리가 있다 — A(최댓값)와 진폭을 바꿔 쓰지 않기', g: '물리학Ⅰ' },
+    { t: 'E = hc/λ — 파장이 길수록 에너지는 작다(방향·부호 확인)', g: '물리학Ⅰ' },
+    { t: 'C = εS/d — d는 분모, 간격이 커지면 C는 작아진다', g: '물리학Ⅰ' },
+    { t: '정적분 넓이는 절댓값 — 교점을 먼저 찾아 구간을 나눈다', g: '미적분Ⅰ' },
+    { t: '기함수 대칭이면 ∫₋ₐᵃ f = 0 — 우함수는 2∫₀ᵃ로 바꿔 계산', g: '미적분Ⅰ' },
+    { t: '적분 계산은 마지막에 부호·계수를 한 번 더 확인', g: '미적분Ⅰ' },
+    { t: '독서: 선택지가 본문에 없는 정보를 붙이면 오답 — 근거 문단을 손으로 짚기', g: '독서와작문' },
+    { t: '제목·주제는 “글 전체를 덮는가” 하나로 판정', g: '독서와작문' },
+    { t: '생명과학: 표현형 비를 먼저 판정하고 인자형을 확정', g: '생명과학' },
+    { t: '영어Ⅱ: 어법은 주어·동사 수 일치부터 — 빈칸은 문장 구조 먼저', g: '영어Ⅱ' },
+    { t: '정치: 정족수·임기 같은 숫자는 표로 정리해 두고 본다', g: '정치' },
+    { t: '시험 15분 전 도착 · 물·화장실은 시작 전에 끝내기', g: '공통' },
+  ];
+  function d1F7() {
+    const done = store.get('d1chk', {}) || {};
+    const n = D1_CHECK.filter((x, i) => done['c' + i]).length;
+    const rows = D1_CHECK.map((x, i) => {
+      const on = !!done['c' + i];
+      return `<li class="d1x-chk${on ? ' on' : ''}">
+        <button class="d1x-tick" data-d1-chk="c${i}" aria-pressed="${on}" aria-label="${esc(x.t)}">${on ? ic('check') : ''}</button>
+        <span class="d1x-ctext">${esc(x.t)}</span><span class="d1x-ctag">${esc(x.g)}</span></li>`;
+    }).join('');
+    return d1Card(7, '실전 <em>실수 방지</em> 체크리스트',
+      '시험 시작 전 1분, 이 목록만 훑어도 아까운 감점이 줄어듭니다.',
+      `<p class="d1x-count">${n} / ${D1_CHECK.length} 확인</p>
+      <ul class="d1x-chklist">${rows}</ul>`);
+  }
+
+  /* ============================ 08 · O/X 스피드 퀴즈 ============================ */
+  function d1QuizStart(subj, salt) {
+    const list = d1QuizSet(subj, salt);
+    D1X.q = { subj: subj, list: list, i: 0, score: 0, picked: null, wrong: [], salt: salt || 0 };
+  }
+  function d1F8() {
+    if (!D1X.q || D1X.q.subj !== D1X.subj) d1QuizStart(D1X.subj);
+    const q = D1X.q, list = q.list;
+    if (!list.length) {
+      return d1Card(8, 'O/X · <em>1줄 스피드 퀴즈</em>', '10문항 · 즉시 채점·해설',
+        `${d1SubjChips(q.subj)}<p class="d1x-empty">이 과목의 문제 데이터를 찾지 못했습니다.</p>`);
+    }
+    const done = q.i >= list.length;
+    let body = '';
+    if (done) {
+      const pct = Math.round(q.score / list.length * 100);
+      body = `<div class="d1x-score"><b>${q.score}<span>/${list.length}</span></b>
+        <p>${pct >= 80 ? '아주 좋습니다 — 내일 그대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
+        <div class="d1x-sbtns"><button class="btn btn-pri btn-sm" data-d1-qretry="1">새 10문항</button></div></div>
+        ${q.wrong.length ? `<ul class="d1x-wrong">${q.wrong.map((w) => `<li><b>${w.ans ? 'O' : 'X'}</b><span>${esc(w.q)}</span><em>${esc(w.why)}</em></li>`).join('')}</ul>` : ''}`;
+    } else {
+      const it = list[q.i];
+      const picked = q.picked;
+      body = `<div class="d1x-qhead"><span class="d1x-qn">${q.i + 1}<i>/${list.length}</i></span>
+        <span class="d1x-qunit">${esc(it.unit)}</span><span class="d1x-qscore">맞음 ${q.score}</span></div>
+        <p class="d1x-qtext">${esc(it.q)}</p>
+        <div class="d1x-ox" role="group" aria-label="O 또는 X">
+          <button class="d1x-oxbtn ${picked === true ? (it.ans ? 'right' : 'wrong') : ''}" data-d1-ans="1" ${picked !== null ? 'disabled' : ''}>O</button>
+          <button class="d1x-oxbtn ${picked === false ? (!it.ans ? 'right' : 'wrong') : ''}" data-d1-ans="0" ${picked !== null ? 'disabled' : ''}>X</button>
+        </div>
+        ${picked !== null ? `<div class="d1x-fb ${picked === it.ans ? 'ok' : 'no'}">
+          <b>${picked === it.ans ? '정답' : '오답'} · 정답은 ${it.ans ? 'O' : 'X'}</b>
+          <p>${esc(it.why)}</p>
+          <button class="btn btn-pri btn-sm" data-d1-qnext="1">${q.i + 1 === list.length ? '결과 보기' : '다음 문항'}</button></div>` : '<p class="d1x-hint">맞으면 O, 틀리면 X. 고르면 바로 해설이 나옵니다.</p>'}`;
+    }
+    return d1Card(8, 'O/X · <em>1줄 스피드 퀴즈</em>', '10문항 · 즉시 채점·해설 — 08번 최종점검·함정 데이터에서 뽑았습니다.', d1SubjChips(q.subj) + body);
+  }
+
+  /* ============================ 09 · 3일 보드 ============================ */
+  function d1F9() {
+    const done = store.get('d1chk', {}) || {};
+    const prep = [
+      ['학생증·수험 표시', 'p0'], ['필기도구(검정·빨강)', 'p1'], ['지우개·수정테이프', 'p2'],
+      ['손목시계', 'p3'], ['물·간식', 'p4'], ['교과서·정리 노트', 'p5'],
+    ];
+    const prepRows = prep.map(([t, k]) => {
+      const on = !!done[k];
+      return `<li class="d1x-chk${on ? ' on' : ''}"><button class="d1x-tick" data-d1-chk="${k}" aria-pressed="${on}" aria-label="${esc(t)}">${on ? ic('check') : ''}</button><span class="d1x-ctext">${esc(t)}</span></li>`;
+    }).join('');
+    const routine = [
+      ['오늘 밤', '01:00 전 취침 — 04번 소거 토글로 아직인 것만 마무리'],
+      ['기상', '07:00 기상 · 세수 → 아침 식사(가볍게)'],
+      ['출발', '08:20 ~ 08:30 등교 · 시험 15분 전 착석'],
+      ['1교시 전', '15분 압축팩(01번) 소리 없이 훑기'],
+      ['교시 사이', '10분 쉬는 시간 — 다음 과목 치트 1장만'],
+      ['끝난 뒤', '바로 복기하지 않기 — 다음 날 과목으로 전환'],
+    ];
+    const days = EXAM_DAYS.map((day) => `<div class="d1x-daycard">
+      <h3>${esc(day.lab)}<span>${esc(day.note)}</span></h3>
+      ${day.slots.map((s) => `<div class="d1x-dslot"><span class="p">${s.p}교시</span>
+        <b>${esc(s.subjs.join(' · '))}</b><small>${esc(s.time)}</small></div>`).join('')}
+    </div>`).join('');
+    return d1Card(9, '3일 시간표 · <em>준비물 · 컨디션</em>',
+      '월(독서와작문·물리학Ⅰ) / 화(정치·영어Ⅱ) / 수(생명과학·미적분Ⅰ) — 교시 시각 그대로.',
+      `<div class="d1x-days">${days}</div>
+      <div class="d1x-board">
+        <div><h4>준비물</h4><ul class="d1x-chklist tight">${prepRows}</ul></div>
+        <div><h4>컨디션 루틴</h4><ul class="d1x-routine">${routine.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></div>
+      </div>`);
+  }
+
+  /* ============================ 10 · 밤/아침 분배기 ============================ */
+  function d1SplitPlan() {
+    const now = new Date();
+    const nightEnd = new Date(now.getTime());
+    nightEnd.setHours(1, 0, 0, 0);
+    if (nightEnd <= now) nightEnd.setDate(nightEnd.getDate() + 1);
+    const nightMin = Math.max(0, Math.round((nightEnd - now) / 60000));
+    const morning = Math.max(0, Math.round((nightMin - 10)));
+    const subs = d1TomorrowSubjects();
+    const s1 = subs[0] || '1교시 과목', s2 = subs[1] || subs[0] || '2교시 과목';
+    const n1 = Math.round(morning * 0.55), n2 = Math.max(0, morning - n1 - 10);
+    return {
+      now: now,
+      nightMin: nightMin,
+      rows: [
+        { w: d1HM(now) + ' ~ 01:00', min: nightMin, what: s1 + ' 함정·소거 토글 → ' + s2 + ' 공식 정리', how: '03·04번으로 아직인 항목만, 25분 스프린트 2회' },
+        { w: '01:00 ~ 07:00', min: 360, what: '취침', how: '수면이 마지막 회독보다 낫습니다 — 6시간은 확보' },
+        { w: '07:00 ~ 08:00', min: 60, what: '아침 식사 · 1교시 압축팩 훑기(01번)', how: '새로 외우지 않기 — 눈으로만 15분' },
+        { w: '08:00 ~ 08:40', min: 40, what: '08번 최종점검 · 07번 실수 체크', how: '큰 글씨 훑기(06번) 1~2바퀴' },
+      ],
+    };
+  }
+  function d1F10() {
+    const p = d1SplitPlan();
+    const rows = p.rows.map((r) => `<tr><td class="d1x-td-w">${esc(r.w)}</td><td class="d1x-td-m">${r.min}분</td>
+      <td><b>${esc(r.what)}</b><small>${esc(r.how)}</small></td></tr>`).join('');
+    return d1Card(10, '오늘 밤 vs <em>내일 아침</em>',
+      '남은 시간을 실제 시각으로 계산해 나눠 줍니다. 새로고침하면 지금 시각으로 다시 잡습니다.',
+      `<p class="d1x-count">지금 <b>${esc(d1HM(p.now))}</b> · 취침까지 <b>${p.nightMin}분</b> — 그중 공부는 25분 스프린트로 끊어서.</p>
+      <div class="d1x-tblwrap"><table class="d1x-tbl"><thead><tr><th>시간대</th><th>분</th><th>무엇을</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="d1x-packbar"><button class="btn btn-sm" data-d1-rerun="1">지금 기준 다시 계산</button>
+      <span class="d1x-hint">잠은 줄이지 말고, 남은 시간은 25분 단위로 끊는 편이 기억이 오래 갑니다.</span></div>`);
+  }
+
+  /* ============================ 화면 ============================ */
+  function v103View() {
+    const n = d1Next();
+    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : examInfo().label + ' · 내일');
+    const head = `${n.slot ? esc(n.slot.lab + ' ' + n.slot.p + '교시 ' + n.slot.subjs.join(' · ')) : '2차고사 3일'}`;
+    const nav = [
+      [1, '압축팩'], [2, '카운트다운'], [3, '함정'], [4, '소거'], [5, '스프린트'],
+      [6, '30초 훑기'], [7, '실수 체크'], [8, 'O/X 퀴즈'], [9, '3일 보드'], [10, '밤·아침'],
+    ].map(([i, t]) => `<button class="d1x-navb" data-d1-jump="d1f${i}">${d1Pad(i)} <span>${t}</span></button>`).join('');
+    return `${chrome('#/d1')}
+    <main class="wrap d1x" id="d1x">
+      <section class="d1x-hero">
+        <div class="d1x-hero-l">
+          <span class="d1x-kicker">D-1 실전 센터 · 10가지</span>
+          <h1 class="d1x-h1">${lab}<em>${head}</em></h1>
+          <p class="d1x-lede">내일 09:10부터 3일간 6과목. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.</p>
+        </div>
+        <div class="d1x-hero-r">
+          <div class="d1x-big"><b id="d1xHeroCd">${n.state === 'done' ? '—' : d1Clock(n.ms)}</b><span>${n.state === 'now' ? '시험 종료까지' : '다음 시험까지'}</span></div>
+          <a class="btn btn-pri btn-sm" href="#/d3">${esc(examInfo().label)} 집중 모드</a>
+        </div>
+      </section>
+      <nav class="d1x-nav" aria-label="D-1 기능 10종 바로가기">${nav}</nav>
+      ${d1F1()}${d1F2()}${d1F3()}${d1F4()}${d1F5()}${d1F6()}${d1F7()}${d1F8()}${d1F9()}${d1F10()}
+      ${footer()}
+    </main>`;
+  }
+
+  /* ============================ 상호작용 ============================ */
+  function d1Rerender() {
+    const app = document.getElementById('d1x');
+    if (!app) return;
+    const y = window.scrollY;
+    const box = app.closest('#app') || app.parentElement;
+    if (box) box.innerHTML = v103View();
+    window.scrollTo({ top: y, left: 0, behavior: 'auto' });
+    d1Ticker();
+  }
+  function d1Ticker() {
+    if (D1X.tick) { clearInterval(D1X.tick); D1X.tick = null; }
+    if (!document.getElementById('d1x')) return;
+    const step = () => {
+      const cd = document.getElementById('d1xCd');
+      const hero = document.getElementById('d1xHeroCd');
+      const n = d1Next();
+      if (cd) cd.textContent = n.state === 'done' ? '종료' : d1Clock(n.ms);
+      if (hero) hero.textContent = n.state === 'done' ? '—' : d1Clock(n.ms);
+      $$('[data-d1-left]').forEach((el) => {
+        const t = el.getAttribute('data-d1-left');
+        const st = new Date(t.replace(' ', 'T') + ':00');
+        const left = st.getTime() - Date.now();
+        el.textContent = left > 0 ? d1Span(left) : '진행/지남';
+      });
+    };
+    step();
+    D1X.tick = setInterval(step, 1000);
+  }
+  function d1TimerPaint() {
+    const c = document.getElementById('d1xClock');
+    if (c) c.textContent = d1Clock(D1X.sp.left * 60000);
+    const b = document.querySelector('[data-d1-tstart]');
+    if (b) { b.setAttribute('data-d1-tstart', D1X.sp.on ? '0' : '1'); b.textContent = D1X.sp.on ? '멈춤' : '시작'; }
+  }
+  function d1TimerRun(on) {
+    if (D1X.sp.iv) { clearInterval(D1X.sp.iv); D1X.sp.iv = null; }
+    D1X.sp.on = false;
+    if (!on) { d1TimerPaint(); return; }
+    if (D1X.sp.left <= 0) { try { toast('먼저 10·15·25분 중 하나를 고르세요'); } catch (e) { } return; }
+    D1X.sp.on = true;
+    D1X.sp.iv = setInterval(() => {
+      D1X.sp.left = Math.max(0, D1X.sp.left - 1 / 60);
+      d1TimerPaint();
+      if (D1X.sp.left <= 0) {
+        clearInterval(D1X.sp.iv); D1X.sp.iv = null; D1X.sp.on = false;
+        const st = d1SpToday();
+        store.set('d1sprint', { d: st.d, n: st.n + 1, min: Math.round(st.min + (D1X.sp.min || 1)) });
+        D1X.sp.left = 0;
+        try { toast('스프린트 완료 · 오늘 회독 ' + (st.n + 1) + '회'); } catch (e) { }
+        d1Rerender();
+      }
+    }, 1000);
+    d1TimerPaint();
+  }
+  function d1StartTimer(min) {
+    D1X.sp.min = min; D1X.sp.left = min;
+    d1TimerPaint();
+    d1TimerRun(true);
+    const el = document.getElementById('d1f5');
+    if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    try { toast(min + '분 스프린트 시작'); } catch (e) { }
+  }
+
+  /* ---------- 06 오버레이 ---------- */
+  function d1SwiftClose() {
+    if (D1X.sw.iv) { clearInterval(D1X.sw.iv); D1X.sw.iv = null; }
+    const el = document.getElementById('d1xSwift');
+    if (el) el.remove();
+    document.documentElement.removeAttribute('data-d1-swift');
+  }
+  function d1SwiftPaint() {
+    const el = document.getElementById('d1xSwift');
+    if (!el) return;
+    const list = D1X.sw.list, i = D1X.sw.i;
+    const it = list[i];
+    if (!it) { d1SwiftClose(); return; }
+    el.querySelector('.d1x-sw-k').textContent = it.k + ' · ' + it.s;
+    el.querySelector('.d1x-sw-t').innerHTML = String(it.t).replace(/<[^>]+>/g, '');
+    el.querySelector('.d1x-sw-n').textContent = (i + 1) + ' / ' + list.length;
+    el.querySelector('.d1x-sw-bar i').style.width = Math.round((i + 1) / list.length * 100) + '%';
+  }
+  function d1SwiftOpen() {
+    const list = d1SwiftItems();
+    if (!list.length) { try { toast('훑을 카드가 없습니다'); } catch (e) { } return; }
+    D1X.sw.list = list; D1X.sw.i = 0;
+    const el = document.createElement('div');
+    el.id = 'd1xSwift';
+    el.className = 'd1x-swift';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-label', '30초 초고속 훑기');
+    el.innerHTML = `<div class="d1x-sw-in">
+      <div class="d1x-sw-top"><span class="d1x-sw-k"></span><span class="d1x-sw-n"></span>
+        <button class="icon-btn" data-d1-swclose="1" aria-label="닫기">${ic('close')}</button></div>
+      <div class="d1x-sw-body"><p class="d1x-sw-t"></p></div>
+      <div class="d1x-sw-bar"><i></i></div>
+      <div class="d1x-sw-foot"><button class="btn btn-sm" data-d1-swstep="-1">이전</button>
+        <button class="btn btn-pri btn-sm" data-d1-swstep="1">다음</button>
+        <span class="d1x-sw-tip">누르면 다음 장 · ESC 닫기</span></div>
+    </div>`;
+    document.body.appendChild(el);
+    document.documentElement.setAttribute('data-d1-swift', '1');
+    d1SwiftPaint();
+    D1X.sw.iv = setInterval(() => {
+      if (D1X.sw.i + 1 >= D1X.sw.list.length) { d1SwiftClose(); return; }
+      D1X.sw.i++; d1SwiftPaint();
+    }, 3000);
+  }
+
+  /* ---------- 라우트 ---------- */
+  function v103After(h) {
+    const on = (h || '').indexOf('#/d1') === 0;
+    if (!on) {
+      if (D1X.tick) { clearInterval(D1X.tick); D1X.tick = null; }
+      d1SwiftClose();
+      try { d1HomeCard(h); } catch (e) { }
+      return;
+    }
+    d1Ticker();
+    // 홈·D-3에서 들어온 경우엔 위에서부터
+    if (!(h || '').startsWith('#/d1#')) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+  }
+
+  /* 홈·집중 모드에 D-1 실전 센터 입구를 붙인다 */
+  function d1HomeCard(h) {
+    const main = document.querySelector('#app > main');
+    if (!main || main.querySelector('.d1x-cta')) return;
+    if (!(h === '#/' || h === '' || (h || '').indexOf('#/d3') === 0)) return;
+    const n = d1Next();
+    const lab = n.state === 'done' ? '2차고사 종료' : (n.slot ? n.slot.lab + ' ' + n.slot.p + '교시 ' + n.slot.subjs.join(' · ') : '');
+    const left = n.state === 'done' ? '' : d1Span(n.ms) + ' 남음';
+    const el = document.createElement('a');
+    el.className = 'd1x-cta';
+    el.href = '#/d1';
+    el.innerHTML = `<span class="d1x-cta-k">D-1 실전 센터 · 10가지</span>
+      <b>${esc(lab)}</b>
+      <span class="d1x-cta-m">압축팩 · 카운트다운 · 함정 · 소거 토글 · 스프린트 · O/X 퀴즈 · 밤/아침 분배${left ? ' — ' + esc(left) : ''}</span>
+      <span class="d1x-cta-go">열기 →</span>`;
+    main.insertBefore(el, main.firstChild);
+  }
+
+  /* ---------- 이벤트(문서 위임) ---------- */
+  document.addEventListener('click', (e) => {
+    const t = e.target; if (!t || !t.closest) return;
+    const hit = (sel) => t.closest(sel);
+
+    const jump = hit('[data-d1-jump]');
+    if (jump) {
+      e.preventDefault();
+      const el = document.getElementById(jump.getAttribute('data-d1-jump'));
+      if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    if (hit('[data-d1-subj]')) {
+      e.preventDefault();
+      const s = hit('[data-d1-subj]').getAttribute('data-d1-subj');
+      D1X.subj = s;
+      if (!D1X.q || D1X.q.subj !== s) d1QuizStart(s);
+      if (document.getElementById('d1x')) d1Rerender();
+      return;
+    }
+    const mf = hit('[data-d1-mfilter]');
+    if (mf) { e.preventDefault(); D1X.memoFilter = mf.getAttribute('data-d1-mfilter'); d1Rerender(); return; }
+    const mt = hit('[data-d1-memo]');
+    if (mt) {
+      e.preventDefault();
+      const key = mt.getAttribute('data-d1-memo');
+      const memo = store.get('d1memo', {}) || {};
+      if (memo[key]) delete memo[key]; else memo[key] = 1;
+      store.set('d1memo', memo);
+      d1Rerender(); return;
+    }
+    if (hit('[data-d1-mreset]')) {
+      e.preventDefault();
+      const memo = store.get('d1memo', {}) || {};
+      Object.keys(memo).forEach((k) => { if (k.indexOf(D1X.subj + '|') === 0) delete memo[k]; });
+      store.set('d1memo', memo); d1Rerender(); return;
+    }
+    const tt = hit('[data-d1-timer]');
+    if (tt) { e.preventDefault(); d1StartTimer(Number(tt.getAttribute('data-d1-timer')) || 10); return; }
+    const ts = hit('[data-d1-tstart]');
+    if (ts) { e.preventDefault(); d1TimerRun(ts.getAttribute('data-d1-tstart') !== '0'); return; }
+    if (hit('[data-d1-treset]')) { e.preventDefault(); d1TimerRun(false); D1X.sp.left = D1X.sp.min || 0; d1TimerPaint(); return; }
+    const chk = hit('[data-d1-chk]');
+    if (chk) {
+      e.preventDefault();
+      const k = chk.getAttribute('data-d1-chk');
+      const done = store.get('d1chk', {}) || {};
+      if (done[k]) delete done[k]; else done[k] = 1;
+      store.set('d1chk', done); d1Rerender(); return;
+    }
+    const ans = hit('[data-d1-ans]');
+    if (ans && D1X.q) {
+      e.preventDefault();
+      if (D1X.q.picked !== null) return;
+      const v = ans.getAttribute('data-d1-ans') === '1';
+      const it = D1X.q.list[D1X.q.i];
+      D1X.q.picked = v;
+      if (v === it.ans) D1X.q.score++;
+      else D1X.q.wrong.push({ q: it.q, ans: it.ans, why: it.why });
+      d1Rerender(); return;
+    }
+    if (hit('[data-d1-qnext]')) {
+      e.preventDefault();
+      if (!D1X.q) return;
+      D1X.q.i++; D1X.q.picked = null; d1Rerender(); return;
+    }
+    if (hit('[data-d1-qretry]')) { e.preventDefault(); d1QuizStart(D1X.subj, (D1X.q ? D1X.q.salt : 0) + 1); d1Rerender(); return; }
+    if (hit('[data-d1-swift]')) { e.preventDefault(); d1SwiftOpen(); return; }
+    if (hit('[data-d1-swclose]')) { e.preventDefault(); d1SwiftClose(); return; }
+    const sw = hit('[data-d1-swstep]');
+    if (sw) {
+      e.preventDefault();
+      const d = Number(sw.getAttribute('data-d1-swstep')) || 1;
+      D1X.sw.i = Math.max(0, Math.min(D1X.sw.list.length - 1, D1X.sw.i + d));
+      d1SwiftPaint();
+      if (D1X.sw.iv) { clearInterval(D1X.sw.iv); D1X.sw.iv = null; }
+      return;
+    }
+    if (hit('[data-d1-rerun]')) { e.preventDefault(); d1Rerender(); try { toast('지금 시각으로 다시 계산했습니다'); } catch (e) { } return; }
+  }, true);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.getElementById('d1xSwift')) { d1SwiftClose(); }
+    if (!document.getElementById('d1xSwift')) return;
+    if (e.key === 'ArrowRight' || e.key === ' ') {
+      const b = document.querySelector('[data-d1-swstep="1"]');
+      if (b) { e.preventDefault(); b.click(); }
+    } else if (e.key === 'ArrowLeft') {
+      const b = document.querySelector('[data-d1-swstep="-1"]');
+      if (b) { e.preventDefault(); b.click(); }
+    }
+  });
+  /* V103_END */
 
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);

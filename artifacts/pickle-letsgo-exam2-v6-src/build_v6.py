@@ -318,6 +318,13 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         css = css + '\n' + open(v100_css, encoding='utf-8').read()
     # FSIZE — 각 레이어의 px 글자를 calc(px * --fscale)로 다시 쓴 자동 생성 파일(tools_gen_fsize_1206.py).
     #   맨 마지막에 실려야 스킨·레이어의 고정 px보다 세다.
+    #   (v103 레이어는 fsize 생성 뒤에도 살아 있도록 그 직전에 끼운다.)
+    v103_css = os.path.join(ROOT, 'src', 'v103.css')
+    if os.path.exists(v103_css):
+        css = css + '\n' + open(v103_css, encoding='utf-8').read()
+    v104_css = os.path.join(ROOT, 'src', 'v104.css')
+    if os.path.exists(v104_css):
+        css = css + '\n' + open(v104_css, encoding='utf-8').read()
     fsize_css = os.path.join(ROOT, 'src', 'fsize.gen.css')
     if os.path.exists(fsize_css):
         css = css + '\n' + open(fsize_css, encoding='utf-8').read()
@@ -374,15 +381,14 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v100 = os.path.join(ROOT, 'src', 'v100.js')
     if os.path.exists(v100) and '  /* V100_INSERT */' in js:
         js = js.replace('  /* V100_INSERT */', open(v100, encoding='utf-8').read())
-    # v97 — 스크롤 배경 120프레임(assets/bg_frames/)·12초 영상 기본 주소.
-    #   분할본(tools_split_*.py)은 이 값을 빈 문자열·상대경로로 바꿔 같은 폴더의 정적 파일을 받는다.
-    bg_dir = os.path.join(ROOT, 'assets', 'bg_frames')
-    if os.path.isdir(bg_dir):
-        n_bg = len([f for f in os.listdir(bg_dir) if f.lower().endswith('.jpg')])
-        assert n_bg == 120, '배경 프레임 120장 확인(현재 %d장)' % n_bg
+    # V103 레이어 — 2026-12-06(pickle-letsgo): D-1 실전 센터 10가지(#/d1).
+    #   v100 뒤(부팅 직전)에 합치고, 기존 함수·데이터는 읽기만 한다.
+    v103 = os.path.join(ROOT, 'src', 'v103.js')
+    if os.path.exists(v103) and '  /* V103_INSERT */' in js:
+        js = js.replace('  /* V103_INSERT */', open(v103, encoding='utf-8').read())
+    # v97 — 고해상도 3D 다크 배경은 사진·영상 없이 기기에서 직접 그린다.
+    #   (v103에서 책상 사진 120프레임·12초 MP4를 걷어냈다 — 배포 용량 8MB 절약)
     payload = (
-        'window.BG_FRAME_BASE="https://junyoung3723.github.io/jarvis-field-notes/exam2/bg_frames/";\n'
-        'window.BG_VIDEO_URL="https://junyoung3723.github.io/jarvis-field-notes/exam2/study-scroll-video-12cuts.mp4";\n'
         # v96 — 8단 3D 그림 기본 주소(끝에 info8_img/를 붙이지 않는다: 카드 경로가 이미 info8_img/…다).
         # GitHub Pages 대신 deed.page 그림 사이트 3곳을 쓰고, 회차별 담당 사이트는
         # window.INFO8_IMG_SPLIT이 정한다(v6.js if8ImgUrl). 맵에 없는 회차만 이 기본 주소를 쓴다.

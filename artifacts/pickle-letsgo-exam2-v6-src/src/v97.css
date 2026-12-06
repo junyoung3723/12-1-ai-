@@ -1,18 +1,21 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   V97 — 2026-12-06 (pickle-hanbyeol)
-   스크롤 연동 120프레임 배경(#scroll-bg-canvas) · 「가」 메뉴 배경 3모드 · 프레임 배지
-   · v96(둥근 글씨체 기본) 위에 얹는 레이어 — 글꼴·테마 규칙은 건드리지 않는다.
-   · 규칙은 #v97- / .v97- 접두사와 html[data-bg]에만 건다(다른 레이어를 건드리지 않는다).
+   V97 — 2026-12-06 (pickle-letsgo) · v103 다시 씀
+   고해상도 3D 다크 배경(#scroll-bg-canvas) · 「가」 메뉴 배경 3모드 · 깊이 배지
+   · 사진 120프레임을 없애고 실시간 렌더(오로라·원근 그리드·별밭)로 바꿨다.
+     캔버스는 DPR에 맞춰 픽셀을 잡으므로 확대·고밀도 화면에서도 흐려지지 않는다.
+   · 규칙은 #scroll-bg-canvas / #v97- / .v97- 접두사와 html[data-bg]에만 건다.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 /* ───────────── 배경 캔버스 — 페이지 뒤 고정 ───────────── */
 #scroll-bg-canvas{
   position:fixed;inset:0;z-index:-1;display:block;pointer-events:none;
-  opacity:0;transition:opacity .45s ease;
-  background:#0B0C10;
+  opacity:0;transition:opacity .5s ease;
+  background:#07080d;
+  contain:strict;
 }
-html[data-bg="video"] #scroll-bg-canvas{opacity:1}
-html[data-bg="off"] #scroll-bg-canvas,html[data-bg="particles"] #scroll-bg-canvas{opacity:0}
+html[data-bg="aurora"] #scroll-bg-canvas{opacity:1}
+html[data-bg="off"] #scroll-bg-canvas,
+html[data-bg="particles"] #scroll-bg-canvas{opacity:0}
 /* 배경화면(#wp)을 고른 기기에서는 그 배경이 위에 오므로 캔버스를 숨긴다 */
 html[data-wp] #scroll-bg-canvas{display:none}
 
@@ -29,23 +32,29 @@ html[data-wp] #scroll-bg-canvas{display:none}
 /* v95의 '움직이는 배경' 토글은 이 3모드가 대신한다(입자 캔버스 = 켜짐) */
 .v95vmenu [data-v95-motion-toggle]{display:none}
 
-/* ───────────── 프레임 배지 🎬 001 / 120 ───────────── */
+/* ───────────── 깊이 배지 — 스크롤 진행도 % ───────────── */
 #v97-badge{position:fixed;right:14px;bottom:14px;z-index:60;display:none;align-items:center;gap:6px;
   padding:5px 6px 5px 10px;border-radius:999px;border:1px solid var(--line2);
   background:color-mix(in srgb,var(--paper) 88%,transparent);
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   box-shadow:0 6px 22px rgba(0,0,0,.28);font-size:var(--t4);color:var(--ink2);white-space:nowrap}
 #v97-badge[data-on="1"]{display:inline-flex}
-#v97-badge .v97-bnum{font-family:var(--mono);letter-spacing:.02em;display:inline-flex;align-items:baseline;gap:3px}
-#v97-badge .v97-bnum b{font-weight:var(--w2);color:var(--ink)}
+#v97-badge .v97-bnum{font-family:var(--mono);letter-spacing:.02em;display:inline-flex;align-items:baseline;gap:2px}
+#v97-badge .v97-bnum b{font-weight:var(--w2);color:var(--ink);font-variant-numeric:tabular-nums}
 #v97-badge .v97-bnum i{font-style:normal;color:var(--ink3)}
 #v97-badge .v97-blink{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;
-  border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:var(--t4)}
+  border:1px solid var(--line2);color:var(--ink);text-decoration:none;font-size:var(--t4);
+  font-family:var(--mono);letter-spacing:.02em}
 #v97-badge .v97-blink:hover{border-color:var(--acc);color:var(--acc)}
-#v97-badge .v97-blink::before{content:"▶";font-size:8px;line-height:1}
+#v97-badge .v97-blink::before{content:""}
+
 @media(max-width:860px){
   #v97-badge{right:10px;bottom:calc(84px + env(safe-area-inset-bottom));padding:4px 5px 4px 9px}
 }
 @media(prefers-reduced-motion:reduce){
   #scroll-bg-canvas{transition:none}
+}
+/* 인쇄 — 배경은 잉크를 잡아먹기만 한다 */
+@media print{
+  #scroll-bg-canvas{display:none}
 }

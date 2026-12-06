@@ -57,7 +57,7 @@ function v100Footer() {
 /* ───────────────────────── 플로팅 배지 ───────────────────────── */
 function v100BadgeOn() {
   const v = store.get('v100badge', null);
-  // 첫 방문: 작은 원형으로 시작 — 본문·버튼을 가리지 않는다. 누르면 숫자·12초 영상이 펼쳐진다.
+  // 첫 방문: 작은 원형으로 시작 — 본문·버튼을 가리지 않는다. 누르면 깊이 숫자·D-1 바로가기가 펼쳐진다.
   if (v === null || typeof v === 'undefined') return true;
   return v === true;
 }
@@ -71,8 +71,8 @@ function v100BadgeApply() {
       ? '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13L19 12z" fill="currentColor"/></svg>'
       : '−';
     b.setAttribute('aria-pressed', min ? 'true' : 'false');
-    b.setAttribute('aria-label', min ? '배경 프레임·12초 영상 배지 펼치기' : '배경 배지 접기');
-    b.title = min ? '배경 프레임·12초 영상 배지 펼치기' : '배지 접기';
+    b.setAttribute('aria-label', min ? '배경 깊이 배지 펼치기' : '배경 배지 접기');
+    b.title = min ? '배경 깊이 배지 펼치기' : '배지 접기';
   }
 }
 function v100BadgeInit() {
