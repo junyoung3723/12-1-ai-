@@ -179,6 +179,11 @@ def load():
     for t in raw['transcripts']:
         if t['id'] in _TITLE_FIX:
             t['title'] = _TITLE_FIX[t['id']]
+            # 전사본 본문에서도 지구과학(옆반) 문장을 걷어낸다 — 물리 문장만 남긴다.
+            _parts = re.split(r'(?<=[.!?])\s+|\n', t['body'])
+            _keep = [x for x in _parts if x.strip() and not ES.search(x)]
+            t['body'] = '\n'.join(_keep)
+            t['chars'] = len(t['body'])
     for _k, _v in list(ai.items()):
         pass
     DROP = 'h20261118kor'
