@@ -1,0 +1,755 @@
+{
+ "target": "http://127.0.0.1:8765/",
+ "data": {
+  "transcripts": 105,
+  "info8_cards": 840,
+  "figures": 1680,
+  "lectures": 105,
+  "split": [
+   35,
+   35,
+   35
+  ],
+  "fonts": [
+   "NanumSquareRoundB.woff2",
+   "NanumSquareRoundEB.woff2",
+   "NanumSquareRoundR.woff2"
+  ],
+  "errors": []
+ },
+ "page": {
+  "desktop": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "font": {
+    "attr": "round",
+    "bodyFam": "NanumSquareRound",
+    "fontCheck": true,
+    "loaded": [
+     "400:loaded",
+     "700:loaded",
+     "800:unloaded"
+    ],
+    "roundW": 417,
+    "fallbackW": 399,
+    "menu": [
+     "round*",
+     "sans",
+     "batang",
+     "myeongjo",
+     "mono"
+    ],
+    "prefFont": null,
+    "cmFont": ""
+   },
+   "overflow0": 0,
+   "fonts": {
+    "sans": {
+     "attr": "sans",
+     "fam": "\"Pretendard Variable\", Pretendard, -apple-sy",
+     "ov": 0
+    },
+    "batang": {
+     "attr": "batang",
+     "fam": "\"Gowun Batang\", \"Nanum Myeongjo\", Batang, 바탕",
+     "ov": 0
+    },
+    "myeongjo": {
+     "attr": "myeongjo",
+     "fam": "\"Iowan Old Style\", \"Palatino Linotype\", Pala",
+     "ov": 0
+    },
+    "mono": {
+     "attr": "mono",
+     "fam": "ui-monospace, SFMono-Regular, \"SF Mono\", D2C",
+     "ov": 0
+    },
+    "round": {
+     "attr": "round",
+     "fam": "NanumSquareRound, NanumSquareRoundOTF, \"Aria",
+     "ov": 0
+    }
+   },
+   "themes": {
+    "hix": {
+     "skin": "hix",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "editorial": {
+     "skin": "editorial",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "studio": {
+     "skin": "studio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "sepia": {
+     "skin": "sepia",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "crisp": {
+     "skin": "crisp",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "midnight": {
+     "skin": "midnight",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio": {
+     "skin": "folio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio-ivory": {
+     "skin": "folio-ivory",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "if8": {
+    "exam2-img-1.deed.page": {
+     "lec": "bz1023p3kor",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-1.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-2.deed.page": {
+     "lec": "h20261109p4phys",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-2.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-3.deed.page": {
+     "lec": "tr1130p2",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-3.deed.page": 16
+     },
+     "githubIo": 0
+    }
+   },
+   "if8Console": 0,
+   "if8Exception": 0
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "font": {
+    "attr": "round",
+    "bodyFam": "NanumSquareRound",
+    "fontCheck": true,
+    "loaded": [
+     "400:loaded",
+     "700:loaded",
+     "800:unloaded"
+    ],
+    "roundW": 417,
+    "fallbackW": 399,
+    "menu": [
+     "round*",
+     "sans",
+     "batang",
+     "myeongjo",
+     "mono"
+    ],
+    "prefFont": null,
+    "cmFont": ""
+   },
+   "overflow0": 0,
+   "fonts": {
+    "sans": {
+     "attr": "sans",
+     "fam": "\"Pretendard Variable\", Pretendard, -apple-sy",
+     "ov": 0
+    },
+    "batang": {
+     "attr": "batang",
+     "fam": "\"Gowun Batang\", \"Nanum Myeongjo\", Batang, 바탕",
+     "ov": 0
+    },
+    "myeongjo": {
+     "attr": "myeongjo",
+     "fam": "\"Iowan Old Style\", \"Palatino Linotype\", Pala",
+     "ov": 0
+    },
+    "mono": {
+     "attr": "mono",
+     "fam": "ui-monospace, SFMono-Regular, \"SF Mono\", D2C",
+     "ov": 0
+    },
+    "round": {
+     "attr": "round",
+     "fam": "NanumSquareRound, NanumSquareRoundOTF, \"Aria",
+     "ov": 0
+    }
+   },
+   "themes": {
+    "hix": {
+     "skin": "hix",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "editorial": {
+     "skin": "editorial",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "studio": {
+     "skin": "studio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "sepia": {
+     "skin": "sepia",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "crisp": {
+     "skin": "crisp",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "midnight": {
+     "skin": "midnight",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio": {
+     "skin": "folio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio-ivory": {
+     "skin": "folio-ivory",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "if8": {
+    "exam2-img-1.deed.page": {
+     "lec": "bz1023p3kor",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-1.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-2.deed.page": {
+     "lec": "h20261109p4phys",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-2.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-3.deed.page": {
+     "lec": "tr1130p2",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-3.deed.page": 16
+     },
+     "githubIo": 0
+    }
+   },
+   "if8Console": 0,
+   "if8Exception": 0
+  },
+  "w320": {
+   "console": 0,
+   "exception": 0,
+   "routes": {
+    "#/": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/today": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/school": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/progress": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/review": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/calendar": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/hub": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/apps": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info8": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/info4": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/cheat": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/comments": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tasks": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/pplx": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/links": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/data": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/mock": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/study-tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/tools": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/archive": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "#/scope": {
+     "overflow": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "font": {
+    "attr": "round",
+    "bodyFam": "NanumSquareRound",
+    "fontCheck": true,
+    "loaded": [
+     "400:loaded",
+     "700:loaded",
+     "800:unloaded"
+    ],
+    "roundW": 417,
+    "fallbackW": 399,
+    "menu": [
+     "round*",
+     "sans",
+     "batang",
+     "myeongjo",
+     "mono"
+    ],
+    "prefFont": null,
+    "cmFont": ""
+   },
+   "overflow0": 0,
+   "fonts": {
+    "sans": {
+     "attr": "sans",
+     "fam": "\"Pretendard Variable\", Pretendard, -apple-sy",
+     "ov": 0
+    },
+    "batang": {
+     "attr": "batang",
+     "fam": "\"Gowun Batang\", \"Nanum Myeongjo\", Batang, 바탕",
+     "ov": 0
+    },
+    "myeongjo": {
+     "attr": "myeongjo",
+     "fam": "\"Iowan Old Style\", \"Palatino Linotype\", Pala",
+     "ov": 0
+    },
+    "mono": {
+     "attr": "mono",
+     "fam": "ui-monospace, SFMono-Regular, \"SF Mono\", D2C",
+     "ov": 0
+    },
+    "round": {
+     "attr": "round",
+     "fam": "NanumSquareRound, NanumSquareRoundOTF, \"Aria",
+     "ov": 0
+    }
+   },
+   "themes": {
+    "hix": {
+     "skin": "hix",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "editorial": {
+     "skin": "editorial",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "studio": {
+     "skin": "studio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "sepia": {
+     "skin": "sepia",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "crisp": {
+     "skin": "crisp",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "midnight": {
+     "skin": "midnight",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio": {
+     "skin": "folio",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    },
+    "folio-ivory": {
+     "skin": "folio-ivory",
+     "ov": 0,
+     "console": 0,
+     "exception": 0
+    }
+   },
+   "if8": {
+    "exam2-img-1.deed.page": {
+     "lec": "bz1023p3kor",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-1.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-2.deed.page": {
+     "lec": "h20261109p4phys",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-2.deed.page": 16
+     },
+     "githubIo": 0
+    },
+    "exam2-img-3.deed.page": {
+     "lec": "tr1130p2",
+     "figs": 16,
+     "loaded": 16,
+     "miss": 0,
+     "hosts": {
+      "exam2-img-3.deed.page": 16
+     },
+     "githubIo": 0
+    }
+   },
+   "if8Console": 0,
+   "if8Exception": 0
+  }
+ },
+ "ok": true
+}

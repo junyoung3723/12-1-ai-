@@ -1154,8 +1154,25 @@
      1~4장은 기존 4단 카드 문구 그대로, 5~8장(비교·키워드·풀이·점검)은 새로 썼다.
      v94 — 카드마다 3D 구체화 그림 2장(fig1·fig2)과 한국어 캡션 한 줄을 함께 보여 준다.
      그림 경로: 정적 호스팅(deed.page·GitHub Pages)은 상대경로 info8_img/…,
-     단일 HTML·미니앱은 window.INFO8_IMG_BASE(호스팅 주소)를 앞에 붙인다. */
+     단일 HTML·미니앱은 window.INFO8_IMG_BASE(호스팅 주소)를 앞에 붙인다.
+     v96 — 그림 1,680장(약 53MB)은 deed.page 3개 사이트에 35회차씩 나눠 담는다.
+       window.INFO8_IMG_SPLIT = {회차 id: 1|2|3} (build_v6.py가 data/info8_img에서 만든다).
+       맵에 있는 회차는 해당 사이트에서, 없는 회차·로컬 배포본은 INFO8_IMG_BASE 상대경로로 받는다.
+       (`tools_patch_info8_split.py`로 배포 뒤에 덧대던 v95 방식을 소스·빌드에 정식 반영한 것) */
+  const IF8_IMG_HOSTS = ['https://exam2-img-1.deed.page/', 'https://exam2-img-2.deed.page/', 'https://exam2-img-3.deed.page/'];
   const IF8_IMG_BASE = () => (typeof window !== 'undefined' && window.INFO8_IMG_BASE) || '';
+  const IF8_IMG_SPLIT = () => (typeof window !== 'undefined' && window.INFO8_IMG_SPLIT) || null;
+  function if8ImgUrl(p) {
+    const s = String(p || '');
+    const m = /^info8_img\/([^/]+)\.jpg$/.exec(s);
+    const sp = IF8_IMG_SPLIT();
+    if (m && sp) {
+      const lec = m[1].replace(/_\d+_\d+$/, '');
+      const gi = sp[lec];
+      if (gi >= 1 && gi <= IF8_IMG_HOSTS.length) return IF8_IMG_HOSTS[gi - 1] + s;
+    }
+    return IF8_IMG_BASE() + s;
+  }
   const IF8_WEB = () => (typeof window !== 'undefined' && window.INFO8_WEB) || '';
   function if8Cap(c) {
     const t = IF8_T.find(x => x[0] === c.type) || IF8_T[0];
@@ -1165,7 +1182,7 @@
   function if8Fig(c, n) {
     const p = c['fig' + n];
     if (!p) return '';
-    return `<figure class="if8-fig"><div class="if8-figim"><img src="${esc(IF8_IMG_BASE() + p)}" alt="3D 그림 ${n} — ${esc(c.title)}" width="480" height="360" loading="lazy" decoding="async"><span class="if8-figalt" aria-hidden="true">3D 그림을 불러오지 못했습니다 — 크롬 웹에서 보기</span></div><figcaption><b>그림 ${n}</b>${esc(c['fig' + n + '_caption'] || '')}</figcaption></figure>`;
+    return `<figure class="if8-fig"><div class="if8-figim"><img src="${esc(if8ImgUrl(p))}" alt="3D 그림 ${n} — ${esc(c.title)}" width="480" height="360" loading="lazy" decoding="async"><span class="if8-figalt" aria-hidden="true">3D 그림을 불러오지 못했습니다 — 크롬 웹에서 보기</span></div><figcaption><b>그림 ${n}</b>${esc(c['fig' + n + '_caption'] || '')}</figcaption></figure>`;
   }
   function if8Visual(c) {
     const figs = if8Fig(c, 1) + if8Fig(c, 2);
@@ -1494,12 +1511,12 @@
     sans: { label: '고딕', css: '-apple-system,BlinkMacSystemFont,\'Apple SD Gothic Neo\',Pretendard,system-ui,sans-serif' },
     serif: { label: '명조', css: 'Georgia,\'Nanum Myeongjo\',\'AppleMyungjo\',Batang,serif' },
     mono: { label: '모노', css: 'ui-monospace,SFMono-Regular,Consolas,\'D2Coding\',monospace' },
-    round: { label: '둥근', css: '\'Trebuchet MS\',\'Apple SD Gothic Neo\',ui-rounded,system-ui,sans-serif' },
+    round: { label: '둥근', css: '"NanumSquareRound","Apple SD Gothic Neo",ui-rounded,system-ui,sans-serif' },
   };
   const cmUI = {
     q: '', subj: '전체', type: '전체', lec: '',
     cols: [1, 2, 3, 4].includes(+store.get('cm.cols', 3)) ? +store.get('cm.cols', 3) : 3,
-    font: CM_FONT[store.get('cm.font', 'sans')] ? store.get('cm.font', 'sans') : 'sans',
+    font: CM_FONT[store.get('cm.font', 'round')] ? store.get('cm.font', 'round') : 'round',
     size: [13, 15, 17].includes(+store.get('cm.size', 15)) ? +store.get('cm.size', 15) : 15,
   };
   const cmSave = () => { store.set('cm.cols', cmUI.cols); store.set('cm.font', cmUI.font); store.set('cm.size', cmUI.size); };

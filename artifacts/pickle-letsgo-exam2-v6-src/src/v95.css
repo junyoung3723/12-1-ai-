@@ -7,7 +7,17 @@
    · 다른 레이어의 클래스는 건드리지 않는다(마지막에 붙어도 안전하게).
    ═══════════════════════════════════════════════════════════════════════════ */
 
-/* ───────────── ⑤ 글씨체 4종 — --sans 하나만 바꾸면 앱 전체에 적용된다 ───────────── */
+/* ───────────── ⑤ 글씨체 5종 — --sans 하나만 바꾸면 앱 전체에 적용된다 ─────────────
+   v96 — 기본은 '둥근'(NanumSquareRound). 기존 고딕·바탕·명조·고정폭은 선택지로 남긴다.
+   이 파일이 마지막에 실리므로 같은 특이도(0,1,1)의 스킨별 --sans/--serif 정의도 여기서 이긴다. */
+html[data-font="round"],html[data-font=""]{
+  --sans:var(--round);
+  --serif:var(--round);
+  --serif-hero:var(--round);
+}
+html[data-font="sans"]{
+  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
 html[data-font="batang"]{
   --sans:"Gowun Batang","Nanum Myeongjo","Batang","바탕",Georgia,"Times New Roman",serif;
 }
@@ -28,6 +38,8 @@ html[data-font="mono"] .brand-name,html[data-font="mono"] h1,html[data-font="mon
   font-family:"Iowan Old Style","Nanum Myeongjo",serif;font-size:13px;line-height:1;color:var(--ink2);flex:none}
 .v95view>summary{padding:6px 7px;gap:0}
 html[data-font="batang"] .v95-aa,html[data-font="myeongjo"] .v95-aa{font-family:var(--serif)}
+html[data-font="round"] .v95-aa{font-family:var(--round);font-weight:700}
+html[data-font="sans"] .v95-aa{font-family:var(--sans)}
 .skindd>summary .v95-cur{font-size:var(--t4);color:var(--ink3);white-space:nowrap;display:none}
 @media(min-width:1560px){.skindd>summary .v95-cur{display:inline}}
 .v95vmenu{width:296px}

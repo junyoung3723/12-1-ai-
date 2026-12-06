@@ -3,8 +3,9 @@
    (pickle-letsgo · 2026-12-02)
    ========================================================================= */
 :root{
-  --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Nanum Myeongjo",serif;
+  /* v96 — 기본 글꼴은 둥근체(src/round.css의 --round). 각 폰트 옵션은 v95.css가 덮어쓴다. */
+  --sans:var(--round,"NanumSquareRound","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif);
+  --serif:var(--round,"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Nanum Myeongjo",serif);
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 
   --r-xs:8px; --r-sm:12px; --r:18px; --r-lg:26px;
