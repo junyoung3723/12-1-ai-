@@ -296,11 +296,20 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v95_css = os.path.join(ROOT, 'src', 'v95.css')
     if os.path.exists(v95_css):
         css = css + '\n' + open(v95_css, encoding='utf-8').read()
-    # V97 레이어 — 스크롤 연동 120프레임 배경(#scroll-bg-canvas)·배경 3모드·프레임 배지.
-    #   v96(둥근 글상체) 규칙을 덮지 않도록 항상 맨 마지막에 붙이고, 규칙은 #v97-/.v97-/html[data-bg]에만 건다.
+    # V97 레이어 — 스크롤 연동 120프레임 배경(#scroll-bg-canvas)·배경 3모드·프레임 배지 (pickle-hanbyeol).
+    #   v96(둥근 글씨체) 규칙을 덮지 않도록 뒤에 붙이고, 규칙은 #v97-/.v97-/html[data-bg]에만 건다.
     v97_css = os.path.join(ROOT, 'src', 'v97.css')
     if os.path.exists(v97_css):
         css = css + '\n' + open(v97_css, encoding='utf-8').read()
+    # V98 레이어 — 글씨 크기 5단계(html[data-fsize]·--fscale) · 글씨체 15종 · 「가」 메뉴 (pickle-letsgo).
+    v98_css = os.path.join(ROOT, 'src', 'v98.css')
+    if os.path.exists(v98_css):
+        css = css + '\n' + open(v98_css, encoding='utf-8').read()
+    # FSIZE — 각 레이어의 px 글자를 calc(px * --fscale)로 다시 쓴 자동 생성 파일(tools_gen_fsize_1206.py).
+    #   맨 마지막에 실려야 스킨·레이어의 고정 px보다 세다.
+    fsize_css = os.path.join(ROOT, 'src', 'fsize.gen.css')
+    if os.path.exists(fsize_css):
+        css = css + '\n' + open(fsize_css, encoding='utf-8').read()
     head = open(os.path.join(ROOT, 'src', 'head.html'), encoding='utf-8').read().replace('/*STYLE*/', css)
     js = open(os.path.join(ROOT, 'src', 'v6.js'), encoding='utf-8').read()
     # v60 추가 블록(D-3·30기능·OMR·힌트)을 IIFE 안 마커 위치에 합친다.

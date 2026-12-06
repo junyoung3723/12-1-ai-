@@ -407,7 +407,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v97 · 2026-12-06)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v98 · 2026-12-06)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -2061,6 +2061,11 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v98 · 2026-12-06 (글씨 크기 5단계 · 글씨체 15종)</h4><div class="focus-list">
+          <div class="fi"><b>글씨 크기 5단계</b> — 오른쪽 위 <b>「가」 메뉴 → 글씨 크기</b>에서 <b>88 · 100(기본) · 110 · 120 · 132%</b> 중에 고릅니다. 본문·제목·카드·표·8단 인포그래픽·해설까지 앱 전체 글자가 함께 커지고 작아지며, 고른 값은 이 기기에 저장됩니다(<code>localStorage v6.fsize</code>).</div>
+          <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
+          <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 120프레임 배경 · 12컷 공부 영상)</h4><div class="focus-list">
           <div class="fi"><b>스크롤하면 배경이 흐릅니다</b> — 공부 장면 12컷(새벽 책상·책장·물리 파동·정치·법·영어·생명과학 DNA·미적분 그래프·포모도로·비 오는 밤·요약 카드·교실 아침·별밤)을 12초·120프레임 영상으로 이어 붙였습니다. 페이지를 내리는 만큼 <code>bg_frames/frame_001.jpg</code> → <code>frame_120.jpg</code>가 따라 흐르고, 프레임 사이는 반투명으로 겹쳐 그립니다.</div>
           <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>스크롤 영상(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 어두운 반투명 막(<code>rgba(11,12,16,.72)</code>)을 덮었습니다.</div>

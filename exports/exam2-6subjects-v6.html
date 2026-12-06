@@ -5143,6 +5143,346 @@ html[data-wp] #scroll-bg-canvas{display:none}
   #scroll-bg-canvas{transition:none}
 }
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   V98 — 2026-12-06 (pickle-letsgo)
+   ① 글씨 크기 5단계 — html[data-fsize] → --fscale → --t1..--t4·px 글자
+   ② 글씨체 15종 — 기본 5종 + 추가 10종(고를 때만 내려받는 글꼴)
+   ③ 「가」 보기 메뉴: 크기 버튼 · 글씨체 두 묶음 · 스크롤
+   · 모든 규칙은 .v97- 접두사 또는 html[data-fsize]/html[data-font] 만 쓴다.
+   · 이 파일은 v95.css·v97.css(스크롤 배경) 뒤, fsize.gen.css(px 글자 확대) 앞에 실린다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── ① 글씨 크기 ─────────────
+   88 · 100(기본) · 110 · 120 · 132%. 토큰(--t1..--t4)과 레이어의 px 글자
+   (fsize.gen.css)가 같은 배율을 쓰므로 본문·제목·카드·표·8단 인포그래픽이 함께 움직인다. */
+html{--fscale:1}
+html[data-fsize="s"]{--fscale:.88}
+html[data-fsize="m"]{--fscale:1}
+html[data-fsize="l"]{--fscale:1.1}
+html[data-fsize="xl"]{--fscale:1.2}
+html[data-fsize="xxl"]{--fscale:1.32}
+/* unslop2.css의 :root·html[data-skin] 정의(0,1,1)와 같은 특이도 — 뒤에 실려 이긴다. */
+html[data-fsize]{
+  --t1:calc(24px * var(--fscale));
+  --t2:calc(18px * var(--fscale));
+  --t3:calc(15px * var(--fscale));
+  --t4:calc(13px * var(--fscale));
+}
+
+/* ───────────── ③ 「가」 메뉴 ───────────── */
+.v95vmenu{width:322px;max-height:min(84vh,680px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.v95vmenu .v95-vm-h{letter-spacing:.04em}
+.v97-fs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:2px 2px 0}
+.v97-fs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;padding:6px 2px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--ink2)}
+.v97-fs button:hover{background:var(--surface2)}
+.v97-fs button.on{border-color:var(--acc);background:var(--surface2);color:var(--ink)}
+.v97-fs .v97-fs-a{font-family:var(--serif);line-height:1.05;font-weight:var(--w2)}
+.v97-fs .v97-fs-p{font-size:9.5px;letter-spacing:-.02em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.v97-fs button.on .v97-fs-p{color:var(--ink2)}
+.v97-fs-note{margin:6px 4px 2px;font-size:10.5px;line-height:1.4;color:var(--ink3)}
+.v97-fs-h{display:flex;align-items:baseline;gap:6px;padding:8px 8px 2px;font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+.v97-fs-h i{font-style:normal;letter-spacing:0;color:var(--ink4);opacity:.85}
+.v95vmenu button small{font-size:10.5px;line-height:1.35;margin-top:2px}
+.v95vmenu .v97-pv{font-weight:400}
+@media(max-width:520px){
+  .v95vmenu{width:auto;max-height:calc(100vh - 132px)}
+  .v97-fs button{padding:6px 1px;min-height:44px}
+  .v95vmenu button{padding:7px 6px}
+}
+
+/* ───────────── ② 글씨체 15종 ─────────────
+   추가 10종은 선택할 때 v95.js가 Google Fonts(또는 프리텐다드 jsDelivr) CSS를 붙인다.
+   글꼴이 아직 안 왔거나 오프라인이면 둥근체로 떨어진다(글자가 사라지지 않는다). */
+html[data-font="pretendard"]{--sans:"Pretendard Variable",Pretendard,var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="dohyeon"]{--sans:"Do Hyeon",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="blackhansans"]{--sans:"Black Han Sans",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="jua"]{--sans:"Jua",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="gaegu"]{--sans:"Gaegu",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="nanumpen"]{--sans:"Nanum Pen Script",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="nanumbrush"]{--sans:"Nanum Brush Script",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="songmyung"]{--sans:"Song Myung",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="yeonsung"]{--sans:"Yeon Sung",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="sunflower"]{--sans:"Sunflower","SunflowerB",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+/* 단일 굵기 글꼴은 굵게 쓸 때 획을 합성하지 않고 그 글꼴 그대로(제목이 뭉개지지 않게) */
+html[data-font="dohyeon"] body,html[data-font="blackhansans"] body,html[data-font="jua"] body,
+html[data-font="nanumpen"] body,html[data-font="nanumbrush"] body,html[data-font="yeonsung"] body{font-synthesis-weight:none}
+html[data-font="dohyeon"] .v95-aa,html[data-font="blackhansans"] .v95-aa,html[data-font="jua"] .v95-aa,
+html[data-font="gaegu"] .v95-aa,html[data-font="nanumpen"] .v95-aa,html[data-font="nanumbrush"] .v95-aa,
+html[data-font="songmyung"] .v95-aa,html[data-font="yeonsung"] .v95-aa,html[data-font="sunflower"] .v95-aa,
+html[data-font="pretendard"] .v95-aa{font-family:var(--sans)}
+/* 손글씨는 자간을 조금 좁히고 줄 간격을 넓혀 읽기 좋게 */
+html[data-font="gaegu"] body,html[data-font="nanumpen"] body,html[data-font="nanumbrush"] body{letter-spacing:-.01em;line-height:1.72}
+html[data-font="nanumpen"] .brand-name,html[data-font="nanumbrush"] .brand-name,
+html[data-font="gaegu"] .brand-name{letter-spacing:0}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   FSIZE — 글씨 크기 배율(v97) 자동 생성 · tools_gen_fsize_1206.py
+   src/*.css의 `font-size: Npx`를 같은 선택자 + html[data-fsize]로 다시 쓴다.
+   값을 고칠 때는 원본 레이어를 고치고 이 스크립트를 다시 돌린다. 직접 고치지 않는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+html[data-fsize][data-skin="editorial"] .brand-kicker{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .brand-name{font-size:calc(19px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .nav a{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .tabbar a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .eyebrow{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .lead{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .subj-name{font-size:calc(20px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .chip{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .badge{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .anno{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .anno{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-kicker{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-lede{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .ed-dlab{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-cd .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-scrollcue{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .ed-figure figcaption{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-svg text{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-svg .serif{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-h{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-hd b{font-size:calc(19px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .brief-meta span{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .dtag{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .day b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .slot span{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .exam-strip .scope-time{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .sp-hd b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-hd .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-slot > summary .st{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-chk b{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-chk em{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-sc .tx b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-sc .tx span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-foot{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67b-src{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-live .k{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-slot .s a{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-ch .v{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-scope-hd b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-table thead th{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-table tbody th a{font-size:calc(14px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-n{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-s{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-jk-note{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-form input{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-form select{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-ta{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-kv b{font-size:calc(20px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-srs-stat{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-srs-stat b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-pill{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .v67-zen{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .tool b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .fh-card b{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .sec-hd p{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-stats span{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-stats b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap b{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-cap em{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-legend .lg{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-p{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-corner{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-day span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-day b{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cc-sub{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cc-t{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .ed-row .n{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .ed-row .v{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-mini-cap{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-sklist li{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .ed-sklist .d{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .ed-sklist .p{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-sklist b{font-size:calc(14px * var(--fscale))}
+html[data-fsize] .ed-sklist .t{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pi{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pt{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin="editorial"] .cal-loose-i .pd{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] body{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .nav a::before{font-size:calc(8px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .skinmenu button{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3bar-in{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3bar a{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lead{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .small{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .note{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .empty{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .btn-sm{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .kbd{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hero-cta .btn:nth-child(n+3)::before{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-count .dnext{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-count .small{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .side-card .badge{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sec-hd p{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .subj-scope{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .subj-foot .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .overview .ov-focus .fi{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-n{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-t span{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-body p{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-src a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cg-src span{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3task span{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3task em{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tt-d .today{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t .no{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t a{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .d3-t button{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fcard p{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .post .pi{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .post .pt{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tool .ti.num::before{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tool span{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fh-card .n{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fh-card span.d{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-card .mc-top .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-clock{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .omr-count{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .omr-legend{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mock-q .qq{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .qcard .qq{font-size:calc(16px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .opt{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .opt .oi{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .why{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .mr-score em{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tbl{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cmp .r{font-size:calc(12px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cmp .r b{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .raw{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .raw.mono{font-size:calc(11px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-stats span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-stats b{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-legend{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-cap span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-cap em{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-corner{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-p{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cc-t{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cc-b{font-size:calc(7.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .cal-ev span{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .kicker{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .sub{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sheet-title .sub .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tab::before{font-size:calc(7.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .pl-meta .chip{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .focus-list .fi{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .read p{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .readfull p{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .read .lede{font-size:calc(17px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .byline{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .ai-tag{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .ai-body p{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .li{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .lx b{font-size:calc(14.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .lx span{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .linkrow .go{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .urlbox code{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-d{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-t{font-size:calc(13px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lr-t span{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fc-face .q{font-size:calc(18px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .round-badge{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .kw-chip{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .seg button{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hint-cap{font-size:calc(9px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .footer b{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .if8-no{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-k{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-figalt{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-fig figcaption b{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-svghint{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-sym-t{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-steps li>span{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-q b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-q i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-tb thead th:first-child{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-tb tbody th{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-exam b{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-kw b .if8-kwtag{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .if8-chain{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-flow li i{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .if8-chk i{font-size:calc(10px * var(--fscale))}
+html[data-fsize] .if8-fl{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .scal-note{font-size:calc(12.8px * var(--fscale))}
+html[data-fsize][data-font="mono"] body{font-size:calc(var(--t3) - calc(.5px * var(--fscale)))}
+html[data-fsize] .v95-aa{font-size:calc(13px * var(--fscale))}
+html[data-fsize] .v95-sl-t{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-sl-scope{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-sl-pg{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-bd{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-fc{font-size:calc(19px * var(--fscale))}
+html[data-fsize] .v95-fl{font-size:calc(9px * var(--fscale))}
+html[data-fsize] .v95-svg text{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-svg text.lb{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-svg text.vl{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text.lb{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .v95-svg.narrow text.vl{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .v95-ch-note{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-c3-item{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-c3-gauge .v95-gauge-l{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-c3-gauge .v95-gauge-v{font-size:calc(22px * var(--fscale))}
+html[data-fsize] #v95Tip{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-tblock>.v95-tb-hd p{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-t{font-size:calc(12.5px * var(--fscale))}
+html[data-fsize] .v95-t thead th{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-t .v95-mini{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-t .v95-rank{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .v95-t .v95-lnk a{font-size:calc(11px * var(--fscale))}
+html[data-fsize] .v95-tcap{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .v95-jump a{font-size:calc(11.5px * var(--fscale))}
+html[data-fsize] .wp-tile .wp-chk{font-size:calc(10px * var(--fscale))}
+@media(max-width:480px){
+html[data-fsize][data-skin="editorial"] .btn{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .ed-cd .v{font-size:calc(15px * var(--fscale))}
+html[data-fsize] .ed-anchor .anno{font-size:calc(9px * var(--fscale))}
+}
+@media(max-width:560px){
+html[data-fsize] .ed-sklab{font-size:calc(9px * var(--fscale))}
+}
+@media(max-width:860px){
+html[data-fsize][data-skin^="folio"] .hero .lead{font-size:calc(13.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .footer{font-size:calc(10px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .hero-cta .btn{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .folio-meta dt{font-size:calc(7px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .stage-cap{font-size:calc(7px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .sec[data-roman]::before{font-size:calc(64px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .lecture .lt b{font-size:calc(14px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tab{font-size:calc(8.5px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .fday .db .dd{font-size:calc(24px * var(--fscale))}
+}
+@media(max-width:1100px){
+html[data-fsize][data-skin^="folio"] .rail a::before{font-size:calc(8px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .rail a{font-size:calc(10px * var(--fscale))}
+}
+@media(max-width:1280px){
+html[data-fsize][data-skin^="folio"] .nav a{font-size:calc(9.5px * var(--fscale))}
+}
+@media(max-width:430px){
+html[data-fsize][data-skin^="folio"] .hero h1{font-size:calc(27px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .folio-meta dd{font-size:calc(15px * var(--fscale))}
+html[data-fsize][data-skin^="folio"] .tabbar a{font-size:calc(8px * var(--fscale))}
+}
+@media(max-width:900px){
+html[data-fsize][data-skin^="folio"] .bc-name{font-size:calc(14px * var(--fscale))}
+}
+@media(max-width:640px){
+html[data-fsize] .scal-date{font-size:calc(12px * var(--fscale))}
+html[data-fsize] .scal-title{font-size:calc(14px * var(--fscale))}
+}
+@media(max-width:520px){
+html[data-fsize] .post .pd{font-size:calc(12px * var(--fscale))}
+}
+@media(max-width:720px){
+html[data-fsize] .v95-stage-cap{font-size:calc(9.5px * var(--fscale))}
+html[data-fsize] .v95-side-note{font-size:calc(10.5px * var(--fscale))}
+html[data-fsize] .v95-t td::before{font-size:calc(10.5px * var(--fscale))}
+}
+@media(max-width:620px){
+html[data-fsize] .v95-ch-seg button{font-size:calc(11px * var(--fscale))}
+}
+
 </style>
 </head>
 <body>
@@ -5589,7 +5929,7 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap"><div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v97 · 2026-12-06)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v98 · 2026-12-06)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -7243,6 +7583,11 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v98 · 2026-12-06 (글씨 크기 5단계 · 글씨체 15종)</h4><div class="focus-list">
+          <div class="fi"><b>글씨 크기 5단계</b> — 오른쪽 위 <b>「가」 메뉴 → 글씨 크기</b>에서 <b>88 · 100(기본) · 110 · 120 · 132%</b> 중에 고릅니다. 본문·제목·카드·표·8단 인포그래픽·해설까지 앱 전체 글자가 함께 커지고 작아지며, 고른 값은 이 기기에 저장됩니다(<code>localStorage v6.fsize</code>).</div>
+          <div class="fi"><b>글씨체 15종</b> — 기본 5종(둥근·고딕·바탕·명조·고정폭)에 <b>프리텐다드 · 도현 · 블랙한산스 · 주아 · 개구 · 나눔펜 · 나눔붓 · 송명 · 연성 · 해바라기</b> 10종을 더했습니다. 추가 10종은 <b>고를 때만</b> 그 글꼴만 내려받고(Google Fonts·프리텐다드 CDN), 메뉴를 열면 '가나다Aa' 조각으로 이름을 미리 보여 줍니다. 오프라인이면 둥근체로 떨어집니다.</div>
+          <div class="fi"><b>함께 쓰기</b> — v97의 <b>배경 3모드</b>(스크롤 영상·입자 캔버스·끄기)와 나란히 있습니다. 320px 화면에서도 글자를 키운 상태로 가로 넘침 0px입니다.</div>
+        </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v97 · 2026-12-06 (스크롤 연동 120프레임 배경 · 12컷 공부 영상)</h4><div class="focus-list">
           <div class="fi"><b>스크롤하면 배경이 흐릅니다</b> — 공부 장면 12컷(새벽 책상·책장·물리 파동·정치·법·영어·생명과학 DNA·미적분 그래프·포모도로·비 오는 밤·요약 카드·교실 아침·별밤)을 12초·120프레임 영상으로 이어 붙였습니다. 페이지를 내리는 만큼 <code>bg_frames/frame_001.jpg</code> → <code>frame_120.jpg</code>가 따라 흐르고, 프레임 사이는 반투명으로 겹쳐 그립니다.</div>
           <div class="fi"><b>배경 3모드</b> — 오른쪽 위 <b>「가」 메뉴 → 배경</b>에서 <b>스크롤 영상(기본)</b> · <b>입자 캔버스</b> · <b>끄기</b>를 고를 수 있습니다(이 기기에 저장). 글읽기를 위해 어두운 반투명 막(<code>rgba(11,12,16,.72)</code>)을 덮었습니다.</div>
@@ -11912,26 +12257,106 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
      · 기존 상태(state·store·EXAM_*·ALL_LEC)는 읽기만 하고, 새 상태는 'v95.' 키로만 저장한다.
      ══════════════════════════════════════════════════════════════════════ */
 
-  /* ---------------------------------- ⑤ 글씨체 ---------------------------------- */
+  /* ---------------------------------- ⑤ 글씨체 · 글씨 크기 ---------------------------------- */
+  /* v98(2026-12-06) — 글씨체 15종(기본 5 + 추가 10) · 앱 전체 글씨 크기 5단계.
+     · 기본 5종은 앱 안(둥근체)이나 기기 글꼴이라 내려받지 않는다.
+     · 추가 10종은 **고를 때만** 그 글꼴의 CSS를 붙인다(Google Fonts css2 — 한글은 유니코드 구간별
+       woff2라 실제로 쓰는 글자만 내려온다 · 프리텐다드는 jsDelivr 동적 서브셋).
+       메뉴를 열 때는 '가나다Aa'만 담은 아주 작은 조각을 한 번에 받아 이름을 제 글꼴로 미리 보여 준다.
+     · 글씨 크기는 html[data-fsize] → --fscale → --t1..--t4 + 각 레이어의 px 글자(v98.css·fsize.gen.css). */
   const V95_FONTS = [
-    { k: 'round', short: '둥근', label: '둥근 · 나눔스퀘어라운드', desc: '모서리가 둥근 기본 글씨체 — 앱 전체에 적용' },
-    { k: 'sans', short: '고딕', label: '고딕 · 산세리프', desc: '각진 고딕 — 본문·표가 또렷하게' },
-    { k: 'batang', short: '바탕', label: '고운바탕 · 세리프', desc: '부드러운 바탕체 — 긴 해설 읽기' },
-    { k: 'myeongjo', short: '명조', label: '명조 · 에디토리얼', desc: '책·신문 같은 명조 제목' },
-    { k: 'mono', short: '모노', label: '고정폭 · 모노', desc: '숫자·시간표 줄 맞춤' },
+    { k: 'round', short: '둥근', g: '기본', label: '둥근 · 나눔스퀘어라운드', desc: '모서리가 둥근 기본 글씨체 — 앱 전체에 적용' },
+    { k: 'sans', short: '고딕', g: '기본', label: '고딕 · 산세리프', desc: '각진 고딕 — 본문·표가 또렷하게' },
+    { k: 'batang', short: '바탕', g: '기본', label: '고운바탕 · 세리프', desc: '부드러운 바탕체 — 긴 해설 읽기' },
+    { k: 'myeongjo', short: '명조', g: '기본', label: '명조 · 에디토리얼', desc: '책·신문 같은 명조 제목' },
+    { k: 'mono', short: '모노', g: '기본', label: '고정폭 · 모노', desc: '숫자·시간표 줄 맞춤' },
+    { k: 'pretendard', short: '프리텐다드', g: '추가 10종', fam: 'Pretendard Variable', css: 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css', label: '프리텐다드 · Pretendard', desc: '요즘 웹의 기본에 가까운 또렷한 산세리프' },
+    { k: 'dohyeon', short: '도현', g: '추가 10종', fam: 'Do Hyeon', gf: 'Do Hyeon', label: '도현 · 제목용 굵은 고딕', desc: '굵고 각진 제목 — 시험 범위 제목에' },
+    { k: 'blackhansans', short: '블랙한산스', g: '추가 10종', fam: 'Black Han Sans', gf: 'Black Han Sans', label: '블랙한산스 · 아주 굵은 제목', desc: '포스터 같은 굵은 제목 — 큰 글씨에' },
+    { k: 'jua', short: '주아', g: '추가 10종', fam: 'Jua', gf: 'Jua', label: '주아 · 둥글둥글 손맛', desc: '동글동글한 제목 — 딱딱한 표를 부드럽게' },
+    { k: 'gaegu', short: '개구', g: '추가 10종', fam: 'Gaegu', gf: 'Gaegu:wght@300;400;700', label: '개구 · 가벼운 손글씨', desc: '연필로 쓴 듯 가벼운 손글씨' },
+    { k: 'nanumpen', short: '나눔펜', g: '추가 10종', fam: 'Nanum Pen Script', gf: 'Nanum Pen Script', label: '나눔펜 · 손글씨 펜', desc: '펜으로 또박또박 쓴 손글씨' },
+    { k: 'nanumbrush', short: '나눔붓', g: '추가 10종', fam: 'Nanum Brush Script', gf: 'Nanum Brush Script', label: '나눔붓 · 붓글씨', desc: '붓으로 쓴 듯 힘 있는 손글씨' },
+    { k: 'songmyung', short: '송명', g: '추가 10종', fam: 'Song Myung', gf: 'Song Myung', label: '송명 · 단정한 명조', desc: '단정한 명조 — 긴 지문·해설 읽기' },
+    { k: 'yeonsung', short: '연성', g: '추가 10종', fam: 'Yeon Sung', gf: 'Yeon Sung', label: '연성 · 부드러운 세리프', desc: '붓끝이 부드러운 세리프 — 감상용' },
+    { k: 'sunflower', short: '해바라기', g: '추가 10종', fam: 'Sunflower', gf: 'Sunflower:wght@300;500;700', label: '해바라기 · 동글동글 산세리프', desc: '동글동글 읽기 편한 산세리프' },
   ];
   const v95FontOf = () => {
     const k = store.get('font', 'round');
     return V95_FONTS.some(f => f.k === k) ? k : 'round';
   };
   const v95FontShort = () => (V95_FONTS.find(f => f.k === v95FontOf()) || V95_FONTS[0]).short;
+
+  /* 추가 10종 글꼴 내려받기 — 처음 고를 때 한 번만 <link>를 붙인다. */
+  function v97FontUrl(f) {
+    if (!f) return '';
+    if (f.css) return f.css;
+    if (f.gf) return 'https://fonts.googleapis.com/css2?family=' + f.gf.replace(/ /g, '+') + '&display=swap';
+    return '';
+  }
+  function v97FontLoad(k) {
+    const f = V95_FONTS.find(x => x.k === k);
+    const url = v97FontUrl(f);
+    if (!url) return;
+    if (!document.getElementById('v97f-' + f.k)) {
+      const l = document.createElement('link');
+      l.id = 'v97f-' + f.k; l.rel = 'stylesheet'; l.href = url;
+      document.head.appendChild(l);
+    }
+    try { if (document.fonts && document.fonts.load) document.fonts.load('16px "' + f.fam + '"', '가나다'); } catch (e) { }
+  }
+  let v97PrevDone = false;
+  function v97FontPreview() {
+    /* 메뉴를 처음 열 때 — '가나다Aa'만 담은 조각(수 KB)으로 10종 이름을 제 글꼴로 보여 준다. */
+    if (v97PrevDone) return; v97PrevDone = true;
+    const fams = V95_FONTS.filter(f => f.gf).map(f => 'family=' + f.gf.replace(/ /g, '+'));
+    if (!fams.length) return;
+    try {
+      const l = document.createElement('link');
+      l.id = 'v97f-preview'; l.rel = 'stylesheet';
+      l.href = 'https://fonts.googleapis.com/css2?' + fams.join('&') + '&text=' + encodeURIComponent('가나다Aa') + '&display=swap';
+      document.head.appendChild(l);
+    } catch (e) { }
+    v97FontLoad('pretendard');
+  }
+  function v97FontPreviewStyle(k) {
+    const f = V95_FONTS.find(x => x.k === k);
+    if (!f || !f.fam) return '';
+    return ' style="font-family:\'' + f.fam + '\',var(--round)"';
+  }
   function v95FontApply(k, save) {
     const f = V95_FONTS.find(x => x.k === k) || V95_FONTS[0];
     document.documentElement.setAttribute('data-font', f.k);
-    if (save) store.set('font', f.k);
+    if (save) { store.set('font', f.k); }
+    v97FontLoad(f.k);
     const cur = $('.v95view .v95-cur'); if (cur) cur.textContent = f.short;
     $$('[data-v95-font]').forEach(b => {
       const on = b.getAttribute('data-v95-font') === f.k;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* 글씨 크기 5단계 — html[data-fsize] + localStorage('fsize') */
+  const V95_SIZES = [
+    { k: 's', pct: 88, short: '작게' },
+    { k: 'm', pct: 100, short: '보통' },
+    { k: 'l', pct: 110, short: '크게' },
+    { k: 'xl', pct: 120, short: '아주 크게' },
+    { k: 'xxl', pct: 132, short: '최대' },
+  ];
+  const v95SizeOf = () => {
+    const k = store.get('fsize', 'm');
+    return V95_SIZES.some(s => s.k === k) ? k : 'm';
+  };
+  const v95SizePct = () => (V95_SIZES.find(s => s.k === v95SizeOf()) || V95_SIZES[1]).pct;
+  function v95SizeApply(k, save) {
+    const s = V95_SIZES.find(x => x.k === k) || V95_SIZES[1];
+    document.documentElement.setAttribute('data-fsize', s.k);
+    if (save) { store.set('fsize', s.k); }
+    const note = $('.v97-fs-note'); if (note) note.textContent = '앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ' + s.pct + '%';
+    $$('[data-v95-size]').forEach(b => {
+      const on = b.getAttribute('data-v95-size') === s.k;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
@@ -12446,11 +12871,20 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 
   /* ---------------------------------- 상단 '보기' 메뉴 ---------------------------------- */
   function v95ViewMenu() {
-    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn();
-    return `<details class="skindd v95view"><summary aria-label="보기 설정 — 글씨체·배경 움직임·상단 바"><span class="v95-aa" aria-hidden="true">가</span><span class="v95-cur">${esc(v95FontShort())}</span></summary>
+    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn(), sz = v95SizeOf(), pct = v95SizePct();
+    return `<details class="skindd v95view"><summary aria-label="보기 설정 — 글씨 크기·글씨체·배경 움직임·상단 바"><span class="v95-aa" aria-hidden="true">가</span><span class="v95-cur">${esc(v95FontShort())}</span></summary>
       <div class="skinmenu v95vmenu" role="group" aria-label="보기 설정">
-        <div class="v95-vm-h">글씨체</div>
-        ${V95_FONTS.map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa" aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
+        <div class="v95-vm-h">글씨 크기</div>
+        <div class="v97-fs" role="group" aria-label="글씨 크기 5단계">
+          ${V95_SIZES.map(s => `<button data-v95-size="${s.k}" class="${sz === s.k ? 'on' : ''}" aria-pressed="${sz === s.k}" title="${s.short} · ${s.pct}%"><span class="v97-fs-a" style="font-size:${Math.round(10.5 * s.pct / 100)}px" aria-hidden="true">가</span><span class="v97-fs-p">${s.pct}%</span></button>`).join('')}
+        </div>
+        <p class="v97-fs-note">앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ${pct}%</p>
+        <div class="skinmenu-sep" aria-hidden="true"></div>
+        <div class="v95-vm-h">글씨체 · 15종</div>
+        <div class="v97-fs-h">기본</div>
+        ${V95_FONTS.filter(f => f.g === '기본').map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa" aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
+        <div class="v97-fs-h">추가 10종 <i>고를 때만 내려받습니다</i></div>
+        ${V95_FONTS.filter(f => f.g !== '기본').map(f => `<button data-v95-font="${f.k}" class="${cur === f.k ? 'on' : ''}" aria-pressed="${cur === f.k}"><span class="v95-aa v97-pv"${v97FontPreviewStyle(f.k)} aria-hidden="true">가</span><span>${esc(f.label)}<small>${esc(f.desc)}</small></span></button>`).join('')}
         <div class="skinmenu-sep" aria-hidden="true"></div>
         <button data-v95-motion-toggle aria-pressed="${mo}"><span class="sw v95-sw-m"></span><span>움직이는 배경<small>지금: ${mo ? '켜짐 — 은은한 빛망울·입자' : '꺼짐 — 정지 배경'}</small></span></button>
         <button data-v95-hdr-toggle aria-pressed="${st}"><span class="sw v95-sw-h"></span><span>상단 바 고정<small>지금: ${st ? '위에 고정' : '문서와 함께 올라감'}</small></span></button>
@@ -12458,11 +12892,17 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     </details>`;
   }
   function v95SyncControls() {
-    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn();
+    const cur = v95FontOf(), mo = v95MotionOn(), st = v95HdrOn(), sz = v95SizeOf();
     $$('[data-v95-font]').forEach(b => {
       const on = b.getAttribute('data-v95-font') === cur;
       b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    $$('[data-v95-size]').forEach(b => {
+      const on = b.getAttribute('data-v95-size') === sz;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const fsNote = $('.v97-fs-note');
+    if (fsNote) fsNote.textContent = '앱 전체 글씨가 함께 커지고 작아집니다 · 지금 ' + v95SizePct() + '%';
     const cs = $('.v95view .v95-cur'); if (cs) cs.textContent = v95FontShort();
     const mb = $('[data-v95-motion-toggle]');
     if (mb) {
@@ -12498,8 +12938,12 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   document.addEventListener('mouseleave', () => { if (v95Tip) v95Tip.classList.remove('on'); }, { passive: true });
   document.addEventListener('click', (e) => {
     const t = e.target; if (!t || !t.closest) return;
+    const sb = t.closest('[data-v95-size]');
+    if (sb) { e.preventDefault(); v95SizeApply(sb.getAttribute('data-v95-size'), true); return; }
     const fb = t.closest('[data-v95-font]');
     if (fb) { e.preventDefault(); v95FontApply(fb.getAttribute('data-v95-font'), true); return; }
+    const vw = t.closest('.v95view > summary');
+    if (vw) { setTimeout(v97FontPreview, 60); return; }
     const mb = t.closest('[data-v95-motion-toggle]');
     if (mb) { e.preventDefault(); v95MotionApply(!v95MotionOn(), true); return; }
     const hb = t.closest('[data-v95-hdr-toggle]');
@@ -12537,6 +12981,11 @@ const COVERS={"bz1023p3kor":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   }
 
   /* ---------------------------------- 시작 ---------------------------------- */
+  document.addEventListener('toggle', (e) => {
+    const d = e.target;
+    if (d && d.classList && d.classList.contains('v95view') && d.open) v97FontPreview();
+  }, true);
+  v95SizeApply(v95SizeOf(), false);
   v95FontApply(v95FontOf(), false);
   v95HdrApply(store.get('hdr', 'flow'), false);
   v95MotionApply(v95MotionOn(), false);

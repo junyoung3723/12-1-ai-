@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   V98 — 2026-12-06 (pickle-letsgo)
+   ① 글씨 크기 5단계 — html[data-fsize] → --fscale → --t1..--t4·px 글자
+   ② 글씨체 15종 — 기본 5종 + 추가 10종(고를 때만 내려받는 글꼴)
+   ③ 「가」 보기 메뉴: 크기 버튼 · 글씨체 두 묶음 · 스크롤
+   · 모든 규칙은 .v97- 접두사 또는 html[data-fsize]/html[data-font] 만 쓴다.
+   · 이 파일은 v95.css·v97.css(스크롤 배경) 뒤, fsize.gen.css(px 글자 확대) 앞에 실린다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────── ① 글씨 크기 ─────────────
+   88 · 100(기본) · 110 · 120 · 132%. 토큰(--t1..--t4)과 레이어의 px 글자
+   (fsize.gen.css)가 같은 배율을 쓰므로 본문·제목·카드·표·8단 인포그래픽이 함께 움직인다. */
+html{--fscale:1}
+html[data-fsize="s"]{--fscale:.88}
+html[data-fsize="m"]{--fscale:1}
+html[data-fsize="l"]{--fscale:1.1}
+html[data-fsize="xl"]{--fscale:1.2}
+html[data-fsize="xxl"]{--fscale:1.32}
+/* unslop2.css의 :root·html[data-skin] 정의(0,1,1)와 같은 특이도 — 뒤에 실려 이긴다. */
+html[data-fsize]{
+  --t1:calc(24px * var(--fscale));
+  --t2:calc(18px * var(--fscale));
+  --t3:calc(15px * var(--fscale));
+  --t4:calc(13px * var(--fscale));
+}
+
+/* ───────────── ③ 「가」 메뉴 ───────────── */
+.v95vmenu{width:322px;max-height:min(84vh,680px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.v95vmenu .v95-vm-h{letter-spacing:.04em}
+.v97-fs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:2px 2px 0}
+.v97-fs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  min-width:0;padding:6px 2px;border:1px solid var(--line);border-radius:var(--r-sm);background:transparent;color:var(--ink2)}
+.v97-fs button:hover{background:var(--surface2)}
+.v97-fs button.on{border-color:var(--acc);background:var(--surface2);color:var(--ink)}
+.v97-fs .v97-fs-a{font-family:var(--serif);line-height:1.05;font-weight:var(--w2)}
+.v97-fs .v97-fs-p{font-size:9.5px;letter-spacing:-.02em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.v97-fs button.on .v97-fs-p{color:var(--ink2)}
+.v97-fs-note{margin:6px 4px 2px;font-size:10.5px;line-height:1.4;color:var(--ink3)}
+.v97-fs-h{display:flex;align-items:baseline;gap:6px;padding:8px 8px 2px;font-size:10.5px;letter-spacing:.08em;color:var(--ink3)}
+.v97-fs-h i{font-style:normal;letter-spacing:0;color:var(--ink4);opacity:.85}
+.v95vmenu button small{font-size:10.5px;line-height:1.35;margin-top:2px}
+.v95vmenu .v97-pv{font-weight:400}
+@media(max-width:520px){
+  .v95vmenu{width:auto;max-height:calc(100vh - 132px)}
+  .v97-fs button{padding:6px 1px;min-height:44px}
+  .v95vmenu button{padding:7px 6px}
+}
+
+/* ───────────── ② 글씨체 15종 ─────────────
+   추가 10종은 선택할 때 v95.js가 Google Fonts(또는 프리텐다드 jsDelivr) CSS를 붙인다.
+   글꼴이 아직 안 왔거나 오프라인이면 둥근체로 떨어진다(글자가 사라지지 않는다). */
+html[data-font="pretendard"]{--sans:"Pretendard Variable",Pretendard,var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="dohyeon"]{--sans:"Do Hyeon",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="blackhansans"]{--sans:"Black Han Sans",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="jua"]{--sans:"Jua",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="gaegu"]{--sans:"Gaegu",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="nanumpen"]{--sans:"Nanum Pen Script",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="nanumbrush"]{--sans:"Nanum Brush Script",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="songmyung"]{--sans:"Song Myung",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="yeonsung"]{--sans:"Yeon Sung",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+html[data-font="sunflower"]{--sans:"Sunflower","SunflowerB",var(--round);--serif:var(--sans);--serif-hero:var(--sans)}
+/* 단일 굵기 글꼴은 굵게 쓸 때 획을 합성하지 않고 그 글꼴 그대로(제목이 뭉개지지 않게) */
+html[data-font="dohyeon"] body,html[data-font="blackhansans"] body,html[data-font="jua"] body,
+html[data-font="nanumpen"] body,html[data-font="nanumbrush"] body,html[data-font="yeonsung"] body{font-synthesis-weight:none}
+html[data-font="dohyeon"] .v95-aa,html[data-font="blackhansans"] .v95-aa,html[data-font="jua"] .v95-aa,
+html[data-font="gaegu"] .v95-aa,html[data-font="nanumpen"] .v95-aa,html[data-font="nanumbrush"] .v95-aa,
+html[data-font="songmyung"] .v95-aa,html[data-font="yeonsung"] .v95-aa,html[data-font="sunflower"] .v95-aa,
+html[data-font="pretendard"] .v95-aa{font-family:var(--sans)}
+/* 손글씨는 자간을 조금 좁히고 줄 간격을 넓혀 읽기 좋게 */
+html[data-font="gaegu"] body,html[data-font="nanumpen"] body,html[data-font="nanumbrush"] body{letter-spacing:-.01em;line-height:1.72}
+html[data-font="nanumpen"] .brand-name,html[data-font="nanumbrush"] .brand-name,
+html[data-font="gaegu"] .brand-name{letter-spacing:0}
