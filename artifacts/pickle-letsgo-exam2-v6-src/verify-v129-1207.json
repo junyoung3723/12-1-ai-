@@ -1,0 +1,98 @@
+{
+  "version": "v129",
+  "date": "2026-12-07",
+  "commit": "516e7b48d9fdd94c0a1c835fa482ea9331876dd0",
+  "pr": 156,
+  "live": {
+    "url": "https://exam2-1019-1201.deed.page/",
+    "x_deed_version": "v129",
+    "version_url": "https://v129--exam2-1019-1201.deed.page/",
+    "files": 143,
+    "bytes": 16715820,
+    "permanent": true,
+    "http": {
+      "/": 200,
+      "/index.html": 200,
+      "/d1.js": 200,
+      "/d6.js": 200,
+      "/covers.js": 200,
+      "/concept/kor_01.webp": 200,
+      "/hw/hw1.webp": 200,
+      "/covers/h20261019eng.jpg": 200
+    }
+  },
+  "header_overlap": {
+    "note": "navBottom 이 D-DAY 띠(d3bar) 위로 겹친 거리(px). v128 라이브에서는 1280·1440·1920 모두 33px 겹침, v129 는 전부 0.",
+    "before_v128": {
+      "1280": {"headerH": 61, "navBottom": 94, "d3Top": 61, "overlap": 33},
+      "1440": {"headerH": 61, "navBottom": 94, "d3Top": 61, "overlap": 33},
+      "1920": {"headerH": 61, "navBottom": 94, "d3Top": 61, "overlap": 33}
+    },
+    "after_v129": {
+      "1280": {"headerH": 95, "navBottom": 94, "d3Top": 95, "overlap": 0},
+      "1440": {"headerH": 95, "navBottom": 94, "d3Top": 95, "overlap": 0},
+      "1920": {"headerH": 95, "navBottom": 94, "d3Top": 95, "overlap": 0},
+      "900": {"headerH": 139, "navRows": 2, "overlap": 0},
+      "390": {"headerH": 57, "nav": "hidden(≤860)", "actBottom": 50, "d3Top": 57, "overlap": 0},
+      "320": {"headerH": 57, "nav": "hidden(≤860)", "actBottom": 50, "d3Top": 57, "overlap": 0}
+    }
+  },
+  "live_viewports": {
+    "desktop1280": {"http4xx": 0, "consoleErrors": 0, "imgBroken": 0, "hScroll": 0},
+    "desktop1440": {"http4xx": 0, "consoleErrors": 0, "imgBroken": 0, "hScroll": 0},
+    "desktop1920": {"http4xx": 0, "consoleErrors": 0, "imgBroken": 0, "hScroll": 0},
+    "mobile390": {"http4xx": 0, "consoleErrors": 0, "imgBroken": 0, "hScroll": 0},
+    "mobile320": {"http4xx": 0, "consoleErrors": 0, "imgBroken": 0, "hScroll": 0}
+  },
+  "live_routes": {
+    "desktop1280": {"#/": {"over": 0, "broken": 0}, "#/lectures": {"over": 0, "broken": 0}, "#/textbooks": {"over": 0, "broken": 0}, "#/muted": {"over": 0, "broken": 0}, "#/concept": {"over": 0, "broken": 0}, "#/handwrite": {"over": 0, "broken": 0}, "#/info8": {"over": 0, "broken": 0}, "#/d1": {"over": 0, "broken": 0}},
+    "mobile390": {"#/": {"over": 0, "broken": 0}, "#/lectures": {"over": 0, "broken": 0}, "#/textbooks": {"over": 0, "broken": 0}, "#/muted": {"over": 0, "broken": 0}, "#/concept": {"over": 0, "broken": 0}, "#/handwrite": {"over": 0, "broken": 0}, "#/info8": {"over": 0, "broken": 0}, "#/d1": {"over": 0, "broken": 0}}
+  },
+  "content": {
+    "transcripts": 107,
+    "covers": 107,
+    "info4": 428,
+    "info8": 855,
+    "info8_figs": 1710,
+    "comments": 370,
+    "concept": 20,
+    "handwrite": 8,
+    "new7": {
+      "uxengdespite": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxengcolloc": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxbiosupply": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxbioorgans": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxphys12": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxpolgrass": {"cards": 8, "figs": 16, "loaded": 16},
+      "uxpolelect": {"cards": 8, "figs": 16, "loaded": 16}
+    },
+    "h20261104p2bio_patch": ["히스타민", "기억세포", "2차 면역 반응"]
+  },
+  "interactions": {
+    "phone_view_toggle_1280": {"view": "phone", "headerH": 95, "overlap": 0},
+    "allmenu_panel": {"opens": true, "items": 49, "esc_closes": true},
+    "mobile_tabbar_all": {"opens": true, "items": 49},
+    "mobile_header_buttons": ["icon-btn(검색)", "skindd(테마)", "icon-btn(집중)", "skindd.v95view(보기 설정)"],
+    "mobile_web_view_fallback": {"view": "web", "headerH": 57, "overlap": 0, "폰용보기버튼": "표시"},
+    "sticky_header_scroll": {"headerH": 95, "position": "sticky", "overlap": 0}
+  },
+  "screenshots": {
+    "live_1280": "/workspace/downloads/v129live-desktop1280.png",
+    "live_1440": "/workspace/downloads/v129live-desktop1440.png",
+    "live_1920": "/workspace/downloads/v129live-desktop1920.png",
+    "live_mobile390": "/workspace/downloads/v129live-mobile390.png",
+    "live_mobile320": "/workspace/downloads/v129live-mobile320.png",
+    "before_v128_1280": "/workspace/downloads/live128-desktop1280.png",
+    "before_v128_mobile": "/workspace/downloads/live128-mobile.png",
+    "phone_view_1280": "/workspace/downloads/v129live-toggle-phoneview-1280.png",
+    "allmenu_mobile": "/workspace/downloads/v129live-mobile-allmenu.png",
+    "lectures_1280": "/workspace/downloads/v129live-desktop1280-lectures.png",
+    "info8_new": "/workspace/downloads/v129live-reg-new-info8.png"
+  },
+  "external_images": {
+    "exam2-img-1": 200,
+    "exam2-img-2": 200,
+    "exam2-img-3": 200,
+    "jarvis-field-notes(exam2)": 200
+  }
+}
