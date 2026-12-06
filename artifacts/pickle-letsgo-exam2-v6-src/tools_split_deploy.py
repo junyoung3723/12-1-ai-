@@ -51,7 +51,7 @@ def main():
     if mc:
         cover_ids = list(json.loads(mc.group(1)).keys())
         data = data[:mc.start()] + data[mc.end():]
-        assert len(cover_ids) > 100, '표지 이미지 %d장 확인' % len(cover_ids)
+        assert len(cover_ids) >= 100, '표지 이미지 %d장 확인' % len(cover_ids)
 
     # v94 — 8단 3D 그림 1,680장(info8_img/)도 covers처럼 정적 폴더로 빼고,
     # 단일본이 쓰는 호스팅 주소(INFO8_IMG_BASE)를 빈 값으로 바꿔 상대경로로 받게 한다.

@@ -369,7 +369,7 @@
         <div class="v95-sc-days">${days}</div>
         <aside class="v95-sc-side">
           ${v95Stage()}
-          <p class="v95-side-note">국어 5단원 문학 <b>「카메라와 워커」</b>는 이번 시험범위·모의고사에서 <em>제외</em>합니다.<br>시간표 원문 표기(물리학/지구과학 · 정치/법과사회)는 그대로 두고, 응시 여부만 구분했습니다.<br>${esc(NON_EXAM.join(' · '))}는 공부 자료로만 남긴 참고 과목입니다.</p>
+          <p class="v95-side-note"><br>시간표 원문 표기(물리학/지구과학 · 정치/법과사회)는 그대로 두고, 응시 여부만 구분했습니다.<br>${esc(NON_EXAM.join(' · '))}는 공부 자료로만 남긴 참고 과목입니다.</p>
         </aside>
       </div>
     </section>`;
@@ -557,7 +557,7 @@
         </tr>`).join('')}
         </tbody>
       </table></div>
-      <p class="v95-tcap">응시 <b>${EXAM_SUBJECTS.length}과목</b> + 참고 <b>${NON_EXAM.length}과목(${esc(NON_EXAM.join('·'))})</b> · 지구과학은 미응시(옆반 기록) · 국어 5단원 「카메라와 워커」는 <em>제외</em> · 원문과 다르면 학교 공지를 우선합니다. <a href="#/scope">공식 시험범위 화면 →</a></p>
+      <p class="v95-tcap">응시 <b>${EXAM_SUBJECTS.length}과목</b> + 참고 <b>${NON_EXAM.length}과목(${esc(NON_EXAM.join('·'))})</b> · 지구과학은 미응시(옆반 기록) · 원문과 다르면 학교 공지를 우선합니다. <a href="#/scope">공식 시험범위 화면 →</a></p>
     </div>`;
   }
   function v95Table2() {

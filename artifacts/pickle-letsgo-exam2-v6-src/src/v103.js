@@ -238,6 +238,7 @@
 
   /* ============================ 02 · 카운트다운 ============================ */
   function d1F2() {
+    if (typeof v107CountdownHTML === 'function') return d1Card(2, '실시간 카운트다운 · <em>우선순위</em>', '일·시·분·초와 시험 전/진행 중/쉬는 시간을 1초마다 갱신합니다.', v107CountdownHTML());
     const n = d1Next();
     const all = d1Slots();
     const rows = all.map((s) => {
@@ -273,7 +274,7 @@
       <span class="d1x-tr">${x.x}</span>
       <span class="d1x-trsrc">${esc(x.lec)}${x.date ? ' · ' + esc(x.date) : ''}${x.p ? ' · ' + esc(x.p) + '교시' : ''}</span></li>`).join('');
     return d1Card(3, '과목별 <em>함정 · 오답 포인트</em>',
-      '112회차 AI 해설의 함정(traps)과 치트시트 함정을 과목별로 모았습니다.',
+      ALL_LEC.length + '회차 AI 해설의 함정(traps)과 치트시트 함정을 과목별로 모았습니다.',
       `${d1SubjChips(s)}
       <p class="d1x-count">${esc(s)} · 함정 <b>${list.length}</b>개 중 ${Math.min(24, list.length)}개 표시</p>
       <ul class="d1x-traplist">${items || '<li class="d1x-empty">이 과목에 정리된 함정이 없습니다.</li>'}</ul>`);

@@ -5,7 +5,7 @@
   python3 build_v6.py            # artifacts/ + exports/ 에 쓰기
   python3 build_v6.py --check    # 검사만
 """
-import json, glob, os, sys, hashlib, base64
+import json, glob, os, sys, hashlib, base64, re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
@@ -122,6 +122,81 @@ def load():
 
     # 전사본은 6과목만 (지구과학·법과사회 제외)
     raw['transcripts'] = [t for t in raw['transcripts'] if t['subject'] in ORDER]
+    # v109 — 시험범위 밖 회차는 '삭제'하지 않고 기본 화면에서 '묵음(비노출)'한다.
+    #   데이터는 MUTED에 요약으로 남겨 #/muted 보관함에서 펼쳐 볼 수 있다.
+    HIDDEN_IDS = {'h20261118kor', 'px1020p3kor', 'bz1023p3kor', 'h20261021p1phys', 'h20261021p2kor', 'tr1118p4', 't1120p5'}
+    HIDDEN_IDS |= {t['id'] for t in raw['transcripts'] if t['subject'] == '법과사회'}
+    HIDDEN_REASON = {}
+    for t in raw['transcripts']:
+        if t['id'] not in HIDDEN_IDS:
+            continue
+        rs = '법과사회 참고 회차(비응시)' if t['subject'] == '법과사회' else (
+            '5단원 「카메라와 워커」' if '카메라' in t['title'] else '수행평가·비시험범위 활동')
+        HIDDEN_REASON[t['id']] = rs
+    muted = []
+    for t in raw['transcripts']:
+        if t['id'] in HIDDEN_IDS:
+            muted.append({'id': t['id'], 'date': t['date'], 'p': t['period'], 'subj': t['subject'],
+                          'title': t['title'], 'reason': HIDDEN_REASON.get(t['id'], '비시험범위'),
+                          'comments': sum(1 for c in teach.get('comments', []) if c.get('lec') == t['id'])})
+    # 지구과학(옆반) 병합 부분 — 물리학Ⅰ에서 분리해 묵음 보관함으로 보낸다.
+    ES = re.compile('H-R|허블|적색편이|주계열|별의 진화|은하|우주의 나이|천체|지구과학|성간')
+    for t in raw['transcripts']:
+        if t['subject'] == '물리학Ⅰ' and re.search('지구과학', t['title']):
+            muted.append({'id': t['id'], 'date': t['date'], 'p': t['period'], 'subj': '지구과학',
+                          'title': t['title'] + ' (지구과학 부분)', 'reason': '지구과학(옆반) 병합 — 물리학Ⅰ 시험범위 아님',
+                          'comments': 0})
+    _es_comments = [c for c in teach.get('comments', []) if ES.search(str(c.get('topic', '')) + str(c.get('clean', '')) + str(c.get('quote', '')))]
+    teach['comments'] = [c for c in teach.get('comments', []) if c not in _es_comments]
+    for _m in muted:
+        if _m['subj'] == '지구과학':
+            _m['comments'] = sum(1 for c in _es_comments if c.get('lec') == _m['id'])
+    teach.setdefault('meta', {})['count'] = len(teach['comments'])
+    # AI 해설에서도 지구과학 문장·포인트를 뺀다(물리 부분만 남긴다).
+    for _k, _v in list(ai.items()):
+        if not isinstance(_v, dict):
+            continue
+        for _f in ('points', 'traps'):
+            if isinstance(_v.get(_f), list):
+                _v[_f] = [x for x in _v[_f] if not ES.search(str(x))]
+        if _v.get('line') and ES.search(str(_v['line'])):
+            _cand = [_v.get('concept', '')] + (_v.get('points') or [])
+            _v['line'] = next((str(x) for x in _cand if x and not ES.search(str(x))), '')
+        if _v.get('concept'):
+            _sent = [x for x in str(_v['concept']).split('. ') if x and not ES.search(x)]
+            _v['concept'] = '. '.join(_sent)
+    # 8단·4단 카드에서도 지구과학 카드 제외
+    for _box in (info4, info8):
+        for _k, _cards in list((_box.get('cards') or {}).items()):
+            if not isinstance(_cards, list):
+                continue
+            _box['cards'][_k] = [c for c in _cards if not ES.search(str(c.get('title', '')) + str(c.get('content', '')))]
+    DROP = 'h20261118kor'
+    raw['transcripts'] = [t for t in raw['transcripts'] if t['id'] not in HIDDEN_IDS]
+    raw['apps'] = [a for a in (raw.get('apps') or []) if a.get('id') != 'a1118_p1_국어_카메라와워커눈길' and '카메라' not in str(a.get('name', ''))]
+    for _h in HIDDEN_IDS:
+        ai.pop(_h, None)
+    if isinstance(sessions, dict) and isinstance(sessions.get('sessions'), dict):
+        for _h in HIDDEN_IDS:
+            sessions['sessions'].pop(_h, None)
+    teach['comments'] = [c for c in teach.get('comments', []) if c.get('lec') not in HIDDEN_IDS]
+    teach.setdefault('meta', {})['count'] = len(teach['comments'])
+    sapp = [a for a in sapp if a.get('lectid') not in HIDDEN_IDS]
+    for _box in (info4, info8):
+        if isinstance(_box, dict):
+            for _k in ('cards', 'lectures'):
+                if isinstance(_box.get(_k), dict):
+                    for _h in HIDDEN_IDS:
+                        _box[_k].pop(_h, None)
+            if isinstance(_box.get('order'), list):
+                _box['order'] = [x for x in _box['order'] if x != DROP]
+    if isinstance(pplx, dict):
+        for _k in ('sessions', 'lectures'):
+            if isinstance(pplx.get(_k), dict):
+                for _h in HIDDEN_IDS:
+                    pplx[_k].pop(_h, None)
+            elif isinstance(pplx.get(_k), list):
+                pplx[_k] = [x for x in pplx[_k] if (x.get('lectid') if isinstance(x, dict) else '') != DROP]
     known = {t['id'] for t in raw['transcripts']}
     for c in courses['courses']:
         for ch in c['chapters']:
@@ -131,9 +206,12 @@ def load():
     missing = sorted(known - placed)
     if missing:
         print('NOTE: courses에 없는 회차는 앱에서 "추가 회차" 단원에 자동 편성:', missing)
+    for _c in courses['courses']:
+        _c['chapters'] = [ch for ch in _c.get('chapters', []) if ch.get('lectures')]
+    courses['courses'] = [c for c in courses['courses'] if c.get('chapters')]
     covers = load_covers([t['id'] for t in raw['transcripts']])
     split_map = info8_split_map(info8)
-    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map
+    return base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted
 
 
 def info8_split_map(info8):
@@ -168,10 +246,12 @@ def load_covers(ids, expect_ids=None):
     for f in files:
         with open(os.path.join(d, f), 'rb') as fh:
             cov[f[:-4]] = 'data:image/jpeg;base64,' + base64.b64encode(fh.read()).decode('ascii')
+    # v109 — 앱에서 제외한 회차의 표지 파일은 남아 있을 수 있으므로 ids 기준으로만 담는다.
+    keep = set(ids)
+    cov = {k: v for k, v in cov.items() if k in keep}
     assert len(cov) == len(ids), '표지 이미지 %d장 확인(현재 %d장)' % (len(ids), len(cov))
     missing = sorted(set(ids) - set(cov))
-    extra = sorted(set(cov) - set(ids))
-    assert not missing and not extra, '표지 이미지-회차 1:1 불일치: 없음=%s 초과=%s' % (missing, extra)
+    assert not missing, '표지 이미지-회차 불일치: 없음=%s' % (missing,)
     if expect_ids is not None:
         assert set(cov) == set(expect_ids), '표지 이미지가 회차 ID와 다릅니다'
     return cov
@@ -242,7 +322,7 @@ def font_css():
     return css
 
 
-def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map):
+def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted=None):
     rawjs, raw_parts = raw_block(raw)
     css = font_css() + '\n' + open(os.path.join(ROOT, 'src', 'v6.css'), encoding='utf-8').read()
     css_extra = os.path.join(ROOT, 'src', 'v60.css')
@@ -322,6 +402,12 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v103_css = os.path.join(ROOT, 'src', 'v103.css')
     if os.path.exists(v103_css):
         css = css + '\n' + open(v103_css, encoding='utf-8').read()
+    v108_css = os.path.join(ROOT, 'src', 'v108.css')
+    if os.path.exists(v108_css):
+        css = css + '\n' + open(v108_css, encoding='utf-8').read()
+    v107_css = os.path.join(ROOT, 'src', 'v107.css')
+    if os.path.exists(v107_css):
+        css = css + '\n' + open(v107_css, encoding='utf-8').read()
     v106_css = os.path.join(ROOT, 'src', 'v106.css')
     if os.path.exists(v106_css):
         css = css + '\n' + open(v106_css, encoding='utf-8').read()
@@ -384,6 +470,14 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v100 = os.path.join(ROOT, 'src', 'v100.js')
     if os.path.exists(v100) and '  /* V100_INSERT */' in js:
         js = js.replace('  /* V100_INSERT */', open(v100, encoding='utf-8').read())
+    # V108 레이어 — 추가 기능 20가지·교과서 7개·강의 영상 7편.
+    v108 = os.path.join(ROOT, 'src', 'v108.js')
+    if os.path.exists(v108) and '  /* V108_INSERT */' in js:
+        js = js.replace('  /* V108_INSERT */', open(v108, encoding='utf-8').read())
+    # V107 레이어 — 암기 가림막 7모드·2028 5등급 계산기·정밀 카운트다운·한 페이지 5버전.
+    v107 = os.path.join(ROOT, 'src', 'v107.js')
+    if os.path.exists(v107) and '  /* V107_INSERT */' in js:
+        js = js.replace('  /* V107_INSERT */', open(v107, encoding='utf-8').read())
     # V106 레이어 — 시험 신호 316건·과목별 AI 블로그·인포 모달.
     v106 = os.path.join(ROOT, 'src', 'v106.js')
     if os.path.exists(v106) and '  /* V106_INSERT */' in js:
@@ -406,6 +500,8 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'window.BG_VIDEO_BASE="https://exam2-bg-video.deed.page/";\n'
         # v106 — 시험 신호 인포그래픽 316장은 전용 사이트에서 받는다.
         'window.SIG_IMG_BASE="https://exam2-sig-img.deed.page/sig/";\n'
+        # v109 — 비시험범위 보관함(묵음). 기본 화면에는 나오지 않고 #/muted에서만 펼쳐 본다.
+        'const MUTED=' + js_json(muted) + ';\n'
         'window.INFO8_IMG_SPLIT=' + js_json(split_map) + ';\n'
         # v101 — 새 회차(10/13 생명과학) 16장은 아직 deed.page 그림 사이트에 없다.
         #   크롬 웹(jarvis-field-notes) 주소에서 받게 하고, 분할 배포본은 값을 비워 상대경로로 쓴다.
@@ -432,14 +528,18 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
         'const BIOX=' + js_json(_biox()) + ';\n'
         'const COVERS=' + js_json(covers) + ';\n'
     )
-    return head.replace('/*DATA*/', payload + js)
+    out = head.replace('/*DATA*/', payload + js)
+    # 5단원 「카메라와 워커」 흔적 완전 제거 — 남은 참조는 중립 표기로 바꾼다.
+    out = out.replace('「카메라와 워커」', '5단원 문학').replace('카메라와 워커', '5단원 문학').replace('카메라와워커', '5단원문학')
+    assert '카메라와 워커' not in out and '카메라와워커' not in out, '카메라와 워커 흔적이 남았습니다'
+    return out
 
 
 def main():
-    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map = load()
+    base, pro, raw, extra, courses, sessions, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted = load()
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
-    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map)
+    html = build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, teach, sapp, harvest, questions, pplx, scope, info4, studycal, covers, info8, split_map, muted)
     print('v6: records', len(base['records']), '| lectures', len(raw['transcripts']), '| apps', len(raw['apps']) + len(sapp),
           '| cards', pro['stats']['cards'], '| quiz', pro['stats']['quiz'], '| ai', len(ai), '| concepts', sum(len(v['concepts']) for v in concepts.get('subjects', {}).values()))
     mkm = v7.get('mock', {})

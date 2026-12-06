@@ -47,7 +47,7 @@
     if (!m) {
       m = document.createElement('div');
       m.id = 'cmSigModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true');
-      m.innerHTML = '<button class="m-close" aria-label="닫기">×</button><img alt=""><div class="m-cap"></div>';
+      m.innerHTML = '<div class="m-box"><button class="m-close" aria-label="닫기">×</button><img alt=""><div class="m-blog" id="cmSigBlog"></div><div class="m-cap"></div></div>';
       m.addEventListener('click', (e) => {
         if (e.target === m || e.target.classList.contains('m-close')) v106CloseModal();
       });
@@ -57,15 +57,33 @@
     img.src = v106ImgUrl(c.id);
     img.alt = c.topic + ' — ' + c.clean;
     m.querySelector('.m-cap').textContent = c.subj + ' · ' + v106Date(c) + ' · ' + v106TypeLabel(c) + ' · ' + c.id.toUpperCase();
+    m.querySelector('#cmSigBlog').innerHTML = v106SigBlog(c);
     m.setAttribute('data-on', '1');
+    document.documentElement.classList.add('scrollhdr');
     document.documentElement.style.overflow = 'hidden';
   }
   function v106CloseModal() {
     const m = document.getElementById('cmSigModal');
     if (m) { m.setAttribute('data-on', '0'); m.querySelector('img').src = ''; }
     document.documentElement.style.overflow = '';
+    document.documentElement.classList.remove('scrollhdr');
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') v106CloseModal(); });
+
+  /* 인포그래픽 아래 시험 해설 블로그 */
+  function v106SigBlog(c) {
+    const rel = CM.comments.filter(x => x.lec === c.lec && x.id !== c.id).slice(0, 3);
+    const neigh = CM.comments.filter(x => x.subj === c.subj && x.id !== c.id && x.importance === 'high').slice(0, 2);
+    return `<div class="sigb">
+      <span class="sigb-k">${esc(c.subj)} · ${esc(v106Date(c))} 시험 해설</span>
+      <h3>${esc(c.topic)}</h3>
+      <p class="sigb-lead">${c.importance === 'high' ? v106Neon(c.clean, 'mag') : esc(c.clean)}</p>
+      <div class="sigb-note"><b>왜 중요한가</b><p>${esc(c.note || '')}</p></div>
+      ${rel.length ? `<div class="sigb-rel"><b>같은 수업의 다른 신호</b><ul>${rel.map(x => `<li data-sig="${esc(x.id)}">${esc(x.clean)}<small>${esc(x.topic)}</small></li>`).join('')}</ul></div>` : ''}
+      ${neigh.length ? `<div class="sigb-rel"><b>이 과목 핵심 신호</b><ul>${neigh.map(x => `<li data-sig="${esc(x.id)}">${esc(x.clean)}<small>${esc(x.topic)}</small></li>`).join('')}</ul></div>` : ''}
+      <p class="sigb-more"><a href="#/lecture/${encodeURIComponent(c.lec)}/ai">이 회차 AI 해설 →</a> <a href="#/cheat">한 페이지 압축 →</a></p>
+    </div>`;
+  }
 
   /* 네온 밑줄 — 중요한 문장에 발광 밑줄 */
   function v106Neon(text, cls) { return `<span class="cm-neon ${cls || ''}">${esc(text)}</span>`; }

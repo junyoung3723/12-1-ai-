@@ -129,7 +129,7 @@
         <span class="anno">응시 ${subjCnt}과목</span>
         <span class="anno">${esc(I.nextDay ? I.nextDay.lab : '')}</span>
       </div>
-      <h1 class="ed-title">마지막 이틀,<br><em>기록</em>으로 버티기<span class="thin">.</span></h1>
+      <h1 class="ed-title">마지막 하루,<br><em>기록</em>으로 버티기<span class="thin">.</span></h1>
       <div class="ed-hero-grid">
         <div>
           <p class="ed-lede">오늘 날짜로 자동 계산되는 <b>${esc(I.label)}</b>. 시험 흐름은 <b>오늘</b>에서 교시 타이머로, 틀린 문항은 <b>복습</b>에서 잊을 때쯤 다시, 남은 범위는 <b>진도</b>에서 한눈에. 모든 기록은 이 기기에만 남습니다.</p>

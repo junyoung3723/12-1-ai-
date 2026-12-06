@@ -375,10 +375,10 @@
       ['#/', '홈', '홈'], ['#/today', '오늘', '오늘'], ['#/d3', examInfo().label, examInfo().label], ['#/courses', '강의', '강의'], ['#/mock', '실전', '실전'],
       ['#/review', '복습', '복습'], ['#/progress', '진도', '진도'],
       ['#/hub', '기능 ' + FEATURES.length, '기능'], ['#/study-tools', '학습 도구', '도구50'], ['#/tools', '도구', '도구'], ['#/calendar', '캘린더', '일정'], ['#/archive', '아카이브', '기록'],
-      ['#/apps', '학습앱', '앱'], ['#/info8', '인포 8단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
+      ['#/apps', '학습앱', '앱'], ['#/lectures', '강의 영상', '영상'], ['#/textbooks', '교과서', '교과서'], ['#/info8', '인포 8단', '인포'], ['#/cheat', '치트', '치트'], ['#/comments', '코멘트', '코멘트'], ['#/tasks', '과제', '과제'], ['#/pplx', '질문', '질문'], ['#/links', '링크', '링크'], ['#/data', '데이터', '데이터'],
     ];
     // 모바일 하단바 순서 — 자주 쓰는 것(홈·강의·시험·학습앱·캘린더·과제·치트·인포)을 앞에 두고 나머지는 좌우 스크롤.
-    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info8', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
+    const MOB_LIST = ['#/', '#/today', '#/courses', '#/d3', '#/lectures', '#/textbooks', '#/review', '#/progress', '#/apps', '#/calendar', '#/tasks', '#/cheat', '#/info8', '#/mock', '#/hub', '#/study-tools', '#/tools', '#/archive', '#/comments', '#/pplx', '#/links', '#/data'];
     const MOB = new Set(MOB_LIST);
     const on = (h) => (h === '#/' ? route === '#/' || route === '' : route.startsWith(h)) ? ' class="on"' : '';
     return `
@@ -1263,6 +1263,7 @@
         ${cs.map(c => `<button class="if8-jb" data-if8jump="${c.card_no}" style="--tc:${(IF8_T[c.card_no - 1] || [])[3] || 'var(--g)'}">${pad(c.card_no)} <i>${esc(IF8_SHORT[c.type] || '')}</i></button>`).join('')}
       </div>
       ${cs.map(c => `<article class="if8-card" id="if8c-${c.card_no}">${if8Cap(c)}${if8BodyOf(c)}</article>`).join('')}
+      ${typeof if8Blog === 'function' ? if8Blog(l) : ''}
       <div class="note">전사본·AI 해설·선생님 코멘트를 재료로 회차마다 다시 쓴 8장입니다. 5~8장은 <b>비교 → 키워드 → 풀이 → 점검</b> 순서로 보고, 시험 전날에는 8장만 넘기세요.</div>
     </div>`;
   }
@@ -1957,6 +1958,12 @@
   /* [pickle-hanbyeol] 암기 가림막 · 오답 노트 */
   const maskState = { subj: ORDER[0], i: 0 };
   function toolMask(subj) {
+    if (typeof v107MaskBody === 'function') {
+      const s0 = subj && PRO_SUB[subj] ? subj : (maskState.subj || ORDER[0]);
+      maskState.subj = s0; maskState.i = 0;
+      try { V107.maskMode = store.get('maskMode', 'blur') || 'blur'; } catch (e) { }
+      return `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${ORDER.map(x => `<button class="chip" data-mask-subj="${x}" style="${x === s0 ? 'background:' + G[x] + ';color:#fff;border-color:transparent' : ''}">${esc(x)}</button>`).join('')}</div>` + v107MaskBody();
+    }
     const s = subj && PRO_SUB[subj] ? subj : ORDER[0];
     maskState.subj = s; maskState.i = 0;
     const cards = (PRO_SUB[s] || {}).cards || [];
@@ -2086,12 +2093,12 @@
         <div class="pl-card" style="margin-top:16px"><h4>v104 · 2026-12-06 (미드나잇 슬레이트 리프레시 — 전체 비주얼)</h4><div class="focus-list">
           <div class="fi"><b>색을 바꿨습니다</b> — 기본 스킨의 '검정 + 보라'를 <b>미드나잇 슬레이트 · 딥 네이비</b>로 내리고, 포인트를 <b>시안 · 에메랄드 · 웜골드</b>로 옮겼습니다. 배경 3D 오로라와 홈 배너 10장도 같은 색으로 다시 칠했습니다.</div>
           <div class="fi"><b>판을 다시 잡았습니다</b> — 모서리를 크게(20px)·섹션 간격을 넓히고, 카드는 <b>선명한 헤어라인 글래스</b>(안쪽 1px 하이라이트 + 시안 호버)로. 상단 바·탭바는 블러 유리, 상단 경계에는 시안→골드 머리선을 넣었습니다.</div>
-          <div class="fi"><b>그대로 둔 것</b> — 다른 테마 7종(에디토리얼·스튜디오·새벽·고대비·미드나잇·FOLIO 2종)의 색, 글씨체 15종, 글씨 크기 5단계, 112회차 데이터·8단 인포그래픽 896장·3사이트 그림 로드·<code>baze136</code> 링크·D-1 센터 10가지 기능입니다.</div>
+          <div class="fi"><b>그대로 둔 것</b> — 다른 테마 7종(에디토리얼·스튜디오·새벽·고대비·미드나잇·FOLIO 2종)의 색, 글씨체 15종, 글씨 크기 5단계, 100회차 데이터·8단 인포그래픽 800장·3사이트 그림 로드·<code>baze136</code> 링크·D-1 센터 10가지 기능입니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v103 · 2026-12-06 (고화질 3D 다크 배경 · D-1 실전 센터 10가지)</h4><div class="focus-list">
           <div class="fi"><b>배경을 사진에서 실시간 렌더로</b> — 저화질 사진 120장(4.6MB)과 12초 영상을 걷어내고, 기기에서 직접 그리는 <b>고해상도 3D 다크 배경</b>으로 바꿨습니다. 딥 다크(<code>#07080d~#0c0f1a</code>) 위에 인디고·바이올렛·시안 오로라, 원근 그리드, 별밭이 스크롤에 따라 흐릅니다. DPR에 맞춰 픽셀을 잡으므로 확대·고밀도 화면에서도 흐려지지 않고, 배포 용량도 가벼워졌습니다.</div>
           <div class="fi"><b>D-1 실전 센터</b> — <a href="#/d1">#/d1</a>에 시험 하루 전용 기능 <b>10가지</b>를 넣었습니다. ① 내일 1·2교시 15분 압축팩 ② 실시간 카운트다운·우선순위 ③ 과목별 함정 ④ 암기 소거 토글 ⑤ 10·25분 스프린트·회독 ⑥ 30초 초고속 훑기 ⑦ 실수 방지 체크 ⑧ O/X 스피드 퀴즈 ⑨ 3일 시간표·준비물·컨디션 ⑩ 밤/아침 분배기.</div>
-          <div class="fi"><b>그대로인 것</b> — 테마 8종·배경화면 10종 선택, 글씨 크기·글씨체, 8단 인포그래픽 896장, <code>baze136</code> 링크, 112회차 데이터는 손대지 않았습니다.</div>
+          <div class="fi"><b>그대로인 것</b> — 테마 8종·배경화면 10종 선택, 글씨 크기·글씨체, 8단 인포그래픽 800장, <code>baze136</code> 링크, 시험범위 회차 데이터는 손대지 않았습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v102 · 2026-12-06 (베이즈 136건 대조 — 11/18 미적분 1회차 추가 · 아카이브 링크)</h4><div class="focus-list">
           <div class="fi"><b>베이즈 136건 시험범위 대조</b> — baze136.deed.page 의 136통을 6과목 시험범위 기준으로 훑어 후보 21건을 골랐고, 6-gram 대조로 중복 5건(11/18 2교시 생명과학·11/23 1교시 물리 전사·11/20 5교시 국어 3건)을 뺐습니다.</div>
@@ -2599,6 +2606,7 @@
     cheat.timer = setInterval(() => { cheat.left -= 1; cheatTick(); }, 1000);
   }
   function cheatView() {
+    if (typeof v107CheatView === 'function') return v107CheatView();
     const items = V7CHEAT.items || {};
     const s = cheat.subj in items ? cheat.subj : (V7CHEAT.subjects || ORDER)[0];
     const c = items[s] || { secs: [], numbers: [], traps: [] };
@@ -2666,6 +2674,7 @@
     try { v95After(h); } catch (e) { }
     try { v97After(h); } catch (e) { }
     try { v106After(h); } catch (e) { }
+    try { v108After(h); } catch (e) { }
     try { v99After(h); } catch (e) { }
     try { v103After(h); } catch (e) { }
   }
@@ -3173,6 +3182,8 @@
   /* V100_INSERT */
   /* V103_INSERT */
   /* V106_INSERT */
+  /* V107_INSERT */
+  /* V108_INSERT */
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
   try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
