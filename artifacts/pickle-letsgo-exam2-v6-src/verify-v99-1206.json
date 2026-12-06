@@ -1,0 +1,269 @@
+{
+ "target": "https://junyoung3723.github.io/jarvis-field-notes/exam2/",
+ "checks": {},
+ "viewports": {
+  "desktop": {
+   "console": 0,
+   "exception": 0,
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "banners": {
+    "count": 10,
+    "gridCount": 10,
+    "dots": 10,
+    "hrefs": [
+     "#/scope",
+     "#/cheat",
+     "#/d3",
+     "#/progress",
+     "#/practice",
+     "#/info8",
+     "#/comments",
+     "study-scroll-video-12cuts.mp4",
+     "#/plus10",
+     "#/data"
+    ],
+    "gradients": true,
+    "scrollSnap": "x mandatory",
+    "gridHidden": true,
+    "width": 1078,
+    "arrowDelta": 354,
+    "gridToggle": {
+     "grid": true,
+     "strip": true
+    },
+    "dotJump": 1419
+   },
+   "features": {
+    "count": 10,
+    "nav": 10,
+    "flashBefore": "v99-fc",
+    "flashFlip": true,
+    "flashKnown": [
+     "c:독서와작문:0"
+    ],
+    "flashAfter": "논증의 구성: 주장·이유·근거·반론",
+    "flashFront": "비판적 읽기와 글의 맥락 파악",
+    "timer": "04:59",
+    "noiseOn": "재생 중 · 기기 볼륨을 함께 조절하세요",
+    "noiseOff": "정지 · 재생을 누르면 Web Audio로 합성합니다",
+    "mask": "on",
+    "peek": true,
+    "maskOff": null,
+    "score": "90.0",
+    "scoreStored": "{\"독서와작문\":\"90\"}",
+    "prep": "1 / 12 확인",
+    "padInk": 515,
+    "tl": {
+     "cd": "21시간 33분",
+     "rows": 6
+    },
+    "queue": {
+     "items": 2,
+     "chips": 1
+    },
+    "printCalled": true,
+    "printRows": 25,
+    "cheatMask": {
+     "cls": "wrap v99-maskable",
+     "filter": "blur(4.5px)"
+    },
+    "practice": {
+     "cards": 7,
+     "hash": "#/practice"
+    }
+   },
+   "regression": {
+    "badgeTop": "001",
+    "fonts": true,
+    "scopeBoard": 1,
+    "charts": 3,
+    "info8Cards": 840,
+    "info8Imgs": 1680,
+    "tables": 3,
+    "fsize": [
+     5,
+     "1",
+     "m"
+    ],
+    "fontMenu": 15,
+    "scrollEnd": "120"
+   },
+   "gradient": {
+    "initial": "on",
+    "cycle": [
+     "soft",
+     "off",
+     "on"
+    ],
+    "menuButtons": 1,
+    "ripples": 2,
+    "stored": "\"on\"",
+    "dotGradient": "linear-gradient(135deg, rgb(79, 70, 229) 0%, rgb(124, 58, 237) 52%, rgb(14, 165, 233) 100%)",
+    "haptic": "false"
+   },
+   "consoleSamples": [],
+   "exceptionSamples": [],
+   "overflowMax": 0,
+   "ok": true
+  },
+  "mobile": {
+   "console": 0,
+   "exception": 0,
+   "overflow": {
+    "#/": 0,
+    "#/today": 0,
+    "#/school": 0,
+    "#/progress": 0,
+    "#/review": 0,
+    "#/calendar": 0,
+    "#/hub": 0,
+    "#/apps": 0,
+    "#/info8": 0,
+    "#/info4": 0,
+    "#/cheat": 0,
+    "#/comments": 0,
+    "#/tasks": 0,
+    "#/pplx": 0,
+    "#/links": 0,
+    "#/data": 0,
+    "#/mock": 0,
+    "#/study-tools": 0,
+    "#/tools": 0,
+    "#/archive": 0,
+    "#/scope": 0,
+    "#/plus10": 0,
+    "#/practice": 0
+   },
+   "banners": {
+    "count": 10,
+    "gridCount": 10,
+    "dots": 10,
+    "hrefs": [
+     "#/scope",
+     "#/cheat",
+     "#/d3",
+     "#/progress",
+     "#/practice",
+     "#/info8",
+     "#/comments",
+     "study-scroll-video-12cuts.mp4",
+     "#/plus10",
+     "#/data"
+    ],
+    "gradients": true,
+    "scrollSnap": "x mandatory",
+    "gridHidden": true,
+    "width": 364,
+    "arrowDelta": 342,
+    "gridToggle": {
+     "grid": true,
+     "strip": true
+    },
+    "dotJump": 1369
+   },
+   "features": {
+    "count": 10,
+    "nav": 10,
+    "flashBefore": "v99-fc",
+    "flashFlip": true,
+    "flashKnown": [
+     "c:독서와작문:0"
+    ],
+    "flashAfter": "논증의 구성: 주장·이유·근거·반론",
+    "flashFront": "비판적 읽기와 글의 맥락 파악",
+    "timer": "04:59",
+    "noiseOn": "재생 중 · 기기 볼륨을 함께 조절하세요",
+    "noiseOff": "정지 · 재생을 누르면 Web Audio로 합성합니다",
+    "mask": "on",
+    "peek": true,
+    "maskOff": null,
+    "score": "90.0",
+    "scoreStored": "{\"독서와작문\":\"90\"}",
+    "prep": "1 / 12 확인",
+    "padInk": 515,
+    "tl": {
+     "cd": "21시간 33분",
+     "rows": 6
+    },
+    "queue": {
+     "items": 2,
+     "chips": 1
+    },
+    "printCalled": true,
+    "printRows": 25,
+    "cheatMask": {
+     "cls": "wrap v99-maskable",
+     "filter": "blur(4.5px)"
+    },
+    "practice": {
+     "cards": 7,
+     "hash": "#/practice"
+    }
+   },
+   "regression": {
+    "badgeTop": "001",
+    "fonts": true,
+    "scopeBoard": 1,
+    "charts": 3,
+    "info8Cards": 840,
+    "info8Imgs": 1680,
+    "tables": 3,
+    "fsize": [
+     5,
+     "1",
+     "m"
+    ],
+    "fontMenu": 15,
+    "scrollEnd": "120"
+   },
+   "gradient": {
+    "initial": "on",
+    "cycle": [
+     "soft",
+     "off",
+     "on"
+    ],
+    "menuButtons": 1,
+    "ripples": 2,
+    "stored": "\"on\"",
+    "dotGradient": "linear-gradient(135deg, rgb(79, 70, 229) 0%, rgb(124, 58, 237) 52%, rgb(14, 165, 233) 100%)",
+    "haptic": "false"
+   },
+   "consoleSamples": [],
+   "exceptionSamples": [],
+   "overflowMax": 0,
+   "ok": true
+  }
+ },
+ "screenshots": {
+  "banners": "/workspace/work/v99-live-banners-desktop.png",
+  "features": "/workspace/work/v99-live-features-desktop.png",
+  "mobile": "/workspace/work/v99-live-mobile.png",
+  "featuresMobile": "/workspace/work/v99-live-features-mobile.png"
+ },
+ "ok": true
+}
