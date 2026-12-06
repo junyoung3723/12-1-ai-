@@ -488,6 +488,9 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v112_css = os.path.join(ROOT, 'src', 'v112.css')
     if os.path.exists(v112_css):
         css = css + '\n' + open(v112_css, encoding='utf-8').read()
+    v113_css = os.path.join(ROOT, 'src', 'v113.css')
+    if os.path.exists(v113_css):
+        css = css + '\n' + open(v113_css, encoding='utf-8').read()
     v107_css = os.path.join(ROOT, 'src', 'v107.css')
     if os.path.exists(v107_css):
         css = css + '\n' + open(v107_css, encoding='utf-8').read()
@@ -569,6 +572,10 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v112 = os.path.join(ROOT, 'src', 'v112.js')
     if os.path.exists(v112) and '  /* V112_INSERT */' in js:
         js = js.replace('  /* V112_INSERT */', open(v112, encoding='utf-8').read())
+    # V113 레이어 — #/lectures 강의 모아보기(영상+회차 전수) + 전체 요약.
+    v113 = os.path.join(ROOT, 'src', 'v113.js')
+    if os.path.exists(v113) and '  /* V113_INSERT */' in js:
+        js = js.replace('  /* V113_INSERT */', open(v113, encoding='utf-8').read())
     # V107 레이어 — 암기 가림막 7모드·2028 5등급 계산기·정밀 카운트다운·한 페이지 5버전.
     v107 = os.path.join(ROOT, 'src', 'v107.js')
     if os.path.exists(v107) and '  /* V107_INSERT */' in js:
