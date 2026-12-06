@@ -76,7 +76,10 @@
 
 | 항목 | 값 |
 |---|---|
-| PR | `junyoung3723/12-1-ai-` **#128** (`ai/pickle-hanbyeol/2026-12-06-v100-ux-polish`) |
-| 크롬 웹 | `junyoung3723/jarvis-field-notes` · https://junyoung3723.github.io/jarvis-field-notes/exam2/ |
-| 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` (10MiB 상한 준수) |
-| deed.page 분할 | `tools_split_deploy.py` 산출 검증 (6파트, 25MB 한도) |
+| PR | `junyoung3723/12-1-ai-` **#128** → merge **`82ff0c9`** (2026-12-06T03:43:27Z) |
+| 크롬 웹 | `junyoung3723/jarvis-field-notes` **`23eeaf1`** · https://junyoung3723.github.io/jarvis-field-notes/exam2/ · index.html **1,976,926 bytes** · HTTP 200 |
+| 크롬 웹 파일 | d1 1,244,941 · d2 1,287,940 · d3 1,293,124 · d4 2,974,494 · d5 1,264,125 · d6 53,516 · covers 105 · info8_img 1,680 · bg_frames 120 · MP4 3,747,545 · 폴더 73MB |
+| 라이브 검증 | 위 5장과 동일 — 콘솔 0 · 예외 0 · 넘침 0 · 푸터/배지/토스트/ESC/빈 상태/활성 탭/회귀 전부 PASS |
+| 피클 미니앱 | `c1c3c600-d1df-469b-8259-0d445997228d` **10,350,709 bytes**(9.87MB, 여유 135,051 / 10MiB) · 새 `seen` `pwcPGANHfRpuCWQ1EWZcijQFuM4cYtku5r5mf3B672oA` · 저장값 1건 유지 |
+| 미니앱 표지 | 105장 base64 1.61MB → 0.62MB(340px q52) · 굵은 글꼴 700/800은 CDN 주소로 대체(v96 방식 유지) |
+| deed.page 분할 | `tools_split_deploy.py` split 모드 산출 검증 (6파트, 폴더 19MB 대 / 25MB OK) — 업로드는 하지 않음 |
