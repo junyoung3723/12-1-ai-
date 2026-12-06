@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "title": "6과목 학습 용어 사전",
+  "language": "ko",
+  "provenance": {
+    "basis": "PR #15 source checkout data/{kor,phys,pol,eng,bio,calc}.json 카드의 q/a/f/keys 및 src 메타데이터에서 용어를 추려 재서술함.",
+    "definition_status": "AI가 학습용으로 재서술한 설명이며 교과서 원문 인용이 아님",
+    "textbook_mapping": "미확인. 각 항목은 카드 ID에 연결되지만 실제 교과서 페이지와의 1:1 대응은 검증하지 않음.",
+    "scope_warning": "이 사전은 교과서 전수 용어 목록이 아니며, 확인 가능한 앱 카드 기반의 선별 용어임."
+  },
+  "subjects": [
+    {"id":"kor","name":"독서와작문","terms":[
+      {"id":"kor-001","term":"악의 평범성","definition":"악이 괴물 같은 성격에서만 생기는 것이 아니라, 생각하지 않고 체제의 언어를 반복하는 평범한 행위에서도 나타날 수 있다는 설명 틀.","source_ref":{"file":"data/kor.json","card_id":"kor-01","src":"11/06·11/13 수업 전사 + 학습앱 3종 · 교과서 144쪽"},"textbook_page_status":"미확인","note":"앱 카드의 설명을 학습용으로 요약함."},
+      {"id":"kor-002","term":"사유의 무능력","definition":"자신의 행위와 그 결과를 스스로 숙고하고 판단하지 못하는 상태를 가리키는 카드 내 개념.","source_ref":{"file":"data/kor.json","card_id":"kor-01","src":"11/06·11/13 수업 전사 + 학습앱 3종 · 교과서 144쪽"},"textbook_page_status":"미확인","note":"교과서 정의문이 아닌 카드 기반 요약."},
+      {"id":"kor-003","term":"말하기의 무능력","definition":"정해진 관용 표현이나 체제의 말을 되풀이해 자기 판단을 표현하지 못하는 문제를 설명하는 용어.","source_ref":{"file":"data/kor.json","card_id":"kor-01","src":"11/06·11/13 수업 전사 + 학습앱 3종 · 교과서 144쪽"},"textbook_page_status":"미확인","note":"교과서 정의문이 아닌 카드 기반 요약."},
+      {"id":"kor-004","term":"실재론적 관점","definition":"대상의 실제 마음·감정·고통 등 객관적 속성의 유무를 기준으로 도덕적 지위를 판단하는 관점.","source_ref":{"file":"data/kor.json","card_id":"kor-02","src":"11/17 3교시 전사 + 유인물 학습앱"},"textbook_page_status":"미확인","note":"PR 데이터 카드의 질문·답변 요약."},
+      {"id":"kor-005","term":"관계론적 관점","definition":"대상과 맺는 관계나 그 대상이 우리에게 보이는 방식도 도덕적 지위 판단의 근거로 보는 관점.","source_ref":{"file":"data/kor.json","card_id":"kor-02","src":"11/17 3교시 전사 + 유인물 학습앱"},"textbook_page_status":"미확인","note":"PR 데이터 카드의 질문·답변 요약."}
+    ]},
+    {"id":"phys","name":"물리학Ⅰ","terms":[
+      {"id":"phys-001","term":"전기 용량","definition":"축전기에 저장된 전하량을 양단 전압으로 나눈 값이며, C=Q/V로 나타낸다.","source_ref":{"file":"data/phys.json","card_id":"phy-01","src":"범위표 + 11/16·11/23 수업 기록"},"textbook_page_status":"미확인","note":"수식은 앱 카드 내용에 근거한 학습용 표기."},
+      {"id":"phys-002","term":"평행판 축전기","definition":"판 면적 S가 커질수록, 판 사이 거리 d가 작을수록 전기 용량이 커지는 축전기 모델(C=εS/d).","source_ref":{"file":"data/phys.json","card_id":"phy-01","src":"범위표 + 11/16·11/23 수업 기록"},"textbook_page_status":"미확인","note":"유전율 기호는 카드의 ε 표기를 따름."},
+      {"id":"phys-003","term":"렌츠의 법칙","definition":"유도 전류의 방향은 그 전류가 만드는 자기장이 원래의 자기 선속 변화에 반대되도록 정해진다.","source_ref":{"file":"data/phys.json","card_id":"phy-03","src":"범위표 + 수업 기록"},"textbook_page_status":"미확인","note":"세부 설명은 카드 기반 재서술."},
+      {"id":"phys-004","term":"광전 효과","definition":"빛을 비출 때 금속 표면에서 전자가 방출되는 현상으로, 광자 에너지와 일함수·방출 전자의 운동에너지를 연결해 설명한다.","source_ref":{"file":"data/phys.json","card_id":"phy-06","src":"범위표 + 수업 기록"},"textbook_page_status":"미확인","note":"수식의 적용 조건은 교재/수업 설명으로 확인 필요."},
+      {"id":"phys-005","term":"고유 시간","definition":"두 사건이 한 장소에서 일어나는 관성계에서 측정한 시간 간격을 가리키는 상대성 이론 용어.","source_ref":{"file":"data/phys.json","card_id":"phy-08","src":"범위표 + 수업 기록"},"textbook_page_status":"미확인","note":"정의와 기호 관례는 수업 자료에 따라 대조할 것."}
+    ]},
+    {"id":"pol","name":"정치","terms":[
+      {"id":"pol-001","term":"국민주권","definition":"국가 권력의 정당성과 근원이 국민에게 있다는 민주주의 원리.","source_ref":{"file":"data/pol.json","card_id":"pol-03","src":"범위표 + 교과서 1단원 정리"},"textbook_page_status":"미확인","note":"카드 요지를 간략화함."},
+      {"id":"pol-002","term":"기본권 제한의 한계","definition":"국가안전보장·질서유지·공공복리를 위해 법률로 기본권을 제한할 수 있지만, 권리의 본질적 내용을 침해할 수 없다는 원칙.","source_ref":{"file":"data/pol.json","card_id":"pol-03","src":"범위표 + 교과서 1단원 정리"},"textbook_page_status":"미확인","note":"구체적 헌법 조문 및 적용은 현행 법령·수업 자료 확인 필요."},
+      {"id":"pol-003","term":"대통령제","definition":"대통령이 행정부를 이끌고 의회의 신임에 의존하지 않는 것을 기본 특징으로 하는 정부 형태.","source_ref":{"file":"data/pol.json","card_id":"pol-01","src":"범위표 + 교과서 1단원 정리"},"textbook_page_status":"미확인","note":"이상형 비교이며 국가별 제도 차이를 모두 포괄하지 않음."},
+      {"id":"pol-004","term":"의원내각제","definition":"의회 다수파를 바탕으로 내각이 성립하고 의회에 정치적 책임을 지는 정부 형태.","source_ref":{"file":"data/pol.json","card_id":"pol-01","src":"범위표 + 교과서 1단원 정리"},"textbook_page_status":"미확인","note":"이상형 비교이며 국가별 제도 차이를 모두 포괄하지 않음."},
+      {"id":"pol-005","term":"국회 재의결 정족수","definition":"대통령이 재의를 요구한 법률안의 재의결은 재적의원 과반수 출석과 출석의원 3분의 2 이상 찬성이 필요하다는 카드 수록 기준.","source_ref":{"file":"data/pol.json","card_id":"pol-q1","src":"범위표 + 교과서 1단원 정리"},"textbook_page_status":"미확인","note":"법률·헌법 정보는 학습 카드의 수록 내용을 요약. 시험 전 최신 조문과 수업 범위를 별도 확인할 것."}
+    ]},
+    {"id":"eng","name":"영어Ⅱ","terms":[
+      {"id":"eng-001","term":"have + 목적어 + 과거분사","definition":"목적어가 동작을 받는 대상일 때 have + O + p.p. 형태로 ‘O가 ~되게 하다/맡기다’를 나타내는 구문.","source_ref":{"file":"data/eng.json","card_id":"eng-01","src":"11/18 3교시 전사 + e-waste 복습실 · 교과서 3~4과"},"textbook_page_status":"미확인","note":"앱 카드의 문법 설명을 재서술."},
+      {"id":"eng-002","term":"have + 목적어 + 동사원형","definition":"목적어가 동작을 직접 수행하는 주체일 때 쓰는 사역 구문.","source_ref":{"file":"data/eng.json","card_id":"eng-01","src":"11/18 3교시 전사 + e-waste 복습실 · 교과서 3~4과"},"textbook_page_status":"미확인","note":"용례·의미는 문맥에 따라 확인."},
+      {"id":"eng-003","term":"당위성 that절","definition":"제안·요구·명령 등을 나타내는 일부 표현 뒤 that절에서 (should) 동사원형을 쓰는 용법.","source_ref":{"file":"data/eng.json","card_id":"eng-03","src":"PR #15 영어Ⅱ 카드 데이터"},"textbook_page_status":"미확인","note":"동사의 의미에 따라 당위 용법이 아닌 경우가 있으므로 문맥 확인."},
+      {"id":"eng-004","term":"복합관계대명사 whoever","definition":"‘누구든지 ~하는 사람’처럼 선행사를 포함하는 관계 표현으로, 문장 안에서 명사절 또는 양보 의미를 나타낼 수 있다.","source_ref":{"file":"data/eng.json","card_id":"eng-05","src":"PR #15 영어Ⅱ 카드 데이터"},"textbook_page_status":"미확인","note":"절의 기능은 문장 구조에 따라 판별."},
+      {"id":"eng-005","term":"전자 폐기물 (e-waste)","definition":"폐기되는 전기·전자 제품과 관련한 환경·자원 문제를 다루는 주제어.","source_ref":{"file":"data/eng.json","card_id":"eng-02","src":"11/18 수업 전사 + e-waste 복습실 · 본문 통계 문장"},"textbook_page_status":"미확인","note":"교과서 본문 원문이나 사실 수치가 아니라 학습 카드의 주제 요약."}
+    ]},
+    {"id":"bio","name":"생명과학Ⅰ","terms":[
+      {"id":"bio-001","term":"자연선택","definition":"집단 내 변이 중 환경에서 번식에 유리한 형질이 다음 세대에 더 많이 전달되어 집단의 형질 빈도가 달라지는 과정.","source_ref":{"file":"data/bio.json","card_id":"bio-01","src":"11/17 6교시·11/18 2교시 전사 + 단답형 앱 · 165~171쪽"},"textbook_page_status":"미확인","note":"카드 기반 설명이며 교과서 문구를 옮긴 것이 아님."},
+      {"id":"bio-002","term":"유전자 풀","definition":"한 집단이 보유한 모든 대립유전자의 총체.","source_ref":{"file":"data/bio.json","card_id":"bio-02","src":"11/12·11/17·11/18 전사 + 시뮬레이터"},"textbook_page_status":"미확인","note":"카드 정의를 요약."},
+      {"id":"bio-003","term":"유전적 부동","definition":"우연한 사건으로 집단의 대립유전자 빈도가 달라지는 현상으로, 작은 집단에서 영향이 커질 수 있다.","source_ref":{"file":"data/bio.json","card_id":"bio-03","src":"PR #15 생명과학 카드 데이터"},"textbook_page_status":"미확인","note":"병목 효과·창시자 효과의 세부 사례는 수업 자료 확인."},
+      {"id":"bio-004","term":"이명법","definition":"종의 학명을 속명과 종소명 두 부분으로 나타내는 명명 방식.","source_ref":{"file":"data/bio.json","card_id":"bio-04","src":"PR #15 생명과학 카드 데이터"},"textbook_page_status":"미확인","note":"표기 서식은 카드 내용 및 국제 명명 규약 확인."},
+      {"id":"bio-005","term":"후구동물","definition":"초기 발생 과정에서 원구가 항문이 되는 동물 분류상의 발생 유형.","source_ref":{"file":"data/bio.json","card_id":"bio-06","src":"PR #15 생명과학 카드 데이터"},"textbook_page_status":"미확인","note":"예시와 계통 관계는 수업 자료에서 추가 확인."}
+    ]},
+    {"id":"calc","name":"미적분Ⅰ","terms":[
+      {"id":"calc-001","term":"도함수 부호와 증가·감소","definition":"구간에서 f′(x)>0이면 f는 증가하고 f′(x)<0이면 감소한다. 역은 일반적으로 성립하지 않는다.","source_ref":{"file":"data/calc.json","card_id":"calc-01","src":"범위표 + 11/17·11/18 수업 전사"},"textbook_page_status":"미확인","note":"카드에 제시된 x³ 반례를 함께 확인할 것."},
+      {"id":"calc-002","term":"극값의 필요조건","definition":"미분가능한 함수가 내부점에서 극값을 가지면 그 점에서 도함수가 0이다. 도함수가 0이라는 것만으로 극값이 보장되지는 않는다.","source_ref":{"file":"data/calc.json","card_id":"calc-02","src":"범위표 + 수업 정리"},"textbook_page_status":"미확인","note":"정의역 끝점 및 미분불가능점은 별도 주의."},
+      {"id":"calc-003","term":"정적분과 넓이","definition":"곡선과 x축 사이의 기하학적 넓이는 부호 있는 정적분과 다를 수 있어 구간별 부호를 고려해야 한다.","source_ref":{"file":"data/calc.json","card_id":"calc-06","src":"PR #15 미적분Ⅰ 카드 데이터"},"textbook_page_status":"미확인","note":"계산 시 영점으로 적분 구간 분할 권장."},
+      {"id":"calc-004","term":"변위","definition":"시간에 따른 속도를 부호를 포함해 적분한 값으로 위치 변화량을 나타낸다.","source_ref":{"file":"data/calc.json","card_id":"calc-07","src":"PR #15 미적분Ⅰ 카드 데이터"},"textbook_page_status":"미확인","note":"초기 위치와 실제 이동 거리와 구별."},
+      {"id":"calc-005","term":"실제 이동 거리","definition":"속도의 절댓값을 시간에 대해 적분한 값으로, 방향 전환을 고려해 총 이동한 길이를 나타낸다.","source_ref":{"file":"data/calc.json","card_id":"calc-07","src":"PR #15 미적분Ⅰ 카드 데이터"},"textbook_page_status":"미확인","note":"속도 부호가 바뀌는 시점에서 구간을 나누어 계산."}
+    ]}
+  ]
+}
