@@ -409,7 +409,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v130 · 2026-12-07 · 6과목 검수 반영 — O/X 채점 수정·정치 탄핵 정족수·생명 범위·교과서 탭)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v131 · 2026-12-07 · 날짜 문구 자동화 — 시험일 기준 '내일' 고정 문구 수정·모의고사 과목 버튼 라벨·전사 깨짐 정리)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -664,7 +664,7 @@
   //     10/08 6교시 생명과학처럼 창 밖(이전) 기록과 교시 미상(period=0) 13건은
   //     아래 '교시 미상·기타 일정' 카드에서 따로 모두 보여 준다.
   const CAL_START = '2026-10-19', CAL_END = '2026-12-03';
-  const CAL_TODAY = '2026-12-05';                   // 앱 기준 오늘(데이터 마감 12/03)
+  const CAL_TODAY = (() => { const _d = new Date(); return _d.getFullYear() + '-' + pad(_d.getMonth() + 1) + '-' + pad(_d.getDate()); })();   // v131 — 실제 오늘
   const CELL = {};                                  // "date|period" -> [{type,data}]
   ALL_LEC.forEach(l => {
     const k = l.date + '|' + l.period;
@@ -2114,6 +2114,7 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학Ⅰ 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학Ⅰ</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v129 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차 · 상단 겹침 수정)</h4><div class="focus-list">
           <div class="fi"><b>상단 겹침 수정</b> — 1280px 크롬 웹에서 메뉴 줄이 D-DAY 띠 위로 살짝 겹쳐 보이던 문제를 고쳤습니다. 메뉴가 둘째 줄로 내려가면 상단 바가 그만큼 늘어나 겹치지 않고, 폰에서는 상단을 한 줄로 유지합니다(폰용 보기·전체 메뉴는 하단 탭 「전체」가 대신합니다).</div>
@@ -2373,8 +2374,8 @@
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
-           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
+        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${esc(s.subj)} ${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">${esc(s.subj)} 심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
     </div>`;
