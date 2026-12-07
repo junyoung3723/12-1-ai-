@@ -22,6 +22,26 @@
   };
 
   /* ---------------------------------- 시간 계산 ---------------------------------- */
+  /* v131 — 하드코딩된 '내일' 대신 실제 날짜로 상대 표기를 계산한다. */
+  function d1RelDay(dstr) {
+    try {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const d = new Date(String(dstr) + 'T00:00:00');
+      const diff = Math.round((d.getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return String(dstr).slice(5).replace('-', '/');
+    } catch (e) { return '시험'; }
+  }
+  /* 압축팩·손필기 대상 = 다음 시험일(시험이 끝났으면 1일차) */
+  function d1PackDay() {
+    try {
+      const n = d1Next();
+      if (n && n.slot && n.slot.day) return n.slot.day;
+    } catch (e) { }
+    return EXAM_DAYS[0];
+  }
   const d1Pad = (n) => String(n).padStart(2, '0');
   const d1Key = (d) => d.getFullYear() + '-' + d1Pad(d.getMonth() + 1) + '-' + d1Pad(d.getDate());
   const d1HM = (t) => d1Pad(t.getHours()) + ':' + d1Pad(t.getMinutes());
@@ -212,9 +232,23 @@
   }
 
   /* ============================ 01 · 15분 압축팩 ============================ */
+  /* v131 — 안내문도 날짜에서 만든다(고정 '내일 09:10부터 3일간 6과목' 금지) */
+  function d1Lede() {
+    try {
+      const d0 = d1PackDay();
+      const rest = EXAM_DAYS.filter((d) => d.d >= d0.d);
+      const first = (d0.slots || [])[0];
+      const start = first ? String(first.time).split(/[–~-]/)[0].trim() : '09:10';
+      const days = rest.length || 1;
+      const subjN = rest.reduce((a, d) => a + (d.slots || []).reduce((b, s) => b + (s.subjs || []).length, 0), 0);
+      const tail = days > 1 ? `${days}일간 ${subjN}과목` : `${subjN}과목`;
+      return `${d1RelDay(d0.d)} ${start}부터 ${tail}. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.`;
+    } catch (e) { return '지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.'; }
+  }
   function d1F1() {
-    const subs = d1FirstDaySubjects();
-    const d0 = EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const d0 = d1PackDay() || EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const subs = ((d0.slots || []).slice(0, 2).reduce((a, s) => a.concat(s.subjs || []), [])).filter(Boolean);
+    if (!subs.length) subs.push(...d1FirstDaySubjects());
     const cols = subs.map((s) => {
       const c = (V7CHEAT.items || {})[s] || {};
       const rows = (c.secs || []).slice(0, 3).map((sec) => `<div class="d1x-mini">
@@ -229,7 +263,7 @@
         ${traps ? `<div class="d1x-traps"><h4>함정</h4><ul>${traps}</ul></div>` : ''}
       </article>`;
     }).join('');
-    return d1Card(1, '내일 1·2교시 <em>15분 압축팩</em>',
+    return d1Card(1, `${d1RelDay(d0.d)} ${esc((d0.slots || []).map((s) => s.p).join('·'))}교시 <em>15분 압축팩</em>`,
       `<b>${esc(d0.lab)}</b> ${esc((d0.slots || []).map((s) => s.p + '교시 ' + (s.subjs || []).join('·')).join(' / '))} — 시험 직전 15분에 볼 것만 모았습니다.`,
       `<div class="d1x-packbar">
         <button class="btn btn-pri btn-sm" data-d1-timer="15">15분 압축 시작</button>
@@ -412,7 +446,7 @@
     if (done) {
       const pct = Math.round(q.score / list.length * 100);
       body = `<div class="d1x-score"><b>${q.score}<span>/${list.length}</span></b>
-        <p>${pct >= 80 ? '아주 좋습니다 — 내일 그대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
+        <p>${pct >= 80 ? '아주 좋습니다 — 이대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
         <div class="d1x-sbtns"><button class="btn btn-pri btn-sm" data-d1-qretry="1">새 10문항</button></div></div>
         ${q.wrong.length ? `<ul class="d1x-wrong">${q.wrong.map((w) => `<li><b>${w.ans ? 'O' : 'X'}</b><span>${esc(w.q)}</span><em>${esc(w.why)}</em></li>`).join('')}</ul>` : ''}`;
     } else {
@@ -492,7 +526,7 @@
     const p = d1SplitPlan();
     const rows = p.rows.map((r) => `<tr><td class="d1x-td-w">${esc(r.w)}</td><td class="d1x-td-m">${r.min}분</td>
       <td><b>${esc(r.what)}</b><small>${esc(r.how)}</small></td></tr>`).join('');
-    return d1Card(10, '오늘 밤 vs <em>내일 아침</em>',
+    return d1Card(10, `${d1RelDay(d1PackDay().d)} 시험 전 밤 vs <em>아침</em>`,
       '남은 시간을 실제 시각으로 계산해 나눠 줍니다. 새로고침하면 지금 시각으로 다시 잡습니다.',
       `<p class="d1x-count">지금 <b>${esc(d1HM(p.now))}</b> · 취침까지 <b>${p.nightMin}분</b> — 그중 공부는 25분 스프린트로 끊어서.</p>
       <div class="d1x-tblwrap"><table class="d1x-tbl"><thead><tr><th>시간대</th><th>분</th><th>무엇을</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -503,7 +537,7 @@
   /* ============================ 화면 ============================ */
   function v103View() {
     const n = d1Next();
-    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : examInfo().label + ' · 내일');
+    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : d1RelDay(n.slot.d));
     const head = `${n.slot ? esc(n.slot.lab + ' ' + n.slot.p + '교시 ' + n.slot.subjs.join(' · ')) : '2차고사 3일'}`;
     const nav = [
       [1, '압축팩'], [2, '카운트다운'], [3, '함정'], [4, '소거'], [5, '스프린트'],
@@ -515,7 +549,7 @@
         <div class="d1x-hero-l">
           <span class="d1x-kicker">D-1 실전 센터 · 10가지</span>
           <h1 class="d1x-h1">${lab}<em>${head}</em></h1>
-          <p class="d1x-lede">내일 09:10부터 3일간 6과목. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.</p>
+          <p class="d1x-lede">${esc(d1Lede())}</p>
         </div>
         <div class="d1x-hero-r">
           <div class="d1x-big"><b id="d1xHeroCd">${n.state === 'done' ? '—' : d1Clock(n.ms)}</b><span>${n.state === 'now' ? '시험 종료까지' : '다음 시험까지'}</span></div>

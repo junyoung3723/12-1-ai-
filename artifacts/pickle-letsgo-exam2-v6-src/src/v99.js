@@ -36,6 +36,15 @@ function v99MinText(ms) {
   return h ? `${h}시간 ${r}분` : `${r}분`;
 }
 function v99Dday() { try { return examInfo().label; } catch (e) { return 'D-1'; } }
+/* v131 — 배지도 실제 다음 교시로 만든다('내일 09:10 첫 교시' 고정 금지) */
+function v99D1Badge() {
+  try {
+    const n = (typeof d1Next === 'function') ? d1Next() : null;
+    if (!n || !n.slot) return v99Dday() + ' · 시험 종료';
+    const t = String(n.slot.time).split(/[–~-]/)[0].trim();
+    return v99Dday() + ' · ' + d1RelDay(n.slot.d) + ' ' + t + ' ' + n.slot.p + '교시';
+  } catch (e) { return 'D-1 · 실전 센터'; }
+}
 
 /* ───────────────────────────── ① 배너 10개 ───────────────────────────── */
 function v99BannerData() {
@@ -86,7 +95,7 @@ function v99BannerData() {
       go: '시험 신호 보기 →', href: '#/comments', i: '07'
     },
     {
-      id: 'd1x', badge: 'D-1 · 내일 09:10 첫 교시', b: ['#0A3A3F', '#0E7490', '#34D399'],
+      id: 'd1x', badge: v99D1Badge(), b: ['#0A3A3F', '#0E7490', '#34D399'],
       title: 'D-1 실전 센터 — 10가지',
       desc: '15분 압축팩 · 실시간 카운트다운 · 함정 모아보기 · 암기 소거 토글 · 스프린트 타이머 · 30초 훑기 · O/X 퀴즈 · 밤/아침 분배.',
       go: '실전 센터 열기 →', href: '#/d1', i: '08'

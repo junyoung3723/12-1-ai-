@@ -17,6 +17,26 @@
   function hwBySubj(subj) { return hwItems().filter(x => x.subj === subj); }
   function hwSrc(it) { return (it && (it.src || it.file)) || ''; }
 
+  /* v131 — 손필기 대상(12/07 1·2교시)을 실제 날짜 기준으로 표기 */
+  function hwDayWord() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      if (!d0) return '시험 1일차';
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const diff = Math.round((new Date(d0.d + 'T00:00:00').getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return '지난';
+    } catch (e) { return '시험 1일차'; }
+  }
+  function hwDayLabel() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      return (d0 ? d0.lab : '12/07') + (hwDayWord() === '오늘' ? ' · 오늘' : '');
+    } catch (e) { return '12/07'; }
+  }
+
   /* ---------------- 홈 D-1 띠 ---------------- */
   function v110HomeHandwrite() {
     const items = hwItems();
@@ -24,9 +44,9 @@
     const thumb = items.map((it, i) => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}" aria-label="${esc(it.title)} 크게 보기">
         <img src="${esc(hwSrc(it))}" alt="${esc(it.subj)} 손필기 ${it.n}" width="${it.w || 1451}" height="${it.h || 1084}" loading="lazy" decoding="async">
         <span class="hw-th-n">${it.n}</span><span class="hw-th-t">${esc(it.subj)}</span></a>`).join('');
-    return `<section class="sec hw-home" id="hwHome" aria-label="내일 시험 손필기 ${items.length}장">
+    return `<section class="sec hw-home" id="hwHome" aria-label="${esc(hwDayWord())} 시험 손필기 ${items.length}장">
       <div class="hw-home-hd">
-        <div><span class="hw-kicker">내일 12/07 · 1·2교시</span>
+        <div><span class="hw-kicker">${esc(hwDayLabel())} · 1·2교시</span>
           <h2>손필기 <em>${items.length}장</em> — 독서와작문 ${hwBySubj('독서와작문').length} · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</h2>
           <p class="small muted">나노바나나 프로가 인쇄체로 다시 쓴 핵심 필기입니다. 눌러서 크게 보고, 시험 전 마지막 10분에 훑으세요.</p></div>
         <a class="btn btn-pri btn-sm" href="#/handwrite">손필기 ${items.length}장 크게 보기</a>
@@ -40,7 +60,7 @@
     const items = hwItems();
     if (!items.length) return '';
     return `<section class="d1x-hw" id="d1xHw">
-      <div class="d1x-hw-hd"><span class="hw-kicker">내일 1·2교시</span><b>손필기 ${items.length}장</b>
+      <div class="d1x-hw-hd"><span class="hw-kicker">${esc(hwDayWord())} 1·2교시</span><b>손필기 ${items.length}장</b>
         <span class="small muted">독서와작문 ${hwBySubj('독서와작문').length}장 · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}장</span>
         <a class="btn btn-sm btn-pri" href="#/handwrite">전체 크게 보기</a></div>
       <div class="hw-strip d1x-hw-strip">${items.map(it => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}">
@@ -82,7 +102,7 @@
     <main class="wrap hw" id="hwMain">
       <section class="hw-hero">
         <div class="hw-hero-l">
-          <span class="hw-kicker">2026-12-06 밤 · 내일 1·2교시</span>
+          <span class="hw-kicker">${esc(hwDayWord())} 1·2교시 · 손필기</span>
           <h1 class="hw-h1">손필기 <em>${items.length}장</em>으로 마무리</h1>
           <p class="hw-lede">12/07 1교시 <b>독서와작문</b> ${hwBySubj('독서와작문').length}장, 2교시 <b>물리학Ⅰ</b> ${hwBySubj('물리학Ⅰ').length}장. 수업에 적어 둔 핵심 필기를 나노바나나 프로가 인쇄체로 다시 써서, 손글씨보다 또렷하게 읽힙니다.</p>
           <div class="hw-chips"><span>${items.length}장</span><span>독서와작문 ${hwBySubj('독서와작문').length}</span><span>물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</span><span>확대·끌기 지원</span><span>인쇄·PDF</span></div>

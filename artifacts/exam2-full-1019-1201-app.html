@@ -8233,7 +8233,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v130 · 2026-12-07 · 6과목 검수 반영 — O/X 채점 수정·정치 탄핵 정족수·생명 범위·교과서 탭)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v131 · 2026-12-07 · 날짜 문구 자동화 — 시험일 기준 '내일' 고정 문구 수정·모의고사 과목 버튼 라벨·전사 깨짐 정리)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -8488,7 +8488,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
   //     10/08 6교시 생명과학처럼 창 밖(이전) 기록과 교시 미상(period=0) 13건은
   //     아래 '교시 미상·기타 일정' 카드에서 따로 모두 보여 준다.
   const CAL_START = '2026-10-19', CAL_END = '2026-12-03';
-  const CAL_TODAY = '2026-12-05';                   // 앱 기준 오늘(데이터 마감 12/03)
+  const CAL_TODAY = (() => { const _d = new Date(); return _d.getFullYear() + '-' + pad(_d.getMonth() + 1) + '-' + pad(_d.getDate()); })();   // v131 — 실제 오늘
   const CELL = {};                                  // "date|period" -> [{type,data}]
   ALL_LEC.forEach(l => {
     const k = l.date + '|' + l.period;
@@ -9938,6 +9938,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학Ⅰ 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학Ⅰ</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v129 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차 · 상단 겹침 수정)</h4><div class="focus-list">
           <div class="fi"><b>상단 겹침 수정</b> — 1280px 크롬 웹에서 메뉴 줄이 D-DAY 띠 위로 살짝 겹쳐 보이던 문제를 고쳤습니다. 메뉴가 둘째 줄로 내려가면 상단 바가 그만큼 늘어나 겹치지 않고, 폰에서는 상단을 한 줄로 유지합니다(폰용 보기·전체 메뉴는 하단 탭 「전체」가 대신합니다).</div>
@@ -10197,8 +10198,8 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
       <b>${s.ready ? s.count + '문항 · 기본 40분' : '실전 20문항 준비 중'}</b>
       <span class="small muted">${esc(s.ready ? '5지선다 · 왼쪽 OMR · 자동 채점 · 문항별 해설' : (s.prep ? '예비 개념 확인 ' + s.prep + '문항으로 연습' : '합류 대기'))}</span>
       ${s.ready
-        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
-           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">심화 ${s.count}문항 · 30분</button></div>
+        ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-sm" data-mock-start="${esc(s.subj)}">${esc(s.subj)} ${saved && saved.done ? '결과 보기' : (saved && Object.keys(saved.answers).length ? '이어서 풀기' : '기본 ' + s.count + '문항 · 40분')}</button>
+           <button class="btn btn-sm" data-mock-start="${esc(s.subj)}" data-mock-mode="hard">${esc(s.subj)} 심화 ${s.count}문항 · 30분</button></div>
            ${doneN !== null ? `<span class="small" style="color:var(--ok)">최근 ${doneN}/${s.count} 정답</span>` : ''}`
         : `<button class="btn btn-sm" data-mock-prep="${esc(s.subj)}">예비 개념 확인</button>`}
     </div>`;
@@ -15841,6 +15842,15 @@ function v99MinText(ms) {
   return h ? `${h}시간 ${r}분` : `${r}분`;
 }
 function v99Dday() { try { return examInfo().label; } catch (e) { return 'D-1'; } }
+/* v131 — 배지도 실제 다음 교시로 만든다('내일 09:10 첫 교시' 고정 금지) */
+function v99D1Badge() {
+  try {
+    const n = (typeof d1Next === 'function') ? d1Next() : null;
+    if (!n || !n.slot) return v99Dday() + ' · 시험 종료';
+    const t = String(n.slot.time).split(/[–~-]/)[0].trim();
+    return v99Dday() + ' · ' + d1RelDay(n.slot.d) + ' ' + t + ' ' + n.slot.p + '교시';
+  } catch (e) { return 'D-1 · 실전 센터'; }
+}
 
 /* ───────────────────────────── ① 배너 10개 ───────────────────────────── */
 function v99BannerData() {
@@ -15891,7 +15901,7 @@ function v99BannerData() {
       go: '시험 신호 보기 →', href: '#/comments', i: '07'
     },
     {
-      id: 'd1x', badge: 'D-1 · 내일 09:10 첫 교시', b: ['#0A3A3F', '#0E7490', '#34D399'],
+      id: 'd1x', badge: v99D1Badge(), b: ['#0A3A3F', '#0E7490', '#34D399'],
       title: 'D-1 실전 센터 — 10가지',
       desc: '15분 압축팩 · 실시간 카운트다운 · 함정 모아보기 · 암기 소거 토글 · 스프린트 타이머 · 30초 훑기 · O/X 퀴즈 · 밤/아침 분배.',
       go: '실전 센터 열기 →', href: '#/d1', i: '08'
@@ -17158,6 +17168,26 @@ document.addEventListener('focusin', (e) => {
   };
 
   /* ---------------------------------- 시간 계산 ---------------------------------- */
+  /* v131 — 하드코딩된 '내일' 대신 실제 날짜로 상대 표기를 계산한다. */
+  function d1RelDay(dstr) {
+    try {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const d = new Date(String(dstr) + 'T00:00:00');
+      const diff = Math.round((d.getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return String(dstr).slice(5).replace('-', '/');
+    } catch (e) { return '시험'; }
+  }
+  /* 압축팩·손필기 대상 = 다음 시험일(시험이 끝났으면 1일차) */
+  function d1PackDay() {
+    try {
+      const n = d1Next();
+      if (n && n.slot && n.slot.day) return n.slot.day;
+    } catch (e) { }
+    return EXAM_DAYS[0];
+  }
   const d1Pad = (n) => String(n).padStart(2, '0');
   const d1Key = (d) => d.getFullYear() + '-' + d1Pad(d.getMonth() + 1) + '-' + d1Pad(d.getDate());
   const d1HM = (t) => d1Pad(t.getHours()) + ':' + d1Pad(t.getMinutes());
@@ -17348,9 +17378,23 @@ document.addEventListener('focusin', (e) => {
   }
 
   /* ============================ 01 · 15분 압축팩 ============================ */
+  /* v131 — 안내문도 날짜에서 만든다(고정 '내일 09:10부터 3일간 6과목' 금지) */
+  function d1Lede() {
+    try {
+      const d0 = d1PackDay();
+      const rest = EXAM_DAYS.filter((d) => d.d >= d0.d);
+      const first = (d0.slots || [])[0];
+      const start = first ? String(first.time).split(/[–~-]/)[0].trim() : '09:10';
+      const days = rest.length || 1;
+      const subjN = rest.reduce((a, d) => a + (d.slots || []).reduce((b, s) => b + (s.subjs || []).length, 0), 0);
+      const tail = days > 1 ? `${days}일간 ${subjN}과목` : `${subjN}과목`;
+      return `${d1RelDay(d0.d)} ${start}부터 ${tail}. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.`;
+    } catch (e) { return '지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.'; }
+  }
   function d1F1() {
-    const subs = d1FirstDaySubjects();
-    const d0 = EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const d0 = d1PackDay() || EXAM_DAYS[0] || { lab: '12/07 (월)' };
+    const subs = ((d0.slots || []).slice(0, 2).reduce((a, s) => a.concat(s.subjs || []), [])).filter(Boolean);
+    if (!subs.length) subs.push(...d1FirstDaySubjects());
     const cols = subs.map((s) => {
       const c = (V7CHEAT.items || {})[s] || {};
       const rows = (c.secs || []).slice(0, 3).map((sec) => `<div class="d1x-mini">
@@ -17365,7 +17409,7 @@ document.addEventListener('focusin', (e) => {
         ${traps ? `<div class="d1x-traps"><h4>함정</h4><ul>${traps}</ul></div>` : ''}
       </article>`;
     }).join('');
-    return d1Card(1, '내일 1·2교시 <em>15분 압축팩</em>',
+    return d1Card(1, `${d1RelDay(d0.d)} ${esc((d0.slots || []).map((s) => s.p).join('·'))}교시 <em>15분 압축팩</em>`,
       `<b>${esc(d0.lab)}</b> ${esc((d0.slots || []).map((s) => s.p + '교시 ' + (s.subjs || []).join('·')).join(' / '))} — 시험 직전 15분에 볼 것만 모았습니다.`,
       `<div class="d1x-packbar">
         <button class="btn btn-pri btn-sm" data-d1-timer="15">15분 압축 시작</button>
@@ -17548,7 +17592,7 @@ document.addEventListener('focusin', (e) => {
     if (done) {
       const pct = Math.round(q.score / list.length * 100);
       body = `<div class="d1x-score"><b>${q.score}<span>/${list.length}</span></b>
-        <p>${pct >= 80 ? '아주 좋습니다 — 내일 그대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
+        <p>${pct >= 80 ? '아주 좋습니다 — 이대로 갑니다.' : pct >= 50 ? '절반 넘겼습니다. 틀린 것만 04번 소거 토글로.' : '틀린 문항을 해설로 다시 보고 한 번 더.'}</p>
         <div class="d1x-sbtns"><button class="btn btn-pri btn-sm" data-d1-qretry="1">새 10문항</button></div></div>
         ${q.wrong.length ? `<ul class="d1x-wrong">${q.wrong.map((w) => `<li><b>${w.ans ? 'O' : 'X'}</b><span>${esc(w.q)}</span><em>${esc(w.why)}</em></li>`).join('')}</ul>` : ''}`;
     } else {
@@ -17628,7 +17672,7 @@ document.addEventListener('focusin', (e) => {
     const p = d1SplitPlan();
     const rows = p.rows.map((r) => `<tr><td class="d1x-td-w">${esc(r.w)}</td><td class="d1x-td-m">${r.min}분</td>
       <td><b>${esc(r.what)}</b><small>${esc(r.how)}</small></td></tr>`).join('');
-    return d1Card(10, '오늘 밤 vs <em>내일 아침</em>',
+    return d1Card(10, `${d1RelDay(d1PackDay().d)} 시험 전 밤 vs <em>아침</em>`,
       '남은 시간을 실제 시각으로 계산해 나눠 줍니다. 새로고침하면 지금 시각으로 다시 잡습니다.',
       `<p class="d1x-count">지금 <b>${esc(d1HM(p.now))}</b> · 취침까지 <b>${p.nightMin}분</b> — 그중 공부는 25분 스프린트로 끊어서.</p>
       <div class="d1x-tblwrap"><table class="d1x-tbl"><thead><tr><th>시간대</th><th>분</th><th>무엇을</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -17639,7 +17683,7 @@ document.addEventListener('focusin', (e) => {
   /* ============================ 화면 ============================ */
   function v103View() {
     const n = d1Next();
-    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : examInfo().label + ' · 내일');
+    const lab = n.state === 'done' ? '시험 종료' : (n.state === 'now' ? '시험 진행 중' : d1RelDay(n.slot.d));
     const head = `${n.slot ? esc(n.slot.lab + ' ' + n.slot.p + '교시 ' + n.slot.subjs.join(' · ')) : '2차고사 3일'}`;
     const nav = [
       [1, '압축팩'], [2, '카운트다운'], [3, '함정'], [4, '소거'], [5, '스프린트'],
@@ -17651,7 +17695,7 @@ document.addEventListener('focusin', (e) => {
         <div class="d1x-hero-l">
           <span class="d1x-kicker">D-1 실전 센터 · 10가지</span>
           <h1 class="d1x-h1">${lab}<em>${head}</em></h1>
-          <p class="d1x-lede">내일 09:10부터 3일간 6과목. 지금 필요한 것만 열 가지로 모았습니다 — 위에서부터 쓰면 됩니다.</p>
+          <p class="d1x-lede">${esc(d1Lede())}</p>
         </div>
         <div class="d1x-hero-r">
           <div class="d1x-big"><b id="d1xHeroCd">${n.state === 'done' ? '—' : d1Clock(n.ms)}</b><span>${n.state === 'now' ? '시험 종료까지' : '다음 시험까지'}</span></div>
@@ -18870,6 +18914,26 @@ document.addEventListener('focusin', (e) => {
   function hwBySubj(subj) { return hwItems().filter(x => x.subj === subj); }
   function hwSrc(it) { return (it && (it.src || it.file)) || ''; }
 
+  /* v131 — 손필기 대상(12/07 1·2교시)을 실제 날짜 기준으로 표기 */
+  function hwDayWord() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      if (!d0) return '시험 1일차';
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      const diff = Math.round((new Date(d0.d + 'T00:00:00').getTime() - t.getTime()) / 86400000);
+      if (diff === 0) return '오늘';
+      if (diff === 1) return '내일';
+      if (diff === 2) return '모레';
+      return '지난';
+    } catch (e) { return '시험 1일차'; }
+  }
+  function hwDayLabel() {
+    try {
+      const d0 = EXAM_DAYS[0];
+      return (d0 ? d0.lab : '12/07') + (hwDayWord() === '오늘' ? ' · 오늘' : '');
+    } catch (e) { return '12/07'; }
+  }
+
   /* ---------------- 홈 D-1 띠 ---------------- */
   function v110HomeHandwrite() {
     const items = hwItems();
@@ -18877,9 +18941,9 @@ document.addEventListener('focusin', (e) => {
     const thumb = items.map((it, i) => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}" aria-label="${esc(it.title)} 크게 보기">
         <img src="${esc(hwSrc(it))}" alt="${esc(it.subj)} 손필기 ${it.n}" width="${it.w || 1451}" height="${it.h || 1084}" loading="lazy" decoding="async">
         <span class="hw-th-n">${it.n}</span><span class="hw-th-t">${esc(it.subj)}</span></a>`).join('');
-    return `<section class="sec hw-home" id="hwHome" aria-label="내일 시험 손필기 ${items.length}장">
+    return `<section class="sec hw-home" id="hwHome" aria-label="${esc(hwDayWord())} 시험 손필기 ${items.length}장">
       <div class="hw-home-hd">
-        <div><span class="hw-kicker">내일 12/07 · 1·2교시</span>
+        <div><span class="hw-kicker">${esc(hwDayLabel())} · 1·2교시</span>
           <h2>손필기 <em>${items.length}장</em> — 독서와작문 ${hwBySubj('독서와작문').length} · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</h2>
           <p class="small muted">나노바나나 프로가 인쇄체로 다시 쓴 핵심 필기입니다. 눌러서 크게 보고, 시험 전 마지막 10분에 훑으세요.</p></div>
         <a class="btn btn-pri btn-sm" href="#/handwrite">손필기 ${items.length}장 크게 보기</a>
@@ -18893,7 +18957,7 @@ document.addEventListener('focusin', (e) => {
     const items = hwItems();
     if (!items.length) return '';
     return `<section class="d1x-hw" id="d1xHw">
-      <div class="d1x-hw-hd"><span class="hw-kicker">내일 1·2교시</span><b>손필기 ${items.length}장</b>
+      <div class="d1x-hw-hd"><span class="hw-kicker">${esc(hwDayWord())} 1·2교시</span><b>손필기 ${items.length}장</b>
         <span class="small muted">독서와작문 ${hwBySubj('독서와작문').length}장 · 물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}장</span>
         <a class="btn btn-sm btn-pri" href="#/handwrite">전체 크게 보기</a></div>
       <div class="hw-strip d1x-hw-strip">${items.map(it => `<a class="hw-th" href="#/handwrite" data-hw-open="${esc(it.id)}">
@@ -18935,7 +18999,7 @@ document.addEventListener('focusin', (e) => {
     <main class="wrap hw" id="hwMain">
       <section class="hw-hero">
         <div class="hw-hero-l">
-          <span class="hw-kicker">2026-12-06 밤 · 내일 1·2교시</span>
+          <span class="hw-kicker">${esc(hwDayWord())} 1·2교시 · 손필기</span>
           <h1 class="hw-h1">손필기 <em>${items.length}장</em>으로 마무리</h1>
           <p class="hw-lede">12/07 1교시 <b>독서와작문</b> ${hwBySubj('독서와작문').length}장, 2교시 <b>물리학Ⅰ</b> ${hwBySubj('물리학Ⅰ').length}장. 수업에 적어 둔 핵심 필기를 나노바나나 프로가 인쇄체로 다시 써서, 손글씨보다 또렷하게 읽힙니다.</p>
           <div class="hw-chips"><span>${items.length}장</span><span>독서와작문 ${hwBySubj('독서와작문').length}</span><span>물리학Ⅰ ${hwBySubj('물리학Ⅰ').length}</span><span>확대·끌기 지원</span><span>인쇄·PDF</span></div>
@@ -19109,7 +19173,7 @@ function v111Registry() {
       ['#/courses', '강의 (단원별)', '회차별 요약·해설·원문'],
       ['#/lectures', '강의 영상', '내장 강의 영상 모아보기'],
       ['#/apps', '학습앱', '회차별 내장 학습앱'],
-      ['#/handwrite', '손필기 8장', '내일 1·2교시 손필기'],
+      ['#/handwrite', '손필기 8장', '1일차 1·2교시 손필기'],
       ['#/concept', '개념노트 20장', '독서와작문·물리학Ⅰ 손노트'],
       ['#/textbooks', '교과서 7탭', '교과서 단원 정리'],
       ['#/info4', '인포 4단', '회차별 4단 인포그래픽'],
@@ -19235,7 +19299,7 @@ function c20View(h) {
   const rows = list(cur);
   return `<div class="wrap c20">
     <header class="c20-hd">
-      <span class="c20-kicker">내일 12/07 · 1·2교시</span>
+      <span class="c20-kicker">${esc(hwDayLabel())} · 1·2교시</span>
       <h1>개념 손노트 <em>20장</em></h1>
       <p class="c20-lead">문제가 아니라 <b>개념</b>입니다. 흰 종이에 검정 필기와 노란 강조만 쓴 손노트 — 한 장에 개념 하나를 정의·원리·공식·함정까지 담았습니다. 눌러서 크게 보세요.</p>
       <div class="c20-tabs" role="tablist">${C20_SUBJ.map(s => `<button role="tab" aria-selected="${s === cur}" class="c20-tab ${s === cur ? 'on' : ''}" data-c20-tab="${esc(s)}">${esc(s)} <b>${list(s).length}</b></button>`).join('')}</div>

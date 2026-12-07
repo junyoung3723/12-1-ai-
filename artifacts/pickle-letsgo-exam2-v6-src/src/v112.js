@@ -15,7 +15,7 @@ function c20View(h) {
   const rows = list(cur);
   return `<div class="wrap c20">
     <header class="c20-hd">
-      <span class="c20-kicker">내일 12/07 · 1·2교시</span>
+      <span class="c20-kicker">${esc(hwDayLabel())} · 1·2교시</span>
       <h1>개념 손노트 <em>20장</em></h1>
       <p class="c20-lead">문제가 아니라 <b>개념</b>입니다. 흰 종이에 검정 필기와 노란 강조만 쓴 손노트 — 한 장에 개념 하나를 정의·원리·공식·함정까지 담았습니다. 눌러서 크게 보세요.</p>
       <div class="c20-tabs" role="tablist">${C20_SUBJ.map(s => `<button role="tab" aria-selected="${s === cur}" class="c20-tab ${s === cur ? 'on' : ''}" data-c20-tab="${esc(s)}">${esc(s)} <b>${list(s).length}</b></button>`).join('')}</div>
