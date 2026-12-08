@@ -392,7 +392,7 @@
       const v = vals[i], len = Math.max(1, track * v / max), y = top + i * rowH;
       const share = Math.round(v / total * 1000) / 10;
       const tip = esc(r.subj + ' · ' + nf(v) + M.unit + ' · 전체의 ' + share + '% · ' + r.n + '회차');
-      const lab = nar ? (r.subj.length > 5 ? SHORT[r.subj] + ' ' : '') + r.subj.replace('독서와작문', '독서').replace('생명과학', '생명').replace('물리학Ⅰ', '물리').replace('미적분Ⅰ', '미적분').replace('법과사회', '법과').replace('영어Ⅱ', '영어').replace('정치', '정치') : r.subj;
+      const lab = nar ? (r.subj.length > 5 ? SHORT[r.subj] + ' ' : '') + r.subj.replace('독서와작문', '독서').replace('생명과학', '생명').replace('물리학', '물리').replace('미적분Ⅰ', '미적분').replace('법과사회', '법과').replace('영어Ⅱ', '영어').replace('정치', '정치') : r.subj;
       return `<g class="v95-c1-row">
         <text class="lb" x="${left - 8}" y="${y + (rowH - 10) / 2 + 10}" text-anchor="end">${esc(lab)}</text>
         <rect class="hit" x="0" y="${y}" width="${W}" height="${rowH}" data-tip="${tip}"></rect>

@@ -517,7 +517,7 @@
   const JK_BASE = 'https://jellykit.site/tools/';
   const JK_GRP = { calc: '계산기', unit: '단위 변환', stat: '통계·그래프', time: '시간·집중', pdf: 'PDF', img: '이미지', write: '글쓰기', note: '노트·암기', audio: '녹음·듣기' };
   const JK_SUBJ = { mij: '미적분', phy: '물리', bio: '생명과학', pol: '정치', eng: '영어', dok: '독서와 작문', all: '공통' };
-  const JK_SUBJ_KEY = { mij: '미적분Ⅰ', phy: '물리학Ⅰ', bio: '생명과학', pol: '정치', eng: '영어Ⅱ', dok: '독서와작문' };
+  const JK_SUBJ_KEY = { mij: '미적분Ⅰ', phy: '물리학', bio: '생명과학', pol: '정치', eng: '영어Ⅱ', dok: '독서와작문' };
   const JK_TOOLS = (() => {
     const seen = new Set(); const out = [];
     [

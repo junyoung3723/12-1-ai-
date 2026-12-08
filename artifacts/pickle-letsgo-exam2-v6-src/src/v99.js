@@ -59,9 +59,9 @@ function v99BannerData() {
       go: '시험범위 보드 →', href: '#/scope', i: '01'
     },
     {
-      id: 'phy', badge: '2교시 · 물리학Ⅰ', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
+      id: 'phy', badge: '2교시 · 물리학', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
       title: '축전기 · 특수상대성 치트시트',
-      desc: `${V7CHEAT.subjects.includes('물리학Ⅰ') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
+      desc: `${V7CHEAT.subjects.includes('물리학') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
       go: '10분 치트시트 →', href: '#/cheat', i: '02'
     },
     {

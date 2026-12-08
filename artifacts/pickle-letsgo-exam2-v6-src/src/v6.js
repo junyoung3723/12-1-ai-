@@ -5,11 +5,11 @@
 (function () {
   'use strict';
 
-  const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
-  const SHORT = { '독서와작문': '독', '물리학Ⅰ': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
-  const G = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
+  const ORDER = ['독서와작문', '물리학', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회'];
+  const SHORT = { '독서와작문': '독', '물리학': '물', '정치': '정', '영어Ⅱ': '영', '생명과학': '생', '미적분Ⅰ': '미', '법과사회': '법' };
+  const G = { '독서와작문': 'var(--g-kor)', '물리학': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)', '법과사회': 'var(--g-law)' };
   const WD = ['일', '월', '화', '수', '목', '금', '토'];
-  const C = { '독서와작문': '#A85A2A', '물리학Ⅰ': '#3E5FA8', '정치': '#6E4FA0', '영어Ⅱ': '#2C7A85', '생명과학': '#39733F', '미적분Ⅰ': '#A0454E', '법과사회': '#8A6A2A' };
+  const C = { '독서와작문': '#A85A2A', '물리학': '#3E5FA8', '정치': '#6E4FA0', '영어Ⅱ': '#2C7A85', '생명과학': '#39733F', '미적분Ⅰ': '#A0454E', '법과사회': '#8A6A2A' };
   const LS = 'v6.';
   // 세션별 웹 주소 — 회차 하나 = 이 앱의 플레이어 딥링크 하나.
   // 배포본(deed.page)은 경고·광고 화면 없이 바로 열린다. 예전의 공개 미러·프록시 주소는 더 쓰지 않는다.
@@ -44,7 +44,7 @@
   const if4 = (id) => IF4[id] || null;
   const IF4_LECS = Object.keys(IF4).length;
   const IF4_CARDS = Object.keys(IF4).reduce((n, k) => n + (IF4[k] ? IF4[k].length : 0), 0);
-  const IF4_ICON = { '독서와작문': 'book', '물리학Ⅰ': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
+  const IF4_ICON = { '독서와작문': 'book', '물리학': 'atom', '정치': 'gov', '영어Ⅱ': 'chat', '생명과학': 'dna', '미적분Ⅰ': 'curve', '법과사회': 'scale' };
   const IF4_Q = [['Q1', '기초 · 정의 확인'], ['Q2', '적용 · 사례 판별'], ['Q3', '함정 · 오답 유형'], ['Q4', '서술 · 비교']];
   // 8단 인포그래픽 106회차 × 8장 = 848장 (data/infographics8.json → const INFO8)
   const IF8 = (typeof INFO8 !== 'undefined' && INFO8 && INFO8.cards) ? INFO8.cards : {};
@@ -409,7 +409,7 @@
   function footer() {
     const linked = ALL_LEC.filter(l => sessCount(l.id)).length;
     return `<footer class="footer"><div class="wrap">${v100Footer()}<div class="row">
-      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v131 · 2026-12-07 · 날짜 문구 자동화 — 시험일 기준 '내일' 고정 문구 수정·모의고사 과목 버튼 라벨·전사 깨짐 정리)<br>
+      <div><b>태인고등학교 2학년 2학기 · 2차고사 공부앱</b> · ${esc(examInfo().label)} 기준 자동 표시 (v132 · 2026-12-08 · 실제 교과서 대조 — 출판사·저자·단원·쪽수 정정, 과목명 물리학·생명과학 통일)<br>
       응시 ${EXAM_SUBJECTS.length}과목 + 참고 ${NON_EXAM.length}과목(법과사회) · 학교 공지 범위 ${OFFICIAL_SCOPE_SUBJECTS.length}과목 · 강의 ${ALL_LEC.length}개 · 내장 학습앱 ${SAPPS.length}개(1:1) · 원본 링크 ${linked}개 연결 · AI 해설 ${ALL_LEC.filter(l => aiNote(l.id)).length}개 · 실전 모의고사 ${MOCK_ALL.length}문항 · 치트시트 ${Object.keys(V7CHEAT.items || {}).length}과목 · 선생님 코멘트 ${CM.comments.length}건 · 인포그래픽 ${nf(IF8_CARDS)}장</div>
       <div>퍼플렉시티 · 베이즈 AI 원본은 로그인 계정에서 열립니다.<br><a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">베이즈 136건 지메일 DB 아카이브 (baze136.deed.page)</a><br>개인정보(급우 이름 등)는 AGENTS.md 3조에 따라 ○○ 처리했습니다.<br>학생이 만든 학습 도구입니다 · 학교 공식 발행물 아님.</div>
     </div></div></footer>`;
@@ -1098,7 +1098,7 @@
     </div>${bioxBody(l)}`;
   }
 
-  /* ------------- 생명과학Ⅰ 파이널 심화 카드 (PR #96 · manus-q · 13개 앱 × 4장) -------------
+  /* ------------- 생명과학 파이널 심화 카드 (PR #96 · manus-q · 13개 앱 × 4장) -------------
      기존 105회차 4단 인포그래픽은 그대로 두고, 해당 회차에만 아래에 덧붙인다. */
   const BIOX_CARDS = (typeof BIOX !== 'undefined' && BIOX && BIOX.cards) ? BIOX.cards : {};
   const BIOX_META = (typeof BIOX !== 'undefined' && BIOX && BIOX.meta) ? BIOX.meta : {};
@@ -1107,10 +1107,10 @@
     const b = BIOX_CARDS[l.id];
     if (!b) return '';
     const cs = b.cards, c1 = cs[0], c2 = cs[1], c3 = cs[2], c4 = cs[3];
-    return `<section class="if4 if4x" style="--g:${G[l.subject]}" aria-label="생명과학Ⅰ 파이널 심화 카드">
+    return `<section class="if4 if4x" style="--g:${G[l.subject]}" aria-label="생명과학 파이널 심화 카드">
       <div class="if4-hd">
         <span class="if4-mark">${ic('dna')}</span>
-        <div class="if4-hd-t"><b>생명과학Ⅰ 파이널 심화 카드</b>
+        <div class="if4-hd-t"><b>생명과학 파이널 심화 카드</b>
           <span>manus-q PR #96 · ${esc(b.app_title || '')} · 카드 4장</span></div>
         <span class="if4-count">${BIOX_N}개 앱 × 4장 · 52장</span>
       </div>
@@ -1146,7 +1146,7 @@
       <section class="course-head"><span class="eyebrow">4단 인포그래픽</span>
         <h1 class="course-title">회차마다 <em>4장</em> — ${nf(IF4_CARDS)}장</h1>
         <p class="lead muted" style="margin-top:8px">개념 정의 및 핵심 심볼 · 3단계 인과 메커니즘 · 시험 출제 4분면 매트릭스 · 함정 방지 체크리스트. 수업 전사본과 선생님 코멘트를 재료로 회차마다 다르게 썼습니다.</p></section>
-      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info4" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 4단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info4" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 4단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       ${ORDER.filter(s => bySubj[s]).map(s => `<section class="sec">
         <div class="sec-hd"><div><h2>${esc(s)}</h2><p>${bySubj[s].length}회차 · ${bySubj[s].length * 4}장</p></div></div>
         <div class="grid g-3">${bySubj[s].map(l => {
@@ -1313,7 +1313,7 @@
         <div class="if8-badges"><span>총 <b>${nf(IF8_CARDS)}</b>장</span><span><b>${IF8_LECS}</b>회차 × 8장</span><span>유형 <b>8</b>종</span><span>3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장</span>${(typeof NBMETA !== 'undefined' && NBMETA.cards) ? `<span>실사 인포그래픽 <b>${nf(NBMETA.cards)}</b>장</span>` : ''}</div>
         ${IF8_WEB() ? `<p class="if8-webnote">이 화면(피클 앱)에서는 3D 그림이 보이지 않을 수 있습니다. <a href="${esc(IF8_WEB())}">크롬 웹에서 1,680장 크게 보기</a></p>` : ''}
       </section>
-      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학Ⅰ 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
+      ${BIOX_N ? `<section class="sec"><a class="tool if4-banner" href="#/lecture/h20261103bio/info8" style="text-decoration:none"><span class="ti" style="background:${G['생명과학']};color:#fff">${ic('dna')}</span><b>생명과학 파이널 심화 카드 52장</b><span>${BIOX_N}개 앱 × 4장 (PR #96 · manus-q) — 해당 회차의 8단 인포그래픽 아래에 함께 표시</span></a></section>` : ''}
       <section class="sec if8-filters">
         <div class="if8-fr"><span class="if8-fl">과목</span><div class="row" id="if8Subs">
           <button class="btn btn-sm btn-pri" data-if8sub="">전체 ${nLec}</button>
@@ -2060,12 +2060,12 @@
       </section>
       <section class="pl-card" style="margin-top:16px"><h4>베이즈 136건 지메일 DB 아카이브</h4><div class="focus-list">
         <div class="fi"><b>baze136.deed.page</b> — 베이즈 A계정 지메일에 1건=1메일로 쌓인 <b>136통</b> 기록(수업 전사·정밀분석·학습앱·위치·교회·생활)을 넘겨 보는 외부 아카이브입니다. 이 앱은 그중 <b>2차고사 6과목 시험범위</b>에 해당하는 내용만 골라 담았습니다.</div>
-        <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학Ⅰ은 기존 회차 해설에 보강했습니다.</div>
+        <div class="fi">2026-12-06 대조 결과 — 후보 21건 중 중복 5건을 빼고 <b>11/18 1교시 미적분(삼차함수·속도와 가속도·정적분)</b> 1회차를 새로 넣고, 11/23 물리학은 기존 회차 해설에 보강했습니다.</div>
         <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page 열기 ${ic('upRight')}</a></div>
       </div></section>
       <section class="pl-card" style="margin-top:16px"><h4>나노바나나 프로 · 시험정리 갤러리 824장</h4><div class="focus-list">
         <div class="fi"><b>exam2-nb-gallery.deed.page</b> — 2차고사 대비 인포그래픽 <b>824장</b>(회차 103개 × 8종 카드)을 모아 보는 전용 갤러리입니다. 아직 생성 전인 슬롯은 <b>생성 대기</b>로 표시되고, 완성된 카드는 크게 보기·저장이 됩니다.</div>
-        <div class="fi">과목 탭(생명과학·영어Ⅱ·독서와작문·물리학Ⅰ·정치·미적분Ⅰ·법과사회)과 키워드 검색, 회차별 그룹, 라이트박스(←/→ 이동·확대·수업 포인트)를 제공합니다.</div>
+        <div class="fi">과목 탭(생명과학·영어Ⅱ·독서와작문·물리학·정치·미적분Ⅰ·법과사회)과 키워드 검색, 회차별 그룹, 라이트박스(←/→ 이동·확대·수업 포인트)를 제공합니다.</div>
         <div class="row" style="margin-top:8px"><a class="btn btn-pri btn-sm" href="https://exam2-nb-gallery.deed.page/" target="_blank" rel="noopener noreferrer">나노바나나 갤러리 열기 ${ic('upRight')}</a></div>
       </div></section>
       ${ORDER.map(s => {
@@ -2114,11 +2114,12 @@
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
-        <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학Ⅰ 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
-        <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학Ⅰ</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v132 · 2026-12-08 (실제 교과서 전수 대조 — 출판사·단원·쪽수 정정)</h4><div class="focus-list"><div class="fi"><b>출판사·저자</b><span>앱이 「교과서 7개」 표에 적어 두었던 출판사가 실제 채택본과 달라 바로잡았습니다. <b>물리학</b> 비상교육 → <b>천재교과서(최혁준 외)</b>, <b>생명과학</b> 비상교육 → <b>미래엔(오현선 외)</b>, <b>미적분Ⅰ</b> 비상교육 → <b>미래엔(황선욱 외)</b>, <b>영어Ⅱ</b> 능률교육 → <b>NE능률(오선영 외)</b>, <b>독서와 작문</b> 천재교육 → <b>천재교과서(천경록 외)</b>.</span></div><div class="fi"><b>과목명</b><span>2022 개정 교과서명에 맞춰 표기를 <b>물리학·생명과학</b>으로 통일했습니다(기존 물리학Ⅰ·생명과학Ⅰ은 2015 개정 이름). 학교 시간표·공식 범위의 표기와 같아집니다.</span></div><div class="fi"><b>생명과학 쪽수</b><span>미래엔 실제 차례로 정정 — 병원체와 방어 작용 121~127 · 항원항체반응과 혈액형 128~131 · 백신 132~137 · 염색체, DNA, 유전자 149~153 · 생식세포 형성 154~161 · 진화 165~171 · 분류체계 172~177 · 식물 178~183 · 동물 184~190 · 대단원 마무리 196. 기존 136~150·151~164·173~180은 2015 개정(비상) 쪽수였습니다.</span></div><div class="fi"><b>미적분Ⅰ 쪽수·단원</b><span>미래엔 차례로 정정 — 증가·감소·극대·극소 87~93 · 함수의 그래프 94~98 · 방정식·부등식 99~101 · 속도와 가속도 102~104 · 부정적분 118~124 · 정적분 125~134 · 넓이 140~144 · 속도와 거리 145~149. 치트시트에 빠져 있던 「도함수의 활용」 절을 새로 넣었습니다.</span></div><div class="fi"><b>독서와 작문·물리학·영어Ⅱ</b><span>독서 「로봇, 마음 그리고 우리」를 4단원에서 <b>5단원</b>으로, 6-(1) 세 번째 지문 「우리는 기술에 희망을 걸 수 있다」를 보강. 물리학은 Ⅱ-1-3 축전기의 활용 ~ Ⅲ-2-3 시간 팽창·길이 수축(98~194쪽)으로 단원 번호를 교과서 표기(Ⅰ·Ⅱ·Ⅲ)에 맞췄고, 영어Ⅱ Lesson 3 표기를 <b>Life Is a Sum of Choices</b>로 바로잡았습니다.</span></div><div class="fi"><b>정치·법과사회</b><span>사진에 없는 두 과목은 출판사를 단정하지 않고 <b>학교 채택본 확인 필요</b>로 표시했습니다(기존 법과사회 비상교육 표기는 근거 없음). 정치 Ⅲ단원 94~129쪽만 보내 주신 교과서 사진으로 확인했습니다.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
+        <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v129 · 2026-12-07 (신규 7회차 · 11/04 생명과학 보완 — 119회차 · 상단 겹침 수정)</h4><div class="focus-list">
           <div class="fi"><b>상단 겹침 수정</b> — 1280px 크롬 웹에서 메뉴 줄이 D-DAY 띠 위로 살짝 겹쳐 보이던 문제를 고쳤습니다. 메뉴가 둘째 줄로 내려가면 상단 바가 그만큼 늘어나 겹치지 않고, 폰에서는 상단을 한 줄로 유지합니다(폰용 보기·전체 메뉴는 하단 탭 「전체」가 대신합니다).</div>
-          <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학Ⅰ 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
+          <div class="fi"><b>새 회차 7개</b> — 영어Ⅱ 2(백일해 백신·Despite/farther·further / 콜로케이션 urgent·run·launch) · 생명과학 2(물질대사·6대 영양소·ATP / 기관계 통합·흡수·배설) · 정치 2(학급·풀뿌리 민주주의 / 선거구제·사표·게리맨더링) · 물리학 1(핵심 12문장 심화 정리). 날짜를 특정할 수 없는 자료는 제목에 ‘날짜 미상’으로 표시했습니다.</div>
           <div class="fi"><b>11/04 2교시 생명과학 보완</b> — 기존 회차는 그대로 두고, 빠져 있던 보조 T·세포독성 T·형질세포·기억세포와 1·2차 면역 반응·히스타민 설명을 본문·AI 해설·인포그래픽에 병합했습니다.</div>
           <div class="fi"><b>세는 값</b> — 강의 <b>${ALL_LEC.length}</b>회차 · 표지 <b>${Object.keys(COVERS).length}</b>장 · 4/8단 <b>${nf(IF4_CARDS)}</b>/${nf(IF8_CARDS)}장 · 3D 그림 <b>${nf(IF8_CARDS * 2)}</b>장. 새 회차 그림 112장은 크롬 웹에서 불러옵니다.</div>
         </div></div>
@@ -2140,7 +2141,7 @@
         <div class="pl-card" style="margin-top:16px"><h4>v102 · 2026-12-06 (베이즈 136건 대조 — 11/18 미적분 1회차 추가 · 아카이브 링크)</h4><div class="focus-list">
           <div class="fi"><b>베이즈 136건 시험범위 대조</b> — baze136.deed.page 의 136통을 6과목 시험범위 기준으로 훑어 후보 21건을 골랐고, 6-gram 대조로 중복 5건(11/18 2교시 생명과학·11/23 1교시 물리 전사·11/20 5교시 국어 3건)을 뺐습니다.</div>
           <div class="fi"><b>새 회차 — 11/18 1교시 미적분Ⅰ</b> — 삼차함수 개형(증감표·극대 (−1,7)·극소 (2,−20)·실근 3개), 위치·속도·가속도(v(t)=3t²−8t, a(t)=6t−8), 정적분 2문항과 기함수 대칭 조건. 전사본 ${nf(RAW.transcripts.find(t => t.id === 'zb1118calc') ? RAW.transcripts.find(t => t.id === 'zb1118calc').chars : 0)}자 · AI 해설 · 선생님 코멘트 5건 · 4단 4장 · 8단 8장 · 내장 학습앱 1개.</div>
-          <div class="fi"><b>11/23 물리학Ⅰ 보강</b> — 베이즈 DB 113·114의 시험 대비 요약(v=fλ·T×f=1·진폭 2A 함정·우주 소리 '매질'·18문항 축소)을 기존 회차 AI 해설에 넣었습니다.</div>
+          <div class="fi"><b>11/23 물리학 보강</b> — 베이즈 DB 113·114의 시험 대비 요약(v=fλ·T×f=1·진폭 2A 함정·우주 소리 '매질'·18문항 축소)을 기존 회차 AI 해설에 넣었습니다.</div>
           <div class="fi"><b>아카이브 링크</b> — 이 화면 위 카드와 모든 화면 푸터에서 <a href="https://baze136.deed.page/" target="_blank" rel="noopener noreferrer">baze136.deed.page</a>를 바로 열 수 있습니다. 앱 용량은 늘지 않습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v101 · 2026-12-06 (10/13 4교시 생명과학 추가 — 106회차)</h4><div class="focus-list">
@@ -2177,7 +2178,7 @@
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v89 · 2026-12-05 (배경화면 10종 · PR #96 심화 카드 · PR #66 접근성)</h4><div class="focus-list">
           <div class="fi"><b>배경화면 10종</b> — 테마 8종은 그대로 두고 배경만 바꿉니다. 캔버스 3종(다면체·웨이브·스타필드)은 기기에서 직접 그리고, 선택은 <code>localStorage</code>에 저장됩니다.</div>
-          <div class="fi"><b>생명과학Ⅰ 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
+          <div class="fi"><b>생명과학 파이널 심화 카드 52장</b> — PR #96(manus-q)의 13개 앱 카드 4장씩을 해당 회차 <a href="#/info4">4단 인포그래픽</a> 아래에 덧붙였습니다(기존 420장 유지).</div>
           <div class="fi"><b>실전 OMR 접근성</b> — PR #66의 키보드 포커스 복구·44×44px·<code>aria-pressed</code>·<code>aria-current</code>·라이브 공지를 반영했습니다.</div>
         </div></div>
         <div class="pl-card" style="margin-top:16px"><h4>화면 · 배경화면 10종</h4><div class="focus-list">

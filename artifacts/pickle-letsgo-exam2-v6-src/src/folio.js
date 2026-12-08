@@ -22,7 +22,7 @@
   /* ---------- 2. 장식 ---------- */
   const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
   const FOLIO_INK = {
-    '독서와작문': '#B4674A', '물리학Ⅰ': '#4B6A8A', '정치': '#97764F', '영어Ⅱ': '#4E7268',
+    '독서와작문': '#B4674A', '물리학': '#4B6A8A', '정치': '#97764F', '영어Ⅱ': '#4E7268',
     '생명과학': '#6B7A4E', '미적분Ⅰ': '#8E3B2E', '법과사회': '#7A6A3A',
   };
   const isFolio = () => String(document.documentElement.getAttribute('data-skin') || '').indexOf('folio') === 0;
