@@ -10,7 +10,7 @@ import json, glob, os, sys, hashlib, base64, re
 ROOT = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(ROOT, '..', '..'))
 INCLUDE = os.path.join(REPO, 'artifacts', 'pickle-hanbyeol-exam2-integrated-src')
-ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회']
+ORDER = ['독서와작문', '물리학', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ', '법과사회']
 OUTS = [
     os.path.join(REPO, 'artifacts', 'exam2-full-1019-1201-app.html'),
     os.path.join(REPO, 'exports', 'exam2-6subjects-v6.html'),
@@ -139,12 +139,12 @@ def load():
             muted.append({'id': t['id'], 'date': t['date'], 'p': t['period'], 'subj': t['subject'],
                           'title': t['title'], 'reason': HIDDEN_REASON.get(t['id'], '비시험범위'),
                           'comments': sum(1 for c in teach.get('comments', []) if c.get('lec') == t['id'])})
-    # 지구과학(옆반) 병합 부분 — 물리학Ⅰ에서 분리해 묵음 보관함으로 보낸다.
+    # 지구과학(옆반) 병합 부분 — 물리학에서 분리해 묵음 보관함으로 보낸다.
     ES = re.compile('H-R|허블|적색편이|주계열|별의 진화|은하|우주의 나이|천체|지구과학|성간')
     for t in raw['transcripts']:
-        if t['subject'] == '물리학Ⅰ' and re.search('지구과학', t['title']):
+        if t['subject'] == '물리학' and re.search('지구과학', t['title']):
             muted.append({'id': t['id'], 'date': t['date'], 'p': t['period'], 'subj': '지구과학',
-                          'title': t['title'] + ' (지구과학 부분)', 'reason': '지구과학(옆반) 병합 — 물리학Ⅰ 시험범위 아님',
+                          'title': t['title'] + ' (지구과학 부분)', 'reason': '지구과학(옆반) 병합 — 물리학 시험범위 아님',
                           'comments': 0})
     _es_comments = [c for c in teach.get('comments', []) if ES.search(str(c.get('topic', '')) + str(c.get('clean', '')) + str(c.get('quote', '')))]
     teach['comments'] = [c for c in teach.get('comments', []) if c not in _es_comments]
@@ -174,7 +174,7 @@ def load():
     # 지구과학이 섞인 물리 학습앱은 기본 목록에서 뺀다(보관함에 회차로 남아 있음).
     raw['apps'] = [a for a in (raw.get('apps') or []) if not ('물리' in str(a.get('subject', '')) and ES.search(json.dumps(a, ensure_ascii=False)))]
     sapp = [a for a in sapp if not ES.search(json.dumps(a, ensure_ascii=False)) or '물리' not in str(a.get('subj', ''))]
-    # 물리학Ⅰ 회차 제목에서 지구과학 병합 표기를 걷어낸다(내용은 위에서 이미 분리).
+    # 물리학 회차 제목에서 지구과학 병합 표기를 걷어낸다(내용은 위에서 이미 분리).
     _TITLE_FIX = {'t1116p1': '11/16 1교시 물리 — 특수상대성', 't1116p2': '11/16 2교시 물리 — 빛시계와 시간 팽창', 't1116p4': '11/16 4교시 물리 — 상대성 정리'}
     for t in raw['transcripts']:
         if t['id'] in _TITLE_FIX:
@@ -258,7 +258,7 @@ def attach_nanobanana(info8):
 
 
 def load_handwrite():
-    """v110 — 손필기 6장(내일 1교시 독서와작문 4장 · 2교시 물리학Ⅰ 2장)을 base64로 품는다.
+    """v110 — 손필기 6장(내일 1교시 독서와작문 4장 · 2교시 물리학 2장)을 base64로 품는다.
 
     단일본(내려받은 HTML)은 인터넷 없이도 6장이 바로 떠야 하므로 CSS 글꼴·표지와 같은 방식으로
     HTML 안에 박는다. 분할 배포본은 tools_split_deploy.py가 정적 파일(hw/*.webp)로 바꾼다.
@@ -354,7 +354,7 @@ def raw_block(raw, target=1300000):
 
 
 def _biox():
-    """PR #96(manus-q) 생명과학Ⅰ 파이널 13개 앱 인포그래픽 카드 — 회차(lectid)별 4장.
+    """PR #96(manus-q) 생명과학 파이널 13개 앱 인포그래픽 카드 — 회차(lectid)별 4장.
 
     기존 105회차 4단 인포그래픽(INFO4)은 그대로 두고, 플레이어 '4단 인포그래픽'
     탭 아래에 '심화 카드'로 덧붙인다(같은 회차 카드를 덮어쓰지 않는다).
@@ -363,8 +363,8 @@ def _biox():
     if not os.path.exists(p):
         return {'meta': {}, 'cards': {}}
     d = json.load(open(p, encoding='utf-8'))
-    assert len(d['cards']) == 13, '생명과학Ⅰ 심화 카드: 앱 13개 확인'
-    assert sum(len(v['cards']) for v in d['cards'].values()) == 52, '생명과학Ⅰ 심화 카드: 52장 확인'
+    assert len(d['cards']) == 13, '생명과학 심화 카드: 앱 13개 확인'
+    assert sum(len(v['cards']) for v in d['cards'].values()) == 52, '생명과학 심화 카드: 52장 확인'
     for k, v in d['cards'].items():
         assert [c['type'] for c in v['cards']] == ['concept', 'process', 'matrix', 'trap_check'], '심화 카드 유형 순서: ' + k
     return d
@@ -572,7 +572,7 @@ def build(base, pro, raw, extra, courses, sessions, verify, ai, concepts, v7, te
     v111 = os.path.join(ROOT, 'src', 'v111.js')
     if os.path.exists(v111) and '  /* V111_INSERT */' in js:
         js = js.replace('  /* V111_INSERT */', open(v111, encoding='utf-8').read())
-    # V112 레이어 — #/concept 개념 손노트 20장(독서와작문 10 · 물리학Ⅰ 10).
+    # V112 레이어 — #/concept 개념 손노트 20장(독서와작문 10 · 물리학 10).
     v112 = os.path.join(ROOT, 'src', 'v112.js')
     if os.path.exists(v112) and '  /* V112_INSERT */' in js:
         js = js.replace('  /* V112_INSERT */', open(v112, encoding='utf-8').read())

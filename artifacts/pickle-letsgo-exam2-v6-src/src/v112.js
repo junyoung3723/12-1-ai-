@@ -1,8 +1,8 @@
 /* V112_INSERT — 2026-12-06 (pickle-letsgo)
-   #/concept — 12/07 1일차 두 과목 개념 손노트 20장 (독서와작문 10 · 물리학Ⅰ 10).
+   #/concept — 12/07 1일차 두 과목 개념 손노트 20장 (독서와작문 10 · 물리학 10).
    데이터: data/concept20.json → const CONCEPT20 (build_v6.py가 넣는다). 이미지는 사이트의 concept/*.webp */
 function c20Items() { try { return (typeof CONCEPT20 !== 'undefined' && CONCEPT20 && CONCEPT20.items) ? CONCEPT20.items : []; } catch (e) { return []; } }
-const C20_SUBJ = ['독서와작문', '물리학Ⅰ'];
+const C20_SUBJ = ['독서와작문', '물리학'];
 let c20Tab = '독서와작문';
 let c20Zoom = null;
 
