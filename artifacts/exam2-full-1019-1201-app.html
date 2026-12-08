@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="app-version" content="v130 · 2026-12-07 · 6과목 검수 반영(O/X 채점 수정·정치 탄핵 정족수·생명 범위·교과서 탭)">
+<meta name="app-version" content="v133 · 2026-12-08 · 2일차까지 진도 완료 반영(1·2일차 과목 범위·읽음·플랜 완료, 남은 시험 3일차)">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0C10">
 <title>태인고등학교 2학년 2학기 · 2차고사 공부앱</title>
@@ -1030,6 +1030,13 @@ b, strong, .btn, .badge, .chip, .nav a, .tab, .brand-name, .subj-name, .dnum,
 .sp-hd span{color:var(--ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sp-bar{height:4px;background:var(--surface2);border-radius:var(--r-xs);overflow:hidden}
 .sp-bar i{display:block;height:100%;background:var(--acc)}
+/* v133 — 1·2일차 시험 완료 배지 · 진도 100% 표시 (pickle-hanbyeol 2026-12-08) */
+.exam-strip .day-hd{display:flex;align-items:center;gap:8px;min-width:0}
+.exam-strip .dstat{margin-left:auto;font-size:var(--t4);line-height:1.5;padding:1px 8px;border-radius:var(--r-lg);border:1px solid var(--line);color:var(--ink3);white-space:nowrap;font-weight:var(--w2)}
+.exam-strip .dstat.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 42%,var(--line));background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.exam-strip .dstat.now{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 42%,var(--line));background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.exam-strip .day.done .slot a{color:var(--ink2)}
+.sp-done{margin-left:6px;font-size:var(--t4);padding:1px 7px;border-radius:var(--r-lg);border:1px solid color-mix(in srgb,var(--ok) 42%,var(--line));color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent);white-space:nowrap;font-weight:var(--w2)}
 .brief-actions{display:flex;flex-wrap:wrap;gap:8px}
 
 /* 히어로(다른 화면용 최소 유지) */
@@ -8268,7 +8275,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
           <a class="btn btn-pri" href="#/d3">${esc(examInfo().label)} 집중 모드</a>
         </div>
         <div class="exam-strip" aria-label="시험 시간표 요약">
-          ${EXAM_DAYS.map(day => `<div class="day"><b>${esc(day.lab)} · ${esc(day.note)}</b>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span><a href="#/scope">${esc(sl.subjs.join(' · '))}</a><small class="scope-time" title="${esc(sl.label)}">${esc(sl.time)}</small></div>`).join('')}</div>`).join('')}
+          ${EXAM_DAYS.map(day => { const ds = examDayState(day); return `<div class="day${ds.done ? ' done' : ''}"><div class="day-hd"><b>${esc(day.lab)} · ${esc(day.note)}</b><span class="dstat ${ds.done ? 'ok' : ds.today ? 'now' : ''}">${ds.done ? '✓ 완료' : ds.today ? '오늘' : '남음'}</span></div>${day.slots.map(sl => `<div class="slot"><span>${sl.p}교시</span><a href="#/scope">${esc(sl.subjs.join(' · '))}</a><small class="scope-time" title="${esc(sl.label)}">${esc(sl.time)}</small></div>`).join('')}</div>`; }).join('')}
         </div>
         <p class="small muted" style="margin:10px 2px 0">응시 ${EXAM_SUBJECTS.length}과목 · 지구과학·법과사회는 응시하지 않습니다. 시간표 원문 표기(물리학/지구과학·정치/법과사회)와 과목별 범위는 <a href="#/scope">공식 시험범위</a>에 있습니다.</p>
         <div class="subj-progress" aria-label="과목별 진도">
@@ -8276,7 +8283,8 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
         const lec = LEC_BY_SUBJ[subj] || [];
         const rn = lec.filter(l => state.read.has(l.id)).length;
         const rt = lec.reduce((n, l) => n + roundsOf(l.id), 0);
-        return `<div class="sp-item"><div class="sp-hd"><b>${esc(subj)}</b><span>${rn}/${lec.length} 읽음 · 회독 ${rt}</span></div><div class="sp-bar"><i style="width:${pct(rn, lec.length)}%"></i></div></div>`;
+        const okSubj = lec.length > 0 && examDone(subj);
+        return `<div class="sp-item${okSubj ? ' done' : ''}"><div class="sp-hd"><b>${esc(subj)}${okSubj ? '<span class="sp-done">완료</span>' : ''}</b><span>${rn}/${lec.length} 읽음 · 회독 ${rt}</span></div><div class="sp-bar"><i style="width:${pct(rn, lec.length)}%"></i></div></div>`;
       }).join('')}
         </div>
         <div class="brief-actions">
@@ -9938,6 +9946,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
             <div class="fi">검증 시각 ${V.at ? esc(V.at) : '—'}</div>
           </div></div>
         </div>
+        <div class="pl-card" style="margin-top:16px"><h4>v133 · 2026-12-08 (2일차까지 진도 완료 반영)</h4><div class="focus-list"><div class="fi"><b>1·2일차 완료</b><span>치른 시험 과목(<b>독서와작문 · 물리학 · 정치 · 영어Ⅱ</b>)의 강의 읽음·회독·범위 체크를 <b>완료</b>로 당겨 두었습니다. 처음 여는 브라우저에서도 홈 과목별 진도가 <b>100%·완료 배지</b>로 보입니다.</span></div><div class="fi"><b>남은 시험</b><span>홈 시간표 요약과 시험 흐름에 일차 배지(<b>1일차 ✓ 완료 · 2일차 ✓ 완료 · 3일차 남음</b>)를 붙여, 남은 시험은 <b>3일차(생명과학·미적분Ⅰ)</b>뿐임을 바로 보이게 했습니다.</span></div><div class="fi"><b>플랜</b><span>1·2일차 집중 플랜 항목은 기본 체크(완료)이고, 2일차 플랜을 다 마치면 집중 모드가 <b>시험 3일차 플랜</b>으로 넘어갑니다. 체크를 끄면 그 선택은 기기에 저장됩니다.</span></div><div class="fi"><b>2일차 전용 앱</b><span>「정치·영어Ⅱ · 2일차」 전용 앱(<code>exam2-day2/</code>)도 정치·영어Ⅱ 회차를 <b>완료 100%</b>로 시작하고 과목 카드에 완료 배지를 답니다.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v132 · 2026-12-08 (실제 교과서 전수 대조 — 출판사·단원·쪽수 정정)</h4><div class="focus-list"><div class="fi"><b>출판사·저자</b><span>앱이 「교과서 7개」 표에 적어 두었던 출판사가 실제 채택본과 달라 바로잡았습니다. <b>물리학</b> 비상교육 → <b>천재교과서(최혁준 외)</b>, <b>생명과학</b> 비상교육 → <b>미래엔(오현선 외)</b>, <b>미적분Ⅰ</b> 비상교육 → <b>미래엔(황선욱 외)</b>, <b>영어Ⅱ</b> 능률교육 → <b>NE능률(오선영 외)</b>, <b>독서와 작문</b> 천재교육 → <b>천재교과서(천경록 외)</b>.</span></div><div class="fi"><b>과목명</b><span>2022 개정 교과서명에 맞춰 표기를 <b>물리학·생명과학</b>으로 통일했습니다(기존 물리학Ⅰ·생명과학Ⅰ은 2015 개정 이름). 학교 시간표·공식 범위의 표기와 같아집니다.</span></div><div class="fi"><b>생명과학 쪽수</b><span>미래엔 실제 차례로 정정 — 병원체와 방어 작용 121~127 · 항원항체반응과 혈액형 128~131 · 백신 132~137 · 염색체, DNA, 유전자 149~153 · 생식세포 형성 154~161 · 진화 165~171 · 분류체계 172~177 · 식물 178~183 · 동물 184~190 · 대단원 마무리 196. 기존 136~150·151~164·173~180은 2015 개정(비상) 쪽수였습니다.</span></div><div class="fi"><b>미적분Ⅰ 쪽수·단원</b><span>미래엔 차례로 정정 — 증가·감소·극대·극소 87~93 · 함수의 그래프 94~98 · 방정식·부등식 99~101 · 속도와 가속도 102~104 · 부정적분 118~124 · 정적분 125~134 · 넓이 140~144 · 속도와 거리 145~149. 치트시트에 빠져 있던 「도함수의 활용」 절을 새로 넣었습니다.</span></div><div class="fi"><b>독서와 작문·물리학·영어Ⅱ</b><span>독서 「로봇, 마음 그리고 우리」를 4단원에서 <b>5단원</b>으로, 6-(1) 세 번째 지문 「우리는 기술에 희망을 걸 수 있다」를 보강. 물리학은 Ⅱ-1-3 축전기의 활용 ~ Ⅲ-2-3 시간 팽창·길이 수축(98~194쪽)으로 단원 번호를 교과서 표기(Ⅰ·Ⅱ·Ⅲ)에 맞췄고, 영어Ⅱ Lesson 3 표기를 <b>Life Is a Sum of Choices</b>로 바로잡았습니다.</span></div><div class="fi"><b>정치·법과사회</b><span>사진에 없는 두 과목은 출판사를 단정하지 않고 <b>학교 채택본 확인 필요</b>로 표시했습니다(기존 법과사회 비상교육 표기는 근거 없음). 정치 Ⅲ단원 94~129쪽만 보내 주신 교과서 사진으로 확인했습니다.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v131 · 2026-12-07 (날짜 문구 자동화 · 오류 수정)</h4><div class="focus-list"><div class="fi"><b>D-1 실전 센터</b><span>'내일 09:10부터 3일간 6과목'처럼 날짜를 손으로 박아 두던 안내문을 시험 시간표에서 계산하도록 바꿨습니다. 시험 당일·지난 뒤에도 '내일'이 남지 않습니다.</span></div><div class="fi"><b>배지·손필기</b><span>홈 카드 배지('D-1 · 내일 09:10 첫 교시')와 손필기 머리말('2026-12-06 밤 · 내일 1·2교시')도 실제 다음 교시·날짜로 표시합니다.</span></div><div class="fi"><b>실전 모의고사</b><span>과목 카드 버튼에 과목명을 붙여(예: '물리학 기본 20문항 · 40분') 위치만으로 구분하던 혼동을 없앴습니다.</span></div><div class="fi"><b>캘린더·전사 데이터</b><span>캘린더 '오늘' 표시를 실제 오늘로 계산하고, 수업 전사 원문에 섞여 있던 깨진 문자 3곳을 정리했습니다.</span></div></div></div>
         <div class="pl-card" style="margin-top:16px"><h4>v130 · 2026-12-07 (6과목 검수 반영 — O/X 오채점 수정)</h4><div class="focus-list"><div class="fi"><b>O/X·스피드 퀴즈</b><span>‘함정’ 문장을 기계적으로 전부 X로 채점하던 오류 수정 — 보정 문장이 없는 항목은 문제에서 제외, AI 해설 함정 문장은 올바른 지적이면 O로 채점.</span></div><div class="fi"><b>정치</b><span>탄핵 소추 정족수에 대통령 예외(재적 과반 발의·2/3 찬성) 추가 · 재의결 101명 · 실질적 법치주의(인권주의) 서술 · 위헌법률심판 제청 주체(법원) · 교과서 탭을 2022 개정 「정치」로(NGO 삭제).</span></div><div class="fi"><b>생명과학</b><span>감염·면역(121~135쪽)·세포분열(159쪽)을 범위 안으로 — ‘범위 밖’ 표시 철회, 과목 카드 6줄·교과서 탭(분류 173~180쪽) 정정 · 트로코포라(절지 제외)·중추신경계·병원체 4종.</span></div><div class="fi"><b>독서와작문·물리학</b><span>독서 5번 발문 ‘만’ 삭제·전건 부정 · 물리 교과서 탭에서 광전효과(195~210)를 범위 밖으로 옮기고 특수 상대성 추가 · 작품명 「로봇, 마음 그리고 우리」·「안테나를 안으로도 향하게 하라」.</span></div><div class="fi"><b>미적분Ⅰ·영어Ⅱ</b><span>교과서 탭 단원 기호·쪽수(Ⅲ 적분, 87~159쪽)·부피·삼각함수 극한 삭제 · whichever 복합관계형용사 설명 · 재의결·STV 서술 정정.</span></div></div></div>
@@ -10649,7 +10658,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     if (planBox) {
       const k = planBox.getAttribute('data-plan');
       const all = store.get('d3plan', {});
-      if (planBox.checked) all[k] = 1; else delete all[k];
+      all[k] = planBox.checked ? 1 : 0;   // v133 — 기본 체크를 화면에서 끈 상태도 기억한다
       store.set('d3plan', all);
       const task = planBox.closest('.d3task'); if (task) task.classList.toggle('done', planBox.checked);
       const bar = $('.d3bar'); if (bar) bar.outerHTML = d3Bar();
@@ -11065,6 +11074,33 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
   const OFFICIAL_SCOPE_SUBJECTS = Array.from(new Set(
     EXAM_SCOPE.days.flatMap(day => day.slots.flatMap(slot => slot.subjects.map(subject => subject.name)))
   ));
+  /* ---------- v133 (pickle-hanbyeol · 2026-12-08) — 2일차까지 진도 완료 ----------
+     이미 치른 1일차(독서와작문·물리학)·2일차(정치·영어Ⅱ)는
+     범위 체크·강의 읽음·회독·집중 플랜을 기본 '완료'로 시작한다. 남은 시험은 3일차뿐.
+     사용자가 화면에서 끄면 그 선택(0)을 기기에 저장해 그대로 지킨다. */
+  const DONE_THROUGH_DAY = 2;
+  const DONE_DAY_SUBJECTS = EXAM_DAYS
+    .filter(d => +String(d.note).replace(/[^0-9]/g, '') <= DONE_THROUGH_DAY)
+    .reduce((a, x) => a.concat(x.slots.reduce((b, sl) => b.concat(sl.subjs), [])), []);
+  (function seedDoneThroughDay2() {
+    try {
+      if (store.get('seed.done2', 0)) return;
+      const rd = new Set(store.get('read', []));
+      ALL_LEC.forEach(l => { if (DONE_DAY_SUBJECTS.indexOf(l.subject) >= 0) rd.add(l.id); });
+      store.set('read', Array.from(rd));
+      state.read = new Set(rd);
+      const sc = store.get('v67.scope', {}) || {};
+      COURSE.forEach(c => {
+        if (DONE_DAY_SUBJECTS.indexOf(c.subj) < 0) return;
+        (c.chapters || []).forEach(ch => { if ((ch.lectures || []).length) sc[c.subj + '|' + ch.id] = 2; });
+      });
+      store.set('v67.scope', sc);
+      const rn = store.get('rounds', {}) || {};
+      ALL_LEC.forEach(l => { if (DONE_DAY_SUBJECTS.indexOf(l.subject) >= 0) rn[l.id] = Math.max(+rn[l.id] || 0, 1); });
+      store.set('rounds', rn);
+      store.set('seed.done2', 1);
+    } catch (e) { }
+  })();
   const DAY0 = (dt) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate());
   const parseD = (s) => new Date(s + 'T00:00:00');
   function examInfo() {
@@ -11090,11 +11126,20 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
       if (next) break;
     }
     if (!next) { next = EXAM_DAYS[EXAM_DAYS.length - 1].slots[EXAM_DAYS[EXAM_DAYS.length - 1].slots.length - 1]; nextDay = EXAM_DAYS[EXAM_DAYS.length - 1]; }
-    return { today, first, last, days, label, phase, todayIdx, next, nextDay };
+    const todayIso = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+    // v133 — 오늘 남은 교시가 없으면 '오늘 시험'이라 쓰지 않는다(2일차 시험이 끝난 저녁 등).
+    const nextIsToday = !!(nextDay && nextDay.d === todayIso);
+    return { today, todayIso, first, last, days, label, phase, todayIdx, next, nextDay, nextIsToday };
   }
   function nextExamText() {
     const I = examInfo();
     return `${I.nextDay.lab} ${I.next.p}교시 ${I.next.subjs.join(' · ')}`;
+  }
+  /* v133 — 일차별 상태: 지난 일차(교시 종료·'끝남' 기록)는 완료, 오늘은 오늘, 남은 날은 남음. */
+  function examDayState(day) {
+    const I = examInfo();
+    const done = day.d <= I.todayIso && day.slots.every(sl => sl.subjs.every(sj => examDone(sj)));
+    return { done, today: day.d === I.todayIso, left: !done };
   }
 
   /* ---------- 날짜 기준 집중 플랜 (오늘 접속 날짜로 D-2·D-1·D-Day가 자동 계산) ----------
@@ -11150,27 +11195,45 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     const x = parseD(dateStr);
     const I = examInfo();
     const dd = Math.round((I.first - x) / 86400000);
-    const tag = dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + (-dd);
+    // v133 — 시험 당일은 '3일차 · 12/09 (수)'처럼 시험 일차로 적는다(D+2 같은 어긋난 표기 방지).
+    const ed = EXAM_DAYS.find(d => d.d === dateStr);
+    const tag = ed ? ed.note : dd > 0 ? 'D-' + dd : dd === 0 ? 'D-DAY' : 'D+' + (-dd);
     return { dd, lab: `${tag} · ${x.getMonth() + 1}/${pad(x.getDate())} (${WD[x.getDay()]})` };
   }
   function planDays() {
     const I = examInfo();
     const all = PLAN_SRC.map(p => Object.assign({}, p, planDayOf(p.date), { d: parseD(p.date) }));
     if (I.phase === 'before') return all.filter(p => p.dd > 0 && p.d >= I.today);
-    if (I.phase === 'exam') return all.filter(p => p.d.getTime() === I.today.getTime());
+    if (I.phase === 'exam') {
+      const todayP = all.filter(p => p.d.getTime() === I.today.getTime());
+      // v133 — 오늘(2일차) 플랜을 모두 완료했으면 남은 시험(3일차) 플랜을 보여 준다.
+      const todayAllDone = todayP.length > 0 && todayP.every(p => p.tasks.every(t => planOn(p.key + '|' + t.s)));
+      if (todayAllDone) { const rest = all.filter(p => p.d > I.today); if (rest.length) return rest.slice(0, 1); }
+      return todayP;
+    }
     return [];
   }
   function planTitle() {
     const I = examInfo();
     if (I.phase === 'before') return I.days >= 2 ? 'D-' + I.days + ' 주말 집중 플랜' : 'D-1 마지막 정리 플랜';
-    if (I.phase === 'exam') return '시험 기간 당일 플랜';
+    if (I.phase === 'exam') {
+      const d = planDays();
+      if (d.length && d[0].d > I.today) return d[0].tag + ' 플랜';
+      return '시험 기간 당일 플랜';
+    }
     return '시험 종료 — 오답 복기';
   }
   function planCounts() {
     const days = planDays();
     return { done: days.reduce((n, d) => n + d.tasks.filter(t => planOn(d.key + '|' + t.s)).length, 0), all: days.reduce((n, d) => n + d.tasks.length, 0) };
   }
-  const planOn = (k) => !!(store.get('d3plan', {})[k]);
+  /* v133 — 이미 치른 1·2일차 플랜(d2·d1·x07·x08)은 기본 체크. 끄면 0으로 저장해 그 선택을 지킨다. */
+  const PLAN_DONE_DAY_KEYS = ['d2', 'd1', 'x07', 'x08'];
+  const planDoneByDefault = (k) => PLAN_DONE_DAY_KEYS.indexOf(String(k).split('|')[0]) >= 0;
+  const planOn = (k) => {
+    const all = store.get('d3plan', {}) || {};
+    return Object.prototype.hasOwnProperty.call(all, k) ? !!all[k] : planDoneByDefault(k);
+  };
 
   /* ---------- 30기능 목록 ---------- */
   const FEATURES = [
@@ -11292,7 +11355,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
           <div class="d3-count">
             <span class="eyebrow">2026 2학기 2차고사 · 태인고등학교 2학년 2학기</span>
             <div class="dnum">${esc(I.label)}<em>${I.phase === 'before' ? '첫 시험까지' : I.phase === 'exam' ? '시험 기간' : '시험 종료'}</em></div>
-            <div class="dnext">${I.phase === 'before' ? '다음' : I.phase === 'exam' ? '오늘' : '마지막'} 시험 <b>${esc(nextExamText())}</b></div>
+            <div class="dnext">${I.phase === 'before' ? '다음' : I.phase === 'exam' ? (I.nextIsToday ? '오늘' : '다음') : '마지막'} 시험 <b>${esc(nextExamText())}</b></div>
             <div class="dclock">
               <span>강의 <b>${readN}/${ALL_LEC.length}</b> 읽음</span>
               <span>실전 <b>${mockP}</b>문항</span>
@@ -11300,7 +11363,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
               <span>회독 <b>${roundTotal()}</b>회</span>
             </div>
             <div class="dbar"><i style="width:${pct(pc.done, pc.all)}%"></i></div>
-            <div class="small">${I.phase === 'before' ? '오늘 먼저' : '오늘 시험'}: <b>${esc(firstPlan.focus)}</b> — ${I.phase === 'before' ? '첫 시험 과목부터. 토·일 핵심 과목만 남겼습니다.' : '시험 직전 10분 요약만 확인하세요.'}</div>
+            <div class="small">${I.phase === 'before' ? '오늘 먼저' : todayPlan ? '오늘 시험' : '다음 시험'}: <b>${esc(firstPlan.focus)}</b> — ${I.phase === 'before' ? '첫 시험 과목부터. 토·일 핵심 과목만 남겼습니다.' : todayPlan ? '시험 직전 10분 요약만 확인하세요.' : '남은 시험 직전 10분 요약만 확인하세요.'}</div>
             <div class="row" style="margin-top:4px">
               <a class="btn btn-pri btn-sm" href="#/mock">실전 20문항 · 40분</a>
               <a class="btn btn-sm" href="#/cheat">10분 치트시트</a>
@@ -13257,20 +13320,26 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
   /* ========== 5) 과목별 남은 범위 체크 ========== */
   const scopeAll = () => store.get('v67.scope', {}) || {};
   const SCOPE_LAB = ['남음', '1회독', '완벽'];
+  /* v133 — 단원 id 가 과목 사이에서 겹치는 곳(extra_baze 등)이 있어 과목|단원 키를 우선 쓰고,
+     예전에 저장한 단원 id 값은 그대로 읽는다(기록 보존). */
+  const scopeKey = (subj, ch) => subj + '|' + ch.id;
+  const scopeVal = (subj, ch) => {
+    const sc = scopeAll(); const k = scopeKey(subj, ch);
+    return +(k in sc ? sc[k] : sc[ch.id]) || 0;
+  };
   function scopeStat(subj) {
     const chs = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).filter(ch => ch.lectures.length);
-    const sc = scopeAll(); let done = 0, perfect = 0, leftLec = 0;
-    chs.forEach(ch => { const v = +sc[ch.id] || 0; if (v >= 1) done++; if (v >= 2) perfect++; if (!v) leftLec += ch.lectures.length; });
+    let done = 0, perfect = 0, leftLec = 0;
+    chs.forEach(ch => { const v = scopeVal(subj, ch); if (v >= 1) done++; if (v >= 2) perfect++; if (!v) leftLec += ch.lectures.length; });
     return { chs, n: chs.length, done, perfect, leftLec };
   }
   function scopeHTML(only) {
-    const sc = scopeAll();
     return ORDER.filter(s => !only || s === only).map(subj => {
       const S = scopeStat(subj); const ex = subjExamOf(subj);
       return `<div class="v67-scope" style="--g:${G[subj]}">
         <div class="v67-scope-hd"><b>${esc(subj)}</b><span class="small muted">${ex ? esc(ex.day.lab + ' ' + ex.slot.p + '교시') : ''} · 남은 단원 ${S.n - S.done}/${S.n}${S.leftLec ? ' · 강의 ' + S.leftLec + '개' : ''}</span>
           <span class="v67-meter"><i style="width:${pct(S.done, S.n)}%"></i></span></div>
-        ${S.chs.map(ch => { const v = +sc[ch.id] || 0; return `<button class="v67-ch s${v}" data-v67-scope="${esc(ch.id)}" aria-label="${esc((ch.unit || '') + ' ' + ch.title)} — ${SCOPE_LAB[v]} (눌러서 바꾸기)"><span class="u">${esc(ch.unit || '')}</span><span class="t">${esc(ch.title)}</span><span class="v">${SCOPE_LAB[v]}</span></button>`; }).join('')}
+        ${S.chs.map(ch => { const v = scopeVal(subj, ch); return `<button class="v67-ch s${v}" data-v67-scope="${esc(ch.id)}" data-v67-scope-subj="${esc(subj)}" aria-label="${esc((ch.unit || '') + ' ' + ch.title)} — ${SCOPE_LAB[v]} (눌러서 바꾸기)"><span class="u">${esc(ch.unit || '')}</span><span class="t">${esc(ch.title)}</span><span class="v">${SCOPE_LAB[v]}</span></button>`; }).join('')}
       </div>`;
     }).join('');
   }
@@ -13466,7 +13535,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     return { blocks, len, brk, until, why };
   }
   function nextTaskFor(subj) {
-    const sc = scopeAll(); const ch = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).find(ch => ch.lectures.length && !(+sc[ch.id]));
+    const ch = ((COURSE.find(c => c.subj === subj) || {}).chapters || []).find(ch => ch.lectures.length && !scopeVal(subj, ch));
     if (ch) return { t: `${ch.unit || ''} ${ch.title}`.trim(), go: '#/course/' + encodeURIComponent(subj) };
     const ma = mockAcc(subj); if (!ma || !ma.done) return { t: '실전 20문항 풀기', go: '#/mock' };
     return { t: '오답 복습 · 치트시트', go: '#/review' };
@@ -13855,7 +13924,8 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     if (!F.target) return `<div class="v67b-hd"><span class="k">2차고사 종료</span><b>모든 시험이 끝났어요. 수고했어요.</b></div><div class="row v67-row"><button class="btn btn-sm" data-tool="post">가채점·회고</button></div>`;
     const T = F.target; const I = examInfo();
     const head = F.mode === 'exam' ? '오늘 시험' : F.mode === 'eve' ? '내일 시험' : `다음 시험 · ${esc(I.label)}`;
-    const after = F.todayDone && F.mode !== 'exam' ? `<div class="v67b-note small">오늘 시험이 모두 끝났어요. 이제 ${esc(T.day.lab)} 과목으로 넘어갑니다. <button class="btn btn-sm" data-tool="post">오늘 가채점</button></div>`
+    const doneBefore = F.D.filter(x => x.done && x.day.d < T.day.d).map(x => x.day.lab.split(' ')[0]).join(' · ');
+    const after = F.todayDone && F.mode !== 'exam' ? `<div class="v67b-note small">오늘 시험이 모두 끝났어요.${doneBefore ? ' <b>' + esc(doneBefore) + ' 완료</b> —' : ''} 이제 ${esc(T.day.lab)} 과목으로 넘어갑니다. <button class="btn btn-sm" data-tool="post">오늘 가채점</button></div>`
       : F.mode === 'exam' && F.justDone && F.cur ? `<div class="v67b-note small">${F.justDone.slot.p}교시 ${esc(F.justDone.slot.subjs.join('·'))} 끝 — 다음은 <b>${F.cur.slot.p}교시 ${esc(F.cur.slot.subjs.join('·'))}</b>${F.cur.start > F.now ? ` · <span data-v67-cd="${F.cur.start.getTime()}" data-v67-long="1">${durTxt((F.cur.start - F.now) / 1000)}</span> 뒤` : ''}${F.now < F.justDone.end ? ` <button class="btn btn-sm btn-ghost" data-v67b-undo="${esc(F.justDone.slot.subjs.join('|'))}">끝 표시 취소</button>` : ''}</div>` : '';
     const later = F.D.filter(x => x !== T && !x.done && parseD(x.day.d) > parseD(T.day.d));
     return `<div class="v67b-hd"><span class="k">${head}</span><b>${esc(T.day.lab)} · ${esc(T.day.note)}</b><span class="small muted">${T.slots.map(x => x.slot.subjs.join('·')).join(' → ')}</span></div>
@@ -13996,7 +14066,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     const ss = c('[data-v67-srs-self]'); if (ss && srsUI.cur) { srsGrade(srsUI.cur, ss.getAttribute('data-v67-srs-self') === '1'); srsUI.reveal = false; srsUI.cur = null; $('#v67srs').innerHTML = srsCardHTML(); return; }
     const sj = c('[data-v67-srs-subj]'); if (sj) { srsUI.subj = sj.getAttribute('data-v67-srs-subj'); srsUI.cur = null; srsUI.pick = null; route(); return; }
     const sc = c('[data-v67-scope]');
-    if (sc) { const id = sc.getAttribute('data-v67-scope'); const all = scopeAll(); all[id] = ((+all[id] || 0) + 1) % 3; if (!all[id]) delete all[id]; store.set('v67.scope', all); const v = all[id] || 0; sc.className = 'v67-ch s' + v; sc.querySelector('.v').textContent = SCOPE_LAB[v]; const hd = sc.parentElement.querySelector('.v67-scope-hd'); if (hd) { const subj = sc.parentElement.querySelector('b').textContent; const S = scopeStat(subj); const m = hd.querySelector('.v67-meter i'); if (m) m.style.width = pct(S.done, S.n) + '%'; } return; }
+    if (sc) { const id = sc.getAttribute('data-v67-scope'); const ssubj = sc.getAttribute('data-v67-scope-subj'); const sKey = ssubj ? ssubj + '|' + id : id; const all = scopeAll(); all[sKey] = ((+all[sKey] || 0) + 1) % 3; if (!all[sKey]) delete all[sKey]; store.set('v67.scope', all); const v = all[sKey] || 0; sc.className = 'v67-ch s' + v; sc.querySelector('.v').textContent = SCOPE_LAB[v]; const hd = sc.parentElement.querySelector('.v67-scope-hd'); if (hd) { const subj = sc.parentElement.querySelector('b').textContent; const S = scopeStat(subj); const m = hd.querySelector('.v67-meter i'); if (m) m.style.width = pct(S.done, S.n) + '%'; } return; }
     const md = c('[data-v67-mood]'); if (md) { const all = store.get('v67.cond', {}) || {}; const d = todayIso(); all[d] = Object.assign({}, all[d], { mood: +md.getAttribute('data-v67-mood') }); store.set('v67.cond', all); const h = $('#v67sleep') || $('#toolBody'); if (h) h.innerHTML = sleepHTML(); const a = $('#v67auto'); if (a) a.innerHTML = autoHTML(); return; }
   });
   document.addEventListener('change', (e) => {
@@ -15267,15 +15337,18 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     </div>`;
   }
   function v95Table3() {
-    const rows = v95SubjRows().filter(r => r.ex).map(r => Object.assign({}, r, { dt: v95ExamDT(r) }))
+    const allRows = v95SubjRows().filter(r => r.ex).map(r => Object.assign({}, r, { dt: v95ExamDT(r) }))
       .sort((a, b) => (a.dt - b.dt) || (b.unreadChars - a.unreadChars));
+    // v133 — 시험이 끝난 과목(1·2일차)은 우선순위에서 빼고 아래 캡션에 완료로 적는다.
+    const doneSubs = allRows.filter(r => examDone(r.subj)).map(r => r.subj);
+    const rows = allRows.filter(r => !examDone(r.subj));
     const I = examInfo();
     return `<div class="v95-tblock">
       <div class="v95-tb-hd"><h3>표 3 · ${esc(I.label)} 회독 우선순위</h3><p>시험이 이른 순 → 남은 분량이 많은 순 · 지금 ${esc(I.nextDay ? I.nextDay.lab : '')} ${esc(I.next ? I.next.p + '교시' : '')}</p></div>
       <div class="v95-tw"><table class="v95-t">
         <thead><tr><th>순위</th><th>과목</th><th>시험</th><th>남은 회차</th><th>남은 원문</th><th>회독</th><th>바로가기</th></tr></thead>
         <tbody>
-        ${rows.map((r, i) => `<tr>
+        ${rows.length ? rows.map((r, i) => `<tr>
           <td data-l="순위"><span class="v95-rank">${i + 1}</span></td>
           <td data-l="과목"><span class="subj"><i style="background:${G[r.subj]}"></i>${esc(r.subj)}</span><br><span class="v95-mini">${esc(r.scope).slice(0, 34)}${esc(r.scope).length > 34 ? '…' : ''}</span></td>
           <td data-l="시험"><span class="v95-mini">${esc(r.ex.day.lab)}<br>${r.ex.slot.p}교시 ${esc(String(r.ex.slot.time || '').split('–')[0])}</span></td>
@@ -15283,10 +15356,10 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
           <td data-l="남은 원문" class="num">${nf(r.unreadChars)}자</td>
           <td data-l="회독" class="num">${r.rounds}회</td>
           <td data-l="바로가기"><span class="v95-lnk"><a href="#/course/${encodeURIComponent(r.subj)}">강의</a><a href="#/cheat">치트</a><a href="#/comments">코멘트</a><a href="#/mock">실전</a></span></td>
-        </tr>`).join('')}
+        </tr>`).join('') : `<tr><td data-l="순위">✓</td><td data-l="과목" colspan="6">남은 시험이 없습니다. 치른 과목은 가채점·회고로 남겨 두세요. <button class="btn btn-sm" data-tool="post">가채점·회고</button></td></tr>`}
         </tbody>
       </table></div>
-      <p class="v95-tcap">남은 회차·글자는 이 기기에서 아직 읽지 않은 것 기준입니다. ${esc(NON_EXAM.join('·'))}는 참고 과목이라 순위에서 뺐습니다. <a href="#/progress">준비도 대시보드 →</a></p>
+      <p class="v95-tcap">남은 회차·글자는 이 기기에서 아직 읽지 않은 것 기준입니다. ${esc(NON_EXAM.join('·'))}는 참고 과목이라 순위에서 뺐습니다.${doneSubs.length ? ' 시험이 끝난 ' + esc(doneSubs.join('·')) + '도 뺐습니다.' : ''} <a href="#/progress">준비도 대시보드 →</a></p>
     </div>`;
   }
   function v95Tables() {
@@ -15865,24 +15938,43 @@ function v99BannerData() {
   const first = d1.slots[0];
   const themes = Object.keys(SKINS).length;
   return [
-    {
-      id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#0B3B46', '#0E7490', '#2DD4BF'],
-      title: `${v99Dday()} 1교시 ${first.subjs[0]}`,
-      desc: `${d1.lab} ${first.time} · ${esc((S[first.subjs[0]] || {}).scope || '시험범위 보드에서 범위·쪽수를 확인하세요.')}`,
-      go: '시험범위 보드 →', href: '#/scope', i: '01'
-    },
+    (function () {
+      // v133 — 1일차를 이미 치렀으면 '최종 점검' 대신 완료 배너로 바꾼다.
+      const done1 = d1.slots.every(sl => sl.subjs.every(sj => examDone(sj)));
+      return done1 ? {
+        id: 'd1', badge: '1일차 완료 · 12/07 (월)', b: ['#0B3B46', '#0E7490', '#2DD4BF'],
+        title: '독서와작문 · 물리학 완료',
+        desc: '치른 과목은 진도 100%·완료로 표시했습니다. 남은 시험은 3일차 생명과학·미적분Ⅰ뿐입니다.',
+        go: '남은 시험 보기 →', href: '#/progress', i: '01'
+      } : {
+        id: 'd1', badge: `최종 점검 · ${v99Dday()}`, b: ['#0B3B46', '#0E7490', '#2DD4BF'],
+        title: `${v99Dday()} 1교시 ${first.subjs[0]}`,
+        desc: `${d1.lab} ${first.time} · ${esc((S[first.subjs[0]] || {}).scope || '시험범위 보드에서 범위·쪽수를 확인하세요.')}`,
+        go: '시험범위 보드 →', href: '#/scope', i: '01'
+      };
+    })(),
     {
       id: 'phy', badge: '2교시 · 물리학', b: ['#0C2A4A', '#155E75', '#7DD3FC'],
       title: '축전기 · 특수상대성 치트시트',
       desc: `${V7CHEAT.subjects.includes('물리학') ? 'C=Q/V · U=½CV² · 시간 팽창·길이 수축까지 한 페이지' : '치트시트에서 핵심 공식만 모아 봅니다.'}`,
       go: '10분 치트시트 →', href: '#/cheat', i: '02'
     },
-    {
-      id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
-      title: '정치 · 영어Ⅱ 2일차 전략',
-      desc: '10:30 정치(법과사회 대체) → 11:50 영어Ⅱ. 두 과목 사이 30분으로 정치 키워드를 마지막 점검.',
-      go: '3일 플랜 →', href: '#/d3', i: '03'
-    },
+    (function () {
+      // v133 — 2일차를 이미 치렀으면 전략 대신 완료 배너로.
+      const d2 = EXAM_DAYS[1];
+      const done2 = d2 && d2.slots.every(sl => sl.subjs.every(sj => examDone(sj)));
+      return done2 ? {
+        id: 'day2', badge: '2일차 완료 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
+        title: '정치 · 영어Ⅱ 완료',
+        desc: '두 교시를 모두 치렀습니다. 오답과 함정만 복기하고 3일차 생명과학·미적분Ⅰ로 넘어갑니다.',
+        go: '오답 복기 →', href: '#/review', i: '03'
+      } : {
+        id: 'day2', badge: '2일차 · 12/08 (화)', b: ['#12283A', '#155E75', '#34D399'],
+        title: '정치 · 영어Ⅱ 2일차 전략',
+        desc: '10:30 정치(법과사회 대체) → 11:50 영어Ⅱ. 두 과목 사이 30분으로 정치 키워드를 마지막 점검.',
+        go: '3일 플랜 →', href: '#/d3', i: '03'
+      };
+    })(),
     {
       id: 'day3', badge: '3일차 · 12/09 (수)', b: ['#0F3A34', '#0E7490', '#E3B25B'],
       title: '생명과학 · 미적분Ⅰ 마무리',
