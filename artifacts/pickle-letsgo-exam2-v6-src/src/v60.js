@@ -38,11 +38,17 @@
     else if (today >= first && today <= last) { label = 'D-DAY'; phase = 'exam'; }
     else { label = 'D+' + Math.round((today - last) / 86400000); phase = 'after'; }
     const todayIdx = EXAM_DAYS.findIndex(x => x.d === `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`);
-    // 다음(또는 오늘) 시험 과목
+    // 다음(또는 오늘) 시험 과목 — 날짜만 보지 않고 교시 시각까지 본다.
+    // 12/08 저녁처럼 오늘 시험이 이미 끝난 경우, 지난 시험을 '다음 시험'으로 남기지 않는다.
+    const PT = { 1: '09:10', 2: '10:30', 3: '11:50' }, DUR = 50;
+    const nowT = new Date();
     let next = null, nextDay = null;
     for (const day of EXAM_DAYS) {
-      if (parseD(day.d) < today) continue;
-      for (const s of day.slots) { if (!next) { next = s; nextDay = day; } }
+      for (const s of day.slots) {
+        const hm = (PT[s.p] || '09:00').split(':').map(Number);
+        const st = parseD(day.d); st.setHours(hm[0], hm[1], 0, 0);
+        if (st.getTime() + DUR * 60000 > nowT.getTime()) { next = s; nextDay = day; break; }
+      }
       if (next) break;
     }
     if (!next) { next = EXAM_DAYS[EXAM_DAYS.length - 1].slots[EXAM_DAYS[EXAM_DAYS.length - 1].slots.length - 1]; nextDay = EXAM_DAYS[EXAM_DAYS.length - 1]; }
