@@ -6,8 +6,8 @@
 <meta name="app-version" content="v133 · 2026-12-08 · 2일차까지 진도 완료 반영(1·2일차 과목 범위·읽음·플랜 완료, 남은 시험 3일차)">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#0B0C10">
-<title>태인고등학교 2학년 2학기 · 2차고사 공부앱</title>
-<meta name="description" content="태인고등학교 2학년 2학기 2차고사(12/07~12/09) 공부앱 — 나노바나나 프로 실사 인포그래픽 39장 + 손필기 6장(1교시 독서와작문·2교시 물리학) 크게 보기, D-1 실전 센터 10가지, 실전 OMR 160문항, 6과목 강의 107회차·시험 신호 306건·과목별 AI 블로그·강의 영상 7편·교과서 7개·20가지 도구.">
+<title>태인고등학교 2학년 2학기</title>
+<meta name="description" content="태인고등학교 2학년 2학기 학습 자료와 연습용 모의고사. 앱 제작 샘플이며 학교 공식 발행물이 아닙니다.">
 <style>
 /* ═══════════════════════════════════════════════════════════════════════════
    ROUND — v96 (2026-12-06, pickle-letsgo)
@@ -7786,6 +7786,89 @@ html[data-view="phone"] .d3bar-in{padding-bottom:6px}
   html[data-view="web"] .hdr-act .v111-viewbtn{display:inline-flex}
 }
 
+
+/* manus-q localized integration */
+/* Supplemental styles for /tmp/manus-q-mock-integration.js. */
+.manus-q-disclaimer{margin:10px 0 14px;padding:12px 14px;border:2px solid #a34b21;border-left-width:7px;border-radius:8px;background:#fff1e7;color:#522510;font-weight:700}
+.manus-q-mock{margin-block:16px 24px;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.manus-q-card{min-height:176px}
+.manus-q-card .btn{align-self:flex-start;margin-top:auto}
+.manusq-result-omr{margin:12px 0 20px;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.manusq-result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}
+.manusq-result-grid .omr-b{cursor:pointer}
+@media(max-width:600px){.manus-q-mock{padding:12px}.manus-q-card{min-height:0}}
+
+/* Companion styles for manus-q-concept-v2.js; no installation or global selectors required. */
+.qcv2-concept{box-sizing:border-box;width:100%;margin:0 0 .7rem;padding:.55rem .7rem;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 3%,transparent);color:var(--ink2,#344054)}
+.qcv2-concept svg{display:block;width:100%;height:auto;max-height:104px;overflow:visible}
+.qcv2-concept .qcv2-node{fill:color-mix(in srgb,var(--surface,#fff) 91%,currentColor);stroke:color-mix(in srgb,currentColor 42%,transparent);stroke-width:1.6}
+.qcv2-concept .qcv2-diamond{fill:color-mix(in srgb,var(--acc,#5267d8) 9%,var(--surface,#fff));stroke:color-mix(in srgb,var(--acc,#5267d8) 52%,transparent)}
+.qcv2-concept .qcv2-label{font:600 12px/1.2 system-ui,sans-serif;fill:currentColor}
+.qcv2-concept .qcv2-link{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.68}
+.qcv2-concept marker path{fill:currentColor}
+.qcv2-concept figcaption{margin-top:.25rem;color:var(--ink4,#667085);font-size:.72rem;text-align:right}
+.qcv2-silent{display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;width:2.2rem;height:1.8rem;margin:.2rem .35rem;color:var(--acc,#5267d8);opacity:.78;pointer-events:none}
+.qcv2-silent svg{width:100%;height:100%;max-height:30px;overflow:visible}
+.qcv2-silent g{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.qcv2-concept{padding:.4rem}.qcv2-concept .qcv2-label{font-size:10px}.qcv2-concept svg{max-height:86px}.qcv2-silent{width:1.8rem}}
+@media(prefers-reduced-motion:reduce){.qcv2-concept,.qcv2-silent{scroll-behavior:auto}}
+
+/* Q-learning localized integration styles. Load after the app's existing theme and infographic styles. */
+.qlearn-hero,.qlearn-four{--ql-accent:#8b5cf6;--ql-accent2:#c4b5fd;--ql-ink:#f6f2ff;--ql-panel:#171426;--ql-line:rgba(196,181,253,.24);--ql-font:inherit;--ql-shape:22px;--ql-card-shape:18px;--ql-button-shape:12px;--ql-pattern:radial-gradient(circle at 88% 16%,rgba(167,139,250,.22),transparent 36%);font-family:var(--ql-font)}
+.qlearn-hero{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;overflow:hidden;margin:12px 0 16px;padding:clamp(20px,4vw,34px);min-height:194px;border:1px solid var(--ql-line);border-radius:var(--ql-shape);color:var(--ql-ink);background:var(--ql-pattern),linear-gradient(120deg,var(--ql-panel),color-mix(in srgb,var(--ql-panel),var(--ql-accent) 22%));box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.qlearn-hero:before{content:"";position:absolute;z-index:-1;width:280px;height:280px;right:8%;top:-172px;border:1px solid var(--ql-line);border-radius:50%;box-shadow:0 0 0 26px color-mix(in srgb,var(--ql-accent) 7%,transparent),0 0 0 54px color-mix(in srgb,var(--ql-accent) 4%,transparent)}
+.qlearn-hero-copy{min-width:0}.qlearn-eyebrow{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:var(--ql-accent2)}
+.qlearn-eyebrow i{font-style:normal;padding:4px 9px;border:1px solid var(--ql-line);border-radius:999px;letter-spacing:0}
+.qlearn-hero h2{margin:12px 0 5px;font:800 clamp(24px,4vw,38px)/1.12 var(--ql-font);letter-spacing:-.045em}.qlearn-hero h2 em{font-style:normal;color:var(--ql-accent2)}
+.qlearn-topic{max-width:68ch!important;margin:0 0 5px!important;color:var(--ql-accent2)!important;font-size:15px!important;font-weight:800;line-height:1.55!important;letter-spacing:-.02em}
+.qlearn-hero p{margin:0;color:color-mix(in srgb,var(--ql-ink),transparent 20%);font-size:14px;line-height:1.7}.qlearn-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:17px}.qlearn-meta span{padding:5px 9px;border:1px solid var(--ql-line);border-radius:999px;color:color-mix(in srgb,var(--ql-ink),transparent 12%);font-size:11px;font-weight:700}
+.qlearn-actions{position:relative;display:grid;gap:8px;min-width:164px}.qlearn-action{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 13px;border:1px solid var(--ql-line);border-radius:var(--ql-button-shape);color:var(--ql-ink);text-decoration:none;font-size:12px;font-weight:800;background:rgba(255,255,255,.045);transition:transform .18s,background .18s,border-color .18s}.qlearn-action:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--ql-accent) 20%,transparent);border-color:var(--ql-accent2)}.qlearn-action b{font-size:16px;color:var(--ql-accent2)}.qlearn-primary{background:var(--ql-accent);border-color:var(--ql-accent);color:#111}.qlearn-primary b{color:inherit}
+.qlearn-hero-orbit{position:absolute;right:190px;top:50%;width:86px;height:86px;transform:translateY(-50%);display:grid;place-items:center;color:var(--ql-accent2)}.qlearn-hero-orbit i{position:absolute;inset:4px;border:1px solid var(--ql-line);border-radius:50%;transform:rotate(30deg) scaleX(.45)}.qlearn-hero-orbit i:nth-child(2){transform:rotate(90deg) scaleX(.45)}.qlearn-hero-orbit i:nth-child(3){transform:rotate(150deg) scaleX(.45)}.qlearn-hero-orbit b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:color-mix(in srgb,var(--ql-accent) 23%,var(--ql-panel));font-size:17px}
+/* Seven subject art-directions: each changes type, geometry, surface and controls—not just hue. */
+.qlearn-bio{--ql-accent:#55d6a4;--ql-accent2:#a0f0d1;--ql-panel:#0d2826;--ql-line:rgba(113,239,197,.28);--ql-font:"Apple SD Gothic Neo","Pretendard",system-ui,sans-serif;--ql-shape:34px 12px 34px 12px;--ql-card-shape:24px 8px 24px 8px;--ql-button-shape:999px;--ql-pattern:radial-gradient(ellipse at 83% 12%,rgba(85,214,164,.27),transparent 35%),linear-gradient(145deg,transparent 58%,rgba(85,214,164,.05) 58% 59%,transparent 59%)}
+.qlearn-bio .qlearn-hero-orbit i{border-style:dotted}.qlearn-bio .qlearn-hero h2{letter-spacing:-.065em}.qlearn-bio .qlearn-action{border-radius:999px}
+.qlearn-physics{--ql-accent:#62c6ff;--ql-accent2:#b8e8ff;--ql-panel:#102338;--ql-line:rgba(98,198,255,.27);--ql-font:"Arial", "Apple SD Gothic Neo",sans-serif;--ql-shape:8px;--ql-card-shape:8px;--ql-button-shape:4px;--ql-pattern:repeating-linear-gradient(0deg,transparent 0 27px,rgba(98,198,255,.055) 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(98,198,255,.045) 28px),linear-gradient(115deg,#102338,#102338 55%,#153752)}
+.qlearn-physics .qlearn-hero h2{font-family:ui-monospace,"SFMono-Regular",monospace;letter-spacing:-.07em}.qlearn-physics .qlearn-eyebrow{letter-spacing:.19em}.qlearn-physics .qlearn-action{font-family:ui-monospace,monospace;text-transform:uppercase}
+.qlearn-calculus{--ql-accent:#fbad54;--ql-accent2:#ffe0aa;--ql-panel:#302014;--ql-line:rgba(255,196,119,.3);--ql-font:Georgia,"Noto Serif KR",serif;--ql-shape:48px 8px 48px 8px;--ql-card-shape:20px;--ql-button-shape:5px;--ql-pattern:radial-gradient(ellipse at 92% 10%,rgba(251,173,84,.23),transparent 42%),linear-gradient(165deg,transparent 67%,rgba(255,200,126,.08) 67.3% 68%,transparent 68.3%)}
+.qlearn-calculus .qlearn-hero h2{font-family:Georgia,serif;font-weight:700;letter-spacing:-.06em}.qlearn-calculus .qlearn-hero h2 em{font-style:italic}.qlearn-calculus .qlearn-action{border-bottom-width:3px}
+.qlearn-english{--ql-accent:#ff85a1;--ql-accent2:#ffc0ce;--ql-panel:#301a2a;--ql-line:rgba(255,133,161,.29);--ql-font:"Trebuchet MS","Apple SD Gothic Neo",sans-serif;--ql-shape:28px;--ql-card-shape:22px;--ql-button-shape:999px;--ql-pattern:radial-gradient(circle at 90% 15%,rgba(255,133,161,.25),transparent 32%),linear-gradient(110deg,transparent 64%,rgba(255,255,255,.04) 64% 65%,transparent 65%)}
+.qlearn-english .qlearn-hero h2 em{font-family:Georgia,serif;font-style:italic}.qlearn-english .qlearn-action{letter-spacing:.015em}
+.qlearn-reading{--ql-accent:#dfc78e;--ql-accent2:#f5e9c8;--ql-panel:#2b2820;--ql-line:rgba(223,199,142,.27);--ql-font:Georgia,"Noto Serif KR",serif;--ql-shape:4px;--ql-card-shape:4px;--ql-button-shape:2px;--ql-pattern:linear-gradient(90deg,rgba(223,199,142,.07) 1px,transparent 1px),linear-gradient(#2b2820,#352e22);background-size:26px 100%,auto}
+.qlearn-reading .qlearn-hero h2{font-family:Georgia,"Noto Serif KR",serif;font-weight:600;letter-spacing:-.025em}.qlearn-reading .qlearn-eyebrow{font-family:system-ui,sans-serif}.qlearn-reading .qlearn-action{font-family:Georgia,serif}
+.qlearn-civics{--ql-accent:#88aaff;--ql-accent2:#ccd8ff;--ql-panel:#1b2340;--ql-line:rgba(136,170,255,.28);--ql-font:system-ui,"Apple SD Gothic Neo",sans-serif;--ql-shape:18px 18px 5px 18px;--ql-card-shape:12px 12px 3px 12px;--ql-button-shape:8px;--ql-pattern:linear-gradient(135deg,rgba(136,170,255,.16),transparent 42%),radial-gradient(circle at 90% 90%,rgba(136,170,255,.14),transparent 36%)}
+.qlearn-civics .qlearn-hero h2{text-transform:none;letter-spacing:-.055em}.qlearn-civics .qlearn-action{border-left:3px solid var(--ql-accent)}
+.qlearn-law{--ql-accent:#d5aa77;--ql-accent2:#f0d4af;--ql-panel:#29221d;--ql-line:rgba(213,170,119,.31);--ql-font:"Noto Serif KR",Georgia,serif;--ql-shape:2px;--ql-card-shape:2px;--ql-button-shape:2px;--ql-pattern:linear-gradient(90deg,rgba(213,170,119,.1) 0 1px,transparent 1px 18px),linear-gradient(0deg,rgba(213,170,119,.07) 0 1px,transparent 1px 18px),#29221d}
+.qlearn-law .qlearn-hero h2{font-family:"Noto Serif KR",Georgia,serif;font-weight:800;letter-spacing:-.075em}.qlearn-law .qlearn-hero-orbit{border:1px solid var(--ql-line);border-radius:50%}.qlearn-law .qlearn-action{font-family:system-ui,sans-serif}
+.qlearn-four{display:block;overflow:hidden;margin:0 0 17px;border:1px solid var(--ql-line);border-radius:var(--ql-card-shape);background:color-mix(in srgb,var(--ql-panel) 55%,var(--card,#151922));color:var(--ink,#eee)}.qlearn-four>summary{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer;list-style:none}.qlearn-four>summary::-webkit-details-marker{display:none}.qlearn-summary-no{display:grid;place-items:center;flex:0 0 38px;height:38px;border-radius:13px;background:var(--ql-accent);color:#142027;font-size:12px;font-weight:950}.qlearn-four>summary b{display:block;font-size:13px}.qlearn-four>summary small{display:block;margin-top:3px;color:var(--ql-accent2);font-size:11px}.qlearn-chevron{margin-left:auto;color:var(--ql-accent2);font-size:19px;transition:transform .2s}.qlearn-four[open] .qlearn-chevron{transform:rotate(45deg)}.qlearn-four-body{padding:0 12px 12px}.qlearn-four-body .if4{margin:0}.qlearn-four-body .if4-hd{border-radius:14px}
+.qlearn-hero .qlearn-actions a:focus-visible,.qlearn-four>summary:focus-visible{outline:3px solid var(--ql-accent2);outline-offset:3px}
+@media(max-width:700px){.qlearn-hero{grid-template-columns:1fr;gap:14px;padding:21px 18px}.qlearn-hero-orbit{right:20px;top:25px;transform:none;opacity:.76}.qlearn-hero-copy{padding-right:68px}.qlearn-hero h2{font-size:27px}.qlearn-actions{grid-template-columns:1fr 1fr;min-width:0}.qlearn-action{font-size:11px;padding:10px}.qlearn-four-body{padding:0 7px 8px}}
+@media(prefers-reduced-motion:reduce){.qlearn-action,.qlearn-chevron{transition:none}}
+/* Existing app index: one subject-specific vector banner per saved learning app. */
+.tool[data-lect-app]{overflow:hidden;min-width:0}
+.tool[data-lect-app] .qapp-banner{position:relative;display:block!important;width:100%;height:104px;flex:0 0 104px;overflow:hidden;border-radius:12px;background:linear-gradient(135deg,#657,#345);isolation:isolate}
+.tool[data-lect-app] .qapp-banner svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tool[data-lect-app] .qapp-banner-copy{position:absolute;z-index:1;left:12px;bottom:10px;display:flex;flex-direction:column;gap:2px;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.38);max-width:72%}
+.tool[data-lect-app] .qapp-banner-copy b{font-size:12px;font-weight:800;letter-spacing:.04em}
+.tool[data-lect-app] .qapp-banner-copy small{font-size:10px;color:rgba(255,255,255,.86);line-height:1.35}
+html[data-skin^="folio"] .tool[data-lect-app]{border-radius:2px;padding:10px;gap:10px}
+html[data-skin^="folio"] .tool[data-lect-app] .qapp-banner{border-radius:2px;height:116px;flex-basis:116px}
+html[data-skin^="folio"] .tool[data-lect-app] .qapp-banner-copy b{font-family:var(--serif);font-size:14px;letter-spacing:.02em}
+html[data-skin="editorial"] .tool[data-lect-app]{border-radius:22px;padding:12px;gap:9px}
+html[data-skin="editorial"] .tool[data-lect-app] .qapp-banner{border-radius:17px;height:126px;flex-basis:126px}
+html[data-skin="editorial"] .tool[data-lect-app] .qapp-banner-copy{left:15px;bottom:13px}
+html[data-skin="editorial"] .tool[data-lect-app] .qapp-banner-copy b{font-family:Georgia,"Noto Serif KR",serif;font-size:15px}
+@media(max-width:600px){.tool[data-lect-app] .qapp-banner{height:92px;flex-basis:92px}.tool[data-lect-app] .qapp-banner-copy{left:9px;bottom:8px}}
+button.qlearn-action{font:inherit;text-align:left;cursor:pointer}
+
+.mq-hint-panel[hidden]{display:none}.mq-hint-panel{margin:8px 0 16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.mq-hint-panel .qcv2-silent{width:min(100%,240px);height:130px;margin:0;display:flex}.mq-hint-panel .qcv2-silent svg{max-height:128px;height:100%;width:100%}
+.omr-b{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05}.mq-omr-answer{display:block;font-size:.72em;font-weight:700;margin-top:3px}.manusq-result-grid .omr-b{min-height:48px}
+html[data-skin="folio"] .manus-q-mock,html[data-skin="folio-ivory"] .manus-q-mock{border-radius:0;border-left:4px solid var(--acc);padding:28px}html[data-skin="folio"] .manus-q-card,html[data-skin="folio-ivory"] .manus-q-card{border-radius:0;min-height:210px}html[data-skin="folio"] .manus-q-card b,html[data-skin="folio-ivory"] .manus-q-card b{font-family:Georgia,"Noto Serif KR",serif;font-size:1.2rem}html[data-skin="folio"] .manus-q-card .btn,html[data-skin="folio-ivory"] .manus-q-card .btn{border-radius:0;text-transform:uppercase}
+html[data-skin="editorial"] .manus-q-mock{padding:clamp(20px,4vw,46px);border-radius:32px}html[data-skin="editorial"] .manus-q-card{border-radius:24px;min-height:220px}html[data-skin="editorial"] .manus-q-card b{font-family:Georgia,serif;font-size:1.25rem}
+
+.mq-exam-notice{margin:18px 0 28px;padding:clamp(18px,3vw,30px);border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:var(--r-lg);background:var(--surface);box-shadow:var(--shadow-sm,none)}.mq-notice-kicker{font:700 10px/1.4 var(--mono,monospace);letter-spacing:.12em;color:var(--acc);text-transform:uppercase}.mq-exam-notice h2{margin:10px 0;font-size:clamp(19px,3vw,26px);font-family:var(--serif,inherit)}.mq-exam-notice h2 em{color:var(--acc);font-style:normal}.mq-exam-notice>p{max-width:75ch;color:var(--ink2);line-height:1.7}.mq-exam-notice dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}.mq-exam-notice dl div{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface2,var(--surface))}.mq-exam-notice dt{font-size:11px;color:var(--ink3);margin-bottom:5px}.mq-exam-notice dd{margin:0;font-size:13px;font-weight:650;line-height:1.55}.mq-exam-notice>small{color:var(--ink3)}html[data-skin^="folio"] .mq-exam-notice{border-radius:2px;border-top-width:2px;box-shadow:none}html[data-skin^="folio"] .mq-exam-notice h2{font-family:var(--serif)}html[data-skin="editorial"] .mq-exam-notice{border-radius:28px;padding:clamp(24px,5vw,42px)}html[data-skin="editorial"] .mq-exam-notice dl div{border-radius:18px}html[data-skin^="folio"][data-font="round"]{--sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;--serif:"Hahmlet","Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Batang,"Iowan Old Style",Georgia,serif;--serif-hero:var(--serif)}
+@media(max-width:600px){.mq-exam-notice dl{grid-template-columns:1fr}.mq-exam-notice{padding:18px}}
+
 </style>
 </head>
 <body>
@@ -8216,7 +8299,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     <header class="hdr"><div class="wrap hdr-in">
       <a class="brand" href="#/" aria-label="홈">
         <span class="brand-mark" aria-hidden="true">${ic('book')}</span>
-        <span class="brand-txt"><span class="brand-kicker">2026 2학기</span><span class="brand-name">2차고사</span></span>
+        <span class="brand-txt"><span class="brand-kicker">태인고등학교</span><span class="brand-name">2학년 2학기</span></span>
       </a>
       <nav class="nav" aria-label="주요 메뉴">
         ${nav.map(([h, t]) => `<a href="${h}"${on(h)}>${t}</a>`).join('')}
@@ -10219,18 +10302,18 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     const wrong = store.get('v7wrong', []);
     return `${chrome('#/mock')}
     <main class="wrap">
-      <section class="course-head"><span class="eyebrow">v7 · 파이널 실전 · 기본 / 심화</span>
-        <h1 class="course-title">실전 모의고사 <em>OMR</em> · ${MOCK_ALL.length}문항</h1>
-        <p class="lead muted" style="margin-top:12px">실제 시험처럼 5지선다로 풀고 한 번에 채점합니다. 왼쪽 OMR에 전체 문항 번호와 응답·표시·채점 상태가 한눈에 보이고, 문항마다 <b>시각 힌트</b>(답을 글로 주지 않는 개념 구조 도식)와 <b>나중에 볼 표시</b>가 있습니다. 기본은 과목당 20문항·40분, 심화는 같은 문항을 30분으로 압축하고 순서를 섞습니다.</p>
-        <div class="hero-cta" style="margin-top:16px">
-          <button class="btn btn-pri" data-mock-start="ALL">전체 ${MOCK_ALL.length}문항 실전 (90분)</button>
-          <a class="btn" href="#/cheat">10분 치트시트 →</a>
-          <button class="btn" data-tool="checklist">시험 직전 체크</button>
-        </div>
+      <section class="course-head"><span class="eyebrow">연습 · 실전 OMR</span>
+        <h1 class="course-title">실전 모의고사 <em>기본 / 심화</em></h1>
+        <p class="lead muted" style="margin-top:12px">각 시험 20문항 · 40분. 문제 위 개념 구조를 살펴보고 답을 고르세요. 왼쪽 응답표에서 모든 문항으로 이동하고 답과 표시 상태를 확인할 수 있습니다.</p>
+        <div class="hero-cta" style="margin-top:16px"><a class="btn" href="#/cheat">10분 치트시트 →</a></div>
       </section>
-      <section class="sec" style="padding-top:8px">
-        <div class="sec-hd"><div><h2>과목별 실전</h2><p>${MOCK_READY.map(x => x.subj).join('·')}까지 ${MOCK_READY.reduce((n, x) => n + x.count, 0)}문항 완성(법과사회는 참고 40문항). 준비 중인 과목은 없습니다.</p></div></div>
-        <div class="grid g-3 mock-cards">${(V7MOCK.subjects || []).map(mockCard).join('')}</div>
+      <section class="sec" id="manusQMockTarget" style="padding:0"></section>
+      <section class="mq-exam-notice" aria-label="학교 공식 안내가 아닌 시험 안내 샘플">
+        <div class="mq-notice-kicker">STUDENT-MADE SAMPLE · NOT AN OFFICIAL SCHOOL NOTICE</div>
+        <h2>태인고등학교 2학년 2학기 시험 안내 <em>샘플</em></h2>
+        <p>안내문 형식 예시입니다. 일정·대상 과목·교시·시험 범위는 확인되지 않았으므로 아래 항목은 학교의 공식 공지로 확인해 주세요.</p>
+        <dl><div><dt>시험 날짜·시간·장소</dt><dd>학교 공식 공지 확인</dd></div><div><dt>대상 과목·교시</dt><dd>학교 공식 공지 확인</dd></div><div><dt>시험 범위·유의 사항</dt><dd>학교 공식 공지 및 담당 교사 안내 확인</dd></div><div><dt>이 앱의 연습 시험</dt><dd>기본·심화 각 20문항 · 40분 — 학습용 샘플이며 실제 시험 규격이 아닙니다.</dd></div></dl>
+        <small>학생 제작 학습 자료 · 태인고등학교의 공식 발행물·시험 공고가 아닙니다.</small>
       </section>
       ${wrong.length ? `<section class="sec" style="padding-top:0">
         <div class="sec-hd"><div><h2>내 오답 노트</h2><p>모의고사에서 틀린 문항 ${wrong.length}개</p></div>
@@ -10243,7 +10326,6 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
       <div id="mockHost"></div>
     </main>${footer()}`;
   }
-
   function mockQHTML() {
     const q = mock.items[mock.i]; if (!q) return '';
     const pick = mock.answers[mock.i];
@@ -10252,11 +10334,13 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     return `<div class="qcard mock-q">
       <div class="qtag"><span class="badge">${mock.i + 1}</span><span class="chip">${esc(q.subj || '')} · ${esc(q.unit || '')}</span>
         <span class="small muted">${mock.items.length}문항 중 ${mock.i + 1}번${mock.mode === 'hard' ? ' · 심화' : ''}</span></div>
+      ${renderQConceptV2(q)}
       <div class="qq" id="mockQuestionText" role="heading" aria-level="2" tabindex="-1">${esc(q.q)}</div>
       <div class="hint-bar">
-        <button class="btn btn-sm" data-mock-hint>${ic('target')}시각 힌트</button>
+        <button class="btn btn-sm" data-mock-hint aria-expanded="false" aria-controls="mqSilentHint">${ic('target')}시각 힌트</button>
         <button class="btn btn-sm ${flagged ? 'hlbtn on' : ''}" data-mock-flag aria-pressed="${flagged ? 'true' : 'false'}">${ic('flag', flagged ? 'fill' : '')}${flagged ? '표시함' : '나중에 볼 문항'}</button>
       </div>
+      <div id="mqSilentHint" class="mq-hint-panel" hidden>${renderQSilentHintV2(q)}</div>
       <div class="opts" role="group" aria-label="답 선택지">${(q.opts || []).map((o, oi) => `<button class="opt ${pick === oi ? 'sel' : ''}" data-mock-opt="${oi}" aria-pressed="${pick === oi ? 'true' : 'false'}"><span class="oi">${oi + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
       <div class="mock-nav">
         <button class="btn btn-sm" data-mock-nav="prev" ${mock.i === 0 ? 'disabled' : ''}>${ic('arrowL')}이전</button>
@@ -10281,7 +10365,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
       if (flagged) states.push('표시함');
       if (mock.done) states.push(on && picked === q.a ? '정답' : '오답');
       const label = `${i + 1}번, ${states.join(', ')}`;
-      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" ${current ? 'aria-current="step"' : ''} aria-label="${esc(label)}">${i + 1}</button>`;
+      return `<button class="${cls.join(' ')}" data-mock-goto="${i}" ${current ? 'aria-current="step"' : ''} aria-label="${esc(label)}"><span>${i + 1}</span><small class="mq-omr-answer">${on ? '①②③④⑤'[picked] || (picked + 1) : '–'}</small></button>`;
     }).join('');
   }
 
@@ -10413,7 +10497,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
         <div class="mr-meta"><b>${esc(mock.title)}</b><span class="small muted">틀린 ${total - right}문항 · ${new Date().toLocaleString('ko-KR')}</span></div>
         <div class="mr-actions">
           ${total - right ? `<button class="btn btn-sm btn-pri" data-mock-retry-wrong>틀린 ${total - right}문항 다시 풀기</button>` : ''}
-          <button class="btn btn-sm" data-mock-start="${esc(mock.retry ? 'ALL' : mock.key)}">다시 응시</button>
+          ${String(mock.key).startsWith('MANUSQ-EXAM2-') ? `<button class="btn btn-sm" data-manusq-reset="${mock.key === 'MANUSQ-EXAM2-ADVANCED' ? 'advanced' : 'basic'}">다시 응시</button>` : `<button class="btn btn-sm" data-mock-start="${esc(mock.retry ? 'ALL' : mock.key)}">다시 응시</button>`}
           <button class="btn btn-sm" data-mock-exit>목록으로</button>
         </div>
       </div>
@@ -10505,6 +10589,207 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
       </section>
     </main>${footer()}`;
   }
+
+/*
+ * Manus Q concept visualization v2
+ * Install by pasting this block inside the existing app IIFE after q is available.
+ * Public surface: exactly two local functions, each takes q and returns an HTML string.
+ * Reads ONLY q.unit and q.q. Never reads options, answer, rationale, or feedback.
+ */
+function renderQConceptV2(q) {
+  const unit = String(q && q.unit || '');
+  const prompt = String(q && q.q || '');
+  const source = unit + ' ' + prompt;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const models = [
+    [/축전기|정전식|전기 용량|전하량|전기 에너지/, ['전하 분리','전기장 형성','에너지 저장','회로와 상호작용'], '전하·장·에너지의 관계'],
+    [/특수 상대성|상대성|동시성|우주선|광속|고유 시간|고유 길이/, ['관성계 설정','사건의 좌표','빛 신호 비교','측정량 대조'], '관성계 사이의 측정 비교'],
+    [/광전효과|문턱 진동수|광전자/, ['빛의 진동수','광자 에너지','금속 표면과 상호작용','전자 방출 관찰'], '빛과 물질의 에너지 전달'],
+    [/반도체|띠간격|다이오드|공핍층/, ['에너지 띠 구조','전하 운반자','접합·외부 조건','전도 상태'], '띠 구조와 전하 이동'],
+    [/자성체|자기장|자기력|자석|솔레노이드|전류의 자기장/, ['전하·전류의 운동','자기장 형성','물질·공간과 상호작용','힘·방향 관찰'], '전류·자기장 상호작용'],
+    [/전자기 유도|렌츠|패러데이|자속|코일/, ['자기 선속','시간에 따른 변화','유도 기전력','유도 전류와 반작용'], '자속 변화의 결과'],
+    [/빛과 파동|파동|수소 원자|준위|전이/, ['초기 상태','에너지 차이','전이 과정','빛의 방출·흡수'], '상태 변화와 빛'],
+    [/인류세|기후|DMZ 르포|개발/, ['인간 활동','환경·지질 변화','자료·장면의 관점','해석의 범위'], '현상·근거·관점 연결'],
+    [/악의 평범성|아이히만|아렌트|사유/, ['행위자·진술','언어와 판단','개인 사례','구조적 설명'], '사례와 설명 층위 구분'],
+    [/6단원 통합|재구성|주제 통합/, ['텍스트 A의 관점','텍스트 B의 관점','공통점·차이 기준','종합적 관점 구성'], '복수 자료 통합 흐름'],
+    [/6단원 쓰기|인과|문제-해결|공문|기사문|글쓰기/, ['목적·상황','정보의 조직 기준','근거·내용 배열','독자에게 전달'], '쓰기 목적과 정보 조직'],
+    [/대표제|선거|의결 정족수|국회|헌법재판소|기본권|정치/, ['제도·권한 주체','규칙·요건','절차·판단 기준','결정·권리 효과'], '정치 제도와 절차'],
+    [/어휘|상관접속사|조동사|사역동사|가정법|대안투표|영어/, ['문장·맥락','문법·의미 관계','구성 요소 연결','문장 의미 점검'], '문맥과 문장 구조'],
+    [/세포 분열|감수 분열|유전|ABO|유전자 빈도/, ['유전 정보·염색체','분열·유전 과정','개체·집단 수준','관찰 가능한 결과'], '유전 정보의 전달·분포'],
+    [/감염과 면역|면역|방어 작용/, ['외부 요인','방어 단계','세포·분자 반응','개체 수준의 결과'], '방어 과정의 단계'],
+    [/정적분|부정적분|속도와 적분|넓이|적분/, ['함수·구간 설정','표현의 변화','누적량·기하 해석','조건에 맞춰 검토'], '함수와 누적량의 연결'],
+    [/범죄의 성립|죄형법정주의|형사절차|청소년 근로|근로|법과사회/, ['사실·당사자','적용 규범','요건·절차 확인','법적 효과 검토'], '사실·규범·절차 구조']
+  ];
+  let model = null;
+  for (const entry of models) if (entry[0].test(source)) { model = entry; break; }
+  if (!model) model = [/물리학/.test(String(q && q.subject || '')) ? [/./, ['물리량·계','조건·상호작용','변화 과정','측정·해석'], '물리 현상의 관계'] : [/./, ['대상·조건','개념 관계','근거·과정','해석·검토'], '문항 개념 관계']];
+  const labels = model[1], title = model[2], id = 'qcv2-' + Math.random().toString(36).slice(2,9);
+  const nodes = labels.map((label,i) => {
+    const x = 18 + i * 176;
+    const shape = i === 1 ? `<path class="qcv2-node qcv2-diamond" d="M ${x+68} 12 L ${x+136} 42 L ${x+68} 72 L ${x} 42 Z"/>` : `<rect class="qcv2-node" x="${x}" y="15" width="136" height="54" rx="${i===0?22:10}"/>`;
+    return `${shape}<text class="qcv2-label" x="${x+68}" y="46" text-anchor="middle">${esc(label)}</text>`;
+  }).join('');
+  const arrows = [0,1,2].map(i => `<path class="qcv2-link" d="M ${18+i*176+140} 42 H ${18+(i+1)*176-6}" marker-end="url(#${id})"/>`).join('');
+  return `<figure class="qcv2-concept" data-qcv2="concept"><svg viewBox="0 0 720 84" role="img" aria-label="${esc(title)} 개념 구조"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>${arrows}${nodes}</svg><figcaption>${esc(title)} · 단원 개념 흐름</figcaption></figure>`;
+}
+
+function renderQSilentHintV2(q) {
+  const unit = String(q && q.unit || '');
+  const prompt = String(q && q.q || '');
+  const source = unit + ' ' + prompt;
+  let kind = 'sequence';
+  if (/축전기|전기 용량|전하량/.test(source)) kind = 'plates';
+  else if (/특수 상대성|상대성|우주선|동시성/.test(source)) kind = 'frames';
+  else if (/광전효과|빛과 파동|진동수|수소 원자/.test(source)) kind = 'wave';
+  else if (/반도체|띠간격|다이오드/.test(source)) kind = 'bands';
+  else if (/자성체|자기장|솔레노이드|전자기 유도|코일|자속/.test(source)) kind = 'field';
+  else if (/세포 분열|유전|ABO|감염과 면역|유전자 빈도/.test(source)) kind = 'cells';
+  else if (/정적분|부정적분|속도와 적분|넓이|적분/.test(source)) kind = 'curve';
+  else if (/대표제|선거|의결 정족수|헌법재판소|기본권|범죄|죄형법정주의|형사절차|청소년 근로/.test(source)) kind = 'scales';
+  else if (/악의 평범성|인류세|DMZ|6단원|쓰기/.test(source)) kind = 'layers';
+  else if (/영어|어휘|상관접속사|조동사|사역동사|가정법|대안투표/.test(source)) kind = 'branches';
+  let art = '';
+  if (kind === 'plates') art = '<rect x="12" y="7" width="4" height="30" rx="2"/><rect x="40" y="7" width="4" height="30" rx="2"/><path d="M20 14h12M20 22h12M20 30h12"/><circle cx="7" cy="15" r="2"/><circle cx="49" cy="29" r="2"/>';
+  else if (kind === 'frames') art = '<path d="M4 11h44M4 31h44"/><path d="M15 5v30M37 5v30"/><circle cx="15" cy="11" r="3"/><circle cx="37" cy="31" r="3"/>';
+  else if (kind === 'wave') art = '<path d="M3 22c5-18 10-18 15 0s10 18 15 0 10-18 15 0"/><path d="M4 38h42"/>';
+  else if (kind === 'bands') art = '<path d="M5 8h43M5 36h43"/><path d="M8 29h12M33 15h12"/><path d="M25 30V15m-4 4 4-4 4 4"/>';
+  else if (kind === 'field') art = '<circle cx="26" cy="22" r="16"/><circle cx="26" cy="22" r="9"/><path d="M26 2v9m0 22v9M6 22h9m22 0h9"/><path d="m23 5 3-3 3 3"/>';
+  else if (kind === 'cells') art = '<circle cx="14" cy="21" r="10"/><circle cx="38" cy="21" r="10"/><circle cx="14" cy="21" r="3"/><circle cx="38" cy="21" r="3"/><path d="M24 21h4m-2-2 2 2-2 2"/>';
+  else if (kind === 'curve') art = '<path d="M5 36V6M5 36h44"/><path d="M7 32c9-2 8-20 17-20s7 16 14 16 7-6 11-9"/><path d="M24 36V12" stroke-dasharray="2 3"/>';
+  else if (kind === 'scales') art = '<path d="M26 6v31M15 40h22M11 13h30M26 8 11 13m15-5 15 5M11 13l-7 14h14zm30 0-7 14h14z"/>';
+  else if (kind === 'layers') art = '<path d="m26 5 19 10-19 10L7 15zM7 22l19 10 19-10M7 29l19 10 19-10"/><path d="M26 8v13" stroke-dasharray="2 3"/>';
+  else art = '<circle cx="8" cy="22" r="3"/><circle cx="26" cy="22" r="3"/><circle cx="44" cy="22" r="3"/><path d="M12 22h10m8 0h10"/><path d="m19 19 3 3-3 3m14-6 3 3-3 3"/>';
+  return `<span class="qcv2-silent" data-qcv2="silent-hint" aria-hidden="true"><svg viewBox="0 0 52 44" focusable="false"><g>${art}</g></svg></span>`;
+}
+
+/*
+ * manus-q exam2 mock integration (standalone insertion patch)
+ * Insert inside v6.js's main IIFE, immediately BEFORE the exact marker:
+ *   /* ---------------------------------- render ---------------------------------- *\/
+ * This uses lexical V7MOCK/MOCK_BY/mock/mockStart bindings; it is not a window-level override.
+ * Original question objects are selected by subject+n from V7MOCK; never rewritten.
+ */
+(function installManusQMockIntegration() {
+  'use strict';
+  if (window.__manusQMockIntegrationInstalled) return;
+  window.__manusQMockIntegrationInstalled = true;
+
+  const selection = {
+    basic: [
+      ['독서와작문',1],['독서와작문',4],['독서와작문',12],['물리학Ⅰ',2],['물리학Ⅰ',3],['물리학Ⅰ',5],['정치',1],['정치',7],['정치',9],['영어Ⅱ',1],['영어Ⅱ',3],['영어Ⅱ',4],['생명과학',2],['생명과학',4],['생명과학',5],['미적분Ⅰ',2],['미적분Ⅰ',4],['미적분Ⅰ',19],['법과사회',4],['법과사회',16]
+    ],
+    advanced: [
+      ['독서와작문',3],['독서와작문',9],['독서와작문',11],['물리학Ⅰ',7],['물리학Ⅰ',16],['물리학Ⅰ',20],['정치',3],['정치',6],['정치',18],['영어Ⅱ',10],['영어Ⅱ',18],['영어Ⅱ',19],['생명과학',1],['생명과학',6],['생명과학',13],['미적분Ⅰ',11],['미적분Ⅰ',12],['법과사회',25],['법과사회',27],['법과사회',33]
+    ]
+  };
+  const sourceName = subj => subj === '물리학Ⅰ' ? '물리학' : subj;
+  const examKeys = { basic: 'MANUSQ-EXAM2-BASIC', advanced: 'MANUSQ-EXAM2-ADVANCED' };
+  const manifestMeta = {
+    basic: { title: '통합 모의고사 · 기본', key: examKeys.basic, note: '핵심 개념 확인·정의 또는 한 단계 직접 적용 중심 · 20문항 · 40분' },
+    advanced: { title: '통합 모의고사 · 심화', key: examKeys.advanced, note: '비교·추론 또는 여러 조건을 연결하는 적용 중심 · 20문항 · 40분' }
+  };
+
+  function sourceList(subj) {
+    const key = sourceName(subj);
+    return (V7MOCK.items || {})[key] || (MOCK_BY[key] || []);
+  }
+  function resolveItems(level) {
+    return selection[level].map(([subj, n]) => {
+      const q = sourceList(subj).find(x => Number(x.n) === n);
+      if (!q) throw new Error(`manus-q manifest item missing: ${subj} #${n}`);
+      return Object.assign({}, q, { subj: sourceName(subj) });
+    });
+  }
+  const examItems = { basic: resolveItems('basic'), advanced: resolveItems('advanced') };
+  if (examItems.basic.length !== 20 || examItems.advanced.length !== 20) throw new Error('manus-q exams must each contain 20 questions');
+  const ids = level => new Set(selection[level].map(x => `${x[0]}#${x[1]}`));
+  if ([...ids('basic')].some(x => ids('advanced').has(x))) throw new Error('duplicate question across basic/advanced sets');
+
+  function addStyles() {
+    if (document.getElementById('manus-q-mock-css')) return;
+    const style = document.createElement('style'); style.id = 'manus-q-mock-css';
+    style.textContent = '.manus-q-disclaimer{margin:10px 0 14px;padding:12px 14px;border:2px solid #a34b21;border-left-width:7px;border-radius:8px;background:#fff1e7;color:#522510;font-weight:700}.manus-q-mock{margin-block:16px 24px;padding:16px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}.manus-q-card{min-height:176px}.manus-q-card .btn{align-self:flex-start;margin-top:auto}.manusq-result-omr{margin:12px 0 20px;padding:12px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}.manusq-result-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px}.manusq-result-grid .omr-b{cursor:pointer}@media(max-width:600px){.manus-q-mock{padding:12px}.manus-q-card{min-height:0}}';
+    document.head.appendChild(style);
+  }
+  function injectCards() {
+    if (location.hash !== '#/mock' && location.hash !== '#/practice') return;
+    const main = document.querySelector('#app main.wrap');
+    if (!main || main.querySelector('#manusQMockCards')) return;
+    const host = document.createElement('section');
+    host.id = 'manusQMockCards'; host.className = 'sec manus-q-mock';
+    host.innerHTML = `<div class="manus-q-disclaimer" role="note">앱 제작 샘플 · 학교 공식 발행 아님<br><span>이번 모의고사는 학습용 연습 구성입니다. 학교 공식 시간표·시험 범위·실제 문항 수를 반영하거나 보증하지 않습니다.</span></div><div class="sec-hd"><div><h2>20문항 통합 모의고사</h2><p>기존 문항은행 선별 문항 · 두 세트 각 40분 · 원문 문항은행을 그대로 사용</p></div></div><div class="grid g-2">${Object.entries(manifestMeta).map(([level,m]) => `<article class="mock-card manus-q-card"><div class="mc-top"><span class="chip">${level === 'basic' ? '기본' : '심화'}</span><span class="small muted">20문항 · 40분</span></div><b>${m.title}</b><span class="small muted">${m.note}</span><button class="btn btn-pri" type="button" data-manusq-start="${level}">시작 / 이어서 풀기</button></article>`).join('')}</div>`;
+    const target = main.querySelector('.sec') || main.querySelector('#mockHost');
+    if (target) target.before(host); else main.append(host);
+  }
+  function start(level) {
+    const meta = manifestMeta[level];
+    const items = examItems[level];
+    // Existing mockStart/mockRender/mockTick/mockPersist/mockSubmit/mockResult remain authoritative.
+    // Put original selected records behind the ordinary mock engine's expected key.
+    MOCK_BY[meta.key] = items;
+    const prior = mockSaved(meta.key);
+    if (prior && prior.done) {
+      mock.key = meta.key; mock.title = meta.title; mock.items = items.slice();
+      mock.mode = level; mock.retry = false; mock.answers = prior.answers || {};
+      mock.flags = new Set(prior.flags || []); mock.done = true; mock.i = 0;
+      mockResult();
+      return;
+    }
+    mockStart(meta.key, 'basic');
+    mock.title = meta.title;
+    mock.items = items.slice();
+    mock.key = meta.key;
+    mock.mode = level;
+    mock.done = false;
+    const saved = mockSaved(meta.key);
+    mock.answers = (saved && saved.answers) || {};
+    mock.flags = new Set((saved && saved.flags) || []);
+    mock.i = 0;
+    mockPersist();
+    mockRender();
+    mockTick();
+  }
+  function decorateGradedResult() {
+    const host = document.querySelector('#mockHost .mock-shell');
+    if (!host || !mock.done || !Object.values(examKeys).includes(mock.key)) return;
+    const rows = host.querySelectorAll('.mr-row');
+    if (!rows.length || host.querySelector('.manusq-result-omr')) return;
+    rows.forEach((row, i) => { row.id = `manusq-result-q-${i}`; row.tabIndex = -1; });
+    const nav = document.createElement('nav'); nav.className = 'manusq-result-omr';
+    nav.setAttribute('aria-label', '채점 결과 문항 OMR 이동');
+    nav.innerHTML = `<h4>채점 결과 OMR</h4><p class="small muted">버튼을 누르면 해당 문항의 응답·정답·해설로 이동합니다.</p><div class="manusq-result-grid">${mock.items.map((q,i) => {
+      const picked = mock.answers[i]; const answered = picked !== undefined; const correct = answered && picked === q.a;
+      const flagged=mock.flags && mock.flags.has(i); const label = `${i+1}번, ${answered ? `내 답 ${'①②③④⑤'[picked] || picked+1}` : '미응답'}, ${flagged ? '표시함, ' : ''}${correct ? '정답' : '오답'}`;
+      return `<button type="button" class="omr-b ${correct?'ok':'no'} ${flagged?'flag':''}" data-manusq-result-goto="${i}" aria-label="${esc(label)}"><span>${i+1}</span><small class="mq-omr-answer">${answered ? '①②③④⑤'[picked] || picked+1 : '–'}</small></button>`;
+    }).join('')}</div>`;
+    host.insertBefore(nav, host.firstChild);
+  }
+  // Existing grader/results remain the source of truth; add a review index afterwards.
+  const originalMockResult = mockResult;
+  mockResult = function manusQWrappedMockResult() { originalMockResult(); decorateGradedResult(); };
+  addStyles();
+  const mo = new MutationObserver(injectCards);
+  mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true });
+  window.addEventListener('hashchange', () => setTimeout(injectCards, 0));
+  setTimeout(injectCards, 0);
+  document.addEventListener('click', event => {
+    const reset = event.target.closest('[data-manusq-reset]');
+    if(reset) { event.preventDefault(); event.stopImmediatePropagation(); const level=reset.getAttribute('data-manusq-reset'); store.set(MK + examKeys[level], null); start(level); return; }
+    const btn = event.target.closest('[data-manusq-start]');
+    const goto = event.target.closest('[data-manusq-result-goto]');
+    if (goto) {
+      event.preventDefault(); event.stopPropagation();
+      const row = document.getElementById(`manusq-result-q-${goto.getAttribute('data-manusq-result-goto')}`);
+      if (row) row.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
+    if (!btn) return;
+    event.preventDefault(); event.stopPropagation();
+    if (typeof event.stopImmediatePropagation === 'function') event.stopImmediatePropagation();
+    const level = btn.getAttribute('data-manusq-start');
+    try { start(level); } catch (error) { console.error(error); alert('모의고사를 준비하지 못했습니다. 문항은행 연결을 확인해 주세요.'); }
+  }, true);
+})();
 
   /* ---------------------------------- render ---------------------------------- */
   function renderBase(h, keepY) {
@@ -10647,7 +10932,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
     if (closest('[data-close]')) { closeLecture(); return; }
     const mStart = closest('[data-mock-start]');
     if (mStart) { mockStart(mStart.getAttribute('data-mock-start'), mStart.getAttribute('data-mock-mode')); return; }
-    if (closest('[data-mock-hint]')) { mockHintSheet(); return; }
+    if (closest('[data-mock-hint]')) { const b=closest('[data-mock-hint]'), panel=$('#mqSilentHint'); if(panel){panel.hidden=!panel.hidden;b.setAttribute('aria-expanded',String(!panel.hidden));} return; }
     const mFlag = closest('[data-mock-flag]');
     if (mFlag && mock.items.length) {
       if (mock.flags.has(mock.i)) mock.flags.delete(mock.i); else mock.flags.add(mock.i);
@@ -14015,7 +14300,7 @@ const HW={"meta":{"count":8,"bytes":1825780,"built":"2026-12-06","note":"내일(
   }
   function v67After(h) {
     const I = examInfo();
-    document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + I.label + ')';
+    document.title = '태인고등학교 2학년 2학기';
     let mc = document.querySelector('meta[name="theme-color"]');
     if (!mc) { mc = document.createElement('meta'); mc.name = 'theme-color'; document.head.appendChild(mc); }
     try { mc.content = getComputedStyle(document.body).backgroundColor || '#07090e'; } catch (e) { }
@@ -19557,9 +19842,113 @@ document.addEventListener('input', (e) => {
 });
 /* V113_END */
 
+/*
+Q-learning local integration add-on
+Install: paste this block inside the main app's final IIFE, immediately before
+  document.documentElement.setAttribute('data-theme', state.theme);
+It decorates the existing player app tab only; does not replace RAW.apps/INFO4/INFO8,
+modify original infographic records, or make claims outside those records.
+*/
+(function installQLearningIntegration(){
+  'use strict';
+  if (typeof playerBody !== 'function' || typeof appsFor !== 'function') {
+    console.warn('[Q-learning integration] playerBody/appsFor hook unavailable; install inside main application IIFE after playerBody declaration.');
+    return;
+  }
+  const originalPlayerBody = playerBody;
+  const subjectMeta = {
+    '생명과학': { icon:'◉', line:'생명 현상을 구조와 조절의 흐름으로 연결해 보세요.', mode:'bio' },
+    '물리학': { icon:'∿', line:'조건·법칙·단위를 한 줄의 풀이 흐름으로 묶어 보세요.', mode:'physics' },
+    '미적분Ⅰ': { icon:'ƒ', line:'그래프와 부호에서 변화와 최댓값·최솟값을 읽어 보세요.', mode:'calculus' },
+    '영어Ⅱ': { icon:'Aa', line:'문장 구조와 문맥의 근거를 함께 확인해 보세요.', mode:'english' },
+    '독서와작문': { icon:'¶', line:'글의 주장·근거·표현을 층위별로 짚어 보세요.', mode:'reading' },
+    '정치': { icon:'◎', line:'제도와 행위자의 관계를 비교하며 정리해 보세요.', mode:'civics' },
+    '법과사회': { icon:'§', line:'원칙·요건·사례를 구분해 확인해 보세요.', mode:'law' }
+  };
+  const escQ = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function decorate(l, html) {
+    if (!l || !html) return html;
+    const meta = subjectMeta[l.subject] || { icon:'✳', line:'이 회차에 연결된 학습자료를 살펴보세요.', mode:'general' };
+    let appCount = 0;
+    try { appCount = appsFor(l).length; } catch (_) {}
+    let infographic4 = '';
+    try {
+      const cards = typeof if4 === 'function' ? if4(l.id) : null;
+      if (cards && cards.length >= 4) {
+        // Native 4-card renderer is reused verbatim, preserving the source card content.
+        infographic4 = `<details class="qlearn-four"><summary><span class="qlearn-summary-no">04</span><span><b>핵심 개념 인포그래픽 4장</b><small>개념 → 메커니즘 → 4분면 → 함정 · 원본 카드 펼쳐보기</small></span><span class="qlearn-chevron" aria-hidden="true">＋</span></summary><div class="qlearn-four-body">${info4Body(l)}</div></details>`;
+      }
+    } catch (e) { console.warn('[Q-learning integration] 4-card infographic unavailable for', l.id, e); }
+    const banner = `<section class="qlearn-hero qlearn-${escQ(meta.mode)}" aria-label="${escQ(l.subject)} 학습 주제 배너">
+      <div class="qlearn-hero-orbit" aria-hidden="true"><i></i><i></i><i></i><b>${escQ(meta.icon)}</b></div>
+      <div class="qlearn-hero-copy"><span class="qlearn-eyebrow">주제별 학습 스튜디오 <i>${escQ(l.subject)}</i></span>
+      <h2>${escQ(l.subject)} <em>개념 탐구</em></h2><p class="qlearn-topic">${escQ(l.title || l.name || '회차 학습')}</p><p>${escQ(meta.line)}</p>
+      <div class="qlearn-meta"><span>${escQ(l.date || '')}${l.period ? ' · '+escQ(l.period)+'교시' : ''}</span><span>연결 학습앱 ${appCount}개</span></div></div>
+      <div class="qlearn-actions"><button type="button" data-qlearn-open-four class="qlearn-action qlearn-primary">4장 인포그래픽 펼치기 <b>＋</b></button><a href="#/lecture/${encodeURIComponent(l.id)}/info8" class="qlearn-action">8단 전체 보기 <b>↗</b></a></div>
+    </section>`;
+    const marker = '<div class="app-row">';
+    if (html.includes(marker)) html = html.replace(marker, `${banner}${infographic4}${marker}`);
+    else if (html.includes('<div class="app-bar">')) html = html.replace('<div class="app-bar">', `${banner}${infographic4}<div class="app-bar">`);
+    else html = `${banner}${infographic4}${html}`;
+    return html;
+  }
+  playerBody = function integratedPlayerBody(l, tab) {
+    const base = originalPlayerBody.apply(this, arguments);
+    return tab === 'app' ? decorate(l, base) : base;
+  };
+  // Add a data marker for progressive styling; original app and infographic data remain authoritative.
+  document.documentElement.classList.add('qlearn-integration-ready');
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-qlearn-open-four]');
+    if (!button) return;
+    const details = document.querySelector('.qlearn-four');
+    if (details) { details.open = true; details.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+})();
+
+// Topic-specific, locally rendered SVG banners for every existing app card.
+// The original SAPPS/lecture records remain untouched; IDs and labels are escaped.
+(function installQAppIndexBanners(){
+  if (typeof appsIndexView !== 'function' || typeof SAPPS === 'undefined') return;
+  const original = appsIndexView;
+  const escBanner = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const meta = {
+    '생명과학': ['bio','세포·유전 흐름','#53d5a5','#163d4b'],
+    '물리학': ['physics','힘·장·에너지','#7fd8e8','#253d70'],
+    '미적분Ⅰ': ['calculus','함수·변화·누적','#f4c96b','#674584'],
+    '영어Ⅱ': ['english','문장·맥락·근거','#ffab82','#743d72'],
+    '독서와작문': ['reading','관점·근거·표현','#e4c494','#70463f'],
+    '정치': ['civics','제도·절차·권리','#81b9e8','#315080'],
+    '법과사회': ['law','사실·규범·판단','#e2b96d','#543a62']
+  };
+  const motifs = {
+    bio: '<circle cx="258" cy="45" r="31"/><circle cx="258" cy="45" r="19"/><circle cx="258" cy="45" r="6"/><path d="M237 28c14 11 27 21 43 34M241 60c13-16 26-25 38-30"/><circle cx="62" cy="26" r="4"/><circle cx="91" cy="65" r="3"/>',
+    physics: '<ellipse cx="258" cy="46" rx="48" ry="19" transform="rotate(-25 258 46)"/><ellipse cx="258" cy="46" rx="48" ry="19" transform="rotate(34 258 46)"/><circle cx="258" cy="46" r="7"/><circle cx="293" cy="27" r="3"/><path d="M215 70h82M230 19h56"/>',
+    calculus: '<path d="M218 72V16M218 72h82"/><path d="M224 64c14-3 14-37 29-37s13 34 26 34 11-9 19-17"/><path d="M253 70V28M222 52h71" stroke-dasharray="3 5"/><circle cx="253" cy="28" r="4"/>',
+    english: '<rect x="225" y="19" width="24" height="37" rx="4"/><rect x="258" y="34" width="43" height="31" rx="5"/><path d="M231 29h12m-12 7h8M266 44h25m-25 8h18"/><path d="M218 68h88"/>',
+    reading: '<path d="M218 25c14-7 28-5 41 3v40c-13-8-27-10-41-3zM259 28c13-8 27-10 42-3v40c-15-7-29-5-42 3z"/><path d="M226 34h22m-22 8h21m21-8h24m-24 8h20M259 28v40"/><path d="M218 73h84"/>',
+    civics: '<circle cx="260" cy="25" r="8"/><circle cx="232" cy="62" r="7"/><circle cx="288" cy="62" r="7"/><path d="M257 34 235 56m30-22 21 22M239 63h42"/><path d="M218 76h84"/>',
+    law: '<path d="M260 18v49M235 29h50M260 18l-25 11m25-11 25 11M260 67h-22m22 0h22"/><path d="m235 29-16 24h32zm50 0-16 24h32z"/><path d="M222 54h26m34 0h26M253 73h14"/>'
+  };
+  appsIndexView = function integratedAppsIndexView(){
+    const html = original.apply(this, arguments);
+    return html.replace(/<button class="tool" data-lect-app="([^"]+)">/g, (opening, rawId) => {
+      const id = rawId.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
+      const app = SAPPS.find(x => x.lectid === id); if (!app) return opening;
+      const lesson = T[id] || {}; const subject = String(app.subject || lesson.subject || '');
+      const m = meta[subject] || ['reading','개념 연결 스튜디오','#9b9bc4','#384060'];
+      const title = String(lesson.title || app.name || '회차 학습');
+      const label = `${subject} · ${title} 주제별 배너`;
+      const gradientId = `qapp-${SAPPS.indexOf(app)}-${m[0]}`;
+      const art = `<span class="qapp-banner qapp-${m[0]}" role="img" aria-label="${escBanner(label)}"><svg viewBox="0 0 320 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><defs><linearGradient id="${gradientId}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${m[2]}"/><stop offset="1" stop-color="${m[3]}"/></linearGradient></defs><rect width="320" height="96" fill="url(#${gradientId})"/><path d="M0 76 75 35l51 34 54-48 70 47 70-41v69H0z" fill="white" fill-opacity=".08"/><g fill="none" stroke="white" stroke-opacity=".78" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">${motifs[m[0]] || motifs.reading}</g><path d="M0 0h320v96H0z" fill="none" stroke="white" stroke-opacity=".14"/></svg><span class="qapp-banner-copy"><b>${escBanner(subject)}</b><small>${escBanner(m[1])}</small></span></span>`;
+      return `${opening}${art}`;
+    });
+  };
+})();
+
   document.documentElement.setAttribute('data-theme', state.theme);
   document.documentElement.setAttribute('data-skin', state.skin);
-  try { document.title = '태인고등학교 2학년 2학기 · 2차고사 공부앱 (' + examInfo().label + ')'; } catch (e) { }
+  try { document.title = '태인고등학교 2학년 2학기'; } catch (e) { }
   try { applyPref(); } catch (e) { }
   document.addEventListener('DOMContentLoaded', () => {
     // #/lecture/<id> 직접 진입도 route()가 그 강의를 연다.
