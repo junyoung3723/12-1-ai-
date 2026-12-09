@@ -59,7 +59,7 @@ function bindGlobal() {
 function headerMeta() {
   const d = examLeft();
   const el = $('#dday');
-  if (el) { el.textContent = d > 0 ? '시험 D-' + d : (d === 0 ? '시험 1일차' : '시험 기간'); if (d <= 7) el.classList.add('hot'); }
+  if (el) { el.textContent = examStatus(); if ((d >= 0 && d <= 7) || /일차/.test(el.textContent)) el.classList.add('hot'); }
   const dates = new Set(BASE.records.map(r => r.d));
   const c = $('#cnt'); if (c) c.textContent = '기록 ' + BASE.records.length + '건 · ' + dates.size + '일 · 원문 ' + TRS.length + '교시';
 }

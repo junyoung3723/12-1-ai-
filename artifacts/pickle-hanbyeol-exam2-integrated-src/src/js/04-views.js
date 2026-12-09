@@ -265,27 +265,21 @@ function fnoteClean(s) { return String(s).replace(/<[^>]+>/g, ''); }
 
 /* ---- 시험 일정 ---- */
 function renderExam() {
-  let h = `<div class="examcard"><div class="t">2026 2학기 2차고사</div><div class="d">12/07(월) ~ 12/09(수)</div>`;
+  let h = `<div class="examcard"><div class="t">2026 2학기 2차고사 · 두 과목</div><div class="d">독서와 작문 12/07 · 영어Ⅱ 12/08</div>`;
   BASE.exam.forEach(d => {
     h += `<div class="dayline">${d.day}</div><table>`;
     d.rows.forEach(r => { h += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`; });
     h += '</table>';
   });
   h += '</div>';
-  h += `<div class="info"><h3>시험 순서대로 보는 우선순위</h3><ul>
-    <li><b>1일차(12/07)</b> 독서와 작문 → 물리학Ⅰ : 첫 과목이라 가장 먼저 손대야 합니다</li>
-    <li><b>2일차(12/08)</b> 정치 → 영어Ⅱ : 정치는 정족수·숫자 암기, 영어는 지문 구조와 문법 포인트</li>
-    <li><b>3일차(12/09)</b> 생명과학 → 미적분Ⅰ : 계산 실수 줄이는 연습 위주</li>
-    <li>지구과학·법과 사회는 응시에서 빠져 앱에서도 제외, 인간과 심리·음악 감상과 비평·스포츠과학은 <b>지필 대상이 아닙니다</b></li>
-  </ul></div>`;
-  h += `<div class="info"><h3>과목별 공식 범위</h3><ul>
+  h += `<div class="info"><h3>공식 시험 범위</h3><ul>
     ${ORDER.map(s => `<li><b>${s}</b> — ${SUBJ[s].scope}</li>`).join('')}
-  </ul></div>`;
+  </ul><p class="mini-note">영어Ⅱ 고2 10월 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않았습니다. 해당 문항이나 지문은 임의로 만들지 않았습니다.</p></div>`;
   h += `<div class="info"><h3>바로 시작</h3><div class="row">
       <button class="btn btn-sm btn-grad" type="button" data-run="timer">⏱ 30분 타이머</button>
-      <button class="btn btn-sm btn-grad g-pol" type="button" data-run="recall">🙈 암기 가림막</button>
-      <button class="btn btn-sm btn-grad g-calc" type="button" data-run="quiz">🎲 랜덤 퀴즈</button>
-      <button class="btn btn-sm" type="button" data-run="planner">📅 D-6 플래너</button>
+      <button class="btn btn-sm btn-grad g-eng" type="button" data-run="recall">🙈 암기 가림막</button>
+      <button class="btn btn-sm btn-grad g-kor" type="button" data-run="quiz">🎲 랜덤 퀴즈</button>
+      <button class="btn btn-sm" type="button" data-run="planner">📅 학습 플래너</button>
     </div></div>`;
   $('#exam').innerHTML = h;
   $$('#exam [data-run]').forEach(b => b.addEventListener('click', () => {
@@ -304,12 +298,12 @@ function renderInfo() {
     <li><b>기간</b> 2026-10-19(월) ~ 2026-12-01(화), 하루 1~7교시</li>
     <li><b>시간표</b> 나이스플러스 2학년 2반 주간 시간표 + 학사일정</li>
     <li><b>수업 기록</b> 수업 녹음 전사본·퍼플렉시티 세션 정리·공책 필기·BAZE 회의록·정리본·학습앱</li>
-    <li><b>시험범위</b> 2026-11-30 공식 시험범위표 + 12/01 교과서·유인물·공책 사진에서 확인한 출제 포인트</li>
-    <li>기록 <b>${BASE.records.length}건</b> · 날짜 <b>${dates}일</b> · 핵심 항목 <b>${kcount}개</b> · 출제 포인트 <b>${fcount}개</b> · 6과목 기록 <b>${chars}건</b></li>
+    <li><b>시험 범위</b> 독서와 작문: 교과서 4~6단원·학습지·134~221쪽 / 영어Ⅱ: Lesson 3·Lesson 4·고2 10월 모의고사</li>
+    <li>기록 <b>${BASE.records.length}건</b> · 날짜 <b>${dates}일</b> · 핵심 항목 <b>${kcount}개</b> · 출제 포인트 <b>${fcount}개</b> · 두 과목 기록 <b>${chars}건</b></li>
     <li>통합 콘텐츠 — 카드 <b>${STATS.cards}장</b> · 퀴즈 <b>${STATS.quiz}문항</b> · 비교표 <b>${CMP.length}쌍</b> · 치트시트 <b>${CHEAT.length}과목</b> · 서술형 <b>${ESSAY.length}문항</b></li>
     <li>원문·앱 — 전사본 <b>${TRS.length}교시(${(RAW.coverage.chars / 1000).toFixed(0)}천 자)</b> · 학습앱 <b>${APPS.length}개</b></li>
   </ul></div>`;
-  h += `<div class="info"><h3>10가지 기능 검증 결과</h3><div id="verifyBox" class="mini-note">검증 스크립트 결과를 불러오는 중…</div></div>`;
+  h += `<div class="info"><h3>기능 검증 결과</h3><div id="verifyBox" class="mini-note">검증 스크립트 결과를 불러오는 중…</div></div>`;
   h += `<div class="info"><h3>개인정보 처리</h3><ul>
     <li>수업 전사본은 원문을 그대로 두되 <b>${RAW.masking.rules.join('·')}</b>를 마스킹했습니다.</li>
     <li>마스킹 기준 — 학생 이름 <b>${RAW.masking.names}개 목록</b>, 이메일, 전화번호, 출석번호. 마스킹된 자리는 <b>○○</b>로 표시됩니다.</li>
@@ -329,7 +323,7 @@ function renderInfo() {
     <li>이 파일은 <b>단일 HTML</b>입니다. 외부 CDN·폰트·이미지 없이 동작합니다.</li>
     <li>공개 API — <code>window.IntApp</code>: <code>store</code>, <code>data</code>, <code>openCell(d,p)</code>, <code>openFlash(subj,id)</code>, <code>openQuiz({subject})</code>, <code>openRaw(tid)</code>, <code>openApp(id)</code>, <code>stats()</code></li>
     <li>저장 키는 모두 <code>pro.v2.*</code> — 다른 기능과 충돌하지 않게 자기 키를 하나 더 쓰세요.</li>
-    <li>색은 CSS 변수만 사용 — <code>var(--g-kor)</code> … <code>var(--g-calc)</code>, 텍스트는 <b>4.5:1</b> 유지.</li>
+    <li>과목 색은 CSS 변수로 지정 — <code>var(--g-kor)</code> · <code>var(--g-eng)</code>, 텍스트 대비는 <b>4.5:1</b> 기준으로 검증합니다.</li>
   </ul></div>`;
   $('#info').innerHTML = h;
   loadVerify();

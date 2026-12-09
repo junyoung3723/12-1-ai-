@@ -1,808 +1,495 @@
 {
- "at": "2026-12-02 00:50 KST",
- "html": "artifacts/pickle-hanbyeol-exam2-integrated-pro.html",
+ "at": "2026-12-09",
  "consoleErrors": 0,
+ "pageerrors": [],
  "overflow": 0,
- "contrastDark": 4.97,
- "contrastLight": 4.82,
+ "contrastDark": 5.17,
+ "contrastLight": 5.17,
  "features": [
   {
-   "name": "① 30분 타이머 + 플래시카드",
+   "name": "기존 카드·답안·교시 체크·플래너 상태 보존",
    "ok": true,
-   "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+   "note": "{'card': True, 'essay': True, 'period': True, 'oldPlan': True}"
   },
   {
-   "name": "② 암기 가림막 + 랜덤 퀴즈",
+   "name": "payload 범위·공식 시간표·후보 제외",
    "ok": true,
-   "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
   },
   {
-   "name": "③ 전역 통합 검색 + 딥링크",
+   "name": "홈 화면 두 과목 일정",
    "ok": true,
-   "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+   "note": "기능 카드 10개 · 오늘 상태 시험 종료"
   },
   {
-   "name": "④ 교시 완료 체크 + 진도 게이지",
+   "name": "과목 화면 두 과목만 표시",
    "ok": true,
-   "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+   "note": "과목 카드 2개"
   },
   {
-   "name": "⑤ 헷갈림·오답 북마크 모아보기",
+   "name": "다크 화면 대비",
    "ok": true,
-   "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+   "note": "최저 5.17:1 · 확인 96개"
   },
   {
-   "name": "⑥ 6과목 1:1 비교표",
+   "name": "공식 시험표 및 영어 모의고사 미확보 안내",
    "ok": true,
-   "note": "22쌍 · 판별 22 · 함정 22"
+   "note": "공식 두 시험 행 확인 · 미확보 문항 생성 금지 안내 확인"
   },
   {
-   "name": "⑦ 과목별 1장 치트시트",
+   "name": "영어Ⅱ 범위 검색",
    "ok": true,
-   "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+   "note": "Lesson 3 검색 결과 14건"
   },
   {
-   "name": "⑧ D-6 역산 스케줄러",
+   "name": "독서와 작문 카드 열기",
    "ok": true,
-   "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+   "note": "카드 kor-01 열림"
   },
   {
-   "name": "⑨ 서술형 키워드 자가채점",
+   "name": "영어Ⅱ 퀴즈 실행",
    "ok": true,
-   "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+   "note": "영어Ⅱ 문제 오버레이 표시"
   },
   {
-   "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+   "name": "두 과목 플래너 체크",
    "ok": true,
-   "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+   "note": "8일 · 9개 블록"
   },
   {
-   "name": "⑪ 기존 학습앱 열람(iframe)",
+   "name": "새 플래너 체크 키 분리·저장",
    "ok": true,
-   "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+   "note": "기존 키 유지 True · 신규 키 2026-12-01|독서와작문|0"
   },
   {
-   "name": "⑫ 이슈 #13 확정 데이터 보강",
+   "name": "두 과목 비교표",
    "ok": true,
-   "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
+   "note": "5쌍"
   },
   {
-   "name": "① 30분 타이머 + 플래시카드",
+   "name": "치트시트 과목 탭",
    "ok": true,
-   "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+   "note": "2개 과목 탭"
   },
   {
-   "name": "② 암기 가림막 + 랜덤 퀴즈",
+   "name": "두 과목 공식 지정 범위 표시",
    "ok": true,
-   "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+   "note": "4·5·6단원 · 134~221쪽 · 학습지 · Lesson 3 · Lesson 4 · 10월 모의고사(고2)"
   },
   {
-   "name": "③ 전역 통합 검색 + 딥링크",
+   "name": "범위 및 출처 한계 표시",
    "ok": true,
-   "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+   "note": "공식 범위와 자료 미확보 문구 확인"
   },
   {
-   "name": "④ 교시 완료 체크 + 진도 게이지",
+   "name": "라이트 화면 대비",
    "ok": true,
-   "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+   "note": "최저 5.17:1 · 확인 124개"
   },
   {
-   "name": "⑤ 헷갈림·오답 북마크 모아보기",
+   "name": "기존 카드·답안·교시 체크·플래너 상태 보존",
    "ok": true,
-   "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+   "note": "{'card': True, 'essay': True, 'period': True, 'oldPlan': True}"
   },
   {
-   "name": "⑥ 6과목 1:1 비교표",
+   "name": "payload 범위·공식 시간표·후보 제외",
    "ok": true,
-   "note": "22쌍 · 판별 22 · 함정 22"
+   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
   },
   {
-   "name": "⑦ 과목별 1장 치트시트",
+   "name": "홈 화면 두 과목 일정",
    "ok": true,
-   "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+   "note": "기능 카드 10개 · 오늘 상태 시험 종료"
   },
   {
-   "name": "⑧ D-6 역산 스케줄러",
+   "name": "과목 화면 두 과목만 표시",
    "ok": true,
-   "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+   "note": "과목 카드 2개"
   },
   {
-   "name": "⑨ 서술형 키워드 자가채점",
+   "name": "다크 화면 대비",
    "ok": true,
-   "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+   "note": "최저 5.17:1 · 확인 98개"
   },
   {
-   "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+   "name": "공식 시험표 및 영어 모의고사 미확보 안내",
    "ok": true,
-   "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+   "note": "공식 두 시험 행 확인 · 미확보 문항 생성 금지 안내 확인"
   },
   {
-   "name": "⑪ 기존 학습앱 열람(iframe)",
+   "name": "영어Ⅱ 범위 검색",
    "ok": true,
-   "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+   "note": "Lesson 3 검색 결과 14건"
   },
   {
-   "name": "⑫ 이슈 #13 확정 데이터 보강",
+   "name": "독서와 작문 카드 열기",
    "ok": true,
-   "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
+   "note": "카드 kor-01 열림"
+  },
+  {
+   "name": "영어Ⅱ 퀴즈 실행",
+   "ok": true,
+   "note": "영어Ⅱ 문제 오버레이 표시"
+  },
+  {
+   "name": "두 과목 플래너 체크",
+   "ok": true,
+   "note": "8일 · 9개 블록"
+  },
+  {
+   "name": "새 플래너 체크 키 분리·저장",
+   "ok": true,
+   "note": "기존 키 유지 True · 신규 키 2026-12-01|독서와작문|0"
+  },
+  {
+   "name": "두 과목 비교표",
+   "ok": true,
+   "note": "5쌍"
+  },
+  {
+   "name": "치트시트 과목 탭",
+   "ok": true,
+   "note": "2개 과목 탭"
+  },
+  {
+   "name": "두 과목 공식 지정 범위 표시",
+   "ok": true,
+   "note": "4·5·6단원 · 134~221쪽 · 학습지 · Lesson 3 · Lesson 4 · 10월 모의고사(고2)"
+  },
+  {
+   "name": "범위 및 출처 한계 표시",
+   "ok": true,
+   "note": "공식 범위와 자료 미확보 문구 확인"
+  },
+  {
+   "name": "라이트 화면 대비",
+   "ok": true,
+   "note": "최저 5.17:1 · 확인 126개"
   }
  ],
  "views": {
   "390": {
-   "featCount": 10,
+   "payload": {
+    "subjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "pro": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "recordSubjects": [
+     "영어Ⅱ",
+     "독서와작문"
+    ],
+    "transcriptSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "appSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "plannerSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "exam": [
+     [
+      "12/07(월)",
+      "1교시",
+      "09:10~10:00",
+      "독서와작문"
+     ],
+     [
+      "12/08(화)",
+      "3교시",
+      "11:50~12:40",
+      "영어Ⅱ"
+     ]
+    ],
+    "template": [
+     "영어Ⅱ",
+     "독서와작문"
+    ],
+    "eventLabels": [
+     "1~3교시 전국연합학력평가 (수업은 정상 진행)",
+     "1~3교시 진로체험 — 이 날 교과 차시 0으로 기록됨",
+     "체육행사 — 교과 수업 없음(차시 0)",
+     "토요 독서캠프·작가 강연(『여름의 귤』) — 11:10·15:06 녹음",
+     "4교시 인간과 심리 전사본은 접수되지 않음(칸 비움)",
+     "대학수학능력시험일 — 2학년 수업은 정상 편성",
+     "국어 수행평가 3교시→5교시 이동 (1영어 2음악 4스포츠 5독서)",
+     "5교시 인간과 심리 — 학급 발표(다른 학생 5명)",
+     "5교시 인간과 심리 — 본인 발표",
+     "학사 일정 메모 (다른 과목 세부 내용은 제외)",
+     "오늘"
+    ],
+    "featureCount": 10,
+    "subjectCards": 2,
+    "plannerDays": 8,
+    "plannerTasks": 9,
+    "candidate": false
+   },
    "overflow_home": {
     "vw": 390,
-    "doc": 390,
-    "wide": []
+    "doc": 390
    },
-   "contrast_home_dark": {
-    "checked": 115,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
-   },
-   "timer": {
-    "t0": "30:00",
-    "t1": "29:59",
-    "pause": "29:59",
-    "pause_hold": "29:59",
-    "flip": true,
-    "saved": 1
-   },
-   "contrast_timer": {
-    "checked": 147,
-    "fail": [],
-    "min": 5.02163257594014,
-    "minText": "독서와작문"
-   },
-   "overflow_timer": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "recall_quiz": {
-    "masked": 4,
-    "blur": "blur(6px)",
-    "revealed": 1,
-    "recallSaved": 1,
-    "quizTotal": 6,
-    "type": "ox",
-    "trap": true,
-    "wrongQueue": 1
-   },
-   "contrast_quiz": {
-    "checked": 144,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "O"
-   },
-   "search": {
-    "정족수": 9,
-    "meta": "“정족수” 결과 9건 카드 2 · 포인트 1 · 서술형 1 · 기록 2 · 퀴즈 1 · 원문 2",
-    "overlay": true,
-    "악의평범성": 10,
-    "rawHit": true,
-    "11/16": 11,
-    "deep": true,
-    "deepLen": 72069
-   },
-   "contrast_search": {
-    "checked": 93,
-    "fail": [],
-    "min": 4.998690404207147,
-    "minText": "11/16"
-   },
-   "progress": {
-    "before": "진도 1%",
-    "after": "진도 2%",
-    "stored": 1,
-    "gauge": 1,
-    "bars": 6,
-    "sheet": true
-   },
-   "bookmark": {
-    "cards": 1,
-    "list": 1,
-    "quizList": 1,
-    "weak": 1
-   },
-   "compare": {
-    "pairs": 22,
-    "verdict": 22,
-    "trap": 22
-   },
-   "contrast_compare": {
-    "checked": 888,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생"
-   },
-   "overflow_compare": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "cheat": {
-    "tabs": 6,
-    "secs": 4,
-    "rows": 13,
-    "perSubject": [
-     4,
-     3,
-     3,
-     3,
-     4,
-     3
-    ],
-    "print": 1
-   },
-   "planner": {
-    "days": 9,
-    "tasks": 25,
-    "checked": 1,
-    "saved": 1
-   },
-   "essay": {
-    "keys": 4,
-    "hit": 3,
-    "miss": 1,
-    "model": "block",
-    "saved": 1,
-    "res": "키워드 3 / 4 포함\n✓ 재적 과반수\n✓ 출석\n✓ 3분의 2\n✕ 견제\n누락 키워드를 넣어 다시 써 보세요."
-   },
-   "memo": {
-    "saved": "정족수는 재적/출석 분모부터",
-    "file": "exam2-progress-2026-12-02.json",
-    "bytes": 917,
-    "imported": "가져온 메모"
-   },
-   "raw": {
-    "len": 72069,
-    "note": true,
-    "namesLeft": false
-   },
-   "contrast_raw": {
-    "checked": 449,
-    "fail": [],
-    "min": 4.973528481811855,
-    "minText": "11/17 3교시 · 72.1천 자 · 출처 퍼플렉시티"
-   },
-   "overflow_raw": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "app": {
-    "title": "정치의 구조 · 3교시",
-    "html": 12947
-   },
-   "deep": {
-    "n": 5,
-    "items": 20,
-    "traps": 2,
-    "first": "이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 행위자(옳고 그름을 판단해 행동하고 책임지는 존재) v"
-   },
-   "overflow_matrix": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "contrast_matrix": {
-    "checked": 438,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생"
-   },
-   "overflow_subject": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "contrast_subject": {
-    "checked": 637,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생명과학"
-   },
+   "exam": "2026 2학기 2차고사 · 두 과목\n독서와 작문 12/07 · 영어Ⅱ 12/08\n12/07(월)\n1교시\t09:10~10:00\t독서와작문\n12/08(화)\n3교시\t11:50~12:40\t영어Ⅱ\n공식 시험 범위\n독서와작문 — 4·5·6단원 (134~221쪽) + 학습지\n영어Ⅱ — Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)\n\n영어Ⅱ 고2 10월 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않았습니다. 해당 문항이나 지문은 임의로 만들지 않았습니다.\n\n바로 시작\n⏱ 30분 타이머\n🙈 암기 가림막\n🎲 랜덤 퀴즈\n📅 학습 플래너",
    "overflow_exam": {
     "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "contrast_exam": {
-    "checked": 89,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
+    "doc": 390
    },
    "overflow_info": {
     "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "contrast_info": {
-    "checked": 184,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
-   },
-   "contrast_light_home": {
-    "checked": 134,
-    "fail": [],
-    "min": 4.818670769898672,
-    "minText": "🙈 가림막 인출"
-   },
-   "overflow_light": {
-    "vw": 390,
-    "doc": 390,
-    "wide": []
-   },
-   "contrast_light_compare": {
-    "checked": 583,
-    "fail": [],
-    "min": 4.818670769898672,
-    "minText": "🙈 가림막 인출"
+    "doc": 390
    },
    "features": [
     {
-     "name": "① 30분 타이머 + 플래시카드",
+     "name": "기존 카드·답안·교시 체크·플래너 상태 보존",
      "ok": true,
-     "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+     "note": "{'card': True, 'essay': True, 'period': True, 'oldPlan': True}"
     },
     {
-     "name": "② 암기 가림막 + 랜덤 퀴즈",
+     "name": "payload 범위·공식 시간표·후보 제외",
      "ok": true,
-     "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
     },
     {
-     "name": "③ 전역 통합 검색 + 딥링크",
+     "name": "홈 화면 두 과목 일정",
      "ok": true,
-     "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+     "note": "기능 카드 10개 · 오늘 상태 시험 종료"
     },
     {
-     "name": "④ 교시 완료 체크 + 진도 게이지",
+     "name": "과목 화면 두 과목만 표시",
      "ok": true,
-     "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+     "note": "과목 카드 2개"
     },
     {
-     "name": "⑤ 헷갈림·오답 북마크 모아보기",
+     "name": "다크 화면 대비",
      "ok": true,
-     "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+     "note": "최저 5.17:1 · 확인 96개"
     },
     {
-     "name": "⑥ 6과목 1:1 비교표",
+     "name": "공식 시험표 및 영어 모의고사 미확보 안내",
      "ok": true,
-     "note": "22쌍 · 판별 22 · 함정 22"
+     "note": "공식 두 시험 행 확인 · 미확보 문항 생성 금지 안내 확인"
     },
     {
-     "name": "⑦ 과목별 1장 치트시트",
+     "name": "영어Ⅱ 범위 검색",
      "ok": true,
-     "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+     "note": "Lesson 3 검색 결과 14건"
     },
     {
-     "name": "⑧ D-6 역산 스케줄러",
+     "name": "독서와 작문 카드 열기",
      "ok": true,
-     "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+     "note": "카드 kor-01 열림"
     },
     {
-     "name": "⑨ 서술형 키워드 자가채점",
+     "name": "영어Ⅱ 퀴즈 실행",
      "ok": true,
-     "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+     "note": "영어Ⅱ 문제 오버레이 표시"
     },
     {
-     "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+     "name": "두 과목 플래너 체크",
      "ok": true,
-     "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+     "note": "8일 · 9개 블록"
     },
     {
-     "name": "⑪ 기존 학습앱 열람(iframe)",
+     "name": "새 플래너 체크 키 분리·저장",
      "ok": true,
-     "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+     "note": "기존 키 유지 True · 신규 키 2026-12-01|독서와작문|0"
     },
     {
-     "name": "⑫ 이슈 #13 확정 데이터 보강",
+     "name": "두 과목 비교표",
      "ok": true,
-     "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
+     "note": "5쌍"
+    },
+    {
+     "name": "치트시트 과목 탭",
+     "ok": true,
+     "note": "2개 과목 탭"
+    },
+    {
+     "name": "두 과목 공식 지정 범위 표시",
+     "ok": true,
+     "note": "4·5·6단원 · 134~221쪽 · 학습지 · Lesson 3 · Lesson 4 · 10월 모의고사(고2)"
+    },
+    {
+     "name": "범위 및 출처 한계 표시",
+     "ok": true,
+     "note": "공식 범위와 자료 미확보 문구 확인"
+    },
+    {
+     "name": "라이트 화면 대비",
+     "ok": true,
+     "note": "최저 5.17:1 · 확인 124개"
     }
    ],
-   "featOk": 12
+   "featOk": 16,
+   "totalFeatures": 16
   },
   "1280": {
-   "featCount": 10,
+   "payload": {
+    "subjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "pro": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "recordSubjects": [
+     "영어Ⅱ",
+     "독서와작문"
+    ],
+    "transcriptSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "appSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "plannerSubjects": [
+     "독서와작문",
+     "영어Ⅱ"
+    ],
+    "exam": [
+     [
+      "12/07(월)",
+      "1교시",
+      "09:10~10:00",
+      "독서와작문"
+     ],
+     [
+      "12/08(화)",
+      "3교시",
+      "11:50~12:40",
+      "영어Ⅱ"
+     ]
+    ],
+    "template": [
+     "영어Ⅱ",
+     "독서와작문"
+    ],
+    "eventLabels": [
+     "1~3교시 전국연합학력평가 (수업은 정상 진행)",
+     "1~3교시 진로체험 — 이 날 교과 차시 0으로 기록됨",
+     "체육행사 — 교과 수업 없음(차시 0)",
+     "토요 독서캠프·작가 강연(『여름의 귤』) — 11:10·15:06 녹음",
+     "4교시 인간과 심리 전사본은 접수되지 않음(칸 비움)",
+     "대학수학능력시험일 — 2학년 수업은 정상 편성",
+     "국어 수행평가 3교시→5교시 이동 (1영어 2음악 4스포츠 5독서)",
+     "5교시 인간과 심리 — 학급 발표(다른 학생 5명)",
+     "5교시 인간과 심리 — 본인 발표",
+     "학사 일정 메모 (다른 과목 세부 내용은 제외)",
+     "오늘"
+    ],
+    "featureCount": 10,
+    "subjectCards": 2,
+    "plannerDays": 8,
+    "plannerTasks": 9,
+    "candidate": false
+   },
    "overflow_home": {
     "vw": 1280,
-    "doc": 1280,
-    "wide": []
+    "doc": 1280
    },
-   "contrast_home_dark": {
-    "checked": 117,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
-   },
-   "timer": {
-    "t0": "30:00",
-    "t1": "29:59",
-    "pause": "29:59",
-    "pause_hold": "29:59",
-    "flip": true,
-    "saved": 1
-   },
-   "contrast_timer": {
-    "checked": 149,
-    "fail": [],
-    "min": 5.02163257594014,
-    "minText": "독서와작문"
-   },
-   "overflow_timer": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "recall_quiz": {
-    "masked": 4,
-    "blur": "blur(6px)",
-    "revealed": 1,
-    "recallSaved": 1,
-    "quizTotal": 6,
-    "type": "mcq",
-    "trap": true,
-    "wrongQueue": 1
-   },
-   "contrast_quiz": {
-    "checked": 153,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
-   },
-   "search": {
-    "정족수": 9,
-    "meta": "“정족수” 결과 9건 카드 2 · 포인트 1 · 서술형 1 · 기록 2 · 퀴즈 1 · 원문 2",
-    "overlay": true,
-    "악의평범성": 10,
-    "rawHit": true,
-    "11/16": 11,
-    "deep": true,
-    "deepLen": 72069
-   },
-   "contrast_search": {
-    "checked": 95,
-    "fail": [],
-    "min": 4.998690404207147,
-    "minText": "11/16"
-   },
-   "progress": {
-    "before": "진도 1%",
-    "after": "진도 2%",
-    "stored": 1,
-    "gauge": 1,
-    "bars": 6,
-    "sheet": true
-   },
-   "bookmark": {
-    "cards": 1,
-    "list": 1,
-    "quizList": 1,
-    "weak": 1
-   },
-   "compare": {
-    "pairs": 22,
-    "verdict": 22,
-    "trap": 22
-   },
-   "contrast_compare": {
-    "checked": 890,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생"
-   },
-   "overflow_compare": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "cheat": {
-    "tabs": 6,
-    "secs": 4,
-    "rows": 13,
-    "perSubject": [
-     4,
-     3,
-     3,
-     3,
-     4,
-     3
-    ],
-    "print": 1
-   },
-   "planner": {
-    "days": 9,
-    "tasks": 25,
-    "checked": 1,
-    "saved": 1
-   },
-   "essay": {
-    "keys": 4,
-    "hit": 3,
-    "miss": 1,
-    "model": "block",
-    "saved": 1,
-    "res": "키워드 3 / 4 포함\n✓ 재적 과반수\n✓ 출석\n✓ 3분의 2\n✕ 견제\n누락 키워드를 넣어 다시 써 보세요."
-   },
-   "memo": {
-    "saved": "정족수는 재적/출석 분모부터",
-    "file": "exam2-progress-2026-12-02.json",
-    "bytes": 917,
-    "imported": "가져온 메모"
-   },
-   "raw": {
-    "len": 72069,
-    "note": true,
-    "namesLeft": false
-   },
-   "contrast_raw": {
-    "checked": 451,
-    "fail": [],
-    "min": 4.973528481811855,
-    "minText": "11/17 3교시 · 72.1천 자 · 출처 퍼플렉시티"
-   },
-   "overflow_raw": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "app": {
-    "title": "정치의 구조 · 3교시",
-    "html": 12947
-   },
-   "deep": {
-    "n": 5,
-    "items": 20,
-    "traps": 2,
-    "first": "이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 행위자(옳고 그름을 판단해 행동하고 책임지는 존재) v"
-   },
-   "overflow_matrix": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "contrast_matrix": {
-    "checked": 440,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생"
-   },
-   "overflow_subject": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "contrast_subject": {
-    "checked": 639,
-    "fail": [],
-    "min": 5.0155974781114745,
-    "minText": "생명과학"
-   },
+   "exam": "2026 2학기 2차고사 · 두 과목\n독서와 작문 12/07 · 영어Ⅱ 12/08\n12/07(월)\n1교시\t09:10~10:00\t독서와작문\n12/08(화)\n3교시\t11:50~12:40\t영어Ⅱ\n공식 시험 범위\n독서와작문 — 4·5·6단원 (134~221쪽) + 학습지\n영어Ⅱ — Lesson 3 Life is Sum of Choices / Lesson 4 Create a Greener Tomorrow / 10월 모의고사(고2)\n\n영어Ⅱ 고2 10월 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않았습니다. 해당 문항이나 지문은 임의로 만들지 않았습니다.\n\n바로 시작\n⏱ 30분 타이머\n🙈 암기 가림막\n🎲 랜덤 퀴즈\n📅 학습 플래너",
    "overflow_exam": {
     "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "contrast_exam": {
-    "checked": 91,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
+    "doc": 1280
    },
    "overflow_info": {
     "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "contrast_info": {
-    "checked": 186,
-    "fail": [],
-    "min": 5.168555560022562,
-    "minText": "PRO"
-   },
-   "contrast_light_home": {
-    "checked": 136,
-    "fail": [],
-    "min": 4.818670769898672,
-    "minText": "🙈 가림막 인출"
-   },
-   "overflow_light": {
-    "vw": 1280,
-    "doc": 1280,
-    "wide": []
-   },
-   "contrast_light_compare": {
-    "checked": 585,
-    "fail": [],
-    "min": 4.818670769898672,
-    "minText": "🙈 가림막 인출"
+    "doc": 1280
    },
    "features": [
     {
-     "name": "① 30분 타이머 + 플래시카드",
+     "name": "기존 카드·답안·교시 체크·플래너 상태 보존",
      "ok": true,
-     "note": "30:00→29:59, 일시정지 29:59=29:59, 카드뒤집기 True, 저장 1"
+     "note": "{'card': True, 'essay': True, 'period': True, 'oldPlan': True}"
     },
     {
-     "name": "② 암기 가림막 + 랜덤 퀴즈",
+     "name": "payload 범위·공식 시간표·후보 제외",
      "ok": true,
-     "note": "가려짐 4(blur(6px)) → 확인 1, 퀴즈 6문항, 오답큐 0→1"
+     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
     },
     {
-     "name": "③ 전역 통합 검색 + 딥링크",
+     "name": "홈 화면 두 과목 일정",
      "ok": true,
-     "note": "정족수 9건 · 악의평범성 10건(원문 True) · 11/16 11건 · 딥링크 원문 72069자"
+     "note": "기능 카드 10개 · 오늘 상태 시험 종료"
     },
     {
-     "name": "④ 교시 완료 체크 + 진도 게이지",
+     "name": "과목 화면 두 과목만 표시",
      "ok": true,
-     "note": "완료 진도 1%→진도 2% (진도 항목 1→2), 체크 1개, 게이지 1, 과목바 6"
+     "note": "과목 카드 2개"
     },
     {
-     "name": "⑤ 헷갈림·오답 북마크 모아보기",
+     "name": "다크 화면 대비",
      "ok": true,
-     "note": "카드 북마크 1, 모아보기 1건, 오답 1건, 취약단원 1"
+     "note": "최저 5.17:1 · 확인 98개"
     },
     {
-     "name": "⑥ 6과목 1:1 비교표",
+     "name": "공식 시험표 및 영어 모의고사 미확보 안내",
      "ok": true,
-     "note": "22쌍 · 판별 22 · 함정 22"
+     "note": "공식 두 시험 행 확인 · 미확보 문항 생성 금지 안내 확인"
     },
     {
-     "name": "⑦ 과목별 1장 치트시트",
+     "name": "영어Ⅱ 범위 검색",
      "ok": true,
-     "note": "6과목 · 섹션 [4, 3, 3, 3, 4, 3] · 항목 13 · 인쇄버튼 1"
+     "note": "Lesson 3 검색 결과 14건"
     },
     {
-     "name": "⑧ D-6 역산 스케줄러",
+     "name": "독서와 작문 카드 열기",
      "ok": true,
-     "note": "9일 · 할 일 25개 · 체크 1 · 저장 1"
+     "note": "카드 kor-01 열림"
     },
     {
-     "name": "⑨ 서술형 키워드 자가채점",
+     "name": "영어Ⅱ 퀴즈 실행",
      "ok": true,
-     "note": "키워드 4개 중 3 적중 · 누락 1 · 모범답안 block"
+     "note": "영어Ⅱ 문제 오버레이 표시"
     },
     {
-     "name": "⑩ 메모 + JSON 백업/복원 + 원문",
+     "name": "두 과목 플래너 체크",
      "ok": true,
-     "note": "메모 저장·내보내기 exam2-progress-2026-12-02.json(917b)·가져오기 '가져온 메모' · 원문 72069자 · 마스킹 True"
+     "note": "8일 · 9개 블록"
     },
     {
-     "name": "⑪ 기존 학습앱 열람(iframe)",
+     "name": "새 플래너 체크 키 분리·저장",
      "ok": true,
-     "note": "iframe 본문 12947자 · 제목 '정치의 구조 · 3교시'"
+     "note": "기존 키 유지 True · 신규 키 2026-12-01|독서와작문|0"
     },
     {
-     "name": "⑫ 이슈 #13 확정 데이터 보강",
+     "name": "두 과목 비교표",
      "ok": true,
-     "note": "보강 블록 5과목 · 항목 20개(함정 2) · 이슈 #13 확정 데이터 보강 3「로봇의 도덕적 지위」 구분 — 도덕적 "
+     "note": "5쌍"
+    },
+    {
+     "name": "치트시트 과목 탭",
+     "ok": true,
+     "note": "2개 과목 탭"
+    },
+    {
+     "name": "두 과목 공식 지정 범위 표시",
+     "ok": true,
+     "note": "4·5·6단원 · 134~221쪽 · 학습지 · Lesson 3 · Lesson 4 · 10월 모의고사(고2)"
+    },
+    {
+     "name": "범위 및 출처 한계 표시",
+     "ok": true,
+     "note": "공식 범위와 자료 미확보 문구 확인"
+    },
+    {
+     "name": "라이트 화면 대비",
+     "ok": true,
+     "note": "최저 5.17:1 · 확인 126개"
     }
    ],
-   "featOk": 12
+   "featOk": 16,
+   "totalFeatures": 16
   }
  },
- "shots": [
-  "01-home-390.png",
-  "02-search-390.png",
-  "03-raw-390.png"
- ],
- "finalShots": [
-  "home-390.png",
-  "study-390.png"
- ],
- "pageerrors": [],
- "console": [],
- "minContrast": {
-  "contrast_home_dark": 5.17,
-  "contrast_timer": 5.02,
-  "contrast_quiz": 5.17,
-  "contrast_search": 5.0,
-  "contrast_compare": 5.02,
-  "contrast_raw": 4.97,
-  "contrast_matrix": 5.02,
-  "contrast_subject": 5.02,
-  "contrast_exam": 5.17,
-  "contrast_info": 5.17,
-  "contrast_light_home": 4.82,
-  "contrast_light_compare": 4.82
- },
- "contrastFailures": {},
- "overflowDetail": {
-  "390:overflow_home": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_timer": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_compare": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_raw": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_matrix": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_subject": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_exam": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_info": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "390:overflow_light": {
-   "vw": 390,
-   "doc": 390,
-   "wide": []
-  },
-  "1280:overflow_home": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_timer": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_compare": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_raw": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_matrix": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_subject": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_exam": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_info": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  },
-  "1280:overflow_light": {
-   "vw": 1280,
-   "doc": 1280,
-   "wide": []
-  }
- }
+ "console": []
 }

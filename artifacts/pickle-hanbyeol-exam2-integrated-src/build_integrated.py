@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""2차고사 통합 PRO 빌더 — style + head + 데이터(BASE/PRO/RAW/EXTRA/VERIFY) + js → 단일 HTML.
+"""2차고사 통합 앱 빌더 — 확정된 독서와 작문·영어Ⅱ 범위만 단일 HTML로 구성.
 
+원본 JSON은 보존하고, 공개 앱 출력용 payload에서 두 과목과 공식 일정만 선택한다.
 사용:
   python3 build_integrated.py            # 검증 후 artifacts·exports에 쓰기
   python3 build_integrated.py --check    # 쓰지 않고 검사만
@@ -16,7 +17,12 @@ OUTS = [
     os.path.join(REPO, 'exports', 'exam2-6subjects-integrated-pro.html'),
     os.path.join(REPO, 'exports', 'exam2-6subjects-final.html'),
 ]
-ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ']
+ORDER = ['독서와작문', '영어Ⅱ']
+SUBJECTS = set(ORDER)
+EXPECTED_EXAMS = {
+    '독서와작문': ('12/07(월)', '1교시', '09:10~10:00'),
+    '영어Ⅱ': ('12/08(화)', '3교시', '11:50~12:40'),
+}
 
 
 def js_json(obj):
@@ -24,12 +30,115 @@ def js_json(obj):
     return s.replace('</', '<\\/').replace('\u2028', '\\u2028').replace('\u2029', '\\u2029')
 
 
+def filter_event(event, unrelated_subjects):
+    """Keep calendar structure but suppress unrelated subject names/details."""
+    ev = dict(event)
+    if 'override' in ev:
+        ev['override'] = {k: (v if v in SUBJECTS else None) for k, v in ev['override'].items()}
+    label = ev.get('label', '')
+    if any(name in label for name in unrelated_subjects):
+        ev['label'] = '학사 일정 메모 (다른 과목 세부 내용은 제외)'
+    return ev
+
+
+def filter_payload(base, subs, raw, extra):
+    """Make a two-subject app view without editing any source JSON files."""
+    unrelated_subjects = tuple(s for s in base['subjects'] if s not in SUBJECTS)
+    base['subjects'] = {s: base['subjects'][s] for s in ORDER}
+    base['records'] = [r for r in base['records'] if r.get('s') in SUBJECTS]
+    base['unmapped'] = []
+    base['template'] = {
+        day: [s if s in SUBJECTS else None for s in periods]
+        for day, periods in base['template'].items()
+    }
+    base['events'] = {d: filter_event(ev, unrelated_subjects) for d, ev in base['events'].items()}
+    base['units'] = {s: base['units'].get(s, []) for s in ORDER}
+    base['concepts'] = {s: base['concepts'].get(s, []) for s in ORDER}
+    base['enrichment'] = [x for x in base['enrichment'] if x.get('s') in SUBJECTS]
+    base['skipped'] = [x for x in base['skipped'] if x.get('s') in SUBJECTS]
+    base['selection'] = {
+        'fixed': [], 'off': [],
+        'note': '이 앱은 사용자가 지정한 독서와 작문·영어Ⅱ 두 과목만 표시합니다.'
+    }
+    base['exam'] = [
+        {**day, 'rows': [row for row in day['rows'] if row[2] in SUBJECTS]}
+        for day in base['exam']
+    ]
+    base['exam'] = [day for day in base['exam'] if day['rows']]
+
+    # Reflect the user-supplied official range while identifying the missing mock source.
+    eng = base['subjects']['영어Ⅱ']
+    note = '공식 범위에 고2 10월 모의고사가 포함되지만, 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않아 임의로 만들지 않았습니다.'
+    eng['fnote'] = (eng.get('fnote', '').strip() + (' ' if eng.get('fnote') else '') + note)
+
+    # Only the two requested subjects are embedded. No 11/12 BAZE candidate HTML/PNG is loaded here.
+    subs = [d for d in subs if d.get('subj') in SUBJECTS]
+    by_subj = {d['subj']: d for d in subs}
+    assert set(by_subj) == SUBJECTS, sorted(by_subj)
+    for d in subs:
+        d['cards'] = list(d['cards'])
+        d['quiz'] = list(d['quiz'])
+
+    skipped_keys = {(x.get('d'), x.get('p'), x.get('s')) for x in base['skipped']}
+    raw['transcripts'] = [
+        t for t in raw['transcripts']
+        if t.get('subject') in SUBJECTS
+        and (t.get('date'), t.get('period'), t.get('subject')) not in skipped_keys
+        and t.get('id') != 't1126p4'  # 11/26 Korean period and unit were explicitly estimates.
+    ]
+    raw['apps'] = [
+        a for a in raw['apps']
+        if a.get('subject') in SUBJECTS
+        and a.get('scope') != 'out'
+        and (a.get('date'), a.get('period'), a.get('subject')) not in skipped_keys
+    ]
+    raw['coverage'] = dict(raw['coverage'])
+    raw['coverage']['lessons'] = len(raw['transcripts'])
+    raw['coverage']['subjects'] = ORDER[:]
+    raw['coverage']['chars'] = sum(int(t.get('chars') or len(t.get('body', ''))) for t in raw['transcripts'])
+    dates = [t.get('date') for t in raw['transcripts'] if t.get('date')]
+    raw['coverage']['first'] = min(dates) if dates else ''
+    raw['coverage']['last'] = max(dates) if dates else ''
+
+    extra['compare'] = [x for x in extra['compare'] if x.get('s') in SUBJECTS]
+    extra['cheat'] = [x for x in extra['cheat'] if x.get('s') in SUBJECTS]
+    extra['essay'] = [x for x in extra['essay'] if x.get('s') in SUBJECTS]
+    extra['guard'] = {
+        k: [x for x in extra['guard'].get(k, []) if x.get('s') in SUBJECTS]
+        for k in ('mis', 'out')
+    }
+    plan_days = []
+    for day in extra['planner'].get('days', []):
+        tasks = [t for t in day.get('tasks', []) if t.get('s') in SUBJECTS]
+        if not tasks:
+            continue
+        for task in tasks:
+            if task.get('s') == '영어Ⅱ' and '모의고사' in task.get('t', ''):
+                task['t'] = '고2 10월 모의고사 원문 확보 여부 확인 (자료 미확보 · 문항 생성 안 함)'
+        day['tasks'] = tasks
+        day['focus'] = ' · '.join(s for s in ORDER if any(t.get('s') == s for t in tasks)) + ' 학습 블록'
+        # Remove stale D-day and unrelated subject names from the generated label.
+        day['lab'] = day.get('lab', '').split(' · ')[0] + ' · 학습'
+        plan_days.append(day)
+    extra['planner'] = {'days': plan_days}
+
+    observed = {}
+    for day in base['exam']:
+        for period, time, subject in day['rows']:
+            observed[subject] = (day['day'], period, time)
+    assert observed == EXPECTED_EXAMS, observed
+    assert [d['subj'] for d in sorted(subs, key=lambda x: ORDER.index(x['subj']))] == ORDER
+    return base, subs, raw, extra
+
+
 def load_data():
     base = json.load(open(os.path.join(ROOT, 'base.json'), encoding='utf-8'))
     subs = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(ROOT, 'data', '*.json')))
             if os.path.basename(f) not in ('raw.json', 'extras.json')]
+    raw = json.load(open(os.path.join(ROOT, 'data', 'raw.json'), encoding='utf-8'))
+    extra = json.load(open(os.path.join(ROOT, 'data', 'extras.json'), encoding='utf-8'))
+    base, subs, raw, extra = filter_payload(base, subs, raw, extra)
     subs.sort(key=lambda d: ORDER.index(d['subj']))
-    assert [d['subj'] for d in subs] == ORDER, [d['subj'] for d in subs]
     ids = set()
     for d in subs:
         for c in d['cards']:
@@ -43,8 +152,6 @@ def load_data():
                 assert len(q['opts']) == 4 and 0 <= q['a'] < 4, q['id']
     pro = {'subjects': subs, 'stats': {'cards': sum(len(d['cards']) for d in subs),
                                        'quiz': sum(len(d['quiz']) for d in subs)}}
-    raw = json.load(open(os.path.join(ROOT, 'data', 'raw.json'), encoding='utf-8'))
-    extra = json.load(open(os.path.join(ROOT, 'data', 'extras.json'), encoding='utf-8'))
     return base, pro, raw, extra
 
 
@@ -66,14 +173,11 @@ def main():
     vpath = os.path.join(ROOT, 'verify-report.json')
     verify = json.load(open(vpath, encoding='utf-8')) if os.path.exists(vpath) else None
     html = build(base, pro, raw, extra, verify)
-    print('records', len(base['records']), 'cards', pro['stats']['cards'], 'quiz', pro['stats']['quiz'],
-          'raw', len(raw['transcripts']), 'apps', len(raw['apps']),
+    print('subjects', ', '.join(ORDER), 'records', len(base['records']), 'cards', pro['stats']['cards'],
+          'quiz', pro['stats']['quiz'], 'raw', len(raw['transcripts']), 'apps', len(raw['apps']),
           'compare', len(extra['compare']), 'essay', len(extra['essay']))
-    print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2),
-          'verify', bool(verify))
-    for bad in ('</script', 'undefined'):
-        if bad == '</script' and html.count('</script') != 1:
-            print('WARN: </script count', html.count('</script'))
+    print('bytes', len(html.encode()), 'MB', round(len(html.encode()) / 1048576, 2), 'verify', bool(verify))
+    assert '555242ef' not in html and 'BAZE_화면이미지_0' not in html
     if '--check' in sys.argv:
         return
     for out in OUTS:

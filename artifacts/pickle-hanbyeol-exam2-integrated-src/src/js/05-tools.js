@@ -76,7 +76,7 @@ function doSearch() {
   meta.innerHTML = `“<b>${esc(q)}</b>” 결과 <b>${out.length}</b>건 ` +
     Object.keys(cnt).map(k => `${k} ${cnt[k]}`).join(' · ') + (out.length > 80 ? ' · 상위 80건 표시' : '');
   host.innerHTML = top.length ? top.map((o, i) => resultHTML(o.it, q, i)).join('') :
-    `<div class="emptybox">결과가 없습니다. 띄어쓰기를 바꾸거나 짧은 낱말(예: 정족수, 넓이, 분류)로 다시 검색해 보세요.</div>`;
+    `<div class="emptybox">결과가 없습니다. 띄어쓰기를 바꾸거나 짧은 낱말(예: 학습지, Lesson 3, 10월 모의고사)로 다시 검색해 보세요.</div>`;
   $$('#searchRes .res').forEach(b => b.addEventListener('click', () => jumpResult(b.dataset)));
   const rec = store.get('recent', []);
   if (rec[0] !== q) { rec.unshift(q); store.set('recent', rec.slice(0, 8)); }
@@ -228,7 +228,7 @@ function openCompare(o) {
       <div class="cmp-v"><b>판별</b> · ${esc(c.v)}</div>
       <div class="cmp-t"><b>함정</b> · ${esc(c.trap)}</div>
     </div>`).join('')}`;
-  openOverlay({ title: '⚖️ 6과목 헷갈리는 개념 1:1 비교', sub: `${CMP.length}쌍 · 판별 문장·함정 포함`, body, foot: '<button class="btn" type="button" data-ov-close>닫기</button>' });
+  openOverlay({ title: '⚖️ 두 과목 헷갈리는 개념 1:1 비교', sub: `${CMP.length}쌍 · 판별 문장·함정 포함`, body, foot: '<button class="btn" type="button" data-ov-close>닫기</button>' });
   $$('#ovBody [data-cs]').forEach(b => b.addEventListener('click', () => { CMPS = b.dataset.cs; openCompare(); }));
   if (opt.id) setTimeout(() => { const el = $('#cmp-' + opt.id); if (el) el.scrollIntoView({ block: 'start' }); }, 60);
 }
@@ -247,7 +247,7 @@ function openCheat(o) {
     ${ch.secs.map(sec => `<div class="cheat-sec"><h4>${esc(sec.t)}</h4>${sec.rows.map(r => `<div class="r"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join('')}</div>`).join('')}
     <div class="card card-pad"><h3 class="h2" style="font-size:13px">시험 직전 30초</h3><ul style="margin:6px 0 0;padding-left:17px;font-size:12px;line-height:1.75;color:var(--tx2)">${ch.must.map(m => '<li>' + esc(m) + '</li>').join('')}</ul></div>`;
   openOverlay({
-    title: '📄 과목별 1장 치트시트', sub: '공식·숫자·키워드만 · 인쇄하면 A4 1장',
+    title: '📄 두 과목 치트시트', sub: '범위 내 핵심·키워드 · 인쇄하면 A4 1장',
     body, foot: '<button class="btn" type="button" id="cheatPrint">🖨 인쇄</button><button class="btn" type="button" data-ov-close>닫기</button>'
   });
   $$('#ovBody [data-ch]').forEach(b => b.addEventListener('click', () => { CHEATS = b.dataset.ch; openCheat({ s: b.dataset.ch }); }));
@@ -261,27 +261,27 @@ function openPlanner() {
   let carried = [];
   const body = PLAN.days.map(day => {
     const rows = day.tasks.map((k, i) => {
-      const key = day.d + '|' + i;
+      const key = day.d + '|' + k.s + '|' + i;
       const on = !!done[key];
       return `<button class="task ${on ? 'on' : ''}" type="button" data-plan="${key}" aria-pressed="${on}">
         <span class="bx" aria-hidden="true">✓</span>
-        <span><span class="tt">${esc(k.t)}</span><span class="mm">${esc(k.s)} · ${k.min}분${carried.includes(day.d + '|' + i) ? ' · 이월' : ''}</span></span></button>`;
+        <span><span class="tt">${esc(k.t)}</span><span class="mm">${esc(k.s)} · ${k.min}분${carried.includes(day.d + '|' + k.s + '|' + i) ? ' · 이월' : ''}</span></span></button>`;
     }).join('');
     const isPast = day.d < today;
     const allDone = day.tasks.every((k, i) => done[day.d + '|' + i]);
-    if (isPast && !allDone) day.tasks.forEach((k, i) => { if (!done[day.d + '|' + i]) carried.push(day.d + '|' + i); });
+    if (isPast && !allDone) day.tasks.forEach((k, i) => { if (!done[day.d + '|' + k.s + '|' + i]) carried.push(day.d + '|' + k.s + '|' + i); });
     return `<div class="plan-day ${isPast ? 'past' : ''}">
       <div class="plan-h"><span>${day.lab}</span><span class="pill">${allDone ? '완료' : (isPast ? '미완료 있음' : esc(day.focus))}</span>
         <span class="mini-note" style="margin-left:auto">${day.tasks.reduce((a, k) => a + k.min, 0)}분</span></div>
       ${rows}</div>`;
   }).join('');
   const total = PLAN.days.reduce((a, d) => a + d.tasks.length, 0);
-  const doneN = Object.keys(done).length;
+  const validKeys = PLAN.days.flatMap(day => day.tasks.map((k, i) => day.d + '|' + k.s + '|' + i));
+  const doneN = validKeys.filter(k => !!done[k]).length;
   openOverlay({
-    title: '📅 D-6 일별 역산 스케줄러', sub: `12/01~12/09 · 체크 ${doneN}/${total}`,
+    title: '📅 독서와 작문·영어Ⅱ 학습 플래너', sub: `${PLAN.days[0]?.lab || ''} ~ ${PLAN.days[PLAN.days.length - 1]?.lab || ''} · 체크 ${doneN}/${total}`,
     body: `<div class="card card-pad" style="margin-bottom:9px"><div class="mini-note">
-      시험 순서(12/07 독서·물리 → 12/08 정치·영어 → 12/09 생명·미적분)에 맞춰 역산했습니다.
-      지난 날 미완료 항목은 <b>이월</b>로 표시되니 오늘 것으로 합쳐 하세요.</div></div>${body}
+      공식 시험 시각은 독서와 작문 12/07 1교시 09:10–10:00, 영어Ⅱ 12/08 3교시 11:50–12:40입니다. 지난 날 미완료 항목은 <b>이월</b>로 표시됩니다.</div></div>${body}
       <div class="mini-note">체크는 이 브라우저에 저장됩니다. 인쇄해서 책상에 붙여도 됩니다.</div>`,
     foot: '<button class="btn" type="button" id="planPrint">🖨 인쇄</button><button class="btn" type="button" data-ov-close>닫기</button>'
   });

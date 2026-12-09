@@ -11,10 +11,10 @@ const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
 const stripTags = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '');
 
 const SUBJ = BASE.subjects;
-const ORDER = ['독서와작문', '물리학Ⅰ', '정치', '영어Ⅱ', '생명과학', '미적분Ⅰ'];
-const GVAR = { '독서와작문': 'var(--g-kor)', '물리학Ⅰ': 'var(--g-phy)', '정치': 'var(--g-pol)', '영어Ⅱ': 'var(--g-eng)', '생명과학': 'var(--g-bio)', '미적분Ⅰ': 'var(--g-calc)' };
-const GCLS = { '독서와작문': 'g-kor', '물리학Ⅰ': 'g-phy', '정치': 'g-pol', '영어Ⅱ': 'g-eng', '생명과학': 'g-bio', '미적분Ⅰ': 'g-calc' };
-const GCOL = { '독서와작문': ['#7c2d12', '#b45309'], '물리학Ⅰ': ['#1e3a8a', '#2563eb'], '정치': ['#3b0f7a', '#6d28d9'], '영어Ⅱ': ['#0b3b3c', '#0e7490'], '생명과학': ['#0f3d24', '#15803d'], '미적분Ⅰ': ['#6b1010', '#b91c1c'] };
+const ORDER = Object.keys(SUBJ);
+const GVAR = { '독서와작문': 'var(--g-kor)', '영어Ⅱ': 'var(--g-eng)' };
+const GCLS = { '독서와작문': 'g-kor', '영어Ⅱ': 'g-eng' };
+const GCOL = { '독서와작문': ['#7c2d12', '#b45309'], '영어Ⅱ': ['#0b3b3c', '#0e7490'] };
 const short = s => (SUBJ[s] || {}).short || '·';
 
 /* ---- 카드·퀴즈 평탄화 ---- */
@@ -86,7 +86,22 @@ function applyTheme(t) {
 /* ---- D-day ---- */
 function examLeft() {
   const now = new Date(); const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((new Date(2026, 11, 7) - t0) / 86400000);
+  const first = BASE.exam[0] && BASE.exam[0].day.match(/(\d+)\/(\d+)/);
+  if (!first) return 0;
+  return Math.round((new Date(2026, +first[1] - 1, +first[2]) - t0) / 86400000);
+}
+function examStatus() {
+  const today = todayKey();
+  const dates = BASE.exam.map(x => {
+    const m = x.day.match(/(\d+)\/(\d+)/);
+    return m ? '2026-' + pad2(+m[1]) + '-' + pad2(+m[2]) : '';
+  }).filter(Boolean);
+  const at = dates.indexOf(today);
+  if (at >= 0) return (at + 1) + '일차';
+  if (dates.length && today > dates[dates.length - 1]) return '시험 종료';
+  if (dates.length && today > dates[0]) return '시험 기간';
+  const d = examLeft();
+  return d > 0 ? 'D-' + d : '시험 일정';
 }
 
 /* ---- 완료 체크 · 진도 ---- */
