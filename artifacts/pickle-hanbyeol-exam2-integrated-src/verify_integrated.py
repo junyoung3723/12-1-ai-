@@ -84,7 +84,13 @@ async def run():
               featureCount:document.querySelectorAll('#v-home .feat').length,
               subjectCards:document.querySelectorAll('#subjects .scard').length,
               plannerDays:PLAN.days.length, plannerTasks:PLAN.days.reduce((n,d)=>n+d.tasks.length,0),
-              candidate:document.documentElement.outerHTML.includes('555242ef')||document.documentElement.outerHTML.includes('BAZE_화면이미지_0')
+              candidate:document.documentElement.outerHTML.includes('555242ef')||document.documentElement.outerHTML.includes('BAZE_화면이미지_0'),
+              excludedCandidateApp:RAW.apps.some(a=>a.id==='a1117_p4_국어_로봇도덕적지위_수필'),
+              excludedKoreanTranscript:RAW.transcripts.some(t=>t.id==='h20261117p4kor'),
+              excludedKoreanRecord:BASE.records.some(r=>r.d==='2026-11-17'&&r.p===4&&r.s==='독서와작문'&&r.t==='「로봇의 도덕적 지위」 수필 쓰기(국어 2차시)'),
+              crossSubjectDuplicateGroups:(()=>{const m=new Map();for(const t of RAW.transcripts){if(typeof t.body!=='string'||!t.body)continue;const g=m.get(t.body)||[];g.push(t);m.set(t.body,g)}return[...m.values()].filter(g=>g.length>1&&new Set(g.map(t=>t.subject)).size>1).map(g=>g.map(t=>t.id))})(),
+              retainedEnglishApp:RAW.apps.some(a=>a.id==='a1117_p4_영어_가정법should생략'),
+              retainedEnglishTranscript:RAW.transcripts.some(t=>t.id==='t1117p4')
             })""")
             subjects = ['독서와작문', '영어Ⅱ']
             exact_exams = [
@@ -95,8 +101,11 @@ async def run():
             clean = clean and set(payload['subjects']) == set(subjects) and payload['exam'] == exact_exams
             clean = clean and not any(any(name in label for name in FORBIDDEN) for label in payload['eventLabels'])
             clean = clean and not payload['candidate']
+            clean = clean and not payload['excludedCandidateApp'] and not payload['excludedKoreanTranscript']
+            clean = clean and not payload['excludedKoreanRecord'] and not payload['crossSubjectDuplicateGroups']
+            clean = clean and payload['retainedEnglishApp'] and payload['retainedEnglishTranscript']
             features.append(ok('payload 범위·공식 시간표·후보 제외', clean,
-                               f"과목 {payload['subjects']} · 시험 {payload['exam']} · 후보 자산 없음 {not payload['candidate']}"))
+                               f"과목 {payload['subjects']} · 시험 {payload['exam']} · 11/17 후보 앱/국어표시 전사 payload/국어 수업행 제외 · 교차과목 동일 본문 텍스트 {len(payload['crossSubjectDuplicateGroups'])}건 · 영어Ⅱ 앱/전사 payload 보존 {payload['retainedEnglishApp'] and payload['retainedEnglishTranscript']}"))
             v['payload'] = payload
 
             # 홈, 메뉴, 모바일 레이아웃

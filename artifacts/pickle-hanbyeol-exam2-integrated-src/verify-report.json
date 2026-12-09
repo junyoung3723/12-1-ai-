@@ -14,7 +14,7 @@
   {
    "name": "payload 범위·공식 시간표·후보 제외",
    "ok": true,
-   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
+   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 11/17 후보 앱/국어표시 전사 payload/국어 수업행 제외 · 교차과목 동일 본문 텍스트 0건 · 영어Ⅱ 앱/전사 payload 보존 True"
   },
   {
    "name": "홈 화면 두 과목 일정",
@@ -39,7 +39,7 @@
   {
    "name": "영어Ⅱ 범위 검색",
    "ok": true,
-   "note": "Lesson 3 검색 결과 14건"
+   "note": "Lesson 3 검색 결과 13건"
   },
   {
    "name": "독서와 작문 카드 열기",
@@ -94,7 +94,7 @@
   {
    "name": "payload 범위·공식 시간표·후보 제외",
    "ok": true,
-   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
+   "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 11/17 후보 앱/국어표시 전사 payload/국어 수업행 제외 · 교차과목 동일 본문 텍스트 0건 · 영어Ⅱ 앱/전사 payload 보존 True"
   },
   {
    "name": "홈 화면 두 과목 일정",
@@ -119,7 +119,7 @@
   {
    "name": "영어Ⅱ 범위 검색",
    "ok": true,
-   "note": "Lesson 3 검색 결과 14건"
+   "note": "Lesson 3 검색 결과 13건"
   },
   {
    "name": "독서와 작문 카드 열기",
@@ -229,7 +229,13 @@
     "subjectCards": 2,
     "plannerDays": 8,
     "plannerTasks": 9,
-    "candidate": false
+    "candidate": false,
+    "excludedCandidateApp": false,
+    "excludedKoreanTranscript": false,
+    "excludedKoreanRecord": false,
+    "crossSubjectDuplicateGroups": [],
+    "retainedEnglishApp": true,
+    "retainedEnglishTranscript": true
    },
    "overflow_home": {
     "vw": 390,
@@ -253,7 +259,7 @@
     {
      "name": "payload 범위·공식 시간표·후보 제외",
      "ok": true,
-     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
+     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 11/17 후보 앱/국어표시 전사 payload/국어 수업행 제외 · 교차과목 동일 본문 텍스트 0건 · 영어Ⅱ 앱/전사 payload 보존 True"
     },
     {
      "name": "홈 화면 두 과목 일정",
@@ -278,7 +284,7 @@
     {
      "name": "영어Ⅱ 범위 검색",
      "ok": true,
-     "note": "Lesson 3 검색 결과 14건"
+     "note": "Lesson 3 검색 결과 13건"
     },
     {
      "name": "독서와 작문 카드 열기",
@@ -390,7 +396,13 @@
     "subjectCards": 2,
     "plannerDays": 8,
     "plannerTasks": 9,
-    "candidate": false
+    "candidate": false,
+    "excludedCandidateApp": false,
+    "excludedKoreanTranscript": false,
+    "excludedKoreanRecord": false,
+    "crossSubjectDuplicateGroups": [],
+    "retainedEnglishApp": true,
+    "retainedEnglishTranscript": true
    },
    "overflow_home": {
     "vw": 1280,
@@ -414,7 +426,7 @@
     {
      "name": "payload 범위·공식 시간표·후보 제외",
      "ok": true,
-     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 후보 자산 없음 True"
+     "note": "과목 ['독서와작문', '영어Ⅱ'] · 시험 [['12/07(월)', '1교시', '09:10~10:00', '독서와작문'], ['12/08(화)', '3교시', '11:50~12:40', '영어Ⅱ']] · 11/17 후보 앱/국어표시 전사 payload/국어 수업행 제외 · 교차과목 동일 본문 텍스트 0건 · 영어Ⅱ 앱/전사 payload 보존 True"
     },
     {
      "name": "홈 화면 두 과목 일정",
@@ -439,7 +451,7 @@
     {
      "name": "영어Ⅱ 범위 검색",
      "ok": true,
-     "note": "Lesson 3 검색 결과 14건"
+     "note": "Lesson 3 검색 결과 13건"
     },
     {
      "name": "독서와 작문 카드 열기",

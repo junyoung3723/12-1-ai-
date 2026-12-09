@@ -24,6 +24,15 @@ EXPECTED_EXAMS = {
     '영어Ⅱ': ('12/08(화)', '3교시', '11:50~12:40'),
 }
 
+# Owner-directed hold: the 11/17 p4 Korean AI HTMLs match Gmail copies at HTML-byte level only.
+# This does not establish transcript/audio/class duplication; transcript source/hash, actual period,
+# and official-scope match remain unconfirmed.
+EXCLUDED_CANDIDATE_APP_IDS = {'a1117_p4_국어_로봇도덕적지위_수필'}
+EXCLUDED_CANDIDATE_TRANSCRIPT_IDS = {'h20261117p4kor'}
+EXCLUDED_CANDIDATE_RECORDS = {
+    ('2026-11-17', 4, '독서와작문', '「로봇의 도덕적 지위」 수필 쓰기(국어 2차시)')
+}
+
 
 def js_json(obj):
     s = json.dumps(obj, ensure_ascii=False, separators=(',', ':'))
@@ -45,7 +54,11 @@ def filter_payload(base, subs, raw, extra):
     """Make a two-subject app view without editing any source JSON files."""
     unrelated_subjects = tuple(s for s in base['subjects'] if s not in SUBJECTS)
     base['subjects'] = {s: base['subjects'][s] for s in ORDER}
-    base['records'] = [r for r in base['records'] if r.get('s') in SUBJECTS]
+    base['records'] = [
+        r for r in base['records']
+        if r.get('s') in SUBJECTS
+        and (r.get('d'), r.get('p'), r.get('s'), r.get('t')) not in EXCLUDED_CANDIDATE_RECORDS
+    ]
     base['unmapped'] = []
     base['template'] = {
         day: [s if s in SUBJECTS else None for s in periods]
@@ -89,6 +102,7 @@ def filter_payload(base, subs, raw, extra):
         t for t in raw['transcripts']
         if t.get('subject') in SUBJECTS
         and (t.get('date'), t.get('period'), t.get('subject')) not in skipped_keys
+        and t.get('id') not in EXCLUDED_CANDIDATE_TRANSCRIPT_IDS
         and t.get('id') != 't1126p4'  # 11/26 Korean period and unit were explicitly estimates.
     ]
     raw['apps'] = [
@@ -96,7 +110,16 @@ def filter_payload(base, subs, raw, extra):
         if a.get('subject') in SUBJECTS
         and a.get('scope') != 'out'
         and (a.get('date'), a.get('period'), a.get('subject')) not in skipped_keys
+        and a.get('id') not in EXCLUDED_CANDIDATE_APP_IDS
     ]
+    # Keep the existing English-II entry; compare only text objects in this payload, not source originals.
+    assert any(t.get('id') == 't1117p4' for t in raw['transcripts'])
+    assert any(a.get('id') == 'a1117_p4_영어_가정법should생략' for a in raw['apps'])
+    body_subjects = {}
+    for t in raw['transcripts']:
+        if t.get('body'):
+            body_subjects.setdefault(t['body'], set()).add(t.get('subject'))
+    assert not any(len(subjects) > 1 for subjects in body_subjects.values())
     raw['coverage'] = dict(raw['coverage'])
     raw['coverage']['lessons'] = len(raw['transcripts'])
     raw['coverage']['subjects'] = ORDER[:]
