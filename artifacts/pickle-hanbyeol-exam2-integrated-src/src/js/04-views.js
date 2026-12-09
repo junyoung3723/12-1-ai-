@@ -221,7 +221,7 @@ function renderSubjects() {
         <div class="bar-row" style="margin-bottom:8px"><span>진도</span>
           <span class="bar" style="--g:${GVAR[name]}"><i data-bar="${name}" style="width:${st ? st.pct : 0}%"></i></span>
           <b data-pct="${name}">${st ? st.pct : 0}%</b></div>
-        <div class="scope">${s.scope}${last ? `<span class="last">마지막 수업 기록 · ${shortD(last.d)}${last.p ? ' ' + last.p + '교시' : ' (교시 밖)'} · ${esc(last.t)}</span>` : ''}</div>
+        <div class="scope">${s.scope}${s.scopeSource ? `<span class="mini-note" style="display:block;margin-top:4px">${esc(s.scopeSource)}</span>` : ''}${last ? `<span class="last">마지막 수업 기록 · ${shortD(last.d)}${last.p ? ' ' + last.p + '교시' : ' (교시 밖)'} · ${esc(last.t)}</span>` : ''}</div>
         ${s.focus ? `<details class="foc"><summary>시험범위 출제 포인트 <i>${s.fcount}</i></summary><ul>${s.focus.map(f => '<li>' + f + '</li>').join('')}</ul>${s.fnote ? `<div class="fnote">${fnoteClean(s.fnote)}</div>` : ''}</details>` : ''}
         ${s.deep ? `<details class="foc deep"><summary>이슈 #13 확정 데이터 보강 <i>${s.deep.points.length + (s.deep.traps || []).length}</i></summary><ul>${s.deep.points.map(p => '<li>' + p + '</li>').join('')}</ul>${(s.deep.traps || []).length ? `<div class="fnote"><b>함정 포인트</b><ul>${s.deep.traps.map(t => '<li>' + t + '</li>').join('')}</ul></div>` : ''}${s.deep.src ? `<div class="fnote">${fnoteClean(s.deep.src)}</div>` : ''}</details>` : ''}
         ${s.plan ? `<div class="uch"><span>${s.plan}</span></div>` : ''}
@@ -274,7 +274,7 @@ function renderExam() {
   h += '</div>';
   h += `<div class="info"><h3>공식 시험 범위</h3><ul>
     ${ORDER.map(s => `<li><b>${s}</b> — ${SUBJ[s].scope}</li>`).join('')}
-  </ul><p class="mini-note">영어Ⅱ 고2 10월 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않았습니다. 해당 문항이나 지문은 임의로 만들지 않았습니다.</p></div>`;
+  </ul><p class="mini-note">${esc(SUBJ['독서와작문'].scopeSource || '')}</p><p class="mini-note">영어Ⅱ 고2 10월 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않았습니다. 해당 문항이나 지문은 임의로 만들지 않았습니다.</p></div>`;
   h += `<div class="info"><h3>바로 시작</h3><div class="row">
       <button class="btn btn-sm btn-grad" type="button" data-run="timer">⏱ 30분 타이머</button>
       <button class="btn btn-sm btn-grad g-eng" type="button" data-run="recall">🙈 암기 가림막</button>
@@ -298,7 +298,8 @@ function renderInfo() {
     <li><b>기간</b> 2026-10-19(월) ~ 2026-12-01(화), 하루 1~7교시</li>
     <li><b>시간표</b> 나이스플러스 2학년 2반 주간 시간표 + 학사일정</li>
     <li><b>수업 기록</b> 수업 녹음 전사본·퍼플렉시티 세션 정리·공책 필기·BAZE 회의록·정리본·학습앱</li>
-    <li><b>시험 범위</b> 독서와 작문: 교과서 4~6단원·학습지·134~221쪽 / 영어Ⅱ: Lesson 3·Lesson 4·고2 10월 모의고사</li>
+    <li><b>시험 범위</b> 독서와 작문: ${SUBJ['독서와작문'].scope} / 영어Ⅱ: Lesson 3·Lesson 4·고2 10월 모의고사</li>
+    <li><b>독서와 작문 쪽수 근거</b> ${esc(SUBJ['독서와작문'].scopeSource || '')}</li>
     <li>기록 <b>${BASE.records.length}건</b> · 날짜 <b>${dates}일</b> · 핵심 항목 <b>${kcount}개</b> · 출제 포인트 <b>${fcount}개</b> · 두 과목 기록 <b>${chars}건</b></li>
     <li>통합 콘텐츠 — 카드 <b>${STATS.cards}장</b> · 퀴즈 <b>${STATS.quiz}문항</b> · 비교표 <b>${CMP.length}쌍</b> · 치트시트 <b>${CHEAT.length}과목</b> · 서술형 <b>${ESSAY.length}문항</b></li>
     <li>원문·앱 — 전사본 <b>${TRS.length}교시(${(RAW.coverage.chars / 1000).toFixed(0)}천 자)</b> · 학습앱 <b>${APPS.length}개</b></li>

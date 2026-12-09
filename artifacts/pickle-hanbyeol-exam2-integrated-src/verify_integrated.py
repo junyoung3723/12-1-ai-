@@ -118,8 +118,9 @@ async def run():
             exam_text = await page.locator('#exam').inner_text()
             exact_display = all(x in exam_text for x in ('독서와 작문','영어Ⅱ','12/07','12/08','1교시','3교시','09:10~10:00','11:50~12:40'))
             missing_note = '원문·문항·해설은 현재 자료에서 확인되지 않았습니다' in exam_text and '임의로 만들지 않았습니다' in exam_text
-            features.append(ok('공식 시험표 및 영어 모의고사 미확보 안내', exact_display and missing_note,
-                               '공식 두 시험 행 확인 · 미확보 문항 생성 금지 안내 확인'))
+            korean_source = 'BAZE 감사 정정' in exam_text and '학습지 쪽수' in exam_text and '교과서 쪽수' in exam_text
+            features.append(ok('공식 시험표·쪽수 출처·영어 모의고사 미확보 안내', exact_display and missing_note and korean_source,
+                               '공식 두 시험 행·학습지 쪽수 근거·미확보 문항 생성 금지 안내 확인'))
             v['exam'] = exam_text
             v['overflow_exam'] = await page.evaluate(OVERFLOW_JS)
             report['overflow'] = max(report['overflow'], v['overflow_exam']['doc'] - width)
@@ -174,14 +175,17 @@ async def run():
             # 공식 지정 범위와 학습 기록·시험 종료 상태 표기
             await page.click('.tab[data-v="subject"]')
             scope_text = await page.locator('#subjects').inner_text()
-            required_ranges = ('4·5·6단원', '134~221쪽', '학습지', 'Lesson 3', 'Lesson 4', '10월 모의고사(고2)')
+            required_ranges = ('교과서 4~6단원', '학습지 134–221쪽', 'Lesson 3', 'Lesson 4', '10월 모의고사(고2)')
             ranges_ok = all(term in scope_text for term in required_ranges)
+            ranges_ok = ranges_ok and '교과서 134–221쪽' not in scope_text and 'BAZE 감사 정정' in scope_text
             features.append(ok('두 과목 공식 지정 범위 표시', ranges_ok,
                                ' · '.join(term for term in required_ranges if term in scope_text)))
             await page.click('.tab[data-v="info"]')
             info = await page.locator('#info').inner_text()
-            info_ok = '영어Ⅱ' in info and 'Lesson 3' in info and 'Lesson 4' in info and '10월 모의고사' in info and payload['subjectCards'] == 2
-            features.append(ok('범위 및 출처 한계 표시', info_ok, '공식 범위와 자료 미확보 문구 확인'))
+            info_ok = ('영어Ⅱ' in info and 'Lesson 3' in info and 'Lesson 4' in info and '10월 모의고사' in info
+                       and '학습지 134–221쪽' in info and 'BAZE 감사 정정' in info and '교과서 쪽수' in info
+                       and payload['subjectCards'] == 2)
+            features.append(ok('범위 및 쪽수 출처 표시', info_ok, '공식 범위·학습지 쪽수 출처·자료 미확보 안내 확인'))
             v['overflow_info'] = await page.evaluate(OVERFLOW_JS)
             report['overflow'] = max(report['overflow'], v['overflow_info']['doc'] - width)
             light = await page.evaluate("document.documentElement.dataset.theme==='light'")

@@ -67,6 +67,11 @@ def filter_payload(base, subs, raw, extra):
     base['exam'] = [day for day in base['exam'] if day['rows']]
 
     # Reflect the user-supplied official range while identifying the missing mock source.
+    # Keep textbook units distinct from worksheet page numbering and show the correction source.
+    kor = base['subjects']['독서와작문']
+    kor['scope'] = '교과서 4~6단원 + 학습지 134–221쪽'
+    kor['scopeSource'] = '쪽수 출처: 2026-12-09 BAZE 감사 정정(사용자 확인) — 134–221쪽은 학습지 쪽수이며 교과서 쪽수가 아닙니다.'
+    kor['fnote'] = (kor.get('fnote', '').strip() + (' ' if kor.get('fnote') else '') + kor['scopeSource'])
     eng = base['subjects']['영어Ⅱ']
     note = '공식 범위에 고2 10월 모의고사가 포함되지만, 모의고사 원문·문항·해설은 현재 자료에서 확인되지 않아 임의로 만들지 않았습니다.'
     eng['fnote'] = (eng.get('fnote', '').strip() + (' ' if eng.get('fnote') else '') + note)
