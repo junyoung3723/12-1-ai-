@@ -4,11 +4,17 @@
    ============================================================ */
 
 @font-face { font-family: 'NanumSquare'; font-weight: 400; font-display: swap;
-  src: url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/NanumSquareR.woff2') format('woff2'); }
+  src: url('fonts/NanumSquareR.woff2') format('woff2'); }
 @font-face { font-family: 'NanumSquare'; font-weight: 700; font-display: swap;
-  src: url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/NanumSquareB.woff2') format('woff2'); }
+  src: url('fonts/NanumSquareB.woff2') format('woff2'); }
 @font-face { font-family: 'NanumSquare'; font-weight: 800; font-display: swap;
-  src: url('https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/NanumSquareEB.woff2') format('woff2'); }
+  src: url('fonts/NanumSquareEB.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 400; font-display: swap;
+  src: url('fonts/MaruBuri-Regular.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 600; font-display: swap;
+  src: url('fonts/MaruBuri-SemiBold.woff2') format('woff2'); }
+@font-face { font-family: 'MaruBuri'; font-weight: 700; font-display: swap;
+  src: url('fonts/MaruBuri-Bold.woff2') format('woff2'); }
 
 :root {
   --ink:        #070b11;
@@ -30,7 +36,7 @@
   --card:       rgba(255, 255, 255, 0.028);
   --card-2:     rgba(255, 255, 255, 0.055);
   --shadow:     0 30px 80px -40px rgba(0, 0, 0, 0.9);
-  --serif:      'Noto Serif KR', 'Hahmlet', 'Apple SD Gothic Neo', serif;
+  --serif:      'MaruBuri', 'Noto Serif KR', 'Nanum Myeongjo', serif;
   --sans:       'NanumSquare', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', sans-serif;
   --mono:       ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
   --r:          18px;
