@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CU 편의점 매장 · 3D 재구성 — 사진 90분, 방 하나</title>
+<meta name="description" content="2026년 12월 12일 오전 10시 50분 태인면 CU 편의점 매장 안을 찍은 사진으로 바닥 7.6 × 9.6 m, 천장 2.78 m의 매장을 3D로 다시 세웠다. 구역 9곳, 부품 1,654개, Three.js 실시간 뷰어와 Blender용 OBJ.">
+<meta name="theme-color" content="#070b11">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='86'%3E%F0%9F%8F%AA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261216a">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+
+<div class="scroll-progress"><i id="progressFill"></i></div>
+
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#top">
+    <b>CU</b><span>STORE / 3D</span>
+  </a>
+  <nav class="nav-pills" id="navPills" aria-label="섹션 이동">
+    <a href="#viewer">3D 매장</a>
+    <a href="#zones">구역</a>
+    <a href="#ceiling">설비</a>
+    <a href="#photos">사진</a>
+    <a href="#renders">렌더</a>
+    <a href="#method">방식</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" aria-label="라이트 / 다크 전환" title="라이트 / 다크">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" data-par="0.12"></div>
+    <div class="hero-bgword" data-par="0.22" aria-hidden="true">CU</div>
+    <div class="wrap hero-inner">
+      <span class="hero-kicker"><i class="dot"></i>장소 02 · 태인면 CU 편의점</span>
+      <h1 class="hero-title">
+        <span class="ln"><span><span class="thin">사진 아흔 분을</span></span></span>
+        <span class="ln"><span>다시 걷는 <em>방</em>으로</span></span>
+        <span class="ln"><span class="thin hl">2026. 12. 12 · 10:50</span></span>
+      </h1>
+      <p class="hero-sub">
+        유리문을 열고 들어서서 천장까지 올려다본 시간. 그 안에서 읽은 것들 —
+        텍스 격자 천장과 일자형 LED 네 줄, 검정 프레임 유리 양문, 전자레인지 2단과 get coffee,
+        슬라이딩 유리 냉동고, 3도어 워크인 냉장고 너머의 흰 앵글 선반까지 —
+        바닥 7.6 × 9.6 m, 천장 2.78 m의 방 하나로 다시 세웠다.
+      </p>
+      <div class="hero-meta">
+        <span>바닥 <b>73.0</b> m²</span>
+        <span>구역 <b>9</b></span>
+        <span>부품 <b>1,654</b></span>
+        <span>OBJ 정점 <b>17,448</b></span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn primary" href="#viewer">3D로 걸어 들어가기</a>
+        <a class="btn ghost" href="cu_store_3d.obj" download>OBJ 내려받기</a>
+      </div>
+    </div>
+    <div class="hero-scroll"><span></span>스크롤</div>
+  </section>
+
+  <!-- ================= 3D VIEWER ================= -->
+  <section class="section viewer-sec" id="viewer">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>매장 그대로, 돌려 보는 <em>3D</em></h2>
+        <p>끌어서 돌리고, 두 손가락(휠)로 당기면 됩니다. 구역을 누르면 그 자리 설명이 열립니다.</p>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="stage-canvas" id="canvasWrap">
+          <canvas id="gl"></canvas>
+
+          <div class="hud hud-top">
+            <div class="preset-row" id="presetRow" role="tablist" aria-label="카메라 프리셋"></div>
+            <div class="hud-right">
+              <button class="chip-btn" id="cutBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 10 12 4l9 6"/><path d="M5 10v9h14v-9"/><path d="M3 16h18" stroke-dasharray="2 2"/></svg>
+                <span>벽체·천장 투시</span>
+              </button>
+              <button class="chip-btn on" id="ledBtn" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h16"/><path d="M4 16h10"/><path d="M14 16h6"/></svg>
+                <span>LED 조명</span>
+              </button>
+              <button class="chip-btn" id="spinBtn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg>
+                <span>자동 회전</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="zone-panel" id="zonePanel" hidden>
+            <button class="zp-close" id="zpClose" aria-label="닫기">×</button>
+            <div class="zp-no" id="zpNo">01</div>
+            <h3 id="zpName">구역</h3>
+            <div class="zp-en" id="zpEn"></div>
+            <p id="zpDesc"></p>
+            <ul id="zpSpec" class="zp-spec"></ul>
+            <div class="zp-photo" id="zpPhoto"></div>
+            <button class="btn tiny" id="zpGo">이 구역으로 시점 이동</button>
+          </div>
+
+          <div class="stage-hint" id="stageHint">드래그 = 회전 · 휠/핀치 = 확대 · 클릭 = 구역</div>
+          <div class="loader" id="loader"><i></i><span>매장을 세우는 중…</span></div>
+        </div>
+
+        <div class="stage-bar">
+          <div class="zone-chips" id="zoneChips"></div>
+          <a class="dl" href="cu_store_3d.obj" download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4v10"/><path d="M8 11l4 4 4-4"/><path d="M5 19h14"/></svg>
+            cu_store_3d.obj
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ZONES ================= -->
+  <section class="section zones-sec" id="zones">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>아홉 구역, 아홉 개의 <em>장면</em></h2>
+        <p>사진마다 조금씩 다른 자리에서 찍힌 것들을 시간 순서대로 이어 붙여 만든 배치입니다. 카드를 누르면 그 구역으로 시점이 갑니다.</p>
+      </div>
+      <div class="zone-grid" id="zoneGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= CEILING ================= -->
+  <section class="section ceil-sec" id="ceiling">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>천장은 이 방의 <em>지도</em>다</h2>
+        <p>텍스 600 격자, 일자형 LED 네 줄, 4방향 카세트 에어컨, 사각 환기구, 그리고 문 앞 모서리의 반사 볼록거울. 매장을 걸을 때 머리 위에서 계속 보이던 것들.</p>
+      </div>
+      <div class="ceil-grid">
+        <div class="ceil-card">
+          <div class="cc-ico led-ico"></div>
+          <h4>일자형 LED 4줄</h4>
+          <p>천장을 가로지르지 않고 <b>매장 깊이 방향</b>으로 길게 누운 라인 조명. 폭 7 cm, 4줄이 1.6 m 간격. 바닥에 길게 늘어지는 광 웅덩이가 이 매장 사진들의 공통된 표정입니다.</p>
+          <span class="cc-num">4 × 8.1 m</span>
+        </div>
+        <div class="ceil-card">
+          <div class="cc-ico ac-ico"></div>
+          <h4>4방향 카세트 AC</h4>
+          <p>입구에서 두 걸음 들어온 천장 가운데. 0.95 × 0.95 m 사각 패널에 네 방향 토출구, 가운데 흡입 그릴. 그 옆에 0.55 m 사각 환기구가 하나 더.</p>
+          <span class="cc-num">1 + 환기구 1</span>
+        </div>
+        <div class="ceil-card">
+          <div class="cc-ico mir-ico"></div>
+          <h4>반사 볼록거울</h4>
+          <p>창가 쪽 앞 모서리, 천장에서 내려온 팔 끝에 달린 지름 50 cm 볼록거울. 계산대에서 안쪽 통로를 훑어보기 위한 것. 옆에 CCTV 한 대.</p>
+          <span class="cc-num">⌀ 0.5 m · 높이 2.28 m</span>
+        </div>
+        <div class="ceil-card">
+          <div class="cc-ico tile-ico"></div>
+          <h4>텍스 격자 600</h4>
+          <p>600 × 600 mm 흡음 타일이 정확히 격자로 놓인 천장. 천장고는 <b>2.78 m</b>. 사진에서 문 위 유리 상단(2.5 m)과의 차이로 역산했습니다.</p>
+          <span class="cc-num">H 2.78 m</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PHOTOS ================= -->
+  <section class="section photo-sec" id="photos">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>원본은 <em>사진</em>이다</h2>
+        <p>2026년 12월 12일 오전 10시 39분부터 10시 55분 사이, 매장 안에서 찍은 사진들. 모델의 모든 수치는 이 여섯 장에서 읽었습니다. (사람 얼굴이 찍힌 컷은 넣지 않았습니다.)</p>
+      </div>
+      <div class="photo-grid">
+        <figure class="ph wide">
+          <img src="photos/105118.jpg" alt="입구 쪽 천장과 유리 양문, get coffee 머신" loading="lazy">
+          <figcaption><b>10:51:18</b> 유리 양문과 그 위 천장. CU 로고, 블라인드, get coffee 머신 상단.</figcaption>
+        </figure>
+        <figure class="ph">
+          <img src="photos/105116.jpg" alt="텍스 격자 천장과 일자형 LED, 반사 볼록거울" loading="lazy">
+          <figcaption><b>10:51:16</b> 일자형 LED 두 줄과 볼록거울. 천장 격자 간격의 근거.</figcaption>
+        </figure>
+        <figure class="ph">
+          <img src="photos/105039.jpg" alt="생활용품 벽과 3도어 냉장고, 취식 테이블" loading="lazy">
+          <figcaption><b>10:50:39</b> 생활용품 벽 → 3도어 냉장고 → 주류 선반, 앞쪽에 취식 테이블.</figcaption>
+        </figure>
+        <figure class="ph">
+          <img src="photos/105045.jpg" alt="유리문 냉장고 세 칸" loading="lazy">
+          <figcaption><b>10:50:45</b> 워크인 냉장고 정면. 문 3장, 좌우로 탄산·생수.</figcaption>
+        </figure>
+        <figure class="ph">
+          <img src="photos/105051.jpg" alt="오픈형 냉장 쇼케이스 6단" loading="lazy">
+          <figcaption><b>10:50:51</b> 오픈 쇼케이스(arneo). 6단, 컵커피·유제품·간편식.</figcaption>
+        </figure>
+        <figure class="ph wide">
+          <img src="photos/105524.jpg" alt="워크인 냉장고 내부 흰 앵글 선반" loading="lazy">
+          <figcaption><b>10:55:24</b> 유리문을 열고 들어간 안쪽. 흰 앵글 선반과 좁은 통로.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RENDERS ================= -->
+  <section class="section render-sec" id="renders">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">05</span>
+        <h2>렌더 <em>네 장</em></h2>
+        <p>같은 장면 데이터(scene.json)에서 뽑은 고정 시점 이미지. Three.js 뷰어와 같은 좌표·같은 색을 씁니다. 눌러서 크게 보세요.</p>
+      </div>
+      <div class="render-grid">
+        <a class="rd" href="renders/01_isometric_cutaway.jpg" target="_blank" rel="noopener">
+          <img src="renders/01_isometric_cutaway.jpg" alt="CU 매장 아이소메트릭 단면 조감" loading="lazy">
+          <span class="rd-t"><b>01</b> 아이소메트릭 단면 조감</span>
+        </a>
+        <a class="rd" href="renders/02_entrance_and_cafe_zone.jpg" target="_blank" rel="noopener">
+          <img src="renders/02_entrance_and_cafe_zone.jpg" alt="출입구와 get coffee, 전자레인지, 취식존" loading="lazy">
+          <span class="rd-t"><b>02</b> 출입구 · 즉석 조리 · 취식</span>
+        </a>
+        <a class="rd" href="renders/03_aisle_and_freezer.jpg" target="_blank" rel="noopener">
+          <img src="renders/03_aisle_and_freezer.jpg" alt="중앙 스낵 곤돌라와 아이스크림 냉동고" loading="lazy">
+          <span class="rd-t"><b>03</b> 중앙 진열대 · 냉동고</span>
+        </a>
+        <a class="rd" href="renders/04_rear_coolers_showcase.jpg" target="_blank" rel="noopener">
+          <img src="renders/04_rear_coolers_showcase.jpg" alt="후면 3도어 워크인 냉장고와 오픈 쇼케이스" loading="lazy">
+          <span class="rd-t"><b>04</b> 후면 냉장 존</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= METHOD ================= -->
+  <section class="section method-sec" id="method">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-no">06</span>
+        <h2>만든 방식과, <em>가정한 것</em></h2>
+        <p>사진에서 확실히 읽히는 것과, 읽히지 않아 그럴듯하게 메운 것을 구분해 적습니다.</p>
+      </div>
+      <div class="method-grid">
+        <div class="m-card">
+          <h4>파이프라인</h4>
+          <ol class="m-list">
+            <li><b>사진 판독</b> — 매장 안 사진 60여 장 중 구조가 드러난 12장을 골라 요소·치수 단서를 뽑음</li>
+            <li><b>장면 명세</b> — 부품 1,654개를 좌표·크기·색으로 기술한 단일 JSON(<code>scene.js</code>)</li>
+            <li><b>렌더</b> — NumPy z-버퍼 래스터라이저로 2× 슈퍼샘플링, 2000 × 1250 PNG</li>
+            <li><b>뷰어</b> — 같은 JSON을 Three.js에서 다시 조립(병합 메시 500여 개)</li>
+            <li><b>OBJ</b> — 같은 명세에서 바로 뽑은 Blender용 메시(정점 17,448, 재질 215)</li>
+          </ol>
+          <p class="m-note"><b>Blender는 쓰지 않았습니다.</b> 이 환경에 blender CLI가 없어, 메시 생성과 렌더를 모두 Python으로 직접 했습니다. OBJ는 Blender·Maya·SketchUp 어디서든 열립니다.</p>
+        </div>
+        <div class="m-card">
+          <h4>실측이 아니라 재구성</h4>
+          <ul class="m-list">
+            <li><b>확실한 것</b> — 진열 5단, 냉장고 문 3장, 오픈 쇼케이스 6단, LED 4줄, 문 폭에 대한 상대 비율</li>
+            <li><b>역산한 것</b> — 바닥 7.6 × 9.6 m, 천장 2.78 m (문 유리 상단 2.5 m와 천장 격자로 추정)</li>
+            <li><b>메운 것</b> — 사진에 끝까지 안 잡힌 벽면, 계산대 뒤 수납, 창고·콜드룸 내부 배치</li>
+            <li><b>뺀 것</b> — 상표·간판 글자, 사람, 실제 상품 사진(색 블록으로 대체)</li>
+          </ul>
+          <p class="m-note">실측 도면이 아니므로 치수는 ±20 cm, 가구 위치는 ±30 cm 정도의 오차를 전제로 보시면 됩니다.</p>
+        </div>
+      </div>
+      <div class="m-files">
+        <a class="file" href="cu_store_3d.obj" download><b>cu_store_3d.obj</b><span>731 KB · 정점 17,448 · 재질 215</span></a>
+        <a class="file" href="cu_store_3d.mtl" download><b>cu_store_3d.mtl</b><span>22 KB · Kd 색상 215개</span></a>
+        <a class="file" href="scene.js" download><b>scene.js</b><span>181 KB · 장면 명세(부품 1,654)</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <div>
+      <b class="f-mark">CU / 3D</b>
+      <p>2026-12-12 10:50 촬영 사진 기반 재구성 · 정읍 태인면</p>
+    </div>
+    <div class="f-right">
+      <p>Three.js r160 · 자체 래스터라이저 · 아이보리/다크 듀얼 테마</p>
+      <p class="f-dim">이 페이지에는 매장 사진 외 개인정보가 없습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="scene.js"></script>
+<script type="module" src="app.js?v=20261216a"></script>
+</body>
+</html>
