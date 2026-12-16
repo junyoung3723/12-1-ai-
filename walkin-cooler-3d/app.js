@@ -149,9 +149,17 @@
       b.addEventListener('click', () => {
         WalkInViewer.preset(p.id);
         $$('.preset').forEach(x => x.classList.toggle('on', x === b));
+        syncCutForPreset();
       });
       presetRow.appendChild(b);
     });
+  }
+
+  // 시점이 실내(복도·설비·랙)면 벽·천장 투시를 끄고, 전체 조감이면 켠다
+  function syncCutForPreset() {
+    const want = WalkInViewer.currentPreset === 'iso';
+    const cb = $('#tgCut');
+    if (cb.checked !== want) { cb.checked = want; WalkInViewer.setCut(want); }
   }
 
   let ready = false;
@@ -206,6 +214,7 @@
       $$('.zone-item').forEach(x => x.classList.toggle('on', x.dataset.zone === z));
       const p = WalkInViewer.currentPreset;
       $$('.preset').forEach(x => x.classList.toggle('on', x.dataset.preset === p));
+      syncCutForPreset();
     } else {
       $$('.zone-item').forEach(x => x.classList.remove('on'));
     }
@@ -219,6 +228,7 @@
   $('#btnReset').addEventListener('click', () => {
     WalkInViewer.preset('iso');
     $$('.preset').forEach(x => x.classList.toggle('on', x.dataset.preset === 'iso'));
+    syncCutForPreset();
     toast('처음 시점으로 돌아왔습니다');
   });
   $('#btnShot').addEventListener('click', () => { WalkInViewer.shot(); toast('현재 화면을 PNG로 저장합니다'); });
@@ -244,6 +254,7 @@
       setTimeout(() => {
         WalkInViewer.preset(id);
         $$('.preset').forEach(x => x.classList.toggle('on', x.dataset.preset === id));
+        syncCutForPreset();
       }, 420);
     });
   });

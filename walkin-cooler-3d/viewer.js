@@ -274,7 +274,7 @@ window.WalkInViewer = (function () {
     clock = new THREE.Clock();
     raycaster = new THREE.Raycaster();
 
-    return fetch('walkin_scene.json?v=20261216e')
+    return fetch('walkin_scene.json?v=20261216f')
       .then(r => r.json())
       .then(d => {
         data = d;
