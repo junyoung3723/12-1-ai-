@@ -6,7 +6,7 @@ window.WalkInViewer = (function () {
   'use strict';
 
   const CUT_NAMES = ['wall_front', 'wall_left', 'wall_right', 'ceiling'];
-  const CUT_ZONES = ['store'];
+  const CUT_ZONES = ['store', 'door'];
 
   let renderer, scene, camera, controls, clock;
   let root, triCount = 0, meshCount = 0;
@@ -124,9 +124,9 @@ window.WalkInViewer = (function () {
 
   // ---------------------------------------------------------------- 조명
   function buildLights() {
-    scene.add(new THREE.HemisphereLight(0xdceaf6, 0x2b2a26, 0.95));
+    scene.add(new THREE.HemisphereLight(0xdceaf6, 0x2b2a26, 0.62));
 
-    const key = new THREE.DirectionalLight(0xfff6e6, 0.72);
+    const key = new THREE.DirectionalLight(0xfff6e6, 0.55);
     key.position.set(3.4, 6.2, 4.4);
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
@@ -137,12 +137,12 @@ window.WalkInViewer = (function () {
     key.shadow.normalBias = 0.02;
     scene.add(key);
 
-    const fill = new THREE.DirectionalLight(0xbcdcf6, 0.30);
+    const fill = new THREE.DirectionalLight(0xbcdcf6, 0.22);
     fill.position.set(-4.2, 2.4, -3.2);
     scene.add(fill);
 
-    const l1 = new THREE.PointLight(0xfff2d8, 1.15, 4.6, 2.0); l1.position.set(0.42, 2.16, 1.15); scene.add(l1);
-    const l2 = new THREE.PointLight(0xfff2d8, 1.05, 4.4, 2.0); l2.position.set(0.42, 2.16, -0.55); scene.add(l2);
+    const l1 = new THREE.PointLight(0xfff2d8, 1.0, 4.6, 2.0); l1.position.set(0.42, 2.16, 1.15); scene.add(l1);
+    const l2 = new THREE.PointLight(0xfff2d8, 0.9, 4.4, 2.0); l2.position.set(0.42, 2.16, -0.55); scene.add(l2);
     const st = new THREE.PointLight(0xffe6bd, 2.4, 7.0, 2.0); st.position.set(2.1, 1.65, 0.1); scene.add(st);
     const cold = new THREE.PointLight(0xbfe4ff, 0.55, 3.2, 2.0); cold.position.set(-0.52, 1.80, 0.30); scene.add(cold);
   }
@@ -250,7 +250,7 @@ window.WalkInViewer = (function () {
     renderer.setSize(wrap.clientWidth, wrap.clientHeight, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 0.92;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
