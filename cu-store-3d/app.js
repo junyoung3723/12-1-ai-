@@ -430,13 +430,28 @@ function initScroll() {
 
   const io = new IntersectionObserver((es) => {
     for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }, { threshold: 0.12 });
+  }, { threshold: 0.01, rootMargin: '0px 0px -6% 0px' });
+
+  // 빠르게 지나가도 내용이 남아 있지 않도록 보정
+  let rafPending = false;
+  const revealPass = () => {
+    for (const el of $$('.rv:not(.in)')) {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight * 0.98) el.classList.add('in');
+    }
+  };
+  addEventListener('scroll', () => {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(() => { rafPending = false; revealPass(); });
+  }, { passive: true });
   $$('.sec-head, .zcard, .ceil-card, .ph, .rd, .m-card, .file').forEach((el, i) => {
     if (!el.classList.contains('rv')) el.classList.add('rv');
     el.style.transitionDelay = (i % 6) * 40 + 'ms';
     io.observe(el);
   });
 
+  revealPass();
   $('#zpClose').onclick = deselect;
   $('#cutBtn').onclick = () => setCutaway(!cutOn);
   $('#ledBtn').onclick = () => setLed(!ledOn);
