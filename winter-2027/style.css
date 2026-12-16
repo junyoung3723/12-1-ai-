@@ -669,6 +669,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
   .sim-summary { grid-template-columns: 1fr; }
   .cal-shell { perspective: none; }
   .cal-card { --tilt: 0deg !important; }
+  #tiltBtn { display: none; }
   .nav-pills { margin-left: 0; }
   .topbar { flex-wrap: wrap; padding: 10px 14px; gap: 8px; }
   .nav-pills { order: 3; width: 100%; }
