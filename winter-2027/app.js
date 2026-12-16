@@ -194,6 +194,22 @@
   }
   tickClock(); setInterval(tickClock, 1000);
 
+  /* ---------- ribbon ---------- */
+  (function renderRibbon() {
+    const track = $('#ribbonTrack');
+    if (!track) return;
+    const items = [
+      ...COURSES.flatMap(c => c.sessions.map((s, i) => {
+        const d = parseDate(s.date);
+        return { d: `${pad(d.getMonth() + 1)}.${pad(d.getDate())}`, t: `${CAMPUSES[c.campus].short} ${c.key === 'drone' ? '드론' : 'AI'} ${i + 1}일차 · ${s.start}` };
+      })),
+      { d: '01.22', t: '교회 수련회 1박 2일' },
+      { d: '12.21', t: '확정 공문 발송 예정' }
+    ];
+    const html = items.map(x => `<span class="ribbon-item"><i></i>${x.d}<b>${x.t}</b></span>`).join('');
+    track.innerHTML = html + html;
+  })();
+
   /* ---------- timeline ---------- */
   (function renderTimeline() {
     const root = $('#tlItems');
@@ -567,11 +583,14 @@
     const done = Object.values(chkState).filter(Boolean).length;
     const pct = total ? Math.round(done / total * 100) : 0;
     $('#chkCount').textContent = `${done} / ${total}`;
+    const doneEl = $('#ringDone');
+    if (doneEl) doneEl.textContent = `${done} / ${total}`;
     const arc = $('#ringArc');
     if (arc) {
       const C = 2 * Math.PI * 38;
       arc.style.strokeDashoffset = String(C * (1 - pct / 100));
       arc.style.stroke = pct >= 100 ? 'var(--ok)' : 'var(--frost)';
+      arc.style.opacity = pct === 0 ? '0' : '1';
     }
     $('#ringPct').textContent = `${pct}%`;
   }
