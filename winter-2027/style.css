@@ -195,13 +195,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .75; }
 
 .hero-bgword {
-  position: absolute; z-index: -1; left: 50%; top: 46%;
+  position: absolute; z-index: -1; left: 58%; top: 44%;
   transform: translate(-50%, -50%);
-  font-family: var(--serif); font-weight: 800;
-  font-size: clamp(8rem, 26vw, 22rem); letter-spacing: -.06em;
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(8rem, 24vw, 20rem); letter-spacing: -.06em;
   color: transparent; -webkit-text-stroke: 1px var(--line);
   white-space: nowrap; user-select: none; pointer-events: none;
-  opacity: .55;
+  opacity: .42;
 }
 .hero-glow {
   position: absolute; z-index: -2; width: 62vmax; height: 62vmax; border-radius: 50%;
@@ -338,9 +338,9 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
 .cal-dow span:last-child { color: var(--frost); }
 
 .cal-day {
-  position: relative; min-height: clamp(48px, 7vw, 76px); border-radius: 12px;
+  position: relative; height: clamp(48px, 6.2vw, 76px); border-radius: 12px;
   border: 1px solid transparent; display: flex; flex-direction: column; gap: 4px;
-  align-items: center; justify-content: flex-start; padding: 10px 6px 8px;
+  align-items: center; justify-content: flex-start; padding: 9px 6px 7px;
   font-family: var(--mono); font-size: .86rem; color: var(--text-dim);
   transition: background .3s, border-color .3s, color .3s, transform .35s var(--ease);
   text-align: center;
