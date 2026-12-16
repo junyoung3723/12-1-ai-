@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>LE | EL · 12/14 대입·국어 특강 아카이브</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121215;
+      --surface-elevated: #18181c;
+      --border: rgba(201, 169, 110, 0.18);
+      --border-strong: rgba(201, 169, 110, 0.55);
+      --text: #f4f4f0;
+      --text-muted: #9ca3af;
+      --gold: #c9a96e;
+      --gold-bright: #e6ca85;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-size: 14.5px;
+      line-height: 1.7;
+      scroll-padding-top: 98px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      padding-bottom: 84px;
+    }
+
+    /* 고정 상단 헤더 */
+    .leel-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.96);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px 6px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Hahmlet', serif;
+      letter-spacing: 1.5px;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .brand-mark span.gold {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hud-location {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--gold-bright);
+      background: rgba(201, 169, 110, 0.12);
+      border: 1px solid var(--border-strong);
+      padding: 3px 10px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* 가로 스크롤 점프 바 */
+    .pills-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 16px 10px;
+      max-width: 900px;
+      margin: 0 auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .pills-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chapter-pill {
+      font-size: 0.74rem;
+      white-space: nowrap;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .chapter-pill.active {
+      border-color: var(--gold-bright);
+      color: #09090b;
+      background: var(--gold);
+      font-weight: 700;
+    }
+
+    .chapter-pill.pill-here {
+      border-color: #f59e0b;
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.1);
+    }
+
+    .chapter-pill.pill-here.active {
+      background: #f59e0b;
+      color: #09090b;
+    }
+
+    .progress-line {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8e7343, #c9a96e, #f59e0b, #f4f4f0);
+      transition: width 0.08s linear;
+    }
+
+    /* 전체화면 1열 레이아웃 */
+    .leel-full-container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .leel-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .leel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 22px;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .leel-card.in-focus {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 그림/도해 스타일 */
+    .leel-figure {
+      margin: 12px 0 18px;
+      text-align: center;
+    }
+
+    .fig-svg {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    .leel-figure figcaption {
+      margin-top: 6px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* 여기 표시 배너 */
+    .leel-here-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 8px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .here-pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 10px #f59e0b;
+      animation: pulse-dot 1.2s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.3); opacity: 1; }
+    }
+
+    .here-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f59e0b;
+      letter-spacing: 0.3px;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .meta-num {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 1.18rem;
+      color: #fff;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .leel-p {
+      font-size: 0.92rem;
+      color: #e4e4e7;
+      margin-bottom: 12px;
+      line-height: 1.74;
+    }
+
+    .leel-p strong {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .leel-sub {
+      font-family: 'Hahmlet', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      margin: 16px 0 8px;
+      padding-left: 10px;
+      border-left: 2px solid var(--gold);
+    }
+
+    .leel-quote {
+      background: rgba(201, 169, 110, 0.07);
+      border-left: 3px solid var(--gold);
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-family: 'Hahmlet', serif;
+      font-size: 0.88rem;
+      color: #f4f4f0;
+      line-height: 1.65;
+    }
+
+    .leel-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+    }
+
+    .leel-table th, .leel-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      text-align: left;
+    }
+
+    .leel-table th {
+      background: rgba(201, 169, 110, 0.1);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .leel-table td strong {
+      color: var(--gold);
+    }
+
+    /* 세특 메모장 */
+    .memo-wrap {
+      max-width: 860px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    .memo-box {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 16px 20px;
+    }
+
+    .memo-box h3 {
+      font-family: 'Hahmlet', serif;
+      font-size: 1.02rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .memo-box textarea {
+      width: 100%;
+      height: 85px;
+      background: #09090b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.86rem;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+
+    .memo-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #09090b;
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 7px 15px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .toast {
+      font-size: 0.74rem;
+      color: var(--gold);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 하단 플로팅 순간이동 독 */
+    .floating-dock {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 90;
+      display: flex;
+      gap: 6px;
+      background: rgba(18, 18, 21, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      padding: 4px 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(12px);
+    }
+
+    .dock-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      padding: 5px 9px;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+
+    .dock-btn.here {
+      color: #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .dock-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="leel-header">
+    <div class="header-top">
+      <div class="brand-mark">
+        <span>LE | <span class="gold">EL</span></span>
+        <span style="font-family:Pretendard; font-size:0.78rem; color:#9ca3af; letter-spacing:0;">12/14 특강 아카이브</span>
+      </div>
+      <div class="hud-location">
+        <span>📍 현재:</span>
+        <strong id="hudBadge">CH.01</strong>
+      </div>
+    </div>
+
+    <nav class="pills-strip" id="pillsStrip">
+      <a href="#sec-1" class="chapter-pill" id="pill-1">01 요약</a><a href="#sec-2" class="chapter-pill pill-here" id="pill-2">📍 02 준영(여기)</a><a href="#sec-3" class="chapter-pill" id="pill-3">03 전형구조</a><a href="#sec-4" class="chapter-pill" id="pill-4">04 서연고</a><a href="#sec-5" class="chapter-pill" id="pill-5">05 수능최저</a><a href="#sec-6" class="chapter-pill" id="pill-6">06 5등급제</a><a href="#sec-7" class="chapter-pill" id="pill-7">07 국어투자</a><a href="#sec-8" class="chapter-pill" id="pill-8">08 교원대</a><a href="#sec-9" class="chapter-pill" id="pill-9">09 심화특강</a><a href="#sec-10" class="chapter-pill" id="pill-10">10 음운체계</a><a href="#sec-11" class="chapter-pill" id="pill-11">11 음소운소</a><a href="#sec-12" class="chapter-pill" id="pill-12">12 최소대립쌍</a>
+      <a href="#memo-sec" class="chapter-pill">✍️ 세특메모</a>
+    </nav>
+
+    <div class="progress-line"><div id="progressBar" class="progress-fill"></div></div>
+  </header>
+
+  <div class="leel-full-container">
+    <main class="leel-stream">
+      
+      <section class="leel-card in-focus" id="sec-1"
+               data-idx="1"
+               data-badge="01 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="한눈에 보는 핵심">
+        <div class="card-meta">
+          <span class="meta-num">CH.01</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <h3 class="card-title">한눈에 보는 핵심</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 180" class="fig-svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e6ca85"/>
+            <stop offset="100%" stop-color="#8e7343"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="580" height="160" rx="10" fill="#101014" stroke="rgba(201,169,110,0.3)"/>
+        <text x="300" y="36" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700" letter-spacing="2">2028 대입 3대 핵심 축</text>
+        <!-- 3 pillars -->
+        <rect x="45" y="55" width="150" height="90" rx="8" fill="#18181d" stroke="#c9a96e" stroke-width="1.2"/>
+        <text x="120" y="84" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">학생부 교과</text>
+        <text x="120" y="106" text-anchor="middle" fill="#9ca3af" font-size="11">5등급제 1등급(10%)</text>
+        <text x="120" y="126" text-anchor="middle" fill="#c9a96e" font-size="11">안정적 내신 컷 확보</text>
+
+        <rect x="225" y="55" width="150" height="90" rx="8" fill="#18181d" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="300" y="84" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">학생부 종합(세특)</text>
+        <text x="300" y="106" text-anchor="middle" fill="#e4e4e7" font-size="11">전공 적합성 + 태도</text>
+        <text x="300" y="126" text-anchor="middle" fill="#f59e0b" font-size="11">동일 등급 변별의 열쇠</text>
+
+        <rect x="405" y="55" width="150" height="90" rx="8" fill="#18181d" stroke="#c9a96e" stroke-width="1.2"/>
+        <text x="480" y="84" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">수능 최저·국어</text>
+        <text x="480" y="106" text-anchor="middle" fill="#9ca3af" font-size="11">이과 승부처 = 국어</text>
+        <text x="480" y="126" text-anchor="middle" fill="#c9a96e" font-size="11">최저 충족 + 정시 방어</text>
+      </svg>
+      <figcaption>그림 1 · 2028 대입 전략 3대 축 구조도</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <table class="leel-table"><tr><th>구분</th><th>내용</th></tr><tr><td>준영이 관련</td><td>선생님이 <strong>인상 깊은 학생 예시로 준영이를 직접 언급</strong>, 세특·행특을 &quot;원하는 대로 써 주겠다&quot;고 약속</td></tr><tr><td>가장 큰 포인트</td><td>이과도 인서울·지거국 상위권은 결국 <strong>수능 최저</strong> 싸움 → <strong>국어 3등급 이상</strong> 필수</td></tr><tr><td>국어의 성격</td><td>&quot;국어는 투자한 만큼 정직하게 나온다&quot; (선생님 본인 경험담으로 강조)</td></tr><tr><td>5등급제</td><td><strong>1등급 C보다 2등급 A(원점수 90점 이상)</strong> 가 유리 (연세대 예시)</td></tr><tr><td>교과 전형</td><td>졸업예정자는 <strong>6학기(3학년 1학기까지) 기재 성적</strong> 기준, 자퇴·검정고시는 불리</td></tr><tr><td>전북대</td><td>교과 수능 최저 <strong>2합 8</strong>, 사범대 수학 계열 <strong>2합 7</strong> 수준</td></tr><tr><td>교원대</td><td>초등 + 중등 과목별 교육과가 한 학교에 (전주교대·서울교대는 초등만)</td></tr><tr><td>시간표</td><td>12월 14일부터 <strong>두 달 겨울방학이 점프 구간</strong></td></tr><tr><td>심화 특강</td><td>수업은 기초만, 특강은 심화. <strong>내일 수업 없음</strong>, 이번 주 월 / 다음 주 화·수 진행</td></tr></table>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-2"
+               data-idx="2"
+               data-badge="02 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="1. 준영이에게 직접 하신 말씀 (세특·행특)">
+        <div class="card-meta">
+          <span class="meta-num">CH.02</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <div class="leel-here-banner">
+          <span class="here-pulse"></span>
+          <span class="here-text">📍 준영이 칭찬 & 맞춤 세특 약속 — 바로 여기!</span>
+        </div>
+        
+        <h3 class="card-title">1. 준영이에게 직접 하신 말씀 (세특·행특)</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 185" class="fig-svg">
+        <rect x="10" y="10" width="580" height="165" rx="10" fill="#14120e" stroke="#f59e0b" stroke-width="1.5"/>
+        <text x="300" y="36" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700" letter-spacing="1.5">준영이 맞춤 진로 융합 설계 (추지혜 선생님 세특 약속 구간)</text>
+        <!-- Left Node -->
+        <rect x="38" y="60" width="175" height="86" rx="8" fill="#1c1914" stroke="#c9a96e" stroke-width="1.4"/>
+        <text x="125" y="88" text-anchor="middle" fill="#e6ca85" font-size="13" font-weight="700">주전공 · 전자공학과</text>
+        <text x="125" y="110" text-anchor="middle" fill="#d4d4d8" font-size="11">회로 · 센서 · 신호처리</text>
+        <text x="125" y="128" text-anchor="middle" fill="#9ca3af" font-size="10">수업 태도 · 탐구 깊이 최상</text>
+        <!-- Bridge -->
+        <line x1="213" y1="103" x2="265" y2="103" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <circle cx="300" cy="103" r="34" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="300" y="99" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">융합</text>
+        <text x="300" y="115" text-anchor="middle" fill="#f4f4f0" font-size="10">계측·센싱</text>
+        <line x1="335" y1="103" x2="387" y2="103" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4 3"/>
+        <!-- Right Node -->
+        <rect x="387" y="60" width="175" height="86" rx="8" fill="#1c1914" stroke="#c9a96e" stroke-width="1.4"/>
+        <text x="474" y="88" text-anchor="middle" fill="#e6ca85" font-size="13" font-weight="700">복수전공 · 환경공학</text>
+        <text x="474" y="110" text-anchor="middle" fill="#d4d4d8" font-size="11">대기·수질 모니터링</text>
+        <text x="474" y="128" text-anchor="middle" fill="#9ca3af" font-size="10">데이터 기반 환경 해석</text>
+      </svg>
+      <figcaption>그림 2 · 전자공학(주전공) × 환경공학(복수전공) 세특 연결 도해</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <p class="leel-p">&quot;시험 끝났는데도 **수업 태도가<br>좋아서** &#x27;어떻게 하면 이렇게 열심히 하는 학생&#x27; 뭐 이런 거 쓸 수 있거든.<br>그러니까 혹시 너네가 원하는 내용 있으면 우선 써 줄게.<br>왜냐하면 나도 굳이 <strong>대충은 못 써 주잖아</strong>.&quot;</p>
+<p class="leel-p">&quot;예를 들어 **인상 깊은 애 중에 그냥 준영이가<br>인상적일 거야.** 엄청 열심히 하잖아.<br>근데 꿈이 <strong>환경공학</strong>이니까,<br>그런 쪽으로 원하는 게 있으면 (적어 주면) 좋겠어요.&quot;</p>
+<h4 class="leel-sub">뜻풀이</h4>
+<p class="leel-p">선생님이 **반 전체를<br>대상으로 세특·행특을 &quot;맞춤형으로 써 주겠다&quot;** 고 먼저 제안하신 것.</p>
+<p class="leel-p">그 근거로 <strong>준영이를 직접 예시로 들었다</strong> — &quot;시험 끝났는데도 열심히 하는 태도&quot;가 이미 기록에<br>반영돼 있다는 뜻.</p>
+<p class="leel-p">조건은 하나: **원하는 방향(내용)을<br>적어서 내가 제출**하는 것.<br>안 내면 선생님은 &quot;대충&quot; 쓰지 않는다고 하셨으므로, 내가<br>무엇을 원하는지 말하지 않으면 기본형으로만 남습니다.</p>
+<p class="leel-p">진로가 <strong>환경공학</strong>이라는 점을<br>선생님이 이미 알고 계시고,<br>그쪽으로 연결해 주겠다고 하신 상태.</p>
+<h4 class="leel-sub">그래서 할 일 (제안)</h4>
+<p class="leel-p">세특에 넣고 싶은 <strong>탐구 주제 2~3개</strong>를 한 장으로 정리해 제출 (예: 수질·대기 측정 센서,<br>정읍 지역 하천 수질 조사,<br>미세먼지 데이터 분석 같은 환경 계측 쪽).</p>
+<p class="leel-p">독서와 작문 과목 세특이니 <strong>&quot;읽은 책 → 탐구 → 활동&quot;</strong> 흐름으로 쓰면 선생님이 살 붙이기 쉽습니다.</p>
+<p class="leel-p">행특은 &quot;시험 후에도 흐트러지지 않는 수업 태도,<br>모둠 활동에서의 역할&quot;처럼 <strong>관찰 가능한 행동</strong> 위주로 요청.</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-3"
+               data-idx="3"
+               data-badge="03 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="2. 대입 전략 — 항목별 정리">
+        <div class="card-meta">
+          <span class="meta-num">CH.03</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <h3 class="card-title">2. 대입 전략 — 항목별 정리</h3>
+        
+        <div class="card-content">
+          <h4 class="leel-sub">2-1. 상위권 전형의 구조</h4>
+<p class="leel-p">상위권 대학은 <strong>제시문 기반</strong>으로 학생을 평가하는<br>방식이 중심.<br>제시문을 주고 <strong>분석적으로 주제를 세우는 능력</strong>을 봅니다.</p>
+<p class="leel-p">면접은 대학·계열별로 시간이 크게 다릅니다.<br>선생님이 짚은 값:</p>
+<p class="leel-p">간호대 <strong>30분 내외</strong></p>
+<p class="leel-p">사범대 <strong>15분</strong> 안팎</p>
+<p class="leel-p">일부 이과 계열 <strong>50분 내외</strong>,<br>특정 대학 <strong>60분 / 40분 내외</strong></p>
+<p class="leel-p">60분 면접이면 &quot;문제 하나 주고 시간을 주는&quot; 형태라,<br>준비 없이 들어가면 머릿속이 하얘진다는 취지로 설명.</p>
+<p class="leel-p"><strong>일반전형</strong>에서 서울대에 합격하는<br>사례는 &quot;거의 붙었다&quot;고 말할 만큼 결이<br>다르다 → 일반전형은 별도 트랙으로 봐야 한다.</p>
+<p class="leel-p">공통 질문 + <strong>개별(꼬리) 질문</strong> 구조.<br>3~4개 질문 중 개별 질문이 갈린다는 설명 **.</p>
+<h4 class="leel-sub">2-2. 서울대·연세대·고려대</h4>
+<p class="leel-p">서울대는<br>등급별로 <strong>환산 점수표</strong>가 있고(1등급부터 등급 간 점수 차),<br>반영 방식이<br>학교마다 완전히 다릅니다 → <strong>&quot;학교마다 싹 다르다&quot;</strong> 는 것이 핵심.</p>
+<p class="leel-p">서울대는 수능 반영 비중을 <strong>100% 넘기려는 방향</strong> **.</p>
+<p class="leel-p">서울대 지원자들은 <strong>수학을 잘해야</strong> 하고,<br>수학만 파다가 후회하는 경우가 많다는 지적.</p>
+<p class="leel-p">고려대·연세대는 전형이 거의 비슷해 함께 비교.<br>정시 일반전형은 <strong>수능 100% + 면접</strong> 구조이나 면접 배점이<br>별도로 크지 않다는 설명 **.</p>
+<p class="leel-p">등급을 <strong>4등급까지</strong>는 올려 놓아야 선택지가<br>남는다 → &quot;하나라도 남겨야&quot; 한다.</p>
+<p class="leel-p">선생님이<br>가져온 책은 <strong>본인 것 한 권뿐</strong>이니 궁금하면 와서 보라고 안내 **.</p>
+<h4 class="leel-sub">2-3. 수능 최저와 국어</h4>
+<p class="leel-p">공부의 기준을 <strong>&quot;최저 등급&quot;에 맞춰</strong> 잡아야 합니다.<br>최저를 못 맞추면 나머지가 아무 의미 없기 때문.</p>
+<p class="leel-p"><strong>&quot;최저 2합 7 정도는 하나 있어야&quot;</strong> 하고,<br>성적대는 <strong>2.4~2.5</strong> 수준을 목표로 **.</p>
+<p class="leel-p">교재 27쪽: <strong>전북대 교과 전형 수능 최저 2합 8</strong>(가장 낮은 기준),<br>사범대 수학 계열은 <strong>2합 7</strong> 수준 **.</p>
+<p class="leel-p">상위 10개 대학을 목표하는<br>학생은 <strong>무조건 수능 최저</strong>에서 갈립니다.<br>인서울을 노린다면 더 확실히.</p>
+<p class="leel-p">그래서 <strong>국어 3등급 이상</strong>이 목표선.<br>&quot;3등급까지는 해 볼 만하다&quot;는 것이 선생님 판단.</p>
+<p class="leel-p">틀릴 때는 <strong>넓게(여러 지문에서 조금씩) 틀리지 말고</strong>,<br>확실히 잡을 부분(특히 <strong>화작</strong>)은<br>맞혀야 한다는 주문 **.</p>
+<h4 class="leel-sub">2-4. 2028 개정 5등급제 — 성취도가 등급을 이긴다</h4>
+<p class="leel-p">성취도별 환산 점수가 <strong>A·B·C·E 5단계형</strong>과 <strong>A·B·C 3단계형</strong> 두 가지로 나뉘고,<br>대학마다 어느 쪽을 쓰는지 다릅니다.<br>차이가 대략 <strong>1.78점</strong> 수준에서 갈린다는 설명 **.</p>
+<p class="leel-p">9등급제에서 <strong>4등급이 77점</strong> 정도였는데,<br>5등급제로 오면 **같은 점수의 등급 의미가<br>달라집니다<strong>(40% 구간 등) </strong>.</p>
+<p class="leel-p">핵심 사례(교재 31쪽): <strong>연세대는 &quot;1등급 C&quot;보다 &quot;2등급 A&quot;를 더 높게</strong> 봅니다.<br>즉 <strong>원점수 90점 이상(A)</strong> 만 맞으면 등급이 2등급이어도 1등급 C보다 유리.</p>
+<p class="leel-p">→ &quot;1등급이 안 돼서 섭섭하다&quot;고 생각할 시간에 <strong>90점 넘겨 A 받는 쪽</strong>이 이득.</p>
+<p class="leel-p">32쪽 표: 국어 1등급 C + 수학 1등급 C 조합이 <strong>1.8점</strong> 정도로 계산되고,<br>2등급이어도 A를 받은<br>학생이 더 높게 나오는 사례(1.83)가<br>있다는 설명 **.</p>
+<p class="leel-p">정리: **등급만 높고 성취도가 C 이하인 학생이<br>서울권에 너무 많다.** 등급은 1등급인데 성취도가 C인 경우(시험이 쉬워 77점인데 1등급)가 문제.</p>
+<p class="leel-p">그래서 **&quot;성취도 A를<br>챙기는 공부&quot;** 가 5등급제의 실질 전략입니다.</p>
+<p class="leel-p">진로선택 과목은 **등급은<br>낮아도 성취도가 높은<strong> 경우가 많아 유리하게 작용 </strong>.</p>
+<p class="leel-p">3·4등급 사이에 몰려 있는<br>학생은 <strong>한두 과목 편차</strong>가 크므로, 그 과목을<br>끌어올리는 게 효율적 **.</p>
+<h4 class="leel-sub">2-5. 교과 전형 자격</h4>
+<p class="leel-p">교과 전형은 **졸업예정자 중 6학기 교과 성적이<br>기재된 학생<strong> 기준 </strong>.</p>
+<p class="leel-p"><strong>자퇴 후 검정고시</strong>로 돌린 학생은 교과 전형에서 사실상 제외 → &quot;그렇게 한 애들은<br>모른다&quot;는 표현.</p>
+<p class="leel-p">고교 중간 <strong>자퇴(학업중단)</strong> 이<br>코로나 이후 늘어난 것이 문제라고 언급 **.</p>
+<p class="leel-p">재수생에게 유리하게 작용하는 구조도 있다는 관찰 **.</p>
+<h4 class="leel-sub">2-6. 대학별 메모</h4>
+<p class="leel-p">내 성적을 **여러 대학·학과에<br>동시에 넣어 계산**해 보라는 것이 실습 과제.<br>예시로 든 조합:</p>
+<p class="leel-p"><strong>한양대 역사교육과 / 홍익대 역사교육과 / 서울대 역사교육과</strong> **</p>
+<p class="leel-p">대학별 반영 방식이<br>달라서 <strong>&quot;가장 유리한 조합&quot;</strong> 을 찾는 계산이 필요.<br>계산이 복잡해 <strong>복수로 돌려 봐야</strong> 한다는 취지 **.</p>
+<p class="leel-p"><strong>고려대</strong>는 특정 과목 가중을 먼저 확인하는 게 좋다 **.</p>
+<p class="leel-p">자연·공학 계열(교재 35쪽): <strong>수학·과학의 학업 역량</strong>을 매우 중요하게 봄.<br>생명과학·화학의 이해도가 전공 학습의 기초.</p>
+<p class="leel-p"><strong>논리적 사고력과 수학적 기초</strong>를 특히 중요하게 평가 **.</p>
+<h4 class="leel-sub">2-7. 국어 공부법 — 선생님 본인 경험담</h4>
+<p class="leel-p">선생님은 고등학교 때 <strong>국어는 만점권</strong>, 수학은 2~3등급.<br>&quot;수학도 그렇게 했으면 잘했을까&quot; 후회한다고 솔직히 말씀.</p>
+<p class="leel-p">모의고사 <strong>10번 중 10번 국어 만점</strong>이었고,<br>한 번만 기억이 안 나 틀렸다는 일화.</p>
+<p class="leel-p">그러나 수학은 <strong>투자해도 한계</strong>가 있었지만, **국어는<br>투자한 만큼 남는다** — &quot;국어는 절대 배신하지 않는다&quot;.</p>
+<p class="leel-p">이유: 우리는 한국어 화자라 <strong>언어적 직관</strong>이 이미 있다.<br>영어는 답은 알아도 왜인지 모르지만,<br>국어는 왜 그런지까지 설명이 붙는다.</p>
+<p class="leel-p"><strong>사회도 투자한 만큼 나온다</strong>(암기 기반이 어느 정도 필요).<br>이과인 준영이에게는 <strong>국어 + 과학에 목숨을 걸라</strong>는 표현.</p>
+<p class="leel-p">&quot;국어는 (용어만) 외워서 나오는 과목이<br>아니다&quot; — 단어·개념으로 이해해야 한다 **.</p>
+<p class="leel-p"><strong>겨울방학 두 달(12월 14일부터)</strong> 이<br>계단식 상승의 구간.<br>&quot;투자한 만큼&quot;이 성립하는 시기.</p>
+<h4 class="leel-sub">2-8. 한국교원대 안내</h4>
+<p class="leel-p"><strong>교원대(한국교원대)</strong> 는 <strong>초등교육과 + 중등 과목별 교육과(사회교육과·역사교육과 등)</strong> 가 한 학교에 다 있는 곳.<br>초·중등 교원을 함께 양성.</p>
+<p class="leel-p"><strong>전주교대·서울교대는 초등만</strong> 양성.<br>(이화여대에 초등교육과가 있으나 흔하지 않음)</p>
+<p class="leel-p">그래서 중등 교사가 목표면 **교원대를<br>목표로 크게 잡고**, 안 되면 전주교대 등으로 내려오는<br>식으로 <strong>꿈은 크게</strong> 잡으라고 조언 **.</p>
+<p class="leel-p">역사교육과를 예로 들며 &quot;인서울 역사교육과까지&quot; 올려 보라는<br>이야기 **.</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-4"
+               data-idx="4"
+               data-badge="04 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="3. 심화 특강 운영 안내 (`음성 261214_195254`)">
+        <div class="card-meta">
+          <span class="meta-num">CH.04</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <h3 class="card-title">3. 심화 특강 운영 안내 (`음성 261214_195254`)</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 175" class="fig-svg">
+        <rect x="10" y="10" width="580" height="155" rx="10" fill="#101014" stroke="rgba(201,169,110,0.3)"/>
+        <text x="300" y="34" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700">상위권 대학 자연계열 환산 비중 비교</text>
+        <!-- Seoul -->
+        <text x="40" y="68" fill="#f4f4f0" font-size="12" font-weight="600">서울대</text>
+        <rect x="105" y="54" width="140" height="18" rx="3" fill="#c9a96e"/>
+        <text x="175" y="67" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">국어 33%</text>
+        <rect x="248" y="54" width="175" height="18" rx="3" fill="#e6ca85"/>
+        <text x="335" y="67" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">수학 40%</text>
+        <rect x="426" y="54" width="115" height="18" rx="3" fill="#52525b"/>
+        <text x="483" y="67" text-anchor="middle" fill="#f4f4f0" font-size="10">탐구 27%</text>
+        <!-- Yonsei -->
+        <text x="40" y="104" fill="#f4f4f0" font-size="12" font-weight="600">연세대</text>
+        <rect x="105" y="90" width="110" height="18" rx="3" fill="#c9a96e"/>
+        <text x="160" y="103" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">국어 22%</text>
+        <rect x="218" y="90" width="165" height="18" rx="3" fill="#e6ca85"/>
+        <text x="300" y="103" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">수학 33%</text>
+        <rect x="386" y="90" width="155" height="18" rx="3" fill="#52525b"/>
+        <text x="463" y="103" text-anchor="middle" fill="#f4f4f0" font-size="10">탐구+영어</text>
+        <!-- Korea -->
+        <text x="40" y="140" fill="#f4f4f0" font-size="12" font-weight="600">고려대</text>
+        <rect x="105" y="126" width="135" height="18" rx="3" fill="#c9a96e"/>
+        <text x="172" y="139" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">국어 31%</text>
+        <rect x="243" y="126" width="165" height="18" rx="3" fill="#e6ca85"/>
+        <text x="325" y="139" text-anchor="middle" fill="#09090b" font-size="10" font-weight="700">수학 38%</text>
+        <rect x="411" y="126" width="130" height="18" rx="3" fill="#52525b"/>
+        <text x="476" y="139" text-anchor="middle" fill="#f4f4f0" font-size="10">탐구 31%</text>
+      </svg>
+      <figcaption>그림 3 · 서울대·연세대·고려대 자연계열 영역별 환산 구조 시각화</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <p class="leel-p"><strong>일정</strong>: 내일 수업 없음.<br>이번 주는 <strong>월요일</strong>, 다음 주는 <strong>화·수</strong>,<br>그다음 주는 별도 일정 — 수업 시간과 겹치는<br>부분이 있음 **.</p>
+<p class="leel-p"><strong>수업과 특강의 역할 분담</strong>: 수업 시간에는 <strong>진짜 기초만</strong>,<br>이 특강은 <strong>그보다 심화</strong>.<br>수업을 먼저 듣고 이걸 들으면 이해되는 게 많아진다 **.</p>
+<p class="leel-p"><strong>교재</strong>: 오늘은 일단 <strong>복사본</strong>으로 진행 (&quot;바이블 같은<br>느낌이 아니라&quot;는 표현) **.</p>
+<p class="leel-p"><strong>영어 1등급 비율</strong> — 작년 4%, 재작년 9%,<br>내년 7% 수준이라는 언급 **.<br>상위권에게는 <strong>쉬운 시험이 불리</strong>하다는 지적.</p>
+<p class="leel-p"><strong>내신이 먼저, 그다음 최저</strong>.<br>&quot;하면 된다&quot;는 사례(주변 학생)를 근거로 격려 **.</p>
+<p class="leel-p"><strong>전주</strong> 지역 상황이 가장 나쁘다는 표현과 함께,<br>특성화·지역 변수 이야기 **.</p>
+<p class="leel-p"><strong>대학·계약학과</strong> 이야기: 삼성전자·SK하이닉스 같은<br>기업과 연결된 학과(채용조건형)를 예로 들며,<br><strong>&quot;서강대도 하이닉스&quot;</strong> 처럼 기업 연계 학과가<br>있다는 설명 **.<br>다만 &quot;회사에서 만드는 특강 같은 건 아니다&quot;라며 과대포장은 경계 **.</p>
+<p class="leel-p">마무리: <strong>혼자 하지 말고 같이</strong> 하라.<br>1년을 혼자 버티면 힘들다 **.</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-5"
+               data-idx="5"
+               data-badge="05 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="5. 타임라인별 교정 본문">
+        <div class="card-meta">
+          <span class="meta-num">CH.05</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <h3 class="card-title">5. 타임라인별 교정 본문</h3>
+        
+        <div class="card-content">
+          <h4 class="leel-sub">A. <code>교원대</code> 파일</h4>
+<p class="leel-p">&quot;여기 (자료) 준비했으니까.<br>옛날에는 자꾸 (세특을) 비슷하게 쓰다 보니까,<br>딱 봐도 비슷한데 (그걸) 한 번도 안 해 봤지?<br>그러니까 이건 이미 맞춰서 연결을 시킨 거야.<br>너네도 혹시 공사(?) 방송을 반영은 하지 않지만,<br>완벽하게 똑같은 걸 (오백 번?) 봤으니까 얼마나 비슷한지 잘 몰랐을 거야.&quot;</p>
+<p class="leel-p">&quot;교수님이 말씀하실 때 하던 거, 이게 주관적인 거야.<br>근데 그랬을 때… 늘 교직(교육계)으로 가고 싶잖아?&quot;</p>
+<p class="leel-p">&quot;그러면 뭔가가 필요하지 않을까?<br>그 생각을 해 봐.&quot; / 학생: &quot;나도 잘 모르겠어요.&quot;</p>
+<p class="leel-p">&quot;…머릿속에 받아들여서, 그런 걸 남겨서 녹여 내야 돼.<br>어쨌든 공간은 들어왔잖아.<br>그러니까 본인의 그런 걸 어떻게 보여 줘야 돼?&quot;</p>
+<p class="leel-p">★ &quot;시험 끝났는데도 수업 태도가<br>좋아서 &#x27;어떻게 하면 이렇게 열심히 하는 학생&#x27; 뭐 이런 거 쓸 수 있거든.<br>그러니까 혹시 너네가<br>원하는 (행특·세특) 내용 있으면 우선 써 줄게.<br>왜냐하면 나도 굳이 대충은 못 써 주잖아.&quot;</p>
+<p class="leel-p">★ &quot;예를 들어 인상 깊은 애 중에 그냥 준영이가 인상적일 거야.<br>엄청 열심히 하잖아.<br>근데 꿈이 환경공학이니까,<br>그런 쪽으로 원하는 게 있으면 좋겠어요.&quot;</p>
+<p class="leel-p">&quot;이게 가장 편하게 대답할 수 있는 게 (면접이)야.<br>그래서 되게 중요한 게,<br>대학은 (제시문) 기반으로 (평가)하는<br>방식으로 책임져 주는 거고.<br>60분 동안 — 선생님들이 수업 진행할 때 30분 수업 하나씩 갖고 들어가면 너무 안 돼요.&quot;</p>
+<p class="leel-p">&quot;너무 힘들면 시간이 30분… 여기서 (문제를) 주고 시간을 두고 60분 면접을<br>본다고 하면,<br>(학생은) 책이고 뭐고 머릿속부터 발칵 뒤집히겠다는<br>뜻이잖아.&quot;</p>
+<p class="leel-p">&quot;이렇게 준비를 해야 되잖아요.<br>추가로 일반전형에서는, 서울대에<br>썼는데 일반전형에서 붙었다 — 그러면 거의 붙었다고 하는데,<br>이건 이벤트인 거야.&quot;</p>
+<p class="leel-p">&quot;면접 (전에) 이걸 봐야 돼.<br>아마 이거를 다 생각하느냐에 따라 다르지 않을까?<br>면접에서 이걸 하면 분석적으로 주제를 세우는 거야.&quot;</p>
+<p class="leel-p">&quot;첨예한 문제나 다양한 의견을 (요구하는) 주제에 대해 우리가 함께 (논의)한 결과가 — 첨예한 문제는 (실효성)이라고 생각한 거야.<br>그다음에 지금 (계열)은 아마 올해도 다 AI가 읽었거든.<br>보통 3개 정도, 3~4개 물어보고 그중에 개별 질문이<br>있으니까, 공통 질문 + (개별) 질문이 추가되는 거죠.&quot;</p>
+<p class="leel-p">&quot;…처음이니까.<br>두 번째 (유형)은<br>심층적 문제 해결이었는데 이공계에서 많이 넘어왔어요.&quot;</p>
+<p class="leel-p">&quot;그러니까 이과 계열 학생들은 <strong>융합적 문제 해결</strong>도 너무 중요하고,<br>문제 상황이<br>발생했을 때 어떻게 해결해야 되는지 — 이건 연습하면 어렵지 않아요.<br>간호대 같은 경우는 융합적 수행,<br>뭐 이런 것들 물어볼 거지만,<br>간호대는 <strong>30분 내외</strong>예요.&quot;</p>
+<p class="leel-p">&quot;사범대는 <strong>15분</strong> 안팎으로 흐름만 보고,<br>이과 계열은 <strong>50분 내외</strong>,<br>(일부) 대학은 <strong>60분</strong>,<br>(또 다른 대학)은 <strong>40분 내외</strong>를 볼 예정이죠.<br>서울대는 비슷한 걸 다 가져갔어요.&quot;</p>
+<p class="leel-p">&quot;오른쪽 (교재) 페이지를 보면 사범대학 같은<br>경우도 아까 나왔잖아요.<br>(교원)대학은 1차 (면접)을<br>대상으로 <strong>교직 적성</strong> (면접)이었습니다.&quot;</p>
+<p class="leel-p">&quot;실시간 말고 <strong>전북대</strong>도 (있)던데, 우리가<br>교사로서 (얼마나)… 그중에 하나가 (그거)야.<br>자, 이렇게 쭉 보면 반영되는 게, 서울대 같은<br>경우는 1등급부터 (점수가) 직접 (매겨져) 있고,<br>2등급 9.3, 3등급 8… 같은 것도 있겠지.&quot;</p>
+<p class="leel-p">&quot;(계산이) 되게 짜증나게 되어 있긴 했지만… 120%로 계산한 거야.<br>국어가 1등급이면 (수학이) 1등급,<br>2등급이면 (수학이) 1등급… 그러니까 국어를 좀 못 보고 수학을 잘 받아서 괜찮은 (경우) — 그런 걸 잘 봐야 돼요.&quot;</p>
+<p class="leel-p">&quot;그러니까 학교마다 싹 달라.<br>이 부분,<br>근데 서울대는 일단 (수능/수학) 반영을 100% 넘기겠다는 거고.<br>그러니까 다 합치면 (100%를) 팔 수밖에 없지.&quot;</p>
+<p class="leel-p">&quot;수학이 되게 쉽더라고요.<br>그러니까 서울 (지원) 애들은 수학을<br>잘해야 되는데… 결국 수학만 한 내용으로 후회하는 (학생이) 많더라고.&quot;</p>
+<p class="leel-p">&quot;<strong>4등급까지</strong>는 올려요.<br>하나라도 올려 놓으면 (선택지가) 남으니까, 확률이 (달라져).<br>왜냐하면 하나라도 남겨야 돼요.<br>넘겨서 쭉 보시고, 나머지가<br>궁금하면 — 이 책은 내 것 하나 갖고 있으니까 궁금한 건 많이 와서 보면 좋겠어.&quot;</p>
+<p class="leel-p">&quot;읽어 볼 필요 없어요.<br>이렇게 생겼고, 그다음에 22페이지 (부분)… 고대,<br>고대는<br>그래도 (좀 되는데) 연대·고대가 거의 비슷해서 지금 고대 걸 했어.&quot;</p>
+<p class="leel-p">&quot;(연대는) 나중에 발표를 안 했나 봐.<br>고대 걸 보다가 <strong>첫 페이지</strong>만 보고 가면 — 정시에서 수능 일반전형은 과연 등급 (반영)… 수능 100% (전형)에<br>면접도 또 들어가잖아.<br>근데 별도 100점은 없지.<br>아까 딱 그거야.&quot;</p>
+<p class="leel-p">&quot;어떤 걸 받을수록 (떨어지)는 거야?<br>그런 것도 (있)고,<br>그러니까 (조건을) 조금 더 (세밀하게) 해 놔야 되지.<br>점수는 아니지만 그런 상황이 (중요해).<br>그다음에 <strong>사이버국방학과</strong> (수능)… 좋다?&quot;</p>
+<p class="leel-p">&quot;이럴 때는 면접, 체육학과, 디자인 (계열),<br>학부 수능,<br>실기… 교과 전형에서는 **졸업예정자 중 6학기 교과 성적이<br>기재된 (학생)** — 이게 무슨 말이냐면 그 말이에요.&quot;</p>
+<p class="leel-p">&quot;(자퇴하면) 교과 성적이 없잖아.<br>&#x27;걔는 안 되냐&#x27;고 — 우리보다 공부 잘하는<br>애들이 (자퇴)해서 검정고시로 (돌리)잖아.<br>그렇게 한 애들은 (교과 전형에서) 모릅니다.&quot;</p>
+<p class="leel-p">&quot;그럼 왜 학교를 열심히 다녀야 (하)냐?<br>고등학교 중간에 (자퇴율)이<br>높아진 건 코로나 이후로 문제인데, 우리 (지역)은<br>굉장히 높았다고 하거든요.&quot;</p>
+<p class="leel-p">&quot;그럴 때는… 그래서 그런 애들은 서울권에서는 (빠졌)잖아?<br>(성적이) 어차피 깎여 버렸으니까.&quot;</p>
+<p class="leel-p">&quot;다시 (올릴) 수 없어도 뭐 재수생이라고 생각하고 하다 보니까 걔네들은 안 왔대요.<br>근데 이거는 나름 <strong>재수생에게 유리한</strong> 거 같애.<br>다 재수생이 (있)는 거기 때문에 이렇게 (해) 줘요.&quot;</p>
+<p class="leel-p">&quot;이제 쭉 넘어갔는데, 27페이지로 가는 거예요.<br>27페이지에 뭐라고 써 있어요?<br><strong>전북대</strong> 교과 (전형),<br>수능 최저… <strong>2합 8</strong>이잖아.&quot;</p>
+<p class="leel-p">&quot;2합 <strong>6</strong> 정도는 (안) 돼.<br>(전북대는) 한 번 (더) 보도록 하겠습니다.<br>그러니까 끝까지 (기준을) 마음먹고 해 놔야 선택이 되게 넓어질 거예요.&quot;</p>
+<p class="leel-p">&quot;지금 전북대 (기준)이냐면, 이렇게 보면요.<br>(표를) 정리해 봤는데,<br>전북대 (교과)는 <strong>2합 8</strong>이고,<br>넘기면 <strong>전북대 사범대</strong>를 보면 수학 계열은 <strong>2합 7</strong> (정도)라고 해요.&quot;</p>
+<p class="leel-p">&quot;필수 (반영)도 되고.<br>쭉 보면,<br>성취도별 환산 점수를 A·B·C·E로 하는 데도 있고 A·B·C로 하는 데도 있고 — 5단계와 3단계에서 (차이가) 나는데,<br>그 숫자가 아마 <strong>1.78</strong> 정도 되지 않나.&quot;</p>
+<p class="leel-p">&quot;교과 (환산) 구조를 보시면,<br>9등급제에서는 4등급이 <strong>77점</strong>이었잖아.<br>근데 (5등급제는) 40% (구간)이잖아.<br>그러니까 계산했을 때 5등급으로 하면 점수가 (달라지는) 거죠.&quot;</p>
+<p class="leel-p">&quot;77점 정도를 — 자기 성적을 지금 (환산)해 봤는데 그게 계속 (헷갈립니다).<br>그러니까 진짜 (복잡합니다).<br>옛날에는 두 번째로 (나와)…&quot;</p>
+<p class="leel-p">&quot;근데 이 (제도)에는 딱히 기준이 없잖아요.<br>어쨌든 너네는 지금부터 공부할 때 **최저 등급을<br>목표로** 공부해야 되는 겁니다.<br>최저 위주로 공부를 해야 되니까요.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>최저 2합 7</strong> 정도는 하나 있어야 돼요.<br>그다음에<br>성적도 <strong>2.4~2.5</strong>… 31페이지에 <strong>연세대는 1등급 C보다 2등급 A가 높아</strong>.&quot;</p>
+<p class="leel-p">&quot;무슨 말인지 알겠지?<br><strong>무조건 90점 이상</strong>만 되면 됩니다.<br>&#x27;1등급이 안 돼서 섭섭하다&#x27;고 생각하지 말고, 90점을<br>넘겼는데 (2)등급이다 —&quot;</p>
+<p class="leel-p">&quot;그러면 (등급만) 반영한 거랑 전혀 (다르게) 반영됐다는 거죠.<br>좋아.<br>그 뒤 32페이지에 표가 하나 있어.&quot;</p>
+<p class="leel-p">&quot;그게 보면 — 예상 (점수)이 뭐야?<br>국어 1등급 (C),<br>수학 1등급 (C)… 서로 (같은) 학생이 C,<br>C여서 그 (계산)에서 <strong>1.8점</strong>이 나왔어.&quot;</p>
+<p class="leel-p">&quot;(다른) 학생은 A, A,<br>A… 무슨 (등급)… 얘도 <strong>1.83</strong>이야.<br>그다음 (학생)은 2등급인데 (성취도) A라서 <strong>1.0</strong>이야.&quot;</p>
+<p class="leel-p">&quot;그렇게 돼.<br>그럼 당연히 다 같이 (대학을) 못 갈 것 같지 않냐?<br>사람들이 이렇게 되니까 — 이걸 오른쪽으로 가면,<br>몇 년 전부터 (성취도가)…&quot;</p>
+<p class="leel-p">&quot;계산을 해 보면 <strong>가장 유리한</strong> (조합)이래요.<br>다 가능했어.<br>사다리를 놔서.&quot;</p>
+<p class="leel-p">&quot;그러니까 너네는<br>내년에 (지원)할 때 <strong>내 성적을 (여러) 대학에 다 넣어 봐.</strong> 내가<br>원하는 과가 있으면, 예를 들어 나는 한양대 역사교육과,<br>홍익대 역사교육과,<br>서울대 역사교육과… 그렇게 하나 해 봐요.&quot;</p>
+<p class="leel-p">&quot;진짜.<br>그래서 제일 유리한 측면에서.<br>근데 이게 (복수로 돌려야) 해요.&quot;</p>
+<p class="leel-p">&quot;조금 (복잡)할 것 같아.<br>옛날처럼 일반적으로 계산하지 않겠다 — 다 반영을<br>다르게 해 주니까 (좋)을 것 같아요.<br>찾기만 하면.<br>자, 이렇게 해서 밑에 보시면, 학생별로 **등급은<br>높은데 성취도가 C 이하**로 (많)아.&quot;</p>
+<p class="leel-p">&quot;이런 애들이 서울에 너무 많아.<br>그러니까 <strong>등급은 1등급인데</strong> — 선생님들이 시험 문제를 (쉽게) 내서 <strong>(원점수) 77점인데 1등급</strong>이잖아.&quot;</p>
+<p class="leel-p">&quot;걔네들이 너무 (문제가)… 그래서 친구들은 &#x27;선생님이 (쉽게) 냈어&#x27; (해요).<br>그냥 더 쉽게 됐잖아.<br>이거 아마 <strong>6~7등까지는 90점 넘겠더라고요.</strong>&quot;</p>
+<p class="leel-p">&quot;1학년도 (그) 쌤하고 얘기 (안) 맞을 수밖에 없어요.<br>90점이 (넘)어서 이렇게 되면 (등급이) 나오게.<br>그래야 1등급 (아닌) 3(등급)도 A가 있는데,<br>(과목 특성)이라서 (성취도)를 좀 볼 거 아니야.&quot;</p>
+<p class="leel-p">&quot;(시험을) 쉽게 (냈)어라.<br>선생님 (전체적으로) 어떻게 되고 다른 과목을 (내)면?<br>옛날에 한번 생각해 보겠습니다.&quot;</p>
+<p class="leel-p">&quot;그다음에 <strong>2등급이지만 성취도 A가 많다</strong> — 그러면 (서울대) 같은 (곳은) 보통 만점이야.<br>그리고 연세대는 (차이가) 3점이야.&quot;</p>
+<p class="leel-p">&quot;(그런) 학생은 (서울)대를 써야 되는 겁니다.<br>이건 뭐 **진로선택 (과목)은<br>등급은 낮고 성취도는 높다** — 이렇게 해 볼게요.&quot;</p>
+<p class="leel-p">&quot;3·4등급 사이에 (숨어) 있어요.<br>그러면 아까 얘기한 것처럼 <strong>한두 과목 (편차)가 크다</strong>.&quot;</p>
+<p class="leel-p">&quot;그러면 (고를) 때 <strong>고려대</strong> (같은 데는) 과목 (가중)을 먼저 생각해요.<br>그리고 나머지는 아니다, (이) 과목이 (유리)하다.&quot;</p>
+<p class="leel-p">&quot;여러분, 여러 가지 정보가<br>많았는데 조금 자세히 (보시면서)… 근데 요거 하나 아시면 — <strong>35페이지에 자연·공학 계열</strong>이다.&quot;</p>
+<p class="leel-p">&quot;이과 애들만 (보)더라도 <strong>수학과 과학의 학업 역량</strong>을 매우 중요하게 볼 건데요.<br>수학·과학 (기초)을 챙겨야 되고,<br>생명과학·화학의 이해도가 전공 학습에 기초가 돼서… 수능이<br>끝나고 만약에 &#x27;내가 의대를 갈 것 같아&#x27; 하면&quot;</p>
+<p class="leel-p">&quot;수능이<br>끝나서도 생명과학·화학 공부를 계속 (해야) 하고,<br>그다음 AI (시대)든 <strong>논리적 사고력과 수학적 기초</strong>를 특히 중요하게 평가하니까.<br>&#x27;논리적 사고력&#x27;이 (중요)한데 이 말은 (무거)워요.<br>똑같아요 — 우리 (평가에서) 논리적 사고력이 뭐가 (중요)했어?&quot;</p>
+<p class="leel-p">&quot;(그) 비율이 높은 모습이 될 거라고 해요.<br>30쪽 (근처)에… 교과 전형 (1~)2장,<br>그런 형태로 **상위 10개 (대학)을 목표하는 애들은<br>무조건 수능 최저** 때문이에요.&quot;</p>
+<p class="leel-p">&quot;나는 여기에 꽂혔어.<br>너네 요즘 (성적이면) 인서울 써 볼 (수도) 있잖아.<br><strong>무조건 수능 최저</strong>야.&quot;</p>
+<p class="leel-p">&quot;그러려면 국어… 나의 목표는,<br>우리 (반에서) 대여섯 명은<br>무조건 <strong>국어 3등급 이상</strong>으로 나와야지.&quot;</p>
+<p class="leel-p">&quot;일단 다들 (3등급)을 목표로 놓고, (거기) 나오면 (좋)고.<br>이<br>목표를 (가지고) 굉장히 공부하게 되고 — <strong>3등급까지는 해 볼 만하다.</strong> 3이 몇 점이야?&quot;</p>
+<p class="leel-p">&quot;몇 개 (틀려)도 안 되니까.<br>그럼 &#x27;열 개 끝났다&#x27;고 이야기해요?<br>똑같다고 말해요.&quot;</p>
+<p class="leel-p">&quot;그러면 (넓게) 틀린 거예요.<br><strong>화작은 안 틀려야 돼.</strong> 근데 (그 학생은) 그걸 (안) 하고 있어요.&quot;</p>
+<p class="leel-p">&quot;화작을 다 (틀렸어)요.<br>그거는 공부를 안 했어요.<br>화작 안 (되)시고.&quot;</p>
+<p class="leel-p">&quot;여름방학 때 너한테 말해 주잖아.<br>맞아요.<br><strong>화작 (문제) 따로 풀어.</strong>&quot;</p>
+<p class="leel-p">&quot;많이 풀어.<br>난 솔직히 진짜 — 나 국어 선생님이니까,<br>나 진짜 국어는 (좋아해).<br>고등학교 때 진짜 잘했어.&quot;</p>
+<p class="leel-p">&quot;다른 (과목) 이렇게 나름 (3권)을 했는데,<br>수학을 못 보긴 했지만… 내가 대학 (졸업)할 때… (국어는) 경쟁률 8대 1 같은<br>경우는 (붙었)어요.<br>그래서 (대학을) 3년 하고… 3년째 (계속) 점수가<br>떨어지고 포기했습니다.&quot;</p>
+<p class="leel-p">&quot;(대학) 3년째, 중간에<br>쉬다가 다시 한 번 나오게 돼서 (지금) 있는 곳이 (교사).<br>어쨌든 공부를 어느 정도로 했냐면 — (국어는) 너무 잘했는데 (수학)은 (못)해.<br>(그래서) 국어 선생님이 (되)겠다고 선택을 한 거야.&quot;</p>
+<p class="leel-p">&quot;근데 고등학교 3학년 때 대한민국 (시중) 문제 (집)을 다 풀었어.<br>10월 달 됐는데 풀 문제들이 없었어.<br>그때는 지금처럼 (문제집이) 많지 않았거든.&quot;</p>
+<p class="leel-p">&quot;출판사가 많지 않아서 EBS 연계 강좌도 없었어.<br>그냥 문제집으로 (공부)하는 거여 가지고… 나는<br>고등학교 3학년 때 (3·4·5·6·7·8·9)월에 두 번,<br>11월에 한 번 (모의고사를) 봤는데,<br>첫째 주에 한 번 놀다가 딱 (쳐)서 (모의고사를) 열 번 봤거든.&quot;</p>
+<p class="leel-p">&quot;10번 동안 국어 한 번 (빼)고… 나는 평생 (본) 열 번 동안 <strong>항상 국어 만점</strong>이었고,<br>한 번 (만) 기억이 안 나서 어디선가 한 번 틀렸었어.&quot;</p>
+<p class="leel-p">&quot;근데 그렇게 맨날 그냥 국어 공부만 했거든.<br>나는 맨날 말해.&quot;</p>
+<p class="leel-p">&quot;내가 다른 걸, 수학을 좀 했으면 수학을 잘하지 않았을까?<br>근데 수학 공부 안 한 거야.<br>나는 딱 국어만 했어.<br>그래서 애들이 &#x27;멍청하다&#x27;고 했어.&quot;</p>
+<p class="leel-p">&quot;&#x27;야, 너는<br>어차피 수학·국어 안 해도 국어 1등 나오니까 다른 걸 해&#x27;라고 했는데,<br>그냥 국어만 맨날 했어.<br>그래서 나는 꼼꼼히 생각하기에 &#x27;내가<br>이렇게 했으니까 이렇게 나오는 거&#x27; (했)거든.<br>근데 솔직히 수학은 이렇게 해서도 안 나왔어.&quot;</p>
+<p class="leel-p">&quot;수학은 한계가 있잖아.<br>한 2등급·3등급까지는… 우리가 왜 수학이<br>그렇게 (안) 3등급 받았을까?<br>(한) 등급으로 빠지면 2등급 (나왔)을 때…&quot;</p>
+<p class="leel-p">&quot;한 번도인데 고3 내내 (더) (오르)는 게 없어.<br>중학교 (때) 3·4등급 이랬었으니까.<br><strong>국어는 투자한 만큼 해.</strong>&quot;</p>
+<p class="leel-p">&quot;(그게) 시작이에요.<br><strong>투자한 만큼 남아.</strong> 진짜야.&quot;</p>
+<p class="leel-p">&quot;우리는 결국 한국 사람이야.<br>우리의 언어적인 (직관)이 크게 담겨 있어.<br>아까 (말)했지만 (언어)라는 게 누구나 다 알아.&quot;</p>
+<p class="leel-p">&quot;맞잖아.<br>근데 외국 사람은 몰라.<br>우리는 아니까.<br>영어 공부할 때, 누가<br>알려주지 않아도 — 예를 들어 (관용 표현)을 왜 그렇게 말하는지 모르지만 답이 (뭔지)는<br>알잖아.&quot;</p>
+<p class="leel-p">&quot;봤지.<br>그것만으로도 충분해.<br>근데 솔직히 영어는 그런 게 없어.&quot;</p>
+<p class="leel-p">&quot;맞지?<br>그냥 답은 알아.&quot;</p>
+<p class="leel-p">&quot;근데 왜 그런지 모르는데, 우리 (국어)는 이렇거든.<br>그러니까 영어는 해도 알 수 없(는 부분이 있고),<br>수학은 (따로) 밟은 거고,<br><strong>국어는 하는 만큼 밟아.</strong>&quot;</p>
+<p class="leel-p">&quot;<strong>절대 배신하지 않아.</strong> 근데 그거랑 똑같다고 생각해.<br>사회도.&quot;</p>
+<p class="leel-p">&quot;맞아요.<br>(그것도) 그렇다고 생각해.<br>그것도 투자하라는 (거야).&quot;</p>
+<p class="leel-p">&quot;국어는 그건 아니지만,<br>그 둘(사회·과학)은 <strong>암기가 어느 정도 기반</strong>이 돼야 되잖아.<br>그러니까 그것도 투자한 만큼 잘 나와.<br>너네가 하려는 건 이과야.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>국어하고 과학에 목숨 걸어요.</strong> (친구도) 화학에 목숨 걸었더니 화학은 <strong>1등급</strong> 나왔어요.&quot;</p>
+<p class="leel-p">&quot;전주 (시내)도 1등급 (나왔)는데,<br>그때 (모의고사를) 여덟 번 (봤)거든.<br>보통 여덟 번 중에 국어 (만점이) 다섯 번 (나왔)나 봐.<br>6번 나오면 (수학이) 약간 (필요)한가?&quot;</p>
+<p class="leel-p">&quot;교무실에서 &#x27;선생님 (명품) 왔다&#x27;고 말할 수는 없어요.<br>(이게) 끝나나?<br>그게 이제 그런 건 안 하다가… 거의 (5개 이상은) 못 들었어.&quot;</p>
+<p class="leel-p">&quot;그러니까 거기도 마찬가지야.<br>물론 전주하고 차이점이, 걔네는 2·3등급이<br>아니겠지만… 쟤네들 보면 3 (정도) 남았어.<br>그렇게 나오면, 내가 그냥 봤을 때 **(매일) 하는<br>애들이 하면 안 돼.**&quot;</p>
+<p class="leel-p">&quot;몰라.<br>무조건 (어디) 같은 데 가서 애들이 (만나).<br>그냥 하면 나올 거야.&quot;</p>
+<p class="leel-p">&quot;그래서 **2주 (남)은<br>시점부터** 공부하다 보니까 생각보다… 결국 걔는 (수시)가<br>아니라 <strong>정시로</strong> 갈 수도 있을 거라고 생각해요.<br>이번에는 제가 (보여 드릴) 것도 많아서.<br>(걔는) 좀 머리가 있어요.&quot;</p>
+<p class="leel-p">&quot;근데 그 머리가 <strong>암기를 많이</strong> 하더라고요.<br>이해력… 국어는 아무튼 (평가) 수준이 높아지고.<br>근데 수능·모의고사는 그렇게까지 수준을 높게 요구하지 않아.&quot;</p>
+<p class="leel-p">&quot;<strong>국어도 잘해.</strong> 이해 (쪽으로) 갈수록 — 지금 이제 (국어도) 투자 (해야) 해.<br>(그런데) 투자하면 안 돼.&quot;</p>
+<p class="leel-p">&quot;그건 다 해.<br>얘는 어쨌든 잘하고 최상위권이잖아.<br>그러니까 어느 하나 놓치기 아까우니까 — 너무 (벌려) 봤는데.&quot;</p>
+<p class="leel-p">&quot;나는 (선택)이 필요하다 (고 봐).<br>그러면 <strong>국어를 먼저 (잡)고 가는 거고.</strong>&quot;</p>
+<p class="leel-p">&quot;이게 나중에… 우리가 (그렇게) 될 줄 알았어.<br>너도 역사 배웠다 (간)다고 하지만 <strong>인서울 역사교육과</strong> (까지) (올려) 해야지.<br>그리고 (초등)교육과 (도) (지원)할 수 있고.&quot;</p>
+<p class="leel-p">&quot;<strong>교원대</strong>를 왜 몰라?<br>(수원)에서 처음 들어와요?<br>오늘 <strong>교원대</strong>가 — 그러니까 사범대가 (그) 대(학)야.&quot;</p>
+<p class="leel-p">&quot;교원대는 <strong>초등교육과</strong>는 초등 (교사) (양성)이고,<br>거기는 <strong>사회교육과·역사교육과</strong> 다 있어.<br>우리 선생님들 중에도… 중학교 (교사는) (사범대) (가)면 되고 하네요.&quot;</p>
+<p class="leel-p">&quot;좋은 (사범)대는,<br>그러니까 <strong>교사 양성학교 중 (종합) 대학</strong> — 근데 그런 대학은 그냥 하나밖에<br>없어요.<br><strong>전주교대·서울교대</strong> 따로 있잖아.&quot;</p>
+<p class="leel-p">&quot;(그건) <strong>초등만</strong> 양성하잖아.<br>(초등교육과가) 있는 데가<br>이화여대 (초등교육과) 있기도 하고,<br>흔하지 않은 (것) 말고 — **여기는<br>교원대 (초등과) 중등(과)이 다 있어.** 그러니까 왜 여기를 가야 되냐면,<br>중등 (과목) 애들은 중등 (임용) (자리)를 (모)잖아…&quot;</p>
+<p class="leel-p">&quot;(교과서를) 펼쳐 보면 (경쟁)이 훨씬 높은… 그래서 얘네들은,<br>선생님들, 우리 (남편) 친구가<br>부모한테 &#x27;국어 배우라&#x27;고 하거든.<br>그 해에 졸업한 애 이름을 적을 때, 학생 이름을<br>이렇게 하게 돼 있잖아.<br>&#x27;학생 (정석)&#x27;이라고 이렇게 나오니까 부모가 엄청 (좋아)해.&quot;</p>
+<p class="leel-p">&quot;(학생이) &#x27;이건 불법 아니야?&#x27; (하)더라.<br>계속 <strong>교원대를 목표로</strong> 해야지.<br>예를 들어 (교원대가) 안 되면 (전주) (교대)를 가는<br>거지만, <strong>꿈은 크게</strong> (잡)을 필요가 있어.&quot;</p>
+<p class="leel-p">&quot;나는 근데 거기에 <strong>미래가 기본이 되는 게 국어</strong>야.<br>이렇게 싹 짚으면 (연결)되고 이게 아주 넓어져.<br>(200점)만 찍어 줘라.&quot;</p>
+<p class="leel-p">&quot;그리고 이 (등급) 찍기 힘들지 (않아)?<br>**2등급,<br>힘들지 않나요?** 근데 너도 이제 (2)등급 (찍)을 수 있을 거야.&quot;</p>
+<p class="leel-p">&quot;이 (과목은) 수학 (하는) 거에 약한 (성향)이라서 국어를 (해) 주면… 근데 솔직히 내가<br>평소에 (는) &#x27;국어 공부하라&#x27;고 못 해.<br>공부는 원래 (통상) <strong>계단식</strong>으로 올라오는 거잖아.&quot;</p>
+<p class="leel-p">&quot;<strong>겨울방학</strong> (때) 공부 — 12월 14일이잖아.<br>지금 <strong>두 달</strong> 정도, 뭐든지 <strong>투자한 만큼</strong> (나온다).<br>근데 내가<br>생각했을 때… 이거는 뭔가 조금 이렇게 도와주면 좋겠다 싶어서 그냥 그걸 하고 싶다라고 표현합니다.&quot;</p>
+<p class="leel-p">&quot;난 (그) (등급) (기준을) 적어 두고 (다시) (볼게).<br>필요하면 이거 사진 찍으러 와.<br>이거 별로 필요 없어요.<br>이렇게 추천하는 (교재는) 2022년(에) 나왔어요.&quot;</p>
+<p class="leel-p">&quot;(그날)에도 있었는데… 미국 (쪽),<br>(재정) 분야는 (미국)… (미국)과는 안 되나?&quot; *(녹음 종료)*</p>
+<h4 class="leel-sub">B. <code>음성 261214_195254</code> 파일</h4>
+<p class="leel-p">&quot;그냥 풀면 되는데, 이게 수능 바이블 같은 느낌이<br>아니라 — (문제가) 나와 있고… 요거를 할 거라서 <strong>오늘은 일단 복사(Copy)를 해 봤어.</strong>&quot;</p>
+<p class="leel-p">&quot;그리고 내일 수업 없어?<br>내일 없고, <strong>이번 주는 월요일</strong>,<br><strong>다음 주는 화·수</strong>,<br>그다음 주는 (일정을) 보면서 천천히 할 건데 — 지금은 수업 시간에 하는 것과 당연히 겹쳐.<br>근데 수업 시간에는 <strong>진짜 쉬운 것만</strong> 해.&quot;</p>
+<p class="leel-p">&quot;근데 여기서는 그거보다 <strong>심화로</strong> 들어간단 말이야.<br>그러니까 수업 시간에 듣고 이걸 들으면 이해되는 게 많아서… 이건 (수업) 한 시간에 (다) 못 해.&quot;</p>
+<p class="leel-p">&quot;(차례를) 알면 질문만… &#x27;지민아, 너희 (공부법) 알아봐.<br>어디가 끝나는지.&#x27; 어?<br>(여기) 간호대는 그렇지 않냐?<br>… 이번엔 진짜 쉬워 가지고.&quot;</p>
+<p class="leel-p">&quot;예전(에 배운 거)입니다.<br>왜냐하면 <strong>결과를 아직 몰라.</strong> 그러니까 학교 (수업을) 배우다 보니까 그냥 말할 수 없어.&quot;</p>
+<p class="leel-p">&quot;선생님 (남편) 친구 아들이… 남자 고등학교인데… &#x27;남자 어떤 거 했는지 아니?&#x27; &#x27;외국어&#x27;라고 그러죠.<br>안녕하세요?&quot;</p>
+<p class="leel-p">&quot;남자는 안 하는 (계열)이에요.<br>남성은 아니고.<br>근데 (먼저) 무대에 (올랐)을 때 — &#x27;이번에 누가 3등급 맞췄어?&#x27;&quot;</p>
+<p class="leel-p">&quot;&#x27;아,<br>선생님 그거 하나도 안 하던데.&#x27; 우선 그렇게 생각하면 안 되고… 끝나고 (수사)… **3등(급)이<br>끝이야.**&quot;</p>
+<p class="leel-p">&quot;무조건 이렇게 맞춰야 돼.<br>너네도 지금 한국사 빼고 <strong>영어가 쉽긴 하거든.</strong> 내년에는 — 작년에 영어 1등급이 <strong>4%</strong>,<br>재작년에 <strong>9%</strong>,<br>내년에 <strong>7%</strong> (수준)… 그래서 (편차가) 아주 오래 걸리는 거고.&quot;</p>
+<p class="leel-p">&quot;왜 상위권 애들한테는 시험이 (쉬우면) 불리해.<br>그냥 어려운 게 있거든.<br>영어로 시작하면 돼요.&quot;</p>
+<p class="leel-p">&quot;(그건) 절대 못 했어.<br>시험이 쉬운데, (그래도) 시험 (대비)를 해야 될 거 아니야.&quot;</p>
+<p class="leel-p">&quot;(그리고) 요즘 주말에 (바쁜) 애들이<br>많아서… 우리가 얘를 딱 보면 <strong>&#x27;하면 된다&#x27;는 걸 보여 준대요.</strong>&quot;</p>
+<p class="leel-p">&quot;솔직히 열심히 하지 않냐?<br>&#x27;언니는 놀았지&#x27;라는<br>얘기를 (들)어 보면… <strong>내신이 일단 중요하다</strong>고 봐야 되니까.<br>그게 이제 <strong>최저</strong> 준비도 해야 되니까.<br>전주에는 지금 <strong>최악의 상황</strong>인데…&quot;</p>
+<p class="leel-p">&quot;(성적이) 밀리고 싶고,<br>좋았던 것도 (1·2·3)등 (사이로) 가고,<br>중간은 다 (밀려) 버렸어.<br>꼭 끝에 (나)와.<br>갈 수 있는 느낌.&quot;</p>
+<p class="leel-p">&quot;왜냐하면 (선택) 상황이 많아져.<br>거기 (많)은데 수업을 들었거든.<br>거기는 (강사)들이 더 (유리)한 거였어.&quot;</p>
+<p class="leel-p">&quot;(강사)도 (선택)할 수 있어.<br>그래서 선배님 친구 아들이… 근데 (수능을) 끝내는 거야?&quot;</p>
+<p class="leel-p">&quot;분명히 <strong>필요한 애가 42%</strong> (늘)었어.<br>아,<br>대신 중학교 때 (부터)… 그러니까 또 약간 여기는 안 좋은데,<br>전주 (쪽) 약간 특성화에<br>이렇게 (몰)려서 이게 맞는 거 같아.<br>(바람이) 시원하게 서쪽으로 가고… 우리나라에서 하기 어렵다고.<br>여기에 근데 지금 정확히 있고 내는 방식이잖아.&quot;</p>
+<p class="leel-p">&quot;아까 여기 (30~40분)에도 이렇게 갈 거야.<br>… 예를 들어 그런 <strong>호불호가 (갈리는) 대학</strong> — (무역)대학,<br>(공연)대 (처럼)… 너무 예뻐요.&quot;</p>
+<p class="leel-p">&quot;그런 줄 알았는데 (그) (행사)는 막 그런 — <strong>이런 식의 정보가 너무 부족하더라고요.</strong> 나는 지금 너무 기분이<br>좋은데 (잘) 몰라서… (목표가) 떠오르잖아요.&quot;</p>
+<p class="leel-p">&quot;<strong>서울대 사범대</strong>랑 <strong>강원대학교</strong>,<br>그 뭐야… 지금 (분위기)들이… 서울보다 아니에요.<br>그러면 안 되면 (내려)면…&quot;</p>
+<p class="leel-p">&quot;…그 예를 들어서 <strong>삼성전자</strong>가 삼성이냐?<br>하이닉스는 뭡니까?<br><strong>서강대도 하이닉스</strong>(와 연계된 학과가 있다).&quot;</p>
+<p class="leel-p">&quot;여러분,<br>한 명만 (됐)던 (사례)… 실제로 뭐 이런 게 있잖아.<br>하이닉스는 뭡니까.<br>서강대도 하이닉스.&quot;</p>
+<p class="leel-p">&quot;힘들게… 그런 게 있어.<br>대학교 그런 데가 있으니까.<br>그런데 &#x27;회사에서 (특강을) 만들 수 있는&#x27; 그런 건 아닌 거 같아요.<br>우리가 살고 있습니다.&quot; *(계약학과를<br>과대평가하지 말라는 취지)*</p>
+<p class="leel-p">&quot;(그거랑) 똑같다.<br>대신 이제 너네들끼리 (같이) 하면, 놀지 말고 같이.<br>그래야 1년 동안 — 이런 거 솔직히 (혼자) 하면 힘들었을 것 같아요.<br>혼자서.&quot;</p>
+<p class="leel-p">&quot;(그것도) 아니었어요.<br>그리고 (길게) 날짜 보내는 게 저는 큰 게 (사) 먹었거든요.<br>근데 그게 (많)았으면 좋겠다.&quot;</p>
+<p class="leel-p">&quot;그냥 제가 얘를 놓치…&quot; *(녹음 종료)*</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-6"
+               data-idx="6"
+               data-badge="06 / 12"
+               data-part="PART 01 · 대입 특강"
+               data-title="6. 끝까지 복원하지 못한 구간">
+        <div class="card-meta">
+          <span class="meta-num">CH.06</span>
+          <span class="meta-part">PART 01 · 대입 특강</span>
+        </div>
+        
+        <h3 class="card-title">6. 끝까지 복원하지 못한 구간</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 170" class="fig-svg">
+        <rect x="10" y="10" width="580" height="150" rx="10" fill="#101014" stroke="rgba(201,169,110,0.3)"/>
+        <text x="300" y="34" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700">2028 고교 5등급제 vs 기존 9등급제 비율 비교</text>
+        <!-- Bar -->
+        <rect x="40" y="56" width="52" height="34" fill="#f59e0b"/>
+        <text x="66" y="77" text-anchor="middle" fill="#09090b" font-size="11" font-weight="700">1등급 10%</text>
+        <rect x="94" y="56" width="124" height="34" fill="#c9a96e"/>
+        <text x="156" y="77" text-anchor="middle" fill="#09090b" font-size="11" font-weight="700">2등급 24% (누적 34%)</text>
+        <rect x="220" y="56" width="166" height="34" fill="#52525b"/>
+        <text x="303" y="77" text-anchor="middle" fill="#f4f4f0" font-size="11" font-weight="600">3등급 32% (누적 66%)</text>
+        <rect x="388" y="56" width="124" height="34" fill="#27272a"/>
+        <text x="450" y="77" text-anchor="middle" fill="#a1a1aa" font-size="10">4등급 24%</text>
+        <rect x="514" y="56" width="46" height="34" fill="#18181b"/>
+        <text x="537" y="77" text-anchor="middle" fill="#71717a" font-size="10">5등 10%</text>
+        <!-- Annotation -->
+        <text x="300" y="118" text-anchor="middle" fill="#e4e4e7" font-size="11.5">기존 9등급제의 1~2등급(상위 11%)이 <tspan fill="#f59e0b" font-weight="700">5등급제 1등급(10%)</tspan> 하나로 합쳐짐</text>
+        <text x="300" y="138" text-anchor="middle" fill="#9ca3af" font-size="10.5">→ 1등급 내에서도 세특·원점수·표준편차·수능 최저로 합격이 갈림</text>
+      </svg>
+      <figcaption>그림 4 · 5등급제 등급 구간 비율 및 변별력 이동</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <p class="leel-p">아래는 음질·발음 겹침 때문에 문맥으로도 확정하지 못한 곳입니다.<br>원문 발음을 그대로 살렸으니, 기억나는 대로 대조해 보세요.</p>
+<p class="leel-p"><code>교원대</code> / / — 도입부 잡담과 세특 서론이 겹쳐 있음</p>
+<p class="leel-p"><code>교원대</code> &quot;시진핑&quot; — 대학명·인명이 아닌 다른 단어로 보이나 확정 불가</p>
+<p class="leel-p"><code>교원대</code> &quot;코합률&quot;,<br>&quot;사탕 바탕&quot; — 전형 용어로 보이나 원형 불명</p>
+<p class="leel-p"><code>교원대</code> &quot;8학년에 대여섯 번&quot; — 학년·횟수 맥락 불명</p>
+<p class="leel-p"><code>교원대</code> &quot;AAA AR&quot;, &quot;성형외과&quot; — 성취도 표 읽기 구간</p>
+<p class="leel-p"><code>교원대</code> &quot;연극이라서 패티&quot;, &quot;명품 왔다&quot; — 잡담 삽입</p>
+<p class="leel-p"><code>교원대</code> · &quot;이더리움&quot; — &#x27;2등급&#x27;으로 추정했으나 확정 아님</p>
+<p class="leel-p"><code>음성 261214_195254</code> / / — 학생 이름·대학명이 섞여</p>
+<p class="leel-p"><code>음성 261214_195254</code> 영어 1등급 비율(4%·9%·7%) — 연도 대응</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-7"
+               data-idx="7"
+               data-badge="07 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="---">
+        <div class="card-meta">
+          <span class="meta-num">CH.07</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">---</h3>
+        
+        <div class="card-content">
+          <p class="leel-p"><strong>원본(STT)</strong>: <code>korean_text_utf8.txt</code> (원본 <code>극어_original-75fd2b85…</code>,<br>24,496자 · )</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-8"
+               data-idx="8"
+               data-badge="08 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="한눈에 보는 핵심 문법 포인트">
+        <div class="card-meta">
+          <span class="meta-num">CH.08</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">한눈에 보는 핵심 문법 포인트</h3>
+        
+        <div class="card-content">
+          <h4 class="leel-sub">1. 음운·음절</h4>
+<p class="leel-p"><strong>음운</strong>: 뜻을 구별해 주는,<br>더 작게 분석되지 않는 가장 작은 말소리 단위.</p>
+<p class="leel-p"><strong>분절 음운</strong>(자음·모음·반모음) + <strong>비분절 음운</strong>(장단) = 음운.</p>
+<p class="leel-p">음운이 모여 <strong>음절</strong>.<br>모음만 홀로 설 수 있고, 자음·반모음은<br>모음과 결합해야 발음됩니다.</p>
+<p class="leel-p">우리나라에서 <strong>모음이 가장 중요</strong>하고,<br>시험에는 <strong>반모음</strong>이 가장 많이 나옵니다.<br>비분절 음운(장단)은 실제로 거의 쓰지 않아 출제 빈도가<br>낮습니다.</p>
+<h4 class="leel-sub">2. 음소 vs 운소 (용어)</h4>
+<table class="leel-table"><tr><th>용어</th><th>다른 이름</th><th>내용</th></tr><tr><td>음소</td><td>분절 음운</td><td>자음·모음·반모음</td></tr><tr><td>운소</td><td>비분절 음운</td><td>장단(긴소리·짧은소리), 성조, 강세</td></tr></table>
+<p class="leel-p">장단으로 뜻을 구별하는 대표 언어가 한국어, <strong>성조</strong>는<br>중국어, <strong>강세</strong>로 뜻을 가르는 아프리카 언어도 있음.</p>
+<h4 class="leel-sub">3. 최소 대립쌍 ★시험 단골</h4>
+<p class="leel-p"><strong>한 개의 음운만 다른 두 단어</strong> (예: <strong>살 / 칼</strong> — ㅅ과 ㅋ).</p>
+<p class="leel-p"><strong>조건: 두 단어의 음운 개수가 같아야</strong> 성립합니다.<br>(교재 밑줄 포인트)</p>
+<p class="leel-p">예: <strong>가슴 / 사슴</strong> → ㄱ·ㅅ만 다르고 음운 수 같음 → 성립.</p>
+<p class="leel-p">개수가<br>다르면 성립하지 않음 → 수능 선지에서 &quot;개수 다른 짝&quot;을 최소 대립쌍이라고 슬쩍 내는<br>함정이 자주 나옵니다.</p>
+<h4 class="leel-sub">4. 자음 분류 — 조음 위치</h4>
+<table class="leel-table"><tr><th>위치</th><th>다른 이름</th><th>해당 자음</th></tr><tr><td>양순음</td><td>입술소리</td><td>ㅂ, ㅃ, ㅍ, ㅁ</td></tr><tr><td><strong>치조음</strong></td><td><strong>잇몸소리 · 치경음</strong></td><td>ㄷ, ㄸ, ㅌ, ㄴ, ㄹ, ㅅ, ㅆ</td></tr><tr><td>경구개음</td><td>구개음</td><td>ㅈ, ㅉ, ㅊ</td></tr><tr><td>연구개음</td><td>여린입천장소리</td><td>ㄱ, ㄲ, ㅋ, ㅇ(받침)</td></tr><tr><td>후음</td><td>목청소리</td><td>ㅎ</td></tr></table>
+<blockquote class="leel-quote">★ **2022 개정 EBS 교재가 &#x27;치경음&#x27;이라는</blockquote>
+<blockquote class="leel-quote">표기를 처음 썼습니다.** 선생님이 놀란 지점 — 원래 학교 문법은 &#x27;치조음(치음)&#x27;이라 하는데,</blockquote>
+<blockquote class="leel-quote">교재에 &#x27;치경음&#x27;이</blockquote>
+<blockquote class="leel-quote">실렸다는 건 <strong>수능에 &#x27;치경음&#x27;으로 출제될 수 있다</strong>는 뜻.</blockquote>
+<blockquote class="leel-quote">두 이름을 다 알아 둘 것.</blockquote>
+<blockquote class="leel-quote">※ &#x27;경구개음&#x27;도 교재에선 그냥 &#x27;구개음&#x27;으로 많이 씁니다.</blockquote>
+<h4 class="leel-sub">5. 음성적 구개음화 vs 음운적 구개음화 ★점선 박스(최고난도)</h4>
+<table class="leel-table"><tr><th>구분</th><th>내용</th><th>표기</th></tr><tr><td>음운적 구개음화</td><td>ㄷ + 이/반모음 → ㅈ (해돋이 [해도지])</td><td><strong>표기가 바뀜</strong></td></tr><tr><td>음성적 구개음화</td><td>ㄴ·ㄹ·ㅅ이 이/반모음 앞에서 소리만 구개음 [ȵ][ȴ][ɕ]로 바뀜 (&#x27;니&#x27;의 ㄴ, &#x27;리&#x27;의 ㄹ)</td><td><strong>표기는 그대로</strong></td></tr></table>
+<p class="leel-p">왜 ㄴ·ㄹ·ㅅ만 표기가 안 바뀌나?<br><strong>ㅈ 자리를 ㄷ이 이미 가져갔기 때문</strong>.<br>나머지는 갈 자리가 없어 소리만 바뀝니다.</p>
+<p class="leel-p">학교 문법은 <strong>음성적 구개음화를 다루지 않지만</strong>,<br>교재가 점선 박스(최고 난이도)에<br>넣었으니 <strong>출제 가능</strong>.</p>
+<h4 class="leel-sub">6. 조음 방법 — 파열음의 3단계</h4>
+<p class="leel-p"><strong>파열음</strong>: 폐쇄 → 지속(유지) → 파열,<br><strong>3단계</strong>를 거칩니다.<br>(예: ㅂ — 두 입술을 막고 → 힘을 주어 유지하고 → 터뜨린다)</p>
+<p class="leel-p"><strong>마찰음</strong>: 좁힌 틈으로 공기를 흘려 보냄 → **3단계를<br>거치지 않음**.<br>이 차이가 시험에 나온 적 있음.</p>
+<p class="leel-p">조음 방법 갈래: 파열음 · 마찰음 · 파찰음 · 비음 · 유음.</p>
+<h4 class="leel-sub">7. 평음·경음·격음과 음운 변동 이름</h4>
+<table class="leel-table"><tr><th>갈래</th><th>한자어</th><th>관련 변동</th></tr><tr><td>예사소리</td><td><strong>평음</strong></td><td>음절의 끝소리 규칙 = <strong>평파열음화</strong></td></tr><tr><td>된소리</td><td><strong>경음</strong></td><td>된소리되기 = <strong>경음화</strong></td></tr><tr><td>거센소리</td><td><strong>격음(유기음)</strong></td><td>거센소리되기 = <strong>유기음화</strong> = <strong>자음축약</strong></td></tr></table>
+<p class="leel-p">음절의 끝소리 규칙 대표음 <strong>7개</strong>(ㄱ·ㄴ·ㄷ·ㄹ·ㅁ·ㅂ·ㅇ).</p>
+<p class="leel-p">된소리 표시: 쌍비읍·쌍시옷·쌍지읒·쌍디귿·쌍기역.</p>
+<p class="leel-p">유기음화 예: ㄱ+ㅎ → ㅋ (좋고 [조코]), ㅎ+ㄷ → ㅌ.</p>
+<p class="leel-p"><strong>용어는 출제 교수 취향</strong>이라 &#x27;유기음화&#x27;와 &#x27;자음축약&#x27;을 둘 다 알려 주신 것.</p>
+<h4 class="leel-sub">8. 히읗(ㅎ)의 세 가지 속성 ★점선 박스</h4>
+<p class="leel-p"><strong>2015 교육과정까지</strong>: ㅎ을 <strong>예사소리(평음)</strong>로 기술.</p>
+<p class="leel-p"><strong>2018년 국립국어원 표준어 규정 해설</strong>: 평음·경음·격음 <strong>구분을 없앰</strong> → 학술적 문제를 비켜 감.</p>
+<p class="leel-p"><strong>2022 개정 교재</strong>: 표에서 ㅎ을 어느 칸에도 넣지 않고 따로 묶어 놓음 → <strong>평음·경음·격음 세 속성을 다 가진 것</strong>으로 봄.</p>
+<p class="leel-p">근거: ㅎ과 평음이 만나 유기음으로 축약될 때(ㄱ+ㅎ→ㅋ),<br>유기성을<br>제공한 쪽이 ㅎ이라고 볼 수 있어 세 속성을 다 인정.</p>
+<h4 class="leel-sub">9. 모음 — 원순 모음의 정의 ★점선 박스</h4>
+<p class="leel-p">통상 정의 &quot;입술이<br>둥글게 되는 모음&quot;은 <strong>정확하지 않음</strong> — **[ㅏ]를<br>발음할 때도 입술은 둥글게** 되기 때문.</p>
+<p class="leel-p">최근 정리: **&quot;입술을 오므리다 / 입술이<br>둥글게 모아지다&quot;** 가 더 정확.</p>
+<p class="leel-p">빈칸 함정: <strong>&quot;후설 원순 저모음은 없다&quot;</strong> (ㅗ·ㅜ는 중·고모음).<br>전설 원순 모음(ㅟ 등)은 있음.</p>
+<h4 class="leel-sub">10. 반모음과 이중모음</h4>
+<p class="leel-p"><strong>반모음(반자음)</strong>: 혼자 발음 불가, 모양은<br>모음과 같으나 아주 짧게.<br>&#x27;반달짜리 모음&#x27;.</p>
+<p class="leel-p"><strong>단모음</strong>: 입술 모양이 발음 중 변하지 않음.<br><strong>이중모음</strong>: 변함.</p>
+<p class="leel-p">[ㅑ] = ㅣ+ㅏ를 빠르게 → 이때 ㅣ가 <strong>반모음(j)</strong>.</p>
+<p class="leel-p">표 구성: <strong>j계열</strong>(ㅑ·ㅒ·ㅕ·ㅖ·ㅛ·ㅠ),<br><strong>w계열</strong>(ㅘ·ㅙ·ㅝ·ㅞ·ㅟ),<br>그리고 <strong>ㅢ</strong> 하나.</p>
+<h4 class="leel-sub">11. &#x27;ㅢ&#x27; — 유일한 하향 이중모음 ★시험 최다</h4>
+<p class="leel-p">현대 국어 이중모음은 대부분 <strong>상향</strong>(반모음이 먼저),<br><strong>하향은 ㅢ 하나뿐</strong>.</p>
+<p class="leel-p">ㅢ는 &#x27;ㅡ+ㅣ&#x27;인데 **한국어에 ㅡ의 반모음이<br>없어서** 앞이<br>반모음이 될 수 없음 → 거꾸로(하향) 구조.</p>
+<p class="leel-p">그래서 **온전히 [ㅢ]로 발음되는<br>경우가 적어 지위가 매우 불안정**.</p>
+<p class="leel-p">표준 발음: <strong>단어 첫머리 → [의]</strong>,<br><strong>자음 뒤 → [이]</strong>(희망 [히망]),<br><strong>조사 &#x27;의&#x27; → [에]</strong>.</p>
+<p class="leel-p">대표 예: <strong>민주주의의 의의</strong>.</p>
+<p class="leel-p">2022 개정은 <strong>&quot;일반적으로 하향 이중모음으로 본다&quot;</strong> 로 정리(예전엔 &quot;상향도 하향도 아니다&quot;로 배움) → <strong>새 기준으로 문제 낼 수 있음</strong>.</p>
+<h4 class="leel-sub">12. 표준 발음법 공략</h4>
+<p class="leel-p">조항보다 <strong>예시 단어</strong>가 핵심.<br>수능은<br>교재에 실린 <strong>몇백 개 예시 단어 안에서만</strong> 돌고 돕니다.</p>
+<p class="leel-p">2·3단원(음운·음운 변동)을<br>확실히 하면 뒤의 표준 발음법은 복습 없이도 풀립니다.</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-9"
+               data-idx="9"
+               data-badge="09 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="진도·학습 계획 (선생님 안내)">
+        <div class="card-meta">
+          <span class="meta-num">CH.09</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">진도·학습 계획 (선생님 안내)</h3>
+        
+        <div class="card-content">
+          <p class="leel-p">오늘 <strong>32쪽</strong>까지 진행.<br>12월까지 <strong>문장까지</strong> 끝내는 것이 목표.</p>
+<p class="leel-p"><strong>2단원·3단원만 확실히</strong> 잡고 가면 되고,<br><strong>5단원(국어의 변화·맞춤법·표준어·표준 발음법)</strong> 은<br>끝부분이라 금방 합니다.</p>
+<p class="leel-p"><strong>중세 국어는 일단 포기</strong> — 외울 게 많아서 **내년 여름방학에<br>몰아서**.<br>훈민정음부터 보면 중세 국어가 잡힙니다.</p>
+<p class="leel-p">교재는 <strong>140쪽까지</strong>, <strong>하루 10쪽</strong>씩.</p>
+<p class="leel-p">수업은 <strong>기초만</strong>, 이 심화 특강은 그 위에 얹는 것.<br>수업 듣고 이걸 들으면 이해가 확 됩니다.</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-10"
+               data-idx="10"
+               data-badge="10 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="타임라인별 교정 본문">
+        <div class="card-meta">
+          <span class="meta-num">CH.10</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">타임라인별 교정 본문</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 210" class="fig-svg">
+        <rect x="10" y="10" width="580" height="190" rx="10" fill="#101014" stroke="rgba(201,169,110,0.3)"/>
+        <text x="300" y="34" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700">국어 단모음 체계 10모음 (혀의 앞뒤 · 높낮이 · 입술 모양)</text>
+        <!-- Table grid -->
+        <line x1="120" y1="50" x2="560" y2="50" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+        <line x1="120" y1="90" x2="560" y2="90" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <line x1="120" y1="130" x2="560" y2="130" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+        <line x1="120" y1="170" x2="560" y2="170" stroke="rgba(201,169,110,0.4)" stroke-width="1"/>
+        <line x1="340" y1="50" x2="340" y2="170" stroke="rgba(201,169,110,0.35)" stroke-width="1"/>
+        <!-- Headers -->
+        <text x="230" y="66" text-anchor="middle" fill="#e6ca85" font-size="11" font-weight="700">전설 모음 (평순 / 원순)</text>
+        <text x="450" y="66" text-anchor="middle" fill="#e6ca85" font-size="11" font-weight="700">후설 모음 (평순 / 원순)</text>
+        <text x="70" y="114" text-anchor="middle" fill="#9ca3af" font-size="11">고모음</text>
+        <text x="70" y="148" text-anchor="middle" fill="#9ca3af" font-size="11">중모음</text>
+        <text x="70" y="182" text-anchor="middle" fill="#9ca3af" font-size="11">저모음</text>
+        <!-- Vowels -->
+        <text x="230" y="114" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">ㅣ  ·  ㅟ</text>
+        <text x="450" y="114" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">ㅡ  ·  ㅜ</text>
+        <text x="230" y="148" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">ㅔ  ·  ㅚ</text>
+        <text x="450" y="148" text-anchor="middle" fill="#f4f4f0" font-size="13" font-weight="700">ㅓ  ·  ㅗ</text>
+        <text x="230" y="182" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">ㅐ</text>
+        <text x="450" y="182" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="700">ㅏ</text>
+      </svg>
+      <figcaption>그림 5 · 현대 국어 단모음 10개 체계도 (키위주스 해금 / 외래어 제외 표준)</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <h4 class="leel-sub">A. 수업 준비</h4>
+<p class="leel-p">(잡음) &quot;아주 잘 올라갔잖아…&quot;</p>
+<p class="leel-p">&quot;지금 집에 안 넘어가야 되는데.<br>집에 뭐 하려고 그러냐고?<br>아, 오늘 괜찮아.&quot;</p>
+<p class="leel-p">&quot;한국사도 확인해야 되니까.<br>아 그렇더라고.<br>뭐야?&quot;</p>
+<p class="leel-p">&quot;오늘 책이 와서—&quot;</p>
+<p class="leel-p">&quot;아, 이거 (선물) 아니지?&quot;</p>
+<p class="leel-p">(대화) &quot;네.&quot; / &quot;다 풀었어?&quot; &quot;아니요.&quot; &quot;나도 내일 잘하겠지?&quot;</p>
+<p class="leel-p">&quot;그 당시에 국어 문제집 다 (풀었)거든요.&quot;</p>
+<p class="leel-p">&quot;그러니까 다른 공부를 안 (한) 애가 많았습니까?<br>(문제집을) 가져가셨지.<br>애들이 맨날 (뭐라고) 했어.&quot;</p>
+<p class="leel-p">&quot;그건 다른 거 공부 좀 해.<br>이거 보면 <strong>사례를 일부러 뽑은 이유</strong>가,<br>딱 봐도 &#x27;뭐 한다&#x27; — 네 문제 나올 거야.&quot;</p>
+<p class="leel-p">&quot;뭐랑 뭐가 나올 것 같아?<br>**단어라든가,<br>문장이라든가.** (음운이) 더 (중요하고).&quot; *(학생 답을 받아 넘기는 구간)*</p>
+<p class="leel-p">&quot;<strong>5단원 국어의 변화</strong>,<br>그다음에 (국어의) (발전),<br>맞춤법·표준어·<strong>표준 발음법</strong> — 거기 딱 나올 거 아니야.<br>근데 우리 지금 <strong>오늘까지 32쪽</strong>까지 했어.<br>수업 시간에 오늘 (그 부분)까지 했잖아.&quot;</p>
+<p class="leel-p">&quot;(일부는) 아직 안 했는데,<br>(그건) 빨리 (끝내)고 이제 여기를 쭉 갈 예정이에요.<br>그래서 12월까지 여기 뒤에는 못 하고 <strong>문장까지</strong> 끝내려고 해.&quot;</p>
+<p class="leel-p">&quot;문장까지밖에 (못) 갈 걸.<br>그리고 이 책 그대로 갖고 있다가 <strong>2월 달에도 (다시)</strong> 하지.<br>그러면 그때 여기 뒤에 좀 더 하든가.<br>2·3단원만 <strong>완벽하게</strong> 하면 되니까,<br><strong>2단원·3단원만 복습</strong>한다고 생각하면 돼.&quot;</p>
+<p class="leel-p">&quot;<strong>2단원·3단원만 확실히</strong> 잡고 가면,<br>위에 (5단원) 맞춤법이 딱 끝에 있잖아.<br>거기는 할 수 있어.<br>일단 <strong>중세 국어는 약간 포기</strong>하고 있어.&quot;</p>
+<p class="leel-p">&quot;왜냐면 중세 국어는 <strong>외워야</strong> 되거든.<br>그러니까 내년 <strong>여름 방학 때 중세 국어 한번 쫙</strong> 하면 되지 않나,<br>그런 생각이야.&quot;</p>
+<p class="leel-p">&quot;훈민정음 (부터) 해 가지고 &#x27;어떻게 생긴 게 중세 국어&#x27;란 느낌은<br>있잖아.<br>그러니까 일단 (중세 국어는) 두고,<br>중세 국어 (안)에 <strong>음운·단어·문장·어휘</strong> 있잖아.&quot;</p>
+<p class="leel-p">&quot;그래서 아마 그렇게 어렵지 않았을 거야.<br><strong>현대 국어가 확실히 되면</strong> (되고).<br>그래서 딱 왼쪽에 있는 **2단원·3단원을<br>확실히** 알고 간다, 라고 보면 돼.<br>넘겨서 말소리(음운) 봐 볼게.&quot;</p>
+<p class="leel-p">&quot;<strong>8쪽</strong> 보면 하나씩 받아 적고.<br>수업할 때 **10쪽에 있는 표는<br>외웠다**고 생각하고 (들어).&quot;</p>
+<h4 class="leel-sub">B. 음운과 음절</h4>
+<p class="leel-p">&quot;이거 그냥 칠판 아니?<br>책상에 하나 (그려) 놔.<br>안 외우지 마.<br>가 보면 (음운)이 (나와).<br>위에 <strong>원리 특강</strong> 뭐야?<br>여기에 <strong>핵심</strong>이야.&quot;</p>
+<p class="leel-p">&quot;거기 있는 것 중에 모르는 게 뭐 있는지 체크해 봐.<br>**&#x27;인간은 언어에서 분석할 수 있는 가장 작은<br>말소리의 단위인 음운&#x27;** 이라고 해.<br>음운은 소리를<br>분리해서 인식할 수 있는 <strong>분절 음운</strong>과,<br>분절 음운에 얹힌 소리의 특성인 <strong>비분절 음운</strong>으로 나뉘어.<br>분절 음운은 다시 <strong>자음·모음·반모음</strong>이 있고,<br>하나 이상의 모음이 자음·반모음과 합쳐져서 독립적으로 발음할 수 있는 최소 단위인 <strong>음절</strong>이 되지.<br>(여기까지) 해서 모르는 (게) 없어야 돼.<br>당연히 있겠지?&quot;</p>
+<p class="leel-p">&quot;<strong>음절</strong>이 뭐 (고),<br><strong>비분절 음운</strong> — 이런 거 못 들었잖아.&quot;</p>
+<p class="leel-p">&quot;음운이 결국 <strong>음절</strong>이 되는 거야.<br>근데 음운에서 <strong>분절 음운</strong>과 <strong>비분절 음운</strong>이<br>있다고 했잖아.&quot;</p>
+<p class="leel-p">&quot;분절 음운의 종류를 <strong>세 개</strong>로 보는 거야.<br><strong>자음</strong>, 그다음 <strong>모음</strong>,<br>그다음 (반모음) — 입 안에서 (수업) 시간에 한 (그것).<br>이렇게 세 개가 있어요.&quot;</p>
+<p class="leel-p">&quot;(비분절 음운)은 하나가 있어.<br>수업 시간에 했지.<br><strong>장단</strong> — 긴 소리·짧은 소리.<br>장단은 이렇게 있다고 보면 돼.&quot;</p>
+<p class="leel-p">&quot;근데 얘네들의 공통적인 특징이 뭐야?<br>**음운은 뭐를 구별해 준다?<br>뜻을 구별해 준다.** 그렇게 뜻을 (구별하)지만,<br><strong>모음을 제외하고는 독립적으로 다 쓰일 수가 없어.</strong>&quot;</p>
+<p class="leel-p">&quot;그러니까 음운이 모여져야 뭐가 되는 거야?<br><strong>음절</strong>이 되는 거야.<br>이해됐지?&quot;</p>
+<p class="leel-p">&quot;그래서 우리나라에서는 <strong>모음이 제일 중요</strong>해요.<br>그런데 (입 안에서) 수업을<br>했지만 제일 특이한 애는 <strong>반모음</strong>이야.<br>그러니까 <strong>반모음이 시험 문제에 제일 많이 나오</strong>고,<br><strong>비분절 음운(장단)은</strong> 현실에서 거의 안 쓰니까 출제가 안 되지.&quot;</p>
+<p class="leel-p">&quot;&#x27;눈&#x27; &#x27;눈&#x27; 이런 거 안 한단 말이야.&quot;</p>
+<p class="leel-p">&quot;음운은 계속 말하지만, **단어의 뜻을<br>구별해 주고 더 작은<br>단위로 분석이 안 되는** — 그러니까 제일 작은 애야.<br>그런 작은 애를 <strong>음운</strong>이라고 해.&quot;</p>
+<p class="leel-p">&quot;그래서 음운이 뜻을<br>구별해 준다고 했으니까 — <strong>살</strong>과 <strong>칼</strong>은 단어 첫머리에 온 <strong>시옷과 키읔</strong>에<br>의해서 뜻이 구별되는데, 시옷과 키읔은 더 작은<br>단위로 나눌 수가 없어.<br>그런 상태를 <strong>최소 대립쌍</strong>이라고 해.<br>이것도 많이 나오는 거야.<br><strong>최소 대립쌍</strong>은<br>뭐냐면 살·칼 — 다 똑같고 <strong>음운 하나만</strong> (다른) 거.<br>그런 짝꿍, 그게 최소 대립쌍이야.&quot;</p>
+<p class="leel-p">&quot;밑에 문단을 읽으면 **&#x27;최소 대립쌍을<br>이루는 두 단어의 음운 개수는<br>동일하다.&#x27;** 이 밑줄 쳐.<br><strong>이게 제일 중요</strong>해요.<br>음운의 개수는 동일해요.&quot;</p>
+<p class="leel-p">(확인 문제) &quot;예를 들어서 — <strong>꼬리</strong>, (사과·아빠)…&quot;</p>
+<p class="leel-p">&quot;누가 (발표) 할래?<br>여기 (나와).&quot; *(문제 풀이 진행)*</p>
+<p class="leel-p">&quot;우리 반은 오늘 <strong>이중모음</strong> 수업을 해서 — 이중모음 하나는 (반모음+모음) <strong>두 개</strong>라고 생각할 수 있지.<br>그러니까 (어떤 건) <strong>네 개</strong>, 어떤 건 <strong>세 개</strong>…&quot;</p>
+<p class="leel-p">&quot;중요해.<br><strong>모음 위에 쓰인 이응은 (음가가) 아니다.</strong> 중세 국어 할 때 외우는데 — 우리가<br>배우는 <strong>초성 이응</strong>은<br>이렇게 생긴 이유가 따로 있어요.<br>이거는 <strong>음가가 없는 이응</strong>이고,<br>이건 <strong>음가가 있는 이응</strong>이거든.&quot;</p>
+<p class="leel-p">&quot;그러니까 (예를 들어) &#x27;앙&#x27;이라는 단어가 있어.<br>여기에서 음가를 가지고 있는 (받침) 이응밖에 없어.<br>이건 없는 거야.<br>그러니까 원래 쓸 때 이렇게 써야 돼.<br>근데 (모양이) 허전하니까 그냥 동그라미를 그려 준 거예요.&quot;</p>
+<p class="leel-p">&quot;그래서 나는 이렇게 표시할 때 (괄호) 표시해 버려.<br>이렇게 된 거나 마찬가지야.<br>그래서 <strong>이응은 받침에 있을 때만 음가가 있어.</strong>&quot;</p>
+<p class="leel-p">&quot;그래서 이건 달라.<br>그러니까 당연히 이거는 이응의 개수를 쳐 (줘야) 해.<br>이건 <strong>세 개</strong>예요.&quot;</p>
+<p class="leel-p">&quot;밑에 <strong>확인 문제</strong>를 바로 풀면 — 최소 대립쌍 (찾기).&quot;</p>
+<p class="leel-p">&quot;<strong>최소 대립쌍은 한 개의 음운 빼고 다 똑같아야</strong> 돼.&quot;</p>
+<p class="leel-p">&quot;(예) <strong>가슴·사슴</strong>이야?<br>기역과 시옷 빼고 다 똑같아.<br><strong>뜻이 달라져야</strong> 돼.<br>가슴과 사슴이 다르다고 하잖아 → (성립).&quot;</p>
+<p class="leel-p">&quot;그러면 3번 — (예시로 든 &#x27;고리·오리&#x27; 계열은) **아니야.<br>음운의 개수가<br>다르잖아.** (한쪽은) 네 개인데 (다른 쪽은) 세 개잖아.&quot;</p>
+<p class="leel-p">&quot;그럼 **최소 대립쌍이<br>성립이 안 돼.<strong> 이런 것도 수능에서 선지로 나오면 </strong>진짜 많이<br>틀려요.<strong> 그래서 문법은 애들이 생각보다 </strong>기초를<br>몰라서** 다 틀려.&quot;</p>
+<p class="leel-p">&quot;어려운 건 다 맞고.<br>그래서 <strong>최소 대립쌍 개념</strong>을 알고 있어야 돼.&quot;</p>
+<h4 class="leel-sub">C. 음소와 운소</h4>
+<p class="leel-p">&quot;그 밑에 아까 음운의 종류를 (표로) 나오는데,<br>항상 가로지고 나오면 &#x27;안 중요하다&#x27;고 생각하는데 <strong>중요</strong>하니까 외워야 돼.<br><strong>분절 음운을 음소</strong>라고 해.<br>이것도 같이 알고 있어야 돼.&quot;</p>
+<p class="leel-p">&quot;<strong>비분절 음운은 운소</strong>라고 해.<br>그래서 (기호로) 표현된 거야.<br>분절 음운은 자음·모음·반모음이고, (기호로) 그려지는 거야.&quot;</p>
+<p class="leel-p">&quot;비분절 음운은 대표적인 게 우리나라는 <strong>장단</strong>밖에 없어요.<br>근데 중국 (말)에 뭐가 있지?<br><strong>성조</strong>가 있으니까.&quot;</p>
+<p class="leel-p">&quot;걔네들은 <strong>성조</strong>로 뜻 구별하잖아.<br>우리나라는 솔직히 이걸로 (거의) 구별 안 해.<br>걔네들은 그거 해.&quot;</p>
+<p class="leel-p">&quot;그 나라(들)는 그것도 있고 <strong>강세</strong>로 구별하는<br>아프리카 언어도 있대.<br>그러니까 우리는 (장단)밖에 없어.<br>다른 거는 없어.&quot;</p>
+<p class="leel-p">&quot;뜻 (구별은) 못 했죠.<br>이렇게 있는데, <strong>음소·운소</strong>라고도 한다.&quot;</p>
+<p class="leel-p">&quot;이쪽이 <strong>음소</strong>지, 이게 <strong>운소</strong>지.<br>맨날 음소 — 이거잖아.<br>그래서 이 앞자를 줄여서 <strong>음운</strong>이라고 하는 거야.&quot;</p>
+<p class="leel-p">&quot;아 그래서 음운이야.<br>그러니까 <strong>운소</strong>라는 말도 당연히 알고 있어야 되겠지.<br>시험에도 (용어로) 나올 때가 있고 (표로) 나올 때도 있어요.&quot;</p>
+<p class="leel-p">&quot;또 머릿속에 넣었지.<br>요거는 <strong>음운과 음소·운소가 다른 거</strong>다 — (분절이면 음소,<br>비분절이면 운소).&quot;</p>
+<p class="leel-p">&quot;여기까지만 기억해도 돼.<br>아마 요런 이론은 <strong>선지에 (용어로) 대부분 나올 가능성</strong>이<br>높으니까.&quot;</p>
+<p class="leel-p">&quot;국어는 **절대 (용어만) 외워서 문제가<br>나오지 않아.** 그냥 단어로, 그렇게 하는 게 나오는<br>거니까.<br>여기 (2단원은) 빠르게 넘어갈 (수 있)어.<br>(다) 했던 거니까.&quot;</p>
+<h4 class="leel-sub">D. 자음 체계와 &#x27;치경음&#x27;</h4>
+<p class="leel-p">&quot;그쪽에 <strong>자음</strong>이 (나와).<br>두 번째 줄에 &#x27;<strong>방해를 받으면서 만들어지는 소리</strong>&#x27;다.<br>맞지?<br>맨 밑에 줄에 &#x27;**자음은 홀로 발음되지 못한다.<br>반드시 모음과 결합해야 된다.**&#x27; 했고.&quot;</p>
+<p class="leel-p">&quot;<strong>자음 체계</strong>는 그 방해 (과정)을 <strong>발음 기관</strong>을 통해 하는데 — <strong>양순음</strong>(입술),<br><strong>치조음</strong>(잇몸), <strong>경구개음</strong>(센입천장),<br><strong>연구개음</strong>, <strong>후음</strong>.&quot;</p>
+<p class="leel-p">&quot;솔직히 <strong>&#x27;치경음&#x27;이라고 하는 책은 없는데</strong>,<br>이 책을 보고 일단 놀란 거 하나가 <strong>&#x27;치경음&#x27;이 써 있다</strong>는 거야.<br>이게 지금 <strong>2022 개정</strong> (교재)에서 EBS가 처음 내는 건데,<br>&#x27;치경음&#x27;이라고 써 있다는 건 <strong>수능에 &#x27;치경음&#x27;이라고 나올 수도 있다</strong>는<br>뜻이거든.<br>나는 솔직히 &#x27;치경음&#x27;이라는<br>단어를 대학 때 들어 보고 한 번도 수업 시간에 써 본 적이<br>없는데, 이게 나와서 (놀랐어).<br>근데 원래는 <strong>&#x27;치조음&#x27; 혹은 &#x27;치음&#x27;</strong> 이라고 했었어.&quot;</p>
+<p class="leel-p">&quot;근데 &#x27;치경음&#x27;이라고 (만) 설명 안 하고 (두 이름을 같이) 쓰고 있지.<br>그다음에 <strong>경구개음은 그냥 &#x27;구개음&#x27;</strong> 이라고도 많이 해.<br>그래서 <strong>구개음화</strong>.<br>그다음에 <strong>후음</strong>은 &#x27;후음&#x27; 또는 <strong>&#x27;목청소리&#x27;</strong> 라고 해.<br>수업 시간에 한 거지.<br>이걸 뒤에 표를 올린 거잖아.&quot;</p>
+<p class="leel-p">&quot;또 하나 있는 게, 여러 (가지) 것까지 수능에<br>나올까 싶은 (게) — 이 책은<br>전체적으로 보면 <strong>점선 네모 박스</strong>가 있어요.<br>이거는 <strong>최고 난이도</strong>예요.<br>그냥 참고로 나온 게 아니고, 이 책에<br>가끔씩 쭉 넘겨 보면 <strong>점선 박스</strong>가 간혹 있거든.&quot;</p>
+<h4 class="leel-sub">E. 점선 박스 ① — 음성적 구개음화</h4>
+<p class="leel-p">&quot;여기도 있고 (저)기도 있고.<br>그래서 이 점선 박스에서 내 생각에는 <strong>최고 난이도로 문제가 나올 것 같은 느낌</strong>이<br>드는데 — 일단 읽어 볼게.<br>(어렵)지만 읽어 볼게.<br>&#x27;<strong>조음 위치에 따른 음운 분류</strong>&#x27; — 자,<br>&#x27;조음 위치&#x27;가 뭐지?&quot;</p>
+<p class="leel-p">&quot;(바로) 한다.<br><strong>음운이 실제 발음되어 나온 물리적 소리를 &#x27;음성&#x27;</strong> 이라고 해요.&quot;</p>
+<p class="leel-p">&quot;난 지금 <strong>음성</strong>으로 말하고 있어.<br><strong>음성은 주변 음성의 영향을 받아 음운의 일반적 분류와 다를 수 있어.</strong> 가령 (ㄹ을) 더 먼저 설명하면 &#x27;라라라&#x27; — &#x27;라&#x27;의 ㄹ과 &#x27;라&#x27;의 ㄹ은 (위치가) 달라.&quot;</p>
+<p class="leel-p">&quot;(어두의) <strong>ㄹ</strong>과 (모음 사이의) <strong>ㄹ</strong>은<br>이렇게 달라.<br>(영어) R과 L처럼 다르지.<br>영어 (발음) 배우잖아.<br>그거라고 생각하면 돼요.&quot;</p>
+<p class="leel-p">&quot;**첫 번째 위치에<br>위치한 ㄹ<strong>과 (모음 사이 ㄹ)은 </strong>표기는 똑같아.<br>발음이 달라.** 그걸 지금 말하는 거야.&quot;</p>
+<p class="leel-p">&quot;여기 보면 <strong>ㄴ·ㄹ·ㅅ은 치조음</strong>이지만, **이<br>모음이나 반모음 앞에<strong> (오면) — 아까 (반모음) 집 (이야기) 했는데 — </strong>실제 발음은<br>음성적으로 구개음이 된다.<strong> 이를 </strong>음성적 구개음화**라고 한다.&quot;</p>
+<p class="leel-p">&quot;원래 <strong>구개음화</strong>는 <strong>ㄷ이 이(모음)를 만나 ㅈ이 되는</strong> 것 — **음운이<br>바뀌는 음운적 구개음화**.<br>요거를 배우는데, **학교 문법에서는 음성적 구개음화를<br>다루지 않는다**라고 했어.<br>이 말이 무슨 말이냐면 — 이 표를 잠깐 보면.&quot;</p>
+<p class="leel-p">&quot;자, <strong>디귿</strong>이 <strong>이 모음이나 반모음</strong>을<br>만나면 <strong>지읒</strong>이 되는 거지.&quot;</p>
+<p class="leel-p">&quot;<strong>해돋이</strong>였잖아.<br>&#x27;해돋이&#x27; — 디귿이 이를 만나서 &#x27;해도지&#x27;가 되잖아.<br>디귿은 <strong>치조음</strong>이지.<br>이를 만나면 <strong>지읒(구개음)</strong>이 돼.<br>그래서 이게 <strong>구개음화</strong>야.&quot;</p>
+<p class="leel-p">&quot;근데 그 밑에 있는 — <strong>니은·리을·시옷</strong> 있지.<br>자,<br><strong>시조(ㅅ) 종류가 지금 디귿 계열만 있는 게 아니지.</strong> <strong>시옷과 니은과 리을도</strong> 있지.<br>걔네도 이 모음을 만나면 <strong>구개음</strong>이 되는 거야.&quot;</p>
+<p class="leel-p">&quot;이해가 돼?<br>근데 이 표를 보면 <strong>디귿은 (지읒)으로 갔잖아.</strong> 그러면 **시옷·니은·리을이 (구개음)으로 바뀐 게 남았어,<br>안 남았어?**&quot;</p>
+<p class="leel-p">&quot;**안 남았지.<br>없잖아.** 디귿이 (지읒)으로 바뀌어 버렸으니까,<br>나머지 얘네들은 뭔가 바뀔 자리가 있어야 되잖아.<br>**근데 없잖아.<br>그래서 쓰는 건 안 바뀌고 소리만 바뀐 거다.**&quot;</p>
+<p class="leel-p">&quot;그래서 &#x27;니&#x27; 할 때 — <strong>니은과 이 모음</strong> 만나서 &#x27;니&#x27; 할 때 **니은은<br>소리가 달라.** 혀 (위치)도 다르지 않아?<br>그걸 <strong>음성적 구개음화</strong>라고 한다고.&quot;</p>
+<p class="leel-p">&quot;이해됐어?<br>근데 이게 **점선 박스 안에<br>들어갔다는 건 이걸로 (문제를) 낼 수 있다**는 뜻이야.<br>그래서 내가 좀 놀랐어.<br>이런 거는 <strong>전공 국어 (과정)에서 대학에서만 배우는</strong> 거야.&quot;</p>
+<p class="leel-p">&quot;근데 아까 내가 이유를 (설명)했지.<br>**왜 음성적 구개음화가<br>일어나냐면** — (구개음) 자리에서 (ㄷ이) 막 (차지해) 버렸어.<br><strong>지읒 자리를 디귿이 가져갔잖아.</strong> 나는 (자리가) 없으니까.<br>이렇게 된다고.&quot;</p>
+<p class="leel-p">&quot;이게 됐어?<br>근데 어쨌든 **구개음이<br>아닌데 구개음으로 바뀐 게 구개음화**야.<br>뭐 때문에?<br><strong>이(모음)와 반모음</strong> 때문에.<br>그리고 표시.<br>그다음 다시 와서 조음 방법은 다 했지.&quot;</p>
+<h4 class="leel-sub">F. 조음 방법 — 파열음 3단계 vs 마찰음</h4>
+<p class="leel-p">&quot;<strong>파열음·마찰음·파찰음·비음·유음</strong> 했잖아.<br>근데 <strong>파열음</strong>에서 두 번째 줄,<br>그 작은 (글씨) — 별것처럼 (써 놨지만) <strong>폐쇄·지속·파열</strong>.&quot;</p>
+<p class="leel-p">&quot;화살표 된 느낌, <strong>그것만</strong> 알아야 돼요.<br>나머지는<br>솔직히 (수업 때) 화찰음(파찰음)·마찰음은 막 (설명하고) 했잖아.<br>왼쪽에 <strong>&#x27;파열음의 발음 단계&#x27;</strong> 라고 되어 있잖아.&quot;</p>
+<p class="leel-p">&quot;거기에서 <strong>폐쇄 단계 → 지속 단계 → 파열 단계</strong>로 발음이 되는 게 파열음인데,<br>파열음의 대표적인 단어가 뭐 있었어?<br>(모르면) 표를 보고 말하세요.&quot;</p>
+<p class="leel-p">&quot;<strong>[ㅂ]</strong> 입니다.<br>&#x27;바&#x27; (발음) — 앞에 (ㅂ) 발음될 때는 <strong>입술 두 개가 필요</strong>하지.<br>그럼 일단 막아 놓기 시작하지.&quot;</p>
+<p class="leel-p">&quot;막았어.<br><strong>비음</strong>을 발음하려고 내가 준비를 해.<br>그게 <strong>폐쇄</strong>.<br>그다음에 그걸 <strong>유지</strong>해, 힘 줘.<br><strong>지속</strong>.<br><strong>파열</strong>, 터뜨려.<br>&#x27;ㅂ&#x27; — 그게 바로 나와.&quot;</p>
+<p class="leel-p">&quot;그 순서를 가진다.<br>그게 <strong>파열음</strong>인데 이게 시험에 나왔었고, 요거 단계를<br>거친다고.<br><strong>3단계를 가지는 게 파열음</strong>입니다.&quot;</p>
+<p class="leel-p">&quot;그러면 <strong>마찰음</strong>은<br>마지막에 (파열이) 아니라 — 마찰음은 <strong>좁혀진 (틈) 사이로 공기를 흘려</strong> 버려요.<br>그러니까 나머지는 다 3단계를 거치지 않아.<br><strong>근데 파열음만 유일하게 3단계를 거쳐.</strong> 그래서 요게 시험에 나온 적이<br>있어요.<br>나머지 (표는) 읽어 보면 돼.&quot;</p>
+<p class="leel-p">&quot;꼭 복습해요.<br>넘겨서.<br>여기는 안 하고 가도 되는데 — 항상 **단어(용어)를<br>한자어와 한글로** 알아야 된다고 했잖아.&quot;</p>
+<h4 class="leel-sub">G. 평음·경음·격음과 변동 이름</h4>
+<p class="leel-p">&quot;**양순음은 입술 소리,<br>치조음은 잇몸 소리** — 알아야 돼요.<br>밑에 마찬가지.<br><strong>예사소리·된소리·거센소리</strong>잖아.&quot;</p>
+<p class="leel-p">&quot;그러면 한자로 써 있지.<br><strong>예사소리는 &#x27;평음&#x27;</strong> 이야.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>음절의 끝소리 규칙</strong> — 아까 몇 개 된다고?<br><strong>7개</strong> 된다고 했잖아.&quot;</p>
+<p class="leel-p">&quot;걔네 전부 다 무슨 (소리)가 생겼죠?<br>(<strong>평음</strong>)이지.<br>그래서 <strong>음절의 끝소리 규칙을 &#x27;평파열음화&#x27;</strong> 라고 하기도 해.&quot;</p>
+<p class="leel-p">&quot;그다음에 <strong>된소리</strong>.<br>된소리 표시는 뭐라고 해요?<br><strong>쌍비읍·쌍시옷·쌍지읒·쌍디귿·쌍기역</strong> — <strong>경음</strong>이지.<br>그래서 <strong>&#x27;경음화&#x27;</strong> 라고 하기도 (해).&quot;</p>
+<p class="leel-p">&quot;그러면 (예를 들어) <strong>ㄱ과 ㅎ이 만나면 ㅋ</strong>이 되죠.<br>그러면 누구야?<br><strong>기역과 히읗이 만나</strong> &#x27;ㅋ&#x27;이 되어.<br>그러니까 <strong>ㄱ이 세져.</strong>&quot;</p>
+<p class="leel-p">&quot;(예) <strong>좋고 [조코]</strong>.<br>(ㄱ이) 세진 애가 누구야?&quot;</p>
+<p class="leel-p">&quot;몰라도 <strong>답은 (알)잖아.</strong> &#x27;왜 그런지 몰라도 답은<br>알잖아&#x27; — 이걸 이렇게 바라봤다는 얘기 하고 있어요.&quot;</p>
+<p class="leel-p">&quot;<strong>기역과 히읗이 만나서</strong> 요렇게 됐지.<br>세졌지.&quot;</p>
+<p class="leel-p">&quot;이걸 (보면) <strong>거센소리</strong>잖아.<br>그럼 이걸 또 뭐라고 해?<br><strong>&#x27;자음축약&#x27;</strong> 이라고 하기도 해요.&quot;</p>
+<p class="leel-p">&quot;그래서 다 알아본대.<br>솔직히 수능이나 모의고사의 <strong>출제 (교수)가 뭘 쓰느냐에 따라 (용어가) 달라</strong>요.<br>그러니까 이렇게 <strong>두 개를 다</strong> 알려 준 거 같아.<br>근데 또 왼쪽에 보면 <strong>거센소리는 &#x27;유기음&#x27;</strong> 이라고도 해.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>&#x27;유기음화&#x27;</strong> 라고 하기도 해.&quot;</p>
+<p class="leel-p">&quot;그거 (전공)하고 (비교하면) 자꾸 (쉬웠)었는데,<br>솔직히 이 정도까지는 아닌데.<br>이거를 내가 저번 주에 (사)고 다음은 아직 안 받고… <strong>통합 (국어)로 들어왔잖아.</strong> 그게 난 <strong>더 쉬워질 거라고 생각했는데 아니야.</strong>&quot;</p>
+<p class="leel-p">&quot;<strong>더 어려워졌어.</strong> 그래서 나는 (예전)보다 더 어려워질 것 같아서 — 통합 국어잖아요.<br>그러면 통합 국어에서 <strong>문법은 (빼)놓고 갈 수가 없을 것 같다</strong>라는<br>생각이 들더라고.&quot;</p>
+<p class="leel-p">&quot;그리고 결국에는 <strong>변별력을 여기서 줄 수도 있다.</strong>&quot;</p>
+<p class="leel-p">&quot;문학이나 비문학은 변별력 주기가 좀 힘들어지지 않죠?<br>근데 이번에 **독서 나름 그렇게 냈는데도 100점이<br>나오잖아.**&quot;</p>
+<h4 class="leel-sub">H. 점선 박스 ② — 히읗(ㅎ)의 세 속성</h4>
+<p class="leel-p">&quot;근데 <strong>ㅎ이 되게 애매해요.</strong> 이<br>표에서 <strong>이상한 거 하나 찾아</strong> 봐.<br>ㅎ, 어땠다고.&quot;</p>
+<p class="leel-p">&quot;머리 아프니까 — <strong>ㅎ이 왜 이상해?</strong> 어디가 이상해?&quot;</p>
+<p class="leel-p">&quot;(학생) &#x27;그냥 시각적으로 찾아.&#x27; <strong>ㅎ이 이상</strong> — 왜 이상해야지.&quot;</p>
+<p class="leel-p">&quot;**ㅎ은<br>평음인지 경음인지 격음인지 안 알려 줬어.** 거기를<br>하나로 합쳐 놓고 거기다 둥 놨잖아.<br>그럼 얘는 <strong>평음</strong>이라는 거야,<br><strong>경음</strong>이라는 거야, <strong>격음</strong>이라는 거야?&quot;</p>
+<p class="leel-p">&quot;몰라.<br>왜냐면 <strong>아직 국어 학계에서 정리를 못 내렸어요.</strong>&quot;</p>
+<p class="leel-p">&quot;밑에 또 <strong>점선 박스</strong>에 그 내용이 나와.<br><strong>전통적으로 ㅎ은 예사소리로 기술</strong>이 되어 왔었 (어).<br>이거는 <strong>2015 (교육과정)까지</strong>도 했다는 거야.&quot;</p>
+<p class="leel-p">&quot;그러니까 <strong>2015 (교재)의 지표</strong>가<br>이렇게 있으면 <strong>ㅎ (칸에) ㅎ을 써 놓고</strong> (했을) 거야.<br>근데 지금 여기는 <strong>이거를 다 합쳐 버리고 여기다 ㅎ을 하나 써 놨잖아.</strong> 얘는 <strong>정확하게 평음이라고 말할 수 없다</strong>라는<br>뜻이잖아.&quot;</p>
+<p class="leel-p">&quot;2015에서는 이렇게 했었는데 **여기는<br>아니다.<strong> 보면 — </strong>ㅎ과 평음이 만나 유기음으로 축약되는 현상**을 볼 때,<br>**유기성을<br>제공한 원천이 (ㅎ)일 수도 있다**고 볼 수도 있다.&quot;</p>
+<p class="leel-p">&quot;<strong>2018년 국립국어원에서 제공한 표준어 규정 해설</strong>에서,<br>**ㅎ이<br>예사소리·된소리·거센소리 구분을 없애** 학술적 문제를 비켜 간다 (고 했어).<br>그러니까 당연히 2015에서는 ㅎ을 <strong>평음</strong>이라고 했겠지.&quot;</p>
+<p class="leel-p">&quot;2018년 이렇게 하기로 했으니까.<br>얘는 이제 <strong>이 세 개의 속성을 다 가지는 앤 거야.</strong> 근데 <strong>ㄱ과 ㅎ이 만나 ㅋ이 되는 것</strong>으로 봤을 때,<br>**ㄱ과 ㄱ이 만나는 것보다 얘(ㅎ)가<br>역할이 크다<strong>고 봐서 </strong>이 세 개를 그냥 다 갖고 있다** — 딱 그거 기억해.<br><strong>ㅎ은 표가 이렇게 생겼다.</strong>&quot;</p>
+<p class="leel-p">&quot;그래 가지고 기억에 나중에 생각날 거야.<br>자, 확인 (문제)도 좀 풀어 봐요.&quot;</p>
+<p class="leel-p">&quot;수업 시간에 하는 것보다 훨씬 나았지?<br>수업 시간 <strong>진짜 기초만</strong> 한다는 얘기인지 알겠지?<br>진짜 거기서 <strong>찐 기초만</strong> 하는 거야.&quot;</p>
+<p class="leel-p">&quot;그래서 이걸 내가 이번에 이렇게 수업을 하면, 너네가<br>문제를 풀면 <strong>이 책을 찾아서 (보면) 돼.</strong> &#x27;아,<br>이게 무슨 설명이지&#x27; 하면 이 책을 (펴) 봐.&quot;</p>
+<h4 class="leel-sub">I. 모음 체계와 원순모음의 정의</h4>
+<p class="leel-p">(확인 문제 답) &quot;첫 번째는 (이응·비읍),<br>두 번째는 두 갠데 — 하나 더 (미음).&quot;</p>
+<p class="leel-p">&quot;밑에는 <strong>기역·비읍·히읗</strong> (예시)… **이 표는<br>무조건 (읽)을 수가 있어야 돼.<strong> 자, </strong>모음**.<br>수업 시간에<br>반모음 하나 (막아) 가지고 — **모음은 두 번째 줄에<br>방해를 거의 받지 않는** 애다.&quot;</p>
+<p class="leel-p">&quot;알겠지?<br>맨 밑에 줄에 <strong>홀로 발음될 수 있어.</strong> &#x27;아·오·이&#x27; 이렇게.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>모음의 체계</strong> — 안 봐도 되겠죠.<br><strong>전설모음·후설모음, 원순모음·평순모음</strong>으로 되어 있는데.<br>솔직히 <strong>평순 모음</strong> 봐 봐.<br>(그게) 표예요.&quot;</p>
+<p class="leel-p">&quot;누가 봐도 이건 <strong>원순 모음</strong> 같은 애 하나 있죠.<br>아, (ㅗ) 원순일 거 같지 않냐?<br>내가 수업 시간에도 얘기하다 (말잖아).&quot;</p>
+<p class="leel-p">&quot;누가 봐도 동그래.<br>&#x27;이건 원순이라면&#x27; — 근데 **이거(ㅏ)는 왜 원순이<br>아니야?<strong> 원순이 </strong>입술이 동그랗게 된다**는<br>거잖아.&quot;</p>
+<p class="leel-p">&quot;그렇게 (말)할 수가 있는데 **점선 박스에 그 말이<br>들어가 있어.** 자,<br>**원순 모음의 정의는 &#x27;흔히 원순 모음을 입술이<br>둥글게 되는 모음으로 설명하곤 하지만, [ㅏ]를<br>발음할 때도 입술은 둥글게 된다.<br>그러니까 그 설명은 정확하지 않아서, 입술을<br>오므리다 / 입술이<br>둥글게 모아지다라고 말하는 것이 더 정확하다&#x27;** — 최근에<br>그렇게 말하고 있어.&quot;</p>
+<p class="leel-p">&quot;나 대학교 다닐 때는 절대 그렇게 말 안 했어.<br>교수님들이 &#x27;오는 정확하게 동그라미지만 아는<br>타원형이냐&#x27; 막 (그랬어).&quot;</p>
+<p class="leel-p">&quot;근데 누가 [ㅏ]를 타원형으로 말을 해요.<br>[ㅏ]는 큰 동그라미인데.<br>그러니까 지금은 이렇게 정리하긴 했나 봐.&quot;</p>
+<p class="leel-p">&quot;표는 다 알고.<br>이 표로 나왔을 때 되게 (많이) 나온 게 — <strong>&#x27;후설 원순 저모음은 없다&#x27;</strong> 이렇게 나온 적도 있어.<br>&#x27;전설 원순 (모음)은 있다&#x27; 이렇게 나왔었어.<br>그러면 애들이 <strong>&#x27;전설 (원순 모음) 뭐 (있지)&#x27;</strong> 하면서 막 찾으려고,<br>근데 생각이 안 나 막 그랬는데 <strong>없다</strong>고.<br>그래서 이제 <strong>표가 열 개라든지 빈칸이 있다</strong>는 거.&quot;</p>
+<h4 class="leel-sub">J. 반모음과 이중모음</h4>
+<p class="leel-p">&quot;넘겨서 <strong>반모음</strong>을 설명할게요.<br>반모음은 이제 이중 모음 (표) — 수업 시간에 잠깐 했던 건데.<br>(예: ㅑ·ㅒ·ㅕ…) 세 (개) 이렇게 되잖아.&quot;</p>
+<p class="leel-p">&quot;(ㅑ를) 빠르게 하면 <strong>단모음</strong>이야.<br>&#x27;단&#x27;은 <strong>입술 모양이 중간에 변하지 않는다</strong>는 거야.<br><strong>이중 모음은 입술 모양이 변한다</strong>는 거야.<br>[ㅏ]를 하면 &#x27;아&#x27; 그대로 있는데,<br>걔의 이중 모음은 (달라).&quot;</p>
+<p class="leel-p">&quot;그러면 이 [ㅏ]를 빨리 (하면) &#x27;야&#x27; — <strong>이+아 = 야</strong>.<br>그래서 여기는 이거는 <strong>단모음</strong>(이)야.<br>근데 여기 &#x27;야&#x27;에도 아까 말했잖아.<br><strong>이(ㅣ)를 빠르게 하면</strong> 이렇게 된다고.<br>그러면 이 ㅣ모음하고 (반모음 ㅣ)하고 똑같아?<br>**안 똑같아.<br>얘는 숨겨져 있는 거야.** 그래서 &#x27;약&#x27; &#x27;야&#x27; 같은<br>경우는 (표기가) 어려워.&quot;</p>
+<p class="leel-p">&quot;(예) <strong>&#x27;이&#x27; 더하기 (ㅏ)</strong>거든요.<br>근데 얘는 (ㅣ)랑 다르잖아.&quot;</p>
+<p class="leel-p">&quot;그래서 <strong>표시로 위에 (반달) 표시</strong>를 이렇게 해 줘.<br>두 (개) 그려도 상관없고.<br><strong>이게 반모음</strong>이라거든.&quot;</p>
+<p class="leel-p">&quot;<strong>반모음.</strong> 근데 얘는 <strong>혼자서 쓸 수 없지.</strong> 그럼 (반모음은) <strong>모음하고</strong> 똑같아.<br>(혼자서) 발음 (못 하)니까.<br>근데 모양은 누구랑 똑같아?<br>모음이잖아.<br>그래서 이름이 <strong>반모음 — 반달짜리 모음</strong>이다.<br><strong>또는 반자음</strong>이라고 말하기도 해.&quot;</p>
+<p class="leel-p">&quot;얘(ㅢ)가 지금 이쪽 모음인데 (문제야).&quot;</p>
+<p class="leel-p">&quot;이 정도 표를 하나 (만들어) 볼게요.<br>아까 했던 것처럼 — 수업 시간에 (한 것처럼).<br>자, (j계열) 목표를 하자.<br>먼저 여기에서 하나씩 그려.<br>그럼 6.&quot;</p>
+<p class="leel-p">&quot;<strong>ㅒ·ㅖ</strong> 이렇게 됐지?<br>그다음에 2개씩 합쳐.<br>그러면 (ㅕ·ㅛ)… 이렇게 되지?&quot;</p>
+<p class="leel-p">&quot;거기다가 <strong>반모음</strong>을 한번 더 — 여기서 지금 반모음이<br>들어간 거잖아.<br>여기다 반모음을 하나 더 넣으면 (ㅑ·ㅕ·ㅛ·ㅠ)… 이렇게 하나 더 넣어 놓은 거야?&quot;</p>
+<p class="leel-p">&quot;그다음에 여기다가도 (반모음) 또 넣고.<br>(예: ㅒ·ㅖ).<br>&#x27;이&#x27;를 빨리 하면 &#x27;예&#x27;입니다.&quot;</p>
+<p class="leel-p">&quot;여기다가 &#x27;예&#x27;… 이렇게 돼.<br>그다음에 얘들 같이 묶은 (j계열) — 이거랑 이거랑,<br>그다음에 이거 2개를 합쳐.<br>왜 이렇게 돼.&quot;</p>
+<p class="leel-p">&quot;그래서 우리나라 (이중모음)은 <strong>이 계열(j계열)</strong> 이 하나 있어요.<br>&#x27;야·여·요·유·예&#x27; 이렇게 이(ㅣ)가 (반모음)이 되는 거.<br>그럼 얘네는 어떻게 해야 돼?<br><strong>ㅘ·ㅝ</strong> — <strong>원순 모음 들어간 애들</strong>이거든.&quot;</p>
+<p class="leel-p">&quot;그래서 표에 보면 <strong>j계열</strong> 써 있지.<br>그다음에 표 오른쪽에 <strong>w계열</strong> 써 있지.<br>얘네가 <strong>w계열</strong>이야.&quot;</p>
+<p class="leel-p">&quot;<strong>w계열.</strong> 그리고 밑에 <strong>ㅝ·ㅞ</strong> 두 개 있잖아?<br>얘네가 <strong>w (계열)</strong>.&quot;</p>
+<p class="leel-p">&quot;(ㅢ가) 왜 여기 있냐?<br>잠깐만.<br>여기 뭐겠지?&quot;</p>
+<h4 class="leel-sub">K. 점선 박스 ③ — &#x27;ㅢ&#x27;와 하향 이중모음</h4>
+<p class="leel-p">&quot;이렇게.<br><strong>w계열이 시작</strong>되니까.<br>근데 이제 문제가 돼야 — 우리나라는<br>그러니까 <strong>w계열이 몇 개</strong>야?<br>몇 가지 — <strong>w계열밖에 없거든.</strong>&quot;</p>
+<p class="leel-p">&quot;그럼 (ㅢ는) 뭐(냐) — 이건 무슨 (계열)이에요?<br><strong>w</strong> (도 아니고) — <strong>[ㅜ]와 [ㅗ] 발음</strong>이잖아.&quot;</p>
+<p class="leel-p">&quot;[ㅜ]와 [ㅗ] (발음).&quot;</p>
+<p class="leel-p">&quot;그래서 (다른 이중모음은) <strong>반모음 + 모음</strong> (구조) — <strong>반모음부터 발음을 먼저 시작하고 뒤에 다른 게 더해지는 구조</strong>거든.<br>근데 이거는 **[ㅢ]가 &#x27;이&#x27;가 아니잖아.<br>[ㅡ]잖아.** [ㅡ] 발음하고 (ㅣ를) 발음한다는 거야.&quot;</p>
+<p class="leel-p">&quot;그럼 **반모음이 [ㅡ]가 돼야 되잖아.<br>우리나라는 [ㅡ]의 반모음은 없어.<strong> 그래서 얘가 지금 </strong>문제**야.&quot;</p>
+<p class="leel-p">&quot;그래서 요거 중에서는 **얘가<br>시험에 제일 많이 나와.** 그래서 밑에<br>내용을 쭉 읽어 보게.<br><strong>&#x27;하향 이중모음&#x27;</strong> 이 보이지.&quot;</p>
+<p class="leel-p">&quot;**현대 국어에서는 상향 이중 모음이 대부분이고,<br>하향 이중 모음은<br>반모음과 반모음 (아님 주의) — ㅢ 하나밖에 없어.<br>그러나 ㅢ는 이중모음으로 온전히 발음되는<br>경우가 많지 않아서 그 지위가 매우 불안정하다.<strong>&quot; 이거는 또 </strong>&#x27;민주주의의 의의&#x27;** 그거 바로 알 줄 알아야 돼요.</p>
+<p class="leel-p">&quot;배웠지.<br>&#x27;민주주의의 의의&#x27; — 그래서 <strong>꼭 [의]라고 발음해야 되는 게 누구야?</strong> (맨) 마지막 (글자).&quot;</p>
+<p class="leel-p">&quot;이거예요.<br>**처음에<br>단어가 맨 처음 오는 애** — &#x27;민주주의&#x27;의 (첫소리)는 &#x27;의&#x27;가 돼도 되는데,<br>얘(조사 &#x27;의&#x27;)는 (그대로) 바뀌면 안 되잖아.<br>다음에…&quot;</p>
+<p class="leel-p">&quot;이건 (군말이)야.<br>**의사.<br>의자.**&quot;</p>
+<p class="leel-p">&quot;그러니까 **&#x27;의자&#x27;는<br>여기에 (해당이) 없고<strong> — 왜냐면 &#x27;의&#x27; (발음)할 때 </strong>&#x27;의&#x27;가<br>들어간 거 있어?**&quot;</p>
+<p class="leel-p">&quot;&#x27;희망&#x27;의 &#x27;ㅢ&#x27; 이렇게 있잖아.<br>요렇게 <strong>&#x27;의&#x27; 앞에 다른 (자음)이 오면 무조건 [이] 발음밖에 안 돼.</strong> &#x27;한의과&#x27;라고 이렇게 하지 않거든.&quot;</p>
+<p class="leel-p">&quot;근데 앞에 여기에서는 **아무것도 없지.<br>그럼 무조건 [의] 발음밖에 안 돼.** 그러니까 이<br>발음이 무슨 말이냐면 — **&#x27;의의&#x27;라는 단어가<br>제대로 발음된 경우는 거의 없다**야.&quot;</p>
+<p class="leel-p">&quot;다 예외가 있잖아.<br>여기는 [의]도 되고 [이]도 되고.&quot;</p>
+<p class="leel-p">&quot;여기는 [의의]도 되고 [의]도 되고 그렇게 다 되잖아.<br><strong>그래서 얘는 매우 불안정한 애</strong>다.<br>그러니까 <strong>매우 불안정한 단어가 이거</strong>야.&quot;</p>
+<p class="leel-p">&quot;일단 <strong>w계열도 아니고 j계열도 아니고</strong> — 나머지는<br>반모음이 앞에 먼저 발음되고 뒤에<br>오는데 <strong>얘는 또 거꾸로</strong>요.<br>그래서 얘가 이제 문제가 많다.<br><strong>&#x27;ㅢ&#x27;는 알아둬야</strong> 되는데,<br>기본 (구조)까지도 알아 놔야 돼.&quot;</p>
+<p class="leel-p">&quot;밑에 정리하면 — 네모 큰 박스 있잖아요.<br>**&#x27;의는<br>학자에 따라 상향 이중모음 / 하향 이중모음 (으로 본다)&#x27;** — 상향은<br>반모음이 먼저 (발음된다)는 뜻이야.<br>(그래서) <strong>&#x27;일반적으로 하향 이중 모음으로 본다&#x27;</strong> 인데.&quot;</p>
+<p class="leel-p">&quot;요거 나는 되게 (중요하다) — <strong>수능 문제 나올 수 있다</strong>고 봐.<br>그전에는 내가 어떻게 배웠냐면 **&#x27;이거는<br>상향도 아니고 하향도 아니다&#x27;** 라고 배웠어.<br>내가 다닐 때.<br>근데 여기서는 <strong>&#x27;일반적으로 하향 이중 모음으로 본다&#x27;</strong> — 그랬으니까 그런 쪽으로 문제를 하나 내지 않을까?&quot;</p>
+<p class="leel-p">&quot;시대가 2025… 막 지금 2026년이잖아.<br><strong>2015 (교육과정)은 2015년 전에 만들어진 책</strong>이거든.<br>근데 **10년이<br>지났으니까 문법도 반영하면 변하면 반영**을 한단 말이야.<br>그럼 <strong>새롭게 반영한 걸 시험 문제로 내겠지.</strong> 요거 좀 나중에<br>기억해 놓고.&quot;</p>
+<h4 class="leel-sub">L. 표준 발음법</h4>
+<p class="leel-p">&quot;그래서 왼쪽에 <strong>표준 발음법</strong> — (제5항)과 (그) &#x27;<strong>다만</strong>&#x27; 조항이 있어.<br>요것도 표준 발음 (문제)로 나올 때 보면 돼.&quot;</p>
+<p class="leel-p">&quot;아까 말했지만,<br>맨 뒤에 있는 <strong>표준 발음법 관련 조항은 앞에 단어·문장만 확실히 해 놓으면 복습을 안 해도</strong> 되고.<br>또 하나가, 뒤에 표준 발음법을 쭉 보면 **조항이<br>이렇게, 법의 규정이 이렇게** 딱 나오더라고요.<br>그 밑에 <strong>반드시 예시가 돼 있어.</strong>&quot;</p>
+<p class="leel-p">&quot;<strong>수능에는 여기 예시로 나온 단어만</strong> (나와요).<br>보다 보면 <strong>똑같은 (단어)가 또 나오고</strong> 끝나고 또 나오고 그래.<br>그래서 별로 어렵게 생각하지 않아도 돼요.<br><strong>구개음화도 여기에 있는 단어로만</strong> 시험 문제 내고,<br>거의 그런 표현이거든.&quot;</p>
+<p class="leel-p">&quot;<strong>다 합치면 몇백 개 안 돼.</strong> 살 만하다.&quot;</p>
+<p class="leel-p">&quot;언제든 풀어 볼까 말까?<br>그만 해야겠지.<br>죽을 거 같지.<br>내일은 이제 더 죽을 거 같을까?&quot;</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-11"
+               data-idx="11"
+               data-badge="11 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="M. 수업 종료 후 녹음">
+        <div class="card-meta">
+          <span class="meta-num">CH.11</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">M. 수업 종료 후 녹음</h3>
+        
+        <div class="card-content">
+          <p class="leel-p">여기부터는 문법 수업이<br>끝나고 <strong>교실 이동·잡담·다른 교시</strong>가<br>이어진 구간입니다.<br>특강 내용은 없지만, 기억해 둘 것만 골라 정리했습니다.</p>
+<h4 class="leel-sub">M-1. 수업 마무리</h4>
+<p class="leel-p">&quot;지금은 첫 번째 시간에 진학 설명하다가 이렇게 됐는데,<br><strong>내일 모레는 중간에 좀 쉬었다가</strong> 할게요.<br>오늘은 그냥 했어.&quot;</p>
+<p class="leel-p">&quot;중학교 3학년 때랑 고등학교 때 어느 정도 했잖아?<br><strong>모의고사 때 꾸준히</strong> 해야지.<br>지금 요거 솔직히 <strong>한 번만 하면</strong> (기억이) 날 거예요.&quot;</p>
+<p class="leel-p">&quot;<strong>140쪽까지</strong> 할 거거든요.&quot; / &quot;<strong>하루에 10쪽</strong>씩 나간다고 생각하면 돼요.&quot;</p>
+<p class="leel-p">&quot;문법 (정리) 한번 해 볼게요.<br>이러고 <strong>여름방학 한 번 더</strong> 하면 돼.&quot;</p>
+<h4 class="leel-sub">M-2. 교재·문제집 이야기</h4>
+<p class="leel-p">&quot;예스24 같은 데서 사면 **문제집을<br>이렇게 바꿔서 팔기도** 해.<br><strong>1,500원만 추가하면 이렇게 바꿔 준대.</strong> 근데 이렇게 바꾸면 (표지가) 좀 (그래서) 추가 안 했어.&quot;</p>
+<p class="leel-p">&quot;그 문장은 아니고 사실 <strong>개념 완성</strong>이라서 그렇고.<br>**겨울 방학에 개념을 다 끝내고,<br>여름방학에** 문제를 풀고 싶어서 (교재를) 한 번 더 해야겠어.&quot;</p>
+<p class="leel-p">&quot;<strong>아크바르 황제</strong>와 <strong>아우랑제브 황제</strong>의 차이점 — 아직은 해 보지 않아요.&quot; *(세계사 잡담)*</p>
+<p class="leel-p">&quot;<strong>통사 문제집이 두 개</strong>가 있거든요.<br>1학년 때 2개씩 들었어.<br><strong>모든 (과목) 모의고사를 두 개씩</strong> 풀라고 하면 (실력이) 안정이 돼요.<br><strong>법사(법과 사회)도 두 개</strong> 풀었고,<br><strong>물리는 하나</strong> 풀었어.&quot;</p>
+<p class="leel-p">(선생님·학생 장난) &quot;<strong>이명숙</strong>… 내 취향처럼 생겼어.&quot; / &quot;<strong>현우진</strong>이 잘 생겨 보이거나.&quot;</p>
+        </div>
+      </section>
+    
+      <section class="leel-card" id="sec-12"
+               data-idx="12"
+               data-badge="12 / 12"
+               data-part="PART 02 · EBS 문법"
+               data-title="시험 대비 체크리스트">
+        <div class="card-meta">
+          <span class="meta-num">CH.12</span>
+          <span class="meta-part">PART 02 · EBS 문법</span>
+        </div>
+        
+        <h3 class="card-title">시험 대비 체크리스트</h3>
+        
+    <figure class="leel-figure">
+      <svg viewBox="0 0 600 165" class="fig-svg">
+        <rect x="10" y="10" width="580" height="145" rx="10" fill="#101014" stroke="rgba(201,169,110,0.3)"/>
+        <text x="300" y="34" text-anchor="middle" fill="#c9a96e" font-size="12" font-weight="700">최소대립쌍(Minimal Pair)으로 음소 추출하기</text>
+        <circle cx="140" cy="95" r="36" fill="#18181d" stroke="#c9a96e" stroke-width="1.5"/>
+        <text x="140" y="94" text-anchor="middle" fill="#f4f4f0" font-size="16" font-weight="700">물</text>
+        <text x="140" y="112" text-anchor="middle" fill="#c9a96e" font-size="10">[ㅁ + ㅜ + ㄹ]</text>
+
+        <text x="220" y="98" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">↔</text>
+
+        <circle cx="300" cy="95" r="36" fill="#18181d" stroke="#f59e0b" stroke-width="1.8"/>
+        <text x="300" y="94" text-anchor="middle" fill="#f59e0b" font-size="16" font-weight="700">불</text>
+        <text x="300" y="112" text-anchor="middle" fill="#f4f4f0" font-size="10">[ㅂ + ㅜ + ㄹ]</text>
+
+        <text x="380" y="98" text-anchor="middle" fill="#f59e0b" font-size="14" font-weight="700">↔</text>
+
+        <circle cx="460" cy="95" r="36" fill="#18181d" stroke="#c9a96e" stroke-width="1.5"/>
+        <text x="460" y="94" text-anchor="middle" fill="#f4f4f0" font-size="16" font-weight="700">풀</text>
+        <text x="460" y="112" text-anchor="middle" fill="#c9a96e" font-size="10">[ㅍ + ㅜ + ㄹ]</text>
+      </svg>
+      <figcaption>그림 6 · 초성 한 음운 차이로 뜻을 가르는 최소대립쌍 원리</figcaption>
+    </figure>
+    
+        <div class="card-content">
+          <p class="leel-p">[ ] <strong>최소 대립쌍 = 음운 개수 동일</strong> 조건 (개수 다른 선지 함정)</p>
+<p class="leel-p">[ ] <strong>치경음 = 치조음 = 잇몸소리</strong> (2022 개정 교재 표기)</p>
+<p class="leel-p">[ ] <strong>음성적 구개음화</strong>: ㄴ·ㄹ·ㅅ,<br><strong>표기 불변</strong>, 소리만 구개음</p>
+<p class="leel-p">[ ] <strong>파열음 3단계</strong>(폐쇄·지속·파열) vs 마찰음(단계 없음)</p>
+<p class="leel-p">[ ] <strong>평파열음화 / 경음화 / 유기음화(=자음축약)</strong> 이름 짝</p>
+<p class="leel-p">[ ] <strong>ㅎ = 평음·경음·격음 세 속성</strong> (2018 국립국어원 해설)</p>
+<p class="leel-p">[ ] <strong>원순 모음 정의</strong>: &#x27;입술이<br>둥글게&#x27; ✗ → &#x27;입술을 오므려&#x27;</p>
+<p class="leel-p">[ ] <strong>ㅢ = 유일한 하향 이중모음</strong>, 지위 불안정,<br><strong>일반적으로 하향으로 본다</strong>(2022)</p>
+<p class="leel-p">[ ] <strong>&#x27;의&#x27; 발음 3원칙</strong>: 첫머리 [의] / 자음 뒤 [이] / 조사 [에]</p>
+<p class="leel-p">[ ] <strong>표준 발음법은 예시 단어로만</strong> 출제</p>
+<p class="leel-p">[ ] 진도: 2단원·3단원 완벽 → 5단원(맞춤법·표준 발음법) / 중세국어는<br>여름방학</p>
+        </div>
+      </section>
+    
+    </main>
+  </div>
+
+  <!-- 하단 세특 메모장 -->
+  <div class="memo-wrap" id="memo-sec">
+    <div class="memo-box">
+      <h3>✍️ 전자공학 주전공 · 환경공학 복수전공 세특 메모</h3>
+      <textarea id="setekMemo" placeholder="추지혜 선생님께 드릴 독서와 작문 세특 키워드 (전자공학 + 환경 계측/센서 융합)..."></textarea>
+      <div class="memo-actions">
+        <button class="btn-gold" onclick="saveMemo()">브라우저에 저장하기</button>
+        <span id="toast" class="toast">저장되었습니다</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 플로팅 순간이동 독 -->
+  <div class="floating-dock">
+    <a href="#sec-2" class="dock-btn here">📍 준영이 구간(여기)</a>
+    <a href="#memo-sec" class="dock-btn">✍️ 세특메모</a>
+    <button class="dock-btn" onclick="scrollToTop()">↑ 맨위</button>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.leel-card');
+    const progressBar = document.getElementById('progressBar');
+    const hudBadge = document.getElementById('hudBadge');
+    const pillsStrip = document.getElementById('pillsStrip');
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
+    function handleScroll() {
+      const top = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      const maxScroll = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+      const ratio = maxScroll > 0 ? Math.min(Math.max(top / maxScroll, 0), 1) : 0;
+      progressBar.style.width = Math.round(ratio * 100) + '%';
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          cards.forEach(c => c.classList.remove('in-focus'));
+          entry.target.classList.add('in-focus');
+          const idx = entry.target.dataset.idx;
+
+          hudBadge.textContent = `CH.${String(idx).padStart(2, '0')}`;
+
+          document.querySelectorAll('.chapter-pill').forEach(p => p.classList.remove('active'));
+          const curPill = document.getElementById(`pill-${idx}`);
+          if (curPill && pillsStrip) {
+            curPill.classList.add('active');
+            const targetLeft = curPill.offsetLeft - (pillsStrip.clientWidth / 2) + (curPill.clientWidth / 2);
+            pillsStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+          }
+        }
+      });
+    }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.01 });
+
+    cards.forEach(c => observer.observe(c));
+
+    const memo = document.getElementById('setekMemo');
+    const toast = document.getElementById('toast');
+    const KEY = 'admissions_lecture_setek_memo_gh';
+    window.addEventListener('DOMContentLoaded', () => {
+      const v = localStorage.getItem(KEY);
+      if (v) memo.value = v;
+      handleScroll();
+    });
+    function saveMemo() {
+      localStorage.setItem(KEY, memo.value);
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 1800);
+    }
+    memo.addEventListener('input', () => localStorage.setItem(KEY, memo.value));
+  </script>
+</body>
+</html>

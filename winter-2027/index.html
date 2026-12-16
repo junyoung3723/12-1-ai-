@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 겨울 · 학교 밖 여섯 번의 수업</title>
+<meta name="description" content="2027년 1월 겨울방학 학교 밖 교육 일정 — 전주대학교 드론의 이해 및 체험, 전주기전대학 인공지능 활용 콘텐츠 기획. 회차별 시간·출석·이수 기준과 전주 이동 계획을 한 화면에.">
+<meta name="theme-color" content="#070b11">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9D%84%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261216i">
+</head>
+<body>
+
+<div class="scroll-progress"><i id="progressFill"></i></div>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
+
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#top" style="text-decoration:none">
+    <b>WINTER</b><span>27 / JAN</span>
+  </a>
+  <nav class="nav-pills" id="navPills" aria-label="섹션 이동">
+    <a href="#overview">개요</a>
+    <a href="#timeline">타임라인</a>
+    <a href="#calendar">캘린더</a>
+    <a href="#courses">강좌</a>
+    <a href="#sim">이수 계산</a>
+    <a href="#travel">이동</a>
+    <a href="#prep">준비물</a>
+    <a href="#notes">기준</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" aria-label="라이트 / 다크 전환" title="라이트 / 다크">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<main id="top">
+<section class="hero" id="hero">
+  <div class="hero-glow" data-par="0.12"></div>
+  <div class="hero-bgword" data-par="0.22" aria-hidden="true">2027</div>
+  <div class="wrap hero-inner">
+    <span class="hero-kicker"><i class="dot"></i>School Outside · 겨울학기 1회차</span>
+    <h1 class="hero-title">
+      <span class="ln"><span><span class="thin">겨울이</span> 여섯 번의</span></span>
+      <span class="ln"><span>수업으로 <em>채워진다</em></span></span>
+      <span class="ln"><span class="thin" style="font-size:.44em;letter-spacing:.02em;color:var(--muted)">2027. 1. 12 — 1. 23 · 전주</span></span>
+    </h1>
+    <p class="hero-sub">
+      신청은 끝났다. 전주대학교 「드론의 이해 및 체험」과 전주기전대학 「승부수는 기획 인공지능 활용 콘텐츠 기획」,
+      합쳐서 32시간. 남은 건 아침에 버스를 타는 일과, 11시간을 채워 창체에 남기는 일.
+    </p>
+    <div class="hero-meta">
+      <span>확정 강좌 <b>2</b></span>
+      <span>회차 <b>6</b></span>
+      <span>인정 시간 <b>32</b></span>
+      <span>기대 학점 <b>2</b></span>
+      <span>수련회 <b>1박 2일</b></span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><i></i></div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbonTrack"></div></div>
+
+<!-- ============ OVERVIEW / D-DAY ============ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">01</span> Overview</div>
+        <h2 class="section-title">한 장으로 보는 1월</h2>
+        <p class="section-lede">
+          겨울방학 학교 밖 교육은 두 곳, 전주대학교와 전주기전대학. 각 16시간, 16차시당 1학점.
+          한 학기 최대 4학점까지 인정되지만 이번 겨울에는 두 강좌로 2학점을 채운다.
+        </p>
+      </div>
+      <div class="mono dim" style="font-size:.7rem;letter-spacing:.14em;text-align:right">
+        <div id="nowClock">--:--:--</div>
+        <div style="margin-top:6px">Asia / Seoul</div>
+      </div>
+    </div>
+
+    <div class="stat-strip rv d1" style="margin-top:44px">
+      <div><div class="stat-num" data-count="32">0<small>시간</small></div><div class="stat-label">두 강좌 인정 시간 합계</div></div>
+      <div><div class="stat-num" data-count="6">0<small>회차</small></div><div class="stat-label">실제 등원하는 날</div></div>
+      <div><div class="stat-num" data-count="11">0<small>시간</small></div><div class="stat-label">강좌별 이수 최소 기준</div></div>
+      <div><div class="stat-num" data-count="2">0<small>학점</small></div><div class="stat-label">16차시 = 1학점 기준</div></div>
+    </div>
+
+    <div class="dday-grid">
+      <article class="dday rv d1">
+        <div class="k">D-1 · 확정 공문</div>
+        <div class="v" data-dday="2026-12-21">—</div>
+        <div class="d">2026. 12. 21 (월) · 대상 학생 확정 공문 발송 예정</div>
+        <div class="clock" data-dclock="2026-12-21">—</div>
+      </article>
+      <article class="dday rv d2">
+        <div class="k">D-2 · 첫 수업</div>
+        <div class="v" data-dday="2027-01-12T10:00">—</div>
+        <div class="d">2027. 1. 12 (화) 10:00 · 전주대 드론 1일차</div>
+        <div class="clock" data-dclock="2027-01-12T10:00">—</div>
+      </article>
+      <article class="dday rv d3">
+        <div class="k">D-3 · 수련회</div>
+        <div class="v" data-dday="2027-01-22">—</div>
+        <div class="d">2027. 1. 22 (금) · 교회 자체 수련회 1박 2일</div>
+        <div class="clock" data-dclock="2027-01-22">—</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="section" id="timeline">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">02</span> Timeline</div>
+        <h2 class="section-title">신청에서 기록까지</h2>
+        <p class="section-lede">12월 16일 신청이 끝나고, 12월 21일 학교 공문이 오고, 1월 12일 첫 버스를 탄다.</p>
+      </div>
+    </div>
+    <div class="timeline" id="timelineRoot">
+      <div class="tl-rail"></div>
+      <div class="tl-fill" id="tlFill"></div>
+      <div id="tlItems"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CALENDAR ============ -->
+<section class="section" id="calendar">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">03</span> Calendar</div>
+        <h2 class="section-title">2027년 1월</h2>
+        <p class="section-lede">표시된 날짜를 누르면 그날의 시간표와 출발 시각이 열린다. 겨울방학이라 학교는 쉬고, 움직이는 날은 여덟 번.</p>
+      </div>
+      <div class="cal-nav">
+        <button id="calPrev" aria-label="이전 달"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button id="calToday" class="btn tiny ghost" style="width:auto;border-radius:999px;padding:0 14px">이번 달</button>
+        <button id="calNext" aria-label="다음 달"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+
+    <div class="cal-layout">
+      <div class="cal-shell rv d1">
+        <div class="cal-card" id="calCard">
+          <div class="cal-head">
+            <div class="cal-month" id="calMonth">2027. 01 <span>JANUARY</span></div>
+            <button class="btn tiny ghost" id="tiltBtn" aria-pressed="true">3D 뷰 끄기</button>
+          </div>
+          <div class="cal-dow"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="cal-legend">
+            <span><i class="a"></i>수업</span>
+            <span><i class="b"></i>학교 · 공문</span>
+            <span><i class="c"></i>교회 · 수련회</span>
+          </div>
+        </div>
+      </div>
+      <aside class="day-panel rv d2" id="dayPanel" aria-live="polite">
+        <div class="dp-k">Select a day</div>
+        <div class="dp-date">날짜를 눌러 보세요</div>
+        <p class="dp-empty">달력에서 표시가 있는 날을 누르면 시간표, 장소, 이수 인정 시간, 추천 출발 시각이 여기에 열립니다.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">04</span> Courses</div>
+        <h2 class="section-title">두 강좌</h2>
+        <p class="section-lede">둘 다 창체형, 1·2학년 전체 대상, 각 16시간에 이수 기준 11시간. 정원 20명 중 지금 자리는 이만큼 남아 있었다.</p>
+      </div>
+    </div>
+    <div class="course-grid" id="courseGrid"></div>
+  </div>
+</section>
+
+<!-- ============ SIMULATOR ============ -->
+<section class="section" id="sim">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">05</span> Attendance</div>
+        <h2 class="section-title">출석 · 이수 계산</h2>
+        <p class="section-lede">들어간 회차를 켜면 누적 시간이 바로 계산된다. 11시간이 선, 16시간이 만점. 6시간짜리 회차를 하나 빠지면 10시간이 되니 그날이 제일 비싸다.</p>
+      </div>
+      <div class="sim-actions" style="margin:0">
+        <button class="btn tiny ghost" id="simReset">기록 지우기</button>
+      </div>
+    </div>
+    <div class="sim" id="simRoot"></div>
+  </div>
+</section>
+
+<!-- ============ TRAVEL ============ -->
+<section class="section" id="travel">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">06</span> Getting there</div>
+        <h2 class="section-title">정읍에서 전주까지</h2>
+        <p class="section-lede">정읍터미널에서 전주터미널까지 시외버스로 한 시간 남짓, 하루 40회. 거기서 캠퍼스까지 시내버스나 택시로 한 번 더.</p>
+      </div>
+    </div>
+    <div class="planner">
+      <div class="plan-controls rv d1">
+        <h3>출발 계산기</h3>
+        <p class="dim" style="font-size:.78rem;margin-top:6px">캠퍼스와 수업 시작 시각을 고르면 타야 할 버스 편을 골라 준다.</p>
+        <div class="field">
+          <label>캠퍼스</label>
+          <div class="seg" id="campusSeg">
+            <button data-campus="jeonju" class="on">전주대학교 <span>천잠로 303</span></button>
+            <button data-campus="kijeon">전주기전대학 <span>전주천서로 267</span></button>
+          </div>
+        </div>
+        <div class="field">
+          <label>수업 시작</label>
+          <select id="startTime">
+            <option value="09:00">09:00 (AI 3일차 · 1/21)</option>
+            <option value="10:00" selected>10:00 (그 외 전 회차)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>도착 여유</label>
+          <select id="buffer">
+            <option value="20">20분</option>
+            <option value="30" selected>30분</option>
+            <option value="45">45분</option>
+          </select>
+        </div>
+        <div class="sim-actions">
+          <a class="btn tiny solid" id="mapLink" href="https://map.kakao.com/link/search/%EC%A0%84%EC%A3%BC%EB%8C%80%ED%95%99%EA%B5%90" target="_blank" rel="noopener">지도 열기</a>
+          <a class="btn tiny ghost" href="https://www.bustago.or.kr" target="_blank" rel="noopener">버스타고</a>
+        </div>
+      </div>
+
+      <div class="plan-result rv d2">
+        <div id="planLegs"></div>
+        <details class="bus-table" id="busTable">
+          <summary>정읍 → 전주 시외버스 전체 시간표 <span class="mono dim">40회</span></summary>
+          <div class="bus-grid" id="busGrid"></div>
+          <p class="dim" style="font-size:.72rem;margin-top:12px;line-height:1.8">
+            06:50 첫차, 21:40 막차. 일반 5,500원. 배차는 20~30분 간격이지만 시간대에 따라 40분씩 벌어지기도 한다.
+            명절·공휴일에는 임시 증차와 조정이 있으니 타기 전에 예매처에서 한 번 더 확인.
+          </p>
+        </details>
+        <p class="plan-warn">
+          소요 시간과 요금은 공개 시간표 기준 참고값이다. 실제 도착은 도로 상황에 따라 달라지므로,
+          전날 저녁에 버스타고(bustago.or.kr)나 티머니 시외버스에서 그날 시간표를 다시 확인하는 게 안전하다.
+          캠퍼스 안 이동 시간도 여유 있게 잡아 두었다.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREP ============ -->
+<section class="section" id="prep">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">07</span> Checklist</div>
+        <h2 class="section-title">가방 안</h2>
+        <p class="section-lede">체크한 것은 이 브라우저에만 저장된다. 점심 메모도 같이.</p>
+      </div>
+    </div>
+    <div class="prep">
+      <div class="panel rv d1">
+        <h3>준비물 <span class="count" id="chkCount">0 / 0</span></h3>
+        <div id="chkRoot"></div>
+      </div>
+      <div class="panel rv d2">
+        <h3>진행률 <span class="count" id="ringNote">18개 항목</span></h3>
+        <div class="ring-wrap">
+          <span class="ring" id="chkRing">
+            <svg width="88" height="88" viewBox="0 0 88 88">
+              <circle cx="44" cy="44" r="38" fill="none" stroke="var(--line)" stroke-width="4"/>
+              <circle id="ringArc" cx="44" cy="44" r="38" fill="none" stroke="var(--frost)" stroke-width="4"
+                      stroke-linecap="round" stroke-dasharray="238.8" stroke-dashoffset="238.8"/>
+            </svg>
+            <span class="pct" id="ringPct">0%</span>
+          </span>
+          <div class="ring-meta">
+            <b id="ringDone">0 / 18</b>
+            <span>챙긴 준비물</span>
+          </div>
+        </div>
+        <div class="memo-grid">
+          <div class="field" style="margin-top:6px">
+            <label>점심 메모</label>
+            <div class="memo-wrap">
+              <textarea id="memoLunch" placeholder="캠퍼스 근처에서 먹을 것, 도시락 여부, 시간"></textarea>
+              <span class="memo-status" id="memoLunchStat">저장됨</span>
+            </div>
+          </div>
+          <div class="field" style="margin-top:0">
+            <label>자유 메모</label>
+            <div class="memo-wrap">
+              <textarea id="memoNote" placeholder="챙길 것, 물어볼 것, 첫날 할 일"></textarea>
+              <span class="memo-status" id="memoNoteStat">저장됨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NOTES ============ -->
+<section class="section" id="notes">
+  <div class="wrap-narrow">
+    <div class="rv">
+      <div class="eyebrow"><span class="num">08</span> 기준</div>
+      <h2 class="section-title">헷갈리는 것들</h2>
+    </div>
+    <div class="faq rv d1">
+      <details>
+        <summary>이수 기준 11시간은 어떻게 세는 건가</summary>
+        <div class="a">강좌마다 총 16시간 중 11시간 이상 출석하면 이수로 인정된다. 회차별 인정 시간은 4시간·6시간·6시간으로 잡혀 있어서, 6시간짜리 회차를 하루 빠지면 10시간이 되어 기준 아래로 내려간다. 4시간짜리 회차를 빠지면 12시간으로 남는다.</div>
+      </details>
+      <details>
+        <summary>16차시가 1학점이면 두 강좌는 몇 학점</summary>
+        <div class="a">각 16차시이므로 1학점씩, 합계 2학점이다. 한 학기 최대 4학점, 3년간 최대 8학점까지 인정되니 이번 겨울에 채우는 2학점은 남은 여유를 크게 줄이지 않는다.</div>
+      </details>
+      <details>
+        <summary>창체 기재는 언제 되나</summary>
+        <div class="a">11시간 이상 출석한 강좌가 학교로 통보되면 생기부 창체 활동으로 기재된다. 확정 공문이 12월 21일 발송 예정이고, 실제 기재는 학기 말 생기부 정리 시점이다.</div>
+      </details>
+      <details>
+        <summary>1월 13일은 왜 수업이 없나</summary>
+        <div class="a">드론 과정은 12일, 14일, 15일 세 번만 연다. 사이에 낀 13일은 수업일이 아니라서 비어 있고, 대신 14일이 10시부터 16시 50분까지 여섯 시간으로 길다. 그 하루를 빼면 이수 기준에 못 미치니 세 날 모두 나가는 게 이 과정의 조건이다.</div>
+      </details>
+      <details>
+        <summary>이미 캘린더에 넣었는데 파일을 또 받으면</summary>
+        <div class="a">아래 도구의 ‘캘린더 파일(.ics)’은 여섯 회차와 수련회, 공문일을 다시 담는다. 이미 같은 일정이 들어 있다면 가져오기 전에 중복을 확인하고, 필요 없는 항목은 가져온 뒤 캘린더에서 지우면 된다.</div>
+      </details>
+      <details>
+        <summary>이 사이트는 무엇으로 만들었나</summary>
+        <div class="a">공개된 강좌 개설 정보(전북특별자치도교육청 공동교육과정·학교 밖 교육)와 시외버스 공개 시간표를 바탕으로 만든 정적 페이지다. 개인 정보는 담지 않았고, 체크·메모는 서버가 아니라 이 브라우저의 저장 공간에만 남는다.</div>
+      </details>
+    </div>
+
+    <div class="tools rv d2">
+      <button class="tool" id="icsBtn">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M12 14v4M10 16h4"/></svg></div>
+        <div class="tt">캘린더 파일 받기</div>
+        <div class="ts">.ics · 여섯 회차 + 수련회 + 공문일</div>
+      </button>
+      <button class="tool" id="copyBtn">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 012-2h8"/></svg></div>
+        <div class="tt">일정 요약 복사</div>
+        <div class="ts">메신저에 붙일 수 있는 텍스트</div>
+      </button>
+      <button class="tool" id="linkBtn">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg></div>
+        <div class="tt">링크 복사</div>
+        <div class="ts">이 페이지 주소 그대로</div>
+      </button>
+      <button class="tool" id="themeTool">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor" stroke="none"/></svg></div>
+        <div class="tt">라이트 / 다크</div>
+        <div class="ts">인쇄할 땐 라이트가 편하다</div>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Winter 27</div>
+        <p>2027년 1월 학교 밖 교육 일정 정리. 회차·이수 기준은 전북특별자치도교육청 공동교육과정·학교 밖 교육 개설 정보를, 이동 시간은 공개 시외버스 시간표를 참고했다.</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://jbecredit.kr/" target="_blank" rel="noopener">수강신청 사이트 (jbecredit.kr) ↗</a>
+        <a href="https://jj.ac.kr/" target="_blank" rel="noopener">전주대학교 ↗</a>
+        <a href="https://www.kijeon.ac.kr/" target="_blank" rel="noopener">전주기전대학 ↗</a>
+        <a href="https://www.bustago.or.kr" target="_blank" rel="noopener">시외버스 예매 (버스타고) ↗</a>
+      </div>
+    </div>
+    <div class="privacy">
+      <span>개인 정보 없음 · 체크·메모는 이 브라우저에만 저장</span>
+      <span>Last built 2026. 12. 16</span>
+    </div>
+  </div>
+</footer>
+
+<div class="dday-chip" id="ddayChip"><span class="d" id="chipD">—</span><span class="n" id="chipN">다음 일정</span></div>
+
+<div class="dock" id="dock">
+  <button id="dockTop" aria-label="맨 위로"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button id="dockTheme" aria-label="테마"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg></button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js?v=20261216i"></script>
+</body>
+</html>
