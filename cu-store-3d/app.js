@@ -200,6 +200,7 @@ function init() {
   resize();
   new ResizeObserver(resize).observe(wrap);
   bindCanvas(canvas);
+  setCutaway(true);
   applyPreset(PRESETS[0], true);
   $('#loader').classList.add('done');
   animate();
@@ -266,9 +267,6 @@ function selectZone(id, move) {
     if (m.userData.zone !== id) continue;
     if (!m.visible) continue;
     box.expandByObject(m);
-    m.material.emissive.setHex(0x6dbb33);
-    m.material.emissiveIntensity = Math.max(0.12, m.material.emissiveIntensity || 0);
-    activeHighlight.push(m);
   }
   if (!box.isEmpty()) {
     boxHelper.box.copy(box);
@@ -278,7 +276,7 @@ function selectZone(id, move) {
   $$('.zchip').forEach((c) => c.classList.toggle('on', c.dataset.zone === id));
   if (move && ZONE_CAM[id] && !reduceMotion) {
     const c = ZONE_CAM[id];
-    const d = new THREE.Vector3(...c.eye).distanceTo(new THREE.Vector3(...c.target));
+    const d = Math.max(2.3, new THREE.Vector3(...c.eye).distanceTo(new THREE.Vector3(...c.target)) * 1.25);
     const dir = new THREE.Vector3(...c.eye).sub(new THREE.Vector3(...c.target)).normalize();
     const tgt = new THREE.Vector3(...c.target);
     tween = { from: camera.position.clone(), to: tgt.clone().add(dir.multiplyScalar(d)),
@@ -289,14 +287,8 @@ function selectZone(id, move) {
 }
 
 function clearHighlight() {
-  for (const m of activeHighlight) {
-    m.material.emissive.setHex(0x000000);
-    m.material.emissiveIntensity = 0;
-  }
   activeHighlight = [];
   boxHelper.visible = false;
-  // LED 구역을 다시 켜 둔 상태 복원
-  for (const m of ledMats) if (ledOn) m.emissiveIntensity = 1.9;
 }
 
 function showPanel(z) {
@@ -313,7 +305,7 @@ function showPanel(z) {
 }
 
 /* ---------------------------------------------------------- 토글 */
-let cutOn = false, ledOn = true, spinOn = false;
+let cutOn = true, ledOn = true, spinOn = false;
 
 function setCutaway(on) {
   cutOn = on;
