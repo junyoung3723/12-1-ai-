@@ -163,7 +163,7 @@ window.WalkInViewer = (function () {
     airGeo = new THREE.BufferGeometry();
     airGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     const m = new THREE.PointsMaterial({
-      color: 0xbfe8ff, size: 0.030, transparent: true, opacity: 0.55,
+      color: 0xbfe8ff, size: 0.018, transparent: true, opacity: 0.42,
       depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true
     });
     air = new THREE.Points(airGeo, m);
@@ -274,7 +274,7 @@ window.WalkInViewer = (function () {
     clock = new THREE.Clock();
     raycaster = new THREE.Raycaster();
 
-    return fetch('walkin_scene.json?v=20261216d')
+    return fetch('walkin_scene.json?v=20261216e')
       .then(r => r.json())
       .then(d => {
         data = d;
