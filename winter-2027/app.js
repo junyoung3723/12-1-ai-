@@ -352,9 +352,13 @@
       if (evs.length) cls.push('has');
       if (calState.sel === k) cls.push('sel');
       const dots = evs.map(e => `<span class="${e.type === 'notice' ? 'notice' : e.type === 'church' ? 'church' : ''}"></span>`).join('');
-      const label = evs.length ? `<span class="lbl">${evs[0].type === 'class' ? courseOf(evs[0].course).title : evs[0].title}</span>` : '';
+      const first = evs[0];
+      const shortName = first.type === 'class'
+        ? (first.course === 'drone' ? '드론' : 'AI 기획')
+        : (first.type === 'church' ? '수련회' : (first.date === '2026-12-21' ? '공문' : '신청'));
+      const label = `<span class="lbl">${shortName}</span>`;
       if (!evs.length) return `<div class="${cls.join(' ')}"><span class="n">${c.d}</span></div>`;
-      return `<button type="button" class="${cls.join(' ')}" data-day="${k}" aria-label="${c.y}년 ${c.m + 1}월 ${c.d}일 일정 보기">
+      return `<button type="button" class="${cls.join(' ')}" data-day="${k}" aria-label="${c.y}년 ${c.m + 1}월 ${c.d}일 · ${shortName} 일정 보기">
         <span class="n">${c.d}</span>${label}<span class="dots">${dots}</span></button>`;
     }).join('');
 
