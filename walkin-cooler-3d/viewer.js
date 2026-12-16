@@ -274,7 +274,7 @@ window.WalkInViewer = (function () {
     clock = new THREE.Clock();
     raycaster = new THREE.Raycaster();
 
-    return fetch('walkin_scene.json?v=20261216c')
+    return fetch('walkin_scene.json?v=20261216d')
       .then(r => r.json())
       .then(d => {
         data = d;
@@ -343,7 +343,7 @@ window.WalkInViewer = (function () {
     },
     setSpin(v) { spinOn = v; },
     preset(id) { if (id === 'reset') goPreset(curPreset, false); else goPreset(id); },
-    get preset() { return curPreset; },
+    get currentPreset() { return curPreset; },
 
     hoverAt(x, y) {
       const m = pick(x, y);

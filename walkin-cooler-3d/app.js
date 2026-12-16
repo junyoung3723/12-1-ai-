@@ -204,7 +204,7 @@
     if (z) {
       showZone(z);
       $$('.zone-item').forEach(x => x.classList.toggle('on', x.dataset.zone === z));
-      const p = WalkInViewer.preset;
+      const p = WalkInViewer.currentPreset;
       $$('.preset').forEach(x => x.classList.toggle('on', x.dataset.preset === p));
     } else {
       $$('.zone-item').forEach(x => x.classList.remove('on'));
