@@ -79,7 +79,7 @@
 
   /* ---------------- 흐르는 띠 ---------------- */
   const items = ['WALK-IN COOLER', '2.6 × 4.8 × 2.35 m', '3-FAN UNIT COOLER', 'GRAVITY FEED RACK 10.5°',
-    'REACH-IN GLASS DOORS ×3', 'PUSH BAR + GREEN BUTTON', '1,608 PARTS', '40,893 TRIANGLES',
+    'REACH-IN GLASS DOORS ×3', 'PUSH BAR + GREEN BUTTON', '1,726 PARTS', '40,893 TRIANGLES',
     '.OBJ / BLENDER READY'];
   $('#ribbonTrack').innerHTML = [0, 1].map(() =>
     '<span>' + items.map(x => x + ' <i>·</i>').join(' ') + '</span>').join('');
