@@ -242,7 +242,7 @@ button{font-family:inherit}
 .lead.small{font-size:14px; margin-top:10px; max-width:62ch}
 .lead b{color:var(--ink); font-weight:700}
 .subh{font-family:var(--serif); font-weight:700; font-size:clamp(1.45rem, 2.8vw, 2.05rem); letter-spacing:-.025em; margin:0; line-height:1.32}
-.panel-label{margin:0 0 12px; font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--red)}
+.panel-label{margin:0 0 12px; font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:.07em; color:var(--red)}
 .mininote{margin:12px 0 0; font-size:12px; color:var(--muted); line-height:1.7}
 .srccap{margin-top:22px; font-size:12px; color:var(--muted); line-height:1.75}
 .card{background:var(--card); border:1px solid var(--rule); border-radius:3px; padding:clamp(20px, 2.6vw, 30px)}
@@ -317,7 +317,7 @@ button{font-family:inherit}
 #radar .rnode{cursor:pointer; outline:none}
 #radar .rnode .hit{fill:transparent}
 #radar .rnode .hlab{font-family:var(--serif); font-size:21px; font-weight:700; fill:var(--ink); text-anchor:middle}
-#radar .rnode .hscore{font-family:var(--mono); font-size:11.5px; fill:var(--muted); text-anchor:middle}
+#radar .rnode .hscore{font-family:var(--sans); font-size:10.5px; font-weight:700; fill:var(--muted); text-anchor:middle}
 #radar .rnode .ringmark{fill:none; stroke:var(--red); stroke-width:1.5; opacity:0; transition:opacity .2s}
 #radar .rnode:hover .hlab,#radar .rnode:focus-visible .hlab{fill:var(--blue)}
 #radar .rnode:focus-visible .ringmark{opacity:.5}
@@ -381,7 +381,7 @@ button{font-family:inherit}
 .jchip:hover{border-color:var(--ink); color:var(--ink)}
 .jchip.on{background:var(--ink); border-color:var(--ink); color:var(--paper)}
 .jchip.on b{color:#eab4b8}
-.jobcount{margin:0 0 10px; font-size:12px; color:var(--muted); font-family:var(--mono); letter-spacing:.01em}
+.jobcount{margin:0 0 10px; font-size:12px; color:var(--muted); font-family:var(--sans); letter-spacing:.01em}
 .joblist{list-style:none; margin:0; padding:0; border-top:1px solid var(--rule-strong)}
 .job{
   display:grid; grid-template-columns:44px minmax(0,1.25fr) minmax(0,1.5fr) auto;
@@ -429,6 +429,8 @@ button{font-family:inherit}
 .sscore{text-align:right; font-family:var(--serif); font-weight:700; font-size:1.55rem; line-height:1; white-space:nowrap}
 .sscore span{font-family:var(--mono); font-size:11px; font-weight:400; color:var(--muted); margin-left:3px}
 
+.check-wrap .tableScroll{}
+.scrollhint{display:none; margin:0 0 10px; font-size:11.5px; color:var(--muted); text-align:center}
 .checktable{width:100%; border-collapse:collapse; min-width:660px}
 .checktable th,.checktable td{padding:12px 10px; border-bottom:1px solid var(--rule); text-align:center; font-size:13.5px}
 .checktable th:first-child,.checktable td:first-child{text-align:left; width:46%}
@@ -487,8 +489,8 @@ button{font-family:inherit}
 }
 .ind-letter span{font-size:12.5px; color:var(--ink-2); line-height:1.6}
 .ind-letter em{
-  display:inline-block; margin-left:6px; font-style:normal; font-family:var(--mono); font-size:9.5px; font-weight:700;
-  color:var(--red); border:1px solid var(--red); padding:0 5px; border-radius:999px; vertical-align:middle; letter-spacing:.04em;
+  display:inline-block; margin-left:6px; font-style:normal; font-family:var(--sans); font-size:10.5px; font-weight:700;
+  color:var(--red); border:1px solid var(--red); padding:1px 6px; border-radius:999px; vertical-align:middle; letter-spacing:.01em; line-height:1.5;
 }
 .ind-detail{margin:0 0 12px; font-family:var(--serif); font-weight:700; font-size:clamp(1.1rem, 1.8vw, 1.3rem); line-height:1.65; letter-spacing:-.01em}
 .ind-summary{margin:0; padding-left:12px; border-left:2px solid var(--rule-strong); font-size:13px; color:var(--ink-2); line-height:1.8}
@@ -496,7 +498,7 @@ button{font-family:inherit}
 .univs{display:grid; grid-template-columns:1fr 1fr; gap:18px}
 .univ{padding:0; overflow:hidden}
 .univ-top{padding:24px 24px 18px; border-bottom:1px solid var(--rule)}
-.univ-tag{font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.13em; color:var(--red)}
+.univ-tag{font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:.04em; color:var(--red)}
 .univ h3{margin:8px 0 4px; font-family:var(--serif); font-weight:700; font-size:clamp(1.5rem, 2.6vw, 2rem); letter-spacing:-.025em; line-height:1.3}
 .univ-dept{margin:0; font-size:14px; font-weight:700; color:var(--ink-2)}
 .univ-rows{margin:0; padding:8px 24px 20px}
@@ -524,7 +526,7 @@ button{font-family:inherit}
 .w5h{list-style:none; margin:0 0 clamp(26px, 4vw, 42px); padding:0; display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
 .w5h li{background:var(--card); border:1px solid var(--rule); border-radius:3px; padding:20px 20px 18px; transition:border-color .25s, transform .25s}
 .w5h li:hover{border-color:var(--rule-strong); transform:translateY(-2px)}
-.w5h .k{display:block; margin-bottom:8px; font-family:var(--mono); font-size:10.5px; font-weight:700; letter-spacing:.13em; color:var(--red)}
+.w5h .k{display:block; margin-bottom:8px; font-family:var(--sans); font-size:11.5px; font-weight:700; letter-spacing:.06em; color:var(--red)}
 .w5h .v{margin:0; font-family:var(--serif); font-size:clamp(1.04rem, 1.75vw, 1.24rem); line-height:1.55; letter-spacing:-.015em}
 
 .pledge{
@@ -694,7 +696,8 @@ body.lb-open{overflow:hidden}
   .wrap{width:calc(100% - 32px)}
   .topbar{padding:0 14px; gap:10px}
   .brand{font-size:13.5px}
-  .navchips a{padding:6px 9px; font-size:11.5px}
+  .navchips a{padding:6px 8px; font-size:11px}
+  .scrollhint{display:block}
   .hero{padding-top:calc(58px + 30px)}
   .hero-title{font-size:clamp(2.5rem, 13vw, 4.2rem)}
   .hero-kicker{font-size:10.5px; letter-spacing:.1em}
@@ -719,6 +722,11 @@ body.lb-open{overflow:hidden}
   .sbar .strack{grid-area:track; height:10px}
   .sbar .sscore{grid-area:score; font-size:1.3rem}
   .ethics-grid,.univs,.w5h,.qalist,.plate-grid{grid-template-columns:1fr}
+  .checktable{min-width:520px}
+  .checktable th,.checktable td{padding:10px 6px; font-size:12.5px}
+  .checktable th:first-child,.checktable td:first-child{width:40%}
+  .checktable thead th{font-size:12.5px}
+  .checktable td.ctq{font-size:12.5px; padding-right:10px}
   .archive-grid{column-count:1}
   .pledge{box-shadow:6px 6px 0 rgba(26,34,37,.075)}
   .pledge-foot{flex-direction:column; align-items:flex-start}
