@@ -832,7 +832,7 @@
   function buildIssMarker() {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = 'mk iss';
+    el.className = 'mk iss off';
     el.setAttribute('aria-label', 'ISS 국제우주정거장 실시간 위치 — 상세 보기');
     el.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9.5" width="6" height="5" rx="1" fill="currentColor"/><rect x="1" y="10.5" width="7" height="3" fill="currentColor" opacity=".85"/><rect x="16" y="10.5" width="7" height="3" fill="currentColor" opacity=".85"/><rect x="11.2" y="6" width="1.6" height="3.5" fill="currentColor"/></svg><span class="clabel">ISS</span>';
     el.addEventListener('click', function (ev) {
