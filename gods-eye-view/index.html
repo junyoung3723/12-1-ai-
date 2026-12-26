@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#02070d">
+<meta name="description" content="God's Eye View 스타일 실시간 3D 지구본 HUD — USGS 지진, ISS 실시간 위치, Open-Meteo 날씨를 무료 공개 API로 표시합니다.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://earthquake.usgs.gov https://api.wheretheiss.at https://api.open-meteo.com; base-uri 'self'; form-action 'self'">
+<title>God's Eye View — 실시간 3D 지구 HUD</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 우주 배경 (별) -->
+<div id="backdrop" aria-hidden="true"><canvas id="starCanvas"></canvas></div>
+
+<!-- 3D 지구본 무대 -->
+<div id="stage" data-mode="normal" data-gl="loading">
+  <div id="halo" aria-hidden="true"></div>
+  <canvas id="globe" aria-label="실시간 3D 지구본. 손가락으로 드래그해 회전하고, 두 손가락으로 확대·축소합니다."></canvas>
+  <div id="markers"></div>
+
+  <!-- 탐지 HUD 오버레이 (레이어 토글: HUD) -->
+  <div id="hud" aria-hidden="true">
+    <div id="hudFrame">
+      <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+      <div class="scanline"></div>
+      <div class="crosshair"></div>
+      <span class="hud-read tl" id="hudLatLon">LAT -- / LON --</span>
+      <span class="hud-read tr" id="hudRange">RNG --</span>
+      <span class="hud-read bl" id="hudSensor">SENSOR NORMAL</span>
+      <span class="hud-read br" id="hudFeed">FEED …</span>
+    </div>
+    <div id="targetBox" hidden>
+      <i class="tb-corner tl"></i><i class="tb-corner tr"></i><i class="tb-corner bl"></i><i class="tb-corner br"></i>
+      <span class="tb-label" id="targetLabel"></span>
+    </div>
+  </div>
+
+  <div id="glFail" hidden>
+    <p>이 브라우저에서는 WebGL을 사용할 수 없어 3D 지구본을 그릴 수 없습니다.<br>최신 Chrome·삼성 인터넷·Edge·Safari에서 열어 주세요.</p>
+  </div>
+</div>
+
+<!-- 상단 HUD UI -->
+<div id="topStack">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <div class="brand-text">
+        <span class="brand-title">GOD'S EYE VIEW</span>
+        <span class="brand-sub">LIVE PLANET HUD</span>
+      </div>
+    </div>
+    <div class="clock" aria-label="현재 시각">
+      <span id="clockUtc">--:--:-- UTC</span>
+      <span id="clockKst">KST --:--:--</span>
+    </div>
+  </header>
+
+  <div id="statusRow" aria-live="polite">
+    <span class="chip" id="chipQuakes" data-state="loading">지진 불러오는 중…</span>
+    <span class="chip" id="chipIss" data-state="loading">ISS 연결 중…</span>
+    <span class="chip" id="chipWx" data-state="loading">날씨 불러오는 중…</span>
+  </div>
+
+  <section id="queryPanel" aria-label="자연어·음성 질의">
+    <form id="queryForm" autocomplete="off">
+      <label class="sr-only" for="queryInput">질의 입력</label>
+      <input id="queryInput" type="search" enterkeyhint="search" placeholder="질의… 예: 정읍, 가장 큰 지진, 도쿄 날씨, FLIR">
+      <button id="micBtn" type="button" aria-label="음성 질의" aria-pressed="false" data-state="pending" title="음성 질의 (한국어)">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 14a3 3 0 0 0 3-3V5a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2Z"/></svg>
+      </button>
+      <button id="sendBtn" type="submit" aria-label="질의 실행">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z"/></svg>
+      </button>
+    </form>
+    <div id="chips" aria-label="추천 명령">
+      <button type="button" class="qchip" data-q="정읍">정읍</button>
+      <button type="button" class="qchip" data-q="서울">서울</button>
+      <button type="button" class="qchip" data-q="도쿄 날씨">도쿄 날씨</button>
+      <button type="button" class="qchip" data-q="샌디에이고">샌디에이고</button>
+      <button type="button" class="qchip" data-q="뉴욕">뉴욕</button>
+      <button type="button" class="qchip" data-q="지진">지진</button>
+      <button type="button" class="qchip" data-q="가장 큰 지진">가장 큰 지진</button>
+      <button type="button" class="qchip" data-q="ISS">ISS</button>
+      <button type="button" class="qchip" data-q="FLIR">FLIR</button>
+      <button type="button" class="qchip" data-q="야간모드">야간모드</button>
+      <button type="button" class="qchip" data-q="CRT">CRT</button>
+      <button type="button" class="qchip" data-q="NOIR">NOIR</button>
+      <button type="button" class="qchip" data-q="초기화">초기화</button>
+    </div>
+  </section>
+
+  <div id="answer" role="status" aria-live="polite" hidden>
+    <span class="ans-dot" aria-hidden="true"></span>
+    <span id="answerText"></span>
+    <button id="answerClose" type="button" aria-label="답변 닫기">×</button>
+  </div>
+</div>
+
+<!-- 하단 도크 -->
+<div id="bottomStack">
+  <aside id="detailCard" hidden aria-live="polite">
+    <div class="dc-head">
+      <span class="dc-kicker" id="dcKicker">QUAKE</span>
+      <button id="dcClose" type="button" aria-label="상세 카드 닫기">×</button>
+    </div>
+    <h2 id="dcTitle"></h2>
+    <div id="dcRows" class="dc-rows"></div>
+    <a id="dcLink" hidden target="_blank" rel="noopener noreferrer">원문 보기 ↗</a>
+  </aside>
+
+  <nav id="tabbar" role="tablist" aria-label="패널 전환">
+    <button type="button" role="tab" id="tabGlobeBtn" aria-selected="true" aria-controls="dockGlobe">관측 콘솔</button>
+    <button type="button" role="tab" id="tabMcpBtn" aria-selected="false" aria-controls="dockGuide">MCP 가이드</button>
+  </nav>
+
+  <section id="dock" aria-label="제어 콘솔">
+    <div id="dockGlobe" role="tabpanel" aria-labelledby="tabGlobeBtn">
+      <div class="dock-label">센서 모드</div>
+      <div class="btn-row" id="modeRow" role="group" aria-label="센서 모드">
+        <button type="button" class="tgl mode-btn active" data-mode="normal" aria-pressed="true">NORMAL</button>
+        <button type="button" class="tgl mode-btn" data-mode="flir" aria-pressed="false">FLIR</button>
+        <button type="button" class="tgl mode-btn" data-mode="nvg" aria-pressed="false">NVG</button>
+        <button type="button" class="tgl mode-btn" data-mode="crt" aria-pressed="false">CRT</button>
+        <button type="button" class="tgl mode-btn" data-mode="noir" aria-pressed="false">NOIR</button>
+      </div>
+      <div class="dock-label">레이어</div>
+      <div class="btn-row" id="layerRow" role="group" aria-label="레이어 토글">
+        <button type="button" class="tgl layer-btn active" data-layer="quakes" aria-pressed="true">지진</button>
+        <button type="button" class="tgl layer-btn active" data-layer="iss" aria-pressed="true">ISS</button>
+        <button type="button" class="tgl layer-btn active" data-layer="cities" aria-pressed="true">거점</button>
+        <button type="button" class="tgl layer-btn active" data-layer="grid" aria-pressed="true">격자</button>
+        <button type="button" class="tgl layer-btn active" data-layer="hud" aria-pressed="true">HUD</button>
+      </div>
+      <div class="btn-row" id="zoomRow">
+        <button type="button" id="zoomOut" class="act" aria-label="축소">−</button>
+        <button type="button" id="zoomIn" class="act" aria-label="확대">+</button>
+        <button type="button" id="btnReset" class="act">초기화</button>
+        <span id="zoomReadout" class="readout">RNG --</span>
+      </div>
+      <p class="source-line">무료 공개 데이터 · API 키 없음 — USGS 지진(M2.5+, 24시간) · wheretheiss.at ISS · Open-Meteo 날씨</p>
+    </div>
+
+    <div id="dockGuide" role="tabpanel" aria-labelledby="tabMcpBtn" hidden>
+      <h2 class="g-title">원본 God's Eye View · Claude / Codex MCP 연결</h2>
+      <p class="g-note">이 페이지는 오픈소스 <b>God's Eye View</b>(bilawalsidhu)에서 영감을 받아 무료 공개 API만으로 만든 경량 HUD 지구본입니다. 원본은 항공기·선박·위성·CCTV·날씨 레이더 등 훨씬 많은 레이어를 제공합니다. 아래는 원본을 <b>LG 그램(Windows / WSL)</b>에서 실행하고 Claude Code · Codex CLI에 MCP로 연결하는 순서입니다.</p>
+
+      <ul class="g-links">
+        <li><a href="https://github.com/bilawalsidhu/gods-eye-view" target="_blank" rel="noopener noreferrer">공식 저장소 · github.com/bilawalsidhu/gods-eye-view ↗</a></li>
+        <li><a href="https://godseyeview.ai/" target="_blank" rel="noopener noreferrer">공식 사이트 · godseyeview.ai ↗</a></li>
+        <li><a href="https://github.com/bilawalsidhu/gods-eye-view/blob/main/docs/MCP_SETUP.md" target="_blank" rel="noopener noreferrer">MCP 설치 문서 · docs/MCP_SETUP.md ↗</a></li>
+      </ul>
+
+      <h3 class="g-h3">0 · 준비</h3>
+      <p>Node.js 20+ 와 Git이 필요합니다. WSL(우분투) 터미널에서:</p>
+      <div class="cmd"><code>git clone https://github.com/bilawalsidhu/gods-eye-view.git</code><button type="button" class="copybtn" data-copy="git clone https://github.com/bilawalsidhu/gods-eye-view.git">복사</button></div>
+
+      <h3 class="g-h3">1 · 앱 실행 <span class="g-small">(터미널 1 · 계속 켜 두기)</span></h3>
+      <div class="cmd"><code>npm install &amp;&amp; npm run build:panel &amp;&amp; npm run dev</code><button type="button" class="copybtn" data-copy="npm install && npm run build:panel && npm run dev">복사</button></div>
+      <p><code>http://localhost:4173</code> 에서 열립니다. 앱 코드를 바꾼 뒤에는 <code>npm run build:panel</code>을 다시 실행하세요.</p>
+
+      <h3 class="g-h3">2 · MCP 서버 등록 <span class="g-small">(터미널 2)</span></h3>
+      <p><code>/abs/path/gods-eye-view</code>를 실제 절대 경로로 바꾸세요. (WSL 예: <code>/home/&lt;사용자&gt;/gods-eye-view</code>)</p>
+      <p class="g-sub">Claude Code</p>
+      <div class="cmd"><code>claude mcp add gods-eye-view -- node /abs/path/gods-eye-view/server/mcp/stdio.js --api-base http://localhost:4173</code><button type="button" class="copybtn" data-copy="claude mcp add gods-eye-view -- node /abs/path/gods-eye-view/server/mcp/stdio.js --api-base http://localhost:4173">복사</button></div>
+      <p class="g-sub">Codex CLI</p>
+      <div class="cmd"><code>codex mcp add gods-eye-view -- node /abs/path/gods-eye-view/server/mcp/stdio.js --api-base http://localhost:4173</code><button type="button" class="copybtn" data-copy="codex mcp add gods-eye-view -- node /abs/path/gods-eye-view/server/mcp/stdio.js --api-base http://localhost:4173">복사</button></div>
+
+      <h3 class="g-h3">3 · 클라이언트 재시작 후 질문</h3>
+      <p>클라이언트를 <b>완전히 종료</b>(Windows에서는 트레이 아이콘에서 종료)한 뒤 새 대화에서 <code>Show San Diego in God's Eye View with military flights on.</code> 처럼 물어보세요. Claude Code·Codex CLI는 데이터와 링크로 답하고, Claude Desktop·ChatGPT 데스크톱은 대화 안에 글래시를 띄웁니다(첫 로드 10~20초).</p>
+
+      <details class="g-details">
+        <summary>WSL 경로로 config에 직접 넣을 때</summary>
+        <p>Windows의 Claude Desktop·Codex에서 WSL 안 체크아웃을 쓸 때는 <code>"command": "wsl.exe"</code> 와 <code>"-e"</code>, node의 절대 리눅스 경로를 먼저 넣습니다.</p>
+        <div class="cmd"><code>{"mcpServers":{"gods-eye-view":{"command":"wsl.exe","args":["-e","/home/you/.local/share/mise/installs/node/24/bin/node","/home/you/gods-eye-view/server/mcp/stdio.js","--api-base","http://localhost:4173"]}}}</code><button type="button" class="copybtn" data-copy='{"mcpServers":{"gods-eye-view":{"command":"wsl.exe","args":["-e","/home/you/.local/share/mise/installs/node/24/bin/node","/home/you/gods-eye-view/server/mcp/stdio.js","--api-base","http://localhost:4173"]}}}'>복사</button></div>
+      </details>
+
+      <h3 class="g-h3">문제 해결</h3>
+      <ul class="g-tips">
+        <li><b>서버가 안 보임</b> — 2단계 명령을 터미널에서 직접 실행했을 때 <code>God's Eye View MCP server reading http://localhost:4173</code>가 나오고 대기하면 정상입니다. 경로·인자 오타면 여기서 실패합니다.</li>
+        <li><b>패널이 안 뜸</b> — <code>npm run build:panel</code>을 안 했거나 dev 서버가 꺼져 있는 경우입니다.</li>
+        <li>이 페이지의 실시간 데이터: USGS 지진 · wheretheiss.at ISS · Open-Meteo 날씨. 모두 API 키 없는 무료 공개 API이며, 수신 실패 시 "오프라인/재시도"로 정직하게 표시합니다.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<!-- 토스트 -->
+<div id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

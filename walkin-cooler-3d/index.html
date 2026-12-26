@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>워크인 냉장 창고 · 3D 도면</title>
+<meta name="description" content="정읍 매장 뒤편 워크인 냉장 창고 — 사진 52장으로 잰 2.6 × 4.8 × 2.35 m 공간을 Three.js로 다시 세운 인터랙티브 3D 도면. 천장 3팬 유닛쿨러, 좌측 앵글 랙, 우측 경사 진열대, 유리문 쇼케이스 3칸.">
+<meta name="theme-color" content="#080c11">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230d141c'/%3E%3Cpath d='M50 16v68M22 33l56 34M78 33L22 67' stroke='%2389c7e8' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/MaruBuri-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/MaruBuri-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareRoundB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=20261216g">
+</head>
+<body>
+
+<div class="scroll-progress"><i id="progressFill"></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="wordmark" href="#top">
+    <b>WALK-IN</b><span>COOLER / 3D</span>
+  </a>
+  <nav class="nav-pills" id="navPills" aria-label="섹션 이동">
+    <a href="#overview">개요</a>
+    <a href="#viewer">3D 뷰어</a>
+    <a href="#cutaway">단면</a>
+    <a href="#racks">랙</a>
+    <a href="#systems">설비</a>
+    <a href="#flow">동선</a>
+    <a href="#files">파일</a>
+  </nav>
+  <button class="icon-btn" id="themeBtn" aria-label="라이트 / 다크 전환" title="라이트 / 다크">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>
+  </button>
+</header>
+
+<main id="top">
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-bgword" aria-hidden="true">ø2.6</div>
+  <div class="wrap hero-inner">
+    <span class="hero-kicker"><i class="dot"></i>2026. 12. 12 · 정읍 매장 뒤편</span>
+    <h1 class="hero-title">
+      <span class="ln"><span>문을 열면 <em>차가운 공기</em>가</span></span>
+      <span class="ln"><span>먼저 나오는 <span class="thin">방</span></span></span>
+    </h1>
+    <p class="hero-sub">
+      폭 2.6 m, 깊이 4.8 m, 높이 2.35 m. 사람 하나가 겨우 지나가는 복도 양옆으로
+      맥주와 음료가 벽처럼 쌓여 있는 워크인 냉장 창고입니다.
+      찍어 둔 사진 52장에서 치수와 진열을 다시 재서, 브라우저에서 돌려 볼 수 있는 3D 도면으로 세웠습니다.
+    </p>
+    <div class="hero-meta">
+      <span>실내 <b>2.6 × 4.8 m</b></span>
+      <span>높이 <b>2.35 m</b></span>
+      <span>선반 <b>2열 8단</b></span>
+      <span>유리문 <b>3칸</b></span>
+      <span>삼각형 <b>40,893</b></span>
+    </div>
+    <div class="hero-actions">
+      <a class="btn solid" href="#viewer">3D 열기</a>
+      <a class="btn ghost" href="walkin_cooler_3d.obj" download>.obj 내려받기</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><span>SCROLL</span><i></i></div>
+</section>
+
+<div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbonTrack"></div></div>
+
+<!-- ===================== 01 OVERVIEW ===================== -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">01</span> Overview</div>
+        <h2 class="section-title">숫자로 본 창고</h2>
+        <p class="section-lede">
+          사진에서 잰 값입니다. 문 안쪽 폭은 2.6 m, 안쪽 길이는 4.8 m — 양쪽 선반 0.5 m와 0.62 m를 빼면
+          실제로 걸어 다닐 수 있는 폭은 1.5 m 남짓. 냉장 창고라기보다 긴 복도에 가깝습니다.
+        </p>
+      </div>
+      <div class="mono dim clock-box">
+        <div id="nowClock">--:--:--</div>
+        <div class="tz">Asia / Seoul</div>
+      </div>
+    </div>
+
+    <div class="stat-strip rv d1">
+      <div><div class="stat-num" data-count="125" data-decimal="1">0<small>㎡</small></div><div class="stat-label">바닥 면적 (2.6 × 4.8)</div></div>
+      <div><div class="stat-num" data-count="293" data-decimal="1">0<small>㎥</small></div><div class="stat-label">실내 체적</div></div>
+      <div><div class="stat-num" data-count="15" data-decimal="1">0<small>m</small></div><div class="stat-label">보행 가능 폭</div></div>
+      <div><div class="stat-num" data-count="68" data-decimal="1">0<small>m</small></div><div class="stat-label">좌우 선반 길이 합</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel rv d1">
+        <h3>공간 <span class="count">측정값</span></h3>
+        <table class="spec">
+          <tr><th>실내 폭</th><td>2.60 m</td><td class="dim">벽 패널 안쪽 기준</td></tr>
+          <tr><th>실내 깊이</th><td>4.80 m</td><td class="dim">출입문 → 뒤벽</td></tr>
+          <tr><th>천장 높이</th><td>2.35 m</td><td class="dim">바닥 → 천장 패널</td></tr>
+          <tr><th>좌측 랙</th><td>0.50 × 3.40 m</td><td class="dim">5단 · 목재 보드</td></tr>
+          <tr><th>우측 랙</th><td>0.62 × 3.26 m</td><td class="dim">경사 3단 + 상단</td></tr>
+          <tr><th>동선 폭</th><td>1.50 m</td><td class="dim">랙 앞면 사이</td></tr>
+        </table>
+      </div>
+      <div class="panel rv d2">
+        <h3>이 방이 하는 일 <span class="count">운영</span></h3>
+        <ul class="tick">
+          <li><b>안쪽에서 채운다</b> — 창고 쪽에서 박스와 캔을 풀어 경사 선반에 올린다.</li>
+          <li><b>바깥에서 꺼낸다</b> — 매장 손님은 유리문 3칸을 열어 앞에서 가져간다.</li>
+          <li><b>앞으로 흘러간다</b> — 선반이 10.5° 기울어 있어 하나를 빼면 다음 것이 앞으로 내려온다.</li>
+          <li><b>차가운 공기는 아래로</b> — 천장 3팬이 복도를 따라 불고, 무거운 냉기는 바닥에 깔린다.</li>
+        </ul>
+        <p class="note">사진으로는 확인되지 않은 값(냉장 설정 온도, 냉동 능력, 단열 두께)은 넣지 않았습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 02 VIEWER ===================== -->
+<section class="section section-viewer" id="viewer">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">02</span> 3D Viewer</div>
+        <h2 class="section-title">직접 돌려 보는 도면</h2>
+        <p class="section-lede">
+          끌어서 회전, 두 손가락(휠)로 확대, 오른쪽 버튼으로 이동. 시점 다섯 개와 네 가지 스위치가 있습니다.
+          선반이나 설비를 누르면 그 부분의 사양이 아래에 뜹니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="viewer-shell rv d1">
+      <div class="viewer-top">
+        <div class="preset-row" id="presetRow" role="group" aria-label="카메라 시점"></div>
+        <div class="viewer-tools">
+          <button class="tool-btn" id="btnReset" title="처음 시점으로">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+          </button>
+          <button class="tool-btn" id="btnShot" title="화면 저장">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg>
+          </button>
+          <a class="tool-btn" href="walkin_cooler_3d.obj" download title=".obj 내려받기">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="viewer-body">
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="gl"></canvas>
+          <div class="loader" id="loader"><div class="ld-ring"></div><span>모델을 세우는 중…</span></div>
+          <div class="hint" id="hint">끌어서 회전 · 휠로 확대 · 우클릭 이동</div>
+          <div class="zone-tip" id="zoneTip"></div>
+          <div class="cursor-badge" id="cursorBadge">↓</div>
+        </div>
+
+        <aside class="viewer-side">
+          <div class="side-block">
+            <div class="side-k">표시</div>
+            <label class="switch"><input type="checkbox" id="tgCut" checked><span class="sw"></span><span class="sw-t">벽·천장 투시</span></label>
+            <label class="switch"><input type="checkbox" id="tgFan" checked><span class="sw"></span><span class="sw-t">쿨러 3팬 회전</span></label>
+            <label class="switch"><input type="checkbox" id="tgAir" checked><span class="sw"></span><span class="sw-t">냉기 기류</span></label>
+            <label class="switch"><input type="checkbox" id="tgSpin"><span class="sw"></span><span class="sw-t">자동 회전</span></label>
+          </div>
+          <div class="side-block">
+            <div class="side-k">구역</div>
+            <div class="zone-list" id="zoneList"></div>
+          </div>
+          <div class="side-block side-info" id="zoneInfo">
+            <div class="side-k">선택</div>
+            <div class="zi-title">구역을 눌러 보세요</div>
+            <p class="zi-sub">선반·설비·유리문을 클릭하면 사양이 여기에 나옵니다.</p>
+            <ul class="zi-spec"></ul>
+          </div>
+        </aside>
+      </div>
+
+      <div class="viewer-foot">
+        <div class="vf-item"><b id="fpsNote">--</b><span>메시</span></div>
+        <div class="vf-item"><b id="triNote">40,893</b><span>삼각형</span></div>
+        <div class="vf-item"><b id="zoneNote">11</b><span>구역</span></div>
+        <div class="vf-item"><b>1 unit = 1 m</b><span>AABB 2.6 × 2.35 × 4.8</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 CUTAWAY ===================== -->
+<section class="section" id="cutaway">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">03</span> Cutaway</div>
+        <h2 class="section-title">지붕을 들어낸 단면</h2>
+        <p class="section-lede">
+          위에서 비스듬히 내려다본 단면입니다. 왼쪽 긴 선반이 앵글 랙, 오른쪽이 경사 진열대,
+          가운데 회색 상자가 천장에 매달린 3팬 유닛쿨러.
+        </p>
+      </div>
+      <a class="btn tiny ghost" href="img/01_isometric_cutaway.png?v=20261216g" download>이미지 내려받기</a>
+    </div>
+    <figure class="figure rv d1">
+      <img src="img/01_isometric_cutaway.png?v=20261216g" alt="워크인 냉장 창고 아이소메트릭 단면 조감도" loading="lazy">
+      <figcaption>01 · 전체 아이소메트릭 단면 조감 — 천장·앞벽·좌벽·우벽을 들어내고 본 모습</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 04 RACKS ===================== -->
+<section class="section" id="racks">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">04</span> Racks</div>
+        <h2 class="section-title">두 개의 선반, 두 가지 방식</h2>
+        <p class="section-lede">
+          같은 창고 안에 성격이 다른 선반이 마주 보고 있습니다.
+          왼쪽은 사람이 들어와 집어 가는 창고식 앵글 선반, 오른쪽은 손님이 유리문 너머로 가져가는 자동 앞당김 진열대입니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="rack-grid">
+      <article class="rack-card rv d1">
+        <div class="rc-head">
+          <span class="rc-tag">좌 · 보충</span>
+          <h3>경량 철제 앵글 랙</h3>
+          <p>3베이 · 5단 · 목재 보드 · 깊이 0.50 m</p>
+        </div>
+        <ul class="rc-list">
+          <li><span>구조</span><b>30×30 앵글 + 파티클보드 선반</b></li>
+          <li><span>단 간격</span><b>0.44 m</b></li>
+          <li><span>적재</span><b>카스 병맥주 · 처음처럼 소주 · 캔 · 박스</b></li>
+          <li><span>특징</span><b>병을 세워 두는 방식 — 앞에서 당겨 꺼낸다</b></li>
+        </ul>
+        <figure class="thumb"><img src="img/03_evaporator_and_left_rack.png?v=20261216g" alt="좌측 앵글 랙 상세" loading="lazy"></figure>
+        <a class="rc-link" href="#viewer" data-preset="leftrack">3D에서 이 선반 보기 →</a>
+      </article>
+
+      <article class="rack-card rv d2">
+        <div class="rc-head">
+          <span class="rc-tag">우 · 진열</span>
+          <h3>다단 경사 와이어 랙</h3>
+          <p>2베이 · 경사 3단 + 상단 · 깊이 0.62 m</p>
+        </div>
+        <ul class="rc-list">
+          <li><span>구조</span><b>경사 10.5° 와이어 슬라이드 + 롤러</b></li>
+          <li><span>칸</span><b>베이당 5열 · 제품 폭에 맞춘 칸막이</b></li>
+          <li><span>적재</span><b>캔 7색 · 페트 · 박카스/구론산 박스</b></li>
+          <li><span>특징</span><b>하나 빼면 다음 것이 앞으로 굴러 내려온다</b></li>
+        </ul>
+        <figure class="thumb"><img src="img/04_right_gravity_rack.png?v=20261216g" alt="우측 경사 진열대 상세" loading="lazy"></figure>
+        <a class="rc-link" href="#viewer" data-preset="rightrack">3D에서 이 선반 보기 →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 SYSTEMS ===================== -->
+<section class="section" id="systems">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">05</span> Systems</div>
+        <h2 class="section-title">차게 만드는 것들</h2>
+        <p class="section-lede">
+          천장에 매달린 유닛쿨러 하나와, 매장 쪽으로 난 유리문 세 칸, 그리고 사람이 드나드는 단열문 하나.
+          이 셋이 이 방의 전부입니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="sys-grid">
+      <article class="sys rv d1">
+        <div class="sys-num">A</div>
+        <h3>유닛쿨러 · 3팬</h3>
+        <p>천장 왼쪽에 가로로 매달린 상자형 증발기. 아래로 원형 팬 세 개가 나란히 붙어 복도를 따라 바람을 보냅니다.</p>
+        <dl>
+          <dt>본체</dt><dd>1.86 × 0.60 × 0.36 m</dd>
+          <dt>팬</dt><dd>원형 3구 · 지름 0.42 m</dd>
+          <dt>배관</dt><dd>보온 배관 2가닥 → 천장 → 뒤벽</dd>
+        </dl>
+      </article>
+
+      <article class="sys rv d2">
+        <div class="sys-num">B</div>
+        <h3>유리문 쇼케이스 · 3칸</h3>
+        <p>오른쪽 벽은 막힌 벽이 아닙니다. 매장 쪽에서 여는 유리문 세 칸이 나 있고, 매장 조명이 그대로 안을 비춥니다.</p>
+        <dl>
+          <dt>칸 수</dt><dd>3칸 · 각 폭 0.99 m</dd>
+          <dt>높이</dt><dd>0.15 ~ 2.02 m</dd>
+          <dt>앞뒤</dt><dd>안쪽 보충 ↔ 바깥쪽 진열</dd>
+        </dl>
+      </article>
+
+      <article class="sys rv d3">
+        <div class="sys-num">C</div>
+        <h3>출입문 · PUSH</h3>
+        <p>앞벽 오른쪽의 백색 단열문. 안쪽에 은색 가로 바가 있고, 그 옆에 초록색 원형 버튼이 붙어 있습니다.</p>
+        <dl>
+          <dt>크기</dt><dd>0.92 × 2.12 m</dd>
+          <dt>잠금</dt><dd>수평 바 · 높이 1.02 m</dd>
+          <dt>비상</dt><dd>초록 PUSH 버튼</dd>
+        </dl>
+      </article>
+    </div>
+
+    <figure class="figure rv d1" style="margin-top:34px">
+      <img src="img/03_evaporator_and_left_rack.png?v=20261216g" alt="천장 유닛쿨러와 좌측 앵글 랙" loading="lazy">
+      <figcaption>03 · 천장 3팬 유닛쿨러와 보온 배관, 그 아래 좌측 앵글 랙</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 06 FLOW ===================== -->
+<section class="section" id="flow">
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <div class="eyebrow"><span class="num">06</span> Flow</div>
+        <h2 class="section-title">채우는 쪽과 꺼내는 쪽</h2>
+        <p class="section-lede">
+          문 하나로 들어와, 박스를 풀어 경사 선반에 올리고, 손님은 반대편 유리문으로 가져갑니다.
+          좁은 복도 하나가 두 방향의 일을 동시에 합니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step rv d1">
+        <div class="fs-k">01 입고</div>
+        <div class="fs-t">문을 열고 들어온다</div>
+        <p>출입문은 앞벽 오른쪽. 박스와 팩을 들고 1.5 m 복도를 따라 안으로.</p>
+      </div>
+      <div class="fs-arrow" aria-hidden="true">→</div>
+      <div class="flow-step rv d2">
+        <div class="fs-k">02 보충</div>
+        <div class="fs-t">경사 선반 위에서부터 채운다</div>
+        <p>캔은 위쪽 경사 칸에, 페트와 생수는 아래 칸에. 칸막이 폭에 맞춰 한 줄씩.</p>
+      </div>
+      <div class="fs-arrow" aria-hidden="true">→</div>
+      <div class="flow-step rv d3">
+        <div class="fs-k">03 진열</div>
+        <div class="fs-t">유리문 너머로 손님이 가져간다</div>
+        <p>문을 열면 맨 앞 제품이 바로 손에 잡힙니다. 하나가 빠지면 다음 것이 굴러 내려옵니다.</p>
+      </div>
+      <div class="fs-arrow" aria-hidden="true">→</div>
+      <div class="flow-step rv d4">
+        <div class="fs-k">04 순환</div>
+        <div class="fs-t">비면 다시 채운다</div>
+        <p>바닥의 삼다수 팩과 박스가 예비 재고. 좌측 랙 아래쪽이 소주·맥주 완충 구역입니다.</p>
+      </div>
+    </div>
+
+    <div class="panel rv d1" style="margin-top:34px">
+      <h3>냉기 흐름 <span class="count">3팬 → 복도 → 바닥</span></h3>
+      <div class="airflow">
+        <div class="af-row">
+          <span class="af-l">천장</span>
+          <div class="af-bar"><i style="width:22%"></i><em>유닛쿨러가 복도를 따라 냉기 토출</em></div>
+        </div>
+        <div class="af-row">
+          <span class="af-l">중간</span>
+          <div class="af-bar"><i style="width:56%"></i><em>선반 사이를 지나며 제품을 식힘</em></div>
+        </div>
+        <div class="af-row">
+          <span class="af-l">바닥</span>
+          <div class="af-bar"><i style="width:88%"></i><em>무거운 냉기가 바닥에 고이고 흡입구로 회수</em></div>
+        </div>
+      </div>
+      <p class="note">표시된 흐름은 3팬 방향과 흡입구 위치에서 읽어 낸 개념도입니다. 실제 풍속·풍량 측정값은 없습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 FILES ===================== -->
+<section class="section" id="files">
+  <div class="wrap-narrow">
+    <div class="rv">
+      <div class="eyebrow"><span class="num">07</span> Files</div>
+      <h2 class="section-title">가져다 쓰기</h2>
+      <p class="section-lede">
+        브라우저에서 보는 것과 같은 형상이 그대로 파일로 들어 있습니다. 1 unit = 1 m, Y축이 위쪽이라
+        블렌더에서 열면 그대로 서 있는 크기로 들어옵니다.
+      </p>
+    </div>
+
+    <div class="dl-grid rv d1">
+      <a class="dl" href="walkin_cooler_3d.obj" download>
+        <div class="dl-ic">.obj</div>
+        <div class="dl-t">3D 모델</div>
+        <div class="dl-s">40,893면 · 137,322정점 · 4.2 MB<br>구역별 그룹 11개</div>
+      </a>
+      <a class="dl" href="walkin_cooler_3d.mtl" download>
+        <div class="dl-ic">.mtl</div>
+        <div class="dl-t">재질</div>
+        <div class="dl-s">60여 종 · 반투명 유리·페트 포함</div>
+      </a>
+      <a class="dl" href="img/01_isometric_cutaway.png?v=20261216g" download>
+        <div class="dl-ic">png</div>
+        <div class="dl-t">단면 조감</div>
+        <div class="dl-s">2200 × 1460</div>
+      </a>
+      <a class="dl" href="img/02_corridor_perspective.png?v=20261216g" download>
+        <div class="dl-ic">png</div>
+        <div class="dl-t">복도 투시</div>
+        <div class="dl-s">1560 × 2000</div>
+      </a>
+      <a class="dl" href="img/03_evaporator_and_left_rack.png?v=20261216g" download>
+        <div class="dl-ic">png</div>
+        <div class="dl-t">쿨러·좌측 랙</div>
+        <div class="dl-s">2100 × 1500</div>
+      </a>
+      <a class="dl" href="img/04_right_gravity_rack.png?v=20261216g" download>
+        <div class="dl-ic">png</div>
+        <div class="dl-t">우측 진열대</div>
+        <div class="dl-s">2100 × 1500</div>
+      </a>
+    </div>
+
+    <div class="faq rv d2">
+      <details>
+        <summary>치수는 어떻게 쟀나</summary>
+        <div class="a">사진에서 선반 한 단의 높이(맥주병 0.30 m + 여유)와 캔 지름(0.066 m), 유리문 칸 수와 문 폭을 기준 자로 삼아 비율을 맞췄습니다. 절대 치수는 추정이고, 사진에 자가 없으므로 ±5 cm 정도의 오차가 있을 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>블렌더에서 열면 단위가 어떻게 되나</summary>
+        <div class="a">OBJ는 1 unit = 1 m 로 저장했습니다. 블렌더의 OBJ 가져오기 기본값(Scale 1.0, Y축 위)으로 열면 실제 크기 그대로 들어옵니다. 재질은 같은 폴더의 .mtl을 함께 두면 자동으로 붙습니다.</div>
+      </details>
+      <details>
+        <summary>왜 어떤 선반은 기울어져 있나</summary>
+        <div class="a">오른쪽 진열대는 자동 앞당김(그래비티 피드) 방식이라 선반이 앞쪽으로 10.5° 기울어 있습니다. 손님이 앞 제품을 빼면 뒤 제품이 중력으로 앞으로 내려와, 직원이 일일이 밀어 넣지 않아도 진열이 유지됩니다.</div>
+      </details>
+      <details>
+        <summary>사진은 왜 안 넣었나</summary>
+        <div class="a">이 페이지는 공개 주소에 올라가므로, 매장 내부 촬영 원본 대신 3D로 다시 세운 형상과 도면만 실었습니다. 사람·간판·영수증 같은 정보는 애초에 모델에 포함하지 않았습니다.</div>
+      </details>
+      <details>
+        <summary>무엇으로 만들었나</summary>
+        <div class="a">형상은 파이썬으로 좌표를 계산해 만든 단일 씬(walkin_scene.json)이고, 이 파일 하나로 3D 뷰어(Three.js)·소프트웨어 래스터 렌더 이미지·OBJ 내보내기를 모두 돌립니다. 그래서 화면과 파일의 모양이 어긋나지 않습니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Walk-in Cooler</div>
+        <p>2026년 12월 12일 촬영한 사진 52장을 바탕으로 재구성한 워크인 냉장 창고 3D 도면. 치수는 사진 비율로 추정한 값입니다.</p>
+      </div>
+      <div class="foot-links">
+        <a href="walkin_cooler_3d.obj" download>3D 모델 (.obj) ↓</a>
+        <a href="img/01_isometric_cutaway.png?v=20261216g" download>단면 조감 (PNG) ↓</a>
+        <a href="#viewer">3D 뷰어로 ↑</a>
+      </div>
+    </div>
+    <div class="privacy">
+      <span>개인 정보 없음 · 공개 도면</span>
+      <span>Last built 2026. 12. 16</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="viewer.js?v=20261216g"></script>
+<script src="app.js?v=20261216g"></script>
+</body>
+</html>
