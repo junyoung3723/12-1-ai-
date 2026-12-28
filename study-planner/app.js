@@ -95,6 +95,8 @@
         22: '자체수련회(1일차)',
         23: '자체수련회(2일차)',
         24: '플로깅',
+        28: '고려대 탐방(1일차)',
+        29: '고려대 탐방(2일차)',
         31: '월말 월례회'
       }
     },
@@ -207,7 +209,7 @@
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i) || '';
         if (k.indexOf('sp_') !== 0) continue;
-        if (k === 'sp_sound' || k === 'sp_theme' || k === 'sp_active_month' || k === SEED_FLAG || k === MIG_CLASS_V1) continue;
+        if (k === 'sp_sound' || k === 'sp_theme' || k === 'sp_active_month' || k === SEED_FLAG || k === MIG_CLASS_V1 || k === MIG_KOREA_V1) continue;
         if (lsGet(k, '') !== '') return true;
       }
     } catch (e) { /* ignore */ }
@@ -236,6 +238,23 @@
       });
     } catch (e) { /* ignore */ }
     lsSet(MIG_CLASS_V1, '1');
+    return changed;
+  }
+
+  // 1회 추가 마이그레이션: 이미 시드된 기록의 1월 28·29일이 비어 있으면 고려대 탐방 일정을 채움
+  const MIG_KOREA_V1 = 'sp_mig_korea_v1';
+  function migrateKoreaTrip() {
+    if (lsGet(MIG_KOREA_V1, '') === '1') return 0;
+    let changed = 0;
+    try {
+      if (lsGet(SEED_FLAG, '') === '1') {
+        [['28', '고려대 탐방(1일차)'], ['29', '고려대 탐방(2일차)']].forEach(([d, v]) => {
+          const k = `sp_m_1_${d}`;
+          if (lsGet(k, '') === '') { lsSet(k, v); changed++; }
+        });
+      }
+    } catch (e) { /* ignore */ }
+    lsSet(MIG_KOREA_V1, '1');
     return changed;
   }
 
@@ -1274,6 +1293,7 @@
   applyTheme();
   bindGlobal();
   migrateOldEventLabel();
+  migrateKoreaTrip();
   const seededNow = autoSeedIfNeeded();
   render();
   if (seededNow) {
