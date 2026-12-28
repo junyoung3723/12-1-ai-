@@ -52,10 +52,10 @@
   const SEED_FLAG = 'sp_seed_v1';
   const SEED_DATE = '2026-12-28';
   const SEED_BTN_LABEL = '📥 기본 일정 채우기';
-  const SEED_MEMO = '오늘 3교시 정읍시 자살예방교육 (Zoom) · AI 온이음 마감 12/31(목) 23:59 (D-3) · 내일 12/29(화) 겨울방학식';
+  const SEED_MEMO = '오늘 3교시 정읍시 자살예방교육 (교실) · AI 온이음 마감 12/31(목) 23:59 (D-3) · 내일 12/29(화) 겨울방학식';
   const SEED_TODOS = [
     '도전 골든벨 참여 (기출 100문항 최종 훑기)',
-    '3교시 정읍시 자살예방교육 (Zoom) · 1·4·5교시 학급활동 마무리',
+    '3교시 정읍시 자살예방교육 (교실) · 1·4·5교시 학급활동 마무리',
     '기숙사 짐 정리 (내일 방학식 대비)',
     'AI 온이음 DREAM 챌린지 제출 준비 점검 (12/31 마감)'
   ];
@@ -64,7 +64,7 @@
   const SEED_PLANS = [
     { slot: 1, subject: '골든벨', content: '헷갈리는 O/X·상식 20문항', blocks: 2 },
     { slot: 2, subject: '국어/독작', content: '비문학 독서 지문 2개', blocks: 2 },
-    { slot: 3, subject: '수업', content: '3교시 정읍시 자살예방교육 (Zoom)', blocks: 0 },
+    { slot: 3, subject: '수업', content: '3교시 정읍시 자살예방교육 (교실)', blocks: 0 },
     { slot: 4, subject: '영어Ⅱ', content: '어휘 30개·독해 2지문', blocks: 2 },
     { slot: 6, subject: '수학/미적분Ⅰ', content: '개념 복습·오답 정리', blocks: 2 },
     { slot: 7, subject: '생명과학Ⅰ', content: '핵심 개념 노트 정리', blocks: 2 },
@@ -75,7 +75,7 @@
     12: {
       note: '2학기 마무리 · 방학 준비 · AI 온이음 제출',
       days: {
-        28: '도전 골든벨·학급활동\n3교시 정읍시 자살예방교육 (Zoom)',
+        28: '도전 골든벨·학급활동\n3교시 정읍시 자살예방교육 (교실)',
         29: '겨울방학식',
         31: 'AI 온이음 마감(23:59)'
       }
@@ -207,11 +207,36 @@
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i) || '';
         if (k.indexOf('sp_') !== 0) continue;
-        if (k === 'sp_sound' || k === 'sp_theme' || k === 'sp_active_month' || k === SEED_FLAG) continue;
+        if (k === 'sp_sound' || k === 'sp_theme' || k === 'sp_active_month' || k === SEED_FLAG || k === MIG_CLASS_V1) continue;
         if (lsGet(k, '') !== '') return true;
       }
     } catch (e) { /* ignore */ }
     return false;
+  }
+
+  // 1회 마이그레이션: 이미 저장된 기본 일정의 자살예방교육 옛 표기를 '(교실)'로 바로잡음
+  const MIG_CLASS_V1 = 'sp_mig_class_v1';
+  const OLD_EVENT_TXT = '자살예방교육 (\u005Aoom)';
+  const NEW_EVENT_TXT = '자살예방교육 (교실)';
+  function migrateOldEventLabel() {
+    if (lsGet(MIG_CLASS_V1, '') === '1') return 0;
+    let changed = 0;
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.indexOf('sp_') === 0) keys.push(k);
+      }
+      keys.forEach(k => {
+        const v = localStorage.getItem(k);
+        if (typeof v === 'string' && v.indexOf(OLD_EVENT_TXT) !== -1) {
+          localStorage.setItem(k, v.split(OLD_EVENT_TXT).join(NEW_EVENT_TXT));
+          changed++;
+        }
+      });
+    } catch (e) { /* ignore */ }
+    lsSet(MIG_CLASS_V1, '1');
+    return changed;
   }
 
   // 처음 방문(또는 기록이 전혀 없을 때) 1회만 자동 시드. 기존 기록은 건드리지 않음.
@@ -1248,6 +1273,7 @@
   FX.init();
   applyTheme();
   bindGlobal();
+  migrateOldEventLabel();
   const seededNow = autoSeedIfNeeded();
   render();
   if (seededNow) {
