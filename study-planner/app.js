@@ -44,6 +44,197 @@
   let theme = lsGet('sp_theme', 'dark') === 'light' ? 'light' : 'dark';
 
   /* =========================================================
+     기본 일정 — 실제 학사·겨울방학 일정 (개인정보 0건)
+     2026-12-28(월) 기준 · 처음 방문 시 1회 자동 시드(sp_seed_v1)
+     기존에 입력·수정한 기록이 있으면 덮어쓰지 않음
+     "📥 기본 일정 채우기"(예시 일정 불러오기) 버튼으로 언제든 다시 채움
+     ========================================================= */
+  const SEED_FLAG = 'sp_seed_v1';
+  const SEED_DATE = '2026-12-28';
+  const SEED_BTN_LABEL = '📥 기본 일정 채우기';
+  const SEED_MEMO = '오늘 3교시 정읍시 자살예방교육 (Zoom) · AI 온이음 마감 12/31(목) 23:59 (D-3) · 내일 12/29(화) 겨울방학식';
+  const SEED_TODOS = [
+    '도전 골든벨 참여 (기출 100문항 최종 훑기)',
+    '3교시 정읍시 자살예방교육 (Zoom) · 1·4·5교시 학급활동 마무리',
+    '기숙사 짐 정리 (내일 방학식 대비)',
+    'AI 온이음 DREAM 챌린지 제출 준비 점검 (12/31 마감)'
+  ];
+  // slot: 04:00부터 2시간 간격 12줄 번호 (0=04:00, 1=06:00, … 9=22:00, 11=02:00)
+  // blocks: 20분 시간 블록 칸 수 (총 12칸 = 4시간, 목표 학습시간과 일치)
+  const SEED_PLANS = [
+    { slot: 1, subject: '골든벨', content: '헷갈리는 O/X·상식 20문항', blocks: 2 },
+    { slot: 2, subject: '국어/독작', content: '비문학 독서 지문 2개', blocks: 2 },
+    { slot: 3, subject: '수업', content: '3교시 정읍시 자살예방교육 (Zoom)', blocks: 0 },
+    { slot: 4, subject: '영어Ⅱ', content: '어휘 30개·독해 2지문', blocks: 2 },
+    { slot: 6, subject: '수학/미적분Ⅰ', content: '개념 복습·오답 정리', blocks: 2 },
+    { slot: 7, subject: '생명과학Ⅰ', content: '핵심 개념 노트 정리', blocks: 2 },
+    { slot: 8, subject: '물리학Ⅰ', content: '파동·입자 파트 복습', blocks: 1 },
+    { slot: 9, subject: '진로/프로젝트', content: 'AI 온이음 기획안·동의서 체크', blocks: 1 }
+  ];
+  const SEED_MONTHS = {
+    12: {
+      note: '2학기 마무리 · 방학 준비 · AI 온이음 제출',
+      days: {
+        28: '도전 골든벨·학급활동\n3교시 정읍시 자살예방교육 (Zoom)',
+        29: '겨울방학식',
+        31: 'AI 온이음 마감(23:59)'
+      }
+    },
+    1: {
+      note: '겨울방학 기초 다지기 · 공동교육과정 2강좌 수료 · 고3 루틴 정착',
+      days: {
+        3: '중고등부 환영식',
+        10: '중고등부 볼링',
+        11: '온이음 서류 발표',
+        12: '드론 공동교육과정(1일차)',
+        14: '드론 공동교육과정(2일차)',
+        15: '드론 공동교육과정(3일차)',
+        19: 'AI 콘텐츠 기획(1일차)',
+        20: 'AI 콘텐츠 기획(2일차)',
+        21: 'AI 콘텐츠 기획(3일차)',
+        22: '자체수련회(1일차)',
+        23: '자체수련회(2일차)',
+        24: '플로깅',
+        31: '월말 월례회'
+      }
+    },
+    2: {
+      note: '2학년 마무리 · 3월 개학 대비 · 핵심 과목 복습',
+      days: {
+        1: '등교 주간 시작',
+        4: '종업식·온이음 본선(예정)',
+        5: '졸업식',
+        14: '해외 선교 출발',
+        20: '해외 선교 귀국',
+        26: '전교생 등교일'
+      }
+    }
+  };
+  // [교시, 요일(0=월 … 4=금), 과목] — 교사명 없이 과목명만
+  const SEED_TIMETABLE = [
+    [1, 0, '물리학Ⅰ'], [2, 0, '물리학Ⅰ'], [3, 0, '정치'], [4, 0, '물리학Ⅰ'], [5, 0, '영어Ⅱ'], [6, 0, '스포츠과학'], [7, 0, '독서와 작문'],
+    [1, 1, '미적분Ⅰ'], [2, 1, '정치'], [3, 1, '독서와 작문'], [4, 1, '영어Ⅱ'], [5, 1, '인간과 심리'], [6, 1, '생명과학Ⅰ'], [7, 1, '미적분Ⅰ'],
+    [1, 2, '미적분Ⅰ'], [2, 2, '생명과학Ⅰ'], [3, 2, '영어Ⅱ'], [4, 2, '인간과 심리'],
+    [1, 3, '정치'], [2, 3, '음악 감상'], [3, 3, '음악 감상'], [4, 3, '독서와 작문'], [5, 3, '인간과 심리'], [6, 3, '생명과학Ⅰ'], [7, 3, '미적분Ⅰ'],
+    [1, 4, '스포츠과학'], [2, 4, '음악 감상'], [3, 4, '독서와 작문'], [4, 4, '영어Ⅱ'], [5, 4, '독서와 작문']
+  ];
+  // 방학 자기주도 루틴용 가벼운 EBS 예시 (월~금 1줄)
+  const SEED_EBS = [
+    [0, 0, 'EBS 수능특강 예고'], [0, 1, 'EBS 수능특강 예고'], [0, 2, 'EBS 수능특강 예고'], [0, 3, 'EBS 수능특강 예고'], [0, 4, 'EBS 수능특강 예고']
+  ];
+  const SEED_EXAM_RANGE = [
+    ['미적분Ⅰ', '고3 대비 겨울방학 핵심 과목'],
+    ['생명과학Ⅰ', '고3 대비 겨울방학 핵심 과목'],
+    ['물리학Ⅰ', '고3 대비 겨울방학 핵심 과목'],
+    ['영어Ⅱ', '고3 대비 겨울방학 핵심 과목'],
+    ['독서와 작문', '고3 대비 겨울방학 핵심 과목']
+  ];
+  const SEED_PERF = [
+    ['AI 온이음', '참가신청서·최종 제출', '12/31'],
+    ['세특', '과목별 제출 여부 최종 확인', '12/29'],
+    ['공동교육과정', '드론 강좌 3일 출석', '1/12·14·15'],
+    ['공동교육과정', 'AI 콘텐츠 기획 3일 출석', '1/19~21'],
+    ['겨울방학', '고3 설계 워크북 정리', '1/31']
+  ];
+  const SEED_WORKBOOKS = ['미적분Ⅰ 기출', '독서와 작문 지문', '영어Ⅱ 어휘/독해', '생명과학Ⅰ 개념', '물리학Ⅰ 개념'];
+
+  function buildSeedPairs() {
+    const dk = SEED_DATE;
+    const D = {};
+    /* 오늘의 계획 (2026-12-28) */
+    D[`sp_d_label_${dk}`] = '12 / 28';
+    D[`sp_d_day_${dk}`] = '월';
+    D[`sp_d_dday_${dk}`] = '1';
+    D[`sp_d_goal_${dk}`] = '4시간';
+    D[`sp_d_actual_${dk}`] = '';
+    D[`sp_d_rate_${dk}`] = '';
+    D[`sp_d_memo_${dk}`] = SEED_MEMO;
+    for (let i = 0; i < 4; i++) {
+      D[`sp_d_td_tx_${dk}_${i}`] = SEED_TODOS[i] || '';
+      D[`sp_d_td_ok_${dk}_${i}`] = '';
+    }
+    for (let i = 0; i < 12; i++) {
+      D[`sp_d_pl_s_${dk}_${i}`] = '';
+      D[`sp_d_pl_c_${dk}_${i}`] = '';
+      D[`sp_d_pl_ok_${dk}_${i}`] = '';
+      for (let b = 0; b < 6; b++) D[`sp_d_tb_${dk}_${i}_${b}`] = '';
+    }
+    SEED_PLANS.forEach(p => {
+      D[`sp_d_pl_s_${dk}_${p.slot}`] = p.subject;
+      D[`sp_d_pl_c_${dk}_${p.slot}`] = p.content;
+      for (let b = 0; b < p.blocks; b++) D[`sp_d_tb_${dk}_${p.slot}_${b}`] = '1';
+    });
+    /* 월간계획 (12월 · 1월 · 2월) */
+    Object.keys(SEED_MONTHS).forEach(m => {
+      const mon = SEED_MONTHS[m];
+      for (let d = 1; d <= 31; d++) D[`sp_m_${m}_${d}`] = '';
+      D[`sp_m_note_${m}`] = mon.note;
+      Object.keys(mon.days).forEach(d => { D[`sp_m_${m}_${d}`] = mon.days[d]; });
+    });
+    /* 시간표 · EBS */
+    for (let p = 0; p < 11; p++) for (let d = 0; d < 6; d++) D[`sp_tt_${p}_${d}`] = '';
+    SEED_TIMETABLE.forEach(([p, d, v]) => { D[`sp_tt_${p}_${d}`] = v; });
+    for (let r = 0; r < 4; r++) for (let d = 0; d < 5; d++) D[`sp_ebs_${r}_${d}`] = '';
+    SEED_EBS.forEach(([r, d, v]) => { D[`sp_ebs_${r}_${d}`] = v; });
+    /* 시험 범위 (5과목) — 시험 시간표·성적은 빈칸 유지 */
+    for (let i = 0; i < 8; i++) { D[`sp_er_s_${i}`] = ''; D[`sp_er_r_${i}`] = ''; }
+    SEED_EXAM_RANGE.forEach(([s, r], i) => { D[`sp_er_s_${i}`] = s; D[`sp_er_r_${i}`] = r; });
+    /* 수행평가 · 제출 체크 (5줄) */
+    for (let i = 0; i < 10; i++) {
+      D[`sp_pf_s_${i}`] = ''; D[`sp_pf_c_${i}`] = ''; D[`sp_pf_d_${i}`] = ''; D[`sp_pf_ok_${i}`] = '';
+    }
+    SEED_PERF.forEach(([s, c, d], i) => { D[`sp_pf_s_${i}`] = s; D[`sp_pf_c_${i}`] = c; D[`sp_pf_d_${i}`] = d; });
+    /* 문제집 CHECK 5권 — 날짜·페이지·체크 칸은 사용자가 직접 채우도록 비워 둠 */
+    for (let w = 0; w < 5; w++) {
+      D[`sp_wb_t_${w}`] = SEED_WORKBOOKS[w] || '';
+      for (let s = 0; s < 8; s++) {
+        D[`sp_wb_d_${w}_${s}`] = ''; D[`sp_wb_p_${w}_${s}`] = ''; D[`sp_wb_ok_${w}_${s}`] = '';
+      }
+    }
+    return D;
+  }
+
+  function applySeedData() {
+    const pairs = buildSeedPairs();
+    Object.keys(pairs).forEach(k => {
+      if (pairs[k] === '') lsDel(k); else lsSet(k, pairs[k]);
+    });
+    lsSet(SEED_FLAG, '1');
+  }
+
+  function hasPlannerData() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.indexOf('sp_') !== 0) continue;
+        if (k === 'sp_sound' || k === 'sp_theme' || k === 'sp_active_month' || k === SEED_FLAG) continue;
+        if (lsGet(k, '') !== '') return true;
+      }
+    } catch (e) { /* ignore */ }
+    return false;
+  }
+
+  // 처음 방문(또는 기록이 전혀 없을 때) 1회만 자동 시드. 기존 기록은 건드리지 않음.
+  function autoSeedIfNeeded() {
+    if (lsGet(SEED_FLAG, '') === '1') return false;
+    if (hasPlannerData()) { lsSet(SEED_FLAG, '1'); return false; }
+    applySeedData();
+    return true;
+  }
+
+  /* ---------------- Auto-grow textareas ---------------- */
+  function autoGrow(ta) {
+    if (!ta) return;
+    ta.style.height = 'auto';
+    const min = parseFloat(getComputedStyle(ta).minHeight) || 0;
+    ta.style.height = Math.max(ta.scrollHeight + 2, min) + 'px';
+  }
+  function autoGrowAll(root) {
+    if (!root) return;
+    root.querySelectorAll('textarea.auto').forEach(autoGrow);
+  }
+
+  /* =========================================================
      Sound — Web Audio API 합성음 (외부 파일 0)
      ========================================================= */
   const Sound = {
@@ -318,7 +509,7 @@
       const txt = lsGet(`sp_d_td_tx_${dk}_${i}`, '');
       return `<div class="todo-row">
         <button type="button" class="chk no-tap ${done ? 'on' : ''}" data-td-ok="${i}" aria-label="할 일 ${i + 1} 완료" aria-pressed="${done}">${done ? '✓' : ''}</button>
-        <input type="text" class="${done ? 'done-text' : ''}" data-td-tx="${i}" placeholder="할 일 ${i + 1}" value="${esc(txt)}" aria-label="할 일 ${i + 1}">
+        <textarea rows="1" class="auto ${done ? 'done-text' : ''}" data-td-tx="${i}" placeholder="할 일 ${i + 1}" aria-label="할 일 ${i + 1}">${esc(txt)}</textarea>
       </div>`;
     }).join('');
 
@@ -333,8 +524,8 @@
       }).join('');
       return `<div class="plan-row" data-row="${i}">
         <div class="plan-l1">
-          <input type="text" class="pl-subj" data-pl-s="${i}" placeholder="과목" value="${esc(subj)}" aria-label="${tLabel} 과목">
-          <input type="text" class="pl-cont ${ok ? 'done-text' : ''}" data-pl-c="${i}" placeholder="계획 내용" value="${esc(cont)}" aria-label="${tLabel} 계획 내용">
+          <textarea rows="1" class="pl-subj auto" data-pl-s="${i}" placeholder="과목" aria-label="${tLabel} 과목">${esc(subj)}</textarea>
+          <textarea rows="1" class="pl-cont auto ${ok ? 'done-text' : ''}" data-pl-c="${i}" placeholder="계획 내용" aria-label="${tLabel} 계획 내용">${esc(cont)}</textarea>
           <button type="button" class="chk no-tap ${ok ? 'on' : ''}" data-pl-ok="${i}" aria-label="${tLabel} 계획 완료" aria-pressed="${ok}">${ok ? '✓' : ''}</button>
         </div>
         <div class="plan-l2">
@@ -397,10 +588,11 @@
 
       <div class="field-box glass-in memo-box">
         <div class="mini-label">오늘의 메모 / 회고</div>
-        <textarea id="memoInput" rows="3" placeholder="오늘의 메모 / 회고" aria-label="오늘의 메모">${esc(memo)}</textarea>
+        <textarea id="memoInput" class="auto" rows="3" placeholder="오늘의 메모 / 회고" aria-label="오늘의 메모">${esc(memo)}</textarea>
       </div>
 
       <div class="sheet-foot">
+        <button type="button" class="btn small glass rip" id="seedBtn" title="예시 일정 불러오기 — 기본 일정 채우기" aria-label="예시 일정 불러오기 — 기본 일정 채우기">${SEED_BTN_LABEL}</button>
         <button type="button" class="btn small danger rip no-tap" id="clearDayBtn">🧹 이 날 기록 비우기</button>
       </div>
     </section>`;
@@ -531,6 +723,27 @@
       });
     });
 
+    // 기본 일정 채우기 = 예시 일정 불러오기 (두 번 눌러 확인)
+    let seedArmed = 0, seedDisarm = 0;
+    const sbtn = q('#seedBtn');
+    if (sbtn) sbtn.addEventListener('click', () => {
+      if (seedArmed && performance.now() - seedArmed < 3200) {
+        clearTimeout(seedDisarm); seedArmed = 0;
+        applySeedData();
+        activeDate = SEED_DATE;
+        activeMonth = 12;
+        lsSet('sp_active_month', '12');
+        render('fwd');
+        Sound.check();
+        toast('📥 예시 일정을 불러왔어요');
+        return;
+      }
+      seedArmed = performance.now();
+      sbtn.textContent = '한 번 더 누르면 기본 일정으로 채워져요';
+      Sound.caution();
+      seedDisarm = setTimeout(() => { seedArmed = 0; if (sbtn.isConnected) sbtn.textContent = SEED_BTN_LABEL; }, 3200);
+    });
+
     // 이 날 기록 비우기 (두 번 눌러 확인)
     let armed = 0, disarm = 0;
     const cbtn = q('#clearDayBtn');
@@ -553,8 +766,15 @@
   /* =========================================================
      Monthly — 월간계획
      ========================================================= */
+  // 지금이 12월이면 1·2월은 내년(2027)처럼, 아직 오지 않은 달은 다음 해로 보여 준다.
+  function monthYear(m) {
+    const now = new Date();
+    const cy = now.getFullYear(), cm = now.getMonth() + 1;
+    return m < cm ? cy + 1 : cy;
+  }
+
   function renderMonthly() {
-    const year = new Date().getFullYear();
+    const year = monthYear(activeMonth);
     const firstDay = new Date(year, activeMonth - 1, 1).getDay();
     const lastDate = new Date(year, activeMonth, 0).getDate();
     const tKey = todayKey();
@@ -565,7 +785,7 @@
       const isToday = `${year}-${pad2(activeMonth)}-${pad2(d)}` === tKey;
       cells.push(`<div class="cal-cell ${isToday ? 'today' : ''} ${val.trim() ? 'has-note' : ''}">
         <div class="cal-day">${d}</div>
-        <textarea data-mday="${d}" aria-label="${activeMonth}월 ${d}일 계획" placeholder=""></textarea>
+        <textarea rows="1" class="auto" data-mday="${d}" aria-label="${activeMonth}월 ${d}일 계획" placeholder=""></textarea>
       </div>`);
     }
     const rem = (7 - (cells.length % 7)) % 7;
@@ -586,7 +806,7 @@
       </div>
       <div class="field-box glass-in" style="margin-top:10px">
         <div class="mini-label">${activeMonth}월 핵심 목표 / 메모</div>
-        <textarea id="mNote" rows="2" placeholder="${activeMonth}월 핵심 목표 / 메모" aria-label="${activeMonth}월 핵심 목표">${esc(note)}</textarea>
+        <textarea id="mNote" class="auto" rows="2" placeholder="${activeMonth}월 핵심 목표 / 메모" aria-label="${activeMonth}월 핵심 목표">${esc(note)}</textarea>
       </div>
       <div class="sheet-foot">
         <button type="button" class="btn small danger rip no-tap" id="clearMonthBtn">🧹 이 달 메모 비우기</button>
@@ -647,13 +867,13 @@
     const ttRows = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(p => `
       <tr>
         <td class="p-num">${p}</td>
-        ${SCHOOL_DAYS.map((_, d) => `<td><input type="text" data-tt="${p}_${d}" value="${esc(lsGet(`sp_tt_${p}_${d}`, ''))}" aria-label="${SCHOOL_DAYS[d]}요일 ${p}교시" autocomplete="off"></td>`).join('')}
+        ${SCHOOL_DAYS.map((_, d) => `<td><textarea rows="1" class="auto" data-tt="${p}_${d}" aria-label="${SCHOOL_DAYS[d]}요일 ${p}교시">${esc(lsGet(`sp_tt_${p}_${d}`, ''))}</textarea></td>`).join('')}
       </tr>`).join('');
 
     const ebsRows = [0, 1, 2, 3].map(r => `
       <tr>
         <td class="p-num">${r + 1}</td>
-        ${SCHOOL_DAYS.slice(0, 5).map((_, d) => `<td><input type="text" data-ebs="${r}_${d}" placeholder="시간/강의" value="${esc(lsGet(`sp_ebs_${r}_${d}`, ''))}" aria-label="${SCHOOL_DAYS[d]}요일 강의 ${r + 1}" autocomplete="off"></td>`).join('')}
+        ${SCHOOL_DAYS.slice(0, 5).map((_, d) => `<td><textarea rows="1" class="auto" data-ebs="${r}_${d}" placeholder="시간/강의" aria-label="${SCHOOL_DAYS[d]}요일 강의 ${r + 1}">${esc(lsGet(`sp_ebs_${r}_${d}`, ''))}</textarea></td>`).join('')}
       </tr>`).join('');
 
     return `<div class="exam-stack">
@@ -794,9 +1014,9 @@
     const perfRows = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(i => {
       const done = lsGet(`sp_pf_ok_${i}`, '') === '1';
       return `<tr>
-        <td><input type="text" data-pf-s="${i}" placeholder="과목" value="${esc(lsGet(`sp_pf_s_${i}`, ''))}" aria-label="수행평가 과목 ${i + 1}" autocomplete="off"></td>
-        <td><input type="text" class="l ${done ? 'done-text' : ''}" data-pf-c="${i}" placeholder="수행평가 내용" value="${esc(lsGet(`sp_pf_c_${i}`, ''))}" aria-label="수행평가 내용 ${i + 1}" autocomplete="off"></td>
-        <td><input type="text" data-pf-d="${i}" placeholder="마감일" value="${esc(lsGet(`sp_pf_d_${i}`, ''))}" aria-label="마감일 ${i + 1}" autocomplete="off"></td>
+        <td><textarea rows="1" class="auto" data-pf-s="${i}" placeholder="과목" aria-label="수행평가 과목 ${i + 1}">${esc(lsGet(`sp_pf_s_${i}`, ''))}</textarea></td>
+        <td><textarea rows="1" class="auto l ${done ? 'done-text' : ''}" data-pf-c="${i}" placeholder="수행평가 내용" aria-label="수행평가 내용 ${i + 1}">${esc(lsGet(`sp_pf_c_${i}`, ''))}</textarea></td>
+        <td><textarea rows="1" class="auto" data-pf-d="${i}" placeholder="마감일" aria-label="마감일 ${i + 1}">${esc(lsGet(`sp_pf_d_${i}`, ''))}</textarea></td>
         <td class="cell-chk"><button type="button" class="chk no-tap ${done ? 'on' : ''}" data-pf-ok="${i}" aria-label="수행평가 ${i + 1} 완료" aria-pressed="${done}">${done ? '✓' : ''}</button></td>
       </tr>`;
     }).join('');
@@ -914,6 +1134,7 @@
       void view.offsetWidth;
       view.classList.add(anim === 'back' ? 'anim-back' : 'anim-fwd');
     }
+    autoGrowAll(view);
     updateSummary();
 
     if (activeTab === 'monthly') {
@@ -1003,6 +1224,13 @@
       toast(theme === 'dark' ? '🌙 다크 모드' : '☀️ 라이트 모드');
     });
 
+    // auto-grow textareas (할 일·과목별 계획·시간표·수행평가·월간 메모)
+    $('view').addEventListener('input', e => {
+      const t = e.target;
+      if (t && t.tagName === 'TEXTAREA' && t.classList.contains('auto')) autoGrow(t);
+    });
+    window.addEventListener('resize', () => autoGrowAll(document.getElementById('view')));
+
     // compact topbar on scroll
     let ticking = false;
     window.addEventListener('scroll', () => {
@@ -1020,5 +1248,9 @@
   FX.init();
   applyTheme();
   bindGlobal();
+  const seededNow = autoSeedIfNeeded();
   render();
+  if (seededNow) {
+    setTimeout(() => toast('📥 실제 학사·겨울방학 일정을 채워 두었어요'), 350);
+  }
 })();
