@@ -23,7 +23,7 @@
 
   /* ---------------- 카메라 인터랙션 ---------------- */
   const camS = R.cam.studio, camH = R.cam.show;
-  const DEFAULT_YAW = 0.62, DEFAULT_PITCH = 0.20;
+  const DEFAULT_YAW = 0.52, DEFAULT_PITCH = 0.21;
   let raf = null, lastTs = 0, velYaw = 0, velPitch = 0;
   let pointers = new Map(), drag = null, pinch = null, moved = 0, downT = 0;
 
