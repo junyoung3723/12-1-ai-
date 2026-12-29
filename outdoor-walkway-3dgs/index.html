@@ -51,7 +51,7 @@
   input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
   input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid #0b1116}
   input[type=range]:disabled{opacity:.35}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
   .cell{display:flex;align-items:center;gap:6px}
   #strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   #strip::-webkit-scrollbar{display:none}
@@ -135,11 +135,11 @@
 
   const PRESETS = [
     {name:'출발점', t:0.010, yaw:-2, pitch:4, fov:58, r:0.02},
-    {name:'건물 옆길', t:0.185, yaw:-30, pitch:0, fov:55, r:0.02},
-    {name:'하늘다리', t:0.335, yaw:1, pitch:7, fov:55, r:0.02},
-    {name:'잔디·나무 쪽', t:0.44, yaw:30, pitch:8, fov:55, r:0.02},
-    {name:'하늘·원경', t:0.30, yaw:0, pitch:23, fov:60, r:0.02},
-    {name:'조감도', t:0.42, yaw:-10, pitch:-18.5, fov:55, r:42}
+    {name:'건물 옆길', t:0.165, yaw:-15, pitch:0, fov:55, r:0.02},
+    {name:'하늘다리', t:0.350, yaw:0, pitch:6, fov:55, r:0.02},
+    {name:'잔디·나무 쪽', t:0.375, yaw:15, pitch:7, fov:55, r:0.02},
+    {name:'하늘·원경', t:0.300, yaw:0, pitch:22, fov:60, r:0.02},
+    {name:'조감도', t:0.420, yaw:-10, pitch:-18.5, fov:55, r:42}
   ];
 
   // ---------------------------------------------------------------- GL setup
@@ -180,7 +180,7 @@
     vec2 q = vec2(float(gl_VertexID & 1), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
     vec4 pv = uView * vec4(p, 1.0);
     float z = -pv.z;
-    if (z < 0.06) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return; }
+    if (z < 0.12) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return; }
     vec3 ref = abs(n.y) > 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
     vec3 t1 = normalize(cross(ref, n));
     vec3 t2 = cross(n, t1);
@@ -206,8 +206,14 @@
     vec2 ax1 = e1 * sqrt(l1) * K;
     vec2 ax2 = e2 * sqrt(l2) * K;
     vec2 center = vec2(fx * pv.x * invz, fy * pv.y * invz);
+    vec2 cs = 0.5 * uRes;
+    float radX = abs(ax1.x) + abs(ax2.x);
+    float radY = abs(ax1.y) + abs(ax2.y);
+    if (abs(center.x) > cs.x + radX + 8.0 || abs(center.y) > cs.y + radY + 8.0 || radX > 5.0 * cs.x || radY > 5.0 * cs.y) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return;
+    }
     vec2 px = center + ax1 * q.x + ax2 * q.y;
-    gl_Position = vec4(px.x / (0.5 * uRes.x), px.y / (0.5 * uRes.y), 0.0, 1.0);
+    gl_Position = vec4(px.x / cs.x, px.y / cs.y, 0.0, 1.0);
     vUv = q * K;
     vCol = col;
   }`;
@@ -395,7 +401,8 @@
     const w = canvas.width, h = canvas.height;
     const V = buildView();
     const tanHalf = Math.tan(S.fov * Math.PI / 360);
-    const focal = (h / 2) / tanHalf;
+    // 세로 화각 기준 초점 + 가로 화각 상한(74°) — 넓은 화면에서 좌우가 지나치게 넓어지지 않게
+    const focal = Math.max((h / 2) / tanHalf, (w / 2) / Math.tan(37 * Math.PI / 180));
 
     gl.viewport(0, 0, w, h);
     gl.disable(gl.BLEND);
@@ -423,20 +430,27 @@
     gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, texOrder);
     gl.uniform1i(U.uPos, 0); gl.uniform1i(U.uNrm, 1); gl.uniform1i(U.uScl, 2); gl.uniform1i(U.uCol, 3); gl.uniform1i(U.uOrder, 4);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+    canvas.dataset.dbg = JSON.stringify({n, err: gl.getError(), t: +S.t.toFixed(3), yaw: +S.yaw.toFixed(1), pitch: +S.pitch.toFixed(1), fov: +S.fov.toFixed(1), r: S.r, z: +V.cam[2].toFixed(2), w, h, ord0: order[0], ord1: order[1], ordN: order[n - 1]});
   }
 
   let lastT = 0;
   function loop(ts){
-    const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts;
-    if (S.auto){
-      S.t += dt / 48;   // 약 48초에 한 바퀴
-      if (S.t >= 1){ S.t = 1; setAuto(false); }
-      S.dirty = true;
-      syncWalkUI();
-    }
-    if (S.dirty && N > 0){
-      S.dirty = false;
-      render();
+    try {
+      const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts;
+      if (S.auto){
+        S.t += dt / 48;   // 약 48초에 한 바퀴
+        if (S.t >= 1){ S.t = 1; setAuto(false); }
+        S.dirty = true;
+        syncWalkUI();
+      }
+      if (S.dirty && N > 0){
+        S.dirty = false;
+        render();
+      }
+    } catch (err){
+      console.error(err);
+      $('status').style.display = 'block';
+      $('status').textContent = '렌더 오류: ' + err.message;
     }
     requestAnimationFrame(loop);
   }
@@ -464,7 +478,7 @@
 
   let comparePhotoId = null;
   function updateComparePhoto(){
-    if (!S.compare || !meta) return;
+    if (!S.compare || !meta){ $('cmpWrap').style.display = 'none'; return; }
     const zc = zOf(S.t);
     let best = null, bd = 1e9;
     for (const th of meta.thumbs){
@@ -534,8 +548,8 @@
     }
     // 설명 문구
     const a = meta.analysis;
-    $('note').innerHTML = `<b>복원 방식</b> — GPU(CUDA gsplat) 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 프록시 지오메트리에 역투영하고, 같은 자리는 가장 가까운 촬영의 스플랫을 채택해 ${N.toLocaleString()}개 가우시안으로 융합했습니다. 키프레임 ${a.keyframes}장 + 커버리지 보충 ${meta.donors - a.keyframes}장 사용, AI 생성 이미지 없음. 사진에 없는 각도·가려진 면은 근사이며, 스플랫 수 한도 때문에 가까운 면도 다소 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
-    syncWalkUI();
+    $('note').innerHTML = `<b>복원 방식</b> — GPU 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 구조에 역투영해 ${N.toLocaleString()}개 가우시안으로 융합(키프레임 ${a.keyframes}장+보충 ${meta.donors - a.keyframes}장, AI 생성 이미지 0장). 가려진 면·사진 밖 각도는 근사이며 스플랫 한도로 가까운 면도 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
+    setPreset(PRESETS[0]);
   }
 
   // ---------------------------------------------------------------- input
