@@ -1144,7 +1144,8 @@
         meta.push({
           id: it.id, cat: cat, x: x, z: zz, s: s, shelfTop: SHELF_TOP + 0.03,
           cx: x + bb.ccenter[0] * s, cy: SHELF_TOP + 0.015 + bb.ccenter[1] * s, cz: zz + bb.ccenter[2] * s,
-          r: Math.max(0.34, Math.hypot(bb.csize[0], bb.csize[1], bb.csize[2]) * s * 0.6)
+          r: Math.max(0.34, Math.hypot(bb.csize[0], bb.csize[1], bb.csize[2]) * s * 0.6),
+          hw: Math.max(0.30, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.58), hd: Math.max(0.30, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.58)
         });
       });
       groups[cat] = { batches: this.upload(gb), rowW: rowW, z: z };
@@ -1303,7 +1304,7 @@
       }
       if (this.selectedShowId) {
         const m = this.show.metaById.get(this.selectedShowId);
-        if (m && cats.indexOf(m.cat) >= 0) rings.push({ x: m.x, y: (m.shelfTop || SHELF_TOP) + 0.008, z: m.z, sx: 0.70, sz: 0.52, tex: this.getTex(Tex.ring()), color: [1.0, 0.84, 0.35, 1.0] });
+        if (m && cats.indexOf(m.cat) >= 0) rings.push({ x: m.x, y: (m.shelfTop || SHELF_TOP) + 0.008, z: m.z, sx: (m.hw || 0.6), sz: (m.hd || 0.6), tex: this.getTex(Tex.ring()), color: [1.0, 0.84, 0.35, 1.0] });
       }
       this.drawOverlays(blobs.concat(rings), cam, vp);
     }
