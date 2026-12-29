@@ -423,20 +423,27 @@
     gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, texOrder);
     gl.uniform1i(U.uPos, 0); gl.uniform1i(U.uNrm, 1); gl.uniform1i(U.uScl, 2); gl.uniform1i(U.uCol, 3); gl.uniform1i(U.uOrder, 4);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+    canvas.dataset.dbg = JSON.stringify({n, err: gl.getError(), t: +S.t.toFixed(3), yaw: +S.yaw.toFixed(1), pitch: +S.pitch.toFixed(1), fov: +S.fov.toFixed(1), r: S.r, z: +V.cam[2].toFixed(2), w, h, ord0: order[0], ord1: order[1], ordN: order[n - 1]});
   }
 
   let lastT = 0;
   function loop(ts){
-    const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts;
-    if (S.auto){
-      S.t += dt / 48;   // 약 48초에 한 바퀴
-      if (S.t >= 1){ S.t = 1; setAuto(false); }
-      S.dirty = true;
-      syncWalkUI();
-    }
-    if (S.dirty && N > 0){
-      S.dirty = false;
-      render();
+    try {
+      const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts;
+      if (S.auto){
+        S.t += dt / 48;   // 약 48초에 한 바퀴
+        if (S.t >= 1){ S.t = 1; setAuto(false); }
+        S.dirty = true;
+        syncWalkUI();
+      }
+      if (S.dirty && N > 0){
+        S.dirty = false;
+        render();
+      }
+    } catch (err){
+      console.error(err);
+      $('status').style.display = 'block';
+      $('status').textContent = '렌더 오류: ' + err.message;
     }
     requestAnimationFrame(loop);
   }
