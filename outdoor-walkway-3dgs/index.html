@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0c1116">
+<title>태인고 야외 통로 · 3D 가우시안 스플래팅</title>
+<style>
+  :root{
+    --accent:#63d2c4; --accent2:#f2a7ad; --ink:#eef4f8; --dim:rgba(238,244,248,.62);
+    --panel:rgba(12,17,23,.82); --line:rgba(255,255,255,.14); --chip:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1015;color:var(--ink);
+    font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;}
+  #gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+  #gl:active{cursor:grabbing}
+  #cmpWrap{position:fixed;inset:0;pointer-events:none;display:none}
+  #cmpImg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+  #cmpDiv{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+  #cmpTag{position:absolute;top:64px;right:10px;font-size:11px;padding:3px 8px;border-radius:999px;
+    background:rgba(0,0,0,.55);border:1px solid var(--line);color:#fff}
+  #cmpTagL{position:absolute;top:64px;left:10px;font-size:11px;padding:3px 8px;border-radius:999px;
+    background:rgba(0,0,0,.55);border:1px solid var(--line);color:var(--accent)}
+  header{position:fixed;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;
+    display:flex;align-items:flex-start;justify-content:space-between;gap:8px;pointer-events:none;
+    background:linear-gradient(to bottom, rgba(8,12,16,.72), rgba(8,12,16,0))}
+  h1{font-size:15px;margin:0;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+  header .sub{font-size:11px;color:var(--dim);margin-top:3px;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+  #hint{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top));transform:translateX(-50%);
+    font-size:11px;color:#fff;background:rgba(0,0,0,.42);padding:5px 10px;border-radius:999px;
+    border:1px solid var(--line);white-space:nowrap;transition:opacity .6s;pointer-events:none}
+  #panel{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:620px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(to top, rgba(8,12,16,.95) 55%, rgba(8,12,16,.78) 82%, rgba(8,12,16,0));
+    display:flex;flex-direction:column;gap:8px}
+  .row{display:flex;align-items:center;gap:6px}
+  .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:1px}
+  .chips::-webkit-scrollbar{display:none}
+  button.chip,button.btn{font:inherit;color:var(--ink);background:var(--chip);border:1px solid var(--line);
+    border-radius:999px;padding:6px 11px;font-size:12px;line-height:1.1;white-space:nowrap;cursor:pointer}
+  button.chip.on,button.btn.on{background:var(--accent);color:#08201d;border-color:var(--accent);font-weight:700}
+  button.btn{min-width:38px;padding:7px 10px}
+  button.btn:active{transform:scale(.97)}
+  .lbl{font-size:10.5px;color:var(--dim);letter-spacing:.02em;white-space:nowrap}
+  .val{font-size:10.5px;color:var(--accent);font-variant-numeric:tabular-nums;min-width:34px;text-align:right}
+  input[type=range]{-webkit-appearance:none;appearance:none;height:26px;background:transparent;flex:1;min-width:60px;margin:0}
+  input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;
+    background:var(--accent);border:2px solid #0b1116;margin-top:-8px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+  input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid #0b1116}
+  input[type=range]:disabled{opacity:.35}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .cell{display:flex;align-items:center;gap:6px}
+  #strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  #strip::-webkit-scrollbar{display:none}
+  .thumb{flex:0 0 auto;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:#111}
+  .thumb img{display:block;width:64px;height:48px;object-fit:cover}
+  .thumb span{position:absolute;left:3px;top:2px;font-size:9px;background:rgba(0,0,0,.6);padding:0 4px;border-radius:4px;color:#fff}
+  .thumb.star span{color:var(--accent)}
+  #note{font-size:10px;color:rgba(238,244,248,.45);line-height:1.45}
+  #note b{color:rgba(238,244,248,.7);font-weight:600}
+  #status{position:fixed;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-size:13px;color:var(--dim);padding:0 24px;line-height:1.6}
+  a{color:var(--accent)}
+  @media (min-width:700px){ #panel{bottom:14px;border-radius:18px;border:1px solid var(--line);background:var(--panel)} }
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="cmpWrap">
+  <img id="cmpImg" alt="원본 사진">
+  <div id="cmpDiv"></div>
+  <span id="cmpTagL">원본 사진</span>
+  <span id="cmpTag">3DGS</span>
+</div>
+<header>
+  <div>
+    <h1>태인고 야외 통로 · 3D 가우시안 스플래팅</h1>
+    <div class="sub" id="subline">사진 109장 · 스플랫 불러오는 중…</div>
+  </div>
+</header>
+<div id="hint">드래그 회전 · 핀치/휠 확대 · 아래에서 걷기</div>
+<div id="status">실제 사진 109장에서 추출한 스플랫을 불러오는 중…</div>
+<div id="panel" style="display:none">
+  <div class="chips" id="presets"></div>
+  <div class="row">
+    <button class="btn" id="back" aria-label="뒤로">◀</button>
+    <input type="range" id="walk" min="0" max="1000" value="0" step="1">
+    <button class="btn" id="fwd" aria-label="앞으로">▶</button>
+    <button class="btn" id="auto">자동 걷기</button>
+  </div>
+  <div class="grid2">
+    <div class="cell"><span class="lbl">스플랫 크기</span><input type="range" id="size" min="50" max="200" value="100"><span class="val" id="sizeV">1.00</span></div>
+    <div class="cell"><span class="lbl">밀도</span><input type="range" id="dens" min="20" max="100" value="100"><span class="val" id="densV">100%</span></div>
+    <div class="cell"><span class="lbl">시야각</span><input type="range" id="fov" min="22" max="80" value="55"><span class="val" id="fovV">55°</span></div>
+    <div class="cell"><span class="lbl">시점</span><button class="btn" id="zout" aria-label="축소">−</button><button class="btn" id="zin" aria-label="확대">+</button><button class="btn" id="reset">초기화</button></div>
+  </div>
+  <div class="row">
+    <button class="btn" id="cmpBtn">원본 사진 비교</button>
+    <input type="range" id="split" min="5" max="95" value="50" step="1" disabled>
+    <span class="val" id="walkV">0.0 m</span>
+  </div>
+  <div class="row" style="flex-direction:column;align-items:stretch;gap:4px">
+    <span class="lbl">선명도 TOP 키프레임 — 누르면 그 자리로 이동</span>
+    <div id="strip"></div>
+  </div>
+  <div id="note"></div>
+</div>
+
+<script>
+"use strict";
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('gl');
+  let gl = canvas.getContext('webgl2', {alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'high-performance'});
+  if (!gl) {
+    $('status').innerHTML = '이 브라우저에서는 WebGL2를 쓸 수 없습니다. 크롬·삼성 인터넷 최신 버전에서 열어 주세요.';
+    return;
+  }
+
+  // ---------------------------------------------------------------- state
+  const S = {
+    t: 0.0, yaw: -2.0, pitch: 4.0, fov: 55.4, r: 0.02,
+    sizeMul: 1.0, density: 1.0, auto: false, compare: false, split: 50,
+    dirty: true
+  };
+  let Z0 = 1.0, Z1 = -95.5, VFOV0 = 55.4;
+  let meta = null, N = 0;
+  const TW = 1024;
+  let TH = 0;
+  let pos, col, nrm, scl;
+  let dep, bucket, order, counts;
+  const BUCKETS = 2048;
+
+  const PRESETS = [
+    {name:'출발점', t:0.010, yaw:-2, pitch:4, fov:58, r:0.02},
+    {name:'건물 옆길', t:0.185, yaw:-30, pitch:0, fov:55, r:0.02},
+    {name:'하늘다리', t:0.335, yaw:1, pitch:7, fov:55, r:0.02},
+    {name:'잔디·나무 쪽', t:0.44, yaw:30, pitch:8, fov:55, r:0.02},
+    {name:'하늘·원경', t:0.30, yaw:0, pitch:23, fov:60, r:0.02},
+    {name:'조감도', t:0.42, yaw:-10, pitch:-18.5, fov:55, r:42}
+  ];
+
+  // ---------------------------------------------------------------- GL setup
+  function compile(type, src){
+    const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error('shader: ' + gl.getShaderInfoLog(sh));
+    return sh;
+  }
+  function program(vs, fs){
+    const p = gl.createProgram();
+    gl.attachShader(p, compile(gl.VERTEX_SHADER, vs)); gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error('link: ' + gl.getProgramInfoLog(p));
+    return p;
+  }
+
+  const VS = `#version 300 es
+  precision highp float; precision highp int;
+  uniform sampler2D uPos, uNrm, uScl, uCol;
+  uniform highp usampler2D uOrder;
+  uniform mat4 uView;
+  uniform float uFocal;
+  uniform vec2 uRes;
+  uniform float uSizeMul;
+  uniform int uTW;
+  out vec2 vUv;
+  flat out vec4 vCol;
+  const float K = 2.4;
+  void main(){
+    int id = gl_InstanceID;
+    ivec2 oc = ivec2(id % uTW, id / uTW);
+    uint idx = texelFetch(uOrder, oc, 0).r;
+    ivec2 tc = ivec2(int(idx) % uTW, int(idx) / uTW);
+    vec3 p = texelFetch(uPos, tc, 0).xyz;
+    vec4 col = texelFetch(uCol, tc, 0);
+    vec3 n = normalize(texelFetch(uNrm, tc, 0).xyz);
+    vec3 s = texelFetch(uScl, tc, 0).xyz * uSizeMul;
+    vec2 q = vec2(float(gl_VertexID & 1), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
+    vec4 pv = uView * vec4(p, 1.0);
+    float z = -pv.z;
+    if (z < 0.06) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return; }
+    vec3 ref = abs(n.y) > 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
+    vec3 t1 = normalize(cross(ref, n));
+    vec3 t2 = cross(n, t1);
+    mat3 R = mat3(t1, t2, n);
+    mat3 M = R * mat3(s.x, 0.0, 0.0, 0.0, s.y, 0.0, 0.0, 0.0, s.z);
+    mat3 Sig = M * transpose(M);
+    float invz = 1.0 / z;
+    float fx = uFocal, fy = uFocal;
+    mat3 J = mat3(fx * invz, 0.0, 0.0,   0.0, fy * invz, 0.0,   -fx * pv.x * invz * invz, -fy * pv.y * invz * invz, 0.0);
+    mat3 T = J * mat3(uView);
+    mat3 cov = T * Sig * transpose(T);
+    float a = cov[0][0] + 0.25;
+    float b = cov[1][0];
+    float c = cov[1][1] + 0.25;
+    float mid = 0.5 * (a + c);
+    float disc = sqrt(max(mid * mid - (a * c - b * b), 0.0));
+    float l1 = mid + disc;
+    float l2 = max(mid - disc, 0.04);
+    vec2 e1;
+    if (abs(b) > 1e-5) e1 = normalize(vec2(b, l1 - a));
+    else e1 = (a >= c) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+    vec2 e2 = vec2(-e1.y, e1.x);
+    vec2 ax1 = e1 * sqrt(l1) * K;
+    vec2 ax2 = e2 * sqrt(l2) * K;
+    vec2 center = vec2(fx * pv.x * invz, fy * pv.y * invz);
+    vec2 px = center + ax1 * q.x + ax2 * q.y;
+    gl_Position = vec4(px.x / (0.5 * uRes.x), px.y / (0.5 * uRes.y), 0.0, 1.0);
+    vUv = q * K;
+    vCol = col;
+  }`;
+  const FS = `#version 300 es
+  precision highp float;
+  in vec2 vUv;
+  flat in vec4 vCol;
+  out vec4 outColor;
+  void main(){
+    float r2 = dot(vUv, vUv);
+    float a = exp(-r2) * vCol.a;
+    if (a < 0.008) discard;
+    outColor = vec4(vCol.rgb, a);
+  }`;
+
+  const BG_VS = `#version 300 es
+  precision highp float;
+  out vec2 vNdc;
+  void main(){
+    vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)) * 2.0 - 1.0;
+    vNdc = p;
+    gl_Position = vec4(p, 0.999, 1.0);
+  }`;
+  const BG_FS = `#version 300 es
+  precision highp float;
+  in vec2 vNdc;
+  uniform vec3 uRight, uUp, uDir;
+  uniform float uTanHalf, uAspect;
+  uniform vec3 uZen, uHor;
+  uniform vec3 uCam;
+  out vec4 outColor;
+  void main(){
+    vec3 rd = normalize(uDir + uRight * vNdc.x * uTanHalf * uAspect + uUp * vNdc.y * uTanHalf);
+    float t = clamp(rd.y * 2.1, 0.0, 1.0);
+    vec3 c = mix(uHor, uZen, pow(t, 0.55));
+    if (rd.y < 0.0) c = mix(uHor, vec3(0.62, 0.60, 0.56), clamp(-rd.y * 4.0, 0.0, 1.0));
+    outColor = vec4(c, 1.0);
+  }`;
+
+  let splatProg, bgProg, U = {}, UB = {};
+  let texPos, texNrm, texScl, texCol, texOrder;
+  let vaoEmpty;
+
+  function initGL(){
+    splatProg = program(VS, FS);
+    bgProg = program(BG_VS, BG_FS);
+    for (const n of ['uPos','uNrm','uScl','uCol','uOrder','uView','uFocal','uRes','uSizeMul','uTW']) U[n] = gl.getUniformLocation(splatProg, n);
+    for (const n of ['uRight','uUp','uDir','uTanHalf','uAspect','uZen','uHor','uCam']) UB[n] = gl.getUniformLocation(bgProg, n);
+    vaoEmpty = gl.createVertexArray();
+    gl.bindVertexArray(vaoEmpty);
+
+    const mk = (unit, internal, format, type, data) => {
+      const tx = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + unit);
+      gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texImage2D(gl.TEXTURE_2D, 0, internal, TW, TH, 0, format, type, data);
+      return tx;
+    };
+    texPos = mk(0, gl.RGBA32F, gl.RGBA, gl.FLOAT, pos);
+    texNrm = mk(1, gl.RGBA32F, gl.RGBA, gl.FLOAT, nrm);
+    texScl = mk(2, gl.RGBA32F, gl.RGBA, gl.FLOAT, scl);
+    texCol = mk(3, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, col);
+    texOrder = mk(4, gl.R32UI, gl.RED_INTEGER, gl.UNSIGNED_INT, order);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, null);
+  }
+
+  // ---------------------------------------------------------------- data
+  async function load(){
+    const metaP = fetch('meta.json').then(r => r.json());
+    const bufP = fetch('splats.bin').then(r => r.arrayBuffer());
+    meta = await metaP;
+    Z0 = meta.zStart; Z1 = meta.zEnd; VFOV0 = meta.vfov;
+    S.fov = VFOV0; $('fov').value = Math.round(S.fov);
+    const buf = await bufP;
+    N = meta.splatCount;
+    TH = Math.ceil(N / TW);
+    const TP = TW * TH;
+    pos = new Float32Array(TP * 4); nrm = new Float32Array(TP * 4); scl = new Float32Array(TP * 4);
+    col = new Uint8Array(TP * 4);
+    const dv = new DataView(buf);
+    for (let i = 0; i < N; i++){
+      const o = i * 32;
+      pos[i*4]   = dv.getFloat32(o, true);
+      pos[i*4+1] = dv.getFloat32(o+4, true);
+      pos[i*4+2] = dv.getFloat32(o+8, true);
+      col[i*4]   = dv.getUint8(o+12);
+      col[i*4+1] = dv.getUint8(o+13);
+      col[i*4+2] = dv.getUint8(o+14);
+      col[i*4+3] = dv.getUint8(o+15);
+      nrm[i*4]   = dv.getInt8(o+16) / 127.0;
+      nrm[i*4+1] = dv.getInt8(o+17) / 127.0;
+      nrm[i*4+2] = dv.getInt8(o+18) / 127.0;
+      nrm[i*4+3] = 1.0;
+      scl[i*4]   = dv.getFloat32(o+20, true);
+      scl[i*4+1] = dv.getFloat32(o+24, true);
+      scl[i*4+2] = dv.getFloat32(o+28, true);
+      scl[i*4+3] = 0.0;
+    }
+    dep = new Float32Array(N); bucket = new Uint16Array(N);
+    counts = new Uint32Array(BUCKETS);
+    order = new Uint32Array(Math.max(TW * TH, 1));
+    initGL();
+    buildUI();
+    $('status').style.display = 'none';
+    $('panel').style.display = 'flex';
+    $('subline').textContent = `사진 ${meta.analysis.total}장 중 ${meta.donors}장 픽셀 → 스플랫 ${N.toLocaleString()}개 · 걷는 거리 약 ${Math.round(Z0 - Z1)} m`;
+    resize();
+    S.dirty = true;
+    requestAnimationFrame(loop);
+    setTimeout(() => { $('hint').style.opacity = 0; }, 4200);
+  }
+
+  // ---------------------------------------------------------------- camera
+  function zOf(t){ return Z0 + t * (Z1 - Z0); }
+
+  function buildView(){
+    const z = zOf(S.t);
+    const piv = [0, 1.55, z];
+    const yr = S.yaw * Math.PI / 180, pr = S.pitch * Math.PI / 180;
+    const dir = [Math.sin(yr) * Math.cos(pr), Math.sin(pr), -Math.cos(yr) * Math.cos(pr)];
+    const cam = [piv[0] - dir[0] * S.r, piv[1] - dir[1] * S.r, piv[2] - dir[2] * S.r];
+    // right = normalize(cross(dir, up(0,1,0)))
+    let rx = dir[1] * 0 - dir[2] * 1, ry = dir[2] * 0 - dir[0] * 0, rz = dir[0] * 1 - dir[1] * 0;
+    let rl = Math.hypot(rx, ry, rz); rx /= rl; ry /= rl; rz /= rl;
+    const ux = ry * dir[2] - rz * dir[1], uy = rz * dir[0] - rx * dir[2], uz = rx * dir[1] - ry * dir[0];
+    const view = new Float32Array([
+      rx, ux, -dir[0], 0,
+      ry, uy, -dir[1], 0,
+      rz, uz, -dir[2], 0,
+      -(rx * cam[0] + ry * cam[1] + rz * cam[2]),
+      -(ux * cam[0] + uy * cam[1] + uz * cam[2]),
+      (dir[0] * cam[0] + dir[1] * cam[1] + dir[2] * cam[2]),
+      1
+    ]);
+    return {cam, dir, right:[rx, ry, rz], up:[ux, uy, uz], view};
+  }
+
+  function activeCount(){
+    return Math.max(1000, Math.floor(N * S.density));
+  }
+
+  function sortOrder(cam, dir){
+    const n = activeCount();
+    let minD = 1e9, maxD = -1e9;
+    for (let i = 0; i < n; i++){
+      const j = i * 4;
+      const d = (pos[j] - cam[0]) * dir[0] + (pos[j+1] - cam[1]) * dir[1] + (pos[j+2] - cam[2]) * dir[2];
+      dep[i] = d;
+      if (d < minD) minD = d;
+      if (d > maxD) maxD = d;
+    }
+    counts.fill(0);
+    const inv = (BUCKETS - 1) / Math.max(maxD - minD, 1e-3);
+    for (let i = 0; i < n; i++){
+      let b = ((maxD - dep[i]) * inv) | 0;
+      if (b >= BUCKETS) b = BUCKETS - 1;
+      bucket[i] = b; counts[b]++;
+    }
+    let sum = 0;
+    for (let b = 0; b < BUCKETS; b++){ const c = counts[b]; counts[b] = sum; sum += c; }
+    for (let i = 0; i < n; i++){ order[counts[bucket[i]]++] = i; }
+    const rows = Math.ceil(n / TW);
+    gl.activeTexture(gl.TEXTURE4);
+    gl.bindTexture(gl.TEXTURE_2D, texOrder);
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, TW, rows, gl.RED_INTEGER, gl.UNSIGNED_INT, order.subarray(0, TW * rows));
+    return n;
+  }
+
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    const w = Math.max(1, Math.floor(window.innerWidth * dpr));
+    const h = Math.max(1, Math.floor(window.innerHeight * dpr));
+    if (canvas.width !== w || canvas.height !== h){
+      canvas.width = w; canvas.height = h;
+      S.dirty = true;
+    }
+  }
+  window.addEventListener('resize', resize);
+
+  function render(){
+    const w = canvas.width, h = canvas.height;
+    const V = buildView();
+    const tanHalf = Math.tan(S.fov * Math.PI / 360);
+    const focal = (h / 2) / tanHalf;
+
+    gl.viewport(0, 0, w, h);
+    gl.disable(gl.BLEND);
+    gl.useProgram(bgProg);
+    gl.uniform3fv(UB.uRight, V.right); gl.uniform3fv(UB.uUp, V.up); gl.uniform3fv(UB.uDir, V.dir);
+    gl.uniform1f(UB.uTanHalf, tanHalf); gl.uniform1f(UB.uAspect, w / h);
+    gl.uniform3fv(UB.uZen, meta.bgZenith.map(v => v / 255));
+    gl.uniform3fv(UB.uHor, meta.bgHorizon.map(v => v / 255));
+    gl.uniform3fv(UB.uCam, V.cam);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    const n = sortOrder(V.cam, V.dir);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.useProgram(splatProg);
+    gl.uniformMatrix4fv(U.uView, false, V.view);
+    gl.uniform1f(U.uFocal, focal);
+    gl.uniform2f(U.uRes, w, h);
+    gl.uniform1f(U.uSizeMul, S.sizeMul);
+    gl.uniform1i(U.uTW, TW);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texPos);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, texNrm);
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, texScl);
+    gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, texCol);
+    gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, texOrder);
+    gl.uniform1i(U.uPos, 0); gl.uniform1i(U.uNrm, 1); gl.uniform1i(U.uScl, 2); gl.uniform1i(U.uCol, 3); gl.uniform1i(U.uOrder, 4);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, n);
+  }
+
+  let lastT = 0;
+  function loop(ts){
+    const dt = Math.min(0.05, (ts - lastT) / 1000 || 0); lastT = ts;
+    if (S.auto){
+      S.t += dt / 48;   // 약 48초에 한 바퀴
+      if (S.t >= 1){ S.t = 1; setAuto(false); }
+      S.dirty = true;
+      syncWalkUI();
+    }
+    if (S.dirty && N > 0){
+      S.dirty = false;
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ---------------------------------------------------------------- UI
+  function syncWalkUI(){
+    $('walk').value = Math.round(S.t * 1000);
+    $('walkV').textContent = (S.t * (Z0 - Z1)).toFixed(1) + ' m';
+    updateComparePhoto();
+  }
+  function markDirty(){ S.dirty = true; }
+
+  function setPreset(p){
+    S.t = p.t; S.yaw = p.yaw; S.pitch = p.pitch; S.fov = p.fov || VFOV0; S.r = p.r;
+    $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°';
+    document.querySelectorAll('#presets .chip').forEach((b, i) => b.classList.toggle('on', PRESETS[i] === p));
+    syncWalkUI(); markDirty();
+  }
+
+  function setAuto(on){
+    S.auto = on;
+    $('auto').classList.toggle('on', on);
+    $('auto').textContent = on ? '자동 걷기 ■' : '자동 걷기';
+  }
+
+  let comparePhotoId = null;
+  function updateComparePhoto(){
+    if (!S.compare || !meta) return;
+    const zc = zOf(S.t);
+    let best = null, bd = 1e9;
+    for (const th of meta.thumbs){
+      const d = Math.abs(th.z - zc);
+      if (d < bd){ bd = d; best = th; }
+    }
+    if (!best) return;
+    if (comparePhotoId !== best.id){
+      comparePhotoId = best.id;
+      $('cmpImg').src = best.thumb;
+      $('cmpTagL').textContent = '원본 사진 · ' + best.id + (best.keyframe ? ' (키프레임)' : ' (보충 프레임)');
+    }
+    const show = S.compare && S.r < 2;
+    $('cmpWrap').style.display = show ? 'block' : 'none';
+    if (show){
+      $('cmpImg').style.clipPath = `inset(0 ${100 - S.split}% 0 0)`;
+      $('cmpDiv').style.left = S.split + '%';
+    }
+  }
+
+  function buildUI(){
+    // 프리셋
+    const pv = $('presets');
+    PRESETS.forEach((p, i) => {
+      const b = document.createElement('button'); b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = p.name;
+      b.onclick = () => setPreset(p);
+      pv.appendChild(b);
+    });
+    // 걷기
+    $('walk').addEventListener('input', e => { S.t = e.target.value / 1000; setAuto(false); syncWalkUI(); markDirty(); });
+    $('back').onclick = () => { S.t = Math.max(0, S.t - 0.012); setAuto(false); syncWalkUI(); markDirty(); };
+    $('fwd').onclick = () => { S.t = Math.min(1, S.t + 0.012); setAuto(false); syncWalkUI(); markDirty(); };
+    $('auto').onclick = () => { if (!S.auto && S.t >= 0.999) S.t = 0; setAuto(!S.auto); };
+    // 크기/밀도/시야각
+    $('size').addEventListener('input', e => { S.sizeMul = e.target.value / 100; $('sizeV').textContent = S.sizeMul.toFixed(2); markDirty(); });
+    $('dens').addEventListener('input', e => { S.density = e.target.value / 100; $('densV').textContent = e.target.value + '%'; markDirty(); });
+    $('fov').addEventListener('input', e => { S.fov = +e.target.value; $('fovV').textContent = S.fov + '°'; markDirty(); });
+    $('zin').onclick = () => { S.fov = Math.max(22, S.fov * 0.86); $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°'; markDirty(); };
+    $('zout').onclick = () => { S.fov = Math.min(80, S.fov * 1.16); $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°'; markDirty(); };
+    $('reset').onclick = () => setPreset(PRESETS[0]);
+    // 비교
+    $('cmpBtn').onclick = () => {
+      S.compare = !S.compare;
+      $('cmpBtn').classList.toggle('on', S.compare);
+      $('split').disabled = !S.compare;
+      comparePhotoId = null;
+      updateComparePhoto();
+    };
+    $('split').addEventListener('input', e => { S.split = +e.target.value; updateComparePhoto(); });
+    // TOP 스트립
+    const strip = $('strip');
+    for (const id of meta.topIds){
+      const th = meta.thumbs.find(t => t.id === id);
+      if (!th) continue;
+      const d = document.createElement('div'); d.className = 'thumb star'; d.title = id;
+      d.innerHTML = `<img loading="lazy" src="${th.thumb}" alt="${id}"><span>★ ${th.lapvar >= 1000 ? (th.lapvar/1000).toFixed(1) + 'k' : th.lapvar}</span>`;
+      d.onclick = () => {
+        S.t = th.t; S.yaw = 0; S.pitch = 0; S.fov = VFOV0; S.r = 0.02;
+        $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°';
+        document.querySelectorAll('#presets .chip').forEach(b => b.classList.remove('on'));
+        setAuto(false);
+        S.compare = true; $('cmpBtn').classList.add('on'); $('split').disabled = false;
+        comparePhotoId = null;
+        syncWalkUI(); markDirty();
+      };
+      strip.appendChild(d);
+    }
+    // 설명 문구
+    const a = meta.analysis;
+    $('note').innerHTML = `<b>복원 방식</b> — GPU(CUDA gsplat) 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 프록시 지오메트리에 역투영하고, 같은 자리는 가장 가까운 촬영의 스플랫을 채택해 ${N.toLocaleString()}개 가우시안으로 융합했습니다. 키프레임 ${a.keyframes}장 + 커버리지 보충 ${meta.donors - a.keyframes}장 사용, AI 생성 이미지 없음. 사진에 없는 각도·가려진 면은 근사이며, 스플랫 수 한도 때문에 가까운 면도 다소 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
+    syncWalkUI();
+  }
+
+  // ---------------------------------------------------------------- input
+  const pointers = new Map();
+  let pinch0 = 0, fov0 = 55, lastX = 0, lastY = 0, lastAng = null;
+  canvas.addEventListener('pointerdown', e => {
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pointers.size === 1){ lastX = e.clientX; lastY = e.clientY; setAuto(false); }
+    if (pointers.size === 2){
+      const p = [...pointers.values()];
+      pinch0 = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      fov0 = S.fov;
+      lastAng = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x);
+    }
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, {x: e.clientX, y: e.clientY});
+    if (pointers.size === 1){
+      const dx = e.clientX - lastX, dy = e.clientY - lastY;
+      lastX = e.clientX; lastY = e.clientY;
+      S.yaw -= dx * 0.22 * (S.fov / 55);
+      S.pitch = Math.max(-78, Math.min(82, S.pitch + dy * 0.2 * (S.fov / 55)));
+      markDirty();
+    } else if (pointers.size === 2){
+      const p = [...pointers.values()];
+      const d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      if (pinch0 > 0){ S.fov = Math.max(20, Math.min(82, fov0 * pinch0 / Math.max(d, 1))); }
+      const ang = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x);
+      if (lastAng !== null){
+        let da = (ang - lastAng) * 180 / Math.PI;
+        S.yaw += da;
+      }
+      lastAng = ang;
+      $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°';
+      markDirty();
+    }
+  });
+  const up = e => { pointers.delete(e.pointerId); if (pointers.size < 2) lastAng = null; };
+  canvas.addEventListener('pointerup', up);
+  canvas.addEventListener('pointercancel', up);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    S.fov = Math.max(20, Math.min(82, S.fov * Math.exp(e.deltaY * 0.0012)));
+    $('fov').value = Math.round(S.fov); $('fovV').textContent = Math.round(S.fov) + '°';
+    markDirty();
+  }, {passive: false});
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+  load().catch(err => {
+    console.error(err);
+    $('status').textContent = '불러오기 실패: ' + err.message;
+  });
+})();
+</script>
+</body>
+</html>
