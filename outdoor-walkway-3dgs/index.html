@@ -478,7 +478,7 @@
 
   let comparePhotoId = null;
   function updateComparePhoto(){
-    if (!S.compare || !meta) return;
+    if (!S.compare || !meta){ $('cmpWrap').style.display = 'none'; return; }
     const zc = zOf(S.t);
     let best = null, bd = 1e9;
     for (const th of meta.thumbs){
