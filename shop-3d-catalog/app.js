@@ -234,6 +234,7 @@
     updateHud(); invalidate();
   }
   function updatePickCard() {
+    R.selectedShowId = state.selectedShowId || null;
     const it = state.selectedShowId ? byId.get(state.selectedShowId) : null;
     const card = $('#pickCard');
     if (state.mode !== 'showroom' || !it) { card.hidden = true; return; }
