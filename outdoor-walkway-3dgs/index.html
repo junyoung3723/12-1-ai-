@@ -401,7 +401,8 @@
     const w = canvas.width, h = canvas.height;
     const V = buildView();
     const tanHalf = Math.tan(S.fov * Math.PI / 360);
-    const focal = (h / 2) / tanHalf;
+    // 세로 화각 기준 초점 + 가로 화각 상한(74°) — 넓은 화면에서 좌우가 지나치게 넓어지지 않게
+    const focal = Math.max((h / 2) / tanHalf, (w / 2) / Math.tan(37 * Math.PI / 180));
 
     gl.viewport(0, 0, w, h);
     gl.disable(gl.BLEND);
@@ -548,7 +549,7 @@
     // 설명 문구
     const a = meta.analysis;
     $('note').innerHTML = `<b>복원 방식</b> — GPU 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 구조에 역투영해 ${N.toLocaleString()}개 가우시안으로 융합(키프레임 ${a.keyframes}장+보충 ${meta.donors - a.keyframes}장, AI 생성 이미지 0장). 가려진 면·사진 밖 각도는 근사이며 스플랫 한도로 가까운 면도 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
-    syncWalkUI();
+    setPreset(PRESETS[0]);
   }
 
   // ---------------------------------------------------------------- input
