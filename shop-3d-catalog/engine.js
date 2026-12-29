@@ -1303,7 +1303,7 @@
       }
       if (this.selectedShowId) {
         const m = this.show.metaById.get(this.selectedShowId);
-        if (m && cats.indexOf(m.cat) >= 0) rings.push({ x: m.x, y: (m.shelfTop || SHELF_TOP) + 0.006, z: m.z, sx: 0.82, sz: 0.82, tex: this.getTex(Tex.ring()), color: [1.0, 0.84, 0.35, 0.95] });
+        if (m && cats.indexOf(m.cat) >= 0) rings.push({ x: m.x, y: (m.shelfTop || SHELF_TOP) + 0.008, z: m.z, sx: 0.70, sz: 0.52, tex: this.getTex(Tex.ring()), color: [1.0, 0.84, 0.35, 1.0] });
       }
       this.drawOverlays(blobs.concat(rings), cam, vp);
     }
