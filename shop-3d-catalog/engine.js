@@ -278,9 +278,10 @@
     ring() {
       return this.get('ring', () => {
         const S0 = 160, c = mkC(S0, S0), x = c.getContext('2d');
-        x.strokeStyle = 'rgba(255,214,90,1)'; x.lineWidth = 9;
-        x.beginPath(); x.arc(S0 / 2, S0 / 2, S0 / 2 - 10, 0, PI * 2); x.stroke();
-        x.strokeStyle = 'rgba(255,214,90,.25)'; x.lineWidth = 22;
+        x.fillStyle = 'rgba(255,214,90,.13)'; x.beginPath(); x.arc(S0 / 2, S0 / 2, S0 / 2 - 8, 0, PI * 2); x.fill();
+        x.strokeStyle = 'rgba(255,214,90,.30)'; x.lineWidth = 26;
+        x.beginPath(); x.arc(S0 / 2, S0 / 2, S0 / 2 - 16, 0, PI * 2); x.stroke();
+        x.strokeStyle = 'rgba(255,224,120,1)'; x.lineWidth = 11;
         x.beginPath(); x.arc(S0 / 2, S0 / 2, S0 / 2 - 14, 0, PI * 2); x.stroke();
         return c;
       });
@@ -1145,7 +1146,7 @@
           id: it.id, cat: cat, x: x, z: zz, s: s, shelfTop: SHELF_TOP + 0.03,
           cx: x + bb.ccenter[0] * s, cy: SHELF_TOP + 0.015 + bb.ccenter[1] * s, cz: zz + bb.ccenter[2] * s,
           r: Math.max(0.34, Math.hypot(bb.csize[0], bb.csize[1], bb.csize[2]) * s * 0.6),
-          hw: Math.max(0.30, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.58), hd: Math.max(0.30, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.58)
+          hw: Math.max(0.42, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.70), hd: Math.max(0.42, Math.max(bb.csize[0] * s, bb.csize[2] * s) * 0.70)
         });
       });
       groups[cat] = { batches: this.upload(gb), rowW: rowW, z: z };
