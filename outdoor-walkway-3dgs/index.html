@@ -51,7 +51,7 @@
   input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.22)}
   input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--accent);border:2px solid #0b1116}
   input[type=range]:disabled{opacity:.35}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
   .cell{display:flex;align-items:center;gap:6px}
   #strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
   #strip::-webkit-scrollbar{display:none}
@@ -180,7 +180,7 @@
     vec2 q = vec2(float(gl_VertexID & 1), float((gl_VertexID >> 1) & 1)) * 2.0 - 1.0;
     vec4 pv = uView * vec4(p, 1.0);
     float z = -pv.z;
-    if (z < 0.06) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return; }
+    if (z < 0.12) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return; }
     vec3 ref = abs(n.y) > 0.9 ? vec3(0.0, 0.0, 1.0) : vec3(0.0, 1.0, 0.0);
     vec3 t1 = normalize(cross(ref, n));
     vec3 t2 = cross(n, t1);
@@ -206,8 +206,14 @@
     vec2 ax1 = e1 * sqrt(l1) * K;
     vec2 ax2 = e2 * sqrt(l2) * K;
     vec2 center = vec2(fx * pv.x * invz, fy * pv.y * invz);
+    vec2 cs = 0.5 * uRes;
+    float radX = abs(ax1.x) + abs(ax2.x);
+    float radY = abs(ax1.y) + abs(ax2.y);
+    if (abs(center.x) > cs.x + radX + 8.0 || abs(center.y) > cs.y + radY + 8.0 || radX > 5.0 * cs.x || radY > 5.0 * cs.y) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vUv = q; vCol = vec4(0.0); return;
+    }
     vec2 px = center + ax1 * q.x + ax2 * q.y;
-    gl_Position = vec4(px.x / (0.5 * uRes.x), px.y / (0.5 * uRes.y), 0.0, 1.0);
+    gl_Position = vec4(px.x / cs.x, px.y / cs.y, 0.0, 1.0);
     vUv = q * K;
     vCol = col;
   }`;
@@ -541,7 +547,7 @@
     }
     // 설명 문구
     const a = meta.analysis;
-    $('note').innerHTML = `<b>복원 방식</b> — GPU(CUDA gsplat) 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 프록시 지오메트리에 역투영하고, 같은 자리는 가장 가까운 촬영의 스플랫을 채택해 ${N.toLocaleString()}개 가우시안으로 융합했습니다. 키프레임 ${a.keyframes}장 + 커버리지 보충 ${meta.donors - a.keyframes}장 사용, AI 생성 이미지 없음. 사진에 없는 각도·가려진 면은 근사이며, 스플랫 수 한도 때문에 가까운 면도 다소 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
+    $('note').innerHTML = `<b>복원 방식</b> — GPU 없이 CPU에서 사진 ${a.total}장(${a.series[0].count}+${a.series[1].count})의 실제 픽셀을 외벽·차양·바닥·경사·옹벽·하늘돔 구조에 역투영해 ${N.toLocaleString()}개 가우시안으로 융합(키프레임 ${a.keyframes}장+보충 ${meta.donors - a.keyframes}장, AI 생성 이미지 0장). 가려진 면·사진 밖 각도는 근사이며 스플랫 한도로 가까운 면도 부드럽게 보입니다. <a href="frame_analysis.json" target="_blank" rel="noopener">프레임 분석 JSON</a>`;
     syncWalkUI();
   }
 
