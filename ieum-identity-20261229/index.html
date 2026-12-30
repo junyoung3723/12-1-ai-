@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>7주차 · 나의 정체성과 사명: 나는 누구인가? | 이음 스탭 온보딩 2026-12-29</title>
+<meta name="description" content="이음 스탭 온보딩 7주차(2026-12-29 화 21:40 · 카톡 페이스톡 · 담당 예배팀장) — 죄인·자녀·상속자 강의 흐름, 비교 분석, 성경 구절 카드, 적용 체크리스트, 복습 퀴즈, STT 교정표. 외부 리소스 없는 단일 인라인 HTML 앱.">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --radius:12px; --maxw:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo","Nanum Gothic",Roboto,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+html[data-theme="dark"]{
+  --bg:#09090b; --bg-soft:#0c0d10; --panel:#101114; --panel-2:#15171c;
+  --line:#1d1f25; --line-2:#2c2f39; --text:#f4f4f5; --text-2:#d4d4d8; --muted:#a1a1aa; --dim:#71717a;
+  --accent:#8b9cff; --accent-2:#5eead4; --accent-3:#c4b5fd;
+  --good:#34d399; --bad:#fb7185; --warn:#fbbf24;
+  --btn-bg:#f4f4f5; --btn-fg:#09090b;
+  --chip:rgba(139,156,255,.12); --chip-b:rgba(139,156,255,.32);
+  --chip2:rgba(94,234,212,.10); --chip2-b:rgba(94,234,212,.30);
+  --topbar:rgba(9,9,11,.80);
+  --glow-1:rgba(99,102,241,.17); --glow-2:rgba(45,212,191,.10);
+  --grid:rgba(255,255,255,.028);
+  --shadow:0 12px 44px rgba(0,0,0,.45);
+  color-scheme:dark;
+}
+html[data-theme="light"]{
+  --bg:#fafafa; --bg-soft:#f3f4f6; --panel:#ffffff; --panel-2:#f7f7f9;
+  --line:#e4e4e7; --line-2:#cbcbd3; --text:#09090b; --text-2:#27272a; --muted:#52525b; --dim:#71717a;
+  --accent:#4f46e5; --accent-2:#0d9488; --accent-3:#7c3aed;
+  --good:#059669; --bad:#e11d48; --warn:#b45309;
+  --btn-bg:#09090b; --btn-fg:#fafafa;
+  --chip:rgba(79,70,229,.07); --chip-b:rgba(79,70,229,.22);
+  --chip2:rgba(13,148,136,.07); --chip2-b:rgba(13,148,136,.24);
+  --topbar:rgba(250,250,250,.84);
+  --glow-1:rgba(99,102,241,.12); --glow-2:rgba(20,184,166,.09);
+  --grid:rgba(9,9,11,.035);
+  --shadow:0 10px 30px rgba(9,9,11,.07);
+  color-scheme:light;
+}
+/* ---------- base ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:118px; -webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font); font-size:15.5px; line-height:1.7; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 10% -8%, var(--glow-1), transparent 62%),
+    radial-gradient(760px 440px at 94% 2%, var(--glow-2), transparent 60%),
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 44px,
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/44px 100%;
+}
+a{color:inherit}
+button{font-family:inherit}
+[hidden]{display:none !important}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 20px}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+::selection{background:var(--accent); color:#09090b}
+
+/* ---------- topbar ---------- */
+.topbar{position:sticky; top:0; z-index:60; background:var(--topbar); -webkit-backdrop-filter:blur(16px) saturate(140%); backdrop-filter:blur(16px) saturate(140%); border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw); margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.brand{display:inline-flex; align-items:center; gap:9px; font-weight:800; font-size:13.5px; letter-spacing:-.02em; text-decoration:none; color:var(--text); white-space:nowrap}
+.brand-mark{width:24px; height:24px; border-radius:7px; display:grid; place-items:center; background:linear-gradient(135deg,var(--accent),var(--accent-2)); color:#09090b; font-size:12px; font-weight:900; flex:none}
+.nav{display:flex; gap:2px; align-items:center; flex-wrap:wrap; flex:1 1 auto}
+.nav a{text-decoration:none; color:var(--muted); font-size:12.5px; font-weight:600; padding:5px 8px; border-radius:7px; white-space:nowrap; border:1px solid transparent}
+.nav a:hover{color:var(--text); background:var(--panel); border-color:var(--line)}
+.tools{display:flex; align-items:center; gap:8px; margin-left:auto}
+.search{position:relative; display:flex; align-items:center}
+.search svg{position:absolute; left:10px; width:14px; height:14px; color:var(--dim); pointer-events:none}
+#q{width:232px; background:var(--panel); border:1px solid var(--line-2); color:var(--text); border-radius:9px; padding:7px 28px 7px 30px; font:inherit; font-size:12.5px; outline:none; transition:border-color .15s, box-shadow .15s}
+#q:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--chip)}
+#q::placeholder{color:var(--dim)}
+.qclear{position:absolute; right:5px; width:20px; height:20px; border-radius:50%; border:none; background:var(--line-2); color:var(--text); cursor:pointer; font-size:13px; line-height:1; padding:0}
+.icon-btn{display:inline-flex; align-items:center; gap:6px; background:var(--panel); color:var(--text-2); border:1px solid var(--line-2); border-radius:9px; padding:7px 10px; font:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap}
+.icon-btn:hover{border-color:var(--accent); color:var(--text)}
+.searchbar{max-width:var(--maxw); margin:0 auto; padding:10px 20px 0; display:flex; align-items:center; gap:10px; font-size:12.5px; color:var(--muted)}
+.searchbar b{color:var(--accent); font-family:var(--mono)}
+@media (max-width:860px){
+  .topbar-in{padding:9px 14px; gap:8px}
+  .nav{order:3; flex:0 0 100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:2px; -webkit-overflow-scrolling:touch; scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  #q{width:150px}
+  .searchbar{padding:10px 14px 0}
+}
+
+/* ---------- hero ---------- */
+.hero{padding-top:58px; padding-bottom:26px}
+.eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:11.5px; font-weight:700; color:var(--accent); letter-spacing:.01em; margin:0 0 16px; padding:5px 11px; border:1px solid var(--chip-b); background:var(--chip); border-radius:999px}
+.dot{width:6px; height:6px; border-radius:50%; background:var(--accent-2); box-shadow:0 0 10px var(--accent-2); flex:none}
+h1{font-size:clamp(32px,6vw,60px); line-height:1.08; letter-spacing:-.045em; font-weight:800; margin:0 0 14px}
+h1 .grad{display:block; font-size:.5em; letter-spacing:-.03em; margin-top:12px; background:linear-gradient(92deg,var(--accent),var(--accent-2) 58%,var(--accent-3)); -webkit-background-clip:text; background-clip:text; color:transparent; font-weight:800}
+.lede{max-width:780px; color:var(--muted); font-size:15.5px; margin:0 0 20px}
+.lede b{color:var(--text-2); font-weight:700}
+.meta-row{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 24px}
+.tag{display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--text-2); background:var(--panel); border:1px solid var(--line); padding:5px 10px; border-radius:8px}
+.tag b{color:var(--accent); font-weight:800}
+.tag.now{border-color:var(--chip-b); background:var(--chip); color:var(--accent)}
+.keys{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 26px; font-weight:800; letter-spacing:-.03em; font-size:clamp(17px,2.4vw,23px)}
+.keys .k{padding:5px 14px; border:1px solid var(--line-2); border-radius:10px; background:linear-gradient(180deg,var(--panel-2),var(--panel))}
+.keys .k.c2{border-color:var(--chip-b); color:var(--accent)}
+.keys .k.c3{border-color:var(--chip2-b); color:var(--accent-2)}
+.keys .arr{color:var(--dim); font-weight:400}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.stat{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:16px 16px 14px; position:relative; overflow:hidden}
+.stat::after{content:""; position:absolute; left:0; top:0; width:100%; height:1px; background:linear-gradient(90deg,var(--accent),var(--accent-2),transparent 72%); opacity:.65}
+.stat b{display:block; font-size:30px; line-height:1; font-weight:800; letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+.stat span{display:block; margin-top:8px; font-size:12px; color:var(--muted); line-height:1.45}
+.stat span i{display:block; font-style:normal; color:var(--dim); font-size:11px}
+
+/* ---------- sections ---------- */
+.sec{padding:40px 0 6px}
+.sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:16px; border-bottom:1px solid var(--line); padding-bottom:13px}
+.kicker{font-size:11px; font-weight:800; letter-spacing:.14em; color:var(--accent); margin:0 0 6px; font-family:var(--mono)}
+h2{font-size:clamp(21px,3vw,29px); letter-spacing:-.03em; margin:0; font-weight:800; line-height:1.2}
+.sec-desc{color:var(--muted); font-size:13px; margin:6px 0 0; max-width:760px}
+.card{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:18px}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; border-radius:9px; font:inherit; font-size:12.5px; font-weight:700; padding:8px 13px; cursor:pointer; border:1px solid var(--line-2); background:var(--panel); color:var(--text-2); transition:border-color .15s, background .15s, color .15s}
+.btn:hover{border-color:var(--accent); color:var(--text)}
+.btn.primary{background:var(--btn-bg); color:var(--btn-fg); border-color:var(--btn-bg)}
+.btn.primary:hover{filter:brightness(1.08); color:var(--btn-fg)}
+.btn.ghost{background:transparent}
+.btn.sm{padding:5px 10px; font-size:11.5px}
+
+/* ---------- diagram ---------- */
+.diagram-box{overflow-x:auto; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(180deg,var(--panel),var(--bg-soft)); padding:8px 10px; margin-bottom:16px; -webkit-overflow-scrolling:touch}
+.diagram{display:block; width:100%; min-width:820px; height:auto}
+.dnode rect{fill:var(--panel-2); stroke:var(--line-2); stroke-width:1; transition:stroke .15s, fill .15s}
+.dnode:hover rect{stroke:var(--accent); fill:var(--panel)}
+.dnode .dstep{font-family:var(--mono); font-size:9px; fill:var(--accent); font-weight:700; letter-spacing:.1em}
+.dnode .dline{stroke:var(--accent-2); stroke-width:2; opacity:.7; fill:none}
+.dnode .dtitle{font-size:15px; fill:var(--text); font-weight:800; letter-spacing:-.02em}
+.dnode .dsub{font-size:9.6px; fill:var(--muted)}
+.dedge{fill:none; stroke:var(--accent); stroke-width:1.4; opacity:.55; marker-end:url(#arw)}
+.arw-path{fill:var(--accent)}
+.dnode-link{text-decoration:none}
+.dnode-link:focus-visible{outline:none}
+.dnode-link:focus-visible rect{stroke:var(--accent); stroke-width:2}
+
+/* ---------- timeline ---------- */
+.tl-tools{display:flex; gap:8px; justify-content:flex-end; margin-bottom:10px; flex-wrap:wrap}
+.timeline{position:relative; display:flex; flex-direction:column; gap:10px}
+.tl{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); overflow:hidden; transition:border-color .15s}
+.tl[open]{border-color:var(--line-2)}
+.tl summary{list-style:none; cursor:pointer; display:flex; align-items:center; gap:14px; padding:14px 16px; user-select:none}
+.tl summary::-webkit-details-marker{display:none}
+.tl summary:hover{background:var(--panel-2)}
+.tl-num{font-family:var(--mono); font-size:12px; font-weight:800; color:var(--accent); width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--chip-b); background:var(--chip); border-radius:9px; flex:none}
+.tl-body{display:flex; flex-direction:column; gap:2px; min-width:0; flex:1}
+.tl-file{font-family:var(--mono); font-size:10px; color:var(--dim); letter-spacing:.05em}
+.tl-title{font-size:15px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.tl-sub{font-size:12px; color:var(--muted)}
+.tl-chev{width:16px; height:16px; flex:none; color:var(--dim); transition:transform .2s}
+.tl[open] .tl-chev{transform:rotate(180deg); color:var(--accent)}
+.tl-content{padding:2px 18px 18px 64px; border-top:1px solid var(--line)}
+.tl-content .lead{margin:14px 0 10px; color:var(--text-2); font-weight:600}
+ul.pts{margin:8px 0 12px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:8px}
+ul.pts li{position:relative; padding-left:16px; color:var(--text-2); font-size:14px}
+ul.pts li::before{content:""; position:absolute; left:2px; top:.72em; width:5px; height:5px; border-radius:50%; background:var(--accent); opacity:.8}
+ul.pts li b{color:var(--text)}
+.qa{border:1px solid var(--line); background:var(--panel-2); border-radius:10px; padding:12px 14px; margin:10px 0 12px; font-size:13.5px}
+.qa .row{display:flex; gap:8px; padding:3px 0}
+.qa .who{flex:none; font-size:11px; font-weight:800; padding:1px 7px; border-radius:6px; height:fit-content; margin-top:3px; white-space:nowrap}
+.qa .who.q{background:var(--chip); color:var(--accent); border:1px solid var(--chip-b)}
+.qa .who.a{background:var(--chip2); color:var(--accent-2); border:1px solid var(--chip2-b)}
+.qa .txt{color:var(--text-2)}
+.callout{display:flex; gap:10px; align-items:flex-start; border-left:2px solid var(--accent-2); padding:8px 12px; background:linear-gradient(90deg,var(--chip2),transparent 72%); border-radius:0 8px 8px 0; font-size:13.5px; color:var(--text-2); margin:10px 0 4px}
+.callout-tag{flex:none; font-size:10.5px; font-weight:800; color:var(--accent-2); letter-spacing:.04em; padding-top:2px; white-space:nowrap}
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+.chip{display:inline-flex; align-items:center; gap:5px; font-family:var(--mono); font-size:11px; font-weight:700; color:var(--accent); background:var(--chip); border:1px solid var(--chip-b); padding:3px 9px; border-radius:999px; text-decoration:none}
+.chip:hover{border-color:var(--accent)}
+.chip.ref{color:var(--muted); background:var(--panel-2); border-color:var(--line-2)}
+.chip.scroll{scroll-margin-top:130px}
+
+/* ---------- curriculum ---------- */
+.cur-list{display:flex; flex-direction:column; gap:6px}
+.cur-row{display:grid; grid-template-columns:92px 70px 1fr auto; gap:12px; align-items:center; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:var(--panel); font-size:13.2px}
+.cur-row .date{font-family:var(--mono); font-size:11.5px; color:var(--muted); font-weight:700}
+.cur-row .wk{font-size:11.5px; font-weight:800; color:var(--muted); white-space:nowrap}
+.cur-row .ttl{font-weight:700; color:var(--text-2); line-height:1.5}
+.cur-row .ttl small{display:block; font-weight:500; color:var(--dim); font-size:11.5px; margin-top:1px}
+.cur-row .mode{font-size:11px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; white-space:nowrap; justify-self:end}
+.cur-row.now{border-color:var(--accent); background:linear-gradient(90deg,var(--chip),var(--panel) 72%); box-shadow:0 0 0 3px var(--chip)}
+.cur-row.now .wk{color:var(--accent)}
+.cur-row.now .ttl{color:var(--text)}
+.cur-row.past{opacity:.66}
+.cur-note{margin:12px 0 0; font-size:12.5px; color:var(--muted)}
+
+/* ---------- compare ---------- */
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px}
+.tab{font:inherit; font-size:12.5px; font-weight:700; color:var(--muted); background:transparent; border:1px solid var(--line); border-radius:9px; padding:7px 12px; cursor:pointer}
+.tab:hover{color:var(--text); border-color:var(--line-2)}
+.tab[aria-selected="true"]{color:var(--text); background:var(--panel); border-color:var(--accent); box-shadow:0 0 0 3px var(--chip)}
+.cmp-panel{scroll-margin-top:130px}
+.cmp-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.cmp{border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); padding:16px 16px 14px}
+.cmp h4{margin:0 0 4px; font-size:15.5px; font-weight:800; letter-spacing:-.02em; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.cmp .badge{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; letter-spacing:.03em}
+.cmp.a{border-top:2px solid var(--accent)}
+.cmp.a .badge{background:var(--chip); color:var(--accent)}
+.cmp.b{border-top:2px solid var(--accent-2)}
+.cmp.b .badge{background:var(--chip2); color:var(--accent-2)}
+.cmp .kv{display:grid; grid-template-columns:76px 1fr; gap:8px; padding:7px 0; border-top:1px dashed var(--line); font-size:13.2px}
+.cmp .kv:first-of-type{border-top:none; margin-top:8px}
+.cmp .k{color:var(--dim); font-weight:700; font-size:11.5px; padding-top:1px}
+.cmp .v{color:var(--text-2)}
+.cmp-verdict{margin:12px 0 0; border:1px solid var(--line); background:linear-gradient(90deg,var(--chip),transparent 72%); border-radius:10px; padding:11px 14px; font-size:13.5px; color:var(--text-2)}
+.cmp-verdict b{color:var(--text)}
+
+/* ---------- verses ---------- */
+.verse-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+.verse{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:18px; display:flex; flex-direction:column; gap:10px; scroll-margin-top:130px}
+.verse .vref{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap}
+.verse .ref{font-family:var(--mono); font-size:12.5px; font-weight:800; color:var(--accent); letter-spacing:.01em}
+.verse .badge{font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; background:var(--chip); color:var(--accent); border:1px solid var(--chip-b); white-space:nowrap}
+.verse blockquote{margin:0; padding:10px 14px; border-left:2px solid var(--accent); background:var(--panel-2); border-radius:0 8px 8px 0; font-size:14.5px; color:var(--text); font-weight:600; line-height:1.75}
+.verse .ctx,.verse .q{font-size:13px; color:var(--muted); margin:0; line-height:1.65}
+.verse .ctx b,.verse .q b{color:var(--text-2)}
+.verse .q{border-top:1px dashed var(--line-2); padding-top:9px; color:var(--text-2)}
+.verse.small{background:var(--bg-soft)}
+.verse.small blockquote{border-left-color:var(--line-2); font-weight:500; font-size:13.5px}
+.verse.small .ref{color:var(--muted)}
+.verses-sub{margin:18px 0 10px; font-size:12px; font-weight:800; color:var(--muted); letter-spacing:.04em; display:flex; align-items:center; gap:8px}
+.verses-sub::after{content:""; flex:1; height:1px; background:var(--line)}
+.verse-flash{animation:flash 1.2s ease}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 0 transparent}}
+@media (max-width:820px){ .verse-grid{grid-template-columns:1fr} }
+
+/* ---------- apply ---------- */
+.apply-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:12px}
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.card-head h3{margin:0; font-size:15.5px; font-weight:800; letter-spacing:-.02em}
+.count{font-family:var(--mono); font-size:11px; color:var(--muted); border:1px solid var(--line); padding:2px 8px; border-radius:999px; white-space:nowrap}
+.progress{height:4px; background:var(--line); border-radius:999px; overflow:hidden; margin:2px 0 12px}
+.progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:999px; transition:width .25s}
+.checklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.checklist label{display:flex; gap:10px; align-items:flex-start; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--panel-2); cursor:pointer; font-size:13.2px; color:var(--text-2); transition:border-color .15s}
+.checklist label:hover{border-color:var(--line-2)}
+.checklist input{appearance:none; -webkit-appearance:none; width:16px; height:16px; margin:3px 0 0; border:1px solid var(--line-2); border-radius:5px; flex:none; background:var(--panel); cursor:pointer; position:relative}
+.checklist input:checked{background:var(--accent); border-color:var(--accent)}
+.checklist input:checked::after{content:""; position:absolute; left:4px; top:1px; width:5px; height:9px; border:solid #09090b; border-width:0 2px 2px 0; transform:rotate(42deg)}
+html[data-theme="light"] .checklist input:checked::after{border-color:#fff}
+.checklist input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--line-2)}
+#memo{width:100%; min-height:236px; resize:vertical; background:var(--panel-2); border:1px solid var(--line-2); border-radius:10px; color:var(--text); font:inherit; font-size:13.5px; line-height:1.7; padding:12px 14px; outline:none}
+#memo:focus{border-color:var(--accent); box-shadow:0 0 0 3px var(--chip)}
+.memo-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px; flex-wrap:wrap}
+.hint{font-size:11.5px; color:var(--dim)}
+@media (max-width:820px){ .apply-grid{grid-template-columns:1fr} }
+
+/* ---------- quiz ---------- */
+.quiz{padding:20px}
+.quiz-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:4px}
+.quiz-head h3{margin:0 0 3px; font-size:16px; font-weight:800}
+.score{font-family:var(--mono); font-size:18px; font-weight:800; color:var(--accent); border:1px solid var(--chip-b); background:var(--chip); border-radius:10px; padding:6px 12px; white-space:nowrap}
+.q{border:1px solid var(--line); border-radius:10px; padding:12px 14px 12px; margin:12px 0 0; background:var(--panel-2); min-width:0}
+.q legend{font-size:13.5px; font-weight:700; color:var(--text); padding:0 4px; line-height:1.55}
+.q legend .qn{font-family:var(--mono); color:var(--accent); font-weight:800; margin-right:7px}
+.opt{display:flex; gap:9px; align-items:flex-start; padding:8px 10px; margin-top:6px; border:1px solid var(--line); border-radius:8px; background:var(--panel); cursor:pointer; font-size:13.2px; color:var(--text-2); transition:border-color .15s}
+.opt:hover{border-color:var(--line-2)}
+.opt input{margin:3px 0 0; accent-color:var(--accent); flex:none}
+.opt .on{font-family:var(--mono); color:var(--dim); font-weight:700; flex:none}
+.opt.correct{border-color:var(--good); background:rgba(52,211,153,.09); color:var(--text)}
+.opt.wrong{border-color:var(--bad); background:rgba(251,113,133,.09); color:var(--text)}
+.explain{margin-top:9px; padding:10px 12px; border-left:2px solid var(--accent); background:var(--panel); border-radius:0 8px 8px 0; font-size:12.8px; color:var(--muted); line-height:1.65}
+.explain b{color:var(--text-2)}
+.quiz-foot{display:flex; gap:8px; margin-top:14px; align-items:center; flex-wrap:wrap}
+.quiz-msg{font-size:12px; color:var(--muted)}
+
+/* ---------- stt ---------- */
+.stt-wrap{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); overflow:hidden}
+.stt-wrap > summary{list-style:none; cursor:pointer; padding:14px 16px; display:flex; align-items:center; gap:10px; font-weight:800; font-size:14px}
+.stt-wrap > summary::-webkit-details-marker{display:none}
+.stt-wrap > summary:hover{background:var(--panel-2)}
+.stt-wrap > summary .cnt{font-family:var(--mono); font-size:11px; font-weight:700; color:var(--accent); border:1px solid var(--chip-b); background:var(--chip); padding:2px 8px; border-radius:999px}
+.stt-wrap > summary .chev{margin-left:auto; color:var(--dim); transition:transform .2s; width:16px; height:16px}
+.stt-wrap[open] > summary .chev{transform:rotate(180deg); color:var(--accent)}
+.stt-body{padding:0 14px 16px; border-top:1px solid var(--line)}
+.stt-body h4{margin:14px 0 2px; font-size:12.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin-top:8px}
+table.stt{border-collapse:collapse; width:100%; min-width:760px; font-size:12.5px}
+table.stt th{font-size:11px; color:var(--dim); text-align:left; font-weight:700; padding:7px 8px; border-bottom:1px solid var(--line-2); white-space:nowrap}
+table.stt td{padding:8px; border-bottom:1px solid var(--line); vertical-align:top; color:var(--text-2)}
+table.stt tr:last-child td{border-bottom:none}
+.stt-wrong{font-family:var(--mono); font-size:11.5px; color:var(--bad); background:rgba(251,113,133,.08); padding:1px 5px; border-radius:5px; text-decoration:line-through; text-decoration-color:rgba(251,113,133,.5)}
+.stt-fix{font-weight:700; color:var(--good)}
+.stt-num{font-family:var(--mono); color:var(--dim); font-size:11px}
+.stt-file{font-family:var(--mono); font-size:10.5px; color:var(--accent)}
+
+/* ---------- footer ---------- */
+.footer{margin-top:56px; border-top:1px solid var(--line); padding:26px 0 40px; color:var(--muted); font-size:12.5px}
+.foot-grid{display:grid; grid-template-columns:1.1fr 1fr 1fr; gap:20px}
+.foot-grid b{color:var(--text-2); font-size:13px; display:block; margin-bottom:5px}
+.foot-grid p{margin:0 0 5px; line-height:1.65}
+.foot-grid code{font-family:var(--mono); font-size:11px; background:var(--panel); border:1px solid var(--line); padding:1px 5px; border-radius:5px}
+@media (max-width:820px){ .foot-grid{grid-template-columns:1fr} }
+
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .tl-content{padding:2px 14px 16px 14px}
+  .cur-row{grid-template-columns:78px 56px 1fr; gap:8px}
+  .cur-row .mode{grid-column:3; justify-self:start}
+  .sec{padding:34px 0 4px}
+  .hero{padding-top:44px; padding-bottom:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important; animation:none !important}
+}
+</style>
+</head>
+<body id="top">
+<noscript><p style="margin:12px 20px;padding:10px 14px;border:1px solid #8b9cff;border-radius:8px">본문은 모두 표시되지만, 검색·테마 전환·퀴즈·메모 저장은 JavaScript가 필요합니다.</p></noscript>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-mark">✦</span> 이음 · 7주차 정체성과 사명</a>
+    <nav class="nav" aria-label="섹션 이동">
+      <a href="#flow">강의 흐름</a>
+      <a href="#curriculum">12주 커리큘럼</a>
+      <a href="#compare">비교 분석</a>
+      <a href="#verses">성경 구절</a>
+      <a href="#apply">적용 · 메모</a>
+      <a href="#quiz">복습 퀴즈</a>
+      <a href="#stt">STT 교정표</a>
+    </nav>
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input id="q" type="search" placeholder="검색: 구절 · 구간 · 교정표" autocomplete="off" aria-label="전체 검색">
+        <button id="qClear" class="qclear" type="button" aria-label="검색 지우기" hidden>×</button>
+      </div>
+      <button id="themeBtn" class="icon-btn" type="button" aria-label="다크·라이트 테마 전환"><span aria-hidden="true">◐</span><span id="themeLabel">라이트 모드</span></button>
+    </div>
+  </div>
+</header>
+
+<div id="searchBar" class="searchbar" hidden>
+  <span id="searchCount">0개 항목 일치</span>
+  <button id="searchReset" class="btn ghost sm" type="button">검색 지우기</button>
+</div>
+
+<main>
+  <!-- ================= HERO ================= -->
+  <section class="hero wrap" id="hero" aria-label="개요">
+    <p class="eyebrow"><span class="dot"></span> 이음 스탭 온보딩 · 7주차 · 2026-12-29(화) 21:40</p>
+    <h1>나의 정체성과 사명<span class="grad">= “나는 누구인가?”</span></h1>
+    <p class="lede">죄인 · 자녀 · 상속자 — 세 단어로 <b>“나는 누구인가?”</b>를 다시 세운 한 시간. 세상의 죄와 성경의 죄를 가르고, <b>입으로 시인하는 고백</b>과 <b>마음으로 믿는 동기</b>가 함께 가는 성화의 과정을 지나, 값없이 받은 상속자의 자리와 <b>고난의 분별</b>(스불재 vs 믿음의 고난)까지.</p>
+    <div class="meta-row">
+      <span class="tag now"><b>7주차</b> 이번 강의</span>
+      <span class="tag">2026-12-29(화) 21:40</span>
+      <span class="tag">카톡 페이스톡</span>
+      <span class="tag">담당 · 예배팀장</span>
+      <span class="tag">출처 · 음성 메모 001–004</span>
+    </div>
+    <div class="keys" aria-label="3대 키워드">
+      <span class="k">죄인</span><span class="arr">→</span>
+      <span class="k c2">자녀</span><span class="arr">→</span>
+      <span class="k c3">상속자</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>핵심 키워드<i>죄인 · 자녀 · 상속자</i></span></div>
+      <div class="stat"><b>5</b><span>인용 성경 본문<i>롬 3:10 → 롬 8:17</i></span></div>
+      <div class="stat"><b>4</b><span>음성 메모 흐름<i>001 → 002 → 003 → 004</i></span></div>
+      <div class="stat"><b>12,869</b><span>전사본 글자 수<i>005(아침 대화)는 제외</i></span></div>
+    </div>
+  </section>
+
+  <!-- ================= FLOW ================= -->
+  <section class="sec" id="flow" data-sec="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">01 · FLOW</p>
+          <h2>강의 흐름 타임라인</h2>
+          <p class="sec-desc">여는 기도 → ① 죄인 → ② 자녀 → ③ 상속자 → 일상 적용과 고난 분별 → 총정리·마치는 기도. 항목을 눌러 펼치면 핵심 논리·문답·비유가 보입니다.</p>
+        </div>
+      </div>
+
+      <div class="diagram-box" aria-label="강의 흐름 연결 다이어그램">
+        <svg class="diagram" viewBox="0 0 1000 150" role="img" aria-label="강의 흐름도: 여는 기도, 죄인, 자녀, 상속자, 고난 분별, 총정리와 마치는 기도">
+          <defs>
+            <marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path class="arw-path" d="M0,0 L10,5 L0,10 z"></path>
+            </marker>
+          </defs>
+          <line class="dedge" x1="154" y1="76" x2="172" y2="76"></line>
+          <line class="dedge" x1="322" y1="76" x2="340" y2="76"></line>
+          <line class="dedge" x1="490" y1="76" x2="508" y2="76"></line>
+          <line class="dedge" x1="658" y1="76" x2="676" y2="76"></line>
+          <line class="dedge" x1="826" y1="76" x2="844" y2="76"></line>
+
+          <a class="dnode-link" href="#t1" aria-label="도입과 개요로 이동">
+            <g class="dnode">
+              <rect x="10" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="22" y="52">OPEN</text>
+              <line class="dline" x1="22" y1="60" x2="52" y2="60"></line>
+              <text class="dtitle" x="80" y="86" text-anchor="middle">여는 기도</text>
+              <text class="dsub" x="80" y="106" text-anchor="middle">마음 준비</text>
+            </g>
+          </a>
+          <a class="dnode-link" href="#t2" aria-label="죄인 구간으로 이동">
+            <g class="dnode">
+              <rect x="178" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="190" y="52">01</text>
+              <line class="dline" x1="190" y1="60" x2="220" y2="60"></line>
+              <text class="dtitle" x="248" y="86" text-anchor="middle">죄인</text>
+              <text class="dsub" x="248" y="106" text-anchor="middle">롬 3:10 · 대상 28:9</text>
+            </g>
+          </a>
+          <a class="dnode-link" href="#t4" aria-label="자녀 구간으로 이동">
+            <g class="dnode">
+              <rect x="346" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="358" y="52">02</text>
+              <line class="dline" x1="358" y1="60" x2="388" y2="60"></line>
+              <text class="dtitle" x="416" y="86" text-anchor="middle">자녀</text>
+              <text class="dsub" x="416" y="106" text-anchor="middle">갈 4:4-5 · 롬 10:9-10</text>
+            </g>
+          </a>
+          <a class="dnode-link" href="#t7" aria-label="상속자 구간으로 이동">
+            <g class="dnode">
+              <rect x="514" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="526" y="52">03</text>
+              <line class="dline" x1="526" y1="60" x2="556" y2="60"></line>
+              <text class="dtitle" x="584" y="86" text-anchor="middle">상속자</text>
+              <text class="dsub" x="584" y="106" text-anchor="middle">롬 8:17</text>
+            </g>
+          </a>
+          <a class="dnode-link" href="#t8" aria-label="고난 분별 구간으로 이동">
+            <g class="dnode">
+              <rect x="682" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="694" y="52">APPLY</text>
+              <line class="dline" x1="694" y1="60" x2="724" y2="60"></line>
+              <text class="dtitle" x="752" y="86" text-anchor="middle">고난 분별</text>
+              <text class="dsub" x="752" y="106" text-anchor="middle">스불재 vs 믿음</text>
+            </g>
+          </a>
+          <a class="dnode-link" href="#t9" aria-label="총정리와 마치는 기도로 이동">
+            <g class="dnode">
+              <rect x="850" y="30" width="140" height="92" rx="10"></rect>
+              <text class="dstep" x="862" y="52">END</text>
+              <line class="dline" x1="862" y1="60" x2="892" y2="60"></line>
+              <text class="dtitle" x="920" y="86" text-anchor="middle">총정리·마침</text>
+              <text class="dsub" x="920" y="106" text-anchor="middle">적용 · 기도</text>
+            </g>
+          </a>
+        </svg>
+      </div>
+
+      <div class="tl-tools">
+        <button id="expandAll" class="btn ghost sm" type="button">모두 펼치기</button>
+        <button id="collapseAll" class="btn ghost sm" type="button">모두 접기</button>
+      </div>
+
+      <div class="timeline">
+        <details class="tl s-item" id="t1">
+          <summary>
+            <span class="tl-num">01</span>
+            <span class="tl-body">
+              <span class="tl-file">001_memo · 도입</span>
+              <span class="tl-title">도입과 개요 — 「나의 정체성과 사명」, 세 키워드</span>
+              <span class="tl-sub">여는 기도 · 죄인 → 자녀 → 상속자</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">7주차 「나의 정체성과 사명 = 나는 누구인가?」 — 세 단어(죄인 · 자녀 · 상속자)로 오늘 다룰 범위를 먼저 제시하고, 여는 기도로 마음을 엶.</p>
+            <ul class="pts">
+              <li><b>문제의식</b> — 우리는 예수님이 죽으심으로 구원받았다는 사실을 믿지만, <b>우리가 죄인이었다는 것</b>을 간과하지 말아야 한다. 그래야 예수 그리스도의 힘을 힘입어 자녀가 되었다는 사실이 마음 가운데 확신으로 자리한다.</li>
+              <li><b>세 축</b> — ① 죄인 ② 자녀 ③ 상속자로 심화하고, 이어서 자녀로서 무엇을 지키고 살아갈지 다룬다.</li>
+              <li><b>여는 기도</b> — 이 시간을 허락하신 하나님께 감사, ‘나의 정체성 · 나는 무엇을 해야 하는가 · 어디에 자리에 있어야 하는가’를 나누게 하시고, 주님의 이름을 증거하는 시간이 되게 하시며, 듣는 이에게 듣는 귀 · 이해하는 마음 · <b>결단할 수 있는 용기</b>를 달라고 구함.</li>
+              <li><b>진행</b> — 화면 자료를 넘기며 담당자(강사)와 학생이 묻고 답하는 문답형 강의.</li>
+            </ul>
+            <div class="chips"><a class="chip ref" href="#t2">1부 죄인 →</a><a class="chip ref" href="#t4">2부 자녀 →</a><a class="chip ref" href="#t7">3부 상속자 →</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t2">
+          <summary>
+            <span class="tl-num">02</span>
+            <span class="tl-body">
+              <span class="tl-file">001_memo · 1부 죄인 ①</span>
+              <span class="tl-title">세상의 죄 vs 성경의 죄 — “의인은 없나니 하나도 없으며”</span>
+              <span class="tl-sub">롬 3:10 · 히브리어 ‘죄’ = 과녁을 빗나가다</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">롬 3:10에서 출발해 “죄인”이 무엇인지 묻고, 세상이 말하는 죄와 성경이 말하는 죄가 본질적으로 다르다는 것을 먼저 세운다.</p>
+            <div class="qa">
+              <div class="row"><span class="who q">강사</span><span class="txt">“죄인이라고 하는 게 뭘까? 너 나름대로 설명할 수 있는 부분이 있을 텐데.”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“거룩한 일을 하지 않는 사람.”</span></div>
+              <div class="row"><span class="who q">강사</span><span class="txt">“세상의 죄와 성경의 죄가 어떻게 다를까? 혹시 아는 내용이 있니?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“세상의 죄는 누구를 해치거나 법·도덕에 어긋나는 행동이고, 성경의 죄는 하나님의 말씀을 따르지 않고 자기 행동대로, 자신이 원하는 대로 사는 삶이에요.”</span></div>
+            </div>
+            <ul class="pts">
+              <li><b>세상의 죄</b> — 누군가에게 재산적 손해를 끼치거나 직접적인 해를 가하는 행위, 간접적으로라도 타인에게 불리한 행동을 했을 때 <b>벌·페널티</b>를 주는 것.</li>
+              <li><b>성경의 죄</b> — 타인에게 끼치는 피해 자체가 아니라 <b>피해를 끼치고 싶어 하는 마음마저도 죄</b>다. 하나님은 결과값이 아니라 어떤 마음·동기·생각으로 그 행동을 했는지를 보신다.</li>
+              <li><b>의인</b> — 행동의 결과가 선해 보여서가 아니라, 진정으로 예수 그리스도께 마음을 쏟고 그 쏟은 것으로 인해 일을 결정하는 사람.</li>
+              <li><b>과녁을 빗나가다</b> — 히브리어 ‘죄’의 뜻. 예수 그리스도께 빗나가는 나의 삶, 그분께 집중되지 않은 삶의 연속이 죄로 지목되고, <b>마음의 동기조차</b> 죄로 지목된다.</li>
+              <li>그러므로 세상이 말하는 보이는 죄보다 <b>성경이 말하는 죄가 훨씬 ‘고등 영역’</b>이다.</li>
+            </ul>
+            <div class="callout"><span class="callout-tag">비유</span><span><b>과녁을 벗어난 화살</b> — 화살은 맞히지 못한 것 자체로 이미 과녁을 벗어났다. 죄도 결과가 아니라 ‘어디를 향하고 있는가’의 문제다.</span></div>
+            <div class="chips"><a class="chip scroll" href="#v1">롬 3:10</a><a class="chip ref" href="#cmp0">개념 비교 →</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t3">
+          <summary>
+            <span class="tl-num">03</span>
+            <span class="tl-body">
+              <span class="tl-file">001_memo · 1부 죄인 ②</span>
+              <span class="tl-title">“우리는 죄에서 자유로울 수 없다” — 마음을 감찰하시는 하나님</span>
+              <span class="tl-sub">대상 28:9 · “마음은 왼쪽, 결정은 오른쪽”</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">대상 28:9을 읽으며 결과값 뒤에 숨은 마음의 동기를 들춘다. “좋은 일이지만 속으로는 아까웠던 마음”까지 하나님은 아신다.</p>
+            <ul class="pts">
+              <li><b>말씀</b> — “여호와께서 모든 마음을 감찰하사 모든 의도를 아시나니.”(전사본에서 성경 화면이 준비되지 않아 강사가 직접 읽음)</li>
+              <li><b>“왼쪽 마음, 오른쪽 결정”</b> — 마음은 왼쪽에 있으나 편해지려고 오른쪽을 결정했던 것, 결과로는 선의를 베푼 듯해도 사실은 <b>아까워했던 동기</b>를 주님은 알고 계신다.</li>
+              <li><b>마지못해 따라가는 마음</b> — 교회에서 하라는 대로 따라갔지만 마음으로는 전혀 다른 생각·동기를 품고 “하기 싫은데 마지못해 따라간다”는 것도 죄가 될 수 있다.</li>
+              <li><b>결론</b> — 율법·성경이 말하는 죄의 테두리 안에서 자유로울 수 있는 사람은 많지 않다. 그 기준으로 판단하면 <b>예수 그리스도 없이는 절대 의인이 될 수 없다</b>.</li>
+            </ul>
+            <div class="chips"><a class="chip scroll" href="#v2">대상 28:9</a><a class="chip ref" href="#v6">구두 인용 “마음을 감찰”</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t4">
+          <summary>
+            <span class="tl-num">04</span>
+            <span class="tl-body">
+              <span class="tl-file">002_memo · 2부 자녀 ①</span>
+              <span class="tl-title">대속하심으로 자녀가 되었다 — “넌 구원 받았냐?”의 망설임</span>
+              <span class="tl-sub">갈 4:4-5 · 율법 아래 오셔서 아들의 명분을</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">2부 자녀의 첫 대목 — “예수님을 대속하심으로 자녀가 되었다.” 갈 4:4-5가 그 근거다.</p>
+            <div class="qa">
+              <div class="row"><span class="who q">강사</span><span class="txt">“넌 구원 받았냐?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">약 2초간 망설임.</span></div>
+              <div class="row"><span class="who q">강사</span><span class="txt">“왜 방금 망설였던 것 같아? 어떤 것을 느꼈는지 이야기해 줄 수 있어?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“구원받았다고 느끼는 게 제가 느끼는 게 맞을지 모르기 때문에요. 열심히는 하고 있지만, 그 열심히가 하나님이 보시기에 충족하지 않을 수도 있다고 생각해서요.”</span></div>
+            </div>
+            <ul class="pts">
+              <li><b>갈 4:4</b> — 때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하셨다. 예수님은 친히 <b>인간의 몸을 입고</b> 율법 아래 통치 아래 머물 수밖에 없는 몸으로 오셨다.</li>
+              <li><b>갈 4:5</b> — ‘율법 아래 있는 자들’은 율법을 믿는 우리 모두. 그들을 구속(속량)하셔서 <b>아들의 신분 — 자녀 된 신분</b>을 얻게 하셨다.</li>
+              <li><b>믿는 것 자체가 권세</b> — 예수님이 나를 위해 오셨고, 십자가 죽으심으로 구원받았고, 부활하셨기에 나도 죽으면 부활할 소망이 있다. 이 모든 것을 믿는 것 자체가 구원에 이르게 하는 통로다.</li>
+              <li><b>연결</b> — 세상의 죄보다 훨씬 고등한 성경의 죄 테두리를 타파할 수 있는 것은 예수 그리스도뿐이다.</li>
+            </ul>
+            <div class="chips"><a class="chip scroll" href="#v3">갈 4:4-5</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t5">
+          <summary>
+            <span class="tl-num">05</span>
+            <span class="tl-body">
+              <span class="tl-file">002_memo · 2부 자녀 ②</span>
+              <span class="tl-title">예수님을 믿음이 구원이다 — 입으로 시인 + 마음으로 믿음</span>
+              <span class="tl-sub">롬 10:9-10 · 죽는 날까지 이어지는 성화의 과정</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">“예수님을 믿음이 구원이다”(롬 10:9-10). 전제는 딱 두 가지 — 입으로 시인, 마음으로 믿음.</p>
+            <ul class="pts">
+              <li><b>한쪽만으로는 안 된다</b> — 입으로만 시인하고 마음으로 믿지 않으면 구원이 아니고, 마음으로 믿었지만 입으로 시인하지 않으면 구원이 아니다. 하나님은 <b>입술의 고백과 마음의 동기 둘 다 감찰</b>하신다.</li>
+              <li><b>성화의 단계</b> — 구원은 죽는 날까지 계속 이어 가는 것이다. 매 걸음마다 “예수를 주라 시인하고 마음으로 믿고 사는” 삶의 모든 과정이 성화되는 과정이고 구원에 이르는 과정이다.</li>
+              <li><b>확신</b> — “너는 지금도 구원을 받았고, 구원을 받아 가고 있는 단계다.”</li>
+              <li><b>소망</b> — 주님이 내 아버지이심을 믿고, 예수님이 오시는 날 모두 부활할 것을 믿고 소망하며, 먼저 천국에 가도 가족이 이 삶을 마친 뒤 함께 천국에 있다는 소망을 마음 가운데 품고 오늘 이 자리에 섰다.</li>
+            </ul>
+            <div class="callout"><span class="callout-tag">짝 개념</span><span>‘입술의 고백’과 ‘마음의 동기’는 구원의 두 날개다. 구원은 도착점이 아니라 <b>죽는 날까지 걷는 성화의 과정</b>이다.</span></div>
+            <div class="chips"><a class="chip scroll" href="#v4">롬 10:9-10</a><a class="chip ref" href="#cmp1">개념 비교 →</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t6">
+          <summary>
+            <span class="tl-num">06</span>
+            <span class="tl-body">
+              <span class="tl-file">002–003_memo · 2부 자녀 ③</span>
+              <span class="tl-title">십자가 외에는 자랑할 것이 없다 — 수단 vs 구원의 근거</span>
+              <span class="tl-sub">드론·사업·돈·재능·목소리는 수단일 뿐 · 참고 갈 6:14</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">문답으로 ‘행위 구원’을 부정하고, 구원의 근거를 십자가 한 곳에 모은다.</p>
+            <div class="qa">
+              <div class="row"><span class="who q">강사</span><span class="txt">“너무 올바르게 살고 정직하게 살아서 구원받는 거야? 네가 구원받을 만한 사람이라서 구원받은 거야?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“아니요.”</span></div>
+              <div class="row"><span class="who q">강사</span><span class="txt">“뭘로 구원받은 거야?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“예수님을 믿는 마음, 예수님을 믿는 것으로요.”</span></div>
+            </div>
+            <ul class="pts">
+              <li><b>믿는 내용</b> — 예수님이 나를 위해 오셨고, 죽으셨고, 부활하셨고, 예수님이 오시는 그날 나도 부활할 소망이 있으며, 지금도 그분이 역사하고 계심을 믿는다. <b>“결국 예수 그리스도가 전부.”</b></li>
+              <li><b>다른 것으로 구원을 논하면</b> — 그것으로 자격이 생겨 구원받았다고 말하는 모든 것은 <b>교만·자랑</b>이고 그리스도에게서 멀어지게 하는 동기가 된다.</li>
+              <li><b>극단 가정 — 드론</b>: 드론을 잘 날려 돈을 받았는데 사고로 손가락을 잃으면 구원에서 멀어진 사람인가? 아니다. 수단이 사라져도 구원은 사라지지 않는다.</li>
+              <li><b>부자의 착각</b> — “내가 이게 있으니까 교회에 잘 다니는 거지”라고 마음의 동기가 돈에 있어 예수 그리스도를 주라 시인하지 않으면 안 된다.</li>
+              <li><b>수단</b> — 돈, 드론, 사업, 걸어 다니는 것, 목소리 내는 것. 마음의 동기가 예수 그리스도께 부합하고 그것을 동기 삼아 행동하는 모든 것이 <b>성화돼 가는 과정</b>이다. 이것들로 자랑이 일어날 수 없다.</li>
+            </ul>
+            <div class="callout"><span class="callout-tag">한 줄</span><span>수단은 흔들려도 근거는 흔들리지 않는다 — <b>“십자가 외에는 자랑할 것이 없다.”</b></span></div>
+            <div class="chips"><a class="chip ref" href="#v7">참고 갈 6:14</a><a class="chip ref" href="#cmp2">개념 비교 →</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t7">
+          <summary>
+            <span class="tl-num">07</span>
+            <span class="tl-body">
+              <span class="tl-file">003_memo · 3부 상속자</span>
+              <span class="tl-title">자녀이면 상속자 — 값없이 받은 자리, 그러나 고난도 함께</span>
+              <span class="tl-sub">롬 8:17 · 주일·십일조 문답 · 고난의 강도</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">마지막 챕터 ‘상속자’ — 자녀이면 상속자이고, 그리스도와 함께 영광을 받으려면 <b>고난도 함께</b> 받는다.</p>
+            <ul class="pts">
+              <li><b>아무것도 하지 않았다</b> — 상속자가 되기 위해 우리가 한 것은 없다. 드론을 잘 띄워서, 무엇을 잘해서가 아니라 <b>예수님이 먼저 값을 치르셨다</b>. 받을 자격이 없는데 들어왔다.</li>
+              <li><b>질문</b> — “영광을 이뤄 나가기 위해 그분과 함께 받아야 할 것은?” → <b>고난</b>.</li>
+            </ul>
+            <div class="qa">
+              <div class="row"><span class="who q">강사</span><span class="txt">“너는 예수님 믿어서 고난 받은 게 있어?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“예수님을 믿어서 이게 정말 좀 어려운 부분인 것 같아요. 7일 중에 주일을 교회에서 보낸다는 게 일반인들과는 살짝 불이익이 있을 수도 있다고 생각하지만, 그래도 교회는 꼭 가기 때문에 ‘불이익 아닌 불이익’이라고 생각합니다.”</span></div>
+              <div class="row"><span class="who q">강사</span><span class="txt">“불이익이 아닌 불이익? 너는 불이익이라고 생각해?”</span></div>
+              <div class="row"><span class="who a">학생</span><span class="txt">“저는 아니라고 생각합니다.”</span></div>
+            </div>
+            <ul class="pts">
+              <li><b>십일조 문답</b> — 십 분의 일, 받은 소득 중에서 하나를 주님께 드리는 것. 300만 원 → 30만 원, 3,000만 원 → 300만 원, 1억 원 → 1,000만 원. “낼 자신 있어?”</li>
+              <li><b>고난의 강도</b> — 우리가 어느 세대에 사는지 모른다. 고난을 비껴갈 세대인지, 직격탄을 맞을 세대인지 모른다. 앞선 믿음의 세대들은 예수님을 믿는다고 머리채가 잡히고 두들겨 맞기도 했다 — 불과 몇십 년도 안 됐다.</li>
+              <li><b>극단적 상황</b> — 전쟁 같은 때에 천황 앞에서 십자가를 밝히고 절하라고 요구받는 일이 우리 일생에 없으리라는 보장도 없다.</li>
+              <li>강사는 이어서 <b>잔잔한 일상의 손해</b>로 이야기를 옮긴다.</li>
+            </ul>
+            <div class="chips"><a class="chip scroll" href="#v5">롬 8:17</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t8">
+          <summary>
+            <span class="tl-num">08</span>
+            <span class="tl-body">
+              <span class="tl-file">003–004_memo · 적용</span>
+              <span class="tl-title">일상 적용과 고난 분별 — 스불재 vs 믿음 때문에 받는 고난</span>
+              <span class="tl-sub">술자리·십일조·말다툼 · 묵상 말씀에 붙들린 화해 · 분별 질문</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">고난은 멀리 있지 않다. 일상의 작은 손해에서 시작해, 그것이 예수님 때문인지 스스로 불러온 것인지 분별하라고 한다.</p>
+            <ul class="pts">
+              <li><b>일상의 고난 예</b> — 어울리기 위해 “분명히 술을 마셔야 될 것 같은데 어떻게 해야 하지?” 하는 상황. 300~400만 원 소득에서 십 분의 일(십일조)을 빼고 적금·생활비를 빼면 <b>쥐꼬리만큼</b> 남는 게 없는데 “십일조 할까 말까?” 하는 고민. 말다툼 속에서 원수를 사랑하라고 하신 주님 앞에 “나는 어떤 결정을 해야 하지?”를 묻는 것.</li>
+              <li><b>강사 일화 — 언쟁과 화해</b> — 가까운 사람과 통화하다 언쟁이 붙어 기분 나쁘게 끊었는데, 저녁 묵상에서 “내 형제를 노하게 하지 말라 / 내 형제와 다투는 자마다…”라는 말씀에 붙들렸다. 기도하며 <b>화해하라는 동기</b>가 주어져 먼저 연락해 “아까 그렇게 먼저 말해서 미안하다”고 했다. “주님께서 화목하라고 하신다”고 하지 않고, “오늘 이 말씀을 보니 이런 것들이 나왔네. 내가 그렇게 하지 말았어야 했는데 다음에 조심할게”라고 표현했다. <b>말씀을 지켜 행하는 것</b>이다.</li>
+              <li><b>스불재(스스로 불러온 재앙)</b> — 내가 어떤 친구를 정말 싫어해 말씀과 상관없이 옆 사람들과 똑같이 미워했는데, 나중에 여론이 뒤집혀 <b>화살이 나에게도</b> 돌아온 일. “그래도 그 정도로 할 건 아니었지”라는 말을 듣게 된다.</li>
+              <li><b>분별 질문</b> — 나 때문에 굴러온 것인지, 내가 던진 불똥(불)이 돌아와 나를 때린 것인지, 아니면 정말 예수님을 믿는 걸음을 걷다 어려워진 상황인지 생각하라.</li>
+              <li><b>가까운 관계에서</b> — 내가 방치해서(또는 내 과오로) 얻은 어려움인지, 올바른 가치관으로 살아갔는데 그 신념 때문에 주변에 어려움을 봉착시킨 것인지 — <b>설득하고 나아가는 것은 너의 몫</b>이며 공감이 필요하다.</li>
+            </ul>
+            <div class="callout"><span class="callout-tag">한 줄</span><span>고난을 만나면 먼저 “이것이 <b>스불재</b>인가, <b>믿음 때문에 받는 고난</b>인가”를 분별한다.</span></div>
+            <div class="chips"><a class="chip ref" href="#cmp3">개념 비교 →</a><a class="chip ref" href="#v8">마 5:44 · 마 5:22 계열(참고)</a></div>
+          </div>
+        </details>
+
+        <details class="tl s-item" id="t9">
+          <summary>
+            <span class="tl-num">09</span>
+            <span class="tl-body">
+              <span class="tl-file">004_memo · 총정리</span>
+              <span class="tl-title">총정리 및 마치는 기도 — “이건 고난이라고 부르지 말자”</span>
+              <span class="tl-sub">두 가지 담대한 태도 · 학생이 오늘 말씀으로 기도(본문은 녹음에 없음)</span>
+            </span>
+            <svg class="tl-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+          </summary>
+          <div class="tl-content">
+            <p class="lead">강사의 총정리 — 죄인 → 은혜 → 자녀 → 상속자 → 고난의 분별과 태도. 늦은 시간 두 타임을 뛴 수고를 격려하며 마친다.</p>
+            <ul class="pts">
+              <li><b>죄인</b> — 성경·율법에서 오는 죄의 테두리 안에서 벗어날 수 있는 사람은 단 한 명도 없다. 너도 나도 마찬가지다.</li>
+              <li><b>은혜</b> — 그것을 타파할 은혜가 있었다. 예수 그리스도께서 나를 위해 이 땅에 오셨고, 십자가의 죽으심으로 말미암아 내가 구속(대속)됐고, 부활하심으로 말미암아 나도 죽으면 부활하리라는 소망 가운데 나아갈 수 있다. 그것을 믿는 것으로 구원을 받게 되었다.</li>
+              <li><b>자녀</b> — 말로 시인하고 행동으로 옮기고 마음의 중심 가운데 예수 그리스도를 온전히 받아들이는 사람. 마음으로 믿고 구원의 행동에 이르는 모든 사람은 <b>성화의 과정</b>을 걸어가는 중이다.</li>
+              <li><b>상속자</b> — 그리스도께 은혜를 입은 모든 자는 상속자다. 예수님을 믿음으로 말미암아 겪는 어려움들이 분명히 존재한다.</li>
+              <li><b>분간</b> — 그 어려움이 내 과오들로 인해 얻는 것인지, 정말 예수님을 믿음으로 말미암아 얻는 고난인지 분간해야 한다.</li>
+              <li><b>두 가지 담대한 태도</b> — ① 고난을 만났을 때 <b>“고난이 올 때가 되었구나”</b> 하는 담대한 태도. ② 그 고난으로 인해 <b>우리의 구원이 뒤집어질 수 없다</b>는 확신 가운데 담대하게 나아갈 담대함을 주님께 구함.</li>
+              <li><b>마무리</b> — “늦은 시간 동안 두 타임이나 뛰어가지고… <b>이건 고난이라고 부르지 말자.</b>” 마치는 기도는 학생이 오늘 말씀을 가지고 하기로 함 — <b>기도 본문은 전사본에 없음(전사본상 미기재)</b>.</li>
+            </ul>
+            <div class="chips"><a class="chip ref" href="#apply">적용 체크리스트 →</a><a class="chip ref" href="#quiz">복습 퀴즈 →</a></div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CURRICULUM ================= -->
+  <section class="sec" id="curriculum" data-sec="curriculum">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">02 · SERIES</p>
+          <h2>12주 커리큘럼 위치</h2>
+          <p class="sec-desc">이음 스탭 온보딩 12주 순서표(날짜순). ★ 표시된 <b>7주차 2026-12-29(화) 21:40 · 카톡 페이스톡</b>이 이번 강의입니다. 같은 날 21:00에 5주차 타임이 먼저 있었어서, 강의 끝에 “두 타임이나 뛰어가지고”라고 말했다.</p>
+        </div>
+      </div>
+      <div class="cur-list">
+        <div class="cur-row past s-item">
+          <span class="date">12/29 (화) 21:00</span>
+          <span class="wk">5주차</span>
+          <span class="ttl">팀 사역의 의미 = “왜” 연합 해야 하는가?<small>같은 날 앞선 타임 · 7주차 21:40에 이어짐</small></span>
+          <span class="mode">선행 타임</span>
+        </div>
+        <div class="cur-row now s-item">
+          <span class="date">12/29 (화) 21:40</span>
+          <span class="wk">7주차 ★</span>
+          <span class="ttl">“나의 정체성과 사명” = “나는 누구인가?”<small>이번 강의 · 담당 예배팀장 · 원 커리큘럼 표의 성경 구절 칸은 비어 있었음</small></span>
+          <span class="mode">카톡 페이스톡</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">12/30 (수)</span>
+          <span class="wk">4주차</span>
+          <span class="ttl">사명 = “왜” 우리가 해야 하는가?</span>
+          <span class="mode">일정</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/2 (토) 저녁</span>
+          <span class="wk">2주차</span>
+          <span class="ttl">이음커뮤니티 소개 = “왜” 이음인가?</span>
+          <span class="mode">저녁</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/4 (월)</span>
+          <span class="wk">6주차</span>
+          <span class="ttl">예배의 본질 = 예배는 삶이다.<small>롬 12:1, 요 4:22~24</small></span>
+          <span class="mode">온라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/4 (월)</span>
+          <span class="wk">8주차</span>
+          <span class="ttl">죄와 회개 = 회개의 삶, 회심<small>요일 1:9</small></span>
+          <span class="mode">온라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/4 (월)</span>
+          <span class="wk">10주차</span>
+          <span class="ttl">사람에 제일 되는 목적은 무엇인가?</span>
+          <span class="mode">온라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/4 (월)</span>
+          <span class="wk">11주차</span>
+          <span class="ttl">관계 사역, 사례 나눔 = 개인 Level up (어디까지 왔나요?)</span>
+          <span class="mode">온라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/4 (월)</span>
+          <span class="wk">12주차</span>
+          <span class="ttl">공동체의 힘 = “왜” 모여야 하는가?<small>히 10:24~25</small></span>
+          <span class="mode">온라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/5 (화)</span>
+          <span class="wk">1주차</span>
+          <span class="ttl">이음커뮤니티 시작의 스토리텔링</span>
+          <span class="mode">오프라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/5 (화)</span>
+          <span class="wk">3주차</span>
+          <span class="ttl">복음이란 무엇인가?<small>엡 2:8~9</small></span>
+          <span class="mode">오프라인</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">날짜 미정</span>
+          <span class="wk">9주차</span>
+          <span class="ttl">“이음의 선교 방향”<small>일정 조율 중</small></span>
+          <span class="mode">조율 중</span>
+        </div>
+        <div class="cur-row s-item">
+          <span class="date">1/10 (일)</span>
+          <span class="wk">수료식</span>
+          <span class="ttl">수료식 / 발표회</span>
+          <span class="mode">오프라인</span>
+        </div>
+      </div>
+      <p class="cur-note">※ 순서표에 없는 칸(성경 구절·진행 방식)은 비워 두었다. 공개 앱에는 개인 실명을 싣지 않고 ‘담당 예배팀장’으로만 표기한다.</p>
+    </div>
+  </section>
+
+  <!-- ================= COMPARE ================= -->
+  <section class="sec" id="compare" data-sec="compare">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">03 · COMPARE</p>
+          <h2>비교 분석</h2>
+          <p class="sec-desc">강의가 나눈 네 가지 대조 — 탭을 눌러 비교 카드를 확인하세요.</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="비교 주제">
+        <button class="tab" role="tab" id="tab0" aria-controls="cmp0" aria-selected="true" data-tab="0" type="button">① 세상의 죄 vs 성경의 죄</button>
+        <button class="tab" role="tab" id="tab1" aria-controls="cmp1" aria-selected="false" data-tab="1" tabindex="-1" type="button">② 입으로 시인 vs 마음으로 믿음</button>
+        <button class="tab" role="tab" id="tab2" aria-controls="cmp2" aria-selected="false" data-tab="2" tabindex="-1" type="button">③ 수단 vs 구원의 근거</button>
+        <button class="tab" role="tab" id="tab3" aria-controls="cmp3" aria-selected="false" data-tab="3" tabindex="-1" type="button">④ 스불재 vs 믿음의 고난</button>
+      </div>
+
+      <div class="cmp-panel s-item" id="cmp0" role="tabpanel" aria-labelledby="tab0">
+        <div class="cmp-grid">
+          <div class="cmp a">
+            <h4>세상의 죄 <span class="badge">결과 · 행동 중심</span></h4>
+            <div class="kv"><div class="k">판단 기준</div><div class="v">결과 · 행동</div></div>
+            <div class="kv"><div class="k">내용</div><div class="v">누군가에게 재산적 손해를 끼치거나 직접적인 해를 가하는 행위, 간접적으로라도 타인에게 불리한 행동, 법·도덕 위반</div></div>
+            <div class="kv"><div class="k">누가 보는가</div><div class="v">사람 · 법 · 여론</div></div>
+            <div class="kv"><div class="k">결과</div><div class="v">벌 · 페널티</div></div>
+            <div class="kv"><div class="k">차원</div><div class="v">보이는 행위의 영역</div></div>
+          </div>
+          <div class="cmp b">
+            <h4>성경의 죄 <span class="badge">마음 · 동기 중심</span></h4>
+            <div class="kv"><div class="k">판단 기준</div><div class="v">마음 · 동기 · 과녁</div></div>
+            <div class="kv"><div class="k">내용</div><div class="v">피해를 끼치고 싶어 하는 <b>마음까지도</b> 죄. 예수 그리스도께 빗나간 삶(히브리어 ‘과녁을 빗나가다’), 그리스도께 집중되지 않은 삶의 연속</div></div>
+            <div class="kv"><div class="k">누가 보는가</div><div class="v">마음을 감찰하시는 하나님 (대상 28:9)</div></div>
+            <div class="kv"><div class="k">결과</div><div class="v">하나님과의 관계에서 벗어남</div></div>
+            <div class="kv"><div class="k">차원</div><div class="v"><b>“고등 영역”</b> — 마음의 동기조차 죄로 지목</div></div>
+          </div>
+        </div>
+        <p class="cmp-verdict"><b>한 줄 정리</b> — 세상의 죄는 결과를 보지만, 성경의 죄는 <b>마음의 동기와 과녁(예수 그리스도)</b>을 본다. 그 기준 앞에 “의인은 없나니 하나도 없으며”(롬 3:10).</p>
+      </div>
+
+      <div class="cmp-panel s-item" id="cmp1" role="tabpanel" aria-labelledby="tab1" hidden>
+        <div class="cmp-grid">
+          <div class="cmp a">
+            <h4>입으로 시인 <span class="badge">입술 · 고백</span></h4>
+            <div class="kv"><div class="k">자리</div><div class="v">입술 · 고백 · 가시적</div></div>
+            <div class="kv"><div class="k">성경 표현</div><div class="v">“네 입으로 예수를 주로 시인하며” (롬 10:9)</div></div>
+            <div class="kv"><div class="k">한쪽만 있으면</div><div class="v">입으로만 시인하고 마음으로 믿지 않으면 구원이 아니다</div></div>
+            <div class="kv"><div class="k">연결</div><div class="v">“입으로 시인하여 구원에 이르느니라” (롬 10:10)</div></div>
+          </div>
+          <div class="cmp b">
+            <h4>마음으로 믿음 <span class="badge">마음 · 동기</span></h4>
+            <div class="kv"><div class="k">자리</div><div class="v">마음 · 동기 · 내면</div></div>
+            <div class="kv"><div class="k">성경 표현</div><div class="v">“하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면” (롬 10:9)</div></div>
+            <div class="kv"><div class="k">한쪽만 있으면</div><div class="v">마음으로 믿었지만 입으로 시인하지 않으면 구원이 아니다</div></div>
+            <div class="kv"><div class="k">연결</div><div class="v">“마음으로 믿어 의에 이르고” (롬 10:10)</div></div>
+          </div>
+        </div>
+        <p class="cmp-verdict"><b>한 줄 정리</b> — 하나님은 입술의 고백과 마음의 동기를 <b>둘 다</b> 감찰하신다. 둘 중 하나만으로는 부족하고, 이 연습이 죽는 날까지 이어지는 <b>성화의 과정</b>이다. “너는 지금도 구원을 받았고, 구원을 받아 가는 단계다.”</p>
+      </div>
+
+      <div class="cmp-panel s-item" id="cmp2" role="tabpanel" aria-labelledby="tab2" hidden>
+        <div class="cmp-grid">
+          <div class="cmp a">
+            <h4>수단 <span class="badge">드론 · 찬양 · 돈 · 재능</span></h4>
+            <div class="kv"><div class="k">예</div><div class="v">드론, 사업, 돈, 재능, 찬양, 걸어 다니는 것, 목소리 내는 것</div></div>
+            <div class="kv"><div class="k">성격</div><div class="v">흔들리고 사라질 수 있음 — 드론 사고로 손가락을 잃은 극단 가정</div></div>
+            <div class="kv"><div class="k">쓰임</div><div class="v">마음의 동기가 예수 그리스도께 부합해 그것을 동기 삼아 행동할 때 <b>성화돼 가는 과정</b>의 도구</div></div>
+            <div class="kv"><div class="k">잘못 쓰면</div><div class="v">그것으로 구원을 논하면 교만·자랑, 그리스도에게서 멀어짐</div></div>
+          </div>
+          <div class="cmp b">
+            <h4>구원의 근거 <span class="badge">오직 십자가</span></h4>
+            <div class="kv"><div class="k">무엇</div><div class="v">예수 그리스도의 오심 · 죽으심 · 부활 — 오직 십자가</div></div>
+            <div class="kv"><div class="k">값</div><div class="v">값없이 거저 주신 것. 예수님이 <b>먼저 값을 치르심</b>. 우리가 한 것은 아무것도 없음</div></div>
+            <div class="kv"><div class="k">자격</div><div class="v">받을 자격이 없는데 들어온 자리 — 자녀이면 상속자</div></div>
+            <div class="kv"><div class="k">자랑</div><div class="v"><b>“십자가 외에는 자랑할 것이 없다”</b> (참고 갈 6:14)</div></div>
+          </div>
+        </div>
+        <p class="cmp-verdict"><b>한 줄 정리</b> — 수단은 흔들려도 근거는 흔들리지 않는다. 수단이 사라졌다고 구원에서 멀어지는 사람은 없다.</p>
+      </div>
+
+      <div class="cmp-panel s-item" id="cmp3" role="tabpanel" aria-labelledby="tab3" hidden>
+        <div class="cmp-grid">
+          <div class="cmp a">
+            <h4>스불재 <span class="badge">스스로 불러온 재앙</span></h4>
+            <div class="kv"><div class="k">원인</div><div class="v">내 과오 · 미움 · 여론에 휩쓸린 행동, 내가 던진 불똥</div></div>
+            <div class="kv"><div class="k">사례</div><div class="v">친구를 미워해 함께 괴롭혔는데 여론이 뒤집혀 화살이 나에게 돌아온 일</div></div>
+            <div class="kv"><div class="k">특징</div><div class="v">말씀과 무관한 내 과오</div></div>
+            <div class="kv"><div class="k">대응</div><div class="v">분별하고 돌이켜 배움</div></div>
+          </div>
+          <div class="cmp b">
+            <h4>믿음 때문에 받는 고난 <span class="badge">롬 8:17 · 고난도 함께</span></h4>
+            <div class="kv"><div class="k">원인</div><div class="v">세상이 예수님을 싫어함, 예수님과 직접 연결됨</div></div>
+            <div class="kv"><div class="k">사례</div><div class="v">주일 예배, 십일조, 또래 음주 압력, 원수를 사랑하라는 말 앞에서의 결정 — 작은 손해부터 초기 교회의 핍박·극단적 상황까지</div></div>
+            <div class="kv"><div class="k">특징</div><div class="v">“그리스도와 함께 영광을 받기 위하여” 함께 받는 고난</div></div>
+            <div class="kv"><div class="k">대응</div><div class="v">“고난이 올 때가 되었구나” 하는 담대함 + <b>구원은 뒤집어지지 않는다</b>는 확신을 주님께 구함</div></div>
+          </div>
+        </div>
+        <p class="cmp-verdict"><b>한 줄 정리</b> — 고난을 만나면 먼저 “이것이 내가 스스로 불러온 스불재인가, 예수님을 믿음 때문에 받는 고난인가”를 분별한다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VERSES ================= -->
+  <section class="sec" id="verses" data-sec="verses">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">04 · SCRIPTURE</p>
+          <h2>성경 구절 카드</h2>
+          <p class="sec-desc">전사본의 구두 인용과 개역개정(대한성서공회, 1998) 본문을 구분해 표시했습니다. 각 카드의 “전사본 맥락”과 “핵심 질문”을 함께 읽어 보세요.</p>
+        </div>
+      </div>
+
+      <div class="verse-grid">
+        <article class="verse s-item" id="v1">
+          <div class="vref"><span class="ref">롬 3:10 · ROMANS 3:10</span><span class="badge">전사본 표기 “로마도 3나행” 교정</span></div>
+          <blockquote>기록된 바 의인은 없나니 하나도 없으며</blockquote>
+          <p class="ctx"><b>전사본 맥락</b> — “의인은 없나니 하나도 없으며”라고 할 때 ‘죄인’이 무엇인지 묻는 출발점. 세상의 죄와 성경의 죄를 가르고, 마음의 동기와 과녁까지 보시는 하나님 앞에 아무도 의인이 아님을 세운다.</p>
+          <p class="q"><b>핵심 질문</b> — 나는 ‘죄인’을 세상의 기준(결과·행동)으로만 판단하고 있지 않은가?</p>
+        </article>
+
+        <article class="verse s-item" id="v2">
+          <div class="vref"><span class="ref">대상 28:9 · 1 CHRONICLES 28:9</span><span class="badge">전사본 표기 “역대 18점 도저히” 교정</span></div>
+          <blockquote>여호와께서는 모든 마음을 감찰하사 모든 의도를 아시나니</blockquote>
+          <p class="ctx"><b>전사본 맥락</b> — “우리는 죄에서 자유로울 수 없다”는 토픽에서 인용. 결과값이 아니라 마음·동기를 보시는 하나님 앞에서, “편해지려고 오른쪽을 결정했던” 마음과 아까워했던 동기까지 드러난다. 개역개정 전체 본문은 “내 아들 솔로몬아 너는 네 아버지의 하나님을 알고 온전한 마음과 기쁜 뜻으로 섬길지어다 여호와께서는 모든 마음을 감찰하사 모든 의도를 아시나니…”로 이어진다.</p>
+          <p class="q"><b>핵심 질문</b> — 결과는 선해 보여도 속으로는 아쉬웠거나 마지못해 했던 순간은 언제인가?</p>
+        </article>
+
+        <article class="verse s-item" id="v3">
+          <div class="vref"><span class="ref">갈 4:4-5 · GALATIANS 4:4-5</span><span class="badge">전사본 표기 “갈라비아서 4장 4절~5절” 교정</span></div>
+          <blockquote>때가 차매 하나님이 그 아들을 보내사 여자에게서 나게 하시고 율법 아래에 나게 하신 것은 율법 아래에 있는 자들을 속량하시고 우리로 아들의 명분을 얻게 하려 하심이라</blockquote>
+          <p class="ctx"><b>전사본 맥락</b> — 2부 자녀의 첫 대목 “예수님을 대속하심으로 자녀가 되었다”의 근거. 예수님은 친히 인간의 몸을 입고 율법 아래 오셔서, 율법 아래 있는 모든 사람을 구속(속량)하시고 <b>아들의 명분 — 자녀 된 신분</b>을 얻게 하셨다. 이 사실을 믿는 것 자체가 자녀가 되게 하는 권세다.</p>
+          <p class="q"><b>핵심 질문</b> — 내가 ‘자녀’라고 부를 수 있는 근거는 나의 열심인가, 예수님의 대속하심인가?</p>
+        </article>
+
+        <article class="verse s-item" id="v4">
+          <div class="vref"><span class="ref">롬 10:9-10 · ROMANS 10:9-10</span><span class="badge">전사본 표기 “로마서 10장 구절~십자” 교정</span></div>
+          <blockquote>네가 만일 네 입으로 예수를 주로 시인하며 또 하나님께서 그를 죽은 자 가운데서 살리신 것을 네 마음에 믿으면 구원을 받으리라 사람이 마음으로 믿어 의에 이르고 입으로 시인하여 구원에 이르느니라</blockquote>
+          <p class="ctx"><b>전사본 맥락</b> — “예수님을 믿음이 구원이다.” 전제는 딱 두 가지 — 입으로 시인 + 마음으로 믿음. 입으로만, 마음으로만으로는 온전하지 않다. 이 연습이 죽는 날까지 이어지는 <b>성화의 과정</b>이다.</p>
+          <p class="q"><b>핵심 질문</b> — 입으로 시인하는 고백과 마음으로 믿는 동기가 어긋나는 영역은 어디인가?</p>
+        </article>
+
+        <article class="verse s-item" id="v5">
+          <div class="vref"><span class="ref">롬 8:17 · ROMANS 8:17</span><span class="badge">전사본 표기 “로마서 8장 17자” 교정</span></div>
+          <blockquote>자녀이면 또한 상속자 곧 하나님의 상속자요 그리스도와 함께 한 상속자니 우리가 그와 함께 영광을 받기 위하여 고난도 함께 받아야 할 것이니라</blockquote>
+          <p class="ctx"><b>전사본 맥락</b> — 3부 상속자. 전사본의 구두 읽기는 “자녀이면 상속자이기도 합니다. 우리가 그리스도와 함께 영광을 받으려고 그와 함께 고난을 받으면 우리는 하나님이 정하신 상속자요 그리스도와 더불어 공동 상속자입니다.”라는 낭독 표현이다. 우리는 아무것도 하지 않았고 거저 상속자가 되었으며, 영광을 받으려면 <b>고난도 함께</b> 받는다.</p>
+          <p class="q"><b>핵심 질문</b> — 지금의 고난을 스불재인지, 예수님을 믿음 때문에 받는 고난인지 구분하고 있는가?</p>
+        </article>
+      </div>
+
+      <div class="verses-sub">참고 · 전사본상 장절 미기재(구두 인용)</div>
+      <div class="verse-grid">
+        <article class="verse small s-item" id="v6">
+          <div class="vref"><span class="ref">“나 여호와는 마음을 감찰하시느니라”</span><span class="badge">장절 미기재</span></div>
+          <blockquote>나 여호와는 마음을 감찰하시느니라 — 강의의 구두 인용. 전사본에 장절은 없다.</blockquote>
+          <p class="ctx"><b>유사 표현(확인용)</b> — 잠 21:2 “사람이 자기의 길을 다 바르게 여기나 여호와는 심령을 감찰하시느니라” 등. 강의가 특정 구절을 지목했다고 볼 근거는 없어 참고로만 둔다.</p>
+          <p class="q"><b>메시지</b> — 마음의 동기조차 죄로 지목된다 — “성경의 죄는 고등 영역.”</p>
+        </article>
+        <article class="verse small s-item" id="v7">
+          <div class="vref"><span class="ref">“십자가 외에는 자랑할 것이 없다”</span><span class="badge">챕터 제목 · 장절 미기재</span></div>
+          <blockquote>십자가 외에는 자랑할 것이 없다 — 강의 챕터 제목.</blockquote>
+          <p class="ctx"><b>같은 취지의 구절</b> — 갈 6:14 “그러나 내게는 우리 주 예수 그리스도의 십자가 외에 결코 자랑할 것이 없으니…” (강의가 이 장절을 직접 인용했다는 표기는 전사본에 없음).</p>
+          <p class="q"><b>메시지</b> — 구원의 근거는 오직 십자가. 드론·돈·재능은 수단일 뿐.</p>
+        </article>
+        <article class="verse small s-item" id="v8">
+          <div class="vref"><span class="ref">“원수를 사랑하라” · “내 형제를 노하게 하지 말라”</span><span class="badge">장절 미기재 · 구두 인용</span></div>
+          <blockquote>“원수를 사랑하라고 하셨다” / “내 형제를 노하게 하지 말라” / “내 형제와 다투는 자마다…”</blockquote>
+          <p class="ctx"><b>같은 취지의 구절</b> — 마 5:44 “너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라”, 마 5:22 계열 · 마 5:9. 강의에서 장절을 밝히지는 않았다.</p>
+          <p class="q"><b>메시지</b> — 말다툼과 관계 속에서 “나는 어떤 결정을 해야 하는가”를 묻는 적용. 묵상 중 붙들린 말씀에 따라 먼저 화해하고 “미안하다”고 표현한 일화.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= APPLY ================= -->
+  <section class="sec" id="apply" data-sec="apply">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">05 · APPLY</p>
+          <h2>적용 체크리스트 &amp; 개인 묵상 메모</h2>
+          <p class="sec-desc">체크와 메모는 이 브라우저의 <b>localStorage</b>에만 자동 저장됩니다. 외부로 전송되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="apply-grid">
+        <div class="card">
+          <div class="card-head"><h3>오늘의 적용 체크리스트</h3><span id="chkCount" class="count">0 / 6</span></div>
+          <div class="progress" aria-hidden="true"><i id="chkBar"></i></div>
+          <ul class="checklist" id="checklist">
+            <li><label><input type="checkbox" data-i="0"><span><b>대상 28:9</b> — 결과는 선해 보여도 속으로는 아까워했거나 마지못해 했던 일 한 가지를 하나님 앞에 정직하게 적어 보았다.</span></label></li>
+            <li><label><input type="checkbox" data-i="1"><span><b>롬 10:9-10</b> — “구원받았다”고 말할 때 망설임이 생긴다면, 그 근거가 십자가가 아니라 나의 열심·성과에 있지 않은지 확인했다.</span></label></li>
+            <li><label><input type="checkbox" data-i="2"><span>입으로 시인하는 고백과 마음으로 믿는 동기가 어긋난 영역 하나를 찾아, 이번 주에 옮길 구체적 말·행동을 정했다.</span></label></li>
+            <li><label><input type="checkbox" data-i="3"><span><b>십자가 외에는 자랑할 것이 없다</b> — 공부·재능·돈·관계·목소리를 구원의 자격이 아닌 ‘수단’으로만 쓰겠다고 결단했다.</span></label></li>
+            <li><label><input type="checkbox" data-i="4"><span><b>롬 8:17</b> — 지금 겪는 어려움이 스불재(스스로 불러온 재앙)인지, 예수님을 믿음 때문에 받는 고난인지 구분해 적어 보았다.</span></label></li>
+            <li><label><input type="checkbox" data-i="5"><span>“고난이 올 때가 되었구나” 하는 담대함과, 고난으로 구원이 뒤집히지 않는다는 확신을 주님께 구했다.</span></label></li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>개인 묵상 메모</h3><span id="memoStatus" class="count">자동 저장</span></div>
+          <textarea id="memo" placeholder="오늘 강의에서 마음에 남은 문장, 나에게 적용할 한 가지를 자유롭게 적어 두세요. (이 브라우저에만 저장됩니다)"></textarea>
+          <div class="memo-foot">
+            <span class="hint">입력하면 자동 저장 · 외부 전송 없음</span>
+            <button id="memoClear" class="btn ghost sm" type="button">메모 지우기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= QUIZ ================= -->
+  <section class="sec" id="quiz" data-sec="quiz">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">06 · REVIEW</p>
+          <h2>인터랙티브 복습 퀴즈</h2>
+          <p class="sec-desc">6문항. 보기를 고르고 <b>채점하기</b>를 누르면 점수와 해설이 표시됩니다.</p>
+        </div>
+      </div>
+      <div class="quiz card">
+        <div class="quiz-head">
+          <div><h3>복습 퀴즈</h3><p class="hint">정답을 고른 뒤 아래 버튼을 누르세요.</p></div>
+          <div class="score" id="quizScore" aria-live="polite">– / 6</div>
+        </div>
+        <div id="quizList"></div>
+        <div class="quiz-foot">
+          <button id="quizGrade" class="btn primary" type="button">채점하기</button>
+          <button id="quizReset" class="btn ghost" type="button">다시 풀기</button>
+          <span id="quizMsg" class="quiz-msg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STT ================= -->
+  <section class="sec" id="stt" data-sec="stt">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">07 · TRANSCRIPT FIX</p>
+          <h2>STT 오인식 교정표</h2>
+          <p class="sec-desc">음성 전사본(STT)의 오인식을 문맥과 개역개정 본문 대조로 교정했습니다. 접기/펼치기 가능하며, 검색하면 해당 행이 펼쳐집니다.</p>
+        </div>
+      </div>
+      <details class="stt-wrap" id="sttDetails">
+        <summary>
+          <span>전사본 STT 교정 내역 보기</span>
+          <span class="cnt">확정 46건 · 추정 8건</span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+        </summary>
+        <div class="stt-body">
+          <h4>① 명백한 오인식 — 확정 46건</h4>
+          <div class="table-scroll">
+            <table class="stt">
+              <thead><tr><th>#</th><th>파일</th><th>전사본 표기(STT)</th><th>교정</th><th>근거 · 비고</th></tr></thead>
+              <tbody>
+                <tr class="s-item"><td class="stt-num">1</td><td class="stt-file">001</td><td><span class="stt-wrong">로마도 3나행</span></td><td><span class="stt-fix">로마서 3:10</span></td><td>뒤이은 인용 “의인은 없나니 하나도 없으며”(롬 3:10)</td></tr>
+                <tr class="s-item"><td class="stt-num">2</td><td class="stt-file">001</td><td><span class="stt-wrong">환경에서 말하는 죄 / 성형에서 말하는 쟤</span></td><td><span class="stt-fix">성경에서 말하는 죄</span></td><td>‘세상의 죄’와 대조되는 개념</td></tr>
+                <tr class="s-item"><td class="stt-num">3</td><td class="stt-file">001</td><td><span class="stt-wrong">역대 18점 도저히</span></td><td><span class="stt-fix">역대상 28:9</span></td><td>앞에서 “역대상 28장 9절”이라 언급</td></tr>
+                <tr class="s-item"><td class="stt-num">4</td><td class="stt-file">001</td><td><span class="stt-wrong">감찰하다 모든 의도를 아시나요</span></td><td><span class="stt-fix">감찰하사 모든 의도를 아시나니</span></td><td>대상 28:9 개역개정</td></tr>
+                <tr class="s-item"><td class="stt-num">5</td><td class="stt-file">001</td><td><span class="stt-wrong">주민의 이름을 증거하려고</span></td><td><span class="stt-fix">주님의 이름을 증거하려고</span></td><td>여는 기도 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">6</td><td class="stt-file">001</td><td><span class="stt-wrong">절단할 수 있는 용기</span></td><td><span class="stt-fix">결단할 수 있는 용기</span></td><td>여는 기도 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">7</td><td class="stt-file">001</td><td><span class="stt-wrong">리스 그리스도가 없이</span></td><td><span class="stt-fix">예수 그리스도가 없이는</span></td><td>문맥(앞서 ‘예수 그리스도’ 반복)</td></tr>
+                <tr class="s-item"><td class="stt-num">8</td><td class="stt-file">001</td><td><span class="stt-wrong">성명도 준비가 안 돼 있단 말이야</span></td><td><span class="stt-fix">성경도 준비가 안 돼</span></td><td>대상 28:9 화면을 읽으려던 상황</td></tr>
+                <tr class="s-item"><td class="stt-num">9</td><td class="stt-file">002</td><td><span class="stt-wrong">계속하심으로 자녀가 되었다</span></td><td><span class="stt-fix">대속하심으로 자녀가 되었다</span></td><td>십자가 구속 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">10</td><td class="stt-file">002</td><td><span class="stt-wrong">갈라비아서 4장 4절~5절</span></td><td><span class="stt-fix">갈라디아서 4:4-5</span></td><td>인용 본문 대조</td></tr>
+                <tr class="s-item"><td class="stt-num">11</td><td class="stt-file">002</td><td><span class="stt-wrong">때가 참에</span></td><td><span class="stt-fix">때가 차매</span></td><td>갈 4:4</td></tr>
+                <tr class="s-item"><td class="stt-num">12</td><td class="stt-file">002</td><td><span class="stt-wrong">일부 아래에</span></td><td><span class="stt-fix">율법 아래에</span></td><td>갈 4:4</td></tr>
+                <tr class="s-item"><td class="stt-num">13</td><td class="stt-file">002</td><td><span class="stt-wrong">성냥하시고</span></td><td><span class="stt-fix">속량하시고</span></td><td>갈 4:5</td></tr>
+                <tr class="s-item"><td class="stt-num">14</td><td class="stt-file">002</td><td><span class="stt-wrong">무리로 아들의 명분을</span></td><td><span class="stt-fix">우리로 아들의 명분을</span></td><td>갈 4:5</td></tr>
+                <tr class="s-item"><td class="stt-num">15</td><td class="stt-file">002</td><td><span class="stt-wrong">나개하셨습니다 / 나개하셨다</span></td><td><span class="stt-fix">나게 하셨습니다 / 나게 하셨다</span></td><td>갈 4:4 “나게 하신”</td></tr>
+                <tr class="s-item"><td class="stt-num">16</td><td class="stt-file">002</td><td><span class="stt-wrong">300만에 부활</span></td><td><span class="stt-fix">삼일 만에 부활</span></td><td>부활 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">17</td><td class="stt-file">002</td><td><span class="stt-wrong">먼 신분을 얻게</span></td><td><span class="stt-fix">아들의 신분을 얻게</span></td><td>갈 4:5 “아들의 명분”</td></tr>
+                <tr class="s-item"><td class="stt-num">18</td><td class="stt-file">002</td><td><span class="stt-wrong">로마서 10장 구절~십자</span></td><td><span class="stt-fix">로마서 10:9-10</span></td><td>인용 본문(9~10절) 대조</td></tr>
+                <tr class="s-item"><td class="stt-num">19</td><td class="stt-file">002</td><td><span class="stt-wrong">예수를 주로시나면</span></td><td><span class="stt-fix">예수를 주로 시인하며</span></td><td>롬 10:9</td></tr>
+                <tr class="s-item"><td class="stt-num">20</td><td class="stt-file">002</td><td><span class="stt-wrong">마음으로 믿어 위에 이르고</span></td><td><span class="stt-fix">마음으로 믿어 의에 이르고</span></td><td>롬 10:10</td></tr>
+                <tr class="s-item"><td class="stt-num">21</td><td class="stt-file">002</td><td><span class="stt-wrong">기술을 주라 시인하고</span></td><td><span class="stt-fix">예수를 주라 시인하고</span></td><td>롬 10:9</td></tr>
+                <tr class="s-item"><td class="stt-num">22</td><td class="stt-file">002</td><td><span class="stt-wrong">자라날 것이 없다</span></td><td><span class="stt-fix">자랑할 것이 없다</span></td><td>003의 같은 챕터 제목이 “십자가 외에는 자랑할 것이 없다”</td></tr>
+                <tr class="s-item"><td class="stt-num">23</td><td class="stt-file">002</td><td><span class="stt-wrong">주민이라고 하는 태도리</span></td><td><span class="stt-fix">죄인이라고 하는 테두리</span></td><td>앞선 ‘죄의 테두리’ 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">24</td><td class="stt-file">003</td><td><span class="stt-wrong">숫자가 외에는 자랑할 것이 없다</span></td><td><span class="stt-fix">십자가 외에는 자랑할 것이 없다</span></td><td>같은 챕터 반복</td></tr>
+                <tr class="s-item"><td class="stt-num">25</td><td class="stt-file">003</td><td><span class="stt-wrong">일수 그리스도가 전부</span></td><td><span class="stt-fix">예수 그리스도가 전부</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">26</td><td class="stt-file">003</td><td><span class="stt-wrong">미수 그리스도 꽤 멀리</span></td><td><span class="stt-fix">예수 그리스도께 멀리</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">27</td><td class="stt-file">003</td><td><span class="stt-wrong">부원이라고 하는 것들을 성취한다</span></td><td><span class="stt-fix">구원이라고 하는 것들을 성취한다</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">28</td><td class="stt-file">003</td><td><span class="stt-wrong">청와대 가는 과정</span></td><td><span class="stt-fix">성화돼 가는 과정</span></td><td>이어서 “구원을 받아가고 이뤄가고 있는 과정”이라 풀이. 004에도 같은 표현</td></tr>
+                <tr class="s-item"><td class="stt-num">29</td><td class="stt-file">003</td><td><span class="stt-wrong">목표에 이렇게 잘 다니고</span></td><td><span class="stt-fix">교회에 이렇게 잘 다니고</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">30</td><td class="stt-file">003</td><td><span class="stt-wrong">조언이 일어날 수가 없다</span></td><td><span class="stt-fix">자랑이 일어날 수가 없다</span></td><td>앞 문장 “자랑일 수밖에 없고”</td></tr>
+                <tr class="s-item"><td class="stt-num">31</td><td class="stt-file">003</td><td><span class="stt-wrong">로마서 8장 17자</span></td><td><span class="stt-fix">로마서 8:17</span></td><td>절 표기</td></tr>
+                <tr class="s-item"><td class="stt-num">32</td><td class="stt-file">003</td><td><span class="stt-wrong">잔여이면 상속자이기도 합니다</span></td><td><span class="stt-fix">자녀이면 상속자이기도 합니다</span></td><td>롬 8:17</td></tr>
+                <tr class="s-item"><td class="stt-num">33</td><td class="stt-file">003</td><td><span class="stt-wrong">상족주자요</span></td><td><span class="stt-fix">상속자요</span></td><td>롬 8:17</td></tr>
+                <tr class="s-item"><td class="stt-num">34</td><td class="stt-file">003</td><td><span class="stt-wrong">11조</span></td><td><span class="stt-fix">십일조</span></td><td>바로 뒤 “십 분의 일”로 풀이</td></tr>
+                <tr class="s-item"><td class="stt-num">35</td><td class="stt-file">003</td><td><span class="stt-wrong">버든받은 소득증에서</span></td><td><span class="stt-fix">버는 소득 중에서</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">36</td><td class="stt-file">004</td><td><span class="stt-wrong">주꾸미만큼</span></td><td><span class="stt-fix">쥐꼬리만큼</span></td><td>“남는 게 없는데” 문맥의 관용 표현</td></tr>
+                <tr class="s-item"><td class="stt-num">37</td><td class="stt-file">004</td><td><span class="stt-wrong">십일주 할까 말까</span></td><td><span class="stt-fix">십일조 할까 말까</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">38</td><td class="stt-file">004</td><td><span class="stt-wrong">고논이라고 하기에는</span></td><td><span class="stt-fix">고난이라고 하기에는</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">39</td><td class="stt-file">004</td><td><span class="stt-wrong">정신과 화해야라고</span></td><td><span class="stt-fix">화해하라고</span></td><td>“기도하고 마음에…” 화목 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">40</td><td class="stt-file">004</td><td><span class="stt-wrong">수불제 / 숯불재 / 슬러시</span></td><td><span class="stt-fix">스불재(스스로 불러온 재앙)</span></td><td>바로 뒤 “스스로 불러온 재앙”으로 풀이</td></tr>
+                <tr class="s-item"><td class="stt-num">41</td><td class="stt-file">004</td><td><span class="stt-wrong">예수님 리듬으로 얻는 고난</span></td><td><span class="stt-fix">예수님 때문에 얻는 고난</span></td><td>다음 문장 “예수님 때문에 직접적으로 연결돼 있는 고난들”</td></tr>
+                <tr class="s-item"><td class="stt-num">42</td><td class="stt-file">004</td><td><span class="stt-wrong">내가 던진 봄에랑은</span></td><td><span class="stt-fix">내가 던진 불똥으로</span></td><td>‘불’ 문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">43</td><td class="stt-file">004</td><td><span class="stt-wrong">오를 타고 얘기하는 가치관</span></td><td><span class="stt-fix">올바른 가치관을 가지고</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">44</td><td class="stt-file">004</td><td><span class="stt-wrong">내가 계속됐고</span></td><td><span class="stt-fix">내가 구속됐고</span></td><td>총정리 문맥(십자가의 죽으심)</td></tr>
+                <tr class="s-item"><td class="stt-num">45</td><td class="stt-file">004</td><td><span class="stt-wrong">성화의 가정을 걸어</span></td><td><span class="stt-fix">성화의 과정을 걸어</span></td><td>문맥</td></tr>
+                <tr class="s-item"><td class="stt-num">46</td><td class="stt-file">004</td><td><span class="stt-wrong">내 과우들로 인해</span></td><td><span class="stt-fix">내 과오들로 인해</span></td><td>문맥</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h4>② 문맥 추정 · 판독 불가 — 확정하지 않음</h4>
+          <div class="table-scroll">
+            <table class="stt">
+              <thead><tr><th>구분</th><th>파일</th><th>전사본 표기(STT)</th><th>처리</th></tr></thead>
+              <tbody>
+                <tr class="s-item"><td>추정</td><td class="stt-file">001</td><td><span class="stt-wrong">후드럽고 싶은데 … 나지못해 따라난다</span></td><td>“하기 싫은데 마지못해 따라간다”로 추정(원어 불명확)</td></tr>
+                <tr class="s-item"><td>추정</td><td class="stt-file">002</td><td><span class="stt-wrong">삶의 모든 연습동이</span></td><td>“삶의 모든 과정·걸음이”로 추정</td></tr>
+                <tr class="s-item"><td>추정</td><td class="stt-file">003</td><td><span class="stt-wrong">두 분에 이르고</span></td><td>“믿음에 이르고”로 추정</td></tr>
+                <tr class="s-item"><td>추정</td><td class="stt-file">003</td><td><span class="stt-wrong">사냥을 정말 잘해</span></td><td>“사업을 정말 잘해”로 추정</td></tr>
+                <tr class="s-item"><td>추정</td><td class="stt-file">003</td><td><span class="stt-wrong">20자가를 받기 위해서</span></td><td>“십자가(또는 상속자)를 받기 위해서”로 추정 — 문맥상 확정 곤란</td></tr>
+                <tr class="s-item"><td>판독 불가</td><td class="stt-file">004</td><td><span class="stt-wrong">짜친 거를 왁다를 했어</span></td><td>친구를 미워해 함께 괴롭힌 일을 가리키는 맥락으로 요약, 원어 판독 불가</td></tr>
+                <tr class="s-item"><td>의역</td><td class="stt-file">004</td><td><span class="stt-wrong">올 때였구나</span></td><td>“(고난이) 올 때가 되었구나”로 의역</td></tr>
+                <tr class="s-item"><td>판독 불가</td><td class="stt-file">001</td><td><span class="stt-wrong">장가 언니가 마시아니 아버지</span></td><td>여는 기도 시작 지점의 호칭 부분, 판독 불가</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cur-note">※ 비강의 잡음(배터리·카메라 관련 발화, 인물 호칭, 사적 가정사, 무관한 005 파일)은 표에서 제외했다. 성경 본문은 대한성서공회 개역개정(1998)과 대조해 확인했다.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <b>이음 스탭 온보딩 · 7주차</b>
+        <p>「나의 정체성과 사명」 = 「나는 누구인가?」</p>
+        <p>2026-12-29(화) 21:40 · 카톡 페이스톡 · 담당: 예배팀장</p>
+      </div>
+      <div>
+        <b>출처 · 인용</b>
+        <p>음성 메모 전사본 001–004 (12,869자). 005는 무관한 아침 대화로 제외.</p>
+        <p>성경 인용: 개역개정(대한성서공회, 1998) 대조. 전사본의 구두 인용과 구분 표시.</p>
+      </div>
+      <div>
+        <b>공개용 정리</b>
+        <p>학생·강사 실명, 가족 갈등, 연락처, 원문 전문은 싣지 않았습니다. 인물은 ‘강사’·‘학생’·‘예배팀장’으로만 표기.</p>
+        <p>작성: 한별 피클 <code>pickle-hanbyeol</code> · 2026-12-30</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- storage helpers ---------- */
+  var LS = {
+    theme: 'ieum_identity_20261229_theme',
+    checks: 'ieum_identity_20261229_checks',
+    memo: 'ieum_identity_20261229_memo'
+  };
+  function lsGet(k){ try{ return window.localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k, v){ try{ window.localStorage.setItem(k, v); }catch(e){} }
+
+  var toArray = function(list){ return Array.prototype.slice.call(list); };
+
+  /* ---------- theme ---------- */
+  var html = document.documentElement;
+  var themeBtn = document.getElementById('themeBtn');
+  var themeLabel = document.getElementById('themeLabel');
+  function applyTheme(t){
+    html.setAttribute('data-theme', t);
+    if(themeLabel) themeLabel.textContent = (t === 'dark') ? '라이트 모드' : '다크 모드';
+  }
+  applyTheme(lsGet(LS.theme) === 'light' ? 'light' : 'dark');
+  if(themeBtn){
+    themeBtn.addEventListener('click', function(){
+      var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      lsSet(LS.theme, next);
+    });
+  }
+
+  /* ---------- timeline expand / collapse ---------- */
+  var tlList = toArray(document.querySelectorAll('.timeline details'));
+  var expandAll = document.getElementById('expandAll');
+  var collapseAll = document.getElementById('collapseAll');
+  if(expandAll) expandAll.addEventListener('click', function(){ tlList.forEach(function(d){ d.open = true; }); });
+  if(collapseAll) collapseAll.addEventListener('click', function(){ tlList.forEach(function(d){ d.open = false; }); });
+
+  /* ---------- diagram links open target details ---------- */
+  toArray(document.querySelectorAll('.dnode-link')).forEach(function(a){
+    a.addEventListener('click', function(){
+      var href = a.getAttribute('href');
+      if(!href || href.charAt(0) !== '#') return;
+      var t = document.getElementById(href.slice(1));
+      if(t && t.tagName === 'DETAILS') t.open = true;
+    });
+  });
+
+  /* verse chips: open verse flash */
+  toArray(document.querySelectorAll('a.chip[href^="#"]')).forEach(function(a){
+    a.addEventListener('click', function(){
+      var href = a.getAttribute('href');
+      var t = document.getElementById(href.slice(1));
+      if(t && t.classList.contains('verse')){
+        t.classList.remove('verse-flash');
+        void t.offsetWidth;
+        t.classList.add('verse-flash');
+      }
+    });
+  });
+
+  /* ---------- tabs (compare) ---------- */
+  var tabBtns = toArray(document.querySelectorAll('.tab'));
+  var cmpPanels = toArray(document.querySelectorAll('.cmp-panel'));
+  var activeTab = 0;
+  function showTab(i){
+    if(i < 0 || i >= tabBtns.length) return;
+    activeTab = i;
+    tabBtns.forEach(function(b, idx){
+      b.setAttribute('aria-selected', idx === i ? 'true' : 'false');
+      b.tabIndex = idx === i ? 0 : -1;
+    });
+    if(!document.body.classList.contains('is-searching')){
+      cmpPanels.forEach(function(p, idx){ p.hidden = (idx !== i); });
+    }
+  }
+  tabBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      if(q && q.value.trim()){ q.value = ''; runFilter(); }
+      showTab(Number(b.getAttribute('data-tab')));
+    });
+    b.addEventListener('keydown', function(ev){
+      var k = ev.key;
+      if(k !== 'ArrowRight' && k !== 'ArrowLeft') return;
+      ev.preventDefault();
+      var next = activeTab + (k === 'ArrowRight' ? 1 : -1);
+      if(next < 0) next = tabBtns.length - 1;
+      if(next >= tabBtns.length) next = 0;
+      showTab(next);
+      tabBtns[next].focus();
+    });
+  });
+
+  /* ---------- search ---------- */
+  var q = document.getElementById('q');
+  var qClear = document.getElementById('qClear');
+  var searchBar = document.getElementById('searchBar');
+  var searchCount = document.getElementById('searchCount');
+  var searchReset = document.getElementById('searchReset');
+  var secs = toArray(document.querySelectorAll('section[data-sec]'));
+  var items = toArray(document.querySelectorAll('.s-item'));
+  items.forEach(function(el){
+    el._hay = el.textContent.toLowerCase().replace(/\s+/g, '');
+  });
+  var sttDetails = document.getElementById('sttDetails');
+
+  function runFilter(){
+    var raw = q ? q.value.trim() : '';
+    var tokens = raw.toLowerCase().split(/\s+/).map(function(t){ return t.replace(/\s+/g, ''); }).filter(Boolean);
+    var searching = tokens.length > 0;
+
+    document.body.classList.toggle('is-searching', searching);
+    if(searchBar) searchBar.hidden = !searching;
+    if(qClear) qClear.hidden = !raw;
+
+    if(!searching){
+      items.forEach(function(el){ el.hidden = false; });
+      secs.forEach(function(s){ s.hidden = false; });
+      showTab(activeTab);
+      if(sttDetails){ /* leave as user set it */ }
+      return;
+    }
+
+    var matched = 0;
+    items.forEach(function(el){
+      var ok = tokens.every(function(t){ return el._hay.indexOf(t) !== -1; });
+      el.hidden = !ok;
+      if(ok){
+        matched++;
+        if(el.tagName === 'DETAILS') el.open = true;
+      }
+    });
+
+    secs.forEach(function(sec){
+      var own = sec.querySelectorAll('.s-item');
+      if(!own.length){ sec.hidden = true; return; }
+      var any = Array.prototype.some.call(own, function(el){ return !el.hidden; });
+      sec.hidden = !any;
+    });
+
+    if(sttDetails){
+      var visRows = sttDetails.querySelectorAll('tr.s-item:not([hidden])').length;
+      if(visRows > 0) sttDetails.open = true;
+    }
+    if(searchCount) searchCount.textContent = matched + '개 항목 일치';
+  }
+
+  if(q){
+    q.addEventListener('input', runFilter);
+    q.addEventListener('keydown', function(ev){
+      if(ev.key === 'Escape'){ q.value = ''; runFilter(); q.blur(); }
+    });
+  }
+  if(qClear) qClear.addEventListener('click', function(){ q.value = ''; runFilter(); q.focus(); });
+  if(searchReset) searchReset.addEventListener('click', function(){ q.value = ''; runFilter(); q.focus(); });
+
+  showTab(0);
+  runFilter();
+
+  /* ---------- checklist ---------- */
+  var chkBoxes = toArray(document.querySelectorAll('#checklist input[type="checkbox"]'));
+  var chkCount = document.getElementById('chkCount');
+  var chkBar = document.getElementById('chkBar');
+  var savedChecks = [];
+  try{ savedChecks = JSON.parse(lsGet(LS.checks) || '[]') || []; }catch(e){ savedChecks = []; }
+  function paintChecks(){
+    var n = chkBoxes.filter(function(b){ return b.checked; }).length;
+    if(chkCount) chkCount.textContent = n + ' / ' + chkBoxes.length;
+    if(chkBar) chkBar.style.width = (chkBoxes.length ? (n / chkBoxes.length * 100) : 0) + '%';
+  }
+  chkBoxes.forEach(function(b, i){
+    b.checked = !!savedChecks[i];
+    b.addEventListener('change', function(){
+      lsSet(LS.checks, JSON.stringify(chkBoxes.map(function(x){ return x.checked; })));
+      paintChecks();
+    });
+  });
+  paintChecks();
+
+  /* ---------- memo ---------- */
+  var memo = document.getElementById('memo');
+  var memoStatus = document.getElementById('memoStatus');
+  var memoClear = document.getElementById('memoClear');
+  var memoTimer = null;
+  function stamp(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+  function saveMemo(show){
+    if(!memo) return;
+    lsSet(LS.memo, memo.value);
+    if(memoStatus && show) memoStatus.textContent = memo.value ? ('저장됨 ' + stamp()) : '비어 있음';
+  }
+  if(memo){
+    var loaded = lsGet(LS.memo) || '';
+    memo.value = loaded;
+    if(memoStatus) memoStatus.textContent = loaded ? '불러옴' : '자동 저장';
+    memo.addEventListener('input', function(){
+      if(memoStatus) memoStatus.textContent = '저장 중…';
+      if(memoTimer) clearTimeout(memoTimer);
+      memoTimer = setTimeout(function(){ saveMemo(true); }, 350);
+    });
+    memo.addEventListener('blur', function(){ saveMemo(true); });
+    if(memoClear) memoClear.addEventListener('click', function(){
+      if(!memo.value.trim()){ memo.focus(); return; }
+      if(window.confirm('묵상 메모를 지울까요? 이 브라우저에 저장된 내용이 삭제됩니다.')){
+        memo.value = '';
+        lsSet(LS.memo, '');
+        if(memoStatus) memoStatus.textContent = '지움';
+        memo.focus();
+      }
+    });
+  }
+
+  /* ---------- quiz ---------- */
+  var QUIZ = [
+    {
+      q: '강의에서 구분한 ‘세상의 죄’와 ‘성경의 죄’의 가장 큰 차이는?',
+      opts: [
+        '죄의 무게가 큰 죄와 작은 죄로 나뉜다',
+        '결과·피해를 기준으로 보느냐, 마음의 동기와 과녁(예수 그리스도)을 기준으로 보느냐',
+        '구약 시대와 신약 시대의 차이다',
+        '교회 안과 교회 밖의 차이다'
+      ],
+      a: 1,
+      ex: '세상의 죄는 타인에게 끼치는 손해나 법·도덕 위반과 그 벌을 말한다. 성경의 죄는 피해를 끼치고 싶어 하는 마음까지, 그리고 예수 그리스도께 집중되지 않은 삶 전체를 가리킨다. 히브리어 ‘죄’는 “과녁을 빗나가다”라는 뜻이다(롬 3:10).'
+    },
+    {
+      q: '강의에서 설명한 히브리어 ‘죄’의 기본 뜻은?',
+      opts: ['법을 어기다', '과녁을 빗나가다', '빚을 갚다', '길을 잃다'],
+      a: 1,
+      ex: '강의는 히브리어 ‘죄’가 “과녁을 빗나가다”라는 뜻이라고 설명하며, 예수 그리스도께 빗나간 삶과 마음의 동기까지 죄로 지목된다고 풀어냈다. 그래서 성경의 죄를 ‘고등 영역’이라고 불렀다.'
+    },
+    {
+      q: '역대상 28:9의 “여호와께서는 모든 마음을 감찰하사 모든 의도를 아시나니”가 강조하는 것은?',
+      opts: [
+        '예배 시간을 꼭 지켜야 한다',
+        '결과뿐 아니라 마음의 동기까지 하나님은 알고 계신다',
+        '십일조를 정확히 내야 한다',
+        '고난은 피할 수 없다'
+      ],
+      a: 1,
+      ex: '결과값으로는 선의를 베풀었어도 아까워했던 동기까지 하나님은 아신다. “마음은 왼쪽에 있으나 편해지려고 오른쪽을 결정”했던 것, 교회에서 하라는 대로 따라갔지만 “하기 싫은데 마지못해 따라간다”는 마음도 죄가 될 수 있다고 강의는 말한다.'
+    },
+    {
+      q: '갈라디아서 4:4-5에서 예수님이 율법 아래에 나게 하신 목적은?',
+      opts: [
+        '율법을 더 엄격하게 하려고',
+        '율법 아래 있는 자들을 속량하시고 아들의 명분(자녀의 신분)을 얻게 하려고',
+        '이스라엘의 왕이 되려고',
+        '십일조 제도를 세우려고'
+      ],
+      a: 1,
+      ex: '예수님은 친히 인간의 몸을 입고 율법 아래 오셔서, 율법 아래 있는 모든 사람을 구속(속량)하시고 자녀 된 신분을 얻게 하셨다. 이 사실을 믿는 것 자체가 자녀가 되게 하는 권세다.'
+    },
+    {
+      q: '로마서 10:9-10에 따르면 구원의 전제 두 가지는?',
+      opts: ['입으로 시인함 + 마음으로 믿음', '선행 + 예배', '십일조 + 주일 예배', '열심 + 지식'],
+      a: 0,
+      ex: '입으로만 시인하거나 마음으로만 믿는 것은 온전하지 않다. 하나님은 입술의 고백과 마음의 동기를 둘 다 감찰하시고, 이 연습은 죽는 날까지 이어지는 성화의 과정이다. “너는 지금도 구원을 받았고, 구원을 받아 가는 단계다.”'
+    },
+    {
+      q: '강의에서 말한 ‘스불재’는 무엇이며, 고난 앞에서 우리가 해야 할 일은?',
+      opts: [
+        '스스로 불러온 재앙 — 내 과오로 인한 고난인지, 믿음 때문에 받는 고난인지 분별한다',
+        '억울하게 당한 고난 — 무조건 참는다',
+        '믿음으로 받는 고난 — 피하지 말고 맞선다',
+        '전쟁 같은 큰 고난 — 나라를 위해 기도한다'
+      ],
+      a: 0,
+      ex: '스불재는 “스스로 불러온 재앙”의 줄임말이다. 강의는 고난을 만나면 ① 내가 스스로 불러온 것인지 ② 예수님을 믿음 때문에 받는 것인지 분별하고, 후자라면 “고난이 올 때가 되었구나” 하는 담대함과 구원은 뒤집히지 않는다는 확신(롬 8:17) 가운데 담대하게 나아가라고 했다.'
+    }
+  ];
+
+  var quizList = document.getElementById('quizList');
+  var quizGrade = document.getElementById('quizGrade');
+  var quizReset = document.getElementById('quizReset');
+  var quizScore = document.getElementById('quizScore');
+  var quizMsg = document.getElementById('quizMsg');
+
+  function escHtml(s){
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function letr(i){ return String.fromCharCode(65 + i); }
+  function renderQuiz(){
+    if(!quizList) return;
+    var htmlStr = '';
+    QUIZ.forEach(function(item, qi){
+      htmlStr += '<fieldset class="q" data-q="' + qi + '">' +
+        '<legend><span class="qn">Q' + (qi + 1) + '</span>' + escHtml(item.q) + '</legend>';
+      item.opts.forEach(function(o, oi){
+        htmlStr += '<label class="opt"><input type="radio" name="q' + qi + '" value="' + oi + '">' +
+          '<span class="on">' + letr(oi) + '</span><span class="ot">' + escHtml(o) + '</span></label>';
+      });
+      htmlStr += '<div class="explain" hidden></div></fieldset>';
+    });
+    quizList.innerHTML = htmlStr;
+    if(quizScore) quizScore.textContent = '– / ' + QUIZ.length;
+    if(quizMsg) quizMsg.textContent = '';
+  }
+  function gradeQuiz(){
+    if(!quizList) return;
+    var answered = 0;
+    var correct = 0;
+    QUIZ.forEach(function(item, qi){
+      var fs = quizList.querySelector('.q[data-q="' + qi + '"]');
+      if(!fs) return;
+      var chosen = fs.querySelector('input[name="q' + qi + '"]:checked');
+      var opts = toArray(fs.querySelectorAll('.opt'));
+      opts.forEach(function(l){ l.classList.remove('correct', 'wrong'); });
+      var ex = fs.querySelector('.explain');
+      if(!chosen){
+        if(ex){
+          ex.hidden = false;
+          ex.innerHTML = '<b>미응답</b> — 정답은 ' + letr(item.a) + '. ' + escHtml(item.ex);
+        }
+        return;
+      }
+      answered++;
+      var v = Number(chosen.value);
+      if(opts[item.a]) opts[item.a].classList.add('correct');
+      if(v === item.a){ correct++; }
+      else if(opts[v]) { opts[v].classList.add('wrong'); }
+      if(ex){
+        ex.hidden = false;
+        ex.innerHTML = '<b>' + (v === item.a ? '정답' : '오답') + '</b> — 정답 ' + letr(item.a) + '. ' + escHtml(item.ex);
+      }
+      try{ fs.disabled = true; }catch(e){}
+    });
+    if(quizScore) quizScore.textContent = correct + ' / ' + QUIZ.length;
+    if(quizMsg){
+      if(answered < QUIZ.length) quizMsg.textContent = (QUIZ.length - answered) + '문항은 응답하지 않았습니다.';
+      else if(correct === QUIZ.length) quizMsg.textContent = '만점! 강의 내용을 잘 이해했어요.';
+      else quizMsg.textContent = '해설을 읽고 다시 확인해 보세요.';
+    }
+  }
+  if(quizGrade) quizGrade.addEventListener('click', gradeQuiz);
+  if(quizReset) quizReset.addEventListener('click', renderQuiz);
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
