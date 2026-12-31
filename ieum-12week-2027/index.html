@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F6F7F9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<title>이음 12주 커리큘럼</title>
+<style>
+:root{
+  --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
+  --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
+  --key:#000000; --on-key:#FFFFFF;
+  --green:#1a7f37; --amber:#8a5a00; --red:#c62828;
+  --r:20px; --rs:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
+    --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
+    --key:#F4F5F7; --on-key:#111214;
+    --green:#4ac26b; --amber:#e3b341; --red:#ff7b72;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; appearance:none; -webkit-appearance:none;}
+h1,h2,h3,h4,p,dl,dd,dt{margin:0}
+.glyph{width:20px; height:20px; display:inline-block; flex:none; vertical-align:middle}
+.chev{color:var(--quiet)}
+.wrap{max-width:720px; margin:0 auto; padding:14px 16px calc(36px + env(safe-area-inset-bottom));}
+@media (min-width:820px){ .wrap{max-width:900px; padding-top:24px;} }
+
+.card{background:var(--card); border-radius:var(--r); padding:18px;}
+
+/* ── hero ── */
+.hero{display:flex; flex-direction:column; gap:20px; padding:20px 18px;}
+@media (min-width:820px){ .hero{display:grid; grid-template-columns:.92fr 1.08fr; gap:30px; align-items:start; padding:24px 26px;} }
+.htitle{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.25; text-wrap:balance;}
+.hsub{font-size:13px; color:var(--quiet); margin-top:4px;}
+.prog{margin-top:18px;}
+.prog-fig{display:flex; align-items:baseline; gap:4px; margin-bottom:12px;}
+.prog-fig .num{font-size:38px; font-weight:800; letter-spacing:-.02em; line-height:1;}
+.prog-fig .of{font-size:22px; font-weight:700; color:var(--quiet);}
+.prog-fig .unit{font-size:14px; font-weight:600; color:var(--quiet); margin-left:4px;}
+.bar{height:8px; border-radius:999px; background:var(--fill); overflow:hidden;}
+.bar > i{display:block; height:100%; width:0; background:var(--key); border-radius:999px; transition:width .28s ease-out;}
+.prog-cap{font-size:13px; color:var(--quiet); margin-top:9px; line-height:1.5;}
+.sec-label{font-size:13px; font-weight:700; color:var(--quiet); margin-bottom:9px;}
+#nextList{display:flex; flex-direction:column; gap:8px;}
+.nrow{display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:var(--fill); border-radius:14px; padding:10px 10px 10px 12px; min-height:58px; transition:transform .12s ease-out;}
+.nrow:active{transform:scale(.98)}
+.dbadge{flex:none; min-width:46px; height:28px; padding:0 8px; border-radius:999px; display:inline-flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; letter-spacing:-.01em; background:var(--card); color:var(--text); white-space:nowrap;}
+.dbadge.key{background:var(--key); color:var(--on-key);}
+.dbadge.amber{color:var(--amber);}
+.dbadge.red{color:var(--red);}
+.dbadge.ok{color:var(--green);}
+.ntext{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px;}
+.ntopic{font-size:14px; font-weight:700; line-height:1.35;}
+.nsub{font-size:12.5px; color:var(--quiet); line-height:1.4;}
+.nempty{font-size:13.5px; color:var(--quiet); padding:6px 2px;}
+
+/* ── tabs ── */
+.tabs{position:sticky; top:0; z-index:10; display:flex; gap:8px; overflow-x:auto; margin:0 -16px; padding:12px 16px 10px; background:var(--ground); scrollbar-width:none; -webkit-overflow-scrolling:touch;}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto; min-height:44px; padding:0 15px; border-radius:999px; background:var(--fill); color:var(--quiet); font-size:14px; font-weight:700; display:inline-flex; align-items:center; white-space:nowrap; transition:transform .12s ease-out;}
+.tab:active{transform:scale(.96)}
+.tab.on{background:var(--key); color:var(--on-key);}
+.panel{display:flex; flex-direction:column; gap:14px; padding-top:4px;}
+
+/* ── timeline ── */
+.ghead{display:flex; align-items:baseline; gap:10px; margin:10px 2px 0;}
+.ghead:first-child{margin-top:0;}
+.gdate{font-size:18px; font-weight:800; letter-spacing:-.01em;}
+.gdday{font-size:13px; font-weight:700; color:var(--quiet);}
+.gdday.today{color:var(--amber);}
+.list{background:var(--card); border-radius:var(--r); padding:4px 16px;}
+.row{display:block; width:100%; text-align:left; padding:13px 0; min-height:44px; transition:transform .12s ease-out;}
+.row:active{transform:scale(.985)}
+.row-top{display:flex; align-items:center; gap:8px; min-height:22px;}
+.wk{background:var(--fill); border-radius:999px; padding:3px 9px; font-size:12px; font-weight:800; line-height:1.4;}
+.time{font-size:13px; color:var(--quiet); font-weight:600;}
+.sp{flex:1}
+.doneicon{color:var(--green);}
+.row .topic{display:block; font-size:15px; font-weight:700; margin:6px 0 2px; line-height:1.4;}
+.row .sub{display:block; font-size:13px; color:var(--quiet); line-height:1.45;}
+.row .vline{display:block; font-size:13px; color:var(--quiet); line-height:1.45; margin-top:1px;}
+.dltag{font-size:13px; font-weight:800;}
+.dltag.amber{color:var(--amber)} .dltag.red{color:var(--red)} .dltag.ok{color:var(--green)}
+
+/* ── table view ── */
+.tablecard{padding:8px 4px 10px; overflow:hidden;}
+.tblwrap{overflow-x:auto; min-width:0; -webkit-overflow-scrolling:touch;}
+table.orig{border-collapse:collapse; width:100%; min-width:620px; font-size:13px; line-height:1.45;}
+table.orig col.c1{width:17%} table.orig col.c2{width:45%} table.orig col.c3{width:15%} table.orig col.c4{width:15%} table.orig col.c5{width:8%}
+table.orig th{font-weight:800; font-size:13px; text-align:center; padding:12px 8px; color:var(--text); white-space:nowrap;}
+table.orig td{padding:12px 8px; vertical-align:middle; word-break:break-word; overflow-wrap:anywhere;}
+table.orig td.c{text-align:center;}
+table.orig td.topic-cell{text-align:left;}
+table.orig td.vcell{text-align:center; font-size:12.5px; line-height:1.5;}
+table.orig .role{font-size:12px; color:var(--quiet);}
+@media (max-width:600px){
+  table.orig{min-width:0; font-size:12.5px;}
+  table.orig th{font-size:12px; padding:10px 4px; white-space:normal;}
+  table.orig td{padding:10px 4px;}
+  table.orig td.vcell{font-size:11.5px;}
+  table.orig .role{font-size:11px;}
+}
+.cap{font-size:12.5px; color:var(--quiet); margin:0 4px; line-height:1.55;}
+.imgcard{padding:14px;}
+.ititle{font-size:15px; font-weight:800;}
+.isub2{font-size:12.5px; color:var(--quiet); margin-top:2px;}
+.thumb{display:block; width:100%; margin-top:12px; border-radius:var(--rs); overflow:hidden; background:var(--fill); transition:transform .12s ease-out;}
+.thumb:active{transform:scale(.985)}
+.thumb img{display:block; width:100%; height:auto;}
+.imgbtns{display:flex; gap:8px; margin-top:12px;}
+.btn{flex:1; min-height:46px; border-radius:14px; background:var(--fill); font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; gap:6px; color:var(--text); text-decoration:none; transition:transform .12s ease-out;}
+.btn:active{transform:scale(.97)}
+
+/* ── instructors ── */
+.inst-grid{display:grid; gap:12px;}
+@media (min-width:820px){ .inst-grid{grid-template-columns:1fr 1fr; gap:14px; align-items:start;} }
+.inst{padding:16px 16px 8px;}
+.inst-head{display:flex; align-items:baseline; gap:6px; margin-bottom:4px;}
+.inst-name{font-size:17px; font-weight:800;}
+.inst-role{font-size:13px; font-weight:600; color:var(--quiet);}
+.inst-count{margin-left:auto; font-size:13px; font-weight:700; color:var(--quiet);}
+.irow{display:flex; gap:10px; align-items:flex-start; width:100%; text-align:left; padding:11px 0; min-height:44px; transition:transform .12s ease-out;}
+.irow:active{transform:scale(.985)}
+.iwk{flex:none; background:var(--fill); border-radius:999px; padding:3px 8px; font-size:12px; font-weight:800; margin-top:1px; line-height:1.4;}
+.itxt{font-size:14px; font-weight:700; line-height:1.4;}
+.isub{display:block; font-size:12.5px; font-weight:500; color:var(--quiet); margin-top:2px;}
+
+/* ── verses ── */
+.verse-grid{display:grid; gap:12px;}
+@media (min-width:820px){ .verse-grid{grid-template-columns:1fr 1fr; gap:14px; align-items:start;} }
+.verse{padding:18px; scroll-margin-top:80px;}
+.vhead{display:flex; align-items:center; gap:8px; margin-bottom:12px;}
+.vref{font-size:15px; font-weight:800;}
+.vkey{margin-left:auto; background:var(--fill); border-radius:999px; padding:3px 10px; font-size:12px; font-weight:800; color:var(--quiet);}
+.vtext{font-family:Hahmlet, 'Noto Serif KR', serif; font-size:17px; line-height:1.8; letter-spacing:.005em;}
+.vtext .vp{display:block;}
+.vtext .vp + .vp{margin-top:6px;}
+.vtext .vn{font-family:Pretendard, system-ui, sans-serif; font-size:12px; font-weight:800; color:var(--quiet); margin-right:5px; vertical-align:2px;}
+.vmeta{font-size:12.5px; color:var(--quiet); margin-top:12px; line-height:1.5;}
+.vmore{margin-top:12px; width:100%; min-height:44px; border-radius:12px; background:var(--fill); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .12s ease-out;}
+.vmore:active{transform:scale(.98)}
+.vmore .glyph{transition:transform .15s ease-out; width:18px; height:18px;}
+.vmore[aria-expanded="true"] .glyph{transform:rotate(180deg);}
+.vdetail{margin-top:14px; font-size:13.5px; line-height:1.6;}
+.vdetail h4{font-size:12.5px; color:var(--quiet); font-weight:700; margin:14px 0 5px;}
+.vlead{font-weight:600; margin-bottom:2px;}
+.words{display:flex; flex-direction:column; gap:4px;}
+.words b{font-weight:700;}
+.words span{color:var(--quiet);}
+.vq{margin:0; padding-left:18px; display:flex; flex-direction:column; gap:4px;}
+
+/* ── docs ── */
+.dochead{padding:20px 18px;}
+.docbig{font-size:38px; font-weight:800; letter-spacing:-.02em; line-height:1;}
+.docbig.amber{color:var(--amber)} .docbig.red{color:var(--red)} .docbig.ok{color:var(--green)}
+.dochead h2{font-size:18px; font-weight:800; margin:10px 0 4px; letter-spacing:-.01em;}
+.dochead p{font-size:13.5px; color:var(--quiet); line-height:1.55;}
+.checkhead{display:flex; align-items:baseline; justify-content:space-between; margin-bottom:2px;}
+.h3{font-size:15px; font-weight:800;}
+.quiet{font-size:13px; font-weight:700; color:var(--quiet);}
+.chklist{display:flex; flex-direction:column;}
+.chkrow{display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; padding:11px 0; min-height:44px; transition:transform .12s ease-out;}
+.chkrow:active{transform:scale(.985)}
+.box{flex:none; width:24px; height:24px; border-radius:8px; border:1.5px solid var(--quiet); display:flex; align-items:center; justify-content:center; margin-top:1px; transition:background .12s ease-out, border-color .12s ease-out;}
+.box .glyph{width:16px; height:16px; color:var(--on-key); opacity:0;}
+.chkrow[aria-checked="true"] .box{background:var(--key); border-color:var(--key);}
+.chkrow[aria-checked="true"] .box .glyph{opacity:1;}
+.ctxt{font-size:14.5px; line-height:1.45; font-weight:500;}
+.chkrow[aria-checked="true"] .ctxt{color:var(--quiet);}
+
+/* ── fields ── */
+.frow{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+.flabel{font-size:13px; font-weight:700; color:var(--quiet);}
+.saved{font-size:12px; font-weight:700; color:var(--green); opacity:0; transition:opacity .2s ease-out;}
+.saved.on{opacity:1;}
+textarea{width:100%; background:var(--fill); border:0; border-radius:12px; padding:12px 14px; font:inherit; font-size:15px; color:var(--text); resize:vertical; min-height:88px; line-height:1.55; outline:none; display:block;}
+textarea:focus{box-shadow:0 0 0 2px var(--key);}
+textarea::placeholder{color:var(--faint);}
+
+/* ── sheet ── */
+.scrim{position:fixed; inset:0; z-index:40; background:rgb(0 0 0 / .45); opacity:0; pointer-events:none; transition:opacity .18s ease-out;}
+.scrim.show{opacity:1; pointer-events:auto;}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:50; background:var(--card); border-radius:24px 24px 0 0; box-shadow:0 -8px 28px rgb(0 0 0 / .18);
+  padding:18px 18px calc(20px + env(safe-area-inset-bottom)); max-height:90vh; overflow:auto; transform:translateY(105%); opacity:0; visibility:hidden;
+  transition:transform .2s ease-out, opacity .2s ease-out, visibility 0s linear .2s;}
+.sheet.show{transform:translateY(0); opacity:1; visibility:visible; transition:transform .2s ease-out, opacity .2s ease-out;}
+@media (min-width:760px){
+  .sheet{left:50%; right:auto; bottom:auto; top:50%; width:min(540px, calc(100vw - 48px)); max-height:84vh; border-radius:24px;
+    transform:translate(-50%, calc(-50% + 14px)); transition:transform .2s ease-out, opacity .2s ease-out, visibility 0s linear .2s;}
+  .sheet.show{transform:translate(-50%, -50%); transition:transform .2s ease-out, opacity .2s ease-out;}
+}
+.sheet-head{display:flex; align-items:center; gap:8px; margin-bottom:8px;}
+.chip-week{background:var(--fill); border-radius:999px; padding:4px 10px; font-size:13px; font-weight:800;}
+.state{font-size:13px; font-weight:700; color:var(--quiet);}
+.state.done{color:var(--green);}
+.state.now{color:var(--amber);}
+.state.miss{color:var(--red);}
+.iconbtn{width:44px; height:44px; margin-left:auto; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; background:var(--fill); transition:transform .12s ease-out;}
+.iconbtn:active{transform:scale(.94)}
+#shTitle{font-size:21px; line-height:1.35; font-weight:800; letter-spacing:-.01em; margin:2px 0 14px; text-wrap:balance;}
+.meta{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; margin-bottom:14px;}
+.meta > div{background:var(--fill); border-radius:12px; padding:10px 12px;}
+.meta dt{font-size:12px; color:var(--quiet); margin-bottom:2px;}
+.meta dd{font-size:15px; font-weight:700; line-height:1.4;}
+.shverse{display:flex; align-items:center; gap:8px; background:var(--fill); border-radius:12px; padding:4px 6px 4px 12px; margin-bottom:12px; min-height:48px; font-size:14px; flex-wrap:wrap;}
+.vl{font-size:12px; font-weight:700; color:var(--quiet);}
+.vval{font-weight:700;}
+.linkbtn{margin-left:auto; min-height:40px; padding:0 12px; border-radius:10px; background:var(--card); font-size:13px; font-weight:700; transition:transform .12s ease-out;}
+.linkbtn:active{transform:scale(.96)}
+.note{font-size:13px; color:var(--quiet); margin-bottom:12px; line-height:1.55;}
+.primary{width:100%; min-height:52px; border-radius:16px; background:var(--key); color:var(--on-key); font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; transition:transform .12s ease-out;}
+.primary:active{transform:scale(.98)}
+.primary.done{background:var(--fill); color:var(--text);}
+
+/* ── lightbox ── */
+.lightbox{position:fixed; inset:0; z-index:60; background:#0a0b0d; display:flex; flex-direction:column; opacity:0; visibility:hidden; transition:opacity .18s ease-out, visibility 0s linear .18s;}
+.lightbox.show{opacity:1; visibility:visible; transition:opacity .18s ease-out;}
+.lb-bar{display:flex; align-items:center; gap:6px; padding:10px 12px; padding-top:calc(10px + env(safe-area-inset-top)); color:#fff;}
+.lb-title{font-size:14px; font-weight:700; margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.lb-btn{min-width:44px; height:44px; padding:0 10px; border-radius:999px; background:rgb(255 255 255 / .14); color:#fff; font-size:14px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; transition:transform .12s ease-out;}
+.lb-btn:active{transform:scale(.94)}
+.lb-pct{color:#fff; font-size:13px; font-weight:700; min-width:44px; text-align:center;}
+.lb-scroll{flex:1; overflow:auto; -webkit-overflow-scrolling:touch; padding:4px 12px calc(24px + env(safe-area-inset-bottom));}
+.lb-scroll img{display:block; margin:0 auto; height:auto; border-radius:12px; background:#fff;}
+
+/* ── footer ── */
+.foot{font-size:12px; color:var(--faint); text-align:center; margin:26px 0 0; line-height:1.6;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="card hero">
+    <div class="hero-main">
+      <h1 class="htitle">이음 12주 커리큘럼</h1>
+      <p class="hsub">이음커뮤니티 스탭 온보딩 · 2027 비전 앤 미션</p>
+      <div class="prog">
+        <div class="prog-fig"><span class="num" id="progDone">2</span><span class="of" id="progOf">/13</span><span class="unit">완료</span></div>
+        <div class="bar"><i id="progBar"></i></div>
+        <div class="prog-cap" id="progCap"></div>
+      </div>
+    </div>
+    <div class="hero-next">
+      <div class="sec-label">다음 일정</div>
+      <div id="nextList"></div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="보기 선택">
+    <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="timeline" id="tab-timeline">전체 타임라인</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="table" id="tab-table">표 보기</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="speakers" id="tab-speakers">강사별 보기</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="verses" id="tab-verses">말씀 카드</button>
+    <button class="tab" type="button" role="tab" aria-selected="false" data-tab="docs" id="tab-docs">서류·체크리스트</button>
+  </nav>
+
+  <main>
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-labelledby="tab-timeline"></section>
+
+    <section class="panel" id="panel-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+      <div class="card tablecard">
+        <div class="tblwrap">
+          <table class="orig" aria-label="이음 12주 커리큘럼 확정 표 (시간 없는 날짜순)">
+            <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"><col class="c5"></colgroup>
+            <thead>
+              <tr><th scope="col">주/ 일자</th><th scope="col" colspan="2">주제/ 말씀</th><th scope="col">발표자</th><th scope="col">비고</th></tr>
+            </thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="cap">확정된 12주 커리큘럼 · 시간을 뺀 날짜순 표 (원본 표 형식)</p>
+      <div class="card imgcard">
+        <div class="ititle">확정 표 이미지</div>
+        <div class="isub2">2026-12-31 최종본 · 눌러서 크게 보기</div>
+        <button class="thumb" type="button" id="thumbBtn" aria-label="확정 표 이미지 크게 보기">
+          <img src="ieum_12week_curriculum_final_20261231_v2.png" alt="이음 12주 커리큘럼 확정 표 (일시, 주제, 말씀, 강사)">
+        </button>
+        <div class="imgbtns">
+          <button class="btn" type="button" id="openImg"><svg class="glyph" aria-hidden="true"><use href="#glyph-eye"></use></svg>확대 보기</button>
+          <button class="btn" type="button" id="dlImg"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>다운로드</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-speakers" role="tabpanel" aria-labelledby="tab-speakers" hidden>
+      <div class="inst-grid" id="instList"></div>
+    </section>
+
+    <section class="panel" id="panel-verses" role="tabpanel" aria-labelledby="tab-verses" hidden>
+      <p class="cap">말씀이 달린 네 강의 · 은혜 → 예배 → 자백 → 격려의 흐름 (개역개정)</p>
+      <div class="verse-grid" id="verseList"></div>
+    </section>
+
+    <section class="panel" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
+      <div class="card dochead">
+        <div><span class="docbig amber" id="docDday">D-3</span></div>
+        <h2>서류 마감 · 1/3 (주일)</h2>
+        <p>목회자 추천서 · 세례증명서 — 이메일 회신으로 제출, 면접 시 원본 지참</p>
+      </div>
+      <div class="card">
+        <div class="checkhead"><h3 class="h3">제출 체크리스트</h3><span class="quiet" id="docCount">0/4</span></div>
+        <div class="chklist" id="docList"></div>
+      </div>
+      <div class="card">
+        <div class="frow"><label class="flabel" for="docMemo">서류 메모</label><span class="saved" id="docSaved">저장됨</span></div>
+        <textarea id="docMemo" rows="3" placeholder="담당자 연락, 남은 일, 제출한 시간…"></textarea>
+      </div>
+      <p class="cap">12/30 기준 · 추천서 수정본까지 준비됨(출석기간 2014년 9월~현재). 담임목사님 추천 내용·서명·직인, 세례증명서 발급, 회신 제출이 남았어.</p>
+    </section>
+  </main>
+
+  <p class="foot">이음커뮤니티 12주 온보딩 · 2026-12-31 확정 일정 기준<br>성경 본문 · 성경전서 개역개정판</p>
+</div>
+
+<!-- 상세 시트 -->
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+  <div class="sheet-head">
+    <span class="chip-week" id="shWeek">5주차</span>
+    <span class="state" id="shState">완료</span>
+    <button class="iconbtn" type="button" id="shClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+  </div>
+  <h2 id="shTitle"></h2>
+  <dl class="meta" id="shMeta"></dl>
+  <div class="shverse" id="shVerse" hidden></div>
+  <p class="note" id="shNote" hidden></p>
+  <div class="frow"><label class="flabel" for="shMemo">내 메모</label><span class="saved" id="shSaved">저장됨</span></div>
+  <textarea id="shMemo" rows="4" placeholder="강의 들으면서 기억할 것, 느낀 점…"></textarea>
+  <button class="primary" type="button" id="shToggle">수강 완료로 표시</button>
+</section>
+
+<!-- 이미지 크게 보기 -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="확정 표 이미지 크게 보기" aria-hidden="true">
+  <div class="lb-bar">
+    <span class="lb-title">확정 표 이미지</span>
+    <button class="lb-btn" type="button" id="lbOut" aria-label="축소"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>
+    <span class="lb-pct" id="lbPct">100%</span>
+    <button class="lb-btn" type="button" id="lbIn" aria-label="확대"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>
+    <button class="lb-btn" type="button" id="lbDl" aria-label="다운로드"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg></button>
+    <button class="lb-btn" type="button" id="lbClose" aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+  </div>
+  <div class="lb-scroll" id="lbScroll">
+    <img id="lbImg" src="ieum_12week_curriculum_final_20261231_v2.png" alt="이음 12주 커리큘럼 확정 표 크게 보기">
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════ 데이터 (2026-12-31 확정 일정 · 날짜순) ══════════ */
+const WEEKS = [
+  {id:'w05', week:5,  label:'5주차',  date:'2026-12-29', time:'21:00', mode:'카톡 페이스톡', topic:'팀 사역의 의미 = "왜" 연합 해야 하는가?', speaker:'황성령', role:'스포츠팀장', verses:[], note:''},
+  {id:'w07', week:7,  label:'7주차',  date:'2026-12-29', time:'21:40', mode:'카톡 페이스톡', topic:'"나의 정체성과 사명" = "나는 누구인가?"', speaker:'김은총', role:'예배팀장', verses:[], note:'준비물 없음 · 강의/교육자가 중요하게 생각하는 것 메모 권장'},
+  {id:'w09', week:9,  label:'9주차',  date:'2027-01-01', time:'21:00', mode:'',           topic:'"이음의 선교 방향"', speaker:'박에녹', role:'선교팀장', verses:[], note:''},
+  {id:'w04', week:4,  label:'4주차',  date:'2027-01-02', time:'19:00', mode:'',           topic:'사명 = "왜" 우리가 해야 하는가?', speaker:'김주혜', role:'행정팀장', verses:[], note:''},
+  {id:'w02', week:2,  label:'2주차',  date:'2027-01-02', time:'19:40', mode:'',           topic:'이음커뮤니티 소개 = "왜" 이음인가?', speaker:'박충성', role:'본부장', verses:[], note:''},
+  {id:'w06', week:6,  label:'6주차',  date:'2027-01-04', time:'',      mode:'온라인',     topic:'예배의 본질 = 예배는 삶이다.', speaker:'김명철', role:'대표', verses:['로마서 12:1','요한복음 4:22~24'], note:''},
+  {id:'w08', week:8,  label:'8주차',  date:'2027-01-04', time:'',      mode:'온라인',     topic:'죄와 회개 = 회개의 삶, 회심', speaker:'김명철', role:'대표', verses:['요한일서 1:9'], note:''},
+  {id:'w10', week:10, label:'10주차', date:'2027-01-04', time:'',      mode:'온라인',     topic:'사람에 제일 되는 목적은 무엇인가?', speaker:'김명철', role:'대표', verses:[], note:''},
+  {id:'w11', week:11, label:'11주차', date:'2027-01-04', time:'',      mode:'온라인',     topic:'관계 사역, 사례 나눔, = 개인 Level up (어디까지 왔나요?)', speaker:'교육 참가자', role:'', verses:[], note:''},
+  {id:'w12', week:12, label:'12주차', date:'2027-01-04', time:'',      mode:'온라인',     topic:'공동체의 힘 = "왜" 모여야 하는가?', speaker:'김명철', role:'대표', verses:['히브리서 10:24~25'], note:''},
+  {id:'w01', week:1,  label:'1주차',  date:'2027-01-05', time:'',      mode:'오프라인',   topic:'이음커뮤니티 시작의 스토리텔링(storytelling)', speaker:'김경선', role:'사모', verses:[], note:''},
+  {id:'w03', week:3,  label:'3주차',  date:'2027-01-05', time:'',      mode:'오프라인',   topic:'복음이란 무엇인가?', speaker:'김명철', role:'대표', verses:['에베소서 2:8~9'], note:''},
+  {id:'ceremony', week:null, label:'수료식', date:'2027-01-10', time:'', mode:'오프라인', topic:'수료식 / 발표회', speaker:'수료자', role:'', verses:[], note:'12주 과정을 마치고 수료식 · 발표회', isCeremony:true}
+];
+
+const DOC_DATE = '2027-01-03';
+const DOC_ITEMS = [
+  {key:'doc.rec',     text:'목회자 추천서 — 담임목사님 추천 내용·서명·직인 받기'},
+  {key:'doc.baptism', text:'세례증명서 발급받기'},
+  {key:'doc.email',   text:'1/3(주일)까지 이메일 회신으로 제출하기'},
+  {key:'doc.origin',  text:'면접 시 원본 지참 (추천서 · 세례증명서)'}
+];
+
+const TABLE_VERSE = {w06:['로마서12:1','요한복음4:22~24'], w08:['요한일서 1:9'], w12:['히브리서 10:24~25'], w03:['에베소서2:8~9']};
+
+const VERSES = [
+  {
+    id:'v03', weekId:'w03', ref:'에베소서 2:8~9', key:'은혜',
+    lines:[
+      ['8','너희는 그 은혜에 의하여 믿음으로 말미암아 구원을 받았으니 이것은 너희에게서 난 것이 아니요 하나님의 선물이라'],
+      ['9','행위에서 난 것이 아니니 이는 누구든지 자랑하지 못하게 함이라']
+    ],
+    lead:'복음은 내가 잘해서 받는 보상이 아니라, 이미 주어진 선물. 그래서 자랑할 이유가 없고 감사할 이유만 커진다.',
+    words:[['은혜','χάρις (카리스)','값없이 주시는 호의'],['믿음','πίστις (피스티스)','신뢰 · 받는 손'],['선물','δῶρον (도론)','값없이 주어지는 선물']],
+    qs:['내가 은혜를 "받을 자격"으로 바꾸려는 순간은 언제인가?','"자랑하지 못하게 함이라"는 말이 나의 섬김의 동기를 어떻게 바꾸는가?','10절의 "선한 일을 위하여 지으심을 받은 자"로서 나의 오늘을 한 문장으로 적어 보라.']
+  },
+  {
+    id:'v06', weekId:'w06', ref:'로마서 12:1 · 요한복음 4:22~24', key:'예배',
+    lines:[
+      ['롬 12:1','그러므로 형제들아 내가 하나님의 모든 자비하심으로 너희를 권하노니 너희 몸을 하나님이 기뻐하시는 거룩한 산 제물로 드리라 이는 너희가 드릴 영적 예배니라'],
+      ['요 4:22','너희는 알지 못하는 것을 예배하고 우리는 아는 것을 예배하노니 이는 구원이 유대인에게서 남이라'],
+      ['요 4:23','아버지께 참되게 예배하는 자들은 영과 진리로 예배할 때가 오나니 곧 이 때라 아버지께서는 자기에게 이렇게 예배하는 자들을 찾으시느니라'],
+      ['요 4:24','하나님은 영이시니 예배하는 자가 영과 진리로 예배할지니라']
+    ],
+    lead:'예배는 주일 한 시간의 의식이 아니라 하루의 몸과 시간을 드리는 일이다. 기준은 장소가 아니라 영과 진리.',
+    words:[['권하노니','παρακαλέω (파라칼레오)','곁으로 불러 권면하다'],['산 제물','θυσία ζῶσα','살아 있는 제물'],['영적 예배','λογικὴ λατρεία','이치에 맞는 · 삶으로 드리는 섬김'],['영과 진리로','ἐν πνεύματι καὶ ἀληθείᾳ','성령 안에서 · 진리로']],
+    qs:['나의 "몸"으로 드리는 산 제물은 오늘 하루 어디에 나타나는가?','내가 무심코 "장소 중심"으로 예배를 생각하는 순간은 언제인가?','"영과 진리로" 예배한다는 것을 내 삶의 한 장면으로 설명해 보라.']
+  },
+  {
+    id:'v08', weekId:'w08', ref:'요한일서 1:9', key:'자백',
+    lines:[
+      ['9','만일 우리가 우리 죄를 자백하면 그는 미쁘시고 의로우사 우리 죄를 사하시며 우리를 모든 불의에서 깨끗하게 하실 것이요']
+    ],
+    lead:'죄는 숨기면 커지고, 자백하면 깨끗해진다. 회개는 빛 가운데 걷는 사람의 일상이다.',
+    words:[['자백','ὁμολογέω (호몰로게오)','같은 말을 하다 — 하나님의 말씀에 맞춰 인정하다'],['미쁘시고','πιστός (피스토스)','신실하신 · 약속을 지키시는'],['깨끗하게','καθαρίζω (카타리조)','깨끗하게 · 정결하게 하다']],
+    qs:['"자백"은 내게 어떤 행동인가 — 말하기인가, 적기인가, 누군가에게 털어놓기인가?','회심 이후에도 매일 회개가 필요한 이유는 무엇인가?','오늘 하나님께 드러내야 할 작은 죄 하나는 무엇인가? (노트에는 적지 않아도 좋다)']
+  },
+  {
+    id:'v12', weekId:'w12', ref:'히브리서 10:24~25', key:'격려',
+    lines:[
+      ['24','서로 돌아보아 사랑과 선행을 격려하며'],
+      ['25','모이기를 폐하는 어떤 사람들의 습관과 같이 하지 말고 오직 권하여 그 날이 가까움을 볼수록 더욱 그리하자']
+    ],
+    lead:'공동체의 힘은 사람 수가 아니라 서로를 돌아보고 격려하는 관계에서 나온다. 모이는 것은 소망을 붙드는 방법이다.',
+    words:[['돌아보아','κατανοέω (카타노에오)','주의 깊게 살펴보다'],['격려하며','παροξυσμός (파록시스모스)','자극 · 격려'],['모이기를 폐하는','ἐγκαταλείπω (엔카탈레이포)','버리다 · 그만두다']],
+    qs:['나는 누군가를 "주의 깊게 살펴본" 마지막 순간이 언제였나?','우리 공동체에서 "모이기를 폐하는 습관"은 어떤 모습으로 나타나는가?','"그 날이 가까움을 볼수록"이라는 말은 나의 모임의 태도를 어떻게 바꾸는가?']
+  }
+];
+
+const INSTRUCTORS = [
+  ['김명철','대표'], ['김경선','사모'], ['박충성','본부장'], ['김주혜','행정팀장'],
+  ['황성령','스포츠팀장'], ['김은총','예배팀장'], ['박에녹','선교팀장'], ['교육 참가자','']
+];
+
+/* ══════════ 기초 유틸 ══════════ */
+const P = 'ieum12.';
+const $ = function(s){ return document.querySelector(s); };
+const esc = function(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+const WD = ['일','월','화','수','목','금','토'];
+function md(ds){ const p = ds.split('-'); return (+p[1]) + '/' + (+p[2]); }
+function wd(ds){ return WD[new Date(ds + 'T00:00:00Z').getUTCDay()]; }
+function dateLabel(ds){ return md(ds) + ' (' + wd(ds) + ')'; }
+
+const store = {
+  get: function(k){ try{ return localStorage.getItem(P + k); }catch(e){ return null; } },
+  set: function(k,v){ try{ localStorage.setItem(P + k, v); }catch(e){} },
+  del: function(k){ try{ localStorage.removeItem(P + k); }catch(e){} }
+};
+const DEF_DONE = { w05:1, w07:1 };
+function isDone(id){ const v = store.get('done.' + id); return v === null ? !!DEF_DONE[id] : v === '1'; }
+function setDone(id, on){ store.set('done.' + id, on ? '1' : '0'); }
+function doneCount(){ let n = 0; WEEKS.forEach(function(w){ if(isDone(w.id)) n++; }); return n; }
+function docsDoneCount(){ let n = 0; DOC_ITEMS.forEach(function(d){ if(store.get(d.key) === '1') n++; }); return n; }
+
+const KST = 9 * 3600000;
+function kstToday(){ return new Date(Date.now() + KST).toISOString().slice(0,10); }
+function dayDiff(ds){ return Math.round((Date.parse(ds + 'T00:00:00Z') - Date.parse(kstToday() + 'T00:00:00Z')) / 86400000); }
+function evStart(w){ return Date.parse(w.date + (w.time ? 'T' + w.time + ':00+09:00' : 'T00:00:00+09:00')); }
+function evEnd(w){ return w.time ? evStart(w) + 2 * 3600000 : evStart(w) + 86400000; }
+function ddayShort(ds){
+  const d = dayDiff(ds);
+  if(d > 0) return 'D-' + d;
+  if(d === 0) return '오늘';
+  return Math.abs(d) + '일 전';
+}
+
+/* ══════════ 헤더(진행률 + 다음 일정) ══════════ */
+function refreshHero(){
+  const n = doneCount(), t = WEEKS.length;
+  $('#progDone').textContent = n;
+  $('#progOf').textContent = '/' + t;
+  $('#progBar').style.width = (n / t * 100) + '%';
+  const remain = t - n, now = Date.now();
+  const nx = WEEKS.filter(function(w){ return evEnd(w) > now; })[0];
+  let cap = '남은 일정 ' + remain + '개';
+  if(nx){
+    const d = dayDiff(nx.date);
+    cap += ' · 다음 ' + (d === 0 ? '오늘' : 'D-' + d) + ' · ' + nx.label + ' ' + dateLabel(nx.date) + (nx.time ? ' ' + nx.time : '');
+  } else {
+    cap += ' · 모든 일정이 끝났어';
+  }
+  $('#progCap').textContent = cap;
+}
+
+function deadlineNextHTML(){
+  const d = dayDiff(DOC_DATE);
+  const done = docsDoneCount() === DOC_ITEMS.length;
+  let badge, cls;
+  if(done){ badge = '완료'; cls = 'ok'; }
+  else if(d < 0){ badge = '지남'; cls = 'red'; }
+  else if(d === 0){ badge = '오늘'; cls = 'amber'; }
+  else { badge = 'D-' + d; cls = 'amber'; }
+  const sub = done ? '1/3(주일) · 제출 완료' : '1/3(주일) · 목회자 추천서 · 세례증명서';
+  return '<button class="nrow" type="button" data-goto="docs">'
+    + '<span class="dbadge ' + cls + '">' + badge + '</span>'
+    + '<span class="ntext"><span class="ntopic">' + (done ? '서류 마감 — 제출 완료' : '서류 마감') + '</span><span class="nsub">' + sub + '</span></span>'
+    + '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>';
+}
+
+function renderNext(){
+  const now = Date.now();
+  const ups = WEEKS.filter(function(w){ return evEnd(w) > now; }).slice(0,3);
+  const entries = ups.map(function(w){ return {kind:'week', start:evStart(w), w:w}; });
+  entries.push({kind:'doc', start:Date.parse(DOC_DATE + 'T00:00:00+09:00')});
+  entries.sort(function(a,b){ return a.start - b.start; });
+  let h = '';
+  entries.forEach(function(e, i){
+    if(e.kind === 'doc'){ h += deadlineNextHTML(); return; }
+    const w = e.w;
+    const live = now >= evStart(w) && now < evEnd(w);
+    const d = dayDiff(w.date);
+    const btxt = live ? '지금' : (d === 0 ? '오늘' : 'D-' + d);
+    const bcls = live ? 'amber' : (i === 0 ? 'key' : '');
+    const when = dateLabel(w.date) + (w.time ? ' ' + w.time : '');
+    h += '<button class="nrow" type="button" data-open="' + w.id + '">'
+      + '<span class="dbadge ' + bcls + '">' + btxt + '</span>'
+      + '<span class="ntext"><span class="ntopic">' + esc(w.topic) + '</span>'
+      + '<span class="nsub">' + w.label + ' · ' + when + ' · ' + esc(w.speaker) + (w.role ? ' ' + esc(w.role) : '') + '</span></span>'
+      + '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg></button>';
+  });
+  $('#nextList').innerHTML = h;
+}
+
+/* ══════════ 타임라인 ══════════ */
+function rowHTML(w){
+  const done = isDone(w.id);
+  const sub = [w.speaker, w.role, w.mode].filter(Boolean).join(' · ');
+  const v = w.verses.length ? '<span class="vline">말씀 · ' + esc(w.verses.join(' / ')) + '</span>' : '';
+  const icon = done
+    ? '<svg class="glyph doneicon" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>'
+    : '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>';
+  return '<button class="row' + (done ? ' isdone' : '') + '" type="button" data-open="' + w.id + '">'
+    + '<span class="row-top"><span class="wk">' + w.label + '</span>'
+    + (w.time ? '<span class="time">' + w.time + '</span>' : '')
+    + '<span class="sp"></span>' + icon + '</span>'
+    + '<span class="topic">' + esc(w.topic) + '</span>'
+    + '<span class="sub">' + esc(sub) + '</span>' + v + '</button>';
+}
+
+function renderTimeline(){
+  const byDate = {};
+  WEEKS.forEach(function(w){ (byDate[w.date] = byDate[w.date] || []).push(w); });
+  const dates = Object.keys(byDate);
+  if(dates.indexOf(DOC_DATE) === -1) dates.push(DOC_DATE);
+  dates.sort();
+  let h = '';
+  dates.forEach(function(d){
+    const dnum = dayDiff(d);
+    h += '<div class="ghead"><h2 class="gdate">' + dateLabel(d) + '</h2><span class="gdday' + (dnum === 0 ? ' today' : '') + '">' + ddayShort(d) + '</span></div>';
+    if(d === DOC_DATE){
+      h += '<div class="card list"><button class="row dlrow" type="button" data-goto="docs">'
+        + '<span class="row-top"><span class="wk">서류</span><span class="time">마감</span><span class="sp"></span><span class="dltag" data-dlstate></span></span>'
+        + '<span class="topic">목회자 추천서 · 세례증명서 제출</span>'
+        + '<span class="sub">1/3(주일)까지 이메일 회신 제출 · 면접 시 원본 지참</span></button></div>';
+    }
+    const items = byDate[d] || [];
+    if(items.length){
+      h += '<div class="card list">' + items.map(rowHTML).join('') + '</div>';
+    }
+  });
+  $('#panel-timeline').innerHTML = h;
+  refreshDlTags();
+}
+
+function refreshRow(id){
+  const done = isDone(id);
+  document.querySelectorAll('[data-open="' + id + '"]').forEach(function(el){
+    if(!el.classList.contains('row')) return;
+    el.classList.toggle('isdone', done);
+    const svg = el.querySelector('.row-top svg');
+    if(svg){
+      svg.classList.toggle('doneicon', done);
+      svg.classList.toggle('chev', !done);
+      const use = svg.querySelector('use');
+      if(use) use.setAttribute('href', done ? '#glyph-check-circle' : '#glyph-chevron-right');
+    }
+  });
+}
+
+/* ══════════ 표 보기 ══════════ */
+function renderTable(){
+  let rows = '';
+  WEEKS.forEach(function(w){
+    const dcell = w.isCeremony ? ('수료식(' + md(w.date) + ')') : (w.label + ' (' + md(w.date) + ')');
+    const topic = '⇒ ' + esc(w.topic);
+    const sp = esc(w.speaker) + (w.role ? '<br><span class="role">(' + esc(w.role) + ')</span>' : '');
+    const tv = TABLE_VERSE[w.id];
+    if(tv){
+      rows += '<tr><td class="c">' + esc(dcell) + '</td><td class="topic-cell">' + topic + '</td><td class="c vcell">' + tv.join('<br>') + '</td><td class="c">' + sp + '</td><td></td></tr>';
+    } else {
+      rows += '<tr><td class="c">' + esc(dcell) + '</td><td class="topic-cell" colspan="2">' + topic + '</td><td class="c">' + sp + '</td><td></td></tr>';
+    }
+  });
+  $('#tblBody').innerHTML = rows;
+}
+
+/* ══════════ 강사별 보기 ══════════ */
+function renderInstructors(){
+  $('#instList').innerHTML = INSTRUCTORS.map(function(pair){
+    const name = pair[0], role = pair[1];
+    const ws = WEEKS.filter(function(w){ return w.speaker === name; });
+    const rows = ws.map(function(w){
+      const when = dateLabel(w.date) + (w.time ? ' ' + w.time : '') + (w.mode ? ' · ' + w.mode : '');
+      return '<button class="irow" type="button" data-open="' + w.id + '">'
+        + '<span class="iwk">' + w.label + '</span>'
+        + '<span class="itxt">' + esc(w.topic) + '<span class="isub">' + esc(when) + (w.verses.length ? ' · 말씀' : '') + '</span></span>'
+        + '</button>';
+    }).join('');
+    return '<div class="card inst">'
+      + '<div class="inst-head"><span class="inst-name">' + esc(name) + '</span>'
+      + (role ? '<span class="inst-role">' + esc(role) + '</span>' : '')
+      + '<span class="inst-count">' + ws.length + '강</span></div>'
+      + '<div>' + rows + '</div></div>';
+  }).join('');
+}
+
+/* ══════════ 말씀 카드 ══════════ */
+function renderVerses(){
+  $('#verseList').innerHTML = VERSES.map(function(v){
+    const w = WEEKS.find(function(x){ return x.id === v.weekId; });
+    const lines = v.lines.map(function(l){ return '<span class="vp"><span class="vn">' + esc(l[0]) + '</span>' + esc(l[1]) + '</span>'; }).join('');
+    const words = v.words.map(function(x){ return '<div><b>' + esc(x[0]) + '</b> <span>' + esc(x[1]) + '</span> — ' + esc(x[2]) + '</div>'; }).join('');
+    const qs = v.qs.map(function(q){ return '<li>' + esc(q) + '</li>'; }).join('');
+    const meta = w.label + ' · ' + w.topic + ' · ' + w.speaker + (w.role ? ' ' + w.role : '');
+    return '<article class="card verse" id="vc-' + v.id + '">'
+      + '<div class="vhead"><div class="vref">' + esc(v.ref) + '</div><span class="vkey">' + esc(v.key) + '</span></div>'
+      + '<div class="vtext">' + lines + '</div>'
+      + '<div class="vmeta">' + esc(meta) + '</div>'
+      + '<button class="vmore" type="button" aria-expanded="false" data-vmore="' + v.id + '">묵상 질문 · 핵심 단어 <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg></button>'
+      + '<div class="vdetail" id="vd-' + v.id + '" hidden>'
+      + '<p class="vlead">' + esc(v.lead) + '</p>'
+      + '<h4>핵심 단어</h4><div class="words">' + words + '</div>'
+      + '<h4>묵상 질문</h4><ol class="vq">' + qs + '</ol>'
+      + '</div></article>';
+  }).join('');
+}
+
+function toggleVerse(btn, force){
+  const id = btn.dataset.vmore;
+  const open = force === true ? true : btn.getAttribute('aria-expanded') !== 'true';
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const d = document.getElementById('vd-' + id);
+  if(d) d.hidden = !open;
+}
+
+/* ══════════ 서류·체크리스트 ══════════ */
+function renderDocs(){
+  $('#docList').innerHTML = DOC_ITEMS.map(function(d){
+    const on = store.get(d.key) === '1';
+    return '<button class="chkrow" type="button" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '" data-doc="' + d.key + '">'
+      + '<span class="box"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>'
+      + '<span class="ctxt">' + esc(d.text) + '</span></button>';
+  }).join('');
+  const dm = $('#docMemo');
+  dm.value = store.get('memo.docs') || '';
+  refreshDocs();
+}
+
+function refreshDocs(){
+  const n = docsDoneCount();
+  $('#docCount').textContent = n + '/' + DOC_ITEMS.length;
+  const dd = $('#docDday'), d = dayDiff(DOC_DATE);
+  let txt, cls = 'docbig';
+  if(n === DOC_ITEMS.length){ txt = '완료'; cls += ' ok'; }
+  else if(d > 0){ txt = 'D-' + d; cls += ' amber'; }
+  else if(d === 0){ txt = '오늘'; cls += ' amber'; }
+  else { txt = '지남'; cls += ' red'; }
+  dd.textContent = txt; dd.className = cls;
+}
+
+function refreshDlTags(){
+  const done = docsDoneCount() === DOC_ITEMS.length;
+  const d = dayDiff(DOC_DATE);
+  const txt = done ? '완료' : (d < 0 ? '마감 지남' : (d === 0 ? '오늘 마감' : 'D-' + d));
+  const cls = done ? 'ok' : (d < 0 ? 'red' : 'amber');
+  document.querySelectorAll('[data-dlstate]').forEach(function(el){
+    el.textContent = txt;
+    el.className = 'dltag ' + cls;
+  });
+}
+
+function flashSaved(el){
+  if(!el) return;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t = setTimeout(function(){ el.classList.remove('on'); }, 1400);
+}
+
+/* ══════════ 탭 ══════════ */
+function switchTab(name){
+  if(!document.getElementById('panel-' + name)) name = 'timeline';
+  document.querySelectorAll('.tab').forEach(function(b){
+    const on = b.dataset.tab === name;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.panel').forEach(function(p){ p.hidden = p.id !== 'panel-' + name; });
+  try{ sessionStorage.setItem(P + 'tab', name); }catch(e){}
+  window.scrollTo(0, 0);
+}
+
+/* ══════════ 상세 시트 ══════════ */
+let sheetId = null;
+const sheet = $('#sheet'), scrim = $('#scrim');
+
+function syncSheetState(w){
+  const done = isDone(w.id), st = $('#shState');
+  st.className = 'state';
+  if(done){ st.textContent = '완료'; st.classList.add('done'); }
+  else {
+    const d = dayDiff(w.date);
+    if(d < 0){ st.textContent = '지나간 일정'; st.classList.add('miss'); }
+    else if(d === 0){ st.textContent = '오늘'; st.classList.add('now'); }
+    else { st.textContent = '예정'; }
+  }
+  const btn = $('#shToggle');
+  if(done){
+    btn.className = 'primary done';
+    btn.innerHTML = '<svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>완료 해제';
+  } else {
+    btn.className = 'primary';
+    btn.textContent = w.isCeremony ? '수료식 완료로 표시' : '수강 완료로 표시';
+  }
+}
+
+function openSheet(id){
+  const w = WEEKS.find(function(x){ return x.id === id; });
+  if(!w) return;
+  sheetId = id;
+  $('#shWeek').textContent = w.label;
+  $('#shTitle').textContent = w.topic;
+  const meta = [
+    ['날짜', dateLabel(w.date)],
+    ['시간', w.time || '미정'],
+    ['방식', w.mode || '미정'],
+    ['강사', w.speaker + (w.role ? ' · ' + w.role : '')]
+  ];
+  $('#shMeta').innerHTML = meta.map(function(m){ return '<div><dt>' + m[0] + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('');
+  const vEl = $('#shVerse');
+  if(w.verses.length){
+    const vid = VERSES.find(function(v){ return v.weekId === w.id; });
+    vEl.innerHTML = '<span class="vl">말씀</span><span class="vval">' + esc(w.verses.join(' / ')) + '</span>'
+      + (vid ? '<button class="linkbtn" type="button" data-goverse="' + vid.id + '">말씀 카드</button>' : '');
+    vEl.hidden = false;
+  } else { vEl.hidden = true; vEl.innerHTML = ''; }
+  const nEl = $('#shNote');
+  if(w.note){ nEl.textContent = w.note; nEl.hidden = false; } else { nEl.hidden = true; nEl.textContent = ''; }
+  const memo = $('#shMemo');
+  memo.value = store.get('memo.' + id) || '';
+  memo.placeholder = w.isCeremony ? '수료식·발표회 소감, 기억할 것…' : '강의 들으면서 기억할 것, 느낀 점…';
+  $('#shSaved').classList.remove('on');
+  syncSheetState(w);
+  scrim.classList.add('show');
+  sheet.classList.add('show');
+  sheet.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeSheet(){
+  scrim.classList.remove('show');
+  sheet.classList.remove('show');
+  sheet.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+  sheetId = null;
+}
+
+function gotoVerse(vid){
+  closeSheet();
+  switchTab('verses');
+  const card = document.getElementById('vc-' + vid);
+  if(card){
+    const btn = card.querySelector('[data-vmore]');
+    if(btn && btn.getAttribute('aria-expanded') !== 'true') toggleVerse(btn, true);
+    card.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+}
+
+/* ══════════ 이미지 크게 보기 ══════════ */
+const IMG_SRC = 'ieum_12week_curriculum_final_20261231_v2.png';
+const DL_NAME = '이음_12주_커리큘럼_확정표_2026-12-31.png';
+const lb = $('#lightbox'), lbImg = $('#lbImg'), lbScroll = $('#lbScroll');
+let lbBase = 0, lbZoom = 1;
+
+function applyZoom(){
+  lbImg.style.width = Math.round(lbBase * lbZoom) + 'px';
+  $('#lbPct').textContent = Math.round(lbZoom * 100) + '%';
+}
+function openLb(){
+  lbZoom = 1;
+  lbBase = Math.min(lbScroll.clientWidth - 24, 1100);
+  applyZoom();
+  lb.classList.add('show');
+  lb.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(){
+  lb.classList.remove('show');
+  lb.setAttribute('aria-hidden', 'true');
+  if(!sheet.classList.contains('show')) document.body.style.overflow = '';
+}
+
+function downloadImage(){
+  const fallback = function(){
+    const a = document.createElement('a');
+    a.href = IMG_SRC; a.download = DL_NAME;
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+  try{
+    fetch(IMG_SRC).then(function(r){ if(!r.ok) throw new Error('fetch'); return r.blob(); }).then(function(b){
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a');
+      a.href = u; a.download = DL_NAME;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(u); }, 30000);
+    }).catch(function(){ fallback(); });
+  }catch(e){ fallback(); }
+}
+
+/* ══════════ 이벤트 ══════════ */
+document.addEventListener('click', function(e){
+  const t = e.target;
+  const open = t.closest('[data-open]');
+  if(open){ openSheet(open.dataset.open); return; }
+  const go = t.closest('[data-goto]');
+  if(go){ switchTab(go.dataset.goto); return; }
+  const doc = t.closest('[data-doc]');
+  if(doc){
+    const key = doc.dataset.doc;
+    const on = doc.getAttribute('aria-checked') !== 'true';
+    store.set(key, on ? '1' : '0');
+    doc.setAttribute('aria-checked', on ? 'true' : 'false');
+    refreshDocs(); renderNext(); refreshDlTags();
+    return;
+  }
+  const vm = t.closest('[data-vmore]');
+  if(vm){ toggleVerse(vm); return; }
+  const gv = t.closest('[data-goverse]');
+  if(gv){ gotoVerse(gv.dataset.goverse); return; }
+  const tab = t.closest('.tab');
+  if(tab){ switchTab(tab.dataset.tab); return; }
+});
+
+$('#shClose').addEventListener('click', closeSheet);
+scrim.addEventListener('click', closeSheet);
+
+$('#shToggle').addEventListener('click', function(){
+  if(!sheetId) return;
+  const w = WEEKS.find(function(x){ return x.id === sheetId; });
+  const on = !isDone(w.id);
+  setDone(w.id, on);
+  syncSheetState(w);
+  refreshRow(w.id);
+  refreshHero();
+});
+
+let memoT = null;
+$('#shMemo').addEventListener('input', function(e){
+  if(!sheetId) return;
+  const id = sheetId, val = e.target.value;
+  clearTimeout(memoT);
+  memoT = setTimeout(function(){
+    if(val.trim() === '') store.del('memo.' + id);
+    else store.set('memo.' + id, val);
+    flashSaved($('#shSaved'));
+  }, 250);
+});
+
+let docMemoT = null;
+$('#docMemo').addEventListener('input', function(e){
+  const val = e.target.value;
+  clearTimeout(docMemoT);
+  docMemoT = setTimeout(function(){
+    if(val.trim() === '') store.del('memo.docs');
+    else store.set('memo.docs', val);
+    flashSaved($('#docSaved'));
+  }, 250);
+});
+
+$('#thumbBtn').addEventListener('click', openLb);
+$('#openImg').addEventListener('click', openLb);
+$('#dlImg').addEventListener('click', downloadImage);
+$('#lbDl').addEventListener('click', downloadImage);
+$('#lbClose').addEventListener('click', closeLb);
+$('#lbIn').addEventListener('click', function(){ lbZoom = Math.min(3, lbZoom + 0.5); applyZoom(); });
+$('#lbOut').addEventListener('click', function(){ lbZoom = Math.max(1, lbZoom - 0.5); applyZoom(); });
+lb.addEventListener('click', function(e){ if(e.target === lb || e.target === lbScroll) closeLb(); });
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape'){
+    if(lb.classList.contains('show')) closeLb();
+    else if(sheet.classList.contains('show')) closeSheet();
+  }
+});
+
+document.addEventListener('visibilitychange', function(){
+  if(document.hidden) return;
+  renderNext(); renderTimeline(); refreshHero(); refreshDocs();
+});
+
+/* ══════════ 시작 ══════════ */
+renderNext();
+renderTimeline();
+renderTable();
+renderInstructors();
+renderVerses();
+renderDocs();
+refreshHero();
+
+let initTab = 'timeline';
+try{ initTab = sessionStorage.getItem(P + 'tab') || 'timeline'; }catch(e){}
+switchTab(initTab);
+
+})();
+</script>
+</body>
+</html>
