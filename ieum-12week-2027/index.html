@@ -12,7 +12,7 @@
   --ground:#F6F7F9; --card:#FFFFFF; --fill:#F3F4F6;
   --text:#111214; --quiet:#6B7078; --faint:#9AA0A8;
   --key:#000000; --on-key:#FFFFFF;
-  --green:#1a7f37; --amber:#8a5a00; --red:#c62828;
+  --green:#1a7f37; --amber:#8a5a00; --red:#c62828; --acc:#8a5a00;
   --r:20px; --rs:12px;
 }
 @media (prefers-color-scheme: dark){
@@ -20,7 +20,7 @@
     --ground:#101114; --card:#1B1D22; --fill:rgb(255 255 255 / .07);
     --text:#F4F5F7; --quiet:#B6BAC4; --faint:#7E8490;
     --key:#F4F5F7; --on-key:#111214;
-    --green:#4ac26b; --amber:#e3b341; --red:#ff7b72;
+    --green:#4ac26b; --amber:#e3b341; --red:#ff7b72; --acc:#e3b341;
   }
 }
 *{box-sizing:border-box}
@@ -225,6 +225,8 @@ textarea::placeholder{color:var(--faint);}
 .primary{width:100%; min-height:52px; border-radius:16px; background:var(--key); color:var(--on-key); font-size:16px; font-weight:800; display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; transition:transform .12s ease-out;}
 .primary:active{transform:scale(.98)}
 .primary.done{background:var(--fill); color:var(--text);}
+.primary.rec{background:var(--key); color:var(--on-key); text-decoration:none;}
+.row .vline.rec{color:var(--acc); font-weight:700;}
 
 /* ── lightbox ── */
 .lightbox{position:fixed; inset:0; z-index:60; background:#0a0b0d; display:flex; flex-direction:column; opacity:0; visibility:hidden; transition:opacity .18s ease-out, visibility 0s linear .18s;}
@@ -242,6 +244,17 @@ textarea::placeholder{color:var(--faint);}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="glyph-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.4l2.8 2.8L16 9.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24"><path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
 <div class="wrap">
 
   <header class="card hero">
@@ -338,6 +351,7 @@ textarea::placeholder{color:var(--faint);}
   <h2 id="shTitle"></h2>
   <dl class="meta" id="shMeta"></dl>
   <div class="shverse" id="shVerse" hidden></div>
+  <a class="primary rec" id="shRecord" hidden></a>
   <p class="note" id="shNote" hidden></p>
   <div class="frow"><label class="flabel" for="shMemo">내 메모</label><span class="saved" id="shSaved">저장됨</span></div>
   <textarea id="shMemo" rows="4" placeholder="강의 들으면서 기억할 것, 느낀 점…"></textarea>
@@ -367,7 +381,7 @@ textarea::placeholder{color:var(--faint);}
 const WEEKS = [
   {id:'w05', week:5,  label:'5주차',  date:'2026-12-29', time:'21:00', mode:'카톡 페이스톡', topic:'팀 사역의 의미 = "왜" 연합 해야 하는가?', speaker:'황성령', role:'스포츠팀장', verses:[], note:''},
   {id:'w07', week:7,  label:'7주차',  date:'2026-12-29', time:'21:40', mode:'카톡 페이스톡', topic:'"나의 정체성과 사명" = "나는 누구인가?"', speaker:'김은총', role:'예배팀장', verses:[], note:'준비물 없음 · 강의/교육자가 중요하게 생각하는 것 메모 권장'},
-  {id:'w09', week:9,  label:'9주차',  date:'2027-01-01', time:'21:00', mode:'',           topic:'"이음의 선교 방향"', speaker:'박에녹', role:'선교팀장', verses:[], note:''},
+  {id:'w09', week:9,  label:'9주차',  date:'2027-01-01', time:'21:00', mode:'',           topic:'"이음의 선교 방향"', speaker:'박에녹', role:'선교팀장', verses:[], note:'2027-01-01 마무리 구간 기록이 있어요 — 선교 핵심 정리·마침 기도·마무리 인사(본 강의는 미녹음).', record:'week09.html', recordLabel:'9주차 선교 · 마무리 구간 통합 기록 보기'},
   {id:'w04', week:4,  label:'4주차',  date:'2027-01-02', time:'19:00', mode:'',           topic:'사명 = "왜" 우리가 해야 하는가?', speaker:'김주혜', role:'행정팀장', verses:[], note:''},
   {id:'w02', week:2,  label:'2주차',  date:'2027-01-02', time:'19:40', mode:'',           topic:'이음커뮤니티 소개 = "왜" 이음인가?', speaker:'박충성', role:'본부장', verses:[], note:''},
   {id:'w06', week:6,  label:'6주차',  date:'2027-01-04', time:'',      mode:'온라인',     topic:'예배의 본질 = 예배는 삶이다.', speaker:'김명철', role:'대표', verses:['로마서 12:1','요한복음 4:22~24'], note:''},
@@ -453,7 +467,7 @@ const store = {
   set: function(k,v){ try{ localStorage.setItem(P + k, v); }catch(e){} },
   del: function(k){ try{ localStorage.removeItem(P + k); }catch(e){} }
 };
-const DEF_DONE = { w05:1, w07:1 };
+const DEF_DONE = { w05:1, w07:1, w09:1 };
 function isDone(id){ const v = store.get('done.' + id); return v === null ? !!DEF_DONE[id] : v === '1'; }
 function setDone(id, on){ store.set('done.' + id, on ? '1' : '0'); }
 function doneCount(){ let n = 0; WEEKS.forEach(function(w){ if(isDone(w.id)) n++; }); return n; }
@@ -533,6 +547,7 @@ function rowHTML(w){
   const done = isDone(w.id);
   const sub = [w.speaker, w.role, w.mode].filter(Boolean).join(' · ');
   const v = w.verses.length ? '<span class="vline">말씀 · ' + esc(w.verses.join(' / ')) + '</span>' : '';
+  const rec = w.record ? '<span class="vline rec">기록 · ' + esc(w.recordLabel || '기록 보기') + ' →</span>' : '';
   const icon = done
     ? '<svg class="glyph doneicon" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>'
     : '<svg class="glyph chev" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>';
@@ -541,7 +556,7 @@ function rowHTML(w){
     + (w.time ? '<span class="time">' + w.time + '</span>' : '')
     + '<span class="sp"></span>' + icon + '</span>'
     + '<span class="topic">' + esc(w.topic) + '</span>'
-    + '<span class="sub">' + esc(sub) + '</span>' + v + '</button>';
+    + '<span class="sub">' + esc(sub) + '</span>' + v + rec + '</button>';
 }
 
 function renderTimeline(){
@@ -750,6 +765,12 @@ function openSheet(id){
       + (vid ? '<button class="linkbtn" type="button" data-goverse="' + vid.id + '">말씀 카드</button>' : '');
     vEl.hidden = false;
   } else { vEl.hidden = true; vEl.innerHTML = ''; }
+  const recEl = $('#shRecord');
+  if(w.record){
+    recEl.href = w.record;
+    recEl.innerHTML = esc(w.recordLabel || '기록 보기') + ' <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>';
+    recEl.hidden = false;
+  } else { recEl.hidden = true; recEl.removeAttribute('href'); recEl.textContent = ''; }
   const nEl = $('#shNote');
   if(w.note){ nEl.textContent = w.note; nEl.hidden = false; } else { nEl.hidden = true; nEl.textContent = ''; }
   const memo = $('#shMemo');

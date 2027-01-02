@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F4EF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0D10" media="(prefers-color-scheme: dark)">
+<title>이음 스탭 9주차 · 선교 — 이음 12주 커리큘럼</title>
+<style>
+/* 이음 스탭 9주차 · 선교 — 공개용 마무리 구간 기록
+   이음 12주 커리큘럼(ieum-12week-2027)의 9주차 기록 페이지.
+   검은 표지(#0B0D10)와 옐로 인덱스(#FACC15) — 개인 대화·원본 전사문은 넣지 않은 공개 요약본. */
+:root{
+  --ground:#F5F4EF; --card:#FFFFFF; --fill:#EFEEE7;
+  --text:#111318; --quiet:#5D616A; --faint:#8A8F98;
+  --acc:#8A6D00;
+  --yellow:#FACC15; --on-yellow:#0B0D10; --ink:#0B0D10;
+  --ring:#8A6D00;
+  --r:20px; --rs:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ground:#0B0D10; --card:#15181D; --fill:rgba(255,255,255,.07);
+    --text:#F4F5F7; --quiet:#B4B9C2; --faint:#7C828D;
+    --acc:#FACC15;
+    --yellow:#FACC15; --on-yellow:#0B0D10; --ink:#0B0D10;
+    --ring:#FACC15;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ground); color:var(--text);
+  font-family:Pretendard, 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif;
+  font-size:15px; line-height:1.6; font-variant-numeric:tabular-nums;
+  word-break:keep-all; overflow-wrap:break-word; -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; appearance:none; -webkit-appearance:none;}
+h1,h2,h3,p,ul,ol,dl,dd,dt,figure,blockquote{margin:0; padding:0}
+ul,ol{list-style:none}
+a{color:inherit}
+.wrap{max-width:720px; margin:0 auto; padding:14px 16px calc(40px + env(safe-area-inset-bottom));}
+@media (min-width:820px){ .wrap{max-width:840px; padding-top:24px;} }
+
+/* ── 돌아가기 ── */
+.back{
+  display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 4px;
+  font-size:13.5px; font-weight:700; color:var(--acc); text-decoration:none;
+}
+.back::before{content:"←"; font-weight:700;}
+.back:focus-visible{outline:2px solid var(--ring); outline-offset:2px; border-radius:8px;}
+
+/* ── hero (검은 표지) ── */
+.hero{
+  background:var(--ink); color:#F4F5F7; border-radius:var(--r);
+  padding:22px 20px 20px; display:flex; flex-direction:column; gap:10px;
+}
+.badge{
+  align-self:flex-start; background:var(--yellow); color:var(--on-yellow);
+  font-size:12.5px; font-weight:800; letter-spacing:-.01em;
+  padding:5px 11px; border-radius:999px; line-height:1.4;
+}
+.hero h1{font-size:26px; font-weight:800; letter-spacing:-.02em; line-height:1.22; text-wrap:balance; margin-top:2px;}
+.hsub{font-size:13.5px; color:rgba(255,255,255,.70); font-weight:500;}
+.hdesc{font-size:14px; color:rgba(255,255,255,.86); line-height:1.65; margin-top:4px;}
+.hdesc strong{color:var(--yellow); font-weight:700;}
+.hstats{display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; margin-top:8px;}
+.hstats > div{background:rgba(255,255,255,.08); border-radius:var(--rs); padding:9px 12px;}
+.hstats dt{font-size:11.5px; color:rgba(255,255,255,.62); line-height:1.3;}
+.hstats dd{font-size:13.5px; font-weight:700; line-height:1.45; color:#F4F5F7;}
+@media (min-width:620px){ .hstats{grid-template-columns:repeat(4,1fr);} }
+
+/* ── main tabs ── */
+.tabs{
+  position:sticky; top:0; z-index:20; display:flex; gap:8px; overflow-x:auto;
+  margin:10px -16px 0; padding:10px 16px; background:var(--ground);
+  scrollbar-width:none; -webkit-overflow-scrolling:touch;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto; min-height:44px; padding:0 16px; border-radius:999px;
+  background:var(--fill); color:var(--quiet); font-size:14.5px; font-weight:700;
+  display:inline-flex; align-items:center; white-space:nowrap;
+  transition:transform .12s ease-out;
+}
+.tab:active{transform:scale(.96)}
+.tab.on{background:var(--yellow); color:var(--on-yellow); font-weight:800;}
+.tab:focus-visible, .pitem:focus-visible, .linkbtn:focus-visible{outline:2px solid var(--ring); outline-offset:2px;}
+.panel{display:flex; flex-direction:column; gap:14px; padding-top:6px; scroll-margin-top:72px;}
+
+/* ── cards ── */
+.card{background:var(--card); border-radius:var(--r); padding:18px; display:flex; flex-direction:column; gap:10px;}
+.card h2{font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.35; text-wrap:balance;}
+.card h3{font-size:15.5px; font-weight:800; letter-spacing:-.01em; line-height:1.4;}
+.lead{font-size:15.5px; font-weight:700; line-height:1.55;}
+.quote{
+  background:var(--fill); border-radius:var(--rs); padding:11px 13px;
+  font-size:14.5px; line-height:1.72; color:var(--text);
+}
+.src{font-size:12.5px; color:var(--quiet); line-height:1.5;}
+.note{font-size:12.5px; color:var(--quiet); line-height:1.55;}
+
+.pts{display:flex; flex-direction:column; gap:8px;}
+.pts li{position:relative; padding-left:16px; font-size:14.5px; line-height:1.6;}
+.pts li::before{content:""; position:absolute; left:2px; top:.62em; width:6px; height:6px; border-radius:2px; background:var(--yellow); outline:1px solid rgba(11,13,16,.14); outline-offset:0;}
+@media (prefers-color-scheme: dark){ .pts li::before{outline-color:rgba(255,255,255,.18);} }
+.closing{font-size:14px; font-weight:700; color:var(--acc);}
+
+.scope{display:flex; flex-direction:column; gap:10px;}
+.scope > div{display:grid; grid-template-columns:86px 1fr; gap:10px; align-items:start;}
+.scope dt{font-size:12.5px; font-weight:700; color:var(--quiet); padding-top:2px;}
+.scope dd{font-size:14px; line-height:1.6;}
+
+/* ── timeline ── */
+.pintro{font-size:13.5px; color:var(--quiet); line-height:1.6; padding:0 2px;}
+.timeline{display:flex; flex-direction:column; gap:12px;}
+.tl{background:var(--card); border-radius:var(--r); padding:16px 16px 15px; display:flex; flex-direction:column; gap:9px;}
+.tl-top{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+.t{font-size:12.5px; font-weight:700; color:var(--quiet); letter-spacing:.01em;}
+.src-tag{font-size:11.5px; font-weight:800; padding:4px 9px; border-radius:999px; line-height:1.3; white-space:nowrap;}
+.src-tag.both{background:var(--yellow); color:var(--on-yellow);}
+.src-tag.solo{background:var(--fill); color:var(--quiet);}
+.tl p.line{font-size:14.5px; line-height:1.7;}
+.tl p.line + p.line{margin-top:4px;}
+.who{font-size:12.5px; font-weight:800; color:var(--acc); margin-right:4px;}
+.foot{font-size:12px; color:var(--quiet); line-height:1.6; padding:2px 2px 0;}
+
+/* ── prayer checklist ── */
+.card-head{display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.count{font-size:13px; font-weight:800; color:var(--quiet); background:var(--fill); border-radius:999px; padding:4px 11px; line-height:1.4; white-space:nowrap;}
+.prayers{display:flex; flex-direction:column; gap:8px; margin-top:2px;}
+.pitem{
+  display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left;
+  background:var(--fill); border-radius:14px; padding:13px 13px 13px 12px; min-height:56px;
+  transition:transform .12s ease-out;
+}
+.pitem:active{transform:scale(.985)}
+.box{flex:none; width:24px; height:24px; margin-top:1px; border-radius:8px; border:1.5px solid var(--quiet); position:relative; transition:background .14s ease-out, border-color .14s ease-out;}
+.pitem.on .box{background:var(--yellow); border-color:var(--yellow);}
+.pitem.on .box::after{
+  content:""; position:absolute; left:7.5px; top:4px; width:6px; height:11px;
+  border:solid var(--on-yellow); border-width:0 2.4px 2.4px 0; transform:rotate(42deg);
+}
+.ptext{display:flex; flex-direction:column; gap:3px; min-width:0;}
+.ptext b{font-size:14.5px; font-weight:700; line-height:1.45;}
+.ptext small{font-size:12.5px; color:var(--quiet); line-height:1.5;}
+.pitem.on .ptext b{color:var(--quiet); text-decoration:line-through; text-decoration-thickness:1.5px; text-decoration-color:var(--faint);}
+.linkbtn{
+  align-self:flex-start; min-height:44px; display:inline-flex; align-items:center; gap:6px;
+  font-size:13.5px; font-weight:700; color:var(--acc); padding:0 2px; text-decoration:none;
+}
+.linkbtn::after{content:"→"; font-weight:700;}
+.linkbtn:active{transform:scale(.97)}
+
+/* ── schedule ── */
+.sched{display:flex; flex-direction:column; gap:9px;}
+.sched li{display:grid; grid-template-columns:106px 1fr; gap:10px; align-items:start;}
+.d{font-size:12.5px; font-weight:800; border-radius:999px; padding:5px 10px; line-height:1.35; text-align:center; background:var(--fill); color:var(--text); white-space:nowrap;}
+.sbody{font-size:14px; line-height:1.55; padding-top:3px;}
+.sbody b{font-weight:800;}
+
+/* ── footer ── */
+.pagefoot{font-size:12px; color:var(--faint); text-align:center; margin:24px 0 0; line-height:1.7;}
+.pagefoot a{color:var(--acc); font-weight:700; text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="./">이음 12주 커리큘럼</a>
+
+  <header class="hero">
+    <p class="badge">마무리 구간 기록 · 본 강의 미녹음</p>
+    <h1>이음 스탭 9주차 · 선교</h1>
+    <p class="hsub">2027-01-01 (금) · 박에녹 팀장님 · 마무리 구간 통합 기록</p>
+    <p class="hdesc">9주차 교육(주제: 이음의 선교 방향)의 <strong>마무리 구간</strong>을 기록했습니다. 선교 핵심 정리 → 마침 기도 → 마무리·기념사진 순서이며, 본 강의 앞부분은 녹음되지 않아 넣지 않았습니다.</p>
+    <dl class="hstats">
+      <div><dt>날짜</dt><dd>2027-01-01 (금)</dd></div>
+      <div><dt>담당</dt><dd>박에녹 · 선교팀장</dd></div>
+      <div><dt>주제</dt><dd>이음의 선교 방향</dd></div>
+      <div><dt>기록 범위</dt><dd>마무리 구간</dd></div>
+    </dl>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="보기 선택">
+    <button class="tab on" role="tab" aria-selected="true" data-tab="summary">요약</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="timeline">타임라인</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="prayer">기도 제목</button>
+  </nav>
+
+  <main>
+    <!-- ══ 요약 ══ -->
+    <section class="panel" id="panel-summary" role="tabpanel" aria-label="요약">
+      <article class="card">
+        <h2>선교의 본질</h2>
+        <p class="lead">우리 모두는 선교사로서의 임무를 받은 사람들.</p>
+        <div class="quote">“우리의 삶의 현장에서 — 정읍에 사는 사람들은 정읍에서 — 각자의 지역 또는 각자의 직장이나 학교에서 선교사적인 삶을 살아야 된다.”</div>
+        <div class="quote">“그거는 모든 민족이 구원을 얻기까지 계속해서 지속되어야 된다.”</div>
+        <p class="src">질문 “선교가 무엇이냐 물어보면 뭐라고 대답할까요?” → “평생 하는”</p>
+      </article>
+
+      <article class="card">
+        <h2>이음커뮤니티 정체성</h2>
+        <p class="lead">정읍에서 하는 선교 단체. 캠프·풋살 대회만이 아니라 —</p>
+        <div class="quote">“그 안에서 복음을 전하고, 또 저도 그 안에서 예수님을 만나고 이렇게 신앙을 하고 있으니까, 되게 선한 영향력을 끼치고 있는 이음 커뮤니티인 것 — 사역자를 배출한 거니까.”</div>
+      </article>
+
+      <article class="card">
+        <h2>마침 기도 포인트</h2>
+        <ul class="pts">
+          <li>선교를 잘 해내고 감당할 수 있도록</li>
+          <li>각자의 위치(대학원·고등학교·삶의 현장)에서 복음을 전하는 선교사로서의 사명을 감당하도록</li>
+          <li>단기 선교 준비 — 재정·환경 여건·모든 상황 가운데 주님의 뜻대로 준비되도록</li>
+          <li>2027년 새해 — 주님이 원하는 삶, 주님의 뜻대로 살아가는 삶을 살도록</li>
+        </ul>
+        <p class="closing">“예수님의 이름으로 기도드립니다.”</p>
+      </article>
+
+      <article class="card">
+        <h2>이 기록의 범위</h2>
+        <dl class="scope">
+          <div><dt>담긴 것</dt><dd>선교 핵심 정리, 이음커뮤니티 정체성, 마침 기도, 마무리 인사와 기념사진</dd></div>
+          <div><dt>담기지 않은 것</dt><dd>9주차 본 강의 앞부분 — 마무리 구간만 녹음되어 앞부분은 넣지 않았습니다.</dd></div>
+          <div><dt>공개본</dt><dd>선교 가르침과 기도 제목만 담은 요약본입니다. 개인 대화와 원본 전사문 전문은 공개 페이지에서 뺐습니다.</dd></div>
+          <div><dt>기록 방식</dt><dd>두 개의 전사본을 대조해 STT 오인식만 바로잡은 통합 정리본</dd></div>
+        </dl>
+        <p class="note">본 강의 앞부분은 추정해 채우지 않았습니다.</p>
+      </article>
+    </section>
+
+    <!-- ══ 타임라인 ══ -->
+    <section class="panel" id="panel-timeline" role="tabpanel" aria-label="타임라인" hidden>
+      <p class="pintro">두 전사본에서 겹치는 대목을 대조해 내용 순서대로 정리했습니다.</p>
+
+      <ol class="timeline">
+        <li class="tl">
+          <div class="tl-top"><span class="t">00:04–00:47</span><span class="src-tag solo">앞부분</span></div>
+          <h3>선교, 뭐라고 대답할까?</h3>
+          <p class="line"><b class="who">팀장</b>“선교가 무엇이냐 물어보면 뭐라고 대답할까요?”</p>
+          <p class="line"><b class="who">교육생</b>“어, 평생 하는—”</p>
+          <p class="line"><b class="who">팀장</b>“평생 하는 거, OK. 간단하게 정리해 주면, 우리 모두는 선교사로서의 임무를 받은 사람들이고, 우리의 삶의 현장에서 — 뭐, 정읍에 사는 사람들은 정읍에서 — 각자의 지역 또는 각자의 직장이나 학교에서 선교사적인 삶을 살아야 된다.”</p>
+        </li>
+
+        <li class="tl">
+          <div class="tl-top"><span class="t">00:47</span><span class="src-tag both">공통</span></div>
+          <h3>모든 민족이 구원을 얻기까지</h3>
+          <p class="line"><b class="who">팀장</b>“선교사로서의. 그리고 그거는 모든 민족이 구원을 얻기까지 계속해서 지속되어야 된다. 이 정도면 좋을 것 같아. 이렇게 대답하면 목사님 좋아하실 것 같은데.”</p>
+        </li>
+
+        <li class="tl">
+          <div class="tl-top"><span class="t">01:02</span><span class="src-tag both">공통</span></div>
+          <h3>이음커뮤니티의 정체성</h3>
+          <p class="line"><b class="who">팀장</b>“그러니까 이음 커뮤니티도 정읍에서 이제 하고 있는 선교 단체인 거죠. 이음 커뮤니티의 정체성이 그냥 캠프하고 풋살 대회하고 이런 게 아니라, 그 안에서 이제 복음을 전하고, 또 저도 그 안에서 예수님을 만나고 이렇게 신앙을 하고 있으니까, 되게 선한 영향력을 끼치고 있는 이음 커뮤니티인 것 — 사역자를 배출한 거니까.”</p>
+        </li>
+
+        <li class="tl">
+          <div class="tl-top"><span class="t">01:43</span><span class="src-tag both">공통</span></div>
+          <h3>기도로 마무리</h3>
+          <p class="line"><b class="who">팀장</b>“좋습니다. 질문 없으시면 기도하고 마무리할까요? 제가 기도하겠습니다.”</p>
+        </li>
+
+        <li class="tl">
+          <div class="tl-top"><span class="t">01:53–03:03</span><span class="src-tag both">공통</span></div>
+          <h3>마침 기도</h3>
+          <ul class="pts">
+            <li>선교를 잘 해내고 감당할 수 있도록</li>
+            <li>각자의 위치에서 복음을 전하는 선교사로서의 사명을 감당하도록</li>
+            <li>단기 선교 준비 — 재정·환경 여건·모든 상황 가운데 주님의 뜻대로</li>
+            <li>2027년 새해 — 주님이 원하는 삶, 주님의 뜻대로 살아가는 삶을 살도록</li>
+          </ul>
+          <p class="line"><b class="who">팀장</b>“예수님의 이름으로 기도드립니다.”</p>
+        </li>
+
+        <li class="tl">
+          <div class="tl-top"><span class="t">03:03–03:46</span><span class="src-tag both">공통</span></div>
+          <h3>마무리 인사와 기념사진</h3>
+          <p class="line"><b class="who">팀장</b>“고생하였습니다.”</p>
+          <p class="line"><b class="who">팀장</b>“사진 한 번만. 하나, 둘, 셋. 오케이, 찍었습니다.”</p>
+        </li>
+      </ol>
+
+      <p class="foot">시각은 두 전사본 중 앞선 녹음 기준입니다. 마무리 대화 중 개인적인 안부는 공개본에서 뺐습니다.</p>
+    </section>
+
+    <!-- ══ 기도 제목 ══ -->
+    <section class="panel" id="panel-prayer" role="tabpanel" aria-label="기도 제목" hidden>
+      <article class="card">
+        <div class="card-head">
+          <h2>마침 기도 제목</h2>
+          <span class="count" id="prayerCount">0 / 4</span>
+        </div>
+        <p class="note">마침 기도에서 나온 네 가지 제목입니다. 탭해서 체크하면 이 기기에 저장됩니다.</p>
+        <div class="prayers" id="prayers">
+          <button class="pitem" data-key="w9_20270101_prayer_1" aria-pressed="false">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ptext"><b>선교를 잘 해내고 감당하도록</b><small>“지금 선교를 잘 해내고 감당할 수 있는 저희들이 가질 수 있도록 도와주시고”</small></span>
+          </button>
+          <button class="pitem" data-key="w9_20270101_prayer_2" aria-pressed="false">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ptext"><b>삶의 현장에서 선교사로서의 사명</b><small>“각자의 위치에서, 대학원이든 고등학교든, 각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명을 잘 감당해낼 수 있는 저희들이 되도록”</small></span>
+          </button>
+          <button class="pitem" data-key="w9_20270101_prayer_3" aria-pressed="false">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ptext"><b>단기 선교 준비</b><small>“재정부터 환경 여건 모든 상황들을 허락하셔서 주님의 뜻대로 잘 준비되어질 수 있도록”</small></span>
+          </button>
+          <button class="pitem" data-key="w9_20270101_prayer_4" aria-pressed="false">
+            <span class="box" aria-hidden="true"></span>
+            <span class="ptext"><b>2027년 새해의 삶</b><small>“주님이 원하는 삶, 주님의 뜻대로 살아가는 삶을 살아갈 수 있는 저희들이 될 수 있도록”</small></span>
+          </button>
+        </div>
+        <a class="linkbtn" href="./">12주 커리큘럼에서 보기</a>
+      </article>
+
+      <article class="card">
+        <h2>이음 스탭 12주 일정</h2>
+        <ul class="sched">
+          <li><span class="d">1/2 (토)</span><span class="sbody"><b>19:00</b> 4주차 김주혜 팀장<br><b>19:40</b> 2주차 박충성 본부장</span></li>
+          <li><span class="d">1/4 (월)</span><span class="sbody">6·8·10·11·12주차 온라인</span></li>
+          <li><span class="d">1/5 (화)</span><span class="sbody">1·3주차 오프라인</span></li>
+          <li><span class="d">1/10 (일)</span><span class="sbody">수료식</span></li>
+        </ul>
+        <p class="note">2026-12-31 확정 일정 기준. 5·7주차는 12/29 완료, 9주차는 1/1 마무리.</p>
+      </article>
+    </section>
+  </main>
+
+  <p class="pagefoot">이음커뮤니티 스탭 온보딩 12주 · 9주차 기록 (2027-01-01)<br><a href="./">← 이음 12주 커리큘럼 전체 보기</a></p>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, root){ return (root || document).querySelector(s); };
+  var $all = function(s, root){ return Array.prototype.slice.call((root || document).querySelectorAll(s)); };
+
+  /* ── tabs ── */
+  var tabs = $all('.tab');
+  var panels = {
+    summary: $('#panel-summary'),
+    timeline: $('#panel-timeline'),
+    prayer: $('#panel-prayer')
+  };
+  function openTab(name, opts){
+    if(!panels[name]) name = 'summary';
+    tabs.forEach(function(t){
+      var on = t.dataset.tab === name;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function(k){ panels[k].hidden = (k !== name); });
+    try { sessionStorage.setItem('w9pub_tab', name); } catch(e){}
+    if(!opts || opts.scroll !== false){
+      var el = panels[name];
+      if(el.scrollIntoView) el.scrollIntoView({block:'start'});
+    }
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ openTab(t.dataset.tab); }); });
+
+  /* ── prayer checklist ── */
+  var prayerBtns = $all('.pitem');
+  function getVal(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function setVal(k, v){ try { if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch(e){} }
+  function syncPrayer(){
+    var n = 0;
+    prayerBtns.forEach(function(b){
+      var on = getVal(b.dataset.key) === '1';
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if(on) n++;
+    });
+    var c = $('#prayerCount');
+    if(c) c.textContent = n + ' / ' + prayerBtns.length;
+  }
+  prayerBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var on = getVal(b.dataset.key) === '1';
+      setVal(b.dataset.key, on ? null : '1');
+      syncPrayer();
+    });
+  });
+  syncPrayer();
+
+  /* ── init ── */
+  var initTab = 'summary';
+  try {
+    var st = sessionStorage.getItem('w9pub_tab');
+    if(st && panels[st]) initTab = st;
+  } catch(e){}
+  openTab(initTab, {scroll:false});
+})();
+</script>
+</body>
+</html>
