@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07040a">
+<meta name="color-scheme" content="dark">
+<title>울트론 웹 · ULTRON WEB</title>
+<style>
+  :root{
+    --bg:#07040a; --bg2:#14060c;
+    --red:#ff2e3e; --red2:#ff6250; --hot:#ffd2c8; --amber:#ffb347;
+    --text:#ffe9ea; --dim:#c38f96; --dim2:#8e6068;
+    --line:rgba(255,60,72,.26); --line2:rgba(255,60,72,.14);
+    --panel:rgba(24,5,10,.72); --panel2:rgba(40,8,14,.55);
+    --good:#58e39a; --bad:#ff7a7a; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  .hidden{display:none !important}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:radial-gradient(1100px 640px at 50% -12%, #2a0710 0%, #0a0408 56%, #050306 100%) fixed, #050306;
+    color:var(--text); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Segoe UI",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background:repeating-linear-gradient(0deg, rgba(255,60,72,.035) 0 1px, transparent 1px 4px);
+    mix-blend-mode:screen;
+  }
+  .app{position:relative; z-index:1; max-width:460px; margin:0 auto; padding:14px 14px 44px; display:flex; flex-direction:column; gap:12px;}
+
+  /* 상단 바 */
+  .hud-top{display:flex; align-items:center; justify-content:space-between; padding:2px 4px; gap:8px;}
+  .brand{font-weight:900; letter-spacing:.26em; font-size:15px; color:#ffd9d5; display:flex; align-items:center; gap:8px; text-shadow:0 0 18px rgba(255,46,62,.6)}
+  .brand .dot{width:8px; height:8px; border-radius:50%; background:var(--red); box-shadow:0 0 12px var(--red); animation:blink 2.2s ease-in-out infinite}
+  .brand small{font-weight:700; letter-spacing:.2em; color:var(--dim); font-size:10px}
+  .top-actions{display:flex; align-items:center; gap:6px}
+  .link-btn{display:inline-flex; align-items:center; gap:4px; height:38px; padding:0 10px; border-radius:11px; border:1px solid var(--line); background:var(--panel); color:#ffc9c4; font-size:11px; font-weight:700; letter-spacing:.06em; text-decoration:none}
+  .link-btn:active{transform:scale(.97)}
+  .icon-btn{width:38px; height:38px; border-radius:11px; border:1px solid var(--line); background:var(--panel); color:var(--red2); font-size:16px; cursor:pointer}
+  .icon-btn:focus-visible,.chip:focus-visible,.btn:focus-visible,.orb-btn:focus-visible,.tab:focus-visible,.copy-btn:focus-visible,.text-form button:focus-visible,.text-form input:focus-visible,.text-form select:focus-visible{outline:2px solid var(--red2); outline-offset:2px}
+
+  /* 모드 표시 */
+  .mode-line{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 2px}
+  .pill{display:inline-flex; align-items:center; gap:6px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:700; border:1px solid var(--line); background:rgba(255,60,72,.09); color:#ffcfcb; white-space:nowrap}
+  .pill::before{content:""; width:6px; height:6px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber)}
+  .pill[data-mode="connected"]{border-color:rgba(88,227,154,.4); background:rgba(88,227,154,.09); color:#c9f7dd}
+  .pill[data-mode="connected"]::before{background:var(--good); box-shadow:0 0 8px var(--good)}
+  .local-note{font-size:10px; color:var(--dim2); white-space:nowrap}
+
+  /* 탭 */
+  .tabs{display:grid; grid-template-columns:repeat(4,1fr); gap:4px; padding:4px; border:1px solid var(--line2); border-radius:14px; background:rgba(10,3,6,.7)}
+  .tab{appearance:none; border:0; background:transparent; color:var(--dim); font-size:12px; font-weight:700; padding:9px 2px; border-radius:10px; cursor:pointer; letter-spacing:.01em}
+  .tab.active{background:linear-gradient(180deg, rgba(255,46,62,.24), rgba(255,46,62,.1)); color:#ffe1dd; box-shadow:inset 0 0 0 1px rgba(255,70,80,.35)}
+  .tab-panel{display:flex; flex-direction:column; gap:12px}
+
+  /* 코어 오브 */
+  .orb-wrap{position:relative; display:flex; flex-direction:column; align-items:center; padding:4px 0 0}
+  .halo{position:absolute; top:-22px; width:300px; height:300px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,46,62,.30), rgba(255,46,62,0) 62%); opacity:.6; transition:opacity .4s}
+  .orb-btn{position:relative; width:236px; height:236px; padding:0; border:0; background:transparent; border-radius:50%; cursor:pointer; filter:drop-shadow(0 0 18px rgba(255,46,62,.45)); transition:filter .3s}
+  .orb-btn canvas{width:236px; height:236px; display:block}
+  .orb-btn.listening{filter:drop-shadow(0 0 34px rgba(255,70,60,.9))}
+  .orb-btn.thinking{filter:drop-shadow(0 0 26px rgba(255,160,70,.75))}
+  .orb-btn.speaking{filter:drop-shadow(0 0 30px rgba(255,46,62,.8))}
+  .interim{min-height:18px; font-size:13px; color:#ffd0c8; opacity:.9; text-align:center; padding:0 12px}
+  .state-text{font-size:13px; color:#ffc2bd; font-weight:600; text-align:center; margin-top:2px; min-height:18px}
+  .hint-row{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; margin-top:8px}
+  .mini-pill{font-size:10px; color:var(--dim); border:1px solid var(--line2); border-radius:999px; padding:3px 8px; background:rgba(255,60,72,.05)}
+
+  /* 타이머 */
+  .timer-bar{display:flex; align-items:center; gap:10px; padding:9px 12px; border:1px solid rgba(255,179,71,.4); border-radius:14px; background:rgba(60,30,4,.4)}
+  .timer-label{font-size:12px; color:#ffd9a4; font-weight:700}
+  .timer-display{margin-left:auto; font-variant-numeric:tabular-nums; font-size:22px; font-weight:800; color:#ffe2b8; letter-spacing:.04em}
+  .timer-cancel{border:1px solid rgba(255,179,71,.45); background:transparent; color:#ffd9a4; font-size:11px; padding:4px 9px; border-radius:9px; cursor:pointer}
+
+  /* 대화 로그 */
+  .log{display:flex; flex-direction:column; gap:8px; max-height:260px; overflow-y:auto; padding:2px 2px 4px; scrollbar-width:thin}
+  .msg{font-size:13.5px; line-height:1.55; padding:9px 12px; border-radius:14px; max-width:92%; word-break:break-word; white-space:pre-wrap}
+  .msg .tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.08em; margin-right:6px; opacity:.85}
+  .msg.bot{align-self:flex-start; border:1px solid var(--line2); background:linear-gradient(180deg, rgba(46,7,13,.78), rgba(22,4,8,.78)); color:#ffe4e2}
+  .msg.bot .tag{color:var(--red2)}
+  .msg.user{align-self:flex-end; border:1px solid rgba(255,70,80,.42); background:linear-gradient(180deg, rgba(255,46,62,.22), rgba(255,46,62,.08)); color:#fff0ee}
+  .msg.user .tag{color:#ffb3aa}
+  .msg.warn{border-color:rgba(255,179,71,.5); color:#ffe4bc}
+  .msg a.go{color:#ffb9b1; font-weight:700; text-decoration:underline}
+
+  /* 칩 */
+  .chips{display:flex; flex-wrap:wrap; gap:6px}
+  .chip{border:1px solid var(--line); background:rgba(255,60,72,.07); color:#ffd3ce; font-size:12px; padding:7px 10px; border-radius:999px; cursor:pointer; font-weight:600}
+  .chip:active{transform:scale(.97)}
+
+  /* 입력 */
+  .text-form{display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:16px; background:var(--panel); padding:6px}
+  .text-form select{appearance:none; border:1px solid var(--line2); background:rgba(10,3,6,.8); color:#ffd0cb; font-size:11px; border-radius:10px; padding:8px 6px; max-width:74px}
+  .text-form input{flex:1; min-width:0; background:transparent; border:0; color:var(--text); font-size:14px; padding:9px 6px}
+  .text-form input::placeholder{color:#9c6d74}
+  .text-form button{border:1px solid var(--line); background:rgba(255,46,62,.15); color:#ffd9d4; width:40px; height:40px; border-radius:12px; font-size:16px; cursor:pointer; flex:none}
+  .text-form button.send-btn{background:linear-gradient(180deg, rgba(255,46,62,.55), rgba(255,46,62,.28)); color:#fff; font-weight:900}
+  .text-form button[aria-pressed="true"]{box-shadow:0 0 0 1px rgba(255,70,80,.5) inset}
+
+  /* 패널 */
+  .panel{border:1px solid var(--line2); border-radius:var(--radius); background:var(--panel2); padding:12px}
+  .panel h2{display:flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.06em; color:#ffc9c4; margin:0 0 8px; font-weight:800}
+  .panel h2 .num{font-size:10px; color:var(--red2); letter-spacing:.12em; border:1px solid var(--line); border-radius:7px; padding:2px 5px}
+  .panel h2 .right{margin-left:auto; font-size:10.5px; color:var(--dim2); font-weight:600; letter-spacing:0}
+  details.panel summary{cursor:pointer; font-size:12.5px; font-weight:800; color:#ffc9c4; letter-spacing:.04em}
+  details.panel[open] summary{margin-bottom:8px}
+  .memo-area{width:100%; min-height:76px; resize:vertical; border:1px solid var(--line2); border-radius:12px; background:rgba(8,2,5,.65); color:#ffe7e4; font-size:13px; padding:9px 10px; font-family:inherit}
+  .guide-p{font-size:12.5px; line-height:1.65; color:#f0c9c8; margin:0 0 8px}
+  .guide-p b{color:#ffe1dc}
+  .step-list{margin:0; padding-left:19px; display:flex; flex-direction:column; gap:7px; font-size:12.5px; line-height:1.6; color:#f0c9c8}
+  .step-list li b{color:#ffe6e2}
+  code.inline{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; background:rgba(255,60,72,.12); color:#ffc8c1; padding:1px 5px; border-radius:6px}
+
+  /* 명령어 복사 블록 */
+  .cmd{display:flex; align-items:center; gap:8px; border:1px solid var(--line2); border-radius:12px; background:rgba(8,2,5,.7); padding:8px 8px 8px 10px; margin:6px 0}
+  .cmd code{flex:1; min-width:0; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:11.5px; color:#ffd2c9; word-break:break-all; line-height:1.5}
+  .copy-btn{border:1px solid var(--line); background:rgba(255,46,62,.16); color:#ffdcd7; font-size:11px; font-weight:700; border-radius:9px; padding:6px 9px; cursor:pointer; flex:none}
+  .copy-btn.copied{background:rgba(88,227,154,.2); border-color:rgba(88,227,154,.5); color:#ccf7de}
+
+  /* 경고/안내 박스 */
+  .callout{border-radius:14px; padding:10px 12px; font-size:12.5px; line-height:1.6; border:1px solid rgba(255,179,71,.45); background:rgba(70,34,4,.35); color:#ffe6c0}
+  .callout.danger{border-color:rgba(255,60,72,.55); background:rgba(90,8,14,.45); color:#ffd4d0}
+  .callout b{color:#fff1dc}
+  .callout .ttl{display:block; font-weight:800; margin-bottom:2px; letter-spacing:.02em}
+  .callout.danger .ttl{color:#ff8d83}
+  .callout.good{border-color:rgba(88,227,154,.4); background:rgba(10,50,28,.35); color:#cdf5df}
+
+  /* 카드 그리드 */
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+  .grid3{display:grid; grid-template-columns:1fr; gap:8px}
+  .card{border:1px solid var(--line2); border-radius:14px; background:rgba(12,3,7,.65); padding:10px 11px}
+  .card h3{margin:0 0 4px; font-size:12.5px; color:#ffe1dc; letter-spacing:.02em}
+  .card p{margin:0; font-size:11.5px; line-height:1.55; color:#d6a9ab}
+  .card .ico{font-size:18px; display:block; margin-bottom:4px}
+  .card a{color:#ffb9b1; font-weight:700}
+  .kv{display:flex; justify-content:space-between; gap:10px; font-size:12px; line-height:1.7; border-bottom:1px dashed var(--line2); padding:4px 0}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:var(--dim); flex:none}
+  .kv span:last-child{color:#ffe2de; text-align:right; word-break:break-all; font-weight:600}
+  .btn-row{display:flex; gap:8px; flex-wrap:wrap}
+  .btn{appearance:none; border:1px solid var(--line); background:rgba(255,46,62,.14); color:#ffdcd7; font-size:12.5px; font-weight:700; border-radius:12px; padding:10px 13px; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:5px}
+  .btn.primary{background:linear-gradient(180deg, rgba(255,46,62,.6), rgba(255,46,62,.3)); border-color:rgba(255,80,88,.6); color:#fff}
+  .btn.wide{width:100%}
+  .btn:disabled{opacity:.5; cursor:default}
+  .checklist{display:flex; flex-direction:column; gap:6px}
+  .check-item{display:flex; gap:8px; align-items:flex-start; font-size:12.5px; line-height:1.55; color:#edc6c7; padding:7px 9px; border:1px solid var(--line2); border-radius:11px; background:rgba(10,3,6,.55)}
+  .check-item input{margin-top:2px; accent-color:var(--red); flex:none}
+  .check-item.done{opacity:.62; text-decoration:line-through}
+  .pilot-steps{list-style:none; margin:8px 0 0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .pilot-steps li{font-size:12.5px; padding:8px 10px; border-radius:11px; border:1px solid var(--line2); background:rgba(10,3,6,.55); color:#d7aeb0; display:flex; gap:8px; align-items:center}
+  .pilot-steps li .st{font-size:10px; font-weight:800; letter-spacing:.08em; margin-left:auto; color:var(--dim2)}
+  .pilot-steps li.run{border-color:rgba(255,179,71,.5); color:#ffe2b8}
+  .pilot-steps li.run .st{color:#ffb347}
+  .pilot-steps li.ok{border-color:rgba(88,227,154,.4); color:#cdf5df}
+  .pilot-steps li.ok .st{color:var(--good)}
+  .src-links{list-style:none; display:flex; flex-wrap:wrap; gap:6px 12px; padding:0; margin:8px 0 0; font-size:11.5px}
+  .src-links a{color:#ffb3ab; text-decoration:underline; text-underline-offset:2px}
+  footer{font-size:11px; line-height:1.7; color:var(--dim2); text-align:center; padding-top:4px}
+  footer a{color:#e6a7a1}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+
+  @keyframes blink{0%,100%{opacity:1} 50%{opacity:.35}}
+  @media (prefers-reduced-motion: reduce){ .brand .dot{animation:none} }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hud-top">
+    <div class="brand"><span class="dot"></span> ULTRON <small>WEB</small></div>
+    <div class="top-actions">
+      <a class="link-btn" href="../jarvis-web/" title="어제 만든 자비스 웹으로 전환">⚡ JARVIS</a>
+      <button id="soundBtn" class="icon-btn" type="button" aria-pressed="true" aria-label="음성 답변 소리 켜기/끄기" title="소리 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <div class="mode-line">
+    <span id="statusPill" class="pill" data-mode="offline" aria-live="polite">오프라인 모드 · 로컬 명령만 동작</span>
+    <span class="local-note">API 키 0 · 서버 전송 없음</span>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="울트론 웹 메뉴">
+    <button class="tab active" type="button" role="tab" id="tabBtn-hud" data-tab="hud" aria-controls="tab-hud" aria-selected="true">HUD</button>
+    <button class="tab" type="button" role="tab" id="tabBtn-pc" data-tab="pc" aria-controls="tab-pc" aria-selected="false">PC 가이드</button>
+    <button class="tab" type="button" role="tab" id="tabBtn-apk" data-tab="apk" aria-controls="tab-apk" aria-selected="false">APK</button>
+    <button class="tab" type="button" role="tab" id="tabBtn-modes" data-tab="modes" aria-controls="tab-modes" aria-selected="false">모드·Pilot</button>
+  </nav>
+
+  <!-- ================= HUD 탭 ================= -->
+  <section id="tab-hud" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-hud">
+
+    <div class="orb-wrap">
+      <div class="halo" aria-hidden="true"></div>
+      <button id="orbBtn" class="orb-btn" type="button" aria-label="울트론 코어를 눌러 말하기 (음성 입력)">
+        <canvas id="orb" width="472" height="472" aria-hidden="true"></canvas>
+      </button>
+      <div id="interim" class="interim" aria-live="polite"></div>
+      <div id="stateText" class="state-text">빨간 코어를 눌러 말하거나, 아래에 입력하세요</div>
+      <div class="hint-row">
+        <span class="mini-pill" id="brainPill">로컬 명령 엔진 · 키 없음</span>
+        <span class="mini-pill" id="voicePill">음성: 확인 중</span>
+      </div>
+    </div>
+
+    <section id="timerBar" class="timer-bar hidden" aria-live="polite">
+      <span id="timerLabel" class="timer-label">타이머</span>
+      <span id="timerDisplay" class="timer-display">00:00</span>
+      <button id="timerCancel" class="timer-cancel" type="button">취소</button>
+    </section>
+
+    <section id="log" class="log" aria-live="polite"></section>
+
+    <section class="chips" id="chips" aria-label="빠른 명령">
+      <button class="chip" type="button" data-cmd="지금 몇 시야?">🕐 지금 몇 시</button>
+      <button class="chip" type="button" data-cmd="10분 타이머 맞춰 줘">⏱ 10분 타이머</button>
+      <button class="chip" type="button" data-cmd="수능 D-day">🎯 수능 D-day</button>
+      <button class="chip" type="button" data-cmd="이음 D-day">⛪ 이음 D-day</button>
+      <button class="chip" type="button" data-cmd="계산 12*30+5">🧮 계산 12*30+5</button>
+      <button class="chip" type="button" data-cmd="도움말">❓ 도움말</button>
+      <button class="chip" type="button" data-cmd="울트론 소개">🔴 울트론 소개</button>
+    </section>
+
+    <form id="textForm" class="text-form" autocomplete="off">
+      <select id="langSel" aria-label="음성 인식 언어">
+        <option value="ko-KR">한국어</option>
+        <option value="en-US">English</option>
+      </select>
+      <input id="textInput" type="text" enterkeyhint="send" placeholder="예: 지금 몇 시 · 10분 타이머 · 수능 D-day" aria-label="명령 입력">
+      <button id="micBtn" type="button" aria-label="음성 입력" title="음성 입력" aria-pressed="false">🎤</button>
+      <button type="submit" class="send-btn" aria-label="보내기" title="보내기">↑</button>
+    </form>
+
+    <details class="panel" id="memoPanel">
+      <summary>📝 빠른 메모 <span style="font-weight:600;color:var(--dim2);font-size:10.5px">— 이 폰 브라우저에만 저장</span></summary>
+      <textarea id="memo" class="memo-area" placeholder="여기에 쓰면 자동 저장돼요. &quot;메모해 오늘 시험 끝&quot; 처럼 말해도 저장돼요." aria-label="빠른 메모"></textarea>
+      <div style="display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--dim2)">
+        <span id="memoCount">0자</span>
+        <span id="memoSaved">저장됨</span>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= PC 가이드 탭 ================= -->
+  <section id="tab-pc" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtn-pc">
+    <div class="panel">
+      <h2><span class="num">PC</span> LG 그램용 울트론 자동 설치 패키지</h2>
+      <p class="guide-p">채팅으로 받은 <code class="inline">ultron_windows_pack.zip</code>을 풀고 <b>Start_Ultron_Local.cmd</b>만 더블클릭하면 돼요. 설치 전에 <b>무엇을 설치하는지 목록을 먼저 보여 주고 Y/N</b>을 물어봐요. 클라우드 키·OmniRoute·사용 통계 없이 <b>Ollama 로컬 모델(qwen3.5:2b)만</b>으로 켜요.</p>
+      <ol class="step-list">
+        <li><b>압축 풀기</b> — <code class="inline">C:\Ultron</code> 같은 영문·짧은 경로 권장.</li>
+        <li><b>Start_Ultron_Local.cmd 더블클릭</b> — PowerShell 설치 스크립트가 열려요(창이 잠깐 떠요).</li>
+        <li><b>설치 목록 확인 → Y</b> — Python 3.11~13 · uv · Node.js 22.22+ · git · Ollama 중 없는 것만 설치.</li>
+        <li><b>자동 진행</b> — 공식 저장소 복제 → <code class="inline">uv sync</code> → 프론트 설치 → <code class="inline">ollama pull qwen3.5:2b</code>(약 3.1GB) → <code class="inline">ultron init --engine ollama --no-download --no-analytics --force</code>.</li>
+        <li><b>설치 끝 → &quot;지금 켤까요? (Y/N)&quot; → Y</b>. 다음부터는 Start_Ultron_Local.cmd만 더블클릭.</li>
+        <li><b>끄기</b> — 오른쪽 아래 트레이의 울트론 아이콘 → Quit. <b>완전 삭제</b> — zip 안의 <code class="inline">cleanup_ultron.ps1</code> 실행.</li>
+      </ol>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">CMD</span> 직접 확인·복구용 명령어 <span class="right">탭해서 복사</span></h2>
+      <div class="cmd"><code>Start_Ultron_Local.cmd</code><button class="copy-btn" type="button" data-copy="Start_Ultron_Local.cmd">복사</button></div>
+      <div class="cmd"><code>uv sync --locked --extra desktop --extra voice --extra ultron-desktop --extra browser</code><button class="copy-btn" type="button" data-copy="uv sync --locked --extra desktop --extra voice --extra ultron-desktop --extra browser">복사</button></div>
+      <div class="cmd"><code>cd frontend; npx -y npm@11.19.0 ci</code><button class="copy-btn" type="button" data-copy="cd frontend; npx -y npm@11.19.0 ci">복사</button></div>
+      <div class="cmd"><code>ollama pull qwen3.5:2b</code><button class="copy-btn" type="button" data-copy="ollama pull qwen3.5:2b">복사</button></div>
+      <div class="cmd"><code>uv run ultron init --engine ollama --no-download --no-analytics --force</code><button class="copy-btn" type="button" data-copy="uv run ultron init --engine ollama --no-download --no-analytics --force">복사</button></div>
+      <div class="cmd"><code>uv run ultron doctor</code><button class="copy-btn" type="button" data-copy="uv run ultron doctor">복사</button></div>
+      <div class="cmd"><code>$env:OMNIROUTE_URL="http://127.0.0.1:9"; .\Start Ultron.cmd</code><button class="copy-btn" type="button" data-copy="$env:OMNIROUTE_URL=&quot;http://127.0.0.1:9&quot;; .\Start Ultron.cmd">복사</button></div>
+      <div class="cmd"><code>powershell -ExecutionPolicy Bypass -File .\cleanup_ultron.ps1</code><button class="copy-btn" type="button" data-copy="powershell -ExecutionPolicy Bypass -File .\cleanup_ultron.ps1">복사</button></div>
+      <p class="guide-p" style="margin-top:8px">켜는 명령의 <code class="inline">OMNIROUTE_URL=http://127.0.0.1:9</code>는 <b>OmniRoute 자동 시작을 막는</b> 장치예요(빈 포트). 그대로 두면 로컬 모델만 씁니다.</p>
+    </div>
+
+    <div class="callout danger">
+      <span class="ttl">⛔ ultron mine — 절대 실행하지 마세요</span>
+      이 저장소에는 선택 기능으로 암호화폐 채굴 명령 <code class="inline">ultron mine</code>이 들어 있어요. 직접 실행하지 않으면 돌지 않지만, <b>설치 스크립트도 이 명령은 전혀 쓰지 않습니다.</b> 누가 알려 줘도 실행·활성화하지 마세요.
+    </div>
+
+    <div class="callout">
+      <span class="ttl">🗣 한국어는 공식 지원 언어가 아니에요</span>
+      공식 지원 언어는 <b>English · हिन्दी · Português (BR)</b> 세 가지예요. 한국어로 물으면 <b>힌디어로 답</b>할 수 있어요.<br>
+      해결 팁: ① <b>간단한 영어</b>로 말하거나 입력 — <code class="inline">Ultron, who are you?</code> · <code class="inline">Ultron, open notepad</code> · <code class="inline">Ultron, open calculator</code> · <code class="inline">Ultron, what's on my screen?</code> · <code class="inline">Ultron, pilot mode</code><br>
+      ② 힌디어가 나오면 <code class="inline">Please answer in English.</code> 라고 해 보세요. ③ 음성 언어는 <code class="inline">ULTRON_STT_LANGUAGE=en</code>(기본값)으로 두세요.
+    </div>
+
+    <div class="callout">
+      <span class="ttl">💻 LG 그램(15ZB90R) 성능 — 솔직한 한계</span>
+      13세대 i5-1340P · 16GB 램 · <b>Iris Xe 내장 그래픽(RTX 같은 전용 GPU 없음)</b>이라 AI 답변은 CPU로 돌아요. 앱 열기 같은 즉시 명령은 빠르지만(0.1초대), <b>질문 답변은 첫 로딩·생성에 수십 초~몇 분</b> 걸릴 수 있어요(가이드의 RTX 3070은 몇 초~30초). &quot;what's on my screen?&quot; 같은 화면 보기·Pilot도 매우 느리거나 제한적이에요. 짧게 묻고, 다른 무거운 앱을 닫고, 느긋하게 기다리는 걸 권해요.
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">VS</span> 어제 자비스 패키지와 비교</h2>
+      <div class="kv"><span>기반</span><span>자비스: 손안대 1~4일차 직접 제작 코드<br>울트론: 공식 OpenUltron 저장소(Apache-2.0)</span></div>
+      <div class="kv"><span>호출</span><span>자비스: “Hey, Jarvis” → “Yes, sir”<br>울트론: “Ultron” 호출어 + 빨간 코어 HUD</span></div>
+      <div class="kv"><span>뇌</span><span>자비스: offline 규칙 · claude/codex CLI · OpenAI 호환(키 입력)<br>울트론: Ollama 로컬 qwen3.5:2b (클라우드 키 0)</span></div>
+      <div class="kv"><span>한국어</span><span>자비스: 한국어 STT·TTS·명령 지원<br>울트론: 공식 지원은 영어·힌디어·포르투갈어(한국어 미지원)</span></div>
+      <div class="kv"><span>PC 조작</span><span>자비스: 화이트리스트만(타이머·볼륨·앱 열기·집중 모드)<br>울트론: Pilot — 화면을 보고 클릭·입력, 위험한 일 전 확인</span></div>
+      <div class="kv"><span>설치</span><span>자비스: Python만 있으면 run.bat<br>울트론: uv·Node 22.22+·Ollama, 약 5GB, 처음에 10~30분+</span></div>
+      <div class="kv"><span>무게·속도</span><span>자비스: 가볍고 빠름<br>울트론: 무겁고, 이 그램에선 느림</span></div>
+      <div class="kv"><span>주의 기능</span><span>자비스: 없음<br>울트론: <b>ultron mine(채굴) 내장 — 절대 실행 금지</b></span></div>
+    </div>
+
+    <ul class="src-links">
+      <li><a href="https://github.com/codeWithNitish01/OpenUltron" target="_blank" rel="noopener">공식 저장소(OpenUltron)</a></li>
+      <li><a href="https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/voice-assistant.md" target="_blank" rel="noopener">공식 PC 설치 안내</a></li>
+      <li><a href="https://oranginal-ai.pages.dev/050" target="_blank" rel="noopener">오렌지널 AI 가이드</a></li>
+    </ul>
+  </section>
+
+  <!-- ================= APK 탭 ================= -->
+  <section id="tab-apk" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtn-apk">
+    <div class="panel">
+      <h2><span class="num">APK</span> 울트론 안드로이드 (테스트 버전)</h2>
+      <div class="kv"><span>최신 릴리스</span><span>android-v1.0.7-test · 2026-12-26</span></div>
+      <div class="kv"><span>파일</span><span>Ultron-1.0.7-test-arm64.apk</span></div>
+      <div class="kv"><span>용량</span><span>38,287,859 바이트 (약 38.3MB)</span></div>
+      <div class="kv"><span>요구 사항</span><span>Android 7+ · Pilot은 Android 11+</span></div>
+      <div class="btn-row" style="margin-top:10px">
+        <a class="btn primary wide" href="https://github.com/codeWithNitish01/OpenUltron/releases/download/android-v1.0.7-test/Ultron-1.0.7-test-arm64.apk" target="_blank" rel="noopener">⬇ Ultron-1.0.7-test-arm64.apk 받기</a>
+        <a class="btn wide" href="https://github.com/codeWithNitish01/OpenUltron/releases" target="_blank" rel="noopener">릴리스 페이지에서 최신 버전 확인</a>
+      </div>
+      <p class="guide-p" style="margin-top:8px;color:#ffcf9e">⚠️ <b>테스트 버전(Prerelease)</b>이라 Play 스토어에 없어요. Android가 “출처를 알 수 없는 앱” 경고를 띄우는 게 정상이에요. <b>공식 저장소 릴리스 페이지에서만</b> 받으세요.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">01</span> 폴드5 · 갤럭시 S10 512GB 설치 순서</h2>
+      <ol class="step-list">
+        <li><b>다운로드</b> — 위 노란색/빨간 단추를 눌러 APK를 받아요.</li>
+        <li><b>출처 허용</b> — 알림의 APK를 열면 “이 출처의 앱 설치 허용”을 물어요. 쓰는 브라우저(또는 내 파일)를 허용 → 한 번만.</li>
+        <li><b>삼성 Auto Blocker</b> — 설치가 막히면 설정 → 보안 및 개인정보 보호 → <b>Auto Blocker</b>를 잠시 끄고 설치한 뒤 다시 켜요.</li>
+        <li><b>설치 · 열기</b> — Ultron 앱 실행 ↓ 첫 화면 “How should I think?”에서 두뇌 선택(아래 3가지).</li>
+        <li><b>권한</b> — 마이크(처음 코어를 누를 때) · 카메라(처음 쓸 때) · (원하면) 접근성 <b>Ultron Pilot</b>.</li>
+        <li><b>Pilot (선택)</b> — 설정 → 접근성 → 설치된 앱(다운로드한 앱) → Ultron Pilot 켜기. 회색이거나 “제한된 설정”이면 설정 → 앱 → Ultron → 오른쪽 위 ⋮ → <b>제한된 설정 허용</b> → 다시 켜기.</li>
+      </ol>
+      <p class="guide-p" style="margin-top:8px">💡 배터리 최적화가 켜져 있으면 Pilot 스위치가 스스로 꺼질 수 있어요. 설정 → 앱 → Ultron → 배터리 → <b>제한 없음</b>.</p>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">02</span> 두뇌 3가지 — 하나 고르면 돼요</h2>
+      <div class="grid3">
+        <div class="card"><span class="ico">💻</span><h3>① LG 그램에 연결 (QR / Tailscale)</h3><p>PC 울트론의 AI·도구·목소리를 폰이 빌려 써요. 채팅 기록도 공유. PC·폰 모두 Tailscale 같은 계정으로 로그인해 둬야 해요. PC가 꺼져 있으면 폰이 혼자 동작해요.</p></div>
+        <div class="card"><span class="ico">🔑</span><h3>② 무료 API 키</h3><p>OpenRouter · NVIDIA · Google 중 아무거나 무료 키 하나. 카드 없이 대부분 발급돼요. 발급한 키는 <b>Ultron 앱 안에만</b> 붙여 넣고, 화면 공유·스크린샷에 키를 노출하지 마세요.</p></div>
+        <div class="card"><span class="ico">📴</span><h3>③ 기기 안 Gemma (오프라인)</h3><p>약 <b>2.5GB</b>를 Wi-Fi로 한 번 받아요. 인터넷 없이도 돌아가고 사적인 대신 느리고 배터리를 더 써요. 6GB 이상 램 권장 — S10·폴드5는 가능하지만 아주 빠르진 않아요.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">03</span> PC(LG 그램) ↔ 폰 Tailscale QR 체크리스트</h2>
+      <div class="checklist" id="tailCheck">
+        <label class="check-item"><input type="checkbox" data-chk="t1"><span>PC와 폰 모두 <a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a> 설치 → <b>같은 계정</b>으로 로그인</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="t2"><span>PC 울트론이 켜져 있는지 확인 (Start_Ultron_Local.cmd)</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="t3"><span>PC 울트론 → 설정 → <b>Phone</b> → <b>Pair my phone</b> 누르기 → QR 코드 나옴</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="t4"><span>PC에 <code class="inline">tailscale serve</code> 명령이 보이면 터미널에서 한 번 그대로 실행</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="t5"><span>폰 울트론 → 설정 → <b>Your PC</b> → <b>Linked to my PC</b> → <b>Scan the QR code</b> → 예</span></label>
+        <label class="check-item"><input type="checkbox" data-chk="t6"><span>연결 확인: 폰에서 “What's my PC doing?” 또는 간단한 질문 → PC가 답한다</span></label>
+      </div>
+      <p class="guide-p" style="margin-top:8px">🔒 QR 코드에는 PC의 AI 키가 실려요 — <b>남에게 보여 주거나 올리지 마세요.</b> 폰을 잃어버리면 PC에서 <b>Unpair all phones</b> 후 키 교체.</p>
+    </div>
+
+    <div class="callout danger">
+      <span class="ttl">🛡 Pilot 안전 — 은행·결제·비밀번호 앱은 차단</span>
+      Android의 Pilot은 화면의 글자를 읽고 탭·스크롤·입력을 대신해요. <b>은행·결제·비밀번호 앱은 거부</b>하고 <b>비밀번호 칸에는 절대 타이핑하지 않아요</b>. 보내기·구매·삭제·설치 전에는 <b>항상 Yes/No로 먼저 물어봐요.</b> 화면 위 <b>STOP</b> 버튼으로 즉시 멈추고, 5분 조용하면 스스로 꺼져요. 처음엔 옆에서 지켜보세요.
+    </div>
+
+    <div class="callout">
+      <span class="ttl">📱 기기별 참고</span>
+      <b>폴드5</b> — 최신 Android, Pilot 포함 대부분 기능 OK.<br>
+      <b>갤럭시 S10 512GB(서브폰)</b> — Android 12라 Android 7+·Pilot 11+ 조건은 충족하지만 <b>오래된 기기</b>라 Gemma(2.5GB)는 느리거나 메모리가 빠듯할 수 있어요. 무료 API 키나 PC 연결을 추천해요.
+    </div>
+
+    <ul class="src-links">
+      <li><a href="https://github.com/codeWithNitish01/OpenUltron/blob/main/docs/getting-started/android.md" target="_blank" rel="noopener">공식 Android 설치 안내</a></li>
+      <li><a href="https://github.com/codeWithNitish01/OpenUltron/releases/tag/android-v1.0.7-test" target="_blank" rel="noopener">1.0.7 릴리스 노트</a></li>
+    </ul>
+  </section>
+
+  <!-- ================= 모드·Pilot 탭 ================= -->
+  <section id="tab-modes" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtn-modes">
+    <div class="panel">
+      <h2><span class="num">NOW</span> 지금 모드</h2>
+      <p class="guide-p" id="modeNow">현재 상태를 확인하는 중…</p>
+      <div class="kv"><span>명령 처리</span><span>이 브라우저 안 로컬(네트워크 0)</span></div>
+      <div class="kv"><span>AI 키</span><span>없음 — 입력칸도 없음</span></div>
+      <div class="kv"><span>음성</span><span id="modeVoice">확인 중</span></div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">MODE</span> 세 가지 모드 안내</h2>
+      <div class="grid3">
+        <div class="card"><span class="ico">📴</span><h3>오프라인 로컬 모드 (기본·항상)</h3><p>시간·타이머·메모·계산·D-day 같은 정해진 명령을 <b>브라우저 안에서</b> 바로 처리해요. 인터넷이 끊겨도 동작해요.</p></div>
+        <div class="card"><span class="ico">🎙</span><h3>음성 연결 모드 (브라우저 Web Speech)</h3><p>코어를 누르면 폰 브라우저의 음성 인식(Web Speech API)과 음성 합성(TTS)을 써요. <b>무료·키 없음</b>이지만 Chrome은 음성 인식에 인터넷이 필요하고, 브라우저마다 지원이 달라요.</p></div>
+        <div class="card"><span class="ico">🎯</span><h3>Pilot 시뮬레이션 모드 (연습만)</h3><p>웹 브라우저는 보안상 <b>다른 앱·OS를 조작할 수 없어요.</b> 여기서는 “읽기 → 찾기 → 누르기 → 확인” 흐름만 연습으로 보여 줘요. 진짜 Pilot은 PC(Win) 울트론이나 Android APK에서만 동작해요.</p></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">PILOT</span> 시뮬레이션 체험 <span class="right">실제 OS 제어 아님</span></h2>
+      <p class="guide-p">아래 버튼을 누르면 Pilot이 일하는 <b>단계</b>를 흉내 내 보여 줘요. 실제로는 아무 것도 누르거나 지우지 않아요.</p>
+      <button class="btn primary wide" id="pilotRunBtn" type="button">▶ Pilot 시뮬레이션 시작</button>
+      <ol class="pilot-steps" id="pilotSteps">
+        <li data-step="0"><span>1</span> 화면의 버튼 이름 읽기 <span class="st">대기</span></li>
+        <li data-step="1"><span>2</span> 다음에 누를 곳 고르기 <span class="st">대기</span></li>
+        <li data-step="2"><span>3</span> 탭/클릭 (시뮬레이션) <span class="st">대기</span></li>
+        <li data-step="3"><span>4</span> 위험한 일(보내기·삭제·결제)은 Yes/No 확인 <span class="st">대기</span></li>
+      </ol>
+      <div id="pilotNote" class="callout good" style="margin-top:10px">아직 시작 전이에요.</div>
+    </div>
+
+    <div class="panel">
+      <h2><span class="num">ORB</span> 코어 오브 상태</h2>
+      <div class="kv"><span>대기 (Idle)</span><span>느리게 숨쉬는 붉은 먼지 구</span></div>
+      <div class="kv"><span>듣기 (Listening)</span><span>물결처럼 퍼지는 링 + 파형</span></div>
+      <div class="kv"><span>생각 (Thinking)</span><span>더 빨리 조이며 도는 회전링</span></div>
+      <div class="kv"><span>말하기 (Speaking)</span><span>목소리에 맞춰 울리는 파동</span></div>
+    </div>
+  </section>
+
+  <footer>
+    울트론 웹 · 모든 명령은 이 브라우저 안에서만 동작해요. API 키·서버 전송 0건.<br>
+    <a href="../jarvis-web/">⚡ 어제 만든 자비스 웹으로 전환</a> ·
+    <a href="https://github.com/codeWithNitish01/OpenUltron" target="_blank" rel="noopener">공식 OpenUltron 저장소</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+  var STORE = { memo: "ultron.web.memo.v1", check: "ultron.web.tailcheck.v1", sound: "ultron.web.sound.v1", lang: "ultron.web.lang.v1" };
+
+  var el = {
+    orbBtn: $("orbBtn"), orb: $("orb"),
+    interim: $("interim"), stateText: $("stateText"),
+    statusPill: $("statusPill"), brainPill: $("brainPill"), voicePill: $("voicePill"),
+    timerBar: $("timerBar"), timerLabel: $("timerLabel"), timerDisplay: $("timerDisplay"), timerCancel: $("timerCancel"),
+    log: $("log"), chips: $("chips"), textForm: $("textForm"), textInput: $("textInput"),
+    micBtn: $("micBtn"), langSel: $("langSel"), soundBtn: $("soundBtn"),
+    memo: $("memo"), memoCount: $("memoCount"), memoSaved: $("memoSaved"),
+    modeNow: $("modeNow"), modeVoice: $("modeVoice"),
+    pilotRunBtn: $("pilotRunBtn"), pilotSteps: $("pilotSteps"), pilotNote: $("pilotNote")
+  };
+
+  /* ---------- 저장소 (안전 접근) ---------- */
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* 무시 */ } }
+  function storeRemove(k) { try { window.localStorage.removeItem(k); } catch (e) { /* 무시 */ } }
+
+  /* ---------- 탭 ---------- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = { hud: $("tab-hud"), pc: $("tab-pc"), apk: $("tab-apk"), modes: $("tab-modes") };
+  function switchTab(name) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-tab") === name;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    Object.keys(panels).forEach(function (k) { panels[k].classList.toggle("hidden", k !== name); });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { switchTab(t.getAttribute("data-tab")); });
+  });
+
+  /* ---------- 상태(모드) 표시 ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var TTS = ("speechSynthesis" in window) && (typeof window.SpeechSynthesisUtterance !== "undefined");
+  function currentMode() {
+    var online = (typeof navigator.onLine === "boolean") ? navigator.onLine : true;
+    if (!online) return "offline";
+    return SR ? "connected" : "online";
+  }
+  function updateStatus() {
+    var online = (typeof navigator.onLine === "boolean") ? navigator.onLine : true;
+    var mode = currentMode();
+    el.statusPill.setAttribute("data-mode", mode === "connected" ? "connected" : "offline");
+    if (!online) {
+      el.statusPill.textContent = "오프라인 모드 · 로컬 명령만 동작";
+    } else if (SR) {
+      el.statusPill.textContent = "연결 모드 · 음성 사용 가능";
+    } else {
+      el.statusPill.textContent = "연결 모드 · 음성 미지원(입력만)";
+    }
+    el.voicePill.textContent = SR ? ("음성: 사용 가능 (" + el.langSel.value + ")") : "음성: 이 브라우저 미지원";
+    el.brainPill.textContent = "로컬 명령 엔진 · 키 없음";
+    el.modeVoice.textContent = SR ? ("Web Speech 음성 인식 가능 · TTS " + (TTS ? "가능" : "없음")) : "음성 인식 미지원 — 입력창 사용";
+    el.modeNow.textContent = !online
+      ? "지금은 오프라인 모드예요. 시간·타이머·메모·계산·D-day 같은 로컬 명령은 그대로 동작하고, 음성 인식은 인터넷이 필요할 수 있어요."
+      : (SR
+          ? "지금은 연결 모드예요. 로컬 명령은 네트워크 없이 처리되고, 음성 입력·읽어 주기(브라우저 Web Speech, 무료·키 없음)를 쓸 수 있어요."
+          : "지금은 연결 상태지만 이 브라우저는 음성 인식을 지원하지 않아요. 입력창에 쓰면 모든 로컬 명령이 동작해요.");
+  }
+  window.addEventListener("online", updateStatus);
+  window.addEventListener("offline", updateStatus);
+
+  /* ---------- 코어 오브 (canvas) ---------- */
+  var cv = el.orb, cx = cv.getContext("2d");
+  var SIZE = 236;
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = Math.round(SIZE * DPR); cv.height = Math.round(SIZE * DPR);
+  cv.style.width = SIZE + "px"; cv.style.height = SIZE + "px";
+  cx.scale(DPR, DPR);
+  var CX = SIZE / 2, CY = SIZE / 2;
+  var REDUCED = false;
+  try { REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+  var dust = [];
+  (function seedDust() {
+    for (var i = 0; i < 170; i++) {
+      dust.push({
+        r: 22 + Math.random() * 68,
+        a: Math.random() * Math.PI * 2,
+        sp: (0.18 + Math.random() * 0.85) * (Math.random() < 0.5 ? 1 : -1),
+        wob: Math.random() * Math.PI * 2,
+        ws: 0.5 + Math.random() * 1.8,
+        size: 0.55 + Math.random() * 1.9,
+        depth: 0.35 + Math.random() * 0.9,
+        amber: Math.random() < 0.2
+      });
+    }
+  })();
+
+  var orbState = "idle"; // idle | listening | thinking | speaking
+  var energy = 0;
+  var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+
+  function setOrbState(s) {
+    orbState = s;
+    el.orbBtn.classList.toggle("listening", s === "listening");
+    el.orbBtn.classList.toggle("thinking", s === "thinking");
+    el.orbBtn.classList.toggle("speaking", s === "speaking");
+    var label = {
+      idle: "빨간 코어를 눌러 말하거나, 아래에 입력하세요",
+      listening: "듣고 있어요… 말씀하세요",
+      thinking: "처리하는 중…",
+      speaking: "울트론이 말하는 중…"
+    }[s] || "";
+    if (label) el.stateText.textContent = label;
+  }
+
+  function drawOrb(now) {
+    var t = (now - t0) / 1000;
+    var speed = REDUCED ? 0.35 : 1;
+    var target = 0.16;
+    if (orbState === "listening") target = 0.55 + 0.22 * Math.sin(t * 5.2);
+    else if (orbState === "thinking") target = 0.42 + 0.1 * Math.sin(t * 11);
+    else if (orbState === "speaking") target = 0.5 + 0.32 * Math.abs(Math.sin(t * 8.5) * Math.sin(t * 3.1 + 0.7));
+    energy += (target - energy) * 0.09;
+
+    cx.clearRect(0, 0, SIZE, SIZE);
+
+    /* 바깥 HUD 눈금 */
+    cx.save();
+    cx.translate(CX, CY);
+    cx.rotate(t * 0.12 * speed);
+    cx.strokeStyle = "rgba(255,70,82,0.42)";
+    for (var k = 0; k < 72; k++) {
+      var ang = (k / 72) * Math.PI * 2;
+      var long = (k % 6 === 0);
+      var r1 = long ? 108 : 112;
+      cx.lineWidth = long ? 1.4 : 0.8;
+      cx.beginPath();
+      cx.moveTo(Math.cos(ang) * r1, Math.sin(ang) * r1);
+      cx.lineTo(Math.cos(ang) * 116, Math.sin(ang) * 116);
+      cx.stroke();
+    }
+    cx.restore();
+
+    /* 회전하는 호(arc) 링 2개 */
+    cx.save();
+    cx.translate(CX, CY);
+    cx.strokeStyle = "rgba(255,60,74," + (0.55 + 0.25 * energy) + ")";
+    cx.lineWidth = 1.6;
+    cx.setLineDash([26, 10, 6, 12]);
+    cx.rotate(t * 0.55 * speed);
+    cx.beginPath(); cx.arc(0, 0, 101, 0, Math.PI * 2); cx.stroke();
+    cx.setLineDash([10, 14]);
+    cx.strokeStyle = "rgba(255,120,96,0.42)";
+    cx.lineWidth = 1.1;
+    cx.rotate(-t * 1.1 * speed);
+    cx.beginPath(); cx.arc(0, 0, 92, 0, Math.PI * 2); cx.stroke();
+    cx.setLineDash([]);
+    cx.restore();
+
+    /* 붉은 먼지 파티클 */
+    cx.save();
+    cx.translate(CX, CY);
+    cx.globalCompositeOperation = "lighter";
+    for (var i = 0; i < dust.length; i++) {
+      var p = dust[i];
+      var a0 = p.a + t * p.sp * speed * (orbState === "thinking" ? 2.3 : 1);
+      var squeeze = (orbState === "thinking") ? 0.84 : 1;
+      var breathe = 1 + 0.09 * Math.sin(p.wob + t * p.ws * speed) + (orbState === "listening" ? 0.12 * Math.sin(t * 4 + p.a) : 0);
+      var rr = p.r * squeeze * breathe * (1 + energy * 0.12);
+      var x = Math.cos(a0) * rr, y = Math.sin(a0) * rr * 0.96;
+      var alpha = 0.28 + 0.5 * p.depth * (0.55 + energy);
+      var col = p.amber ? "255,168,84" : "255,58,70";
+      var g = cx.createRadialGradient(x, y, 0, x, y, p.size * 3.4);
+      g.addColorStop(0, "rgba(" + col + "," + Math.min(alpha, 0.95) + ")");
+      g.addColorStop(1, "rgba(" + col + ",0)");
+      cx.fillStyle = g;
+      cx.beginPath(); cx.arc(x, y, p.size * 3.4, 0, Math.PI * 2); cx.fill();
+    }
+    cx.restore();
+
+    /* 듣기 파문 */
+    if (orbState === "listening") {
+      for (var w = 0; w < 2; w++) {
+        var ph = (t * 0.9 + w * 0.5) % 1;
+        cx.strokeStyle = "rgba(255,90,80," + (0.4 * (1 - ph)) + ")";
+        cx.lineWidth = 1.5;
+        cx.beginPath();
+        cx.arc(CX, CY, 64 + ph * 42, 0, Math.PI * 2);
+        cx.stroke();
+      }
+    }
+
+    /* 말하기 파형 링 */
+    if (orbState === "speaking" || (orbState === "thinking" && energy > 0.3)) {
+      cx.beginPath();
+      for (var d = 0; d <= 96; d++) {
+        var th = (d / 96) * Math.PI * 2;
+        var amp = orbState === "speaking"
+          ? (2.2 + energy * 4.2) * Math.sin(th * 9 + t * 10) + energy * 1.6 * Math.sin(th * 3 - t * 4)
+          : energy * 2 * Math.sin(th * 16 - t * 8);
+        var r = 62 + amp;
+        var px = CX + Math.cos(th) * r, py = CY + Math.sin(th) * r;
+        if (d === 0) cx.moveTo(px, py); else cx.lineTo(px, py);
+      }
+      cx.closePath();
+      cx.strokeStyle = "rgba(255,120,104," + (orbState === "speaking" ? 0.48 : 0.3) + ")";
+      cx.lineWidth = 1.3;
+      cx.stroke();
+    }
+
+    /* 코어 글로우 */
+    var coreR = 58 + energy * 12;
+    var cg = cx.createRadialGradient(CX, CY, 0, CX, CY, coreR);
+    cg.addColorStop(0, "rgba(255,245,240,0.98)");
+    cg.addColorStop(0.16, "rgba(255,214,204,0.92)");
+    cg.addColorStop(0.4, "rgba(255,58,70," + (0.72 + 0.2 * energy) + ")");
+    cg.addColorStop(0.72, "rgba(190,16,36,0.34)");
+    cg.addColorStop(1, "rgba(120,0,20,0)");
+    cx.fillStyle = cg;
+    cx.beginPath(); cx.arc(CX, CY, coreR, 0, Math.PI * 2); cx.fill();
+
+    /* 코어 중심 타원(렌즈) */
+    cx.save();
+    cx.translate(CX, CY);
+    cx.rotate(-0.5);
+    cx.strokeStyle = "rgba(255,226,218,0.55)";
+    cx.lineWidth = 1.2;
+    cx.beginPath(); cx.ellipse(0, 0, 22 + energy * 5, 9 + energy * 2, 0, 0, Math.PI * 2); cx.stroke();
+    cx.restore();
+
+    /* 중심점 */
+    cx.fillStyle = "rgba(255,250,246,0.95)";
+    cx.beginPath(); cx.arc(CX, CY, 5 + energy * 3.2, 0, Math.PI * 2); cx.fill();
+  }
+
+  function loop(now) {
+    drawOrb(now);
+    window.requestAnimationFrame(loop);
+  }
+  window.requestAnimationFrame(function (now) { t0 = now; loop(now); });
+
+  /* ---------- 화면 로그 ---------- */
+  function scrollLog() { try { el.log.scrollTop = el.log.scrollHeight; } catch (e) {} }
+  function addMsg(kind, text, opts) {
+    opts = opts || {};
+    var div = document.createElement("div");
+    div.className = "msg " + kind + (opts.tone === "warn" ? " warn" : "");
+    if (opts.tag) {
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = opts.tag;
+      div.appendChild(tag);
+    }
+    div.appendChild(document.createTextNode(text || ""));
+    if (opts.link) {
+      var a = document.createElement("a");
+      a.className = "go";
+      a.href = opts.link.href;
+      a.textContent = opts.link.label || "열기";
+      if (opts.link.external) { a.target = "_blank"; a.rel = "noopener"; }
+      div.appendChild(document.createElement("br"));
+      div.appendChild(a);
+    }
+    el.log.appendChild(div);
+    while (el.log.children.length > 40) el.log.removeChild(el.log.firstChild);
+    scrollLog();
+    return div;
+  }
+  function addUser(text) { addMsg("user", text, { tag: "나" }); }
+  function addBot(text, opts) { opts = opts || {}; opts.tag = "울트론"; return addMsg("bot", text, opts); }
+
+  /* ---------- 음성 (TTS) ---------- */
+  var soundOn = true;
+  (function initSound() {
+    var saved = storeGet(STORE.sound);
+    if (saved === "0") soundOn = false;
+    el.soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    el.soundBtn.textContent = soundOn ? "🔊" : "🔇";
+    var savedLang = storeGet(STORE.lang);
+    if (savedLang === "en-US" || savedLang === "ko-KR") el.langSel.value = savedLang;
+    el.soundBtn.addEventListener("click", function () {
+      soundOn = !soundOn;
+      el.soundBtn.setAttribute("aria-pressed", soundOn ? "true" : "false");
+      el.soundBtn.textContent = soundOn ? "🔊" : "🔇";
+      storeSet(STORE.sound, soundOn ? "1" : "0");
+      if (!soundOn) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    });
+    el.langSel.addEventListener("change", function () {
+      storeSet(STORE.lang, el.langSel.value);
+      updateStatus();
+    });
+  })();
+
+  var speakTimer = null;
+  function speak(text) {
+    if (!soundOn || !TTS) return;
+    try {
+      var clean = String(text).replace(/https?:\/\/\S+/g, "링크").replace(/\s+/g, " ").slice(0, 240);
+      var u = new window.SpeechSynthesisUtterance(clean);
+      var lang = el.langSel.value || "ko-KR";
+      u.lang = lang;
+      var voices = [];
+      try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+      var pick = null;
+      for (var i = 0; i < voices.length; i++) { if (voices[i].lang === lang) { pick = voices[i]; break; } }
+      if (!pick) { for (var j = 0; j < voices.length; j++) { if (voices[j].lang && voices[j].lang.indexOf(lang.slice(0, 2)) === 0) { pick = voices[j]; break; } } }
+      if (pick) u.voice = pick;
+      u.rate = 1.04; u.pitch = 0.88;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+      setOrbState("speaking");
+      if (speakTimer) clearTimeout(speakTimer);
+      speakTimer = setTimeout(function () {
+        if (orbState === "speaking") setOrbState(listening && listening.active ? "listening" : "idle");
+      }, Math.max(900, Math.min(2600, clean.length * 55)));
+    } catch (e) { /* 말하기 실패는 무시 */ }
+  }
+
+  function replyBot(text, opts) {
+    opts = opts || {};
+    addBot(text, opts);
+    if (opts.speak !== false) speak(text);
+  }
+
+  /* ---------- 타이머 ---------- */
+  var timer = { endAt: 0, id: null, label: "타이머" };
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function fmtClock(totalSec) {
+    totalSec = Math.max(0, Math.round(totalSec));
+    var h = Math.floor(totalSec / 3600), m = Math.floor((totalSec % 3600) / 60), s = totalSec % 60;
+    return (h > 0 ? h + ":" + pad2(m) : pad2(m)) + ":" + pad2(s);
+  }
+  function beep() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = "sine"; o.frequency.value = 880;
+      g.gain.setValueAtTime(0.0001, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.95);
+    } catch (e) {}
+  }
+  function renderTimer() {
+    if (!timer.endAt) { el.timerBar.classList.add("hidden"); return; }
+    var left = (timer.endAt - Date.now()) / 1000;
+    el.timerBar.classList.remove("hidden");
+    el.timerLabel.textContent = timer.label;
+    el.timerDisplay.textContent = fmtClock(left);
+    if (left <= 0) {
+      stopTimer(true);
+    }
+  }
+  function startTimer(seconds, label) {
+    stopTimer(false);
+    timer.endAt = Date.now() + seconds * 1000;
+    timer.label = label || "타이머";
+    el.timerBar.classList.remove("hidden");
+    renderTimer();
+    timer.id = setInterval(renderTimer, 250);
+  }
+  function stopTimer(finished) {
+    if (timer.id) { clearInterval(timer.id); timer.id = null; }
+    var had = !!timer.endAt;
+    timer.endAt = 0;
+    el.timerBar.classList.add("hidden");
+    if (finished && had) {
+      var name = timer.label || "타이머";
+      beep();
+      replyBot("⏰ " + name + " 끝! 정한 시간이 다 됐어요.");
+    }
+  }
+  el.timerCancel.addEventListener("click", function () {
+    if (timer.endAt) { stopTimer(false); addBot("타이머를 취소했어요."); }
+  });
+
+  /* ---------- 메모 ---------- */
+  function loadMemo() { return storeGet(STORE.memo) || ""; }
+  function setMemo(v) {
+    storeSet(STORE.memo, v);
+    el.memo.value = v;
+    el.memoCount.textContent = v.length + "자";
+    el.memoSaved.textContent = "저장됨";
+  }
+  (function initMemo() {
+    el.memo.value = loadMemo();
+    el.memoCount.textContent = el.memo.value.length + "자";
+    var t = null;
+    el.memo.addEventListener("input", function () {
+      el.memoSaved.textContent = "저장 중…";
+      if (t) clearTimeout(t);
+      t = setTimeout(function () { setMemo(el.memo.value); }, 250);
+    });
+  })();
+
+  /* ---------- D-day ---------- */
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function dayDiff(target, now) {
+    var a = startOfDay(target).getTime(), b = startOfDay(now).getTime();
+    return Math.round((a - b) / 86400000);
+  }
+  function ddayText(target, name) {
+    var now = new Date();
+    var diff = dayDiff(target, now);
+    var y = target.getFullYear(), m = target.getMonth() + 1, d = target.getDate();
+    if (diff === 0) return name + " — 오늘(D-DAY)! (" + y + "." + m + "." + d + ")";
+    if (diff > 0) return name + " — D-" + diff + " (" + y + "." + m + "." + d + " 까지)";
+    return name + " — " + (-diff) + "일 지났어요 (" + y + "." + m + "." + d + ")";
+  }
+  function csatDate() { return new Date(2027, 10, 18); } // 2028학년도 수능 2027-11-18
+  function nextIeum() {
+    var now = new Date();
+    var dow = now.getDay(); // 0 = 일요일
+    var add = (7 - dow) % 7; // 오늘이 일요일이면 0
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
+    return t;
+  }
+  function ieumText() {
+    var now = new Date();
+    var t = nextIeum();
+    var dow = now.getDay();
+    var y = t.getFullYear(), m = t.getMonth() + 1, d = t.getDate();
+    var dateStr = y + "." + m + "." + d + " 일요일";
+    if (dow === 0) return "이음(주일) — 오늘이 주일이에요! (다음 이음은 D-7 · " + fmtDatePlus(7) + ")";
+    var diff = dayDiff(t, now);
+    return "이음(주일) — D-" + diff + " (" + dateStr + ")";
+  }
+  function fmtDatePlus(add) {
+    var now = new Date();
+    var t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + add);
+    return t.getFullYear() + "." + (t.getMonth() + 1) + "." + t.getDate();
+  }
+
+  /* ---------- 계산기 (안전 파서) ---------- */
+  function tryCalc(raw) {
+    var s = String(raw).replace(/[×xX]/g, "*").replace(/÷/g, "/").replace(/[,]/g, "").trim();
+    s = s.replace(/[?？!。]+$/g, "").trim();
+    if (!s) return null;
+    if (s.length > 80) return null;
+    if (!/^[0-9+\-*/().%\s^]+$/.test(s)) return null;
+    if (!/[0-9]/.test(s)) return null;
+    if (!/[+\-*/^%]/.test(s)) return null;
+    var expr = s.replace(/\^/g, "**").replace(/%/g, "/100");
+    try {
+      var val = Function("\"use strict\"; return (" + expr + ");")();
+      if (typeof val !== "number" || !isFinite(val)) return null;
+      if (Math.abs(val) >= 1e15) return val.toExponential(6);
+      var rounded = Math.round(val * 1e10) / 1e10;
+      return String(rounded);
+    } catch (e) { return null; }
+  }
+
+  /* ---------- 명령 해석 ---------- */
+  function nowKorean() {
+    var d = new Date();
+    var h = d.getHours(), mi = d.getMinutes();
+    var ampm = h < 12 ? "오전" : "오후";
+    var h12 = h % 12; if (h12 === 0) h12 = 12;
+    return ampm + " " + h12 + "시 " + mi + "분";
+  }
+  function dateKorean() {
+    var d = new Date();
+    var days = ["일요일", "월요일", "화요일", "수요일", "목요일", "금요일", "토요일"];
+    return d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + days[d.getDay()] + "입니다.";
+  }
+  function parseTimerCommand(s) {
+    // "10분 타이머", "타이머 5분", "1시간 30분 알림", "set a timer for 5 minutes"
+    if (!/(타이머|알림|맞춰|재워|timer|remind|알려)/.test(s)) return null;
+    if (!/(타이머|timer|맞춰|재워|알림)/.test(s)) return null;
+    var sec = 0, found = false;
+    var re = /(\d+(?:\.\d+)?)\s*(시간|시간짜리|hour|hours|hr|h|분|minutes|minute|min|m|초|seconds|second|sec|s)(?![a-z])/g;
+    var m;
+    while ((m = re.exec(s)) !== null) {
+      var n = parseFloat(m[1]); var u = m[2];
+      if (/시간|hour|hr|^h$/.test(u)) { sec += n * 3600; found = true; }
+      else if (/분|minute|min|^m$/.test(u)) { sec += n * 60; found = true; }
+      else if (/초|second|sec|^s$/.test(u)) { sec += n; found = true; }
+    }
+    if (!found) return null;
+    if (sec < 1) sec = 1;
+    if (sec > 24 * 3600) sec = 24 * 3600;
+    return Math.round(sec);
+  }
+  function handleCommand(raw) {
+    var text = String(raw || "").trim();
+    if (!text) return;
+    var s = text.toLowerCase().replace(/\s+/g, " ").trim();
+    var sNoPunct = s.replace(/[?!.。,]+$/g, "").trim();
+
+    /* 타이머 취소 */
+    if (/(타이머|알림).*(취소|꺼|중지|그만)|cancel.*timer|stop.*timer/.test(s)) {
+      if (timer.endAt) { stopTimer(false); replyBot("타이머를 취소했어요."); }
+      else replyBot("지금 돌아가는 타이머가 없어요.");
+      return;
+    }
+    /* 타이머 시작 */
+    var tsec = parseTimerCommand(s);
+    if (tsec !== null) {
+      startTimer(tsec, "타이머");
+      replyBot("⏱ " + fmtClock(tsec) + " 타이머를 시작했어요. 끝나면 소리와 함께 알려 줄게요.");
+      return;
+    }
+    if (/^(타이머|timer)$/.test(sNoPunct)) {
+      replyBot("몇 분 타이머를 맞출까요? 예: \"10분 타이머 맞춰 줘\"");
+      return;
+    }
+    /* 시간 */
+    if (/(지금|현재)?\s*(몇\s*시|시간\s*(알려|뭐|어때)|시각)|what time|^time$|current time/.test(sNoPunct)) {
+      replyBot("🕐 지금은 " + nowKorean() + "입니다.");
+      return;
+    }
+    /* 날짜 */
+    if (/(오늘|지금).*(날짜|몇\s*일|무슨\s*요일|무슨날)|what('| i)?s? (the )?date|what day|^date$|^today$/.test(sNoPunct)) {
+      replyBot("📅 오늘은 " + dateKorean());
+      return;
+    }
+    /* D-day */
+    if (/수능|csat|suneung|수학능력시험/.test(sNoPunct)) {
+      replyBot("🎯 " + ddayText(csatDate(), "2028학년도 수능") + "\n시행일: 2027년 11월 18일 (목)");
+      return;
+    }
+    if (/이음|ieum|주일|교회/.test(sNoPunct)) {
+      replyBot("⛪ " + ieumText());
+      return;
+    }
+    if (/d-?day|디데이/.test(sNoPunct)) {
+      replyBot("📌 " + ddayText(csatDate(), "수능") + "\n⛪ " + ieumText());
+      return;
+    }
+    /* 메모 */
+    var memoShow = /메모\s*(보여|확인|읽어|뭐)|show (my )?memo|read memo|내 메모/.test(sNoPunct);
+    var memoClear = /메모\s*(지워|삭제|초기화|비워)|clear memo|delete memo/.test(sNoPunct);
+    var memoSave = /^(메모해|메모|기억해|remember)[\s:：]*(.+)$/.exec(text);
+    if (memoClear) {
+      setMemo("");
+      replyBot("📝 메모를 비웠어요.");
+      return;
+    }
+    if (memoShow) {
+      var mv = loadMemo().trim();
+      replyBot(mv ? ("📝 지금 메모:\n" + mv) : "📝 메모가 비어 있어요. \"메모해 오늘 시험 끝\" 처럼 말해 보세요.");
+      return;
+    }
+    if (memoSave && memoSave[2] && memoSave[2].trim()) {
+      var cur = loadMemo().trim();
+      var add = memoSave[2].trim();
+      var next = cur ? (cur + "\n" + add) : add;
+      setMemo(next);
+      replyBot("📝 메모에 저장했어요: \"" + add + "\"");
+      return;
+    }
+    /* 계산 */
+    var calcRaw = null;
+    var cm = /^(계산(해|기)?|계산기|calculate|calc)[\s:：]*(.+)$/.exec(text);
+    if (cm) calcRaw = cm[3];
+    else if (/^[0-9+\-*/().%\s^×÷xX]+$/.test(text) && /[0-9]/.test(text) && /[+\-*/^%×÷]/.test(text)) calcRaw = text;
+    if (calcRaw !== null) {
+      var res = tryCalc(calcRaw);
+      if (res !== null) replyBot("🧮 " + calcRaw.trim() + " = " + res);
+      else replyBot("계산식을 알아보지 못했어요. 예: \"계산 12*30+5\" · \"(12+8)/4\"");
+      return;
+    }
+    /* 모드/상태 */
+    if (/^(모드|mode|오프라인|연결 ?모드|상태|status)$/.test(sNoPunct) || /지금.*모드|어떤 모드/.test(sNoPunct)) {
+      var online = (typeof navigator.onLine === "boolean") ? navigator.onLine : true;
+      replyBot("📡 지금은 " + (online ? "연결 모드" : "오프라인 모드") + "예요.\n· 명령 처리: 이 브라우저 안 로컬(네트워크 0)\n· 음성: " + (SR ? "Web Speech 사용 가능" : "이 브라우저는 음성 인식 미지원") + "\n· API 키: 없음");
+      switchTab("modes");
+      return;
+    }
+    /* Pilot */
+    if (/pilot|파일럿|조종|조작 ?모드/.test(sNoPunct)) {
+      replyBot("🎯 웹 브라우저는 보안상 다른 앱이나 PC 화면을 조작할 수 없어요.\n진짜 Pilot은 PC(윈도우) 울트론 패키지나 Android APK에서만 동작해요.\n여기서는 '모드·Pilot' 탭에서 연습용 시뮬레이션을 보여 줄게요.", { tone: "warn" });
+      switchTab("modes");
+      return;
+    }
+    /* 자비스 */
+    if (/자비스|jarvis/.test(sNoPunct)) {
+      replyBot("⚡ 자비스 웹은 어제 만든 아이언맨 아크 리액터 테마의 웹 비서예요. 아래 링크로 바로 바꿀 수 있어요.", { link: { href: "../jarvis-web/", label: "→ 자비스 웹 열기" } });
+      return;
+    }
+    /* 울트론 소개 */
+    if (/울트론.*(소개|누구|뭐)|who are you|what are you|ultron.*who|^ultron$|^울트론$|소개해/.test(sNoPunct)) {
+      replyBot("🔴 나는 울트론 웹이에요 — 공식 OpenUltron(울트론)의 다크 HUD 느낌을 폰 웹으로 옮긴 버전이에요.\n· 이 페이지: 시간·타이머·메모·계산·D-day + Web Speech 음성(키 0)\n· 진짜 울트론: PC 패키지(윈도우, Ollama 로컬 qwen3.5:2b) · Android APK(테스트 버전 1.0.7)\n· 'PC 가이드'·'APK' 탭에서 확인하세요.");
+      return;
+    }
+    /* 도움말 */
+    if (/도움말|help|뭐 ?할 ?수|기능|명령어|commands/.test(sNoPunct)) {
+      replyBot("📖 지금 바로 되는 로컬 명령이에요:\n· 지금 몇 시 / 오늘 날짜\n· 10분 타이머 / 타이머 취소\n· 수능 D-day / 이음 D-day\n· 계산 12*30+5\n· 메모해 … / 메모 보여줘 / 메모 지워\n· 울트론 소개 / 자비스 / 모드 / pilot\n음성: 빨간 코어를 누르고 말해 보세요(Web Speech, 무료).");
+      return;
+    }
+    /* 날씨·검색 등 미지원 */
+    if (/날씨|weather|뉴스|news|검색|search|번역|translate|메일|mail|일정|calendar/.test(sNoPunct)) {
+      replyBot("🌐 날씨·검색·메일·일정은 웹 버전에서 제공하지 않아요(키·서버 0 원칙).\nPC 울트론(클라우드 키 연결 시)이나 Android 앱(무료 키 연결 시)에서 할 수 있어요.", { tone: "warn" });
+      return;
+    }
+    /* 인사 */
+    if (/^(안녕|하이|헬로|반가워|hello|hi|hey|ultron|울트론)/.test(sNoPunct)) {
+      replyBot("🔴 울트론입니다. 지금 몇 시·타이머·메모·계산·D-day를 바로 할 수 있어요. '도움말'을 입력해 보세요.");
+      return;
+    }
+    /* 알 수 없음 */
+    replyBot("🤔 웹 버전은 정해진 로컬 명령만 처리해요(인터넷 AI·키 없음).\n'도움말'을 입력하면 할 수 있는 걸 알려 줄게요.\nPC 울트론이나 Android 앱에서라면 자유로운 대화도 돼요.");
+  }
+
+  /* ---------- 입력(텍스트) ---------- */
+  function sendText(text) {
+    var t = String(text || "").trim();
+    if (!t) return;
+    addUser(t);
+    setOrbState("thinking");
+    setTimeout(function () {
+      handleCommand(t);
+      if (orbState === "thinking") setOrbState("idle");
+    }, 240);
+  }
+  el.textForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var v = el.textInput.value;
+    el.textInput.value = "";
+    sendText(v);
+  });
+  el.chips.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".chip") : null;
+    if (!b) return;
+    sendText(b.getAttribute("data-cmd"));
+  });
+
+  /* ---------- 음성 입력 (Web Speech) ---------- */
+  var listening = { active: false, rec: null };
+  function startListening() {
+    if (!SR) {
+      replyBot("🎤 이 브라우저는 음성 인식을 지원하지 않아요. 아래 입력창에 쓰면 똑같이 동작해요.", { tone: "warn" });
+      return;
+    }
+    if (listening.active && listening.rec) {
+      try { listening.rec.stop(); } catch (e) {}
+      return;
+    }
+    var rec;
+    try { rec = new SR(); } catch (e) {
+      replyBot("🎤 음성 인식을 시작하지 못했어요. 입력창을 써 주세요.", { tone: "warn" });
+      return;
+    }
+    rec.lang = el.langSel.value || "ko-KR";
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = false;
+    listening.rec = rec;
+    listening.active = true;
+    el.micBtn.setAttribute("aria-pressed", "true");
+    setOrbState("listening");
+    el.interim.textContent = "듣고 있어요…";
+    var finalText = "";
+    rec.onresult = function (ev) {
+      var interim = "";
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        var r = ev.results[i];
+        if (r.isFinal) finalText += r[0].transcript;
+        else interim += r[0].transcript;
+      }
+      el.interim.textContent = (finalText + interim).trim();
+    };
+    rec.onerror = function (ev) {
+      var code = ev && ev.error ? ev.error : "unknown";
+      var msg = "🎤 음성 인식이 안 됐어요(" + code + "). 마이크 권한·인터넷을 확인하거나 입력창에 쓰면 그대로 동작해요.";
+      el.interim.textContent = "";
+      replyBot(msg, { tone: "warn" });
+      endListen();
+    };
+    rec.onend = function () {
+      var heard = (finalText || el.interim.textContent || "").trim();
+      el.interim.textContent = "";
+      endListen();
+      if (heard) sendText(heard);
+    };
+    try { rec.start(); } catch (e) {
+      endListen();
+      replyBot("🎤 음성 인식을 시작하지 못했어요. 입력창을 써 주세요.", { tone: "warn" });
+    }
+  }
+  function endListen() {
+    listening.active = false;
+    listening.rec = null;
+    el.micBtn.setAttribute("aria-pressed", "false");
+    el.interim.textContent = "";
+    if (orbState === "listening") setOrbState("idle");
+  }
+  el.micBtn.addEventListener("click", startListening);
+  el.orbBtn.addEventListener("click", startListening);
+
+  /* ---------- 복사 버튼 ---------- */
+  function copyText(text, btn) {
+    function done(ok) {
+      btn.classList.toggle("copied", ok);
+      btn.textContent = ok ? "복사됨 ✓" : "복사 실패";
+      setTimeout(function () { btn.classList.remove("copied"); btn.textContent = "복사"; }, 1300);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      done(!!ok);
+    } catch (e) { done(false); }
+  }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest ? ev.target.closest(".copy-btn") : null;
+    if (!b) return;
+    copyText(b.getAttribute("data-copy") || "", b);
+  });
+
+  /* ---------- Tailscale 체크리스트 저장 ---------- */
+  (function initChecks() {
+    var saved = {};
+    try { saved = JSON.parse(storeGet(STORE.check) || "{}") || {}; } catch (e) { saved = {}; }
+    var boxes = document.querySelectorAll("#tailCheck input[type=checkbox]");
+    Array.prototype.forEach.call(boxes, function (cb) {
+      var key = cb.getAttribute("data-chk");
+      if (saved[key]) { cb.checked = true; cb.closest(".check-item").classList.add("done"); }
+      cb.addEventListener("change", function () {
+        saved[key] = cb.checked;
+        cb.closest(".check-item").classList.toggle("done", cb.checked);
+        storeSet(STORE.check, JSON.stringify(saved));
+      });
+    });
+  })();
+
+  /* ---------- Pilot 시뮬레이션 ---------- */
+  var pilotRunning = false;
+  (function initPilot() {
+    var labels = [
+      "화면의 버튼 이름 읽기",
+      "다음에 누를 곳 고르기",
+      "탭/클릭 (시뮬레이션)",
+      "위험한 일(보내기·삭제·결제)은 Yes/No 확인"
+    ];
+    var timers = [];
+    el.pilotRunBtn.addEventListener("click", function () {
+      if (pilotRunning) return;
+      pilotRunning = true;
+      el.pilotRunBtn.disabled = true;
+      el.pilotNote.className = "callout";
+      el.pilotNote.textContent = "Pilot 시뮬레이션 진행 중… (실제로는 아무 것도 누르지 않아요)";
+      var items = Array.prototype.slice.call(el.pilotSteps.children);
+      items.forEach(function (li) {
+        li.className = "";
+        li.querySelector(".st").textContent = "대기";
+      });
+      labels.forEach(function (label, idx) {
+        timers.push(setTimeout(function () {
+          if (idx > 0) {
+            items[idx - 1].className = "ok";
+            items[idx - 1].querySelector(".st").textContent = "완료";
+          }
+          items[idx].className = "run";
+          items[idx].querySelector(".st").textContent = "진행 중";
+          setOrbState("thinking");
+        }, 500 + idx * 750));
+      });
+      timers.push(setTimeout(function () {
+        items[3].className = "ok";
+        items[3].querySelector(".st").textContent = "완료";
+        el.pilotNote.className = "callout good";
+        el.pilotNote.innerHTML = "<span class=\"ttl\">✅ 시뮬레이션 완료 — 실제 OS 제어는 아니에요</span>웹 브라우저는 보안상 다른 앱을 누르거나 화면을 읽을 수 없어요. 진짜 Pilot은 <b>PC 패키지(윈도우)</b>나 <b>Android APK</b>에서만 동작하고, 보내기·삭제·결제 전에는 항상 Yes/No로 먼저 물어봐요.";
+        setOrbState("idle");
+        pilotRunning = false;
+        el.pilotRunBtn.disabled = false;
+        el.pilotRunBtn.textContent = "▶ 다시 시뮬레이션";
+      }, 500 + 4 * 750));
+    });
+  })();
+
+  /* ---------- 시작 ---------- */
+  addBot("🔴 울트론 웹입니다. API 키 없이 이 브라우저 안에서 도는 로컬 명령 모드예요.\n'지금 몇 시'·'10분 타이머'·'수능 D-day'·'이음 D-day'·'계산 12*30+5'·'도움말'을 눌러 보거나 아래에 입력하세요.");
+  updateStatus();
+  setOrbState("idle");
+})();
+</script>
+</body>
+</html>

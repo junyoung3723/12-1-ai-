@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#04070d">
+<title>자비스 웹 · J.A.R.V.I.S WEB</title>
+<style>
+  :root{
+    --bg:#04070d; --bg2:#071420;
+    --cyan:#38e8ff; --cyan2:#12a9c7; --dim:#7fb8c9; --text:#dff6ff;
+    --line:rgba(56,232,255,.22); --panel:rgba(8,22,34,.74);
+    --amber:#ffb43a; --good:#4be39a; --bad:#ff7a7a; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  .hidden{display:none !important}
+  html,body{margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:radial-gradient(1100px 620px at 50% -12%, #0c2233 0%, #04070d 58%) fixed, #04070d;
+    color:var(--text); min-height:100vh;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Noto Sans KR","Noto Sans CJK KR","Noto Sans CJK KR Regular","Malgun Gothic","Segoe UI",sans-serif;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+    background:repeating-linear-gradient(0deg, rgba(56,232,255,.035) 0 1px, transparent 1px 4px);
+    mix-blend-mode:screen;
+  }
+  .app{position:relative; z-index:1; max-width:460px; margin:0 auto; padding:14px 14px 40px; display:flex; flex-direction:column; gap:14px;}
+
+  /* 상단 바 */
+  .hud-top{display:flex; align-items:center; justify-content:space-between; padding:2px 4px;}
+  .brand{font-weight:800; letter-spacing:.22em; font-size:14px; color:#bff3ff; display:flex; align-items:center; gap:8px}
+  .brand .dot{width:7px; height:7px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:blink 2.4s ease-in-out infinite}
+  .brand small{font-weight:600; letter-spacing:.18em; color:var(--dim); font-size:10px}
+  .icon-btn{width:42px; height:42px; border-radius:13px; border:1px solid var(--line); background:var(--panel); color:var(--cyan); font-size:18px; cursor:pointer}
+  .icon-btn:focus-visible,.chip:focus-visible,.btn:focus-visible,.reactor:focus-visible{outline:2px solid var(--cyan); outline-offset:2px}
+
+  /* 아크 리액터 */
+  .reactor-wrap{position:relative; display:flex; flex-direction:column; align-items:center; padding:6px 0 2px;}
+  .halo{
+    position:absolute; top:-18px; width:290px; height:290px; border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(56,232,255,.26), rgba(56,232,255,0) 62%);
+    opacity:.55; transition:opacity .4s;
+  }
+  .reactor{
+    position:relative; width:232px; height:232px; border:none; background:transparent; padding:0; cursor:pointer; border-radius:50%;
+    filter:drop-shadow(0 0 16px rgba(56,232,255,.35)); transition:filter .3s;
+  }
+  .reactor svg{width:100%; height:100%; display:block; overflow:visible}
+  .ring{transform-origin:110px 110px}
+  .ring-outer{animation:spin 22s linear infinite}
+  .ring-mid{animation:spinRev 14s linear infinite}
+  .ring-inner{animation:spin 9s linear infinite}
+  .core{transform-origin:110px 110px; animation:corePulse 3.6s ease-in-out infinite}
+  .core-halo{transform-origin:110px 110px; animation:corePulse 3.6s ease-in-out infinite}
+  .reactor.listening{filter:drop-shadow(0 0 32px rgba(56,232,255,.85))}
+  .reactor.listening .ring-outer{animation-duration:4s}
+  .reactor.listening .ring-mid{animation-duration:2.4s}
+  .reactor.listening .core,.reactor.listening .core-halo{animation-duration:.7s}
+  .reactor.thinking .ring-mid{animation-duration:1.2s}
+  .reactor.thinking .ring-inner{animation-duration:1.6s}
+  .reactor.speaking .core,.reactor.speaking .core-halo{animation:corePulse .55s ease-in-out infinite}
+
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinRev{to{transform:rotate(-360deg)}}
+  @keyframes corePulse{0%,100%{opacity:.82; transform:scale(1)} 50%{opacity:1; transform:scale(1.07)}}
+  @keyframes blink{0%,100%{opacity:1} 50%{opacity:.35}}
+  @keyframes breathe{0%,100%{transform:scale(.9); opacity:.5} 50%{transform:scale(1.1); opacity:1}}
+
+  .state-text{margin-top:8px; font-size:13px; color:var(--dim); min-height:20px; text-align:center; letter-spacing:.01em}
+  .interim{margin-top:4px; min-height:0; font-size:15px; color:#c9fbff; text-align:center; font-weight:600; text-shadow:0 0 12px rgba(56,232,255,.5)}
+  .pill{margin-top:6px; font-size:11.5px; padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:rgba(8,22,34,.6); color:#9fe6ff; letter-spacing:.02em}
+  .pill.ai{border-color:rgba(75,227,154,.45); color:#b6ffd9}
+
+  /* 집중 모드 */
+  body.focus .halo{opacity:1; animation:breathe 7s ease-in-out infinite}
+  body.focus .reactor{filter:drop-shadow(0 0 26px rgba(56,232,255,.6)) saturate(.9)}
+  body.focus .app{gap:16px}
+  .focus-banner{display:flex; align-items:center; justify-content:center; gap:10px; font-size:12.5px; color:#a9f0ff; letter-spacing:.04em}
+  .focus-banner.hidden{display:none}
+  .focus-banner .tagline{padding:6px 12px; border-radius:999px; border:1px solid rgba(75,227,154,.4); background:rgba(6,36,30,.6); color:#b6ffd9}
+
+  /* 타이머 바 */
+  .timer-bar{display:flex; align-items:center; justify-content:center; gap:12px; padding:10px 14px; border:1px solid var(--line); border-radius:16px;
+    background:linear-gradient(180deg, rgba(10,30,44,.92), rgba(5,14,22,.92)); box-shadow:inset 0 0 22px rgba(56,232,255,.08)}
+  .timer-bar.hidden{display:none}
+  .timer-label{font-size:11px; letter-spacing:.16em; color:var(--dim)}
+  .timer-display{font-family:ui-monospace,"SF Mono",Consolas,monospace; font-size:26px; font-weight:700; color:#c9fbff; text-shadow:0 0 14px rgba(56,232,255,.6); letter-spacing:.06em}
+  .timer-cancel{border:1px solid var(--line); background:transparent; color:var(--dim); font-size:12px; padding:6px 10px; border-radius:10px; cursor:pointer}
+
+  /* 대화 로그 */
+  .log{display:flex; flex-direction:column; gap:8px; max-height:230px; overflow-y:auto; padding:2px}
+  .msg{max-width:90%; padding:10px 12px; border-radius:14px; font-size:14px; line-height:1.55; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere}
+  .msg .tag{display:block; font-size:10px; letter-spacing:.12em; color:var(--dim); margin-bottom:3px}
+  .msg.bot{align-self:flex-start; background:var(--panel); border:1px solid var(--line); border-top-left-radius:4px}
+  .msg.user{align-self:flex-end; background:linear-gradient(180deg, rgba(14,94,120,.85), rgba(8,56,76,.85)); border:1px solid rgba(56,232,255,.35); border-top-right-radius:4px}
+  .msg.reviewer{align-self:flex-start; background:rgba(10,32,26,.78); border:1px solid rgba(75,227,154,.35); border-top-left-radius:4px}
+  .msg.sys{align-self:center; background:transparent; border:none; color:#8fd7e8; font-size:12px; padding:2px 8px; letter-spacing:.05em}
+  .msg.warn{border-color:rgba(255,180,58,.5); color:#ffe2b0}
+  .msg a{color:#8ff3ff; font-weight:600}
+  .msg .go{display:inline-block; margin-top:6px; padding:6px 10px; border-radius:10px; border:1px solid rgba(56,232,255,.4); text-decoration:none; background:rgba(8,40,56,.7)}
+
+  /* 추천 명령 칩 */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; justify-content:center}
+  .chip{border:1px solid var(--line); background:rgba(8,24,36,.7); color:#bdf2ff; font-size:13px; padding:8px 12px; border-radius:999px; cursor:pointer}
+  .chip:active{transform:scale(.97)}
+
+  .text-form{display:flex; gap:8px}
+  .text-form input{flex:1; min-width:0; padding:12px 14px; border-radius:14px; border:1px solid var(--line); background:rgba(5,15,24,.85); color:var(--text); font-size:15px; outline:none}
+  .text-form input:focus{border-color:var(--cyan)}
+  .text-form button{width:48px; border-radius:14px; border:1px solid var(--line); background:linear-gradient(180deg,#0f4a5e,#082b3a); color:#d6fbff; font-size:18px; cursor:pointer}
+
+  /* 패널 */
+  .panel{border:1px solid var(--line); background:var(--panel); border-radius:var(--radius); padding:14px}
+  .panel h2{margin:0 0 10px; font-size:12.5px; letter-spacing:.14em; color:#9fe6ff; font-weight:700; display:flex; align-items:center; gap:8px}
+  .panel h2 .num{font-family:ui-monospace,monospace; font-size:11px; color:var(--cyan2); letter-spacing:.05em}
+  .cards{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  .card{display:flex; align-items:center; gap:8px; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(6,20,31,.8); color:#d7f6ff; text-decoration:none; font-size:13.5px}
+  .card:active{background:rgba(14,60,80,.7)}
+  .card.primary{border-color:rgba(75,227,154,.5); background:linear-gradient(180deg, rgba(10,56,44,.75), rgba(5,26,22,.75))}
+  .card small{display:block; color:var(--dim); font-size:10.5px; margin-top:1px}
+  .card .ico{font-size:18px; line-height:1}
+
+  .memo-area{width:100%; min-height:92px; resize:vertical; padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(4,14,23,.9); color:var(--text); font-size:14px; line-height:1.55; font-family:inherit}
+  .memo-area:focus{outline:none; border-color:var(--cyan)}
+  .calc-row{display:flex; gap:8px; align-items:center; margin-top:8px}
+  .calc-row input{flex:1; min-width:0; padding:10px 12px; border-radius:12px; border:1px solid var(--line); background:rgba(4,14,23,.9); color:var(--text); font-size:14px}
+  .calc-row button{width:42px; height:42px; border-radius:12px; border:1px solid var(--line); background:#0a2a3c; color:#d9fbff; font-size:17px; cursor:pointer}
+  .calc-out{min-width:64px; text-align:right; font-family:ui-monospace,monospace; color:#b9f7ff; font-size:15px}
+
+  .progress{height:8px; border-radius:999px; background:rgba(55,230,255,.1); border:1px solid var(--line); overflow:hidden; margin-bottom:10px}
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#0ea5c4,#38e8ff,#9ff5ff); transition:width .35s}
+  .progress-label{font-size:11.5px; color:var(--dim); margin-bottom:6px}
+  .check-item{display:flex; align-items:flex-start; gap:10px; padding:9px 2px; border-bottom:1px dashed rgba(56,232,255,.14); cursor:pointer}
+  .check-item:last-of-type{border-bottom:none}
+  .check-item input{margin-top:3px; width:18px; height:18px; accent-color:var(--cyan); flex:0 0 auto}
+  .check-item .day{display:block; font-size:10.5px; letter-spacing:.08em; color:var(--cyan2); margin-bottom:2px}
+  .check-item .txt{font-size:13.5px; line-height:1.5}
+  .check-item.done .txt{color:#6f98a8; text-decoration:line-through}
+  .src-links{display:flex; flex-wrap:wrap; gap:6px 12px; margin:10px 0 0; padding:0; list-style:none; font-size:12px}
+  .src-links a{color:#8ff3ff; text-decoration:none; border-bottom:1px dotted rgba(143,243,255,.4)}
+  details.guide{margin-top:10px; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:rgba(4,14,23,.6)}
+  details.guide summary{cursor:pointer; font-size:13px; color:#bdf2ff; font-weight:600}
+  details.guide ol{margin:8px 0 0; padding-left:18px; font-size:13px; line-height:1.7; color:#c4eaf5}
+  details.guide code{font-family:ui-monospace,monospace; font-size:12px; background:rgba(56,232,255,.1); padding:1px 5px; border-radius:5px}
+
+  footer{font-size:11px; color:#5f8a9a; text-align:center; line-height:1.7; padding-top:4px}
+  footer a{color:#79c9dc}
+
+  /* 설정 시트 */
+  .modal{position:fixed; inset:0; z-index:30; background:rgba(1,5,10,.8); backdrop-filter:blur(6px); display:flex; align-items:flex-end; justify-content:center}
+  .modal.hidden{display:none}
+  .sheet{width:100%; max-width:460px; max-height:92vh; overflow-y:auto; background:#06131f; border:1px solid var(--line); border-radius:22px 22px 0 0; padding:18px 16px calc(26px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+  .sheet h3{margin:0 0 4px; font-size:16px; color:#c9f7ff}
+  .sheet .sub{font-size:12px; color:var(--dim); line-height:1.55}
+  .field{display:flex; flex-direction:column; gap:6px; margin-top:12px}
+  .field label{font-size:12px; color:var(--dim); letter-spacing:.02em}
+  .field input,.field select{padding:11px 12px; border-radius:12px; border:1px solid var(--line); background:#04101a; color:var(--text); font-size:14px; font-family:inherit}
+  .field input:focus,.field select:focus{outline:none; border-color:var(--cyan)}
+  .field.hidden{display:none}
+  .field-row{display:flex; gap:8px}
+  .field-row .field{flex:1; min-width:0}
+  .btn-row{display:flex; gap:8px; margin-top:16px; flex-wrap:wrap}
+  .btn{padding:11px 14px; border-radius:12px; border:1px solid var(--line); background:#0a2a3c; color:#d9fbff; font-size:14px; cursor:pointer; font-family:inherit}
+  .btn.primary{background:linear-gradient(180deg,#0e6a84,#0a4a5f); border-color:rgba(56,232,255,.5); font-weight:700}
+  .btn.ghost{background:transparent; color:var(--dim)}
+  .btn.danger{background:transparent; border-color:rgba(255,110,110,.4); color:#ffb4b4}
+  .hint{font-size:12px; color:var(--dim); line-height:1.6; margin-top:10px}
+  .hint strong{color:#a9e9f7}
+  .seg{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+  .seg .btn{flex:1; padding:9px 8px; font-size:12.5px}
+  .check-inline{display:flex; align-items:center; gap:8px; margin-top:14px; font-size:13px; color:#bdf2ff; cursor:pointer}
+  .check-inline input{width:18px; height:18px; accent-color:var(--good)}
+  .sep{height:1px; background:var(--line); margin:16px 0 4px; border:none}
+  .status-box{margin-top:12px; font-size:12.5px; line-height:1.55; color:#a9e9f7; min-height:18px; white-space:pre-wrap}
+  .status-box.bad{color:#ffb4b4}
+  .status-box.good{color:#b6ffd9}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hud-top">
+    <div class="brand"><span class="dot"></span> J.A.R.V.I.S <small>WEB</small></div>
+    <button id="settingsBtn" class="icon-btn" aria-label="AI 뇌 설정" title="AI 뇌 설정">⚙</button>
+  </header>
+
+  <section class="reactor-wrap">
+    <div class="halo" aria-hidden="true"></div>
+    <button id="micBtn" class="reactor" aria-label="마이크로 Hey Jarvis 호출하기">
+      <svg viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="coreGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="34%" stop-color="#c4f9ff"/>
+            <stop offset="68%" stop-color="#38e8ff" stop-opacity=".9"/>
+            <stop offset="100%" stop-color="#0b6b85" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="ring ring-outer">
+          <circle cx="110" cy="110" r="104" fill="none" stroke="#1a6f88" stroke-width="1.6" stroke-dasharray="3 9"/>
+          <circle cx="110" cy="110" r="99" fill="none" stroke="rgba(56,232,255,.22)" stroke-width="1"/>
+        </g>
+        <g class="ring ring-ticks">
+          <circle cx="110" cy="110" r="88" fill="none" stroke="rgba(56,232,255,.45)" stroke-width="9" stroke-dasharray="1.6 21.4"/>
+        </g>
+        <g class="ring ring-mid">
+          <circle cx="110" cy="110" r="78" fill="none" stroke="#38e8ff" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="70 40 22 60 110 50" opacity=".85"/>
+          <circle cx="110" cy="110" r="71" fill="none" stroke="rgba(56,232,255,.3)" stroke-width="1"/>
+        </g>
+        <g class="ring ring-inner">
+          <circle cx="110" cy="110" r="58" fill="none" stroke="#2ad3ef" stroke-width="1.8" stroke-dasharray="34 12" opacity=".8"/>
+          <polygon points="110,64 140,116 80,116" fill="none" stroke="rgba(56,232,255,.5)" stroke-width="1.6"/>
+          <polygon points="110,156 140,104 80,104" fill="none" stroke="rgba(56,232,255,.5)" stroke-width="1.6"/>
+        </g>
+        <circle class="core-halo" cx="110" cy="110" r="46" fill="url(#coreGrad)" opacity=".55"/>
+        <circle class="core" cx="110" cy="110" r="30" fill="url(#coreGrad)"/>
+        <circle cx="110" cy="110" r="30" fill="none" stroke="#c9fbff" stroke-width="1.5" opacity=".85"/>
+      </svg>
+    </button>
+    <div id="interim" class="interim" aria-live="polite"></div>
+    <div id="stateText" class="state-text">리액터를 탭해서 "Hey, Jarvis" 호출</div>
+    <div id="statusPill" class="pill">오프라인 모드 · 바로 사용 가능</div>
+  </section>
+
+  <div id="focusBanner" class="focus-banner hidden">
+    <span class="tagline">집중 모드 · 숨을 고르게</span>
+  </div>
+
+  <section id="timerBar" class="timer-bar hidden" aria-live="polite">
+    <span id="timerLabel" class="timer-label">타이머</span>
+    <span id="timerDisplay" class="timer-display">00:00</span>
+    <button id="timerCancel" class="timer-cancel" type="button">취소</button>
+  </section>
+
+  <section class="log" id="log" aria-live="polite"></section>
+
+  <section class="chips" id="chips" aria-label="빠른 명령">
+    <button class="chip" type="button" data-cmd="지금 몇 시야?">🕐 지금 몇 시</button>
+    <button class="chip" type="button" data-cmd="10분 타이머 맞춰 줘">⏱ 10분 타이머</button>
+    <button class="chip" type="button" data-cmd="집중 모드 켜 줘">🎯 집중 모드</button>
+    <button class="chip" type="button" data-cmd="잔잔한 음악 틀어 줘">🎧 앰비언트 소리</button>
+    <button class="chip" type="button" data-cmd="오늘 무슨 요일이야?">📅 오늘 날짜</button>
+  </section>
+
+  <form id="textForm" class="text-form" autocomplete="off">
+    <input id="textInput" type="text" placeholder="마이크가 안 되면 여기에 입력 (예: 10분 타이머)" enterkeyhint="send" aria-label="명령 입력">
+    <button type="submit" aria-label="보내기">↑</button>
+  </form>
+
+  <section class="panel" id="tools">
+    <h2><span class="num">01</span> 빠른 도구 · 윈도우 패키지</h2>
+    <div class="cards">
+      <a class="card" href="https://www.youtube.com/" target="_blank" rel="noopener"><span class="ico">▶</span><span>유튜브<small>youtube.com</small></span></a>
+      <a class="card" href="https://www.naver.com/" target="_blank" rel="noopener"><span class="ico">N</span><span>네이버<small>naver.com</small></span></a>
+      <a class="card primary" href="jarvis_windows_pack.zip" download><span class="ico">📦</span><span>윈도우 패키지<small>jarvis_windows_pack.zip</small></span></a>
+      <a class="card" href="#checklist"><span class="ico">✅</span><span>1~4일차 체크리스트<small>진행 상황 저장됨</small></span></a>
+    </div>
+    <details class="guide">
+      <summary>📘 윈도우(LG 그램) 설치 5단계 요약</summary>
+      <ol>
+        <li>위 <strong>윈도우 패키지(zip)</strong>를 내려받아 <code>C:\Jarvis</code> 같은 영문 짧은 경로에 압축을 풉니다.</li>
+        <li><code>run.bat</code> 더블클릭 → Python 3.10 이상이 없으면 python.org에서 설치하며 <code>Add python.exe to PATH</code> 체크.</li>
+        <li>처음 한 번 <code>.venv</code>와 패키지를 자동 설치(5~10분, 인터넷 필요). 받아쓰기 모델(약 460MB)도 자동 다운로드.</li>
+        <li>메뉴에서 <code>[1] 시험 모드(--dry-run)</code> → "Hey, Jarvis" → "Yes, sir" → "10분 타이머 맞춰 줘"로 먼저 확인.</li>
+        <li><code>[2] 진짜로 켜기</code> → <code>config.json</code>의 <code>brain.provider</code>로 뇌(offline·claude·codex·openai_compat)를 고릅니다. 키는 <code>.env</code>에만!</li>
+      </ol>
+    </details>
+    <ul class="src-links">
+      <li><a href="https://sonandae.vercel.app/lib/jarvisday1" target="_blank" rel="noopener">1일차 호출</a></li>
+      <li><a href="https://sonandae.vercel.app/lib/jarvisday2" target="_blank" rel="noopener">2일차 뇌</a></li>
+      <li><a href="https://sonandae.vercel.app/lib/jarvisday3" target="_blank" rel="noopener">3일차 목소리</a></li>
+      <li><a href="https://sonandae.vercel.app/lib/jarvisday4" target="_blank" rel="noopener">4일차 PC 조작</a></li>
+      <li><a href="https://sonandae.vercel.app/lib/jarvisphone" target="_blank" rel="noopener">보너스: 핸드폰 앱</a></li>
+    </ul>
+  </section>
+
+  <section class="panel" id="memoPanel">
+    <h2><span class="num">02</span> 메모 · 계산기 <span style="margin-left:auto;font-size:10.5px;color:var(--dim);letter-spacing:0;font-weight:500" id="memoSaved">저장됨</span></h2>
+    <textarea id="memo" class="memo-area" placeholder="메모장 대용 — 이 폰 브라우저에만 저장돼요." aria-label="빠른 메모"></textarea>
+    <div class="calc-row">
+      <input id="calcInput" type="text" inputmode="text" placeholder="계산: (12+8)*3/4" aria-label="계산식">
+      <button id="calcBtn" type="button" aria-label="계산">=</button>
+      <span id="calcOut" class="calc-out"></span>
+    </div>
+  </section>
+
+  <section class="panel" id="checklist">
+    <h2><span class="num">03</span> 손안대 자비스 1~4일차 체크리스트</h2>
+    <div class="progress-label" id="progressLabel">0 / 8 완료</div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div id="checkList"></div>
+    <ul class="src-links">
+      <li><a href="https://github.com/HyunSeob/droidpod" target="_blank" rel="noopener">DroidPod (폰 제어)</a></li>
+      <li><a href="https://tailscale.com/download" target="_blank" rel="noopener">Tailscale</a></li>
+      <li><a href="https://www.youtube.com/watch?v=57wGPSrlNj0" target="_blank" rel="noopener">허드 AI 소개 영상</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    자비스 웹 · 모든 기능은 이 브라우저 안에서만 동작해요.<br>
+    API 키는 이 폰의 localStorage에만 저장되고, 입력한 AI 서비스로만 바로 전송돼요.<br>
+    <a href="https://www.instagram.com/reel/DhUDWfkoNwc/" target="_blank" rel="noopener">참고 릴스: AI 단톡방(Muse)에서 초안 AI → 검토 AI 교차 검토</a> — 설정에서 "검토자 뇌"를 켜면 똑같이 해요.
+  </footer>
+</div>
+
+<!-- AI 뇌 설정 시트 -->
+<div id="settingsModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <h3 id="sheetTitle">🧠 AI 뇌 연결 (선택)</h3>
+    <p class="sub">비워 두면 <strong>오프라인 스마트 비서</strong>로 바로 써요. 키를 넣으면 대화가 가능해지고, 키는 <strong>이 폰의 브라우저(localStorage)</strong>에만 저장돼요. 서버를 거치지 않고 입력한 서비스로만 요청합니다. 공용 기기에서는 쓰지 마세요.</p>
+
+    <div class="seg" aria-label="빠른 선택">
+      <button type="button" class="btn" id="presetOffline">오프라인 기본</button>
+      <button type="button" class="btn" id="presetOpenAI">OpenAI</button>
+      <button type="button" class="btn" id="presetGemini">Gemini</button>
+    </div>
+
+    <div class="field">
+      <label for="aiProvider">뇌 종류</label>
+      <select id="aiProvider">
+        <option value="offline">offline — 키 없이 기본 명령만</option>
+        <option value="openai_compat">openai_compat — OpenAI 호환 API (OpenAI·베이즈 등)</option>
+        <option value="gemini">gemini — Google Gemini API</option>
+      </select>
+    </div>
+    <div class="field" id="fieldBase">
+      <label for="aiBaseUrl">Base URL (…/v1 까지)</label>
+      <input id="aiBaseUrl" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field" id="fieldModel">
+      <label for="aiModel">모델 이름</label>
+      <input id="aiModel" type="text" placeholder="gpt-4o-mini 또는 gemini-2.5-flash" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="field" id="fieldKey">
+      <label for="aiKey">API 키 (이 브라우저에만 저장)</label>
+      <input id="aiKey" type="password" placeholder="여기에만 붙여넣으세요" autocomplete="off" spellcheck="false">
+    </div>
+
+    <hr class="sep">
+    <label class="check-inline" for="reviewEnabled">
+      <input type="checkbox" id="reviewEnabled">
+      <span>교차 검토(선택) — 초안 AI의 답을 두 번째 AI가 검토</span>
+    </label>
+    <p class="hint">릴스에서 본 "클로드가 쓴 글을 코덱스가 이어서 검토" 방식이에요. 켜면 두 번째 뇌를 한 번 더 불러 보완점을 확인해요.</p>
+    <div id="reviewBlock" class="hidden">
+      <div class="field">
+        <label for="rvProvider">검토자 뇌 종류</label>
+        <select id="rvProvider">
+          <option value="openai_compat">openai_compat — OpenAI 호환 API</option>
+          <option value="gemini">gemini — Google Gemini API</option>
+        </select>
+      </div>
+      <div class="field" id="rvFieldBase">
+        <label for="rvBaseUrl">검토자 Base URL</label>
+        <input id="rvBaseUrl" type="url" placeholder="https://api.openai.com/v1" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field" id="rvFieldModel">
+        <label for="rvModel">검토자 모델 이름</label>
+        <input id="rvModel" type="text" placeholder="gpt-4o-mini 또는 gemini-2.5-flash" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="rvKey">검토자 API 키</label>
+        <input id="rvKey" type="password" placeholder="검토자 뇌의 API 키" autocomplete="off" spellcheck="false">
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" class="btn primary" id="aiSave">저장</button>
+      <button type="button" class="btn" id="aiTest">연결 테스트</button>
+      <button type="button" class="btn danger" id="aiClear">키 삭제</button>
+      <button type="button" class="btn ghost" id="modalClose">닫기</button>
+    </div>
+    <div id="aiStatus" class="status-box" aria-live="polite"></div>
+    <p class="hint"><strong>안내</strong> · 베이즈 같은 호환 서비스는 그 서비스가 안내한 Base URL과 모델 이름을 넣어 주세요. 이 앱은 삭제·결제·메시지 전송 같은 일은 어떤 경우에도 하지 않아요(대화만 함).</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var $ = function (id) { return document.getElementById(id); };
+
+  var STORE = { ai: "jarvis.web.ai.v1", memo: "jarvis.web.memo.v1", check: "jarvis.web.check.v1" };
+
+  var el = {
+    app: document.querySelector(".app"),
+    reactor: $("micBtn"),
+    interim: $("interim"),
+    stateText: $("stateText"),
+    statusPill: $("statusPill"),
+    focusBanner: $("focusBanner"),
+    timerBar: $("timerBar"),
+    timerLabel: $("timerLabel"),
+    timerDisplay: $("timerDisplay"),
+    timerCancel: $("timerCancel"),
+    log: $("log"),
+    chips: $("chips"),
+    textForm: $("textForm"),
+    textInput: $("textInput"),
+    settingsBtn: $("settingsBtn"),
+    modal: $("settingsModal"),
+    memo: $("memo"),
+    memoSaved: $("memoSaved"),
+    calcInput: $("calcInput"),
+    calcBtn: $("calcBtn"),
+    calcOut: $("calcOut"),
+    progressLabel: $("progressLabel"),
+    progressBar: $("progressBar"),
+    checkList: $("checkList")
+  };
+
+  /* ---------- 저장소 (안전 접근) ---------- */
+  function storeGet(key) { try { return window.localStorage.getItem(key); } catch (e) { return null; } }
+  function storeSet(key, value) { try { window.localStorage.setItem(key, value); } catch (e) { /* 무시 */ } }
+  function storeRemove(key) { try { window.localStorage.removeItem(key); } catch (e) { /* 무시 */ } }
+  function loadJSON(key) { try { var raw = storeGet(key); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+
+  /* ---------- 상태 ---------- */
+  var uiState = "idle"; // idle | listening | thinking | speaking
+  function setState(next) {
+    uiState = next;
+    el.reactor.classList.toggle("listening", next === "listening");
+    el.reactor.classList.toggle("thinking", next === "thinking");
+    el.reactor.classList.toggle("speaking", next === "speaking");
+    var label = {
+      idle: "리액터를 탭해서 \"Hey, Jarvis\" 호출",
+      listening: "듣고 있어요... 말씀하세요",
+      thinking: "생각하는 중...",
+      speaking: "자비스가 말하는 중..."
+    }[next] || "";
+    if (label) el.stateText.textContent = label;
+  }
+
+  /* ---------- 화면 로그 ---------- */
+  function scrollLog() { try { el.log.scrollTop = el.log.scrollHeight; } catch (e) { /* 무시 */ } }
+  function addMsg(kind, text, opts) {
+    opts = opts || {};
+    var div = document.createElement("div");
+    div.className = "msg " + kind + (opts.tone === "warn" ? " warn" : "");
+    if (opts.tag) {
+      var tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = opts.tag;
+      div.appendChild(tag);
+    }
+    div.appendChild(document.createTextNode(text || ""));
+    if (opts.link) {
+      var a = document.createElement("a");
+      a.className = "go";
+      a.href = opts.link.href;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.textContent = opts.link.label || "열기";
+      div.appendChild(document.createElement("br"));
+      div.appendChild(a);
+    }
+    el.log.appendChild(div);
+    while (el.log.children.length > 30) el.log.removeChild(el.log.firstChild);
+    scrollLog();
+    return div;
+  }
+  function addUser(text) { addMsg("user", text, { tag: "나" }); }
+  function addBot(text, opts) { return addMsg("bot", text, opts || { tag: "자비스" }); }
+
+  /* ---------- 음성 (TTS) ---------- */
+  var voices = [];
+  function refreshVoices() {
+    try { if ("speechSynthesis" in window) voices = window.speechSynthesis.getVoices() || []; } catch (e) { voices = []; }
+  }
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    try { window.speechSynthesis.onvoiceschanged = refreshVoices; } catch (e) { /* 무시 */ }
+  }
+  function pickVoice(langPrefix) {
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang && voices[i].lang.toLowerCase().indexOf(langPrefix) === 0) return voices[i];
+    }
+    for (var j = 0; j < voices.length; j++) {
+      if (voices[j].lang && voices[j].lang.toLowerCase().indexOf(langPrefix) >= 0) return voices[j];
+    }
+    return null;
+  }
+  function speak(text, lang) {
+    lang = lang || "ko";
+    return new Promise(function (resolve) {
+      if (!text || !("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+        setTimeout(resolve, 40);
+        return;
+      }
+      var finished = false;
+      var finish = function () { if (finished) return; finished = true; resolve(); };
+      try {
+        refreshVoices();
+        window.speechSynthesis.cancel();
+        var utter = new window.SpeechSynthesisUtterance(text);
+        utter.lang = (lang === "en") ? "en-GB" : "ko-KR";
+        var v = pickVoice(lang === "en" ? "en" : "ko");
+        if (v) utter.voice = v;
+        utter.rate = (lang === "en") ? 0.92 : 1.02;
+        utter.pitch = (lang === "en") ? 0.8 : 1.0;
+        utter.onend = finish;
+        utter.onerror = finish;
+        window.speechSynthesis.speak(utter);
+        // 소리가 안 나는 환경에서도 다음 단계로 넘어가게 안전 타이머
+        setTimeout(finish, Math.max(2500, Math.min(16000, 1200 + text.length * 140)));
+      } catch (e) { finish(); }
+    });
+  }
+
+  /* ---------- Web Audio: 앰비언트 & 알림음 ---------- */
+  var audioCtx = null;
+  function ensureAudio() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") { audioCtx.resume().catch(function () {}); }
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function beepAlarm() {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    try {
+      var t0 = ctx.currentTime;
+      for (var i = 0; i < 3; i++) {
+        var t = t0 + i * 0.42;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, t);
+        osc.frequency.setValueAtTime(1320, t + 0.14);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.4);
+      }
+    } catch (e) { /* 무시 */ }
+  }
+
+  var ambient = null;
+  function setAmbient(on) {
+    if (on) {
+      if (ambient) { updateAmbientButton(); return; }
+      var ctx = ensureAudio();
+      if (!ctx) { addBot("이 브라우저에서는 소리를 만들 수 없어요.", { tone: "warn" }); return; }
+      try {
+        var master = ctx.createGain();
+        master.gain.setValueAtTime(0.0001, ctx.currentTime);
+        master.gain.exponentialRampToValueAtTime(0.9, ctx.currentTime + 1.2);
+        master.connect(ctx.destination);
+
+        // 잔잔한 빗소리풍 노이즈 (브라운 노이즈 → 로우패스)
+        var len = ctx.sampleRate * 2;
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        var last = 0;
+        for (var i = 0; i < len; i++) {
+          var white = Math.random() * 2 - 1;
+          last = (last + 0.02 * white) / 1.02;
+          data[i] = last * 3.2;
+        }
+        var noise = ctx.createBufferSource();
+        noise.buffer = buf;
+        noise.loop = true;
+        var lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.value = 520;
+        lp.Q.value = 0.6;
+        var noiseGain = ctx.createGain();
+        noiseGain.gain.value = 0.055;
+        noise.connect(lp); lp.connect(noiseGain); noiseGain.connect(master);
+
+        // 낮게 깔리는 Lo-Fi 화음 (A2 · E3 · A3)
+        var freqs = [110, 164.81, 220];
+        var oscs = [];
+        freqs.forEach(function (f, idx) {
+          var o = ctx.createOscillator();
+          o.type = (idx === 2) ? "triangle" : "sine";
+          o.frequency.value = f;
+          var g = ctx.createGain();
+          g.gain.value = [0.028, 0.02, 0.011][idx];
+          o.connect(g); g.connect(master);
+          o.start();
+          oscs.push(o);
+        });
+
+        // 아주 느린 숨쉬는 볼륨 진동
+        var lfo = ctx.createOscillator();
+        lfo.type = "sine";
+        lfo.frequency.value = 0.07;
+        var lfoDepth = ctx.createGain();
+        lfoDepth.gain.value = 0.25;
+        lfo.connect(lfoDepth); lfoDepth.connect(master.gain);
+        lfo.start();
+
+        noise.start();
+        ambient = { ctx: ctx, master: master, sources: [noise, lfo].concat(oscs) };
+      } catch (e) {
+        ambient = null;
+      }
+    } else if (ambient) {
+      var cur = ambient;
+      ambient = null;
+      try {
+        cur.master.gain.cancelScheduledValues(cur.ctx.currentTime);
+        cur.master.gain.setTargetAtTime(0.0001, cur.ctx.currentTime, 0.15);
+        setTimeout(function () {
+          cur.sources.forEach(function (s) { try { s.stop(); } catch (e) {} try { s.disconnect(); } catch (e) {} });
+          try { cur.master.disconnect(); } catch (e) {}
+        }, 700);
+      } catch (e) { /* 무시 */ }
+    }
+    updateAmbientButton();
+  }
+  function updateAmbientButton() {
+    var chip = document.querySelector('.chip[data-cmd="잔잔한 음악 틀어 줘"]');
+    if (chip) chip.textContent = ambient ? "🎧 앰비언트 끄기" : "🎧 앰비언트 소리";
+  }
+
+  /* ---------- 타이머 & 집중 모드 ---------- */
+  var timer = { endAt: 0, label: "", interval: null, onDone: null };
+  var focusState = { active: false };
+
+  function fmtClock(totalSeconds) {
+    var s = Math.max(0, Math.round(totalSeconds));
+    var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+    var mm = (m < 10 ? "0" : "") + m;
+    var ss = (sec < 10 ? "0" : "") + sec;
+    return h > 0 ? (h + ":" + mm + ":" + ss) : (mm + ":" + ss);
+  }
+  function renderTimer() {
+    if (!timer.endAt) return;
+    var remain = (timer.endAt - Date.now()) / 1000;
+    el.timerDisplay.textContent = fmtClock(remain);
+  }
+  function stopTimer(quiet) {
+    if (timer.interval) { clearInterval(timer.interval); timer.interval = null; }
+    timer.endAt = 0;
+    timer.onDone = null;
+    el.timerBar.classList.add("hidden");
+    if (!quiet) { /* 표시만 정리 */ }
+  }
+  function startTimer(seconds, label, onDone) {
+    stopTimer(true);
+    timer.label = label || "타이머";
+    timer.endAt = Date.now() + seconds * 1000;
+    timer.onDone = onDone || null;
+    el.timerLabel.textContent = timer.label;
+    el.timerBar.classList.remove("hidden");
+    renderTimer();
+    timer.interval = setInterval(function () {
+      if (!timer.endAt) return;
+      renderTimer();
+      if (Date.now() >= timer.endAt) {
+        var done = timer.onDone;
+        var lbl = timer.label;
+        stopTimer(true);
+        beepAlarm();
+        if (typeof done === "function") { try { done(); } catch (e) {} }
+        else {
+          var msg = (lbl === "타이머") ? "타이머가 끝났어요." : (lbl + "이 끝났어요.");
+          addBot(msg, { tag: "타이머" });
+          speak(msg);
+        }
+      }
+    }, 250);
+  }
+
+  function endFocus(completed) {
+    var was = focusState.active;
+    focusState.active = false;
+    document.body.classList.remove("focus");
+    el.focusBanner.classList.add("hidden");
+    stopTimer(true);
+    setAmbient(false);
+    if (was && completed) {
+      // 완료 문구는 호출한 쪽에서 읽어요
+    }
+  }
+  function startFocus(on, seconds) {
+    if (!on) {
+      if (focusState.active) { endFocus(false); return "집중 모드를 껐어요. 앰비언트 소리도 껐어요."; }
+      return "지금은 집중 모드가 꺼져 있어요.";
+    }
+    focusState.active = true;
+    document.body.classList.add("focus");
+    el.focusBanner.classList.remove("hidden");
+    var total = (seconds && seconds > 0) ? seconds : 25 * 60;
+    startTimer(total, "집중", function () {
+      endFocus(true);
+      var msg = "집중 모드 " + Math.round(total / 60) + "분이 끝났어요. 수고했어요.";
+      addBot(msg, { tag: "집중 모드" });
+      speak(msg);
+    });
+    setAmbient(true);
+    var mm = Math.round(total / 60);
+    return "집중 모드를 켰어요. " + (mm >= 1 ? mm + "분" : Math.round(total) + "초") + " 타이머를 시작하고 앰비언트 소리를 틀게요. 숨을 고르게 쉬어 봐요.";
+  }
+
+  /* ---------- 웹에서 할 수 있는 일(화이트리스트와 같은 안전 원칙) ---------- */
+  var SITE_LINKS = {
+    youtube: { label: "유튜브 열기", href: "https://www.youtube.com/" },
+    naver: { label: "네이버 열기", href: "https://www.naver.com/" }
+  };
+  function focusMemo() {
+    var p = $("memoPanel");
+    if (p && p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { try { el.memo.focus(); } catch (e) {} }, 350);
+  }
+  function focusCalc() {
+    var p = $("memoPanel");
+    if (p && p.scrollIntoView) p.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(function () { try { el.calcInput.focus(); } catch (e) {} }, 350);
+  }
+  function runWebAction(action) {
+    if (!action || typeof action !== "object") return false;
+    var name = String(action.do || "").toLowerCase();
+    var stateVal = (action.on !== undefined) ? action.on : action.state;
+    if (name === "timer") {
+      var sec = Number(action.seconds);
+      if (!isFinite(sec) && action.minutes !== undefined) sec = Number(action.minutes) * 60;
+      if (isFinite(sec) && sec >= 1 && sec <= 86400) {
+        startTimer(sec, "타이머", null);
+        return true;
+      }
+    } else if (name === "focus") {
+      var on = !(stateVal === false || stateVal === "false" || stateVal === "off" || stateVal === 0 || stateVal === "0");
+      var fmsg = startFocus(on, Number(action.seconds) || 0);
+      addBot(fmsg, { tag: "집중 모드" });
+      return true;
+    } else if (name === "music") {
+      var mon = !(stateVal === false || stateVal === "false" || stateVal === "off" || stateVal === 0 || stateVal === "0");
+      setAmbient(mon);
+      return true;
+    } else if (name === "open") {
+      var app = String(action.app || "").toLowerCase();
+      if (SITE_LINKS[app]) {
+        addBot(SITE_LINKS[app].label + " 버튼을 준비했어요. 아래를 눌러요.", { tag: "링크", link: SITE_LINKS[app] });
+        return true;
+      }
+      if (app === "memo") { focusMemo(); return true; }
+      if (app === "calc" || app === "calculator") { focusCalc(); return true; }
+    } else if (name === "memo") {
+      if (typeof action.text === "string" && action.text) appendMemo(action.text);
+      focusMemo();
+      return true;
+    }
+    return false; // 그 밖의 일은 하지 않는다
+  }
+
+  /* ---------- 오프라인 뇌 ---------- */
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function offlineAnswer(raw) {
+    var low = String(raw || "").toLowerCase().replace(/\s+/g, "");
+    if (!low) return { needAI: true };
+    var now = new Date();
+
+    if (/(안녕|반가|하이|hello)/.test(low)) {
+      return { reply: "안녕하세요, 자비스입니다. 무엇을 도와드릴까요?" };
+    }
+    if (/(뭐.?할.?수|도움말|명령어|기능|사용법)/.test(low)) {
+      return { reply: "시간·날짜 안내, 타이머, 집중 모드, 앰비언트 소리, 유튜브·네이버 열기, 메모·계산기를 할 수 있어요. 오른쪽 위 ⚙에서 AI 뇌를 연결하면 자유로운 대화도 돼요." };
+    }
+
+    // 집중 모드
+    if (low.indexOf("집중") >= 0) {
+      var offFocus = /(꺼|끄|해제|종료|정지|멈춰|off)/.test(low);
+      var fm = low.match(/(\d+)(분|초)/);
+      if (offFocus) {
+        startFocus(false, 0);
+        return { reply: "집중 모드를 껐어요. 앰비언트 소리도 꺼졌어요." };
+      }
+      var fsec = fm ? (fm[2] === "분" ? Number(fm[1]) * 60 : Number(fm[1])) : 0;
+      return { reply: startFocus(true, fsec) };
+    }
+
+    // 타이머
+    if (/(타이머|알람|깨워|재워)/.test(low) || (/(알려줘|알려)/.test(low) && /(후|뒤)/.test(low))) {
+      var tm = low.match(/(\d+)(분|초)/);
+      if (tm) {
+        var tsec = tm[2] === "분" ? Number(tm[1]) * 60 : Number(tm[1]);
+        if (tsec >= 1 && tsec <= 86400) {
+          startTimer(tsec, "타이머", null);
+          return { reply: (tm[2] === "분" ? tm[1] + "분" : tm[1] + "초") + " 타이머를 시작했어요." };
+        }
+      }
+      return { reply: "몇 분 타이머를 맞출까요? 예: '10분 타이머 맞춰 줘'." };
+    }
+
+    // 시간·날짜
+    if (/(몇시|시간알려|지금시간|현재시간|시간이뭐|몇시야|몇시인|시간좀)/.test(low)) {
+      var ampm = now.getHours() < 12 ? "오전" : "오후";
+      var h12 = now.getHours() % 12 || 12;
+      return { reply: "지금은 " + ampm + " " + h12 + "시 " + now.getMinutes() + "분입니다." };
+    }
+    if (/(무슨요일|오늘날짜|며칠|날짜알려|오늘몇일|오늘며칠|오늘무슨)/.test(low)) {
+      var days = "일월화수목금토";
+      return { reply: "오늘은 " + now.getFullYear() + "년 " + (now.getMonth() + 1) + "월 " + now.getDate() + "일 " + days.charAt(now.getDay()) + "요일입니다." };
+    }
+
+    // 앰비언트/음악
+    if (/(음악|노래|로파이|lofi|앰비언트|빗소리|소리)/.test(low)) {
+      if (/(꺼|끄|정지|멈춰|중지|스톱|off)/.test(low)) {
+        setAmbient(false);
+        return { reply: "앰비언트 소리를 껐어요." };
+      }
+      if (ambient && /(다시|토글)/.test(low)) {
+        setAmbient(false);
+        return { reply: "앰비언트 소리를 껐어요." };
+      }
+      var started = !!ensureAudio();
+      setAmbient(true);
+      return { reply: started ? "잔잔한 앰비언트 소리를 틀게요. 이어폰으로 들으면 더 좋아요." : "이 브라우저에서는 소리를 만들 수 없지만, 집중 모드는 쓸 수 있어요." };
+    }
+
+    // 사이트 열기
+    var wantOpen = /(열어|켜줘|틀어|보여줘|열기|가줘)/.test(low);
+    if (low.indexOf("유튜브") >= 0 && (wantOpen || low.length <= 4)) {
+      runWebAction({ do: "open", app: "youtube" });
+      return { reply: "유튜브 버튼을 준비했어요. 아래 버튼을 눌러요." };
+    }
+    if (low.indexOf("네이버") >= 0 && (wantOpen || low.length <= 4)) {
+      runWebAction({ do: "open", app: "naver" });
+      return { reply: "네이버 버튼을 준비했어요. 아래 버튼을 눌러요." };
+    }
+
+    // 메모·계산기
+    if (low.indexOf("계산기") >= 0) {
+      focusCalc();
+      return { reply: "계산기 칸으로 내려왔어요. 식을 입력하고 = 를 눌러요." };
+    }
+    if (low.indexOf("메모") >= 0) {
+      focusMemo();
+      return { reply: "메모 칸으로 내려왔어요. 이 폰 브라우저에만 저장돼요." };
+    }
+
+    return { needAI: true };
+  }
+  var OFFLINE_FALLBACK = "아직 오프라인 모드라 그 말은 못 알아들어요. 시간·타이머·집중 모드·앰비언트 소리·유튜브·메모는 바로 돼요. 오른쪽 위 ⚙에서 AI 뇌를 연결하면 자유로운 대화가 가능해요.";
+
+  /* ---------- AI 뇌 연결 (키는 localStorage에만) ---------- */
+  var SYSTEM_PROMPT = "너는 사용자의 스마트폰 웹 음성 비서 '자비스'다. 항상 한국어 존댓말로 두세 문장 이내로 짧고 다정하게 대답해라. " +
+    "할 일이 있으면 대답 맨 끝에 한 줄로 @@ {\"do\": ...} 를 붙여라. 가능한 일: " +
+    "타이머 {\"do\":\"timer\",\"minutes\":정수} 또는 {\"do\":\"timer\",\"seconds\":정수}, " +
+    "집중 모드 {\"do\":\"focus\",\"on\":true|false,\"seconds\":정수(선택)}, " +
+    "앰비언트 소리 {\"do\":\"music\",\"on\":true|false}, " +
+    "사이트 열기 {\"do\":\"open\",\"app\":\"youtube\"|\"naver\"|\"memo\"|\"calc\"}. " +
+    "할 일이 없으면 @@ 줄을 붙이지 마라. 삭제·결제·송금·메시지 전송·계정 변경은 절대 하지 마라.";
+
+  function getAISettings() {
+    var s = loadJSON(STORE.ai);
+    if (!s || !s.primary || !s.primary.provider || s.primary.provider === "offline" || !s.primary.apiKey) return null;
+    return s;
+  }
+  function providerLabel(p) {
+    if (p === "gemini") return "Gemini";
+    if (p === "openai_compat") return "OpenAI 호환";
+    return "오프라인";
+  }
+  function fetchWithTimeout(url, options, ms) {
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    var timerId = null;
+    if (ctrl) {
+      timerId = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms || 30000);
+      options = Object.assign({}, options, { signal: ctrl.signal });
+    }
+    return fetch(url, options).then(function (res) {
+      if (timerId) clearTimeout(timerId);
+      return res;
+    }, function (err) {
+      if (timerId) clearTimeout(timerId);
+      throw err;
+    });
+  }
+  function callBrain(brain, userText) {
+    var provider = brain.provider;
+    var key = (brain.apiKey || "").trim();
+    if (!key) return Promise.reject(new Error("API 키가 비어 있어요"));
+    if (provider === "gemini") {
+      var model = (brain.model || "gemini-2.5-flash").trim();
+      var gurl = "https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent?key=" + encodeURIComponent(key);
+      var gbody = {
+        system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: "user", parts: [{ text: userText }] }],
+        generationConfig: { temperature: 0.4, maxOutputTokens: 400 }
+      };
+      return fetchWithTimeout(gurl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(gbody) }, 30000)
+        .then(function (res) {
+          if (!res.ok) return res.text().then(function (t) { throw new Error("HTTP " + res.status + (t ? " · " + t.slice(0, 140) : "")); });
+          return res.json();
+        })
+        .then(function (data) {
+          var parts = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts) || [];
+          var out = parts.map(function (p) { return p && p.text ? p.text : ""; }).join("").trim();
+          if (!out) throw new Error("빈 응답이 왔어요");
+          return out;
+        });
+    }
+    // openai_compat
+    var base = (brain.baseUrl || "https://api.openai.com/v1").trim().replace(/\/+$/, "");
+    var url = base.indexOf("/chat/completions") >= 0 ? base : base + "/chat/completions";
+    var body = {
+      model: (brain.model || "gpt-4o-mini").trim(),
+      messages: [{ role: "system", content: SYSTEM_PROMPT }, { role: "user", content: userText }],
+      temperature: 0.4
+    };
+    return fetchWithTimeout(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+      body: JSON.stringify(body)
+    }, 30000)
+      .then(function (res) {
+        if (!res.ok) return res.text().then(function (t) { throw new Error("HTTP " + res.status + (t ? " · " + t.slice(0, 140) : "")); });
+        return res.json();
+      })
+      .then(function (data) {
+        var content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+        if (Array.isArray(content)) content = content.map(function (p) { return typeof p === "string" ? p : (p && p.text) || ""; }).join("");
+        if (!content) throw new Error("빈 응답이 왔어요");
+        return String(content).trim();
+      });
+  }
+  function parseActionFromText(raw) {
+    var text = String(raw || "").trim();
+    var idx = text.lastIndexOf("@@");
+    if (idx < 0) return { text: text, action: null };
+    var before = text.slice(0, idx).trim();
+    var after = text.slice(idx + 2);
+    var start = after.indexOf("{");
+    var end = after.lastIndexOf("}");
+    if (start < 0 || end < start) return { text: before, action: null };
+    try {
+      var obj = JSON.parse(after.slice(start, end + 1));
+      if (obj && typeof obj === "object" && !Array.isArray(obj)) return { text: before, action: obj };
+    } catch (e) { /* JSON 아님 → 무시 */ }
+    return { text: before, action: null };
+  }
+
+  function deliverReply(reply, action, tag) {
+    reply = String(reply || "").trim();
+    addBot(reply, { tag: tag || "자비스" });
+    if (action) runWebAction(action);
+    return speak(reply).then(function () { setState("idle"); });
+  }
+
+  function processCommand(rawText) {
+    var text = String(rawText || "").trim();
+    if (!text) return Promise.resolve();
+    addUser(text);
+    setState("thinking");
+    var local = offlineAnswer(text);
+    if (!local.needAI) {
+      return deliverReply(local.reply, local.action || null, "자비스 · 오프라인");
+    }
+    var settings = getAISettings();
+    if (!settings) {
+      return deliverReply(OFFLINE_FALLBACK, null, "자비스 · 오프라인");
+    }
+    var primary = settings.primary;
+    var primaryReply = "";
+    return callBrain(primary, text).then(function (rawReply) {
+      var parsed = parseActionFromText(rawReply);
+      var reply = parsed.text || "네, 들었어요.";
+      primaryReply = reply;
+      addBot(reply, { tag: "자비스 · " + providerLabel(primary.provider) });
+      if (parsed.action) runWebAction(parsed.action);
+      return speak(reply);
+    }).then(function () {
+      // 교차 검토(선택)
+      var rv = settings.reviewer;
+      if (settings.reviewEnabled && rv && rv.provider && rv.apiKey && rv.apiKey.trim()) {
+        var reviewPrompt = "아래는 다른 AI가 사용자에게 한 답이에요. 틀리거나 빠진 점이 있으면 두 문장 이내로 짧게 보완해 주고, 괜찮으면 '확인했어요.'라고만 답해 주세요.\n\n[사용자 질문]\n" + text + "\n\n[AI 답]\n" + primaryReply;
+        setState("thinking");
+        return callBrain(rv, reviewPrompt).then(function (rvRaw) {
+          var rvParsed = parseActionFromText(rvRaw);
+          addMsg("reviewer", rvParsed.text || rvRaw, { tag: "검토자 · " + providerLabel(rv.provider) });
+        }).catch(function (err) {
+          addMsg("reviewer", "검토자 뇌에 연결하지 못했어요: " + (err && err.message ? err.message : err), { tag: "검토자", tone: "warn" });
+        });
+      }
+    }).catch(function (err) {
+      var msg = (err && err.message) ? err.message : String(err);
+      if (String(msg).indexOf("aborted") >= 0 || String(msg).indexOf("Abort") >= 0) msg = "시간 초과";
+      addBot("AI 뇌에 연결하지 못했어요 (" + msg + "). 오프라인으로 처리할게요.", { tone: "warn" });
+      var fb = offlineAnswer(text);
+      return deliverReply(fb.needAI ? OFFLINE_FALLBACK : fb.reply, fb.action || null, "자비스 · 오프라인");
+    }).then(function () { setState("idle"); });
+  }
+
+  /* ---------- 음성 인식 (Web Speech API) ---------- */
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  var recognizing = false;
+
+  function triggerWake() {
+    if (recognizing) return; // 이미 듣고 있으면 무시
+    ensureAudio(); // 사용자 탭에서 오디오 잠금 해제
+    if (!SR) {
+      addBot("이 브라우저는 음성 인식을 지원하지 않아요. 아래 입력창에 글로 입력해 주세요. (Chrome·삼성 인터넷 권장)", { tag: "안내", tone: "warn" });
+      try { el.textInput.focus(); } catch (e) {}
+      return;
+    }
+    // 1일차 시뮬레이션: "Hey, Jarvis" 호출 → "Yes, sir." → 명령 듣기
+    setState("speaking");
+    addMsg("sys", "호출 · Hey, Jarvis");
+    speak("Yes, sir.", "en");
+    setTimeout(function () { listenCommand(); }, 750);
+  }
+
+  function listenCommand() {
+    if (!SR) return;
+    var rec;
+    try { rec = new SR(); } catch (e) {
+      addBot("음성 인식을 시작하지 못했어요. 아래 입력창을 써 주세요.", { tone: "warn" });
+      setState("idle");
+      return;
+    }
+    rec.lang = "ko-KR";
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    recognizing = true;
+    setState("listening");
+    el.interim.textContent = "";
+
+    var collected = "";
+    var finished = false;
+    var watchdog = setTimeout(function () {
+      if (finished) return;
+      try { rec.abort(); } catch (e) {}
+      finished = true;
+      recognizing = false;
+      el.interim.textContent = "";
+      if (uiState === "listening") setState("idle");
+      addBot("시간이 지나서 듣기를 멈췄어요. 리액터를 다시 탭해 주세요.", { tag: "안내" });
+    }, 9000);
+    rec.onresult = function (event) {
+      var interimText = "";
+      try {
+        for (var i = event.resultIndex; i < event.results.length; i++) {
+          var res = event.results[i];
+          if (res.isFinal) collected += res[0].transcript;
+          else interimText += res[0].transcript;
+        }
+      } catch (e) { /* 무시 */ }
+      el.interim.textContent = (collected + " " + interimText).trim();
+    };
+    rec.onerror = function (event) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(watchdog);
+      recognizing = false;
+      var code = event && event.error ? event.error : "unknown";
+      if (code === "not-allowed" || code === "service-not-allowed") {
+        addBot("마이크 권한이 막혀 있어요. 주소창 옆 자물쇠에서 마이크를 허용하거나, 아래 입력창을 써 주세요.", { tone: "warn" });
+      } else if (code === "no-speech") {
+        addBot("소리가 안 들렸어요. 리액터를 다시 탭해 주세요.", { tag: "안내" });
+      } else if (code !== "aborted") {
+        addBot("음성 인식 오류가 났어요 (" + code + "). 아래 입력창도 쓸 수 있어요.", { tone: "warn" });
+      }
+      el.interim.textContent = "";
+      setState("idle");
+    };
+    rec.onend = function () {
+      if (finished) return;
+      finished = true;
+      clearTimeout(watchdog);
+      recognizing = false;
+      el.interim.textContent = "";
+      if (uiState === "listening") setState("idle");
+      var text = collected.trim();
+      if (text) processCommand(text);
+    };
+    try {
+      rec.start();
+    } catch (e) {
+      finished = true;
+      clearTimeout(watchdog);
+      recognizing = false;
+      addBot("음성 인식을 시작하지 못했어요. 잠시 후 다시 시도하거나 입력창을 써 주세요.", { tone: "warn" });
+      setState("idle");
+    }
+  }
+
+  /* ---------- 메모 & 계산기 ---------- */
+  (function initMemo() {
+    var saved = storeGet(STORE.memo);
+    if (saved) el.memo.value = saved;
+    var saveTimer = null;
+    el.memo.addEventListener("input", function () {
+      el.memoSaved.textContent = "저장 중...";
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        storeSet(STORE.memo, el.memo.value);
+        el.memoSaved.textContent = "저장됨";
+      }, 300);
+    });
+  })();
+  function appendMemo(text) {
+    el.memo.value = (el.memo.value ? el.memo.value + "\n" : "") + text;
+    storeSet(STORE.memo, el.memo.value);
+    el.memoSaved.textContent = "저장됨";
+  }
+
+  function calc(exprRaw) {
+    var s = String(exprRaw || "").replace(/×/g, "*").replace(/÷/g, "/").replace(/,/g, "").trim();
+    if (!s) return "";
+    if (!/^[0-9+\-*/().%\s]+$/.test(s)) return "식만";
+    var percentSafe = s.replace(/(\d+(?:\.\d+)?)\s*%/g, "($1/100)");
+    try {
+      // 숫자·연산자만 허용된 식을 계산한다
+      var fn = Function('"use strict"; return (' + percentSafe + ");");
+      var out = fn();
+      if (typeof out !== "number" || !isFinite(out)) return "계산 불가";
+      var rounded = Math.round(out * 1e8) / 1e8;
+      return String(rounded);
+    } catch (e) {
+      return "식 오류";
+    }
+  }
+  try {
+    el.calcBtn.addEventListener("click", function () { el.calcOut.textContent = calc(el.calcInput.value); });
+    el.calcInput.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter") { ev.preventDefault(); el.calcOut.textContent = calc(el.calcInput.value); }
+    });
+  } catch (e) { /* 무시 */ }
+
+  /* ---------- 체크리스트 ---------- */
+  var CHECK_ITEMS = [
+    { id: "d1a", day: "1일차 · 호출", text: "openWakeWord로 \"Hey, Jarvis\" 부르면 \"Yes, sir\" 하고 대답하게 만들기" },
+    { id: "d1b", day: "1일차 · 호출", text: "yes_sir.wav 목소리 파일 넣기 (없으면 기본 영어 음성으로 대답)" },
+    { id: "d2a", day: "2일차 · 뇌", text: "faster-whisper로 한국어 받아쓰기 붙이기 (모델 small ≈ 460MB)" },
+    { id: "d2b", day: "2일차 · 뇌", text: "뇌 고르기 — offline / claude / codex / openai_compat" },
+    { id: "d3a", day: "3일차 · 목소리", text: "edge-tts 무료 목소리로 대답 읽어 주기 (오프라인은 pyttsx3)" },
+    { id: "d4a", day: "4일차 · PC 조작", text: "대답 끝 @@ {\"do\": ...} 로 볼륨·타이머·앱 열기·집중 모드 실행하기" },
+    { id: "d4b", day: "4일차 · PC 조작", text: "--dry-run(시험 모드)으로 먼저 확인한 뒤 진짜로 켜기" },
+    { id: "d4c", day: "보너스 · 핸드폰", text: "DroidPod + Tailscale로 폰 움직이기 도전 (본인 폰·본인 계정만)" }
+  ];
+  function loadCheck() {
+    var saved = loadJSON(STORE.check);
+    return (saved && typeof saved === "object") ? saved : {};
+  }
+  function renderChecklist() {
+    var state = loadCheck();
+    el.checkList.textContent = "";
+    var doneCount = 0;
+    CHECK_ITEMS.forEach(function (item) {
+      var checked = !!state[item.id];
+      if (checked) doneCount++;
+      var label = document.createElement("label");
+      label.className = "check-item" + (checked ? " done" : "");
+      var box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = checked;
+      box.setAttribute("aria-label", item.day + " — " + item.text);
+      box.addEventListener("change", function () {
+        var st = loadCheck();
+        if (box.checked) st[item.id] = true; else delete st[item.id];
+        storeSet(STORE.check, JSON.stringify(st));
+        renderChecklist();
+      });
+      var span = document.createElement("span");
+      var day = document.createElement("span");
+      day.className = "day";
+      day.textContent = item.day;
+      var txt = document.createElement("span");
+      txt.className = "txt";
+      txt.textContent = item.text;
+      span.appendChild(day);
+      span.appendChild(txt);
+      label.appendChild(box);
+      label.appendChild(span);
+      el.checkList.appendChild(label);
+    });
+    el.progressLabel.textContent = doneCount + " / " + CHECK_ITEMS.length + " 완료";
+    el.progressBar.style.width = Math.round((doneCount / CHECK_ITEMS.length) * 100) + "%";
+  }
+
+  /* ---------- 설정 시트 ---------- */
+  var f = {
+    provider: $("aiProvider"), base: $("aiBaseUrl"), model: $("aiModel"), key: $("aiKey"),
+    reviewEnabled: $("reviewEnabled"), reviewBlock: $("reviewBlock"),
+    rvProvider: $("rvProvider"), rvBase: $("rvBaseUrl"), rvModel: $("rvModel"), rvKey: $("rvKey"),
+    fieldBase: $("fieldBase"), fieldModel: $("fieldModel"), fieldKey: $("fieldKey"),
+    rvFieldBase: $("rvFieldBase"), rvFieldModel: $("rvFieldModel"),
+    status: $("aiStatus")
+  };
+  var DEFAULT_MODEL = { openai_compat: "gpt-4o-mini", gemini: "gemini-2.5-flash" };
+  var DEFAULT_BASE = { openai_compat: "https://api.openai.com/v1", gemini: "" };
+
+  function syncSettingsVisibility() {
+    var p = f.provider.value;
+    f.fieldBase.classList.toggle("hidden", p !== "openai_compat");
+    f.fieldModel.classList.toggle("hidden", p === "offline");
+    f.fieldKey.classList.toggle("hidden", p === "offline");
+    f.reviewBlock.classList.toggle("hidden", !f.reviewEnabled.checked);
+    var rp = f.rvProvider.value;
+    f.rvFieldBase.classList.toggle("hidden", rp !== "openai_compat");
+  }
+  function setStatus(text, tone) {
+    f.status.textContent = text || "";
+    f.status.className = "status-box" + (tone ? " " + tone : "");
+  }
+  function updateStatusPill() {
+    var settings = getAISettings();
+    if (settings) {
+      el.statusPill.textContent = "AI 연결됨 · " + providerLabel(settings.primary.provider) + (settings.reviewEnabled && settings.reviewer && settings.reviewer.apiKey ? " + 검토자" : "");
+      el.statusPill.classList.add("ai");
+    } else {
+      el.statusPill.textContent = "오프라인 모드 · 바로 사용 가능";
+      el.statusPill.classList.remove("ai");
+    }
+  }
+  function applySettingsToForm() {
+    var s = loadJSON(STORE.ai) || {};
+    var p = (s.primary && s.primary.provider) || "offline";
+    f.provider.value = (p === "gemini" || p === "openai_compat") ? p : "offline";
+    f.base.value = (s.primary && s.primary.baseUrl) || "";
+    f.model.value = (s.primary && s.primary.model) || "";
+    f.key.value = (s.primary && s.primary.apiKey) || "";
+    f.reviewEnabled.checked = !!s.reviewEnabled;
+    var rv = s.reviewer || {};
+    f.rvProvider.value = (rv.provider === "gemini") ? "gemini" : "openai_compat";
+    f.rvBase.value = rv.baseUrl || "";
+    f.rvModel.value = rv.model || "";
+    f.rvKey.value = rv.apiKey || "";
+    syncSettingsVisibility();
+  }
+  function collectSettingsFromForm() {
+    var p = f.provider.value;
+    var primary = {
+      provider: p,
+      baseUrl: (f.base.value || "").trim() || DEFAULT_BASE[p] || "",
+      model: (f.model.value || "").trim() || DEFAULT_MODEL[p] || "",
+      apiKey: (f.key.value || "").trim()
+    };
+    if (p === "offline") { primary.apiKey = ""; }
+    var rvProvider = f.rvProvider.value;
+    var reviewer = {
+      provider: rvProvider,
+      baseUrl: (f.rvBase.value || "").trim() || DEFAULT_BASE[rvProvider] || "",
+      model: (f.rvModel.value || "").trim() || DEFAULT_MODEL[rvProvider] || "",
+      apiKey: (f.rvKey.value || "").trim()
+    };
+    return { primary: primary, reviewEnabled: !!f.reviewEnabled.checked, reviewer: reviewer };
+  }
+  function openSettings() { applySettingsToForm(); setStatus(""); el.modal.classList.remove("hidden"); }
+  function closeSettings() { el.modal.classList.add("hidden"); }
+
+  try {
+    el.settingsBtn.addEventListener("click", openSettings);
+    $("modalClose").addEventListener("click", closeSettings);
+    el.modal.addEventListener("click", function (ev) { if (ev.target === el.modal) closeSettings(); });
+    f.provider.addEventListener("change", function () {
+      var p = f.provider.value;
+      if (p !== "offline") {
+        if (!f.base.value && DEFAULT_BASE[p]) f.base.value = DEFAULT_BASE[p];
+        if (!f.model.value && DEFAULT_MODEL[p]) f.model.value = DEFAULT_MODEL[p];
+      }
+      syncSettingsVisibility();
+    });
+    f.reviewEnabled.addEventListener("change", syncSettingsVisibility);
+    f.rvProvider.addEventListener("change", syncSettingsVisibility);
+    $("presetOffline").addEventListener("click", function () {
+      f.provider.value = "offline"; syncSettingsVisibility();
+    });
+    $("presetOpenAI").addEventListener("click", function () {
+      f.provider.value = "openai_compat";
+      if (!f.base.value || f.base.value.indexOf("generativelanguage") >= 0) f.base.value = DEFAULT_BASE.openai_compat;
+      if (!f.model.value || f.model.value.indexOf("gemini") === 0) f.model.value = DEFAULT_MODEL.openai_compat;
+      syncSettingsVisibility();
+    });
+    $("presetGemini").addEventListener("click", function () {
+      f.provider.value = "gemini";
+      if (!f.model.value || f.model.value.indexOf("gpt") === 0) f.model.value = DEFAULT_MODEL.gemini;
+      syncSettingsVisibility();
+    });
+    $("aiSave").addEventListener("click", function () {
+      var settings = collectSettingsFromForm();
+      if (settings.primary.provider !== "offline" && !settings.primary.apiKey) {
+        setStatus("API 키가 비어 있어요. 키를 넣거나 '오프라인 기본'을 골라 주세요.", "bad");
+        return;
+      }
+      storeSet(STORE.ai, JSON.stringify(settings));
+      updateStatusPill();
+      setStatus(settings.primary.provider === "offline"
+        ? "오프라인 모드로 저장했어요. 키 없이 바로 쓸 수 있어요."
+        : providerLabel(settings.primary.provider) + " 뇌를 이 브라우저에만 저장했어요. 이제 대화해 봐요.", "good");
+    });
+    $("aiTest").addEventListener("click", function () {
+      var settings = collectSettingsFromForm();
+      if (settings.primary.provider === "offline") { setStatus("오프라인 모드는 테스트가 필요 없어요. 바로 동작해요.", "good"); return; }
+      if (!settings.primary.apiKey) { setStatus("먼저 API 키를 넣어 주세요.", "bad"); return; }
+      setStatus("연결 테스트 중...");
+      callBrain(settings.primary, "안녕하세요? 한 문장으로 짧게 인사해 주세요.")
+        .then(function (reply) { setStatus("연결 성공 ✅\n" + String(reply).replace(/@@[\s\S]*$/, "").trim().slice(0, 160), "good"); })
+        .catch(function (err) { setStatus("연결 실패 ❌ — " + (err && err.message ? err.message : err), "bad"); });
+    });
+    $("aiClear").addEventListener("click", function () {
+      storeRemove(STORE.ai);
+      f.key.value = ""; f.rvKey.value = ""; f.provider.value = "offline"; f.reviewEnabled.checked = false;
+      syncSettingsVisibility();
+      updateStatusPill();
+      setStatus("저장된 키를 지웠어요. 오프라인 모드로 돌아갔습니다.", "good");
+    });
+  } catch (e) { /* 무시 */ }
+
+  /* ---------- 입력·칩·마이크 이벤트 ---------- */
+  try {
+    el.reactor.addEventListener("click", triggerWake);
+    el.textForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var text = el.textInput.value.trim();
+      if (!text) return;
+      el.textInput.value = "";
+      ensureAudio();
+      processCommand(text);
+    });
+    el.chips.addEventListener("click", function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest(".chip") : null;
+      if (!btn) return;
+      ensureAudio();
+      if (btn.getAttribute("data-cmd") === "잔잔한 음악 틀어 줘" && ambient) {
+        processCommand("음악 꺼 줘");
+      } else {
+        processCommand(btn.getAttribute("data-cmd"));
+      }
+    });
+    el.timerCancel.addEventListener("click", function () {
+      var inFocus = focusState.active;
+      stopTimer(true);
+      if (inFocus) { endFocus(false); addBot("집중 모드를 멈췄어요."); }
+      else addBot("타이머를 취소했어요.");
+    });
+  } catch (e) { /* 무시 */ }
+
+  /* ---------- 시작 ---------- */
+  renderChecklist();
+  updateAmbientButton();
+  updateStatusPill();
+  setState("idle");
+  addBot("안녕하세요, 자비스입니다. 리액터를 탭하면 \"Yes, sir\" 하고 대답한 뒤 명령을 들어요.\n" +
+    "키 없이도 타이머·집중 모드·앰비언트 소리·시간 안내가 바로 돼요.\n" +
+    "AI 뇌 연결은 오른쪽 위 ⚙ 에서 해요. (키는 이 폰 브라우저에만 저장)", { tag: "J.A.R.V.I.S" });
+})();
+</script>
+</body>
+</html>

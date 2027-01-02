@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<meta name="description" content="2026학년도 태인고 도전 골든벨 기출 100문항 — 리퀴드 글래스 UI, 빠른 암기(플래시카드)·퀴즈·전체 리스트, 파트별 집중 모드, 터치음·이펙트, 오프라인 동작">
+<meta property="og:title" content="도전 골든벨 100 — 2026 태인고 기출 퀴즈">
+<meta property="og:description" content="2026학년도 태인고 도전 골든벨 기출 100문항 빠른 암기·퀴즈·파트별 집중">
+<title>도전 골든벨 100 — 2026 태인고 기출 퀴즈</title>
+<link rel="preload" href="fonts/NanumSquareR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/NanumSquareEB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i><i class="orb o4"></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="brandrow">
+    <div class="brand">
+      <span class="bell" aria-hidden="true">🔔</span>
+      <div class="brand-txt">
+        <h1>도전 골든벨 100</h1>
+        <p>2026학년도 태인고 기출 · 100문항</p>
+      </div>
+    </div>
+    <div class="iconbtns">
+      <button type="button" class="iconbtn glass rip" id="soundBtn" aria-label="터치음 켜기/끄기" aria-pressed="true" title="터치음">🔊</button>
+      <button type="button" class="iconbtn glass rip" id="themeBtn" aria-label="다크/라이트 모드 전환" title="테마">☀️</button>
+    </div>
+  </div>
+
+  <div class="searchwrap glass">
+    <span class="sicon" aria-hidden="true">🔍</span>
+    <input id="search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="번호·키워드 검색 (예: 15, 갑술환국)" aria-label="문항 검색">
+    <button type="button" class="clear" id="clearSearch" aria-label="검색어 지우기" hidden>✕</button>
+  </div>
+
+  <nav class="chips" id="partChips" aria-label="파트 필터"></nav>
+</header>
+
+<main id="main">
+  <section class="overview glass" id="overview" aria-label="파트별 진행 현황">
+    <div class="ov-head">
+      <div class="ov-title">
+        <h2>파트별 집중</h2>
+        <p class="ov-sub" id="ovSub">풀이 0 / 100 · 정답률 –</p>
+      </div>
+      <div class="ov-actions">
+        <button type="button" class="mini ghost rip" id="resetBtn" title="맞힘·틀림·별표 기록 초기화">초기화</button>
+        <button type="button" class="mini ghost rip" id="ovToggle" aria-expanded="true">접기</button>
+      </div>
+    </div>
+    <div class="ov-grid" id="ovGrid"></div>
+    <div class="ov-total"><div class="bar big"><i id="ovBar"></i></div></div>
+  </section>
+
+  <section class="focus-banner glass" id="focusBanner" hidden aria-label="선택한 파트 집중"></section>
+
+  <section class="view" id="learnView" aria-label="빠른 암기"></section>
+  <section class="view" id="quizView" aria-label="퀴즈 모드" hidden></section>
+  <section class="view" id="listView" aria-label="전체 리스트" hidden></section>
+</main>
+
+<nav class="dock glass" aria-label="모드 선택">
+  <button type="button" class="dockbtn rip" data-mode="learn" aria-pressed="true"><span class="di">🃏</span><b>빠른 암기</b></button>
+  <button type="button" class="dockbtn rip" data-mode="quiz" aria-pressed="false"><span class="di">🎯</span><b>퀴즈</b></button>
+  <button type="button" class="dockbtn rip" data-mode="list" aria-pressed="false"><span class="di">📋</span><b>전체 리스트</b></button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px;text-align:center">이 학습 앱은 JavaScript가 필요합니다.</p></noscript>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
