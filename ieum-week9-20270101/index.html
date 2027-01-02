@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이음 스탭 9주차 · 선교 — 마무리 3분 10초 분석 (2027-01-01)</title>
+<meta name="description" content="이음 스탭 온보딩 9주차(2027-01-01, 선교팀장 · 주제 선교) 녹음 3분 10초 마무리 구간 분석 — 이음의 정체성(정읍의 선교단체), 마침 기도, STT 교정표, 교정 전↔후 원문 비교, 체크리스트. 외부 리소스 없는 단일 인라인 HTML.">
+<style>
+:root{
+  --bg:#0a0a0b; --panel:#111113; --panel2:#16161a; --code:#0e0e11;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.16);
+  --fg:#ededef; --muted:#9a9aa3; --dim:#70707a;
+  --accent:#7c9bff; --violet:#b191ff; --green:#55d39a; --amber:#f3c46b; --red:#ff8585; --blue:#5b8def; --teal:#3fb3a0;
+  --shadow:none;
+}
+html[data-theme="light"]{
+  --bg:#fafafa; --panel:#ffffff; --panel2:#f4f4f6; --code:#f6f6f8;
+  --line:rgba(0,0,0,.10); --line2:rgba(0,0,0,.18);
+  --fg:#111114; --muted:#5f5f68; --dim:#8a8a94;
+  --accent:#4059d6; --violet:#6d4bd8; --green:#158a5a; --amber:#a86a00; --red:#c23a3a; --blue:#3b6fd8; --teal:#1a8a7a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);
+  font:15px/1.68 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:30px 24px 96px}
+a{color:var(--accent);text-decoration:none}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.eyebrow{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+h1{font-size:clamp(25px,4.2vw,38px);line-height:1.18;letter-spacing:-.025em;margin:10px 0 10px;font-weight:650}
+.lede{color:var(--muted);max-width:800px;margin:0;font-size:15px}
+.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--muted);white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
+.theme-btn{flex:none;width:38px;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.theme-btn:hover{border-color:var(--line2)}
+.theme-btn svg{width:18px;height:18px}
+html[data-theme="dark"] .ic-sun{display:block} html[data-theme="dark"] .ic-moon{display:none}
+html[data-theme="light"] .ic-sun{display:none} html[data-theme="light"] .ic-moon{display:block}
+.notice{border:1px solid var(--line);border-left:2px solid var(--accent);background:var(--panel);border-radius:10px;padding:13px 16px;margin:20px 0 0;font-size:14px;color:var(--fg)}
+.notice b{font-weight:650}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 0 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--panel)}
+.stat .k{font-size:11px;color:var(--dim);letter-spacing:.03em}
+.stat .v{font-size:20px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.35}
+.stat .s{font-size:11px;color:var(--muted)}
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:22px -24px 0;padding:10px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.search{flex:1 1 210px;min-width:150px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:0 10px}
+.search svg{width:15px;height:15px;color:var(--dim);flex:none}
+.search input{flex:1;border:0;outline:0;background:transparent;color:var(--fg);font:inherit;font-size:14px;padding:8px 0;min-width:0}
+.search input::placeholder{color:var(--dim)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--line2);color:var(--fg)}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.count{font-size:12px;color:var(--dim);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+section{margin-top:34px}
+section[id],article[id],div[id]{scroll-margin-top:76px}
+h2{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+h2::after{content:"";height:1px;background:var(--line);flex:1}
+h2 .n{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim)}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 18px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.012em;font-weight:650;line-height:1.4}
+.meta{font-size:12px;color:var(--dim);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.time{display:inline-block;font:11.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:4px 6px;background:var(--code)}
+blockquote{margin:11px 0 4px;padding:10px 14px;border-left:2px solid var(--accent);background:var(--code);border-radius:0 8px 8px 0;font-size:15px;line-height:1.75}
+ul.pts{margin:9px 0 0;padding-left:18px}
+ul.pts li{margin:5px 0;font-size:14.5px}
+ul.pts li::marker{color:var(--dim)}
+.small{font-size:13px;color:var(--muted)}
+.kvrow{display:grid;grid-template-columns:110px 1fr;gap:8px 14px;font-size:14px;margin-top:8px}
+.kvrow .k{color:var(--dim);font-size:12.5px;padding-top:2px}
+mark{background:color-mix(in srgb,var(--accent) 24%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+sup.c{color:var(--accent);font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;margin-left:1px;vertical-align:super}
+.svgwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:10px 12px}
+.svgwrap svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit}
+.s-t{fill:var(--fg);font-size:13px}
+.s-h{fill:var(--fg);font-size:14px;font-weight:650}
+.s-m{fill:var(--muted);font-size:11.5px}
+.s-d{fill:var(--dim);font-size:10.5px}
+.s-a{fill:var(--accent);font-size:12px;font-weight:600}
+.s-g{fill:var(--green);font-size:12px;font-weight:600}
+.s-r{fill:var(--red);font-size:12px;font-weight:600}
+.s-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;fill:var(--muted)}
+.s-n{fill:#fff;font-size:12px;font-weight:700}
+.box{fill:var(--panel2);stroke:var(--line2);stroke-width:1}
+.box-a{fill:var(--panel2);stroke:var(--accent);stroke-width:1.2}
+.box-g{fill:var(--panel2);stroke:var(--green);stroke-width:1.2}
+.box-r{fill:var(--panel2);stroke:var(--red);stroke-width:1;stroke-dasharray:4 4}
+.ln{stroke:var(--line2);stroke-width:1;fill:none}
+.ar{stroke:var(--accent);stroke-width:1.4;fill:none}
+.f1,.f2{fill:var(--blue)} .f3{fill:#8a8a94} .f4{fill:var(--violet)} .f5,.f6{fill:var(--teal)}
+.q1{fill:var(--blue)} .q2{fill:var(--violet)} .q3{fill:var(--amber)} .q4{fill:#7b7b86}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11.5px;letter-spacing:.04em;color:var(--dim);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--dim);white-space:nowrap}
+td.t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--muted);white-space:nowrap}
+.wrong{color:var(--red);text-decoration:line-through;text-decoration-thickness:1px}
+.fix{color:var(--green);font-weight:600}
+.b{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;border:1px solid var(--line);white-space:nowrap}
+.b.ok{color:var(--green);border-color:color-mix(in srgb,var(--green) 40%,transparent)}
+.b.ctx{color:var(--violet);border-color:color-mix(in srgb,var(--violet) 40%,transparent)}
+.b.est{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 40%,transparent)}
+.b.hold{color:var(--muted);border-color:var(--line2)}
+details{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:0 16px;margin-top:10px}
+details summary{cursor:pointer;padding:13px 0;font-size:14px;font-weight:600;color:var(--fg)}
+details[open] summary{border-bottom:1px solid var(--line)}
+details .in{padding:12px 0 14px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{background:transparent;border:0;color:var(--muted);padding:7px 13px;font:inherit;font-size:13px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--fg);color:var(--bg);font-weight:600}
+.cmp-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.tx-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.pane{border:1px solid var(--line);border-radius:10px;background:var(--code);overflow:hidden}
+.pane .ph{padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:8px}
+pre.tx{white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;font:13px/1.85 ui-monospace,SFMono-Regular,Menlo,monospace;padding:14px;margin:0;color:var(--fg)}
+.mode-after .tx-grid{grid-template-columns:1fr}
+.mode-after #pane-raw{display:none}
+.mode-before .tx-grid{grid-template-columns:1fr}
+.mode-before #pane-fixed{display:none}
+.chk-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.chk{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px}
+.chk h4{margin:0 0 4px;font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px}
+.chk h4 i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.chk .sub{font-size:12px;color:var(--dim);margin-bottom:6px}
+.chk label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;font-size:13.8px;line-height:1.55}
+.chk input{accent-color:var(--accent);width:16px;height:16px;margin:3px 0 0;flex:none}
+.chk input:checked+span{color:var(--dim);text-decoration:line-through}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.bar{flex:1;height:4px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0%;background:var(--accent);transition:width .25s ease}
+.reset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.reset:hover{color:var(--fg);border-color:var(--line2)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--dim);line-height:1.8}
+.hide{display:none!important}
+@media (max-width:860px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .stats .stat:last-child{grid-column:span 2}
+  .chk-groups{grid-template-columns:1fr}
+  .kvrow{grid-template-columns:1fr;gap:2px}
+}
+@media (max-width:640px){
+  .wrap{padding:22px 16px 80px}
+  .toolbar{margin:18px -16px 0;padding:10px 16px}
+  .count{margin-left:0}
+  .card{padding:14px 15px}
+  h1{letter-spacing:-.02em}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="top">
+    <div>
+      <div class="eyebrow">이음 스탭 온보딩 · 12주 커리큘럼 · 9주차</div>
+      <h1>이음의 선교 방향 — 마무리 3분 10초 분석</h1>
+      <p class="lede">2027-01-01(금) 21:00 · 선교팀장 · 주제 <b>선교</b>. 이 녹음은 9주차 전체 강의가 아니라 <b>마무리 구간(마지막 문답 답변 → 이음 정체성 정리 → 마침 기도 → 안부 → 기념사진)</b> 3분 10초만 담고 있습니다. 없는 앞부분은 지어내지 않았습니다.</p>
+      <div class="badges">
+        <span class="badge"><span class="dot"></span>단일 인라인 HTML</span>
+        <span class="badge">외부 요청 0건</span>
+        <span class="badge">3:10.226 · 190.226초</span>
+        <span class="badge">원문 890자 · 227어절</span>
+        <span class="badge">교정 15건</span>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크/라이트 모드 전환" title="다크/라이트 전환">
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M2 12h2.2M19.8 12H22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="notice">
+  <b>먼저 꼭 알아 둘 것</b> — 녹음은 <b>190.226초(3분 10초)</b>짜리 <b>마무리 구간 하나</b>입니다. 0.0초 첫마디가 이미 질의응답 답변 도중(“그리고 그거는 모든 민족이 구원을 얻기까지…”)이라, <b>여는 인사·기도, 강의 도입, 본 강의(선교란 무엇인가 · 왜 선교인가 · 이음의 선교 방향), 질문 원문은 녹음에 없습니다.</b> 이 앱은 녹음에 실제로 있는 말만 분석하고, 없는 앞부분은 “미수록”으로 표시합니다. 앱에는 개인 실명을 적지 않고 역할(<b>선교팀장</b>)로만 표기합니다.
+</div>
+
+<div class="stats" role="list">
+  <div class="stat" role="listitem"><div class="k">녹음 길이</div><div class="v">3:10</div><div class="s">190.226초 · 3.10MB</div></div>
+  <div class="stat" role="listitem"><div class="k">전사본</div><div class="v">890자</div><div class="s">227어절 · 공백 제외 664자</div></div>
+  <div class="stat" role="listitem"><div class="k">구간</div><div class="v">6</div><div class="s">문답 · 정체성 · 전환 · 기도 · 안부 · 사진</div></div>
+  <div class="stat" role="listitem"><div class="k">STT 교정</div><div class="v">15건</div><div class="s">확정 9 · 추정 4 · 보류 2</div></div>
+  <div class="stat" role="listitem"><div class="k">미수록</div><div class="v">앞부분</div><div class="s">본 강의 전체 · 질문 원문</div></div>
+</div>
+
+<div class="toolbar" role="search">
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" placeholder="검색 — 예: 모든 민족, 풋살, 단기선교, 주님의 뜻대로…" aria-label="내용 검색" autocomplete="off">
+  </div>
+  <div class="chips" id="chips" role="tablist" aria-label="주제 필터">
+    <button class="chip on" data-f="all" type="button">전체</button>
+    <button class="chip" data-f="core" type="button">핵심 정리</button>
+    <button class="chip" data-f="prayer" type="button">마침 기도</button>
+    <button class="chip" data-f="closing" type="button">마무리·미수록</button>
+    <button class="chip" data-f="fix" type="button">교정표</button>
+    <button class="chip" data-f="compare" type="button">원문 비교</button>
+  </div>
+  <span class="count" id="count">10개 항목</span>
+</div>
+
+<!-- ============ TIMELINE ============ -->
+<section id="timeline">
+  <h2><span class="n">01</span>3분 10초 타임라인 구조</h2>
+  <div class="svgwrap">
+    <svg viewBox="0 0 1000 150" style="min-width:680px" role="img" aria-label="190.2초 녹음 타임라인: 0~15.5초 마지막 문답 답변, 19.2~49초 이음 정체성 정리, 53.4~62.3초 기도 전환, 63.1~135.8초 마침 기도, 139.4~164초 안부 격려, 165.1~182.5초 기념사진, 182.5~190.2초 발화 없음">
+      <defs>
+        <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--line)" stroke-width="1"/></pattern>
+      </defs>
+      <!-- bar y=44 h=30 -->
+      <rect class="f1" x="0" y="44" width="81.5" height="30" rx="4" opacity=".92"></rect>
+      <rect class="f2" x="100.9" y="44" width="156.7" height="30" rx="4" opacity=".92"></rect>
+      <rect class="f3" x="280.7" y="44" width="46.8" height="30" rx="4" opacity=".9"></rect>
+      <rect class="f4" x="331.7" y="44" width="382.2" height="30" rx="4" opacity=".92"></rect>
+      <rect class="f5" x="732.9" y="44" width="129.3" height="30" rx="4" opacity=".9"></rect>
+      <rect class="f6" x="868.0" y="44" width="91.5" height="30" rx="4" opacity=".9"></rect>
+      <rect x="959.5" y="44" width="40.5" height="30" rx="4" fill="url(#hatch)" stroke="var(--line)"></rect>
+      <text class="s-n" x="40" y="64" text-anchor="middle">①</text>
+      <text class="s-n" x="179" y="64" text-anchor="middle">②</text>
+      <text class="s-n" x="304" y="64" text-anchor="middle">③</text>
+      <text class="s-n" x="522" y="64" text-anchor="middle">④ 마침 기도</text>
+      <text class="s-n" x="797" y="64" text-anchor="middle">⑤ 안부</text>
+      <text class="s-n" x="914" y="64" text-anchor="middle">⑥ 사진</text>
+      <!-- ticks every 30s: t/190.2*1000 -->
+      <g stroke="var(--line2)" stroke-width="1">
+        <line x1="0" y1="84" x2="0" y2="90"></line>
+        <line x1="157.7" y1="84" x2="157.7" y2="90"></line>
+        <line x1="315.5" y1="84" x2="315.5" y2="90"></line>
+        <line x1="473.2" y1="84" x2="473.2" y2="90"></line>
+        <line x1="630.9" y1="84" x2="630.9" y2="90"></line>
+        <line x1="788.6" y1="84" x2="788.6" y2="90"></line>
+        <line x1="946.3" y1="84" x2="946.3" y2="90"></line>
+        <line x1="999" y1="84" x2="999" y2="90"></line>
+      </g>
+      <g class="s-mono" text-anchor="middle">
+        <text x="4" y="106" text-anchor="start">0:00</text>
+        <text x="157.7" y="106">0:30</text>
+        <text x="315.5" y="106">1:00</text>
+        <text x="473.2" y="106">1:30</text>
+        <text x="630.9" y="106">2:00</text>
+        <text x="788.6" y="106">2:30</text>
+        <text x="946.3" y="106">3:00</text>
+        <text x="999" y="106" text-anchor="end">3:10</text>
+      </g>
+      <text class="s-d" x="0" y="22">발화 비율 — 칸 너비는 실제 초(초)에 비례</text>
+      <text class="s-d" x="500" y="130" text-anchor="middle">빗금 = 182.5~190.2초 발화 없음(여운·종료) · 틈 16~19초 · 49~53초 · 136~139초 · 164~165초는 짧은 침묵</text>
+    </svg>
+  </div>
+  <div class="legend">
+    <span><i style="background:var(--blue)"></i>① 문답 답변 0:00–0:16</span>
+    <span><i style="background:var(--blue)"></i>② 이음 정체성 0:19–0:49</span>
+    <span><i style="background:#8a8a94"></i>③ 기도 전환 0:53–1:02</span>
+    <span><i style="background:var(--violet)"></i>④ 마침 기도 1:03–2:16</span>
+    <span><i style="background:var(--teal)"></i>⑤ 안부 2:19–2:44</span>
+    <span><i style="background:var(--teal)"></i>⑥ 기념사진 2:45–3:02</span>
+  </div>
+</section>
+
+<!-- ============ CARDS ============ -->
+<section id="analysis">
+  <h2><span class="n">02</span>구간별 분석</h2>
+
+  <article class="card flt" data-cat="core" id="seg-1">
+    <div class="meta"><span class="time">0:00–0:16</span><span>0.0–15.5초 · 마지막 문답 답변 · 진행 화자</span></div>
+    <h3>① “모든 민족이 구원을 얻기까지” — 선교는 계속되어야 한다</h3>
+    <blockquote>그리고 그거는 <mark>모든 민족</mark>이 구원을 얻기까지 계속해서 지속되어야 된다. 이 정도만 하면 좋을 것 같지? 이렇게 대답하면 목사님 좋아하실 것 같은데.</blockquote>
+    <ul class="pts">
+      <li>“그거는 …”이라는 지시어와 “이렇게 대답하면 목사님 좋아하실 것 같은데”라는 덧붙임으로 볼 때, <b>바로 앞 질문에 대한 즉답</b>이다. <b>질문 원문은 녹음 밖(미수록)</b>이라 무엇을 물었는지는 단정하지 않는다.</li>
+      <li>선교의 종착점은 행사·프로그램의 완료가 아니라 <b>모든 민족의 구원</b>이다. 그래서 선교는 한 번 하고 마는 일이 아니라 <b>“지속되어야”</b> 하는 일이다.</li>
+      <li>녹음에 성경 장절 인용은 없다. 표현상 마태복음 24:14 · 28:19와 어휘가 겹친다(해설상 연결).</li>
+    </ul>
+  </article>
+
+  <article class="card flt" data-cat="core" id="seg-2">
+    <div class="meta"><span class="time">0:19–0:49</span><span>19.2–49.0초 · 오늘 녹음의 유일한 핵심 정리</span></div>
+    <h3>② 이음의 정체성 — “정읍에서 하고 있는 선교 단체”</h3>
+    <blockquote>그러니까 <mark>이음 커뮤니티</mark>도 정읍에서 이제 하고 있는 <b>선교 단체</b>인 거죠. 이음 커뮤니티의 정체성이 그냥 <mark>캠프하고 풋살 대회</mark>하고 이런 게 아니라, 그 안에서 이제 <b>복음을 전하고</b>, 또 저도 그 안에서 <b>예수님을 만나고</b> 이렇게 <b>신앙</b>을 하고 있으니까, 되게 <b>선한 영향력</b>을 끼치고 있는 이음 커뮤니티인 것. <b><mark>사역자를</mark> 배출</b>한 거니까.</blockquote>
+    <ul class="pts">
+      <li><b>정체성 선언</b> — 이음 커뮤니티 = 정읍에서 하고 있는 선교 단체.</li>
+      <li><b>아닌 것(부정)</b> — “그냥 캠프하고 풋살 대회하고 이런 게 아니라”. 캠프·풋살 대회는 이음이 하는 일이지만 <b>정체성 그 자체는 아니다</b>(행사는 수단·표현).</li>
+      <li><b>본질 5가지(실제 발화)</b> — ① 복음을 전하고 ② 예수님을 만나고 ③ 신앙을 하고 ④ 선한 영향력을 끼치고 ⑤ 사역자를 배출.</li>
+      <li><b>개인 증언</b> — “또 <b>저도</b> 그 안에서 예수님을 만나고 이렇게 신앙을 하고 있으니까”. 정체성 설명이 추상이 아니라 <b>당사자의 증언</b>과 붙어 있다.</li>
+      <li><b>결과</b> — “사역자를 배출한 거니까”. 이음의 결과물은 행사 참가자가 아니라 <b>사역자</b>다.</li>
+    </ul>
+  </article>
+
+  <article class="card flt" data-cat="prayer" id="seg-4">
+    <div class="meta"><span class="time">1:03–2:16</span><span>63.1–135.8초 · 진행자가 직접 드린 마침 기도</span></div>
+    <h3>④ 마침 기도 — 호칭 · 감사 · 회고 · 간구 4가지 · 맺음</h3>
+    <blockquote>주님, 하나님 아버지, 감사합니다. 이렇게 피곤한 시간에도 이렇게 모여서 주님 선교에 대한 주제로 대화를 나눴습니다. … 예수님의 이름으로 기도드립니다.</blockquote>
+    <div class="kvrow">
+      <div class="k">호칭 · 1:03–1:05</div><div>“<b>주님, 하나님 아버지</b>, 감사합니다.”</div>
+      <div class="k">감사 · 1:05–1:13</div><div>“이렇게 <b>피곤한 시간에도</b> 이렇게 모여서 <b>주님 선교에 대한 주제로 대화</b>를 나눴습니다.”</div>
+      <div class="k">회고 · 1:15–1:20</div><div>“저희들이 <b>선교가 무엇인지, 왜 선교를 해야 될지</b> 이 시간 배우는 시간이었는데”</div>
+      <div class="k">간구 1 · 감당 · 1:21–1:26</div><div>“지금 <b>선교를 잘 해내고 감당할 수 있는</b> 저희들이 다 할 수 있도록 도와주시고”</div>
+      <div class="k">간구 2 · 자리 · 1:26–1:42</div><div>“또 지금 <b>저희 3명 모두 학생</b>들인데, 주님, <b>각자의 위치에서 대학원이든 고등학교든 각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명</b>을 잘 감당해낼 수 있는 저희들이 다 할 수 있도록 도와주세요.”</div>
+      <div class="k">간구 3 · 준비 · 1:42–1:56</div><div>“지금 <b>단기 선교를 준비</b>하고 있습니다. 준비하고 있는 과정 가운데 주님, <b>모두 재정부터 환경, 여건, 모든 상황들을 허락</b>하셔서 <b>주님의 뜻대로 잘 준비</b>되어질 수 있도록 도와주시옵소서.”</div>
+      <div class="k">간구 4 · 2027 · 1:57–2:13</div><div>“이제 <b>2027년도 새해</b>가 밝았는데, 주님, 2027년도에는 정말 <b>주님이 원하는 삶</b>을 살아갈 수 있는, <b>주님의 뜻대로 살아가는 삶</b>을 살아갈 수 있는 저희들을 드릴 수 있도록 도와주세요.”</div>
+      <div class="k">맺음 · 2:13–2:16</div><div>“<b>예수님의 이름으로</b> 기도드립니다.”</div>
+    </div>
+    <p class="small" style="margin:12px 0 0"><b>기도 안에서만 확인되는 강의 단서</b> — ① 이번 시간은 “선교가 무엇인지, 왜 선교를 해야 될지”를 배우는 시간이었다(1:15–1:20) ② 주제는 “주님 선교” · <b>대화형 문답</b> 진행(“대화를 나눴습니다”, “질문 없으시면”) ③ <b>단기선교를 준비 중</b> ④ “저희 3명”은 학생이고 대학원·고등학교 등 각자의 위치에 있다 ⑤ <b>2027년 새해</b>를 맞아 “주님이 원하는 삶 / 주님의 뜻대로 살아가는 삶”을 구했다.</p>
+  </article>
+
+  <article class="card flt" data-cat="closing" id="seg-3">
+    <div class="meta"><span class="time">0:53–1:02</span><span>53.4–62.3초 · 진행</span></div>
+    <h3>③ 기도 전환 — “질문 없으시면 기도하고 마무리할까요?”</h3>
+    <blockquote>좋습니다. 질문 없으시면 기도하고 마무리할까요? — 네. — 그럼 제가 기도하겠습니다.</blockquote>
+    <ul class="pts">
+      <li>마무리 형식은 <b>문답 → 추가 질문 확인 → 기도 → 마침</b>.</li>
+      <li>“질문 없으시면”이라는 말로 <b>앞서 질의응답 시간이 있었음</b>이 확인된다(질문·답 내용은 대부분 녹음 밖).</li>
+      <li>기도는 진행을 맡은 <b>선교팀장</b>이 직접 드렸다.</li>
+    </ul>
+  </article>
+
+  <article class="card flt" data-cat="closing" id="seg-5">
+    <div class="meta"><span class="time">2:19–2:44</span><span>139.4–164초 · 사적 대화(강의 내용 아님)</span></div>
+    <h3>⑤ 안부 · 격려 — 늦은 밤 피곤한 참석자들을 향한 인사</h3>
+    <blockquote>고생하셨습니다. — 피곤해 보이는데, 다시 자야 되는 거 아니야? — 아, 자다 일어나서 괜찮아. — 자다가 8시 반쯤 일어났어. — 고생했어, 얘들아. 꺼도 돼, 이제.</blockquote>
+    <ul class="pts">
+      <li>마침 인사·격려·종료 권유. <b>강의 내용이 아니다.</b></li>
+      <li>“피곤한 시간에도 모여서”라는 기도의 감사 표현과 같은 정황(늦은 밤)을 뒷받침한다.</li>
+      <li>개인 이름은 적지 않았고, 아래 “교정 전 원문”에서도 이름 1곳은 <b>○○</b>로 가렸다.</li>
+    </ul>
+  </article>
+
+  <article class="card flt" data-cat="closing" id="seg-6">
+    <div class="meta"><span class="time">2:45–3:10</span><span>165.1–190.2초 · 기념사진 · 종료</span></div>
+    <h3>⑥ 기념사진 촬영과 종료</h3>
+    <blockquote>잠깐만, 잠깐만. 사진 한 번만. — 하나, 둘, 셋. — 오케이, 찍었습니다. <mark>톡방에</mark> 올려줄게요. — 감사합니다. — 다음에 봐.</blockquote>
+    <ul class="pts">
+      <li>모임 뒤 <b>단체 기념사진</b>을 찍어 단체 톡방에 공유하는 마무리.</li>
+      <li>사진 파일은 워크스페이스에 없다(발화만 확인).</li>
+      <li>마지막 약 8초(182.5–190.2)는 발화 없음.</li>
+    </ul>
+  </article>
+
+  <article class="card flt" data-cat="core" id="context">
+    <div class="meta"><span>허브 맥락 · 기존 5·7주차 아카이브 연결</span></div>
+    <h3>5주차 · 7주차와 이어지는 고리</h3>
+    <div class="kvrow">
+      <div class="k">5주차<br>스포츠팀장<br>「팀 사역의 의미 = “왜” 연합해야 하는가?」</div>
+      <div>5주차에서 <b>이음 커뮤니티는 초교파적 ‘선교단체’</b>로 소개됐고, 연합 사역 사례로 <b>풋살대회 · 컨퍼런스 · 예배 · 건축</b> 등이 나왔다. 9주차 마무리는 그 행사들을 <b>“정체성이 아니라”</b>고 하고 정체성을 <b>복음 · 예수님 · 신앙 · 선한 영향력 · 사역자 배출</b>로 올린다 — 5주차의 ‘연합 사역 사례(수단)’와 9주차의 ‘정체성(본질)’이 같은 축의 양면이다. 5주차의 ‘정식 스탭 헌신’은 <b>“사역자를 배출”</b>과 맞물린다.</div>
+      <div class="k">7주차<br>예배팀장<br>「나의 정체성과 사명 = 나는 누구인가?」</div>
+      <div>7주차는 정체성을 <b>죄인 → 자녀 → 상속자</b>로, 사명을 일상의 고난 속 삶으로 풀었다. 9주차 기도의 <b>“각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명”</b>은 7주차의 ‘사명’을 ‘선교사’라는 말로 구체화한 것이다. 7주차의 <b>“수단 vs 구원의 근거”</b> 구도는 9주차의 <b>“행사 vs 정체성”</b> 구도와 같은 구조다.</div>
+      <div class="k">9주차<br>선교팀장<br>「이음의 선교 방향」</div>
+      <div>제목은 12-31 최종 일정표 기준(녹음에 제목 없음). <b>마무리 3분 10초만 확보</b> — 본 강의 앞부분은 미수록. 허브 9주차 슬롯은 아직 <b>업데이트 예정</b>.</div>
+      <div class="k">12주 일정</div>
+      <div>9주차 1/1 21:00 → 4주차 1/2 19:00 → 2주차 1/2 19:40 → 1/4 온라인(6·8·10·11·12주차) → 1/5 오프라인(1·3주차) → <b>1/10 수료식</b>. 2027년 이음 주제 「비전 앤 미션」.</div>
+    </div>
+  </article>
+
+  <article class="card flt" data-cat="closing" id="missing">
+    <div class="meta"><span>미수록 구간 · 지어내지 않은 목록</span></div>
+    <h3>이 녹음에 없는 것</h3>
+    <ul class="pts">
+      <li><b>선교의 정의</b>, <b>왜 선교해야 하는가의 논거</b>, <b>이음의 선교 방향의 세부 전략·사례·계획</b> — 본 강의 앞부분이라 녹음에 없음.</li>
+      <li><b>선교 관련 성경 본문 인용</b> — 없음(장절 낭독·인용 대목 자체가 없음).</li>
+      <li><b>질문 원문</b> — 0:00–0:16 답변이 어떤 질문에 대한 답인지 그 질문은 녹음 밖.</li>
+      <li><b>강의 제목 · 회차 · 강사 이름 · 날짜 · 장소 · 진행 방식(화상/대면)</b> — 녹음에 없고 외부 일정표·캘린더로만 확인.</li>
+      <li><b>참석자 명단</b> · 정확한 인원 — “저희 3명” 언급 외 미기재.</li>
+      <li><b>단기선교의 목적지 · 인원 · 선교비</b> — 녹음에 없음(과거 기록의 태국·32명·140만 원은 레츠고 측 미확인 → 대조 필요).</li>
+      <li><b>앞선 5·7주차 내용</b> · <b>기념사진 파일</b>.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============ STT STATS + TABLE ============ -->
+<section id="stt">
+  <h2><span class="n">03</span>STT 교정 전/후 통계</h2>
+  <div class="svgwrap">
+    <svg viewBox="0 0 1000 190" style="min-width:680px" role="img" aria-label="STT 교정 15건 통계: 확정 7건, 문맥 확정 2건, 추정 4건, 판독 보류 2건. 삼성 STT 원문 890자 기준이며 로컬 whisper-small과 교차 검증함.">
+      <text class="s-d" x="0" y="20">삼성 음성 메모 STT 원문 890자 → 교정 15건 (교차 검증: 로컬 faster-whisper small, 무료)</text>
+      <text class="s-h" x="0" y="52">15</text>
+      <text class="s-m" x="28" y="52">건 교정</text>
+      <text class="s-m" x="120" y="52">확정 9 (확정 7 + 문맥 확정 2) · 추정 4 · 판독 보류 2</text>
+      <!-- stacked bar y=70 h=34 -->
+      <rect class="q1" x="0" y="70" width="466.7" height="34" rx="4" opacity=".92"></rect>
+      <rect class="q2" x="466.7" y="70" width="133.3" height="34" rx="4" opacity=".92"></rect>
+      <rect class="q3" x="600" y="70" width="266.7" height="34" rx="4" opacity=".92"></rect>
+      <rect class="q4" x="866.7" y="70" width="133.3" height="34" rx="4" opacity=".9"></rect>
+      <text class="s-n" x="233" y="92" text-anchor="middle">확정 7</text>
+      <text class="s-n" x="533" y="92" text-anchor="middle">문맥 2</text>
+      <text class="s-n" x="733" y="92" text-anchor="middle">추정 4</text>
+      <text class="s-n" x="933" y="92" text-anchor="middle">보류 2</text>
+      <text class="s-m" x="0" y="132">확정 — 삼성 원문 · whisper-small 일치 + 문맥 명백 (모든 민족, 이음 커뮤니티 ×3, 사역자, 주님의 뜻대로, 예수님의 이름으로)</text>
+      <text class="s-m" x="0" y="152">문맥 확정 — 기도 호칭·상투어로 사실상 하나 (주님 하나님 아버지, 모두 학생들인데) · 추정 — 복원안과 대안 병기 (4건)</text>
+      <text class="s-m" x="0" y="172">판독 보류 — 원문 유지 (안부 구간 이름·호칭, 겹치는 응답 문장 경계 2건)</text>
+    </svg>
+  </div>
+
+  <div class="tw flt" data-cat="fix" id="fix-table" style="margin-top:12px">
+    <table>
+      <thead>
+        <tr><th>No</th><th>초</th><th>삼성 STT 원문</th><th>교정</th><th>확실도</th><th>근거</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="t">2.6</td><td><span class="wrong">모두 민족</span></td><td><span class="fix">모든 민족</span></td><td><span class="b ok">확정</span></td><td>whisper <code>모든 민족이</code> 일치 · 마 24:14·28:19 정형 표현</td></tr>
+        <tr><td class="num">2</td><td class="t">20.2</td><td><span class="wrong">이윤 커뮤니티</span></td><td><span class="fix">이음 커뮤니티</span></td><td><span class="b ok">확정</span></td><td>whisper <code>이음 커뮤니티도</code> · 단체 이름</td></tr>
+        <tr><td class="num">3</td><td class="t">25.5</td><td><span class="wrong">이인 커뮤니티</span></td><td><span class="fix">이음 커뮤니티</span></td><td><span class="b ok">확정</span></td><td>같은 문단 3회 반복 · whisper <code>이은 커뮤니티</code>(발음상 이음)</td></tr>
+        <tr><td class="num">4</td><td class="t">44.1</td><td><span class="wrong">이윤 커뮤니티</span></td><td><span class="fix">이음 커뮤니티</span></td><td><span class="b ok">확정</span></td><td>2·3번과 동일</td></tr>
+        <tr><td class="num">5</td><td class="t">45.1</td><td><span class="wrong">사약자</span></td><td><span class="fix">사역자</span></td><td><span class="b ok">확정</span></td><td>whisper <code>사역자를 배출한 거니까</code> · “사역자를 배출” 관용 표현</td></tr>
+        <tr><td class="num">6</td><td class="t">113.1</td><td><span class="wrong">진흥의 뜻대로</span></td><td><span class="fix">주님의 뜻대로</span></td><td><span class="b ok">확정</span></td><td>whisper <code>주님의 뜻대로</code> · 기도 문맥</td></tr>
+        <tr><td class="num">7</td><td class="t">133.7</td><td><span class="wrong">리슨의 이름으로</span></td><td><span class="fix">예수님의 이름으로</span></td><td><span class="b ok">확정</span></td><td>whisper <code>예수님의 이름으로 기도드립니다</code> · 기도 맺음 상투어</td></tr>
+        <tr><td class="num">8</td><td class="t">63.1</td><td><span class="wrong">조심하느라 보지</span></td><td><span class="fix">주님, 하나님 아버지</span></td><td><span class="b ctx">문맥 확정</span></td><td>“제가 기도하겠습니다” 직후 기도 호칭 자리 · whisper <code>조심하려면 보지</code>/<code>조신한 한모지</code>로 뭉갬. ※프롬프트 재전사의 동일 문구는 힌트 누출일 수 있어 증거로 쓰지 않음</td></tr>
+        <tr><td class="num">9</td><td class="t">88.7</td><td><span class="wrong">나보다 학생들인데</span></td><td><span class="fix">모두 학생들인데</span></td><td><span class="b ctx">문맥 확정</span></td><td>계획서 지정 교정 · whisper <code>나구도/나구드</code> · 앞의 “저희 3명”과 결합</td></tr>
+        <tr><td class="num">10</td><td class="t">90.1</td><td><span class="wrong">교수님</span> 각자의 위치에서</td><td><span class="fix">주님,</span> 각자의 위치에서</td><td><span class="b est">추정</span></td><td>기도 중 호칭 자리 · whisper 무프롬프트 <code>지금 각자</code>, 프롬프트 시 <code>주님 각자</code> · “학생들인데 교수님”은 문맥 충돌</td></tr>
+        <tr><td class="num">11</td><td class="t">84.4</td><td><span class="wrong">저희들이 가질 수 있도록</span></td><td><span class="fix">저희들이 다 할 수 있도록</span></td><td><span class="b est">추정</span></td><td>whisper <code>저희들이 다 줄 수 있도록</code>(2회 동일) · ‘가질’↔‘할’ 음성 근접 · ‘다’가 두 STT 모두에서 들림. 대안: 가질 수 있도록</td></tr>
+        <tr><td class="num">12</td><td class="t">99.9</td><td><span class="wrong">감당해낼 수 저희들이 있는 쓰도록</span></td><td><span class="fix">감당해낼 수 있는 저희들이 다 할 수 있도록</span></td><td><span class="b est">추정</span></td><td>11번과 같은 구문 반복(whisper <code>있는 저희들이 다 줄 수 있도록 도와주시고요</code>) · 삼성 원문은 문법이 깨짐</td></tr>
+        <tr><td class="num">13</td><td class="t">131.1</td><td><span class="wrong">제대로 있는 다닐 수 있도록</span></td><td><span class="fix">저희들을 드릴 수 있도록</span></td><td><span class="b est">추정</span></td><td>whisper <code>저희들을 드릴 수 있도록 도와주세요</code> · 기도문의 헌신 표현. 대안: 저희들이 될 수 있도록</td></tr>
+        <tr><td class="num">14</td><td class="t">141.4</td><td>○○이는</td><td>원문 유지(호칭 불확실)</td><td><span class="b hold">판독 보류</span></td><td>whisper도 이름 부분을 불확실하게 인식 — 이름 뒤 호칭 여부 판독 불가. 사적 대화 구간</td></tr>
+        <tr><td class="num">15</td><td class="t">145–154</td><td>자다가 8시 반쯤 일어나 너무 피곤해</td><td>원문 유지(화자·문장 경계 불명확)</td><td><span class="b hold">판독 보류</span></td><td>whisper <code>아, 자다 일어나서 / 진짜 괜찮아 / 쌤도 다다가 8시 반쯤 일어났어</code> — 끼어드는 대화 2~3명분이 한 줄로 합쳐짐</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <details>
+    <summary>참고 — 삼성 원문이 맞고 로컬 whisper-small이 틀린 말 (교정하지 않음)</summary>
+    <div class="in tw">
+      <table>
+        <thead><tr><th>삼성 원문(유지)</th><th>whisper-small 오인식</th><th>판단</th></tr></thead>
+        <tbody>
+          <tr><td>풋살 대회</td><td>투살대회</td><td>삼성 정확</td></tr>
+          <tr><td>복음을 전하고</td><td>보금을 전하고</td><td>삼성 정확(‘복음’)</td></tr>
+          <tr><td>신앙을 하고 있으니까</td><td>신학을 하고 있으니까</td><td>문맥상 ‘신앙’ — 삼성 채택</td></tr>
+          <tr><td>선한 영향력을 끼치고</td><td>사랑 영향력을 끼치고</td><td>삼성 정확(“선한 영향력”)</td></tr>
+          <tr><td>선교, 선교사</td><td>성교, 성교사, 성규</td><td>whisper 반복 오인식 — 삼성 정확</td></tr>
+          <tr><td>단기 선교</td><td>당기 선교 / 다음 기선결</td><td>삼성 정확</td></tr>
+          <tr><td>톡방에 올려줄게요</td><td>턱방위에 올려줄게요</td><td>삼성 정확</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<!-- ============ CONCEPT + PRAYER SVGs ============ -->
+<section id="concept">
+  <h2><span class="n">04</span>핵심 개념 다이어그램 — 이음의 정체성</h2>
+  <div class="svgwrap">
+    <svg viewBox="0 0 1000 440" style="min-width:760px" role="img" aria-label="이음 커뮤니티는 정읍에서 하는 선교 단체. 정체성은 캠프와 풋살 대회가 아니라 복음을 전하고 예수님을 만나고 신앙을 하고 선한 영향력을 끼치고 사역자를 배출하는 것. 지속 조건은 모든 민족이 구원을 얻기까지 계속해서 지속되는 것.">
+      <defs>
+        <marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent)"></path></marker>
+      </defs>
+      <!-- tree lines -->
+      <path class="ln" d="M500 78 V104 M175 104 H825 M175 104 V150 M825 104 V130"></path>
+      <rect class="box-a" x="260" y="12" width="480" height="66" rx="12"></rect>
+      <text class="s-h" x="500" y="40" text-anchor="middle">이음 커뮤니티 = 정읍에서 하는 선교 단체</text>
+      <text class="s-m" x="500" y="61" text-anchor="middle">“그러니까 이음 커뮤니티도 정읍에서 하고 있는 선교 단체인 거죠” (0:19–0:24)</text>
+      <!-- left box -->
+      <rect class="box-r" x="16" y="150" width="318" height="128" rx="12"></rect>
+      <text class="s-r" x="34" y="178">아닌 것 · 행사(수단)</text>
+      <text class="s-t" x="34" y="204">“그냥 캠프하고 풋살 대회하고</text>
+      <text class="s-t" x="34" y="226">이런 게 아니라”</text>
+      <text class="s-d" x="34" y="256">→ 행사는 정체성이 아니다</text>
+      <!-- right box -->
+      <rect class="box-g" x="666" y="130" width="318" height="210" rx="12"></rect>
+      <text class="s-g" x="684" y="158">본질 · 정체성</text>
+      <text class="s-t" x="684" y="188">① 복음을 전하고</text>
+      <text class="s-t" x="684" y="212">② 예수님을 만나고</text>
+      <text class="s-t" x="684" y="236">③ 신앙을 하고</text>
+      <text class="s-t" x="684" y="260">④ 선한 영향력을 끼치고</text>
+      <text class="s-t" x="684" y="284">⑤ 사역자를 배출</text>
+      <text class="s-d" x="684" y="318">“저도 그 안에서 예수님을 만나고…”</text>
+      <!-- arrow center -->
+      <text class="s-m" x="492" y="200" text-anchor="middle">정체성의 자리</text>
+      <path class="ar" d="M340 220 H656" marker-end="url(#arw)"></path>
+      <text class="s-d" x="498" y="246" text-anchor="middle">행사가 아니라</text>
+      <!-- bottom box -->
+      <path class="ln" d="M825 340 V358 H500 V374"></path>
+      <rect class="box" x="190" y="374" width="620" height="54" rx="12"></rect>
+      <text class="s-t" x="500" y="397" text-anchor="middle">지속 조건 — “모든 민족이 구원을 얻기까지 계속해서 지속되어야 된다”</text>
+      <text class="s-d" x="500" y="416" text-anchor="middle">0:00–0:06 · 마지막 문답 답변</text>
+    </svg>
+  </div>
+
+  <h2 style="margin-top:24px"><span class="n">05</span>기도 제목 3축 맵</h2>
+  <div class="svgwrap">
+    <svg viewBox="0 0 1000 470" style="min-width:760px" role="img" aria-label="마침 기도 3축: 축1 감당은 선교를 잘 해내고 감당할 수 있는 저희들, 축2 자리는 대학원과 고등학교 등 각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명, 축3 준비는 단기선교의 재정 환경 여건 모든 상황의 허락과 2027년 주님이 원하는 삶 주님의 뜻대로 살아가는 삶.">
+      <path class="ln" d="M456 176 L370 100"></path>
+      <path class="ln" d="M544 176 L630 100"></path>
+      <path class="ln" d="M500 278 V318"></path>
+      <circle class="box-a" cx="500" cy="220" r="58"></circle>
+      <text class="s-h" x="500" y="214" text-anchor="middle">마침 기도</text>
+      <text class="s-mono" x="500" y="234" text-anchor="middle">1:03–2:16</text>
+      <!-- axis 1 -->
+      <rect class="box-a" x="24" y="24" width="372" height="112" rx="12"></rect>
+      <text class="s-a" x="42" y="50">축 1 · 감당 (1:21–1:26)</text>
+      <text class="s-t" x="42" y="76">“선교를 잘 해내고 감당할 수 있는 저희들이</text>
+      <text class="s-t" x="42" y="98">다 할 수 있도록 도와주시고”</text>
+      <text class="s-d" x="42" y="122">→ 배운 것을 무엇으로 감당할까</text>
+      <!-- axis 2 -->
+      <rect class="box-a" x="612" y="24" width="364" height="126" rx="12"></rect>
+      <text class="s-a" x="630" y="50">축 2 · 자리 (1:26–1:42)</text>
+      <text class="s-t" x="630" y="76">“저희 3명 모두 학생… 대학원이든 고등학교든</text>
+      <text class="s-t" x="630" y="98">각자의 삶의 현장에서 복음을 전하는</text>
+      <text class="s-t" x="630" y="120">선교사로서의 사명”</text>
+      <text class="s-d" x="630" y="142">→ 내 삶의 현장은 어디인가</text>
+      <!-- axis 3 -->
+      <rect class="box-a" x="178" y="322" width="644" height="124" rx="12"></rect>
+      <text class="s-a" x="198" y="348">축 3 · 준비 (1:42–2:16)</text>
+      <text class="s-t" x="198" y="374">단기선교 — “재정부터 환경, 여건, 모든 상황들을 허락하셔서</text>
+      <text class="s-t" x="198" y="396">주님의 뜻대로 잘 준비되어질 수 있도록”</text>
+      <text class="s-t" x="198" y="422">2027년 — “주님이 원하는 삶 / 주님의 뜻대로 살아가는 삶”</text>
+    </svg>
+  </div>
+  <p class="small" style="margin-top:10px">기도 외곽 — <b>호칭</b> “주님, 하나님 아버지, 감사합니다”(1:03–1:05) · <b>감사</b> “피곤한 시간에도 이렇게 모여서 주님 선교에 대한 주제로 대화를 나눴습니다”(1:05–1:13) · <b>맺음</b> “예수님의 이름으로 기도드립니다”(2:13–2:16).</p>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section id="compare">
+  <h2><span class="n">06</span>교정 전 ↔ 후 원문 비교</h2>
+  <article class="card flt" data-cat="compare" id="compare-card">
+    <div class="cmp-head">
+      <div class="seg" id="segCtl" role="tablist" aria-label="원문 보기 전환">
+        <button type="button" data-mode="both" class="on">나란히</button>
+        <button type="button" data-mode="after">교정 후</button>
+        <button type="button" data-mode="before">교정 전(원문)</button>
+      </div>
+      <span class="small">오른쪽 ‘교정 전’은 삼성 음성 메모 STT 원문 그대로입니다. 개인 이름 1곳은 <b>○○</b>로 가렸습니다.</span>
+    </div>
+    <div class="tx-grid" id="txGrid">
+      <div class="pane" id="pane-fixed">
+        <div class="ph"><span>교정 후 (타임스탬프 · 구간별)</span><span>⟨n⟩ = 교정표 번호</span></div>
+<pre class="tx">[0:00–0:16 · 마지막 문답 답변]
+그리고 그거는 <mark>모든 민족</mark><sup class="c">1</sup>이 구원을 얻기까지 계속해서 지속되어야 된다. 이 정도만 하면 좋을 것 같지? 이렇게 대답하면 목사님 좋아하실 것 같은데.
+
+[0:19–0:49 · 이음 정체성 정리]
+그러니까 <mark>이음 커뮤니티</mark><sup class="c">2</sup>도 정읍에서 이제 하고 있는 선교 단체인 거죠. <mark>이음 커뮤니티</mark>의<sup class="c">3</sup> 정체성이 그냥 캠프하고 풋살 대회하고 이런 게 아니라, 그 안에서 이제 복음을 전하고, 또 저도 그 안에서 예수님을 만나고 이렇게 신앙을 하고 있으니까, 되게 선한 영향력을 끼치고 있는 <mark>이음 커뮤니티</mark>인<sup class="c">4</sup> 것. <mark>사역자</mark>를<sup class="c">5</sup> 배출한 거니까.
+
+[0:53–1:02 · 기도 전환]
+좋습니다. 질문 없으시면 기도하고 마무리할까요? — 네. — 그럼 제가 기도하겠습니다.
+
+[1:03–2:16 · 마침 기도]
+<mark>주님, 하나님 아버지,</mark><sup class="c">8</sup> 감사합니다. 이렇게 피곤한 시간에도 이렇게 모여서 주님 선교에 대한 주제로 대화를 나눴습니다. 저희들이 선교가 무엇인지, 왜 선교를 해야 될지 이 시간 배우는 시간이었는데, 지금 선교를 잘 해내고 감당할 수 있는 저희들이 <mark>다 할 수 있도록</mark><sup class="c">11</sup> 도와주시고, 또 지금 저희 3명 <mark>모두 학생들인데,</mark><sup class="c">9</sup> <mark>주님,</mark><sup class="c">10</sup> 각자의 위치에서 대학원이든 고등학교든 각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명을 잘 감당해낼 수 있는 저희들이 <mark>다 할 수 있도록</mark><sup class="c">12</sup> 도와주세요. 그리고 지금 단기 선교를 준비하고 있습니다. 준비하고 있는 과정 가운데 주님, 모두 재정부터 환경, 여건, 모든 상황들을 허락하셔서 <mark>주님의</mark><sup class="c">6</sup> 뜻대로 잘 준비되어질 수 있도록 도와주시옵소서. 그리고 이제 2027년도 새해가 밝았는데, 주님, 2027년도에는 정말 주님이 원하는 삶을 살아갈 수 있는, 주님의 뜻대로 살아가는 삶을 살아갈 수 있는 <mark>저희들을 드릴 수 있도록</mark><sup class="c">13</sup> 도와주세요. <mark>예수님의</mark><sup class="c">7</sup> 이름으로 기도드립니다.
+
+[2:19–2:44 · 안부·격려 — 사적 대화]
+고생하셨습니다. — (한 참석자에게) 피곤해 보이는데, 다시 자야 되는 거 아니야? — 아, 자다 일어나서 괜찮아. — (자다가) 8시 반쯤 일어나(서)… 너무 피곤해. — 고생했어, 얘들아. 꺼도 돼, 이제. 고생했어.
+
+[2:45–3:02 · 기념사진 · 종료]
+잠깐만, 잠깐만. 사진 한 번만. — 하나, 둘, 셋. — 오케이, 찍었습니다. 톡방에 올려줄게요. — 감사합니다. — 다음에 봐.
+
+[3:02–3:10 · 발화 없음]</pre>
+      </div>
+      <div class="pane" id="pane-raw">
+        <div class="ph"><span>교정 전 — 삼성 STT 원문 (UTF-16 → UTF-8)</span><span>890자 · 227어절 · 타임스탬프 00:01 1개</span></div>
+<pre class="tx">00:01
+그리고 그거는 모두 민족이 구원을 얻기까지 계속해서 지속되어야 된다 이 정도만 하면 좋을 것 같지 이렇게 대답하면 목사님 좋아하실 것 같은데 그러니까 이윤 커뮤니티도 정읍에서 이제 하고 있는 선교 단체인 거죠 이인 커뮤니티의 정체성이 그냥 캠프하고 풋살 대회하고 이런 게 아니라 그 안에서 이제 복음을 전하고 또 저도 그 안에서 예수님을 만나고 이렇게 신앙을 하고 있으니까 되게 선한 영향력을 끼치고 있는 이윤 커뮤니티인 것 사약자를 배출한 거니까 좋습니다 질문 없으시면 기도하고 마무리할까요 그럼 제가 기도하겠습니다 조심하느라 보지 감사합니다 이렇게 피곤한 시간에도 이렇게 모여서 주님 선교에 대한 주제로 대화를 나눴습니다 저희들이 선교가 무엇인지 왜 선교를 해야 될지 이 시간 배우는 시간이었는데 지금 선교를 잘 해내고 감당할 수 있는 저희들이 가질 수 있도록 도와주시고 또 지금 저희 3명 나보다 학생들인데 교수님 각자의 위치에서 대학원이든 고등학교든 각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명을 잘 감당해낼 수 저희들이 있는 쓰도록 도와주세요 그리고 지금 단기 선교를 준비하고 있습니다 준비하고 있는 과정 가운데 주님 모두 재정부터 환경 여건 모든 상황들을 허락하셔서 진흥의 뜻대로 잘 준비되어질 수 있도록 도와주시옵소서 그리고 이제 2027년도 새해가 밝았는데 주님 2027년도에는 정말 주님이 원하는 삶을 살아갈 수 있는 주님의 뜻대로 살아가는 삶을 살아갈 수 제대로 있는 다닐 수 있도록 도와주세요 리슨의 이름으로 기도드립니다 고생하였습니다 ○○이는 피곤해 보이는데 다시 자야 되는 거 아니야 자다가 8시 반쯤 일어나 너무 피곤해 고생했어 얘들아 꺼도 돼 이제 고생했어 잠깐만 잠깐만 사진 한 번만 하나 둘 셋 오케이 찍었습니다 톡방에 올려줄게요 감사합니다 다음에 봐</pre>
+      </div>
+    </div>
+    <p class="small" style="margin:12px 0 0">원문 UTF-8 보존 파일: <code>exports/ieum_week9_20270101_transcript_raw_utf8.txt</code> · 교정 근거·대안은 위 <b>교정표</b>(15건) 참고.</p>
+  </article>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section id="checklist">
+  <h2><span class="n">07</span>체크리스트 — 단기선교 · 2027년 다짐 · 9주차 앞부분 확보</h2>
+  <div class="prog">
+    <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
+    <span id="progTxt">0 / 9 완료</span>
+    <button class="reset" id="resetBtn" type="button">초기화</button>
+  </div>
+  <div class="chk-groups">
+    <div class="chk">
+      <h4><i style="background:var(--amber)"></i>단기선교</h4>
+      <div class="sub">기도 “재정부터 환경, 여건, 모든 상황들을 허락하셔서” (1:42–1:56)</div>
+      <label><input type="checkbox" data-ck="m1"><span>준비를 <b>재정 · 환경 · 여건</b> 세 갈래로 점검하기</span></label>
+      <label><input type="checkbox" data-ck="m2"><span><b>3차 회비 마감(1/15)</b> 일정·금액 확인하기</span></label>
+      <label><input type="checkbox" data-ck="m3"><span><b>항공 미예약</b> 상태 — 단체 견적·예약 여부 확인하기</span></label>
+      <label><input type="checkbox" data-ck="m4"><span>학교·교회 일정과 겹치는 지점 확인하고 기도제목으로 계속 기도하기</span></label>
+    </div>
+    <div class="chk">
+      <h4><i style="background:var(--accent)"></i>2027년 다짐</h4>
+      <div class="sub">기도 “주님이 원하는 삶… 주님의 뜻대로 살아가는 삶” (1:57–2:13)</div>
+      <label><input type="checkbox" data-ck="y1"><span>“<b>주님이 원하는 삶</b>”을 2027년 한 문장으로 적기</span></label>
+      <label><input type="checkbox" data-ck="y2"><span>“<b>주님의 뜻대로 살아가는 삶</b>”을 이번 주 실행 한 가지로 옮겨 적기</span></label>
+      <label><input type="checkbox" data-ck="y3"><span>“각자의 삶의 현장에서 복음을 전하는 선교사로서의 사명” — 내 자리에서 할 한 가지 정하기</span></label>
+    </div>
+    <div class="chk">
+      <h4><i style="background:var(--red)"></i>9주차 앞부분 확보</h4>
+      <div class="sub">이 녹음은 마무리 3분 10초만 — 본 강의는 미수록</div>
+      <label><input type="checkbox" data-ck="w1"><span>9주차 <b>본 강의 앞부분 녹음·전사본</b>이 따로 있는지 확인하기</span></label>
+      <label><input type="checkbox" data-ck="w2"><span>없으면 <b>총괄 비서(레츠고)</b>에게 9주차 앞부분 공유 요청하기</span></label>
+    </div>
+  </div>
+  <p class="small" style="margin-top:10px">체크 상태는 이 브라우저의 <code>localStorage</code>에만 저장됩니다(외부 전송 없음).</p>
+</section>
+
+<footer>
+  <div>이음 스탭 온보딩 9주차(2027-01-01 · 선교팀장 · 주제 선교) 마무리 녹음 3분 10초 분석 · 작성: <code>pickle-hanbyeol</code> · 2027-01-02</div>
+  <div>원자료: 삼성 음성 메모 전사본(UTF-16, 890자) + 무료 로컬 faster-whisper small 교차 검증 · 단일 인라인 HTML(외부 CDN·폰트·이미지·URL 0건) · 개인 실명 미표기</div>
+  <div>※ 이 녹음에는 9주차 본 강의(선교의 정의·근거·이음의 선교 방향)가 담겨 있지 않습니다. 앞부분이 확보되면 이 앱에 이어 붙입니다.</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var doc = document.documentElement;
+  var LS_THEME = 'ieum_w9_20270101_theme';
+  var LS_CHK = 'ieum_w9_20270101_checklist_v1';
+
+  function store(k, v){ try{ localStorage.setItem(k, v); }catch(e){} }
+  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+
+  /* theme */
+  var savedTheme = read(LS_THEME);
+  if(savedTheme === 'light' || savedTheme === 'dark'){ doc.setAttribute('data-theme', savedTheme); }
+  var themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function(){
+    var next = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    doc.setAttribute('data-theme', next);
+    store(LS_THEME, next);
+  });
+
+  /* filter + search */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.flt'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var q = document.getElementById('q');
+  var countEl = document.getElementById('count');
+  var curCat = 'all';
+  var total = cards.length;
+
+  function apply(){
+    var term = (q.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(el){
+      var catOk = (curCat === 'all') || (el.getAttribute('data-cat') === curCat);
+      var txtOk = !term || (el.textContent || '').toLowerCase().indexOf(term) !== -1;
+      var on = catOk && txtOk;
+      el.classList.toggle('hide', !on);
+      if(on){ shown++; }
+    });
+    countEl.textContent = shown + ' / ' + total + '개 항목';
+  }
+  chips.forEach(function(b){
+    b.addEventListener('click', function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      curCat = b.getAttribute('data-f');
+      apply();
+    });
+  });
+  q.addEventListener('input', apply);
+
+  /* compare mode */
+  var segCtl = document.getElementById('segCtl');
+  var grid = document.getElementById('txGrid');
+  function setMode(mode){
+    var btns = Array.prototype.slice.call(segCtl.querySelectorAll('button'));
+    btns.forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-mode') === mode); });
+    var cls = 'tx-grid mode-' + mode;
+    var host = grid.parentNode;
+    host.classList.remove('mode-both','mode-after','mode-before');
+    host.classList.add('mode-' + mode);
+    grid.className = cls;
+  }
+  segCtl.addEventListener('click', function(e){
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if(!b){ return; }
+    setMode(b.getAttribute('data-mode'));
+  });
+  var isNarrow = (window.matchMedia && window.matchMedia('(max-width: 860px)').matches);
+  setMode(isNarrow ? 'after' : 'both');
+
+  /* checklist */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input[type=checkbox]'));
+  var barFill = document.getElementById('barFill');
+  var progTxt = document.getElementById('progTxt');
+  var state = {};
+  var raw = read(LS_CHK);
+  if(raw){ try{ state = JSON.parse(raw) || {}; }catch(e){ state = {}; } }
+  function render(){
+    var done = 0;
+    boxes.forEach(function(b){
+      b.checked = !!state[b.getAttribute('data-ck')];
+      if(b.checked){ done++; }
+    });
+    var pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+    barFill.style.width = pct + '%';
+    progTxt.textContent = done + ' / ' + boxes.length + ' 완료';
+  }
+  boxes.forEach(function(b){
+    b.addEventListener('change', function(){
+      state[b.getAttribute('data-ck')] = b.checked;
+      store(LS_CHK, JSON.stringify(state));
+      render();
+    });
+  });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    state = {};
+    store(LS_CHK, '{}');
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
